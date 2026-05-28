@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <BodyPartDef>
+    <defName>MechBaby_ArtificialWomb</defName>
+    <label>인공 자궁</label>
+    <hitPoints>100</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.1</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MechBaby_Abdomen_Small</defName>
+    <label>복부</label>
+    <hitPoints>80</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.2</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MechBaby_Abdomen_Medium</defName>
+    <label>복부</label>
+    <hitPoints>120</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.2</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MechBaby_Abdomen</defName>
+    <label>복부</label>
+    <hitPoints>150</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.2</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MechBaby_Abdomen_Large</defName>
+    <label>복부</label>
+    <hitPoints>200</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.2</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+  <BodyPartDef>
+    <defName>MechBaby_Abdomen_Huge</defName>
+    <label>복부</label>
+    <hitPoints>280</hitPoints>
+    <skinCovered>false</skinCovered>
+    <bleedRate>0</bleedRate>
+    <permanentInjuryChanceFactor>0.2</permanentInjuryChanceFactor>
+  </BodyPartDef>
+
+</Defs>

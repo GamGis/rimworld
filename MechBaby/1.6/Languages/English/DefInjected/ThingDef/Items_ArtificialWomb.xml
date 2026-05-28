@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechBaby_ArtificialWombItem.label>artificial womb</MechBaby_ArtificialWombItem.label>
+  <MechBaby_ArtificialWombItem.description>A simple prosthetic for bearing children. Implanted into a mechanoid, it allows the mech to conceive a human child, but offers only limited protection. Newborns may be born frail.</MechBaby_ArtificialWombItem.description>
+
+  <MechBaby_BionicWombItem.label>bionic artificial womb</MechBaby_BionicWombItem.label>
+  <MechBaby_BionicWombItem.description>A refined mechanite-based artificial womb. Mechanitors implant it directly into a mechanoid to enable human embryo gestation. A mech with a compatible womb installed can receive sperm to conceive. Provides enhanced protection and faster gestation cycles.</MechBaby_BionicWombItem.description>
+
+  <MechBaby_ArchotechWombItem.label>archotech mechanoid womb</MechBaby_ArchotechWombItem.label>
+  <MechBaby_ArchotechWombItem.description>A mysterious archotech-crafted womb. It maintains optimal conditions for the developing infant, allowing children to be born without any defects. It is also said to bring profound joy to the father.</MechBaby_ArchotechWombItem.description>
+</LanguageData>

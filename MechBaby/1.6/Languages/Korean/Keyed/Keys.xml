@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechBaby_ModName>메카노이드 베이비</MechBaby_ModName>
+  <MechBaby_SettingsTitle>메카노이드 베이비 설정</MechBaby_SettingsTitle>
+
+  <MechBaby_GestationProgress>임신 진행도: {0}%</MechBaby_GestationProgress>
+  <MechBaby_DaysRemaining>출산까지: {0}일</MechBaby_DaysRemaining>
+
+  <MechBaby_OvulationStarted>{0}의 인공 자궁이 배란 주기에 진입했습니다.</MechBaby_OvulationStarted>
+  <MechBaby_BirthMessage>{0}(이)가 {1}(을)를 출산했습니다.</MechBaby_BirthMessage>
+  <MechBaby_SpermExtracted>{0}에게서 정자를 추출했습니다.</MechBaby_SpermExtracted>
+  <MechBaby_SpermInjected>{0}의 인공 자궁에 정자를 주입하여 임신을 시작했습니다.</MechBaby_SpermInjected>
+  <MechBaby_WombInstalledMessage>{0}에게 인공 자궁이 이식되었습니다.</MechBaby_WombInstalledMessage>
+  <MechBaby_NoCompatibleMech>호환되는 메카노이드가 없습니다.</MechBaby_NoCompatibleMech>
+  <MechBaby_NotOvulating>이 메카노이드는 현재 배란 중이 아닙니다.</MechBaby_NotOvulating>
+  <MechBaby_NoWomb>이 메카노이드에 인공 자궁이 이식되어 있지 않습니다.</MechBaby_NoWomb>
+  <MechBaby_AlreadyPregnant>이 메카노이드는 이미 임신 중입니다.</MechBaby_AlreadyPregnant>
+
+  <MechBaby_BiologicalFather>친부</MechBaby_BiologicalFather>
+
+  <MechBaby_GizmoInstallWomb>인공 자궁 이식</MechBaby_GizmoInstallWomb>
+  <MechBaby_GizmoInstallWombDesc>메카나이터가 직접 인공 자궁을 메카노이드에 이식합니다. 메카노이드가 휴면 상태여야 하며, 인공 자궁이 필요합니다.</MechBaby_GizmoInstallWombDesc>
+  <MechBaby_GizmoRemoveWomb>인공 자궁 적출</MechBaby_GizmoRemoveWomb>
+  <MechBaby_GizmoRemoveWombDesc>메카노이드에서 인공 자궁을 적출합니다. 적출된 자궁은 다른 메카노이드에 다시 이식할 수 있습니다.</MechBaby_GizmoRemoveWombDesc>
+  <MechBaby_GizmoInjectSperm>정자 주입</MechBaby_GizmoInjectSperm>
+  <MechBaby_GizmoInjectSpermDesc>배란 중인 메카노이드의 인공 자궁에 정자를 주입하여 임신시킵니다.</MechBaby_GizmoInjectSpermDesc>
+
+  <MechBaby_MenuInstallWomb>{0}에게 인공 자궁 이식</MechBaby_MenuInstallWomb>
+  <MechBaby_MenuRemoveWomb>{0}에게서 인공 자궁 적출</MechBaby_MenuRemoveWomb>
+  <MechBaby_MenuInjectSperm>{0}에게 정자 주입</MechBaby_MenuInjectSperm>
+  <MechBaby_MenuExtractBaby>{0}에게서 아기 꺼내기</MechBaby_MenuExtractBaby>
+  <MechBaby_ReadyToBirthMessage>{0}(이)가 출산 준비를 마쳤습니다. 메카나이터가 아기를 꺼내야 합니다.</MechBaby_ReadyToBirthMessage>
+  <MechBaby_MenuLovin>{0}(와)과 침대에서 시간 보내기 (임신 시도)</MechBaby_MenuLovin>
+  <MechBaby_MenuLovinNoBaby>{0}(와)과 침대에서 시간 보내기</MechBaby_MenuLovinNoBaby>
+  <MechBaby_MenuLovinPlain>{0}(와)과 침대에서 시간 보내기</MechBaby_MenuLovinPlain>
+  <MechBaby_NotOverseer>이 메카노이드의 통제관만 작업 가능</MechBaby_NotOverseer>
+  <MechBaby_NeedsCalm>메카노이드가 평온한 상태여야 합니다</MechBaby_NeedsCalm>
+  <MechBaby_CannotReach>접근할 수 없습니다</MechBaby_CannotReach>
+
+  <MechBaby_LovinPregnant>{0}(이)가 사랑을 나누는 동안 임신했습니다.</MechBaby_LovinPregnant>
+  <MechBaby_LovinCompleted>{0}(와)과의 친밀한 시간이 끝났습니다.</MechBaby_LovinCompleted>
+
+  <MechBaby_NeedsDormant>메카노이드가 휴면 상태여야 합니다.</MechBaby_NeedsDormant>
+  <MechBaby_NoOverseer>이 메카노이드를 통제하는 메카나이터가 없거나 작업할 수 없는 상태입니다.</MechBaby_NoOverseer>
+  <MechBaby_NoWombAvailable>사용 가능한 인공 자궁이 없습니다.</MechBaby_NoWombAvailable>
+  <MechBaby_NoSpermAvailable>사용 가능한 정자가 없습니다.</MechBaby_NoSpermAvailable>
+
+  <MechBaby_WombRemovedMessage>{0}에게서 인공 자궁을 적출했습니다.</MechBaby_WombRemovedMessage>
+  <MechBaby_WombInstallFailed>{0}에 대한 자궁 이식이 실패했습니다. 다시 시도하세요.</MechBaby_WombInstallFailed>
+  <MechBaby_WombRemoveFailed>{0}의 자궁 적출이 실패했습니다.</MechBaby_WombRemoveFailed>
+  <MechBaby_SpermInjectFailed>{0}에 대한 정자 주입이 실패했습니다.</MechBaby_SpermInjectFailed>
+</LanguageData>

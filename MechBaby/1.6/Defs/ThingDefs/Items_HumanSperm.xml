@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MechBaby_HumanSperm</defName>
+    <label>인간 정자</label>
+    <description>의학 시설에서 추출된 인간의 정자입니다. 배란 중인 메카노이드의 인공 자궁에 주입하여 임신시킬 수 있습니다. 친부의 유전자를 그대로 물려받은 아이가 태어납니다.</description>
+    <thingClass>MechBaby.HumanSperm</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Special/Sperm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Rare</tickerType>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MaxHitPoints>30</MaxHitPoints>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>4</DeteriorationRate>
+      <Flammability>0.5</Flammability>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>2</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+    <stackLimit>1</stackLimit>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <resourceReadoutPriority>Last</resourceReadoutPriority>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,14 @@
+# Build output
+obj/
+bin/
+Assemblies/*.dll
+
+# IDE
+.vs/
+*.user
+*.suo
+*.csproj.user
+
+# OS
+.DS_Store
+Thumbs.db

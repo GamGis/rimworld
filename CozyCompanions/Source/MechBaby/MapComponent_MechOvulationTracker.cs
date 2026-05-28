@@ -1,0 +1,131 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+
+namespace MechBaby
+{
+    // 맵의 모든 호환 메카를 추적하면서 배란 주기를 관리.
+    // 5초마다 한 번씩 체크 (300 tick).
+    public class MapComponent_MechOvulationTracker : MapComponent
+    {
+        private const int CheckInterval = 300;
+
+        // 메카별 마지막 배란 시작 tick (영구 저장)
+        private Dictionary<Pawn, int> lastOvulationStartTick = new Dictionary<Pawn, int>();
+
+        // 저장용 임시 리스트
+        private List<Pawn> scribePawns;
+        private List<int> scribeTicks;
+
+        public MapComponent_MechOvulationTracker(Map map) : base(map) { }
+
+        // 자궁 적출 시 호출 — 추적 정보 삭제
+        public void ResetMech(Pawn mech)
+        {
+            lastOvulationStartTick.Remove(mech);
+        }
+
+        // 자궁 이식 시 호출 — 지금부터 한 주기 시작 (즉시 배란 X)
+        public void RegisterFreshInstall(Pawn mech)
+        {
+            lastOvulationStartTick[mech] = Find.TickManager.TicksGame;
+        }
+
+        public override void MapComponentTick()
+        {
+            if (Find.TickManager.TicksGame % CheckInterval != 0) return;
+
+            int now = Find.TickManager.TicksGame;
+            HediffDef ovulationDef = MechBabyDefOf.MechBaby_Ovulation;
+            HediffDef pregnantDef = MechBabyDefOf.MechBaby_Gestation;
+
+            foreach (Pawn mech in map.mapPawns.AllPawnsSpawned)
+            {
+                CompProperties_CanGestate ext = mech.def.GetModExtension<CompProperties_CanGestate>();
+                if (ext == null) continue;
+                if (mech.Dead || mech.health == null) continue;
+
+                // 인공 자궁이 이식돼 있어야만 배란 진행 (3종 중 하나라도)
+                if (!MechBabyValidator.HasWomb(mech))
+                {
+                    // 자궁 없는데 배란 hediff 남아있으면 제거
+                    Hediff stale = mech.health.hediffSet.GetFirstHediffOfDef(ovulationDef);
+                    if (stale != null) mech.health.RemoveHediff(stale);
+                    continue;
+                }
+
+                // 자궁 티어별 주기/윈도우 우선 적용
+                WombTierExtension wombExt = MechBabyJobUtility.GetWombTierExtension(mech);
+                float cycleDays = wombExt?.ovulationCycleDays ?? ext.ovulationCycleDays;
+                float windowDays = wombExt?.ovulationWindowDays ?? ext.ovulationWindowDays;
+
+                // 임신 중 또는 출산 준비 중이면 배란 무시
+                HediffDef readyDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_ReadyToBirth");
+                bool isPregnant = mech.health.hediffSet.HasHediff(pregnantDef)
+                    || (readyDef != null && mech.health.hediffSet.HasHediff(readyDef));
+                if (isPregnant)
+                {
+                    Hediff ovu = mech.health.hediffSet.GetFirstHediffOfDef(ovulationDef);
+                    if (ovu != null) mech.health.RemoveHediff(ovu);
+                    continue;
+                }
+
+                // 마지막 배란 정보
+                if (!lastOvulationStartTick.TryGetValue(mech, out int lastTick))
+                {
+                    lastTick = now;
+                    lastOvulationStartTick[mech] = lastTick;
+                }
+
+                int cycleTicks = (int)(cycleDays * 60000f);
+                int windowTicks = (int)(windowDays * 60000f);
+                int elapsed = now - lastTick;
+
+                // 주기 완료 → 새 배란 시작
+                if (elapsed >= cycleTicks)
+                {
+                    lastOvulationStartTick[mech] = now;
+                    elapsed = 0;
+                }
+
+                bool isOvulating = elapsed < windowTicks;
+                bool hasOvulationHediff = mech.health.hediffSet.HasHediff(ovulationDef);
+
+                if (isOvulating && !hasOvulationHediff)
+                {
+                    // 복부에 부착 (자궁과 같은 위치)
+                    BodyPartRecord abdomen = MechBaby.JobDriver_InstallWomb.FindAbdomenPart(mech);
+                    Hediff h = HediffMaker.MakeHediff(ovulationDef, mech, abdomen);
+                    mech.health.AddHediff(h);
+
+                    // 메카나이터에게 알림
+                    Pawn overseer = mech.GetOverseer();
+                    if (overseer != null && overseer.IsColonistPlayerControlled)
+                    {
+                        Messages.Message(
+                            "MechBaby_OvulationStarted".Translate(mech.LabelShort),
+                            mech, MessageTypeDefOf.NeutralEvent);
+                    }
+                }
+                else if (!isOvulating && hasOvulationHediff)
+                {
+                    // 추적기상 윈도우 밖이면 hediff 제거 (외부 부여라도 추적기 우선)
+                    Hediff h = mech.health.hediffSet.GetFirstHediffOfDef(ovulationDef);
+                    if (h != null) mech.health.RemoveHediff(h);
+                }
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref lastOvulationStartTick, "lastOvulationStartTick",
+                LookMode.Reference, LookMode.Value, ref scribePawns, ref scribeTicks);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && lastOvulationStartTick == null)
+            {
+                lastOvulationStartTick = new Dictionary<Pawn, int>();
+            }
+        }
+    }
+}

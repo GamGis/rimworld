@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 스피키 청소 Hediff -->
+  <HediffDef>
+    <defName>Cozy_SpeakiCleaning</defName>
+    <label>쪼아요~ 쪼아요~</label>
+    <description>스피키가 신나게 청소하고 있습니다! 물걸레질 쪼아요~</description>
+    <hediffClass>Hediff</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.5, 1.0, 0.5)</defaultLabelColor>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 크레페 청소 Hediff -->
+  <HediffDef>
+    <defName>Cozy_CrepeCleaning</defName>
+    <label>좋아요~ 좋아요~</label>
+    <description>크레페가 열심히 청소하고 있습니다! 물걸레질 좋아요~</description>
+    <hediffClass>Hediff</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1.0, 0.85, 0.4)</defaultLabelColor>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 븜버거 에너지 Hediff -->
+  <HediffDef>
+    <defName>Cozy_BeumBurgerEnergy</defName>
+    <label>븜버거 파워!</label>
+    <description>맛있는 븜버거를 먹고 에너지가 가득 찬 상태입니다. 기분이 아주 좋고 몸이 가벼워집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.6, 0.2)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+          <CleaningSpeed>0.50</CleaningSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

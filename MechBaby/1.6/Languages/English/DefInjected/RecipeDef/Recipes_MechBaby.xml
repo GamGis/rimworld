@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechBaby_InjectSperm.label>inject sperm into artificial womb</MechBaby_InjectSperm.label>
+  <MechBaby_InjectSperm.description>Inject sperm into an ovulating mechanoid's artificial womb to begin pregnancy.</MechBaby_InjectSperm.description>
+  <MechBaby_InjectSperm.jobString>Injecting sperm...</MechBaby_InjectSperm.jobString>
+
+  <MechBaby_ExtractSperm.label>extract sperm</MechBaby_ExtractSperm.label>
+  <MechBaby_ExtractSperm.description>Extract sperm from a male pawn. Can be injected into a mechanoid's artificial womb to induce pregnancy.</MechBaby_ExtractSperm.description>
+  <MechBaby_ExtractSperm.jobString>Extracting sperm...</MechBaby_ExtractSperm.jobString>
+</LanguageData>

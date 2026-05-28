@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="MealBase">
+    <defName>Cozy_BeumBurger</defName>
+    <label>븜버거!</label>
+    <description>정착지의 귀염둥이들을 위해 특별히 요리된 수제 햄버거입니다. 신선한 재료가 듬뿍 들어가 있어 친구들이 먹으면 엄청난 에너지와 행복감이 샘솟는 것 같습니다. 물론 사람이 먹어도요!</description>
+    <graphicData>
+      <texPath>Things/Item/Meal/Cozy_BeumBurger</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>30</MarketValue>
+      <Mass>0.5</Mass>
+      <Nutrition>0.9</Nutrition> </statBases>
+    <ingestible>
+      <foodType>Meal</foodType>
+      <preferability>MealLavish</preferability> <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>Cozy_BeumBurgerEnergy</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+</Defs>

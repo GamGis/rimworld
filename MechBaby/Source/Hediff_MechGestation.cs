@@ -1,0 +1,388 @@
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MechBaby
+{
+    // 메카노이드의 인공 자궁 임신 상태.
+    // 친부 유전자만 상속 (메카가 어머니 = 생물학적 어머니 없음).
+    public class Hediff_MechGestation : HediffWithComps
+    {
+        public Pawn father;          // 정자 제공자 (유전자 원천)
+
+        // 친부 기반 제노타입/유전자 (출산 시 사용)
+        public XenotypeDef xenotype;
+        public string xenotypeName;
+        public XenotypeIconDef iconDef;
+
+        // 자궁 티어 (출산 시 신생아 효과 결정)
+        public int wombTier = 1;
+        public WombTierExtension wombTierExt;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_References.Look(ref father, "father");
+            Scribe_Defs.Look(ref xenotype, "xenotype");
+            Scribe_Values.Look(ref xenotypeName, "xenotypeName");
+            Scribe_Defs.Look(ref iconDef, "iconDef");
+            Scribe_Values.Look(ref wombTier, "wombTier", 1);
+        }
+
+        private CompProperties_CanGestate GestationProps
+            => pawn.def.GetModExtension<CompProperties_CanGestate>();
+
+        private float GestationDays
+            => wombTierExt?.gestationDays ?? GestationProps?.gestationDays ?? 18f;
+
+        // 임신 총 tick 수
+        private int GestationTicks => (int)(GestationDays * 60000f);
+
+        // 진행도 (0.0 ~ 1.0) - severity를 직접 계산
+        private float Progress
+        {
+            get
+            {
+                if (GestationTicks <= 0) return 0f;
+                return Mathf.Clamp01((float)ageTicks / GestationTicks);
+            }
+        }
+
+        public override void Tick()
+        {
+            base.Tick();
+            float prog = Progress;
+
+            // 외부(에디터 등)에서 Severity를 강제로 올렸다면 ageTicks 동기화
+            // → 디버그 모드로 빨리 감기 가능
+            if (Severity > prog + 0.01f)
+            {
+                ageTicks = (int)(Severity * GestationTicks);
+                prog = Progress;
+            }
+
+            // 림월드는 severity=0인 hediff를 자동 제거하므로 최소 0.001 보장
+            Severity = Mathf.Max(0.001f, prog);
+
+            if (prog >= 1f && pawn.Spawned)
+            {
+                TransitionToReadyToBirth();
+            }
+        }
+
+        // 임신 만료 → 출산 준비 상태로 전환
+        private void TransitionToReadyToBirth()
+        {
+            HediffDef readyDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_ReadyToBirth");
+            if (readyDef == null)
+            {
+                // 안전 폴백: 정의 없으면 직접 출산
+                GiveBirth();
+                return;
+            }
+
+            // ReadyToBirth hediff 부착 + 정보 인계
+            BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(pawn);
+            Hediff_ReadyToBirth readyHediff = (Hediff_ReadyToBirth)HediffMaker.MakeHediff(
+                readyDef, pawn, abdomen);
+            readyHediff.TransferFrom(this);
+            pawn.health.AddHediff(readyHediff);
+
+            // 알림
+            Pawn overseer = pawn.GetOverseer();
+            Messages.Message(
+                "MechBaby_ReadyToBirthMessage".Translate(pawn.LabelShort),
+                pawn, MessageTypeDefOf.PositiveEvent);
+
+            // 임신 hediff 제거
+            pawn.health.RemoveHediff(this);
+        }
+
+        // ============================================================
+        //  부모 정보 설정 (수술 또는 Try for Baby에서 호출)
+        // ============================================================
+        public void SetFather(Pawn fatherPawn)
+        {
+            father = fatherPawn;
+            if (fatherPawn?.genes != null)
+            {
+                xenotype = fatherPawn.genes.Xenotype;
+                xenotypeName = fatherPawn.genes.xenotypeName;
+                iconDef = fatherPawn.genes.iconDef;
+            }
+        }
+
+        // 자궁 티어 설정 (이식된 자궁의 익스텐션 정보)
+        public void SetWombTier(WombTierExtension ext)
+        {
+            wombTierExt = ext;
+            wombTier = ext?.tier ?? 1;
+        }
+
+        // ============================================================
+        //  출산 로직 — public static으로 분리 (ReadyToBirth에서도 호출)
+        // ============================================================
+        public static void DoBirth(Pawn mech, Pawn father,
+            XenotypeDef xenotype, string xenotypeName, XenotypeIconDef iconDef,
+            WombTierExtension wombTierExt, Hediff hediffToRemove)
+        {
+            XenotypeDef babyXenotype = xenotype ?? XenotypeDefOf.Baseliner;
+
+            // 친부 유전자 추출
+            List<GeneDef> endogenes = null;
+            if (father?.genes != null)
+            {
+                endogenes = new List<GeneDef>();
+                foreach (Gene g in father.genes.Endogenes)
+                {
+                    endogenes.Add(g.def);
+                }
+            }
+
+            // 아이 생성 (신생아)
+            PawnGenerationRequest request = new PawnGenerationRequest(
+                kind: PawnKindDefOf.Colonist,
+                faction: mech.Faction,
+                context: PawnGenerationContext.NonPlayer,
+                forceGenerateNewPawn: true,
+                allowDowned: true,
+                canGeneratePawnRelations: false,
+                colonistRelationChanceFactor: 0f,
+                fixedBirthName: null,
+                fixedLastName: (father?.Name as NameTriple)?.Last,
+                developmentalStages: DevelopmentalStage.Newborn,
+                forcedXenotype: babyXenotype,
+                forcedEndogenes: endogenes,
+                forcedXenogenes: null,
+                allowFood: false,
+                forceNoIdeo: false
+            );
+
+            Pawn baby = Verse.PawnGenerator.GeneratePawn(request);
+
+            // 가족 관계 등록
+            if (father != null)
+            {
+                baby.relations.AddDirectRelation(PawnRelationDefOf.Parent, father);
+            }
+
+            // ===== 양쪽에 표시용 Hediff 부여 (영구) =====
+            HediffDef bornDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_BornFromMech");
+            if (bornDef != null)
+            {
+                Hediff_LinkedPawn bornHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(bornDef, baby);
+                bornHediff.AddLinkedPawn(mech);
+                baby.health.AddHediff(bornHediff);
+            }
+
+            HediffDef parentDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_Parent");
+            if (parentDef != null)
+            {
+                Hediff_LinkedPawn existing = mech.health.hediffSet
+                    .GetFirstHediffOfDef(parentDef) as Hediff_LinkedPawn;
+                if (existing != null)
+                {
+                    existing.AddLinkedPawn(baby);
+                }
+                else
+                {
+                    BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(mech);
+                    Hediff_LinkedPawn parentHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(
+                        parentDef, mech, abdomen);
+                    parentHediff.AddLinkedPawn(baby);
+                    mech.health.AddHediff(parentHediff);
+                }
+            }
+
+            // ===== 자궁 티어별 신생아 효과 적용 =====
+            ApplyWombTierEffects(baby, wombTierExt);
+
+            // 출산 위치에 스폰
+            GenSpawn.Spawn(baby, mech.Position, mech.Map);
+
+            // 친부 무드 (+6)
+            if (father?.needs?.mood != null)
+            {
+                father.needs.mood.thoughts.memories.TryGainMemory(
+                    MechBabyDefOf.MechBaby_BirthedByMyMech_Mechanitor);
+            }
+
+            // 다른 정착민 무드 (+3)
+            if (mech.Map != null)
+            {
+                foreach (Pawn p in mech.Map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (p == father) continue;
+                    if (p.needs?.mood == null) continue;
+                    p.needs.mood.thoughts.memories.TryGainMemory(
+                        MechBabyDefOf.MechBaby_BirthedByMech_Colonist);
+                }
+            }
+
+            Messages.Message(
+                "MechBaby_BirthMessage".Translate(mech.LabelShort, baby.LabelShort),
+                baby, MessageTypeDefOf.PositiveEvent);
+
+            // 호출 측이 지정한 hediff 제거 (Gestation 또는 ReadyToBirth)
+            if (hediffToRemove != null)
+            {
+                mech.health.RemoveHediff(hediffToRemove);
+            }
+
+            // 배란 타이머 리셋 - 출산 직후 즉시 배란 방지
+            // 다음 배란은 정상 주기(예: 24일) 이후 시작됨
+            MapComponent_MechOvulationTracker tracker =
+                mech.Map?.GetComponent<MapComponent_MechOvulationTracker>();
+            tracker?.ResetMech(mech);
+        }
+
+        // 내부에서 호출: 인스턴스 필드 → static 메서드로 전달
+        private void GiveBirth()
+        {
+            DoBirth(pawn, father, xenotype, xenotypeName, iconDef, wombTierExt, this);
+        }
+
+        // ============================================================
+        //  자궁 티어별 신생아 효과
+        // ============================================================
+        public static void ApplyWombTierEffects(Pawn baby, WombTierExtension wombTierExt)
+        {
+            if (wombTierExt == null) return;
+
+            // ===== 1. 메카나이트 강화 trait + backstory + hediff (T2 5%, T3 100%) =====
+            if (wombTierExt.mechaniteEnhancementChance > 0
+                && Rand.Chance(wombTierExt.mechaniteEnhancementChance))
+            {
+                // Trait — 정체성 표시
+                TraitDef enhDef = DefDatabase<TraitDef>.GetNamedSilentFail("MechBaby_MechaniteEnhanced");
+                if (enhDef != null && baby.story?.traits != null)
+                {
+                    baby.story.traits.GainTrait(new Trait(enhDef, 0, true));
+                }
+
+                // Backstory — 스킬 +2
+                BackstoryDef bsDef = DefDatabase<BackstoryDef>.GetNamedSilentFail(
+                    "MechBaby_Childhood_MechaniteEnhanced");
+                if (bsDef != null && baby.story != null)
+                {
+                    baby.story.Childhood = bsDef;
+                }
+
+                // Hediff — 신체 능력 강화
+                HediffDef enhHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(
+                    "MechBaby_MechaniteEnhancement");
+                if (enhHediffDef != null)
+                {
+                    Hediff enhH = HediffMaker.MakeHediff(enhHediffDef, baby);
+                    baby.health.AddHediff(enhH);
+                }
+
+                return; // 메카나이트 강화 받은 아이는 결함 없음
+            }
+
+            // ===== 2. 병약체질 trait (T1 20%, T2 5%, T3 0%) =====
+            if (wombTierExt.frailtyChance > 0 && Rand.Chance(wombTierExt.frailtyChance))
+            {
+                TraitDef wimpDef = DefDatabase<TraitDef>.GetNamedSilentFail("Wimp");
+                if (wimpDef != null && baby.story?.traits != null
+                    && !baby.story.traits.HasTrait(wimpDef))
+                {
+                    baby.story.traits.GainTrait(new Trait(wimpDef, 0, true));
+                }
+            }
+
+            // ===== 3. 신생아 질환 =====
+            float totalIllness = wombTierExt.illnessMildChance
+                + wombTierExt.illnessCommonChance
+                + wombTierExt.illnessBadChance
+                + wombTierExt.illnessSevereChance;
+
+            if (totalIllness <= 0) return;
+
+            // 발생 자체는 100% (총 확률 정규화하여 등급만 결정)
+            float r = Rand.Value;
+            float cumulative = 0f;
+            string illnessTier;
+
+            cumulative += wombTierExt.illnessMildChance / totalIllness;
+            if (r < cumulative) illnessTier = "mild";
+            else
+            {
+                cumulative += wombTierExt.illnessCommonChance / totalIllness;
+                if (r < cumulative) illnessTier = "common";
+                else
+                {
+                    cumulative += wombTierExt.illnessBadChance / totalIllness;
+                    if (r < cumulative) illnessTier = "bad";
+                    else illnessTier = "severe";
+                }
+            }
+
+            // 등급별 hediff 후보 (없으면 skip)
+            string[] candidates;
+            switch (illnessTier)
+            {
+                case "mild":
+                    candidates = new[] { "BadBack", "Cataract" };
+                    break;
+                case "common":
+                    candidates = new[] { "BadBack", "Cataract", "Asthma", "Frail" };
+                    break;
+                case "bad":
+                    candidates = new[] { "HeartArteryBlockage", "Asthma", "Carcinoma" };
+                    break;
+                case "severe":
+                default:
+                    candidates = new[] { "Carcinoma", "HeartArteryBlockage", "Dementia" };
+                    break;
+            }
+
+            // 후보 중 실제로 존재하는 hediff에서 무작위
+            List<HediffDef> validDefs = new List<HediffDef>();
+            foreach (string name in candidates)
+            {
+                HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(name);
+                if (def != null) validDefs.Add(def);
+            }
+            if (validDefs.Count == 0) return;
+
+            HediffDef chosen = validDefs.RandomElement();
+            try
+            {
+                Hediff h = HediffMaker.MakeHediff(chosen, baby);
+                baby.health.AddHediff(h);
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning($"[MechBaby] 신생아 질환 적용 실패 ({chosen.defName}): {e.Message}");
+            }
+        }
+
+        // ============================================================
+        //  검사 탭 표시
+        // ============================================================
+        public override string LabelInBrackets
+        {
+            get
+            {
+                int daysLeft = Mathf.CeilToInt((1f - Severity) * GestationDays);
+                return "MechBaby_DaysRemaining".Translate(daysLeft);
+            }
+        }
+
+        public override string TipStringExtra
+        {
+            get
+            {
+                string result = base.TipStringExtra;
+                if (father != null)
+                {
+                    result += "\n" + "MechBaby_BiologicalFather".Translate()
+                        + ": " + father.LabelShort;
+                }
+                return result;
+            }
+        }
+    }
+}

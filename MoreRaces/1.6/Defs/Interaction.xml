@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===== 꼬리 빗질 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomTail</defName>
+    <label>꼬리 빗질하기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomTail</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Tail</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 조심스럽게 [RECIPIENT_nameDef]의 꼬리 털을 빗겨주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 꼬리를 쓰다듬으며 다정한 대화를 나누었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 귀 만져주기 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomEar</defName>
+    <label>귀 만져주기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomEar</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Ear</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 귀를 부드럽게 만져주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 귀 뒤를 살살 긁어주며 이야기를 나누었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 날개 다듬기 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomWing</defName>
+    <label>날개 다듬기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomWing</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Wing</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 날개 깃을 하나하나 정성껏 다듬어주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 날개를 펴고 부드럽게 정리해주었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 비늘 닦기 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomScale</defName>
+    <label>비늘 닦기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomScale</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Scale</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 부드러운 천으로 [RECIPIENT_nameDef]의 비늘을 닦아주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 비늘 사이를 꼼꼼히 손질해주었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 갈기 빗질 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomMane</defName>
+    <label>갈기 빗질하기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomMane</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Mane</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 갈기를 빗겨주며 매듭을 풀어주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 갈기를 쓸어내리며 이야기를 나누었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 표면 닦기 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomSurface</defName>
+    <label>표면 닦아주기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomSurface</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Surface</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 표면을 살살 닦아주며 이야기를 나누었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 표면을 부드럽게 정리해주었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 부품 정비 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomMechanical</defName>
+    <label>부품 정비하기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomMechanical</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Mechanical</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 관절부를 점검하며 조용히 대화를 나누었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 외장을 닦고 부품을 정리해주었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 거미줄 정리 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomWeb</defName>
+    <label>거미줄 정리하기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomWeb</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Web</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 거미줄 매무새를 정리해주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 엉킨 거미줄을 조심스럽게 풀어주었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 정화 의식 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomRitual</defName>
+    <label>정화 의식</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomRitual</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_Ritual</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]에게 빛의 축복을 나누어주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 손을 잡고 조용히 정화 의식을 행하였습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+  <!-- ===== 일반 손질 ===== -->
+  <InteractionDef>
+    <defName>SpeciesDiversity_Interact_GroomGeneral</defName>
+    <label>손질하기</label>
+    <workerClass>SpeciesDiversity.InteractionWorker_GroomGeneral</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>SpeciesDiversity_Opinion_Groomed_General</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 외모를 정성껏 다듬어주었습니다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 머리카락을 빗겨주며 이야기를 나누었습니다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+
+</Defs>
