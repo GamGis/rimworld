@@ -23,3 +23,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - MoreRaces: cache the ideology species-diversity calculation; verify the precept is active before applying the mood thought.
 - CozyCompanions: cache the map mascot aura mask so every colonist does not rescan all colony animals.
 2026-07-19 - Collaboration: Added WORK_QUEUE.md for Codex/Claude handoff. It separates in-game verification, next implementation, design decisions, and deferred work; MA-001 ST-05 fleet connection test remains the active verification item.
+
+## 2026-07-19 - Workspace Git setup
+
+- Initialized a Git repository at the Source workspace root and connected it to the private repo https://github.com/GamGis/rimworld (branch main, GamGis account).
+- Removed an accidental commit-less Git repo at C:\Users\pc that pointed at a school account remote (user deleted C:\Users\pc\.git).
+- Commit 040f88a replaced the repo's old partial snapshot with the full current Source tree (11 mods plus shared agent docs) and deleted the previous upload's duplicated nested folders from the repo only; no local files were changed.
+- Added Source/.gitignore covering obj/, bin/, .vs/, *.user. Push verified against origin/main.
