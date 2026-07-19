@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -50,6 +51,50 @@ namespace MaidnoidAdventures
         }
     }
 
+    /// <summary>
+    /// 라벨의 첫 두 글자를 자매 색으로 런타임 채색하는 공용 베이스.
+    /// def.label의 색 태그는 표시 단계에서 소실되는 것이 확인되어,
+    /// 바닐라 Colorize API로 라벨을 조립하는 방식을 쓴다.
+    /// </summary>
+    public abstract class Hediff_SisterTwoToneLabel : Hediff
+    {
+        protected static readonly Color MarinaBlue = new Color(0.45f, 0.75f, 1f);
+        protected static readonly Color PhantomsailRed = new Color(1f, 0.45f, 0.5f);
+
+        protected abstract Color FirstColor { get; }
+        protected abstract Color SecondColor { get; }
+
+        public override string LabelBase
+        {
+            get
+            {
+                string label = base.LabelBase;
+                if (label == null || label.Length < 2)
+                {
+                    return label;
+                }
+
+                return label.Substring(0, 1).Colorize(FirstColor)
+                    + label.Substring(1, 1).Colorize(SecondColor)
+                    + label.Substring(2);
+            }
+        }
+    }
+
+    /// <summary>스톰마리나의 자매 경쟁 강박: '자' 파랑, '매' 빨강.</summary>
+    public class Hediff_SisterCompetition : Hediff_SisterTwoToneLabel
+    {
+        protected override Color FirstColor => MarinaBlue;
+        protected override Color SecondColor => PhantomsailRed;
+    }
+
+    /// <summary>팬텀세일의 자매 간의 협동: '자' 빨강, '매' 파랑 (깔맞춤 반전).</summary>
+    public class Hediff_SisterComposure : Hediff_SisterTwoToneLabel
+    {
+        protected override Color FirstColor => PhantomsailRed;
+        protected override Color SecondColor => MarinaBlue;
+    }
+
     internal static class MarinaFleetProgressUtility
     {
         public const string StormDefName = "Mech_Marina";
@@ -61,6 +106,7 @@ namespace MaidnoidAdventures
         private const string StormRewardHediffDefName = "MaidnoidAdventures_StormRouteCertification";
         private const string PhantomsailRewardHediffDefName = "MaidnoidAdventures_PhantomsailPrivateerCommission";
         private const string CompetitionHediffDefName = "MaidnoidAdventures_StormSisterCompetition";
+        private const string ComposureHediffDefName = "MaidnoidAdventures_PhantomsailSisterComposure";
         private const string PhantomsailAuxiliaryConnectionHediffDefName =
             "MaidnoidAdventures_PhantomsailAuxiliaryConnection";
         private const string PrimaryConnectionHediffDefName = "ST05connect";
@@ -69,9 +115,11 @@ namespace MaidnoidAdventures
         private static HediffDef stormRewardHediff;
         private static HediffDef phantomsailRewardHediff;
         private static HediffDef competitionHediff;
+        private static HediffDef composureHediff;
         private static HediffDef phantomsailAuxiliaryConnectionHediff;
         private static HediffDef primaryConnectionHediff;
         private static ThingDef phantomsailDef;
+        private static ThingDef stormDef;
 
         public static MarinaFleetProgressionDef ProgressionDef => progressionDef
             ?? (progressionDef = DefDatabase<MarinaFleetProgressionDef>.GetNamedSilentFail(ProgressionDefName));
@@ -84,6 +132,9 @@ namespace MaidnoidAdventures
 
         public static HediffDef CompetitionHediff => competitionHediff
             ?? (competitionHediff = DefDatabase<HediffDef>.GetNamedSilentFail(CompetitionHediffDefName));
+
+        public static HediffDef ComposureHediff => composureHediff
+            ?? (composureHediff = DefDatabase<HediffDef>.GetNamedSilentFail(ComposureHediffDefName));
 
         public static HediffDef PhantomsailAuxiliaryConnectionHediff =>
             phantomsailAuxiliaryConnectionHediff
@@ -163,6 +214,16 @@ namespace MaidnoidAdventures
             }
 
             Hediff current = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+
+            // 저장 파일에 구식 클래스로 남은 인스턴스는 제거하고 다시 만든다
+            // (예: hediffClass가 나중에 커스텀 라벨 클래스로 바뀐 경우).
+            if (current != null && hediffDef.hediffClass != null
+                && current.GetType() != hediffDef.hediffClass)
+            {
+                pawn.health.RemoveHediff(current);
+                current = null;
+            }
+
             if (shouldHave)
             {
                 if (current == null)
@@ -204,16 +265,41 @@ namespace MaidnoidAdventures
             }
         }
 
+        // MA-002 결정(2026-07-20): 보상은 대표 1기가 아니라 함대 전체 효과.
+        // 연결(주 링크/보조 채널)은 대역폭 설정상 대표 기반을 유지한다.
+        public static void ReconcileFleetWideHediff(
+            string pawnDefName,
+            HediffDef hediffDef,
+            bool unlocked,
+            float? minimumSeverity = null)
+        {
+            IEnumerable<Pawn> pawns = PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            foreach (Pawn pawn in pawns)
+            {
+                if (IsPlayerFleetPawn(pawn, pawnDefName))
+                {
+                    EnsureHediff(pawn, hediffDef, unlocked, minimumSeverity);
+                }
+            }
+        }
+
         public static bool HasActivePhantomsailOnMap(Map map)
         {
-            if (map == null)
-            {
-                return false;
-            }
-
             ThingDef def = phantomsailDef
                 ?? (phantomsailDef = DefDatabase<ThingDef>.GetNamedSilentFail(PhantomsailDefName));
-            if (def == null)
+            return HasActiveFleetPawnOnMap(map, def);
+        }
+
+        public static bool HasActiveStormmarinaOnMap(Map map)
+        {
+            ThingDef def = stormDef
+                ?? (stormDef = DefDatabase<ThingDef>.GetNamedSilentFail(StormDefName));
+            return HasActiveFleetPawnOnMap(map, def);
+        }
+
+        private static bool HasActiveFleetPawnOnMap(Map map, ThingDef def)
+        {
+            if (map == null || def == null)
             {
                 return false;
             }
@@ -246,6 +332,21 @@ namespace MaidnoidAdventures
             EnsureHediff(storm, CompetitionHediff, active);
         }
 
+        public static void UpdateComposureHediff(Pawn phantomsail)
+        {
+            if (phantomsail?.def?.defName != PhantomsailDefName)
+            {
+                return;
+            }
+
+            bool active = phantomsail.Spawned
+                && phantomsail.Faction == Faction.OfPlayer
+                && !phantomsail.Dead
+                && !phantomsail.Downed
+                && HasActiveStormmarinaOnMap(phantomsail.Map);
+            EnsureHediff(phantomsail, ComposureHediff, active);
+        }
+
         public static void ReconcileCompetitionHediffs()
         {
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
@@ -253,6 +354,10 @@ namespace MaidnoidAdventures
                 if (pawn?.def?.defName == StormDefName)
                 {
                     UpdateCompetitionHediff(pawn);
+                }
+                else if (pawn?.def?.defName == PhantomsailDefName)
+                {
+                    UpdateComposureHediff(pawn);
                 }
             }
         }
@@ -335,6 +440,7 @@ namespace MaidnoidAdventures
         {
             base.PostSpawnSetup(respawningAfterLoad);
             MarinaFleetProgressUtility.UpdateCompetitionHediff(Pawn);
+            MarinaFleetProgressUtility.UpdateComposureHediff(Pawn);
             MarinaFleetProgressUtility.Progress?.ReconcileRewards();
             MarinaFleetProgressUtility.ReconcileFleetConnections();
             MarinaFleetProgressUtility.ScheduleFleetConnectionReconcile();
@@ -345,14 +451,21 @@ namespace MaidnoidAdventures
             base.CompTick();
             Pawn pawn = Pawn;
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
-            if (pawn?.def?.defName != MarinaFleetProgressUtility.StormDefName
+            if (pawn == null
                 || config == null
                 || !pawn.IsHashIntervalTick(config.competitionCheckIntervalTicks))
             {
                 return;
             }
 
-            MarinaFleetProgressUtility.UpdateCompetitionHediff(pawn);
+            if (pawn.def?.defName == MarinaFleetProgressUtility.StormDefName)
+            {
+                MarinaFleetProgressUtility.UpdateCompetitionHediff(pawn);
+            }
+            else if (pawn.def?.defName == MarinaFleetProgressUtility.PhantomsailDefName)
+            {
+                MarinaFleetProgressUtility.UpdateComposureHediff(pawn);
+            }
         }
 
         public override string CompInspectStringExtra()
@@ -369,9 +482,8 @@ namespace MaidnoidAdventures
             {
                 if (progress.StormRewardUnlocked)
                 {
-                    return MarinaFleetProgressUtility.IsRepresentative(pawn, MarinaFleetProgressUtility.StormDefName)
-                        ? "MaidnoidAdventures_StormProgress_RewardActive".Translate()
-                        : "MaidnoidAdventures_StormProgress_RewardLinkedElsewhere".Translate();
+                    // 함대 전체 보상: 모든 기체가 활성 상태를 표시한다.
+                    return "MaidnoidAdventures_StormProgress_RewardActive".Translate();
                 }
 
                 string questStatus = progress.GravshipQuestCompleted
@@ -387,9 +499,7 @@ namespace MaidnoidAdventures
             {
                 if (progress.PhantomsailRewardUnlocked)
                 {
-                    return MarinaFleetProgressUtility.IsRepresentative(pawn, MarinaFleetProgressUtility.PhantomsailDefName)
-                        ? "MaidnoidAdventures_PhantomsailProgress_RewardActive".Translate()
-                        : "MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere".Translate();
+                    return "MaidnoidAdventures_PhantomsailProgress_RewardActive".Translate();
                 }
 
                 return "MaidnoidAdventures_PhantomsailProgress_Inspect".Translate(
@@ -575,11 +685,11 @@ namespace MaidnoidAdventures
 
         public void ReconcileRewards()
         {
-            MarinaFleetProgressUtility.ReconcileRepresentativeHediff(
+            MarinaFleetProgressUtility.ReconcileFleetWideHediff(
                 MarinaFleetProgressUtility.StormDefName,
                 MarinaFleetProgressUtility.StormRewardHediff,
                 stormRewardUnlocked);
-            MarinaFleetProgressUtility.ReconcileRepresentativeHediff(
+            MarinaFleetProgressUtility.ReconcileFleetWideHediff(
                 MarinaFleetProgressUtility.PhantomsailDefName,
                 MarinaFleetProgressUtility.PhantomsailRewardHediff,
                 phantomsailRewardUnlocked);
@@ -669,24 +779,34 @@ namespace MaidnoidAdventures
             }
 
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
-            Pawn storm = MarinaFleetProgressUtility.FindRepresentative(MarinaFleetProgressUtility.StormDefName);
-            if (config == null
-                || config.stormTuneBonusTicks <= 0
-                || storm?.CurJobDef?.defName != MarinaFleetProgressUtility.StormTuneJobDefName)
+            if (config == null || config.stormTuneBonusTicks <= 0)
             {
                 return;
             }
 
-            Building_GravEngine engine = storm.CurJob.GetTarget(TargetIndex.B).Thing as Building_GravEngine;
+            // 함대 전체 보상: 조율 작업 중인 모든 스톰마리나가 보너스를 낸다.
             int currentTick = Find.TickManager.TicksGame;
-            if (engine == null || engine.Destroyed || engine.cooldownCompleteTick <= currentTick)
+            foreach (Pawn storm in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
-                return;
-            }
+                if (!MarinaFleetProgressUtility.IsPlayerFleetPawn(
+                        storm, MarinaFleetProgressUtility.StormDefName)
+                    || storm.CurJobDef?.defName != MarinaFleetProgressUtility.StormTuneJobDefName)
+                {
+                    continue;
+                }
 
-            engine.cooldownCompleteTick = Math.Max(
-                currentTick,
-                engine.cooldownCompleteTick - config.stormTuneBonusTicks);
+                Building_GravEngine engine =
+                    storm.CurJob.GetTarget(TargetIndex.B).Thing as Building_GravEngine;
+                if (engine == null || engine.Destroyed
+                    || engine.cooldownCompleteTick <= currentTick)
+                {
+                    continue;
+                }
+
+                engine.cooldownCompleteTick = Math.Max(
+                    currentTick,
+                    engine.cooldownCompleteTick - config.stormTuneBonusTicks);
+            }
         }
     }
 }

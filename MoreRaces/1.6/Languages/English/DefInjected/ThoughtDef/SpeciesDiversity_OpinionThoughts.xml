@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SpeciesDiversity_Opinion_Groomed_Tail.stages.0.label>brushed my tail</SpeciesDiversity_Opinion_Groomed_Tail.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Tail.stages.0.description>[PAWN_nameDef] kindly brushed my tail.</SpeciesDiversity_Opinion_Groomed_Tail.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Ear.stages.0.label>touched my ears</SpeciesDiversity_Opinion_Groomed_Ear.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Ear.stages.0.description>[PAWN_nameDef] gently touched my ears.</SpeciesDiversity_Opinion_Groomed_Ear.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Wing.stages.0.label>groomed my wings</SpeciesDiversity_Opinion_Groomed_Wing.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Wing.stages.0.description>[PAWN_nameDef] carefully arranged my wing feathers.</SpeciesDiversity_Opinion_Groomed_Wing.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Scale.stages.0.label>polished my scales</SpeciesDiversity_Opinion_Groomed_Scale.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Scale.stages.0.description>[PAWN_nameDef] carefully wiped my scales.</SpeciesDiversity_Opinion_Groomed_Scale.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Mane.stages.0.label>brushed my mane</SpeciesDiversity_Opinion_Groomed_Mane.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Mane.stages.0.description>[PAWN_nameDef] brushed my mane.</SpeciesDiversity_Opinion_Groomed_Mane.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Surface.stages.0.label>cleaned my surface</SpeciesDiversity_Opinion_Groomed_Surface.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Surface.stages.0.description>[PAWN_nameDef] gently cleaned my surface.</SpeciesDiversity_Opinion_Groomed_Surface.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Mechanical.stages.0.label>maintained my parts</SpeciesDiversity_Opinion_Groomed_Mechanical.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Mechanical.stages.0.description>[PAWN_nameDef] inspected and cleaned my parts.</SpeciesDiversity_Opinion_Groomed_Mechanical.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Web.stages.0.label>tidied my webbing</SpeciesDiversity_Opinion_Groomed_Web.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Web.stages.0.description>[PAWN_nameDef] tidied my webbing.</SpeciesDiversity_Opinion_Groomed_Web.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_Ritual.stages.0.label>performed a purification ritual</SpeciesDiversity_Opinion_Groomed_Ritual.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_Ritual.stages.0.description>[PAWN_nameDef] shared a blessing of light with me.</SpeciesDiversity_Opinion_Groomed_Ritual.stages.0.description>
+  <SpeciesDiversity_Opinion_Groomed_General.stages.0.label>groomed me</SpeciesDiversity_Opinion_Groomed_General.stages.0.label>
+  <SpeciesDiversity_Opinion_Groomed_General.stages.0.description>[PAWN_nameDef] carefully tended to my appearance.</SpeciesDiversity_Opinion_Groomed_General.stages.0.description>
+</LanguageData>

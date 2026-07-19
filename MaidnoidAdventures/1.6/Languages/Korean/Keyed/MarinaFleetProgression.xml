@@ -5,13 +5,11 @@
 
   <MaidnoidAdventures_StormProgress_Inspect>항로 인증: 발진 {0}/{1}, 중력부양선 임무 {2}</MaidnoidAdventures_StormProgress_Inspect>
   <MaidnoidAdventures_StormProgress_RewardActive>함대 항법 인증: 활성화됨</MaidnoidAdventures_StormProgress_RewardActive>
-  <MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>함대 항법 인증: 대표 기체에 연결됨</MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>
   <MaidnoidAdventures_StormProgress_LaunchRecorded>스톰마리나의 중력부양선 발진 기록: {0}/{1}</MaidnoidAdventures_StormProgress_LaunchRecorded>
   <MaidnoidAdventures_StormProgress_QuestRecorded>스톰마리나가 활동하는 동안 중력부양선 임무를 완수했습니다.</MaidnoidAdventures_StormProgress_QuestRecorded>
 
   <MaidnoidAdventures_PhantomsailProgress_Inspect>사략 실적: 적대적 인간형 직접 처치 {0}/{1}</MaidnoidAdventures_PhantomsailProgress_Inspect>
   <MaidnoidAdventures_PhantomsailProgress_RewardActive>사략선장 인가: 활성화됨</MaidnoidAdventures_PhantomsailProgress_RewardActive>
-  <MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>사략선장 인가: 대표 기체에 연결됨</MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>
   <MaidnoidAdventures_PhantomsailProgress_KillMilestone>팬텀세일의 사략 실적: {0}/{1}</MaidnoidAdventures_PhantomsailProgress_KillMilestone>
 
   <MaidnoidAdventures_StormReward_LetterLabel>함대 항법 인증</MaidnoidAdventures_StormReward_LetterLabel>

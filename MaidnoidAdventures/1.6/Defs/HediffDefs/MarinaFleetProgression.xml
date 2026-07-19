@@ -3,7 +3,7 @@
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_StormRouteCertification</defName>
     <label>함대 항법 인증</label>
-    <description>여러 차례의 중력부양선 발진과 항로 임무를 완수해 개척 선단의 항법 인증을 획득했습니다. 중력구동기를 조율할 때 재사용 대기시간을 더 빠르게 줄입니다. 이 인증은 정착지의 대표 스톰마리나 기체 한 대에 연결됩니다.</description>
+    <description>여러 차례의 중력부양선 발진과 항로 임무를 완수해 개척 선단의 항법 인증을 획득했습니다. 중력구동기를 조율할 때 재사용 대기시간을 더 빠르게 줄입니다. 궤도의 본체가 인증을 공유하므로, 정착지의 모든 스톰마리나 기체에 적용됩니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
@@ -11,7 +11,7 @@
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_PhantomsailPrivateerCommission</defName>
     <label>사략선장 인가</label>
-    <description>충분한 전투 실적으로 실버테크의 사략 작전 권한을 인정받았습니다. 스톰마린 포드 호출의 재사용 대기시간이 단축됩니다. 이 인가는 정착지의 대표 팬텀세일 기체 한 대에 연결됩니다.</description>
+    <description>충분한 전투 실적으로 실버테크의 사략 작전 권한을 인정받았습니다. 스톰마린 포드 호출의 재사용 대기시간이 단축됩니다. 궤도의 본체가 인가를 공유하므로, 정착지의 모든 팬텀세일 기체에 적용됩니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
@@ -19,7 +19,24 @@
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_StormSisterCompetition</defName>
     <label>자매 경쟁 강박</label>
-    <description>팬텀세일보다 뛰어난 성과를 내야 한다는 강박이 스톰마리나의 작업 능률을 조금 끌어올립니다.</description>
+    <hediffClass>MaidnoidAdventures.Hediff_SisterCompetition</hediffClass>
+    <description>팬텀세일보다 뛰어난 성과를 내야 한다는 강박이 스톰마리나의 작업 능률을 조금 끌어올립니다.\n\n"그 치녀보다는 잘해야 해!"</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_PhantomsailSisterComposure</defName>
+    <label>자매 간의 협동</label>
+    <hediffClass>MaidnoidAdventures.Hediff_SisterComposure</hediffClass>
+    <description>옆에서 스톰마리나가 아무리 열을 올려도 서두를 필요는 없습니다. 느긋하게 제 몫을 해내는 여유가 팬텀세일의 작업 능률을 조금 끌어올립니다.\n\n"왜 그렇게 열내고 그래, 마리~?"</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <stages>
@@ -34,11 +51,13 @@
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_PhantomsailAuxiliaryConnection</defName>
     <label>연결: ST-05 사략 보조 채널</label>
-    <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 대역폭을 대신 부담하는 주 회선은 스톰마리나가 유지하지만, 팬텀세일은 이 채널을 통해 근접 난전용 사격 해석을 빠르게 되돌려 받습니다.</description>
+    <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 대역폭을 대신 부담하는 주 회선은 스톰마리나가 유지하지만, 팬텀세일은 이 채널을 통해 근접 난전용 사격 해석을 빠르게 되돌려 받습니다.\n\n"나는 이 채널로도 만족해~"</description>
+    <defaultLabelColor>(1, 0.45, 0.5)</defaultLabelColor>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <stages>
       <li>
+        <label>동기화</label>
         <statFactors>
           <RangedCooldownFactor>0.95</RangedCooldownFactor>
         </statFactors>

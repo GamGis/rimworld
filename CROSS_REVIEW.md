@@ -61,6 +61,98 @@ Use this file for proposals that need a second agent's technical review before t
 
 ---
 
+## MR-001 - Monotone-composition mood shows without the species-diversity precept
+
+**Status:** Implemented (2026-07-20; in-game verified same day — mood no longer appears without the precept)
+
+**Goal:** `SpeciesDiversity_Thought_SpeciesUnity` mood stages must appear only when the pawn's ideology actually has the `SpeciesDiversity_Precept_SpeciesUnity` precept.
+
+**Affected mods/files:**
+
+- `MoreRaces/Source/Precept.cs` (`ThoughtWorker_Precept_SpeciesUnity`)
+- Deployed XML lives only in `Mods/MoreRaces/1.6/Defs/Thoughts.xml`, `Precepts.xml` (workspace `Source/MoreRaces` has no `1.6` tree — sync gap noted below)
+
+**Observed behavior or request:** The `단조로운 구성` mood appears even when the ideology has no species-diversity precept (WORK_QUEUE MR-001).
+
+**Proposed change:**
+
+1. Delete the `CurrentStateInternal` override in `ThoughtWorker_Precept_SpeciesUnity` and move the species-count staging logic into `ShouldHaveThought`, keeping the existing colonist/slave/prisoner and `p.Map == null || !p.Spawned` guards. The redundant manual `HasPrecept` lookup can then be dropped because the vanilla base gate covers it.
+2. While touching this method, add the queued `(Map, Ideo)` species-count cache with a short tick-stamp (e.g. 250 ticks) so each evaluation does not rescan `FreeColonistsSpawned` per pawn.
+
+**Evidence supplied by proposer:**
+
+- `MoreRaces/Source/Precept.cs:49-95`: the class overrides BOTH `ShouldHaveThought` (which contains the `HasPrecept` check) and `CurrentStateInternal` (which contains the stage logic but no precept check).
+- Decompiled `RimWorld.ThoughtWorker_Precept` from the game's `Assembly-CSharp.dll` (ilspycmd 10.1.1): vanilla `CurrentStateInternal` is the ONLY caller of `ShouldHaveThought`, and it gates on `ideo.cachedPossibleSituationalThoughts.Contains(def)` (populated from active precepts' `PreceptComp_SituationalThought`) plus an NPC-faction check before calling `ShouldHaveThought`.
+- Because the mod replaces `CurrentStateInternal`, the precept gate and the NPC gate never run, and the mod's own `ShouldHaveThought` is dead code. The thought is therefore evaluated for every pawn with any ideology — exactly the observed symptom.
+- `Precepts.xml` correctly links the thought via `PreceptComp_SituationalThought`, so once the override is removed the vanilla gate works with no XML change.
+
+**Risks / compatibility concerns:**
+
+- Save-safe: situational thoughts are recomputed continuously; no scribed state changes.
+- Colonists in ideologies WITH the precept keep the same stages/values; pawns without it lose the mood, which is the intended fix.
+- Cache must be invalidated by tick-stamp only (no event wiring needed at 250-tick staleness); key must include the ideology because different ideos on one map count different member sets.
+
+**Required verification:**
+
+- Build: MoreRaces (SpeciesDiversity.dll) Release build, 0 errors.
+- XML: no XML change expected; re-validate `Thoughts.xml`/`Precepts.xml` untouched.
+- In-game: (a) ideology without the precept shows no `단조로운 구성`; (b) ideology with the precept still shows correct stage for 1 / 2-3 / 4+ species; (c) mood updates after recruiting a new species within ~250 ticks.
+
+**Reviewer findings:**
+
+- Claim: vanilla `ThoughtWorker_Precept.CurrentStateInternal` performs the precept gate and is the sole caller of `ShouldHaveThought`.
+- Verdict: Confirmed (direct decompilation of the installed game's `Assembly-CSharp.dll`, quoted above; not inferred).
+- Evidence: decompiled body shows `GetFirstPreceptAllowingSituationalThought` NPC gate and `cachedPossibleSituationalThoughts.Contains(def)` check before `ShouldHaveThought(p)`.
+
+**Decision:** Ready to implement (pending Codex counter-review if desired). Separate follow-up: `Source/MoreRaces` lacks the mod's `1.6` XML/About tree — copy the deployed XML back into the source workspace when implementing so source stays the editable origin per AGENTS.md.
+
+---
+
+## CC-001 - CozyAura mascot mask cache
+
+**Status:** Implemented (2026-07-20; in-game verified same day — aura mood displayed normally, +14)
+
+**Goal:** Stop rescanning the colony animal list for every colonist when computing the shared per-map mascot mask.
+
+**Affected mods/files:** `CozyCompanions/Source/CozyMascotRegistry.cs` (`GetMascotMaskOnMap`)
+
+**Evidence supplied by proposer:**
+
+- `GetMascotMaskOnMap` is called from three places in `ThoughtWorker_CozyAura` (state, label, description), each evaluated per colonist.
+- Decompiled `Verse.MapPawns.SpawnedColonyAnimals` (installed game DLL, ilspycmd): the property clears and rebuilds its result list from `SpawnedPawnsInFaction` on EVERY access — no vanilla caching — so each call was O(player-faction pawns).
+
+**Change:** Added a static per-map cache inside `GetMascotMaskOnMap` keyed by `map.uniqueID` with a 250-tick stamp (`now < entry.tick` treated as stale to survive save switches). All three call sites benefit; scan logic and mood behavior (per-mascot stages, stacking) unchanged.
+
+**Risks:** Mask updates (new mascot tamed, mascot downed/dead) can lag up to 250 ticks (~4 in-game seconds) — acceptable for a mood aura. No scribed state; save-safe.
+
+**Required verification:** In-game: aura mood stages unchanged with 1 / several mascots; label and description still list correct names; mood appears/disappears within a few seconds of mascot arrival/death.
+
+---
+
+## QOL-001 - Mapwide psychic harmonizer review against reference mods
+
+**Status:** Implemented (review finding: feature was already implemented and active; in-game verified 2026-07-20 — harmonizer mood applied across the map)
+
+**Goal:** Psychic harmonizer mood applies to all valid pawns on the same map (WORK_QUEUE QOL-001).
+
+**Reviewer findings (2026-07-20):**
+
+- Claim: the harmonizer patch is missing or inactive, since the user observed near-only mood effect.
+- Verdict: Rejected for the current build. The deployed `MapwidePsychicArtifacts.dll` (hash 62B36527..., built 2026-07-19 00:09) is byte-identical to the source-tree DLL and contains all four patch classes. Player.log from the 2026-07-19 evening session shows the mod loaded, no transpiler mismatch warnings (our transpilers log a warning when they fail to find the range check), and no Harmony exceptions. The symptom most likely predates the 2026-07-19 deployment.
+- Reference mod comparison: `OceanicOxen.MapWideRangeHarmonizer` (workshop 3367195720, decompiled) transpiles the same two targets (`HediffComp_PsychicHarmonizer.AffectPawns`, `Thought_PsychicHarmonizer`) by deleting fixed-length IL blocks around the `range` field load. Our implementation replaces only the `range` field read with +infinity and warns on mismatch — same effect, strictly safer. `HyouSol.PsychicEmanatorChanges` (workshop 3718099460) is XML-only comps removal; our `PsychicEmanator_Improvements.xml` already covers it plus `specialDisplayRadius` removal (the queue's separate range-ring UX item is therefore already done).
+- Vanilla targets decompiled from the installed game DLL: both `AffectPawns` and `Thought_PsychicHarmonizer.ShouldDiscard` read `Props.range` via a plain field load, which our transpiler matches.
+
+**Cleanup done under this review (no DLL rebuild needed):**
+
+- `About.xml`: added `steamWorkshopUrl`/`downloadUrl` to the Harmony dependency (fixes the Player.log metadata warning); synced to the deployed copy.
+- Deployed mod's stale `Source` folder was missing `PsychicHarmonizerPatches.cs`/`PsychicEmanatorPatches.cs`; synced all source files from the workspace.
+
+**Required verification:**
+
+- In-game: pawn far across the map (well beyond 38 tiles) from a harmonizer wearer gains and keeps the harmonizer mood; emanator soothe applies map-wide; no range ring on the emanator; no warnings in the log.
+
+---
+
 ## Template - Copy Below For A New Proposal
 
 ## ID - Short title

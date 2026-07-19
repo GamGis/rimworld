@@ -5,13 +5,11 @@
 
   <MaidnoidAdventures_StormProgress_Inspect>route certification: launches {0}/{1}, gravship mission {2}</MaidnoidAdventures_StormProgress_Inspect>
   <MaidnoidAdventures_StormProgress_RewardActive>fleet navigation certification: active</MaidnoidAdventures_StormProgress_RewardActive>
-  <MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>fleet navigation certification: linked to the representative unit</MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>
   <MaidnoidAdventures_StormProgress_LaunchRecorded>Stormmarina gravship launch record: {0}/{1}</MaidnoidAdventures_StormProgress_LaunchRecorded>
   <MaidnoidAdventures_StormProgress_QuestRecorded>A gravship mission was completed while Stormmarina was active in the colony.</MaidnoidAdventures_StormProgress_QuestRecorded>
 
   <MaidnoidAdventures_PhantomsailProgress_Inspect>privateering record: hostile humanlikes personally killed {0}/{1}</MaidnoidAdventures_PhantomsailProgress_Inspect>
   <MaidnoidAdventures_PhantomsailProgress_RewardActive>privateer captain's commission: active</MaidnoidAdventures_PhantomsailProgress_RewardActive>
-  <MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>privateer captain's commission: linked to the representative unit</MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>
   <MaidnoidAdventures_PhantomsailProgress_KillMilestone>Phantomsail privateering record: {0}/{1}</MaidnoidAdventures_PhantomsailProgress_KillMilestone>
 
   <MaidnoidAdventures_StormReward_LetterLabel>Fleet navigation certification</MaidnoidAdventures_StormReward_LetterLabel>

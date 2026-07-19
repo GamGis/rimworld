@@ -20,8 +20,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 
 ## Queue
 
-- MoreRaces: cache the ideology species-diversity calculation; verify the precept is active before applying the mood thought.
-- CozyCompanions: cache the map mascot aura mask so every colonist does not rescan all colony animals.
+- MoreRaces: done 2026-07-20 (MR-001 entry below) - precept gate fixed and species count cached; in-game check pending.
+- CozyCompanions: done 2026-07-20 (CC-001 entry below) - mascot mask cached per map; in-game check pending.
 2026-07-19 - Collaboration: Added WORK_QUEUE.md for Codex/Claude handoff. It separates in-game verification, next implementation, design decisions, and deferred work; MA-001 ST-05 fleet connection test remains the active verification item.
 
 ## 2026-07-19 - Workspace Git setup
@@ -30,3 +30,57 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Removed an accidental commit-less Git repo at C:\Users\pc that pointed at a school account remote (user deleted C:\Users\pc\.git).
 - Commit 040f88a replaced the repo's old partial snapshot with the full current Source tree (11 mods plus shared agent docs) and deleted the previous upload's duplicated nested folders from the repo only; no local files were changed.
 - Added Source/.gitignore covering obj/, bin/, .vs/, *.user. Push verified against origin/main.
+
+## 2026-07-20 - MoreRaces (MR-001 precept gate fix)
+
+- Root cause (decompile-confirmed): ThoughtWorker_Precept_SpeciesUnity overrode CurrentStateInternal, bypassing the vanilla precept gate (ideo.cachedPossibleSituationalThoughts) that is the sole caller of ShouldHaveThought, so the mood applied to every pawn regardless of precept.
+- Fix in MoreRaces/Source/Precept.cs: removed the CurrentStateInternal override, moved the species-count staging into ShouldHaveThought, and added a static (Map.uniqueID, Ideo.id)-keyed species-count cache with a 250-tick stamp (stale-session entries invalidated when now < entry tick). Redundant manual HasPrecept lookup dropped; vanilla base gate now applies.
+- Fixed Precept.csproj HintPaths for 0Harmony/AlienRace to .\Assemblies\; Release build now 0 warnings 0 errors.
+- Deployment: SpeciesDiversity.dll copied to Mods/MoreRaces/1.6/Assemblies with RimWorld closed; SHA256 match verified (BDB874D65D9A7175...).
+- Source sync: copied the deployed 1.6 and About trees into Source/MoreRaces so the source workspace owns the full mod again; all 13 XML files parse valid (no XML content changed).
+- In-game verification pending: (1) no monotone mood without the precept, (2) correct stages with the precept, (3) stage updates within ~250 ticks of recruiting a new species.
+
+## 2026-07-20 - CozyCompanions (CC-001 mascot mask cache)
+
+- CozyMascotRegistry.GetMascotMaskOnMap now caches the per-map mascot mask keyed by map.uniqueID with a 250-tick stamp (stale-session entries invalidated when now < entry tick). Scan logic and mood behavior unchanged; all three ThoughtWorker_CozyAura call sites benefit.
+- Justification (decompile-confirmed): Verse.MapPawns.SpawnedColonyAnimals rebuilds its list on every property access, so the previous code was O(faction pawns) per colonist per evaluation.
+- Build: Release, 0 warnings 0 errors. Deployment: CozyCompanions.dll copied to Mods/CozyCompanions/1.6/Assemblies with RimWorld closed; SHA256 match verified (610080B4770F8518...), source Assemblies output matches deployed.
+- In-game verification pending: aura stages/labels unchanged; mood updates within ~250 ticks of mascot arrival/death.
+- Note: the old queue entries for MoreRaces/CozyAura cache work are now covered by MR-001/CC-001.
+
+## 2026-07-20 - MapwidePsychicArtifacts (QOL-001 review, no code change)
+
+- Review conclusion: the mapwide harmonizer/emanator feature was already implemented, built (2026-07-19 00:09), and deployed; deployed DLL is hash-identical to source and Player.log shows no transpiler warnings or Harmony exceptions. The "near pawns only" symptom most likely predates that deployment. Details and reference-mod comparison (workshop 3367195720, 3718099460) in CROSS_REVIEW.md QOL-001.
+- About.xml: added steamWorkshopUrl/downloadUrl to the brrainz.harmony dependency, fixing the Player.log metadata warning; About.xml re-validated and synced to the deployed mod.
+- Synced the deployed mod's stale Source folder (was missing both patch .cs files). No DLL rebuild; no XML behavior change.
+- In-game verification pending: mapwide harmonizer mood at long distance, mapwide passive emanator, no range ring, clean log.
+
+## 2026-07-20 - In-game verification round (user screenshots)
+
+- MA-001 condition 4 (state persists after save/reload) confirmed: all queue conditions now met, item closed.
+- MR-001 confirmed: monotone-composition mood no longer appears without the precept.
+- QOL-001 confirmed: harmonizer mood ("Wilkinson과 공조된 감정") applied across the map at long distance.
+- CC-001 confirmed: "신비한 친구들!" aura mood displayed normally (+14); cache is internal so unchanged mood display satisfies verification.
+
+## 2026-07-20 - MaidnoidAdventures (MA-003 sister hediff styling + Phantomsail composure)
+
+- User-directed changes in 1.6/Defs/HediffDefs/MarinaFleetProgression.xml: Phantomsail auxiliary connection gains stage label "동기화", red defaultLabelColor (1, 0.45, 0.5), and description line "나는 이 채널로도 만족해~"; StormSisterCompetition label colored per syllable ('자' #73BFFF Marina blue, '매' #FF7380 Phantomsail red, via escaped Unity color tags) with description line "그 치녀보다는 잘해야 해!".
+- New HediffDef MaidnoidAdventures_PhantomsailSisterComposure ("느긋한 자신감"): +5% WorkSpeedGlobal on Phantomsail while an active player Stormmarina is on the same map; description line "왜 그렇게 열내고 그래, 마리~?". English DefInjected updated for all three plus the stage label.
+- MarinaFleetProgression.cs: extracted shared HasActiveFleetPawnOnMap helper, added HasActiveStormmarinaOnMap + UpdateComposureHediff mirroring the competition hediff, wired into ReconcileCompetitionHediffs, PostSpawnSetup, and CompTick (same competitionCheckIntervalTicks cadence).
+- Build: Release 0 warnings 0 errors. XML: 28 files parse valid. Deployment with RimWorld closed: DLL hash 4D666D352AB64061... matches, changed Defs/English XML and source synced to Mods/MaidnoidAdventures.
+- In-game verification pending (WORK_QUEUE MA-003): colored labels render (Unity rich text in health tab), quotes show after a blank line, composure hediff appears/disappears with Stormmarina presence.
+- First in-game check: stage label "(동기화)", red aux label, and composure hediff all displayed; per-syllable label colors did NOT render with 6-digit hex tags (tags consumed, no color). Decompile shows vanilla ColoredText.Colorize always emits 8-digit #RRGGBBAA (ColorUtility.ToHtmlStringRGBA), so labels were switched to #73BFFFFF/#FF7380FF and redeployed (XML-only, no rebuild).
+- Second in-game check: 8-digit XML tags also failed the same way. Static analysis (decompiled DirectXmlToObject, ColoredText.Resolve, HealthCardUtility.DrawHediffRow, Widgets.Label) found no stripping point, so the XML-tag route was abandoned. Final attempt (user-approved, one more try before falling back to single defaultLabelColor per hediff): reverted both labels to plain text and added Hediff_SisterCompetition (hediffClass on the competition def) that colorizes the first two label characters at runtime via the vanilla Colorize API. EnsureHediff now removes-and-recreates an instance whose type no longer matches def.hediffClass so old-save hediffs pick up the new class. Descriptions now wrap the three quotes in double quotation marks (Korean and English), restoring the user's original punctuation.
+- Build: Release 0 warnings 0 errors. Deployed DLL, both XML files, and source synced to Mods/MaidnoidAdventures with RimWorld closed; hashes match. In-game re-test pending; fallback if this fails: single-color labels (competition = Marina blue, composure = Phantomsail red).
+- Third in-game check: runtime Colorize approach CONFIRMED working — '자' blue and '매' red render in the health tab; double-quoted dialogue lines confirmed. XML color tags in def labels are therefore established as non-working in this setup; use runtime Colorize for any future per-character label coloring.
+- Follow-up (user request, same day): Phantomsail's hediff renamed 느긋한 자신감 → 자매 간의 협동 (English: sisterly cooperation) with mirrored colors ('자' Phantomsail red, '매' Marina blue). Refactored the label coloring into abstract Hediff_SisterTwoToneLabel with Hediff_SisterCompetition (blue→red) and Hediff_SisterComposure (red→blue); composure def now sets hediffClass. Existing-save instances swap classes automatically via the EnsureHediff type check. Build 0/0, DLL+XML+source deployed, hashes match.
+- Fourth in-game check: renamed 자매 간의 협동 label renders with mirrored red/blue colors; privateer kill counter incremented on a direct hostile humanlike kill (1/30). MA-003 closed. User is now progressing the long-term conditions (Marina gravship quests, Phantomsail 30 kills) in normal play.
+
+## 2026-07-20 - MaidnoidAdventures (MA-002 fleet-wide rewards)
+
+- User decision: reward hediffs are fleet-wide, not representative-linked (fits the orbital-main-body lore and the future maid-corps-wide buff direction). Connection wiring (ST-05 primary link / auxiliary channel) intentionally stays representative-based for bandwidth reasons.
+- MarinaFleetProgression.cs: added ReconcileFleetWideHediff (applies a reward hediff to every player fleet pawn of a def) and switched ReconcileRewards to it; ReconcileRepresentativeHediff remains for the auxiliary connection. ApplyStormTuneBonus now grants the tune bonus for every Stormmarina performing the tune job instead of only the representative. CompInspectStringExtra always shows RewardActive when unlocked; the RewardLinkedElsewhere branch and its Korean/English Keyed entries were removed.
+- Hediff descriptions updated (Korean base + English DefInjected): both rewards now say the orbital main body shares the certification/commission with every unit in the colony.
+- Buffs for the other unit lines (Sortie/Vivian/Azur subordinates) are intentionally NOT designed yet - to be brainstormed jointly (user + Codex + Claude) per WORK_QUEUE MA-002.
+- Build: Release 0 warnings 0 errors. All XML valid. Deployed DLL + 4 XML + source to Mods/MaidnoidAdventures with RimWorld closed; all hashes match.
+- In-game verification pending: with 2+ Stormmarina or Phantomsail units, all units receive the reward hediff once unlocked; every tuning Stormmarina speeds up the grav engine; all units' inspect strings show "active"; existing saves migrate (old representative-only hediff stays valid, others gain it on the next reconcile).

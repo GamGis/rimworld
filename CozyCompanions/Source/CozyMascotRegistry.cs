@@ -118,9 +118,32 @@ namespace CozyCompanions
             return false;
         }
 
+        private struct MaskCacheEntry
+        {
+            public int tick;
+            public int mask;
+        }
+
+        // 맵별 마스코트 마스크 캐시 — 정착민마다 동물 목록을 재스캔하지 않는다.
+        // SpawnedColonyAnimals는 접근할 때마다 목록을 새로 만들기 때문에 짧은 캐시로 충분한 이득이 있다.
+        private static readonly Dictionary<int, MaskCacheEntry> maskCache
+            = new Dictionary<int, MaskCacheEntry>();
+
+        private const int MaskCacheStaleTicks = 250;
+
         public static int GetMascotMaskOnMap(Map map)
         {
             if (map == null) return 0;
+
+            int now = Find.TickManager.TicksGame;
+            MaskCacheEntry entry;
+            // now < entry.tick은 다른 세이브에서 남은 항목이므로 무효 처리
+            if (maskCache.TryGetValue(map.uniqueID, out entry)
+                && now >= entry.tick && now - entry.tick < MaskCacheStaleTicks)
+            {
+                return entry.mask;
+            }
+
             int mask = 0;
             List<Pawn> colonyAnimals = map.mapPawns.SpawnedColonyAnimals;
             for (int i = 0; i < colonyAnimals.Count; i++)
@@ -133,6 +156,8 @@ namespace CozyCompanions
                     mask |= info.bit;
                 }
             }
+
+            maskCache[map.uniqueID] = new MaskCacheEntry { tick = now, mask = mask };
             return mask;
         }
 

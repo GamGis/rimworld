@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SpeciesDiversity_Groomed_Tail.label>carefully groomed tail</SpeciesDiversity_Groomed_Tail.label>
+  <SpeciesDiversity_Groomed_Tail.description>A companion carefully brushed this pawn's tail fur. Their body feels light and their mood is lifted.</SpeciesDiversity_Groomed_Tail.description>
+  <SpeciesDiversity_Groomed_Ear.label>pleasant ear grooming</SpeciesDiversity_Groomed_Ear.label>
+  <SpeciesDiversity_Groomed_Ear.description>A companion gently touched this pawn's ears. Their mind feels calm, and their senses feel sharper.</SpeciesDiversity_Groomed_Ear.description>
+  <SpeciesDiversity_Groomed_Wing.label>carefully groomed wings</SpeciesDiversity_Groomed_Wing.label>
+  <SpeciesDiversity_Groomed_Wing.description>A companion carefully trimmed and arranged this pawn's wing feathers. Their wings feel lighter.</SpeciesDiversity_Groomed_Wing.description>
+  <SpeciesDiversity_Groomed_Scale.label>polished scales</SpeciesDiversity_Groomed_Scale.label>
+  <SpeciesDiversity_Groomed_Scale.description>A companion wiped this pawn's scales with a soft cloth. They feel glossy and comfortable.</SpeciesDiversity_Groomed_Scale.description>
+  <SpeciesDiversity_Groomed_Mane.label>neatly brushed mane</SpeciesDiversity_Groomed_Mane.label>
+  <SpeciesDiversity_Groomed_Mane.description>A companion brushed this pawn's mane. With the tangles gone, moving feels easier.</SpeciesDiversity_Groomed_Mane.description>
+  <SpeciesDiversity_Groomed_Surface.label>clean surface</SpeciesDiversity_Groomed_Surface.label>
+  <SpeciesDiversity_Groomed_Surface.description>A companion gently cleaned this pawn's surface. Their outer layer feels orderly and healthy.</SpeciesDiversity_Groomed_Surface.description>
+  <SpeciesDiversity_Groomed_Mechanical.label>maintenance completed</SpeciesDiversity_Groomed_Mechanical.label>
+  <SpeciesDiversity_Groomed_Mechanical.description>A companion inspected this pawn's parts and wiped their joints clean. Their movement feels smoother.</SpeciesDiversity_Groomed_Mechanical.description>
+  <SpeciesDiversity_Groomed_Web.label>tidy webbing</SpeciesDiversity_Groomed_Web.label>
+  <SpeciesDiversity_Groomed_Web.description>A companion tidied this pawn's webbing. Their senses feel sharper.</SpeciesDiversity_Groomed_Web.description>
+  <SpeciesDiversity_Groomed_Ritual.label>blessing of light</SpeciesDiversity_Groomed_Ritual.label>
+  <SpeciesDiversity_Groomed_Ritual.description>A companion shared a blessing of light. This pawn's mind feels clear and bright.</SpeciesDiversity_Groomed_Ritual.description>
+  <SpeciesDiversity_Groomed_General.label>well-groomed appearance</SpeciesDiversity_Groomed_General.label>
+  <SpeciesDiversity_Groomed_General.description>A companion carefully tended to this pawn's appearance. They feel fresh and pleased.</SpeciesDiversity_Groomed_General.description>
+</LanguageData>

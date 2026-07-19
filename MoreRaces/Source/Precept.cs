@@ -45,37 +45,33 @@ namespace SpeciesDiversity
 
     // ============================================================
     // 1. 이념에 따른 정착지 다양성 체크 (ThoughtWorker)
+    //    규율 게이트는 바닐라 ThoughtWorker_Precept.CurrentStateInternal이
+    //    수행하므로 여기서는 ShouldHaveThought만 구현한다.
+    //    CurrentStateInternal을 오버라이드하면 규율 검사가 우회된다.
     // ============================================================
     public class ThoughtWorker_Precept_SpeciesUnity : ThoughtWorker_Precept
     {
-        protected override ThoughtState ShouldHaveThought(Pawn p)
+        private struct SpeciesCountCache
         {
-            if (p.Ideo == null || !p.IsColonist || p.IsSlave || p.IsPrisoner)
-                return false;
-
-            PreceptDef precept = DefDatabase<PreceptDef>.GetNamedSilentFail("SpeciesDiversity_Precept_SpeciesUnity");
-            if (precept == null)
-                return false;
-
-            return p.Ideo.HasPrecept(precept);
+            public int tick;
+            public int count;
         }
 
-        protected override ThoughtState CurrentStateInternal(Pawn p)
+        // (Map, Ideo)별 종족 수 캐시 — 폰마다 정착민 전체를 재스캔하지 않는다
+        private static readonly Dictionary<long, SpeciesCountCache> speciesCountCache
+            = new Dictionary<long, SpeciesCountCache>();
+
+        private const int CacheStaleTicks = 250;
+
+        protected override ThoughtState ShouldHaveThought(Pawn p)
         {
+            if (!p.IsColonist || p.IsSlave || p.IsPrisoner)
+                return false;
+
             if (p.Map == null || !p.Spawned)
-                return ThoughtState.Inactive;
+                return false;
 
-            HashSet<string> speciesKeys = new HashSet<string>();
-
-            foreach (Pawn other in p.Map.mapPawns.FreeColonistsSpawned)
-            {
-                if (!other.IsSlave && !other.IsPrisoner && other.Ideo == p.Ideo)
-                {
-                    speciesKeys.Add(IdentifySpecies(other));
-                }
-            }
-
-            int count = speciesKeys.Count;
+            int count = GetSpeciesCount(p.Map, p.Ideo);
             if (count <= 1) return ThoughtState.ActiveAtStage(0);  // 1종: 단조로운 구성
             if (count <= 3) return ThoughtState.ActiveAtStage(1);  // 2~3종: 약간의 다양성
             if (count <= 6) return ThoughtState.ActiveAtStage(2);  // 4~6종: 적당한 다양성
@@ -83,7 +79,32 @@ namespace SpeciesDiversity
             return ThoughtState.ActiveAtStage(4);                  // 11종+: 은하계의 축소판
         }
 
-        private string IdentifySpecies(Pawn pawn)
+        private static int GetSpeciesCount(Map map, Ideo ideo)
+        {
+            long key = ((long)map.uniqueID << 32) | (uint)ideo.id;
+            int now = Find.TickManager.TicksGame;
+
+            // now < entry.tick은 다른 세이브에서 남은 항목이므로 무효 처리
+            if (speciesCountCache.TryGetValue(key, out SpeciesCountCache entry)
+                && now >= entry.tick && now - entry.tick < CacheStaleTicks)
+            {
+                return entry.count;
+            }
+
+            HashSet<string> speciesKeys = new HashSet<string>();
+            foreach (Pawn other in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (!other.IsSlave && !other.IsPrisoner && other.Ideo == ideo)
+                {
+                    speciesKeys.Add(IdentifySpecies(other));
+                }
+            }
+
+            speciesCountCache[key] = new SpeciesCountCache { tick = now, count = speciesKeys.Count };
+            return speciesKeys.Count;
+        }
+
+        private static string IdentifySpecies(Pawn pawn)
         {
             string key = pawn.def.defName;
             if (ModsConfig.BiotechActive && pawn.genes?.Xenotype != null)

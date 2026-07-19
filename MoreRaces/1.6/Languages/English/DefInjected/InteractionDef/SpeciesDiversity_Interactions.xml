@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SpeciesDiversity_Interact_GroomTail.label>brush tail</SpeciesDiversity_Interact_GroomTail.label>
+  <SpeciesDiversity_Interact_GroomTail.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] gently brushed [RECIPIENT_nameDef]'s tail fur.</SpeciesDiversity_Interact_GroomTail.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomTail.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] shared a kind conversation while grooming [RECIPIENT_nameDef]'s tail.</SpeciesDiversity_Interact_GroomTail.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomEar.label>touch ears</SpeciesDiversity_Interact_GroomEar.label>
+  <SpeciesDiversity_Interact_GroomEar.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] gently touched [RECIPIENT_nameDef]'s ears.</SpeciesDiversity_Interact_GroomEar.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomEar.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] carefully stroked [RECIPIENT_nameDef]'s ears while talking softly.</SpeciesDiversity_Interact_GroomEar.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomWing.label>groom wings</SpeciesDiversity_Interact_GroomWing.label>
+  <SpeciesDiversity_Interact_GroomWing.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] carefully arranged [RECIPIENT_nameDef]'s wing feathers.</SpeciesDiversity_Interact_GroomWing.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomWing.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] gently cleaned and straightened [RECIPIENT_nameDef]'s wings.</SpeciesDiversity_Interact_GroomWing.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomScale.label>wipe scales</SpeciesDiversity_Interact_GroomScale.label>
+  <SpeciesDiversity_Interact_GroomScale.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] wiped [RECIPIENT_nameDef]'s scales with a soft cloth.</SpeciesDiversity_Interact_GroomScale.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomScale.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] carefully cleaned between [RECIPIENT_nameDef]'s scales.</SpeciesDiversity_Interact_GroomScale.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomMane.label>brush mane</SpeciesDiversity_Interact_GroomMane.label>
+  <SpeciesDiversity_Interact_GroomMane.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] brushed [RECIPIENT_nameDef]'s mane and untangled the knots.</SpeciesDiversity_Interact_GroomMane.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomMane.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] combed [RECIPIENT_nameDef]'s mane while sharing a quiet conversation.</SpeciesDiversity_Interact_GroomMane.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomSurface.label>clean surface</SpeciesDiversity_Interact_GroomSurface.label>
+  <SpeciesDiversity_Interact_GroomSurface.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] gently wiped [RECIPIENT_nameDef]'s surface while talking.</SpeciesDiversity_Interact_GroomSurface.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomSurface.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] carefully cleaned [RECIPIENT_nameDef]'s surface.</SpeciesDiversity_Interact_GroomSurface.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomMechanical.label>maintain parts</SpeciesDiversity_Interact_GroomMechanical.label>
+  <SpeciesDiversity_Interact_GroomMechanical.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] quietly inspected [RECIPIENT_nameDef]'s joints.</SpeciesDiversity_Interact_GroomMechanical.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomMechanical.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] opened [RECIPIENT_nameDef]'s casing and cleaned their parts.</SpeciesDiversity_Interact_GroomMechanical.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomWeb.label>tidy webbing</SpeciesDiversity_Interact_GroomWeb.label>
+  <SpeciesDiversity_Interact_GroomWeb.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] tidied [RECIPIENT_nameDef]'s webbing.</SpeciesDiversity_Interact_GroomWeb.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomWeb.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] carefully gathered and arranged [RECIPIENT_nameDef]'s stray webbing.</SpeciesDiversity_Interact_GroomWeb.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomRitual.label>purification ritual</SpeciesDiversity_Interact_GroomRitual.label>
+  <SpeciesDiversity_Interact_GroomRitual.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] shared a blessing of light with [RECIPIENT_nameDef].</SpeciesDiversity_Interact_GroomRitual.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomRitual.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] held [RECIPIENT_nameDef]'s hands and performed a quiet purification ritual.</SpeciesDiversity_Interact_GroomRitual.logRulesInitiator.rulesStrings.1>
+  <SpeciesDiversity_Interact_GroomGeneral.label>groom</SpeciesDiversity_Interact_GroomGeneral.label>
+  <SpeciesDiversity_Interact_GroomGeneral.logRulesInitiator.rulesStrings.0>r_logentry->[INITIATOR_nameDef] carefully tended to [RECIPIENT_nameDef]'s appearance.</SpeciesDiversity_Interact_GroomGeneral.logRulesInitiator.rulesStrings.0>
+  <SpeciesDiversity_Interact_GroomGeneral.logRulesInitiator.rulesStrings.1>r_logentry->[INITIATOR_nameDef] brushed [RECIPIENT_nameDef]'s hair while chatting.</SpeciesDiversity_Interact_GroomGeneral.logRulesInitiator.rulesStrings.1>
+</LanguageData>
