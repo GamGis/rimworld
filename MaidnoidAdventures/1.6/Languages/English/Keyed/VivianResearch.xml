@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_VivianResearch_Give>Ask {0} to review a research dossier</MaidnoidAdventures_VivianResearch_Give>
+  <MaidnoidAdventures_VivianResearch_NoDossier>no reachable research dossier</MaidnoidAdventures_VivianResearch_NoDossier>
+  <MaidnoidAdventures_VivianResearch_Complete>the research collaboration network is already complete</MaidnoidAdventures_VivianResearch_Complete>
+  <MaidnoidAdventures_VivianResearch_Unavailable>this mech cannot review research dossiers</MaidnoidAdventures_VivianResearch_Unavailable>
+  <MaidnoidAdventures_VivianResearch_Inspect>Reviewed research dossiers: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
+  <MaidnoidAdventures_VivianResearch_Delivered>{0} delivered a research dossier to {1}. Her research systems are becoming more precise. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
+  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}'s research collaboration network is complete.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+</LanguageData>

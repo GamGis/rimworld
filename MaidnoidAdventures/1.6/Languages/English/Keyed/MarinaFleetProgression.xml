@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FleetProgress_Complete>complete</MaidnoidAdventures_FleetProgress_Complete>
+  <MaidnoidAdventures_FleetProgress_Incomplete>incomplete</MaidnoidAdventures_FleetProgress_Incomplete>
+
+  <MaidnoidAdventures_StormProgress_Inspect>route certification: launches {0}/{1}, gravship mission {2}</MaidnoidAdventures_StormProgress_Inspect>
+  <MaidnoidAdventures_StormProgress_RewardActive>fleet navigation certification: active</MaidnoidAdventures_StormProgress_RewardActive>
+  <MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>fleet navigation certification: linked to the representative unit</MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>
+  <MaidnoidAdventures_StormProgress_LaunchRecorded>Stormmarina gravship launch record: {0}/{1}</MaidnoidAdventures_StormProgress_LaunchRecorded>
+  <MaidnoidAdventures_StormProgress_QuestRecorded>A gravship mission was completed while Stormmarina was active in the colony.</MaidnoidAdventures_StormProgress_QuestRecorded>
+
+  <MaidnoidAdventures_PhantomsailProgress_Inspect>privateering record: hostile humanlikes personally killed {0}/{1}</MaidnoidAdventures_PhantomsailProgress_Inspect>
+  <MaidnoidAdventures_PhantomsailProgress_RewardActive>privateer captain's commission: active</MaidnoidAdventures_PhantomsailProgress_RewardActive>
+  <MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>privateer captain's commission: linked to the representative unit</MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>
+  <MaidnoidAdventures_PhantomsailProgress_KillMilestone>Phantomsail privateering record: {0}/{1}</MaidnoidAdventures_PhantomsailProgress_KillMilestone>
+
+  <MaidnoidAdventures_StormReward_LetterLabel>Fleet navigation certification</MaidnoidAdventures_StormReward_LetterLabel>
+  <MaidnoidAdventures_StormReward_LetterText>{0} has earned the pioneer fleet's navigation certification through three gravship launches and a completed gravship mission.
+
+Additional computation support now lets her reduce grav engine cooldown 50% faster while tuning it.</MaidnoidAdventures_StormReward_LetterText>
+  <MaidnoidAdventures_PhantomsailReward_LetterLabel>Privateer captain's commission</MaidnoidAdventures_PhantomsailReward_LetterLabel>
+  <MaidnoidAdventures_PhantomsailReward_LetterText>{0} has proven her record as a privateer captain by personally killing thirty hostile humanlikes.
+
+SilverTech has expanded her Stormmarine pod authorization. The ability's cooldown is reduced from 4.5 days to 3 days.</MaidnoidAdventures_PhantomsailReward_LetterText>
+  <MaidnoidAdventures_FleetComplete_LetterLabel>Pioneer fleet reformed</MaidnoidAdventures_FleetComplete_LetterLabel>
+  <MaidnoidAdventures_FleetComplete_LetterText>Stormmarina and Phantomsail have each proven their place in the pioneer fleet again.
+
+One calculates the route; the other clears whatever waits along it. They still pretend not to acknowledge each other, but the colony now has the support of a complete pioneer fleet.</MaidnoidAdventures_FleetComplete_LetterText>
+</LanguageData>

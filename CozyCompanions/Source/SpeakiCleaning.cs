@@ -36,29 +36,28 @@ namespace CozyCompanions
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
     public static class Patch_JobTracker_StartJob_CleanerHediff
     {
-        public static void Postfix(Pawn_JobTracker __instance, Job newJob)
+        public static void Postfix(Pawn_JobTracker __instance, Job newJob, Pawn ___pawn)
         {
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-            if (!CleaningMascotUtil.IsCleaningMascot(pawn)) return;
-            if (pawn.Faction == null || !pawn.Faction.IsPlayer) return;
+            if (!CleaningMascotUtil.IsCleaningMascot(___pawn)) return;
+            if (___pawn.Faction == null || !___pawn.Faction.IsPlayer) return;
 
-            string hediffName = CleaningMascotUtil.GetCleaningHediffDefName(pawn);
+            string hediffName = CleaningMascotUtil.GetCleaningHediffDefName(___pawn);
             HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(hediffName);
             if (hediffDef == null) return;
 
             if (newJob?.def == JobDefOf.Clean)
             {
-                if (!pawn.health.hediffSet.HasHediff(hediffDef))
+                if (!___pawn.health.hediffSet.HasHediff(hediffDef))
                 {
-                    pawn.health.AddHediff(hediffDef);
+                    ___pawn.health.AddHediff(hediffDef);
                 }
             }
             else
             {
-                Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+                Hediff hediff = ___pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
                 if (hediff != null)
                 {
-                    pawn.health.RemoveHediff(hediff);
+                    ___pawn.health.RemoveHediff(hediff);
                 }
             }
         }
@@ -70,21 +69,20 @@ namespace CozyCompanions
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.EndCurrentJob))]
     public static class Patch_JobTracker_EndJob_CleanerHediff
     {
-        public static void Postfix(Pawn_JobTracker __instance)
+        public static void Postfix(Pawn_JobTracker __instance, Pawn ___pawn)
         {
-            Pawn pawn = Traverse.Create(__instance).Field("pawn").GetValue<Pawn>();
-            if (!CleaningMascotUtil.IsCleaningMascot(pawn)) return;
+            if (!CleaningMascotUtil.IsCleaningMascot(___pawn)) return;
 
-            string hediffName = CleaningMascotUtil.GetCleaningHediffDefName(pawn);
+            string hediffName = CleaningMascotUtil.GetCleaningHediffDefName(___pawn);
             HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(hediffName);
             if (hediffDef == null) return;
 
             if (__instance.curJob?.def != JobDefOf.Clean)
             {
-                Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+                Hediff hediff = ___pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
                 if (hediff != null)
                 {
-                    pawn.health.RemoveHediff(hediff);
+                    ___pawn.health.RemoveHediff(hediff);
                 }
             }
         }

@@ -16,7 +16,7 @@ namespace MechBaby
 
         public static float CalculateSuccessChance(Pawn overseer)
         {
-            int level = overseer.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 8;
+            int level = overseer.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 8;
             return 0.5f + (level / 20f) * 0.5f;
         }
 
@@ -96,7 +96,7 @@ namespace MechBaby
             Toil work = Toils_General.WaitWith(MechInd, workTicks, true, true, false, MechInd)
                 .WithEffect(EffecterDefOf.MechRepairing, MechInd, null)
                 .PlaySustainerOrSound(SoundDefOf.RepairMech_Touch, 1f);
-            work.activeSkill = (() => SkillDefOf.Intellectual);
+            work.activeSkill = (() => SkillDefOf.Medicine);
             yield return work;
 
             // 5) 결과 적용 (ToilMaker 패턴)
@@ -120,7 +120,7 @@ namespace MechBaby
                 if (success)
                 {
                     // 복부에 자궁 Hediff 부착 (Torso 대신)
-                    BodyPartRecord abdomen = FindAbdomenPart(mech) ?? FindTorsoPart(mech);
+                    BodyPartRecord abdomen = FindGestationSite(mech);
                     if (abdomen == null)
                     {
                         Log.Error($"[MechBaby] {mech.LabelShort}의 부착 부위를 찾을 수 없습니다.");
@@ -179,7 +179,7 @@ namespace MechBaby
             yield return apply;
         }
 
-        private static BodyPartRecord FindTorsoPart(Pawn pawn)
+        public static BodyPartRecord FindTorsoPart(Pawn pawn)
         {
             foreach (BodyPartRecord p in pawn.RaceProps.body.AllParts)
             {
@@ -188,6 +188,14 @@ namespace MechBaby
                 if (p.def.defName == "MechanicalThoraxCanManipulate") return p;
             }
             return pawn.RaceProps.body.corePart;
+        }
+
+        // 자궁 장착/임신 부위: 복부(패치로 추가됨) 우선, 없으면 몸통으로 폴백.
+        // 몸통 폴백은 corePart까지 떨어지므로 어떤 메카 바디(DMS 등 미패치 포함)에서도
+        // 항상 유효한 부위를 반환 → 바디 패치 없이도 자궁/임신이 작동.
+        public static BodyPartRecord FindGestationSite(Pawn pawn)
+        {
+            return FindAbdomenPart(pawn) ?? FindTorsoPart(pawn);
         }
 
         // 복부 부위 찾기 (패치로 추가됨)
@@ -295,7 +303,7 @@ namespace MechBaby
                     // 배란 추적기 리셋 — 재이식 시 즉시 배란 안 하게
                     MapComponent_MechOvulationTracker tracker =
                         mech.Map?.GetComponent<MapComponent_MechOvulationTracker>();
-                    tracker?.ResetMech(mech);
+                    tracker?.ForgetMech(mech);
 
                     // 같은 티어 자궁 아이템 드롭
                     ThingDef wombDef = DefDatabase<ThingDef>.GetNamedSilentFail(wombDefName)
@@ -376,13 +384,8 @@ namespace MechBaby
             Toil work = Toils_General.WaitWith(MechInd, workTicks, true, true, false, MechInd)
                 .WithEffect(EffecterDefOf.MechRepairing, MechInd, null)
                 .PlaySustainerOrSound(SoundDefOf.RepairMech_Touch, 1f);
-            work.activeSkill = (() => SkillDefOf.Intellectual);
+            work.activeSkill = (() => SkillDefOf.Medicine);
             // 작업 중 메카가 잡 받으면 또 정지
-            work.tickAction = delegate
-            {
-                Pawn m = (Pawn)job.GetTarget(MechInd).Thing;
-                if (m.CurJob != null) m.jobs.StopAll();
-            };
             yield return work;
 
             Toil apply = ToilMaker.MakeToil("InjectSpermApply");
@@ -439,6 +442,120 @@ namespace MechBaby
                 }
 
                 // 메카 잡 해제 — 자동으로 새 작업/충전으로 복귀
+                mech.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                mech.jobs.CheckForJobOverride();
+            };
+            apply.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return apply;
+        }
+    }
+    // ============================================================
+    //  바닐라 배아 이식 JobDriver
+    //  TargetA = HumanEmbryo, TargetB = 메카
+    // ============================================================
+    public class JobDriver_ImplantEmbryo : JobDriver
+    {
+        private const TargetIndex EmbryoInd = TargetIndex.A;
+        private const TargetIndex MechInd = TargetIndex.B;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            if (!pawn.Reserve(job.GetTarget(EmbryoInd), job, 1, 1, null, errorOnFailed))
+                return false;
+            if (!pawn.Reserve(job.GetTarget(MechInd), job, 1, 1, null, errorOnFailed))
+                return false;
+            return true;
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDestroyedNullOrForbidden(EmbryoInd);
+            this.FailOnDestroyedNullOrForbidden(MechInd);
+            this.FailOnDespawnedNullOrForbidden(MechInd);
+            this.FailOn(() =>
+            {
+                if (!(job.GetTarget(MechInd).Thing is Pawn mech)) return true;
+                if (mech.Dead) return true;
+                if (!MechBabyValidator.HasWomb(mech)) return true;
+                if (MechBabyValidator.IsPregnant(mech)) return true;
+                return false;
+            });
+
+            yield return Toils_Goto.GotoThing(EmbryoInd, PathEndMode.ClosestTouch)
+                .FailOnForbidden(EmbryoInd);
+
+            yield return Toils_Haul.StartCarryThing(EmbryoInd,
+                subtractNumTakenFromJobCount: true, reserve: false);
+
+            yield return Toils_Goto.GotoThing(MechInd, PathEndMode.Touch);
+
+            Toil stopMech = ToilMaker.MakeToil("StopMechForEmbryo");
+            stopMech.initAction = delegate
+            {
+                Pawn m = (Pawn)job.GetTarget(MechInd).Thing;
+                m.jobs.StopAll();
+            };
+            stopMech.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return stopMech;
+
+            int workTicks = MechBabyJobUtility.CalculateWorkTicks(pawn);
+            Toil work = Toils_General.WaitWith(MechInd, workTicks, true, true, false, MechInd)
+                .WithEffect(EffecterDefOf.MechRepairing, MechInd, null)
+                .PlaySustainerOrSound(SoundDefOf.RepairMech_Touch, 1f);
+            work.activeSkill = (() => SkillDefOf.Medicine);
+            yield return work;
+
+            Toil apply = ToilMaker.MakeToil("ImplantEmbryoApply");
+            apply.initAction = delegate
+            {
+                Pawn worker = apply.actor;
+                Pawn mech = job.GetTarget(MechInd).Pawn;
+                Thing carried = worker.carryTracker.CarriedThing;
+                HumanEmbryo embryo = carried as HumanEmbryo;
+
+                if (mech == null || embryo == null)
+                {
+                    worker.jobs.EndCurrentJob(JobCondition.Errored);
+                    return;
+                }
+
+                if (embryo.Mother == null || embryo.Father == null)
+                {
+                    Messages.Message("MechBaby_InvalidEmbryo".Translate(), mech, MessageTypeDefOf.RejectInput);
+                    worker.carryTracker.TryDropCarriedThing(worker.Position, ThingPlaceMode.Near, out _);
+                    worker.jobs.EndCurrentJob(JobCondition.Incompletable);
+                    return;
+                }
+
+                float chance = MechBabyJobUtility.CalculateSuccessChance(worker);
+                bool success = Rand.Chance(chance);
+
+                if (success)
+                {
+                    BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(mech);
+                    Hediff_MechGestation hediff = (Hediff_MechGestation)HediffMaker.MakeHediff(
+                        MechBabyDefOf.MechBaby_Gestation, mech, abdomen);
+                    hediff.SetParentsFromEmbryo(embryo);
+                    hediff.SetWombTier(MechBabyJobUtility.GetWombTierExtension(mech));
+                    mech.health.AddHediff(hediff);
+
+                    if (carried.stackCount > 1) carried.SplitOff(1).Destroy();
+                    else
+                    {
+                        worker.carryTracker.innerContainer.Remove(carried);
+                        carried.Destroy();
+                    }
+
+                    worker.skills?.Learn(SkillDefOf.Intellectual, 200f);
+                    Messages.Message("MechBaby_EmbryoImplanted".Translate(mech.LabelShort), mech, MessageTypeDefOf.PositiveEvent);
+                }
+                else
+                {
+                    worker.carryTracker.TryDropCarriedThing(worker.Position, ThingPlaceMode.Near, out _);
+                    worker.skills?.Learn(SkillDefOf.Intellectual, 50f);
+                    Messages.Message("MechBaby_EmbryoImplantFailed".Translate(mech.LabelShort), mech, MessageTypeDefOf.NeutralEvent);
+                }
+
                 mech.jobs.EndCurrentJob(JobCondition.InterruptForced);
                 mech.jobs.CheckForJobOverride();
             };

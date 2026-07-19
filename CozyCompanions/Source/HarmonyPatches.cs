@@ -216,6 +216,9 @@ namespace CozyCompanions
             // 우리 Incident에서 호출할 때는 허용
             if (MascotSpawnGuard.AllowMascotSpawn) return true;
 
+            // 개발자 모드에서는 스폰 허용 (dev 도구 사용)
+            if (Prefs.DevMode) return true;
+
             // 마스코트가 아니면 통과
             if (request.KindDef == null || !CozyMascotRegistry.IsMascot(request.KindDef))
                 return true;

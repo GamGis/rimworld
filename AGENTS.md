@@ -1,0 +1,56 @@
+# RimWorld Mod Workspace Guide
+
+This directory is the shared source workspace for Codex and Claude Code. Read this file before inspecting, editing, building, or reviewing any mod.
+
+## Source Of Truth
+
+- `Source/<ModName>/` is the editable source tree.
+- `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\<ModName>/` is the local play-test copy. Treat it as a deployment target, not the place to invent edits.
+- `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Data/` and `RimWorldWin64_Data/Managed/Assembly-CSharp.dll` are read-only references.
+- `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100/` contains third-party workshop mods. It is read-only reference material. Never alter it.
+- Before copying a built DLL into a playable mod folder, confirm RimWorld is closed.
+
+## Collaboration Protocol
+
+1. Read the relevant code, XML, About metadata, and existing work before proposing or editing a change.
+2. Check `CHANGES.log` first. Append a factual entry after meaningful work; do not rewrite history.
+3. Preserve existing user changes. Never use destructive Git commands or overwrite unrelated files.
+4. Use small, scoped edits. Prefer an existing helper, component, or Def pattern over a parallel implementation.
+5. Treat unverified claims from any AI as hypotheses. Confirm them against source, XML, game logs, or the relevant DLL before acting.
+6. When handing work between agents, record: changed files, build result, deployment status, in-game checks performed, and remaining uncertainty.
+
+## RimWorld Modding Rules
+
+- Keep gameplay state save-safe: use `Scribe_*` for persistent fields and supply sensible defaults for old saves.
+- Harmony patches must fail safely when an optional type, method, field, Def, DLC, or companion mod is absent. Guard reflection targets and leave unrelated gameplay running.
+- Keep one owner for shared state. Do not create competing tick loops or multiple patches that fight over the same hediff, relation, job, or connection.
+- Prefer event-driven updates, hash intervals, or bounded periodic reconciliation over per-tick global pawn scans. Cache map-wide calculations when every pawn on a map would receive the same result.
+- Do not use reward hacking: rewards must be tied to clear gameplay progress, have a narrow scope, and fit the source character or mod's established balance.
+- Verify external package IDs from the source mod's `About.xml`; do not infer them from folder names or display names.
+- Keep source and deployed DLL synchronized. After a C# change, build the affected project and replace only that mod's matching DLL/source files.
+
+## XML, Localization, And Metadata
+
+- Parse changed XML after editing. Confirm `defName`, `Class`, `MayRequire`, and referenced Def names against actual source data.
+- This workspace uses Korean as the default Def text unless a mod already establishes a different convention. Keep English in `Languages/English` and avoid misleading English-only base text.
+- Move user-visible C# strings to Keyed translations when practical. Do not leave new Korean literals embedded in shared logic.
+- Korean particle syntax must use `(이)가`, `(은)는`, `(을)를`, `(과)와` where RimWorld grammar resolution is intended.
+- Keep `About.xml` dependencies, load order, workshop description, and actual DLC/mod requirements aligned.
+
+## Verification Standard
+
+For a code change, report at least:
+
+1. Build result for the affected mod.
+2. XML validation result for changed XML.
+3. Deployment status and matching DLL hash when a playable copy was updated.
+4. A short, concrete in-game test checklist.
+
+For a review, lead with real bugs or risks, cite the exact file and line where possible, and distinguish confirmed facts from inference.
+
+## Current Workspace Notes
+
+- MechLovers, MechBaby, CozyCompanions, and MaidnoidAdventures have active cross-mod work. Check their current `Source` and `CHANGES.log` entry before editing.
+- MaidnoidAdventures uses optional Silversol mods. Character-specific integrations must remain soft dependencies and preserve the original workshop mods unchanged.
+- MoreRaces and CozyAura cache work are queued. Do not start them incidentally while changing another mod.
+- Silversol maidnoid workshop folders (read-only reference, `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>`): 3565656194 maidnoid base `silversol.consti`, 3666728559 Stormmarina `silversol.marina`, 3630900013 Steelvivian `silversol.steelvivian`, 3578749821 SortieLion `silversol.sortie`, 3582470804 Azurtrail `silversol.Azur`.

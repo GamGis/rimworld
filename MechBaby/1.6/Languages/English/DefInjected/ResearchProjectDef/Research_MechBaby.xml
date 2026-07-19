@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <MechBaby_ArtificialWombResearch.label>artificial womb</MechBaby_ArtificialWombResearch.label>
-  <MechBaby_ArtificialWombResearch.description>Crafting techniques for an artificial womb that can be implanted into a mechanoid's body. The implanted womb can carry human embryos, allowing a mechanoid to conceive a human child.</MechBaby_ArtificialWombResearch.description>
-
-  <MechBaby_BionicWombResearch.label>bionic artificial womb</MechBaby_BionicWombResearch.label>
-  <MechBaby_BionicWombResearch.description>An advanced artificial womb fusing mechanite technology with bioengineering. Provides faster gestation cycles, healthier newborns, and occasionally produces mechanite-enhanced children.</MechBaby_BionicWombResearch.description>
-</LanguageData>

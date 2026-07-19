@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
++  <MaidnoidAdventures_VivianResearch_Give>{0}(&#xC774;)&#xAC00; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xAC80;&#xD1A0;&#xD558;&#xAC8C; &#xD558;&#xAE30;</MaidnoidAdventures_VivianResearch_Give>
+  <MaidnoidAdventures_VivianResearch_NoDossier>&#xC804;&#xB2EC; &#xAC00;&#xB2A5;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC774; &#xC5C6;&#xC74C;</MaidnoidAdventures_VivianResearch_NoDossier>
+  <MaidnoidAdventures_VivianResearch_Complete>&#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;&#xC774; &#xC774;&#xBBF8; &#xC644;&#xC131;&#xB428;</MaidnoidAdventures_VivianResearch_Complete>
+  <MaidnoidAdventures_VivianResearch_Unavailable>&#xC774; &#xBA54;&#xCE74;&#xB178;&#xC774;&#xB4DC;&#xB294; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xAC80;&#xD1A0;&#xD560; &#xC218; &#xC5C6;&#xC74C;</MaidnoidAdventures_VivianResearch_Unavailable>
+  <MaidnoidAdventures_VivianResearch_Inspect>&#xAC80;&#xD1A0;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
+  <MaidnoidAdventures_VivianResearch_Delivered>{0}(&#xC774;)&#xAC00; {1}&#xC5D0;&#xAC8C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xC804;&#xB2EC;&#xD588;&#xC2B5;&#xB2C8;&#xB2E4;. &#xC5F0;&#xAD6C; &#xCCB4;&#xACC4;&#xAC00; &#xC815;&#xAD50;&#xD574;&#xC9D1;&#xB2C8;&#xB2E4;. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
+  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}&#xC758; &#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;&#xC774; &#xC644;&#xC131;&#xB418;&#xC5C8;&#xC2B5;&#xB2C8;&#xB2E4;.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+</LanguageData>

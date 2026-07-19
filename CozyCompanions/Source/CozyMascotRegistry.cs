@@ -69,6 +69,12 @@ namespace CozyCompanions
                 "Cozy_Arrival_Label_Butter",   "Cozy_Arrival_Msg_Butter"),
             new MascotInfo("Ggugga",   1 << 10, "Cozy_Name_Ggugga",  2026, 1,
                 "Cozy_Arrival_Label_Ggugga",   "Cozy_Arrival_Msg_Ggugga"),
+            new MascotInfo("Bangboo",  1 << 11, "Cozy_Name_Bangboo", 2024, 7,
+                "Cozy_Arrival_Label_Bangboo",  "Cozy_Arrival_Msg_Bangboo"),
+            new MascotInfo("Phoebechubby", 1 << 12, "Cozy_Name_Phoebechubby", 2024, 5,
+                "Cozy_Arrival_Label_Phoebechubby", "Cozy_Arrival_Msg_Phoebechubby"),
+            new MascotInfo("Nonno", 1 << 13, "Cozy_Name_Nonno", 2024, 5,
+                "Cozy_Arrival_Label_Nonno", "Cozy_Arrival_Msg_Nonno"),
         };
 
         private static readonly Dictionary<string, MascotInfo> byDefName
@@ -100,10 +106,12 @@ namespace CozyCompanions
         public static bool MascotExistsOnMap(Map map, string raceDefName)
         {
             if (map == null) return false;
-            List<Pawn> colonyAnimals = map.mapPawns.SpawnedColonyAnimals;
-            for (int i = 0; i < colonyAnimals.Count; i++)
+            // Incident arrivals are wild until tamed, so SpawnedColonyAnimals
+            // would miss them and allow the same mascot to arrive repeatedly.
+            IReadOnlyList<Pawn> spawnedPawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < spawnedPawns.Count; i++)
             {
-                Pawn animal = colonyAnimals[i];
+                Pawn animal = spawnedPawns[i];
                 if (animal != null && !animal.Dead && animal.def.defName == raceDefName)
                     return true;
             }

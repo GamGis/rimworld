@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_VivianResearchCollaboration</defName>
+    <label>&#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;</label>
+    <description>&#xC815;&#xCC29;&#xBBFC;&#xB4E4;&#xC774; &#xC791;&#xC131;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xBC14;&#xD0D5;&#xC73C;&#xB85C; &#xBE44;&#xBE44;&#xC548;&#xC774; &#xC5F0;&#xAD6C; &#xCCB4;&#xACC4;&#xB97C; &#xB2E4;&#xB4EC;&#xACE0; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;. &#xC774; &#xD6A8;&#xACFC;&#xB294; &#xBE44;&#xBE44;&#xC548; &#xAC1C;&#xCCB4;&#xBCC4;&#xB85C; &#xAE30;&#xB85D;&#xB418;&#xBA70;, &#xCD5C;&#xB300; &#xC5F4; &#xAD8C;&#xAE4C;&#xC9C0; &#xB204;&#xC801;&#xB429;&#xB2C8;&#xB2E4;.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><ResearchSpeed>1.03</ResearchSpeed></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><ResearchSpeed>1.06</ResearchSpeed></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><ResearchSpeed>1.09</ResearchSpeed></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><ResearchSpeed>1.12</ResearchSpeed></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><ResearchSpeed>1.15</ResearchSpeed></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><ResearchSpeed>1.18</ResearchSpeed></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><ResearchSpeed>1.21</ResearchSpeed></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><ResearchSpeed>1.24</ResearchSpeed></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><ResearchSpeed>1.27</ResearchSpeed></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><ResearchSpeed>1.30</ResearchSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+</Defs>

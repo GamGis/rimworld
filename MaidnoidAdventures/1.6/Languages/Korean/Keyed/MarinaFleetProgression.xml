@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FleetProgress_Complete>완료</MaidnoidAdventures_FleetProgress_Complete>
+  <MaidnoidAdventures_FleetProgress_Incomplete>미완료</MaidnoidAdventures_FleetProgress_Incomplete>
+
+  <MaidnoidAdventures_StormProgress_Inspect>항로 인증: 발진 {0}/{1}, 중력부양선 임무 {2}</MaidnoidAdventures_StormProgress_Inspect>
+  <MaidnoidAdventures_StormProgress_RewardActive>함대 항법 인증: 활성화됨</MaidnoidAdventures_StormProgress_RewardActive>
+  <MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>함대 항법 인증: 대표 기체에 연결됨</MaidnoidAdventures_StormProgress_RewardLinkedElsewhere>
+  <MaidnoidAdventures_StormProgress_LaunchRecorded>스톰마리나의 중력부양선 발진 기록: {0}/{1}</MaidnoidAdventures_StormProgress_LaunchRecorded>
+  <MaidnoidAdventures_StormProgress_QuestRecorded>스톰마리나가 활동하는 동안 중력부양선 임무를 완수했습니다.</MaidnoidAdventures_StormProgress_QuestRecorded>
+
+  <MaidnoidAdventures_PhantomsailProgress_Inspect>사략 실적: 적대적 인간형 직접 처치 {0}/{1}</MaidnoidAdventures_PhantomsailProgress_Inspect>
+  <MaidnoidAdventures_PhantomsailProgress_RewardActive>사략선장 인가: 활성화됨</MaidnoidAdventures_PhantomsailProgress_RewardActive>
+  <MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>사략선장 인가: 대표 기체에 연결됨</MaidnoidAdventures_PhantomsailProgress_RewardLinkedElsewhere>
+  <MaidnoidAdventures_PhantomsailProgress_KillMilestone>팬텀세일의 사략 실적: {0}/{1}</MaidnoidAdventures_PhantomsailProgress_KillMilestone>
+
+  <MaidnoidAdventures_StormReward_LetterLabel>함대 항법 인증</MaidnoidAdventures_StormReward_LetterLabel>
+  <MaidnoidAdventures_StormReward_LetterText>{0}(은)는 세 차례의 중력부양선 발진과 항로 임무를 통해 개척 함대의 항법 인증을 획득했습니다.
+
+중력구동기를 조율할 때 추가 연산 지원을 받아, 기존보다 재사용 대기시간을 50% 더 빠르게 줄입니다.</MaidnoidAdventures_StormReward_LetterText>
+  <MaidnoidAdventures_PhantomsailReward_LetterLabel>사략선장 인가</MaidnoidAdventures_PhantomsailReward_LetterLabel>
+  <MaidnoidAdventures_PhantomsailReward_LetterText>{0}(은)는 서른 명의 적대적 인간형을 직접 처치해 사략선장으로서의 실적을 증명했습니다.
+
+실버테크가 스톰마린 포드 호출 권한을 확대했습니다. 포드 호출의 재사용 대기시간이 4.5일에서 3일로 단축됩니다.</MaidnoidAdventures_PhantomsailReward_LetterText>
+  <MaidnoidAdventures_FleetComplete_LetterLabel>재결성된 개척 함대</MaidnoidAdventures_FleetComplete_LetterLabel>
+  <MaidnoidAdventures_FleetComplete_LetterText>스톰마리나와 팬텀세일이 각자의 방식으로 개척 함대의 자격을 다시 증명했습니다.
+
+한쪽은 항로를 계산하고, 다른 한쪽은 그 항로에서 마주칠 위험을 치워냅니다. 둘은 여전히 서로를 인정하지 않는 척하지만, 정착지는 이제 완전한 개척 함대의 지원을 받을 수 있습니다.</MaidnoidAdventures_FleetComplete_LetterText>
+</LanguageData>

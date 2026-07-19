@@ -8,6 +8,8 @@ namespace MechBaby
     public class Hediff_ReadyToBirth : HediffWithComps
     {
         public Pawn father;
+        public Pawn mother;
+        public GeneSet embryoGeneSet;
         public XenotypeDef xenotype;
         public string xenotypeName;
         public XenotypeIconDef iconDef;
@@ -18,6 +20,8 @@ namespace MechBaby
         {
             base.ExposeData();
             Scribe_References.Look(ref father, "father");
+            Scribe_References.Look(ref mother, "mother");
+            Scribe_Deep.Look(ref embryoGeneSet, "embryoGeneSet");
             Scribe_Defs.Look(ref xenotype, "xenotype");
             Scribe_Values.Look(ref xenotypeName, "xenotypeName");
             Scribe_Defs.Look(ref iconDef, "iconDef");
@@ -29,6 +33,8 @@ namespace MechBaby
         {
             if (src == null) return;
             father = src.father;
+            mother = src.mother;
+            embryoGeneSet = src.embryoGeneSet;
             xenotype = src.xenotype;
             xenotypeName = src.xenotypeName;
             iconDef = src.iconDef;
@@ -38,15 +44,7 @@ namespace MechBaby
         // 현재 wombTier로 익스텐션 재조회
         public WombTierExtension GetWombTierExtension()
         {
-            string defName;
-            switch (wombTier)
-            {
-                case 2: defName = "MechBaby_BionicWombItem"; break;
-                case 3: defName = "MechBaby_ArchotechWombItem"; break;
-                default: defName = "MechBaby_ArtificialWombItem"; break;
-            }
-            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            return td?.GetModExtension<WombTierExtension>();
+            return Hediff_MechGestation.ResolveWombTierExtension(wombTier);
         }
     }
 }

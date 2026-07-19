@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_StormRouteCertification.label>fleet navigation certification</MaidnoidAdventures_StormRouteCertification.label>
+  <MaidnoidAdventures_StormRouteCertification.description>After completing several gravship launches and a route mission, this unit has earned the pioneer fleet's navigation certification. She reduces grav engine cooldown faster while tuning it. The certification is linked to one representative Stormmarina unit in the colony.</MaidnoidAdventures_StormRouteCertification.description>
+  <MaidnoidAdventures_PhantomsailPrivateerCommission.label>privateer captain's commission</MaidnoidAdventures_PhantomsailPrivateerCommission.label>
+  <MaidnoidAdventures_PhantomsailPrivateerCommission.description>Her combat record has earned SilverTech privateering authority. The cooldown of Call Stormmarine Pod is reduced. The commission is linked to one representative Phantomsail unit in the colony.</MaidnoidAdventures_PhantomsailPrivateerCommission.description>
+  <MaidnoidAdventures_StormSisterCompetition.label>sisterly competitive fixation</MaidnoidAdventures_StormSisterCompetition.label>
+  <MaidnoidAdventures_StormSisterCompetition.description>Stormmarina's fixation on outperforming Phantomsail slightly improves her work efficiency.</MaidnoidAdventures_StormSisterCompetition.description>
+  <MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>connection: ST-05 privateer auxiliary channel</MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>
+  <MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>ST-05's orbital main body has opened an auxiliary channel derived from ST-04 Phantomsail's combat data. Stormmarina retains the primary link that covers bandwidth, while Phantomsail receives faster close-quarters firing solutions through this channel.</MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>
+</LanguageData>

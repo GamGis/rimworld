@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The emanator becomes a passive archotech artifact: no power draw, breakdown,
+    flick switch, or pulsing mote. The C# range patch handles its map-wide effect.
+  -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/ThingDef[defName="PsychicEmanator"]/comps</xpath>
+  </Operation>
+
+  <!-- The vanilla 15-cell ring no longer represents the actual effect. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>/Defs/ThingDef[defName="PsychicEmanator"]/specialDisplayRadius</xpath>
+  </Operation>
+</Patch>

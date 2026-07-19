@@ -109,24 +109,23 @@ namespace CozyCompanions
                 }
                 if (existsOnAnyMap) continue;
 
-                // 3. 맵 외부 (캐러밴, 수송포드, 월드 이벤트 등)에 플레이어 소유로 존재하면 제외
-                //    Find.WorldPawns.AllPawnsAlive: 1.6 안정 API, 가장 넓은 범위
-                bool ownedOffMap = false;
+                // 3. 맵 외부(캐러밴, 월드, 탈출 등)에 존재하면 제외 (팩션 무관)
+                //    탈출한 마스코트도 WorldPawns에 남아있으므로 중복 스폰 방지
+                bool existsOffMap = false;
                 if (Find.WorldPawns != null)
                 {
                     List<Pawn> worldPawns = Find.WorldPawns.AllPawnsAlive;
                     for (int k = 0; k < worldPawns.Count; k++)
                     {
                         Pawn p = worldPawns[k];
-                        if (p.def != null && p.def.defName == info.defName
-                            && p.Faction != null && p.Faction.IsPlayer)
+                        if (p.def != null && p.def.defName == info.defName)
                         {
-                            ownedOffMap = true;
+                            existsOffMap = true;
                             break;
                         }
                     }
                 }
-                if (ownedOffMap) continue;
+                if (existsOffMap) continue;
 
                 result.Add(info);
             }

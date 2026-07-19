@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <MechBaby_Childhood_MechaniteEnhanced.title>mechanite-enhanced child</MechBaby_Childhood_MechaniteEnhanced.title>
-  <MechBaby_Childhood_MechaniteEnhanced.titleShort>mech-enhanced</MechBaby_Childhood_MechaniteEnhanced.titleShort>
-  <MechBaby_Childhood_MechaniteEnhanced.baseDesc>[PAWN_nameDef] was born from a mechanoid's artificial womb. Genetically human, but traces of being connected to [PAWN_possessive] mother's mechanite system during fetal development remain in [PAWN_possessive] blood vessels. [PAWN_pronoun] picked up any learning with instinctive ease, and sometimes everything looks like streams of data.</MechBaby_Childhood_MechaniteEnhanced.baseDesc>
-</LanguageData>

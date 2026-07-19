@@ -1,0 +1,324 @@
+using System.Collections.Generic;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace MaidnoidAdventures
+{
+    [StaticConstructorOnStartup]
+    public static class VivianResearchCompInjector
+    {
+        private const string VivianDefName = "Mech_Steelvivian";
+
+        static VivianResearchCompInjector()
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(VivianDefName);
+            if (def?.race == null || !def.race.IsMechanoid)
+            {
+                return;
+            }
+
+            if (def.comps == null)
+            {
+                def.comps = new List<CompProperties>();
+            }
+
+            for (int i = 0; i < def.comps.Count; i++)
+            {
+                if (def.comps[i] is CompProperties_VivianResearchProgress)
+                {
+                    return;
+                }
+            }
+
+            def.comps.Add(new CompProperties_VivianResearchProgress());
+        }
+    }
+
+    public class CompProperties_VivianResearchProgress : CompProperties
+    {
+        public CompProperties_VivianResearchProgress()
+        {
+            compClass = typeof(Comp_VivianResearchProgress);
+        }
+    }
+
+    public class Comp_VivianResearchProgress : ThingComp
+    {
+        public const int MaxSubmittedDossiers = 10;
+
+        private int submittedDossiers;
+
+        public int SubmittedDossiers => submittedDossiers;
+        public bool FullyCollaborating => submittedDossiers >= MaxSubmittedDossiers;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            EnsureCollaborationHediff();
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref submittedDossiers, "submittedResearchDossiers", 0);
+            if (submittedDossiers < 0)
+            {
+                submittedDossiers = 0;
+            }
+            else if (submittedDossiers > MaxSubmittedDossiers)
+            {
+                submittedDossiers = MaxSubmittedDossiers;
+            }
+        }
+
+        public bool TrySubmitDossier()
+        {
+            if (FullyCollaborating)
+            {
+                return false;
+            }
+
+            submittedDossiers++;
+            EnsureCollaborationHediff();
+            if (FullyCollaborating)
+            {
+                MaidCorpsProtocolUtility.Progress?.UnlockVivianProtocol();
+            }
+            return true;
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            return submittedDossiers > 0
+                ? "MaidnoidAdventures_VivianResearch_Inspect".Translate(submittedDossiers, MaxSubmittedDossiers)
+                : null;
+        }
+
+        private void EnsureCollaborationHediff()
+        {
+            Pawn pawn = parent as Pawn;
+            HediffDef hediffDef = VivianResearchUtility.CollaborationHediff;
+            if (pawn?.health?.hediffSet == null || hediffDef == null)
+            {
+                return;
+            }
+
+            Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(hediffDef);
+            if (submittedDossiers <= 0)
+            {
+                if (hediff != null)
+                {
+                    pawn.health.RemoveHediff(hediff);
+                }
+                return;
+            }
+
+            if (hediff == null)
+            {
+                hediff = HediffMaker.MakeHediff(hediffDef, pawn);
+                pawn.health.AddHediff(hediff);
+            }
+
+            hediff.Severity = submittedDossiers;
+        }
+    }
+
+    public static class VivianResearchUtility
+    {
+        private const string VivianDefName = "Mech_Steelvivian";
+        private const string DossierDefName = "MaidnoidAdventures_ResearchDossier";
+        private const string JobDefName = "MaidnoidAdventures_GiveVivianResearchDossier";
+        private const string CollaborationHediffDefName = "MaidnoidAdventures_VivianResearchCollaboration";
+
+        private static ThingDef dossierDef;
+        private static JobDef giveDossierJob;
+        private static HediffDef collaborationHediff;
+
+        public static HediffDef CollaborationHediff => collaborationHediff ?? (collaborationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(CollaborationHediffDefName));
+
+        public static bool IsSupportedVivian(Pawn pawn)
+        {
+            return pawn?.def?.defName == VivianDefName;
+        }
+
+        public static Comp_VivianResearchProgress GetProgress(Pawn pawn)
+        {
+            return IsSupportedVivian(pawn) ? pawn.TryGetComp<Comp_VivianResearchProgress>() : null;
+        }
+
+        public static AcceptanceReport CanReceiveDossier(Pawn pawn)
+        {
+            Comp_VivianResearchProgress progress = GetProgress(pawn);
+            if (progress == null)
+            {
+                return new AcceptanceReport("MaidnoidAdventures_VivianResearch_Unavailable".Translate());
+            }
+
+            if (progress.FullyCollaborating)
+            {
+                return new AcceptanceReport("MaidnoidAdventures_VivianResearch_Complete".Translate());
+            }
+
+            return true;
+        }
+
+        public static Thing FindReachableDossier(Pawn worker)
+        {
+            if (worker?.Map == null)
+            {
+                return null;
+            }
+
+            ThingDef def = dossierDef ?? (dossierDef = DefDatabase<ThingDef>.GetNamedSilentFail(DossierDefName));
+            if (def == null)
+            {
+                return null;
+            }
+
+            List<Thing> dossiers = worker.Map.listerThings.ThingsOfDef(def);
+            for (int i = 0; i < dossiers.Count; i++)
+            {
+                Thing dossier = dossiers[i];
+                if (dossier == null || dossier.Destroyed || dossier.IsForbidden(worker))
+                {
+                    continue;
+                }
+
+                if (worker.CanReserveAndReach(dossier, PathEndMode.ClosestTouch, Danger.Deadly))
+                {
+                    return dossier;
+                }
+            }
+
+            return null;
+        }
+
+        public static JobDef GiveDossierJob => giveDossierJob ?? (giveDossierJob = DefDatabase<JobDef>.GetNamedSilentFail(JobDefName));
+    }
+
+    public class FloatMenuOptionProvider_GiveVivianResearchDossier : FloatMenuOptionProvider
+    {
+        protected override bool Drafted => false;
+        protected override bool Undrafted => true;
+        protected override bool Multiselect => false;
+        protected override bool RequiresManipulation => true;
+
+        public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
+        {
+            Pawn worker = context.FirstSelectedPawn;
+            if (worker == null || clickedPawn == null || !VivianResearchUtility.IsSupportedVivian(clickedPawn))
+            {
+                yield break;
+            }
+
+            if (worker.Faction != Faction.OfPlayer || worker.RaceProps?.Humanlike != true || worker.RaceProps.IsMechanoid || clickedPawn.Faction != Faction.OfPlayer)
+            {
+                yield break;
+            }
+
+            string label = "MaidnoidAdventures_VivianResearch_Give".Translate(clickedPawn.LabelShort);
+            AcceptanceReport report = VivianResearchUtility.CanReceiveDossier(clickedPawn);
+            if (!report.Accepted)
+            {
+                yield return new FloatMenuOption(label + " (" + report.Reason + ")", null);
+                yield break;
+            }
+
+            if (VivianResearchUtility.FindReachableDossier(worker) == null)
+            {
+                yield return new FloatMenuOption(label + " (" + "MaidnoidAdventures_VivianResearch_NoDossier".Translate() + ")", null);
+                yield break;
+            }
+
+            yield return new FloatMenuOption(label, delegate
+            {
+                Thing dossier = VivianResearchUtility.FindReachableDossier(worker);
+                JobDef jobDef = VivianResearchUtility.GiveDossierJob;
+                if (dossier == null || jobDef == null)
+                {
+                    return;
+                }
+
+                Job job = JobMaker.MakeJob(jobDef, dossier, clickedPawn);
+                job.count = 1;
+                worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            }, MenuOptionPriority.High, null, clickedPawn);
+        }
+    }
+
+    public class JobDriver_GiveVivianResearchDossier : JobDriver
+    {
+        private const int ReviewTicks = 360;
+
+        private Thing Dossier => job.GetTarget(TargetIndex.A).Thing;
+        private Pawn Vivian => job.GetTarget(TargetIndex.B).Thing as Pawn;
+
+        public override bool TryMakePreToilReservations(bool errorOnFailed)
+        {
+            return pawn.Reserve(Dossier, job, 1, 1, null, errorOnFailed);
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.B);
+            this.FailOn(() => Vivian == null || !VivianResearchUtility.CanReceiveDossier(Vivian).Accepted);
+
+            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
+                .FailOnDespawnedNullOrForbidden(TargetIndex.A);
+            yield return Toils_Haul.StartCarryThing(TargetIndex.A, false, false, false);
+
+            yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.Touch)
+                .FailOn(() => pawn.carryTracker.CarriedThing == null || pawn.carryTracker.CarriedThing.Destroyed);
+
+            yield return MaidnoidDeliveryUtility.HoldRecipientToil(pawn, () => Vivian);
+
+            Toil review = Toils_General.Wait(ReviewTicks, TargetIndex.B);
+            review.WithProgressBarToilDelay(TargetIndex.B);
+            review.handlingFacing = true;
+            review.tickAction = delegate
+            {
+                if (Vivian != null)
+                {
+                    pawn.rotationTracker.FaceTarget(Vivian);
+                    Vivian.rotationTracker.FaceTarget(pawn);
+                }
+            };
+            MaidnoidDeliveryUtility.AttachRelease(review, pawn, () => Vivian);
+            yield return review;
+
+            Toil finish = new Toil();
+            finish.initAction = delegate
+            {
+                Thing carried = pawn.carryTracker.CarriedThing;
+                Comp_VivianResearchProgress progress = VivianResearchUtility.GetProgress(Vivian);
+                if (carried == null || carried.Destroyed || progress == null || !progress.TrySubmitDossier())
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+
+                Thing consumed = carried.SplitOff(1);
+                consumed.Destroy(DestroyMode.Vanish);
+                FleckMaker.ThrowMetaIcon(Vivian.Position, Vivian.Map, FleckDefOf.Heart);
+
+                Messages.Message(
+                    "MaidnoidAdventures_VivianResearch_Delivered".Translate(pawn.LabelShort, Vivian.LabelShort, progress.SubmittedDossiers, Comp_VivianResearchProgress.MaxSubmittedDossiers),
+                    new LookTargets(pawn, Vivian),
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+
+                if (progress.FullyCollaborating)
+                {
+                    Messages.Message(
+                        "MaidnoidAdventures_VivianResearch_FullyCollaborating".Translate(Vivian.LabelShort),
+                        Vivian,
+                        MessageTypeDefOf.PositiveEvent,
+                        false);
+                }
+            };
+            finish.defaultCompleteMode = ToilCompleteMode.Instant;
+            yield return finish;
+        }
+    }
+}

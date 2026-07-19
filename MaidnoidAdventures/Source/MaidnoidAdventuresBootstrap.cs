@@ -1,0 +1,18 @@
+using HarmonyLib;
+using Verse;
+
+namespace MaidnoidAdventures
+{
+    [StaticConstructorOnStartup]
+    internal static class MaidnoidAdventuresBootstrap
+    {
+        private const string HarmonyId = "gg.silversolmaidnoidadventures";
+
+        static MaidnoidAdventuresBootstrap()
+        {
+            var harmony = new Harmony(HarmonyId);
+            MarinaChoiceIntegration.TryInstall(harmony);
+            MarinaFleetProgressIntegration.TryInstall(harmony);
+        }
+    }
+}

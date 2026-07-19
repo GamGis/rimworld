@@ -70,9 +70,11 @@ namespace MechBaby
                 Hediff_MechGestation.DoBirth(
                     mech: mech,
                     father: readyH.father,
+                    mother: readyH.mother,
                     xenotype: readyH.xenotype,
                     xenotypeName: readyH.xenotypeName,
                     iconDef: readyH.iconDef,
+                    embryoGeneSet: readyH.embryoGeneSet,
                     wombTierExt: readyH.GetWombTierExtension(),
                     hediffToRemove: readyH
                 );

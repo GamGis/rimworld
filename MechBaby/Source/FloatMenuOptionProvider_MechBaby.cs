@@ -48,8 +48,9 @@ namespace MechBaby
                 yield break;  // 출산 준비 상태에선 다른 옵션 안 보임
             }
 
-            // ===== 자궁 이식 =====
-            if (!MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target))
+            // ===== 자궁 이식 (연구 완료 시에만) =====
+            if (!MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target)
+                && MechBabyValidator.IsWombResearchDone())
             {
                 yield return BuildInstallWombOption(target, worker, isOverseer);
             }
@@ -58,6 +59,13 @@ namespace MechBaby
             if (MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target))
             {
                 yield return BuildRemoveWombOption(target, worker, isOverseer);
+            }
+            // ===== 배아 이식 =====
+            if (MechBabyValidator.HasWomb(target)
+                && !MechBabyValidator.IsPregnant(target)
+                && HasUsableEmbryo(worker, target))
+            {
+                yield return BuildImplantEmbryoOption(target, worker, isOverseer);
             }
 
             // ===== 정자 주입 =====
@@ -192,6 +200,45 @@ namespace MechBaby
             }, MenuOptionPriority.High, null, mech);
         }
 
+        // ============================================================
+        //  배아 이식 옵션
+        // ============================================================
+        private FloatMenuOption BuildImplantEmbryoOption(Pawn mech, Pawn worker, bool isOverseer)
+        {
+            string label = "MechBaby_MenuImplantEmbryo".Translate(mech.LabelShort);
+
+            if (!isOverseer)
+            {
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NotOverseer".Translate() + ")",
+                    null);
+            }
+
+            return new FloatMenuOption(label, delegate
+            {
+                Find.Targeter.BeginTargeting(
+                    GetEmbryoItemTargetingParameters(),
+                    delegate (LocalTargetInfo targetInfo)
+                    {
+                        Thing embryoItem = targetInfo.Thing;
+                        if (!worker.CanReach(embryoItem, PathEndMode.ClosestTouch, Danger.Deadly)
+                            || !worker.CanReserve(embryoItem, 1, 1, null, false))
+                        {
+                            Messages.Message(
+                                "MechBaby_CannotReach".Translate(),
+                                mech, MessageTypeDefOf.RejectInput);
+                            return;
+                        }
+
+                        Job job = JobMaker.MakeJob(
+                            DefDatabase<JobDef>.GetNamed("MechBaby_DoImplantEmbryo"),
+                            embryoItem, mech);
+                        job.count = 1;
+                        worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                    },
+                    null, null, null, null, null, true, null, null);
+            }, MenuOptionPriority.High, null, mech);
+        }
         // ============================================================
         //  정자 주입 옵션
         // ============================================================
@@ -336,6 +383,41 @@ namespace MechBaby
                 validator = delegate (TargetInfo target)
                 {
                     return target.HasThing && MechBabyValidator.IsValidSpermItem(target.Thing);
+                }
+            };
+        }
+        private static bool HasUsableEmbryo(Pawn worker, Pawn mech)
+        {
+            Map map = worker?.Map ?? mech?.Map;
+            if (map == null) return false;
+
+            ThingDef embryoDef = DefDatabase<ThingDef>.GetNamedSilentFail("HumanEmbryo");
+            if (embryoDef == null) return false;
+
+            List<Thing> embryos = map.listerThings?.ThingsOfDef(embryoDef);
+            if (embryos == null) return false;
+
+            for (int i = 0; i < embryos.Count; i++)
+            {
+                Thing embryo = embryos[i];
+                if (!MechBabyValidator.IsValidEmbryoItem(embryo)) continue;
+                if (!worker.CanReach(embryo, PathEndMode.ClosestTouch, Danger.Deadly)) continue;
+                if (!worker.CanReserve(embryo, 1, 1, null, false)) continue;
+                return true;
+            }
+
+            return false;
+        }
+        private static TargetingParameters GetEmbryoItemTargetingParameters()
+        {
+            return new TargetingParameters
+            {
+                canTargetItems = true,
+                canTargetPawns = false,
+                mapObjectTargetsMustBeAutoAttackable = false,
+                validator = delegate (TargetInfo target)
+                {
+                    return target.HasThing && MechBabyValidator.IsValidEmbryoItem(target.Thing);
                 }
             };
         }

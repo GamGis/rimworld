@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
+using RimWorld;
 
 namespace CozyCompanions
 {
@@ -10,13 +11,16 @@ namespace CozyCompanions
         public Dictionary<string, bool> mascotEnabled = new Dictionary<string, bool>();
 
         // ── 단계별 무드 수치 ──
-        // index 0 = 단독(1마리), 1 = 2마리, 2 = 3마리, ... 6 = 7마리(전원)
-        // 기본값: 1, 3, 5, 6, 8, 10, 12
         public List<float> moodByCount = new List<float>();
 
-        // 기본 무드 테이블 (11마리 체제)
-        // 1마리 +1 / 2 +2 / 3 +3 / 4 +4 / 5 +5 / 6 +6 / 7 +7 / 8 +8 / 9 +9 / 10 +10 / 11 +12
-        public static readonly float[] DefaultMood = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 12f };
+        // ── 이벤트 등장 확률 ──
+        public float incidentChance = DefaultIncidentChance;
+        public float minRefireDays = DefaultMinRefireDays;
+
+        // 기본값
+        public static readonly float[] DefaultMood = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 11f, 12f, 13f, 14f };
+        public const float DefaultIncidentChance = 0.5f;
+        public const float DefaultMinRefireDays = 5f;
 
         public CozyCompanionsSettings()
         {
@@ -60,6 +64,8 @@ namespace CozyCompanions
 
             Scribe_Collections.Look(ref mascotEnabled, "mascotEnabled", LookMode.Value, LookMode.Value);
             Scribe_Collections.Look(ref moodByCount, "moodByCount", LookMode.Value);
+            Scribe_Values.Look(ref incidentChance, "incidentChance", DefaultIncidentChance);
+            Scribe_Values.Look(ref minRefireDays, "minRefireDays", DefaultMinRefireDays);
 
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
@@ -68,14 +74,27 @@ namespace CozyCompanions
                 if (moodByCount == null)
                     moodByCount = new List<float>();
 
-                // 마스코트 수가 변경되면 무드 테이블 전체 리셋
-                if (moodByCount.Count != DefaultMood.Length)
+                // Preserve existing player adjustments when mascots are added.
+                // InitDefaults adds only the newly required default entries.
+                if (moodByCount.Count > DefaultMood.Length)
                 {
-                    moodByCount.Clear();
+                    moodByCount.RemoveRange(DefaultMood.Length, moodByCount.Count - DefaultMood.Length);
                 }
 
                 InitDefaults();
             }
+        }
+
+        /// <summary>
+        /// 설정값을 IncidentDef에 직접 반영.
+        /// IncidentDef.baseChance / minRefireDays를 런타임에 덮어쓴다.
+        /// </summary>
+        public void ApplyIncidentSettings()
+        {
+            IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail("CozyMascotArrival");
+            if (def == null) return;
+            def.baseChance = incidentChance;
+            def.minRefireDays = minRefireDays;
         }
     }
 
@@ -100,10 +119,10 @@ namespace CozyCompanions
         {
             // 내부 컨텐츠 높이 계산
             int mascotCount = CozyMascotRegistry.Mascots.Count;
-            // 헤더(30) + GapLine(12) + 체크박스(24*7) + GapLine(12) + 헤더(30) + Gap(4)
-            // + 슬라이더(레이블24 + 슬라이더28 = 52 per) * 7 + GapLine(12) + 버튼(30) + 여유(40)
             float contentHeight = 30f + 12f + (mascotCount * 26f) + 12f
-                                + 30f + 4f + (mascotCount * 56f) + 12f + 35f + 40f;
+                                + 30f + 4f + (mascotCount * 56f) + 12f
+                                + 30f + 4f + (2 * 56f) + 12f   // 이벤트 확률 섹션
+                                + 35f + 40f;
 
             Rect viewRect = new Rect(0f, 0f, inRect.width - 16f, contentHeight);
             Widgets.BeginScrollView(inRect, ref scrollPosition, viewRect);
@@ -148,6 +167,34 @@ namespace CozyCompanions
 
             listing.GapLine();
 
+            // ── 섹션 3: 이벤트 등장 확률 ──
+            Text.Font = GameFont.Medium;
+            listing.Label("Cozy_Settings_Incident_Header".Translate());
+            Text.Font = GameFont.Small;
+            listing.Gap(4f);
+
+            // 등장 확률 (0.1~3.0, 기본 0.5)
+            float prevChance = Settings.incidentChance;
+            string chanceLabel = "Cozy_Settings_IncidentChance".Translate(
+                Settings.incidentChance.ToString("F1"));
+            listing.Label(chanceLabel);
+            Settings.incidentChance = Mathf.Round(listing.Slider(Settings.incidentChance, 0.1f, 3.0f) * 10f) / 10f;
+
+            // 최소 재발동 일수 (1~30, 기본 5)
+            float prevRefire = Settings.minRefireDays;
+            string refireLabel = "Cozy_Settings_MinRefireDays".Translate(
+                Settings.minRefireDays.ToString("F0"));
+            listing.Label(refireLabel);
+            Settings.minRefireDays = Mathf.Round(listing.Slider(Settings.minRefireDays, 1f, 30f));
+
+            // 값이 변경되면 IncidentDef에 즉시 반영
+            if (prevChance != Settings.incidentChance || prevRefire != Settings.minRefireDays)
+            {
+                Settings.ApplyIncidentSettings();
+            }
+
+            listing.GapLine();
+
             // ── 리셋 버튼 ──
             if (listing.ButtonText("Cozy_Settings_Reset".Translate()))
             {
@@ -160,6 +207,10 @@ namespace CozyCompanions
                     Settings.mascotEnabled[CozyMascotRegistry.Mascots[i].defName] = true;
                 for (int i = 0; i < CozyCompanionsSettings.DefaultMood.Length; i++)
                     Settings.moodByCount.Add(CozyCompanionsSettings.DefaultMood[i]);
+
+                Settings.incidentChance = CozyCompanionsSettings.DefaultIncidentChance;
+                Settings.minRefireDays = CozyCompanionsSettings.DefaultMinRefireDays;
+                Settings.ApplyIncidentSettings();
             }
 
             listing.End();

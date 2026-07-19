@@ -20,7 +20,15 @@ namespace MechBaby
         public MapComponent_MechOvulationTracker(Map map) : base(map) { }
 
         // 자궁 적출 시 호출 — 추적 정보 삭제
-        public void ResetMech(Pawn mech)
+        public void BeginNewCycle(Pawn mech)
+        {
+            if (mech != null)
+            {
+                lastOvulationStartTick[mech] = Find.TickManager.TicksGame + GetCycleTicks(mech);
+            }
+        }
+
+        public void ForgetMech(Pawn mech)
         {
             lastOvulationStartTick.Remove(mech);
         }
@@ -28,7 +36,15 @@ namespace MechBaby
         // 자궁 이식 시 호출 — 지금부터 한 주기 시작 (즉시 배란 X)
         public void RegisterFreshInstall(Pawn mech)
         {
-            lastOvulationStartTick[mech] = Find.TickManager.TicksGame;
+            BeginNewCycle(mech);
+        }
+
+        private static int GetCycleTicks(Pawn mech)
+        {
+            CompProperties_CanGestate ext = mech?.def?.GetModExtension<CompProperties_CanGestate>();
+            WombTierExtension wombExt = MechBabyJobUtility.GetWombTierExtension(mech);
+            float cycleDays = wombExt?.ovulationCycleDays ?? ext?.ovulationCycleDays ?? 24f;
+            return (int)(cycleDays * 60000f);
         }
 
         public override void MapComponentTick()
@@ -81,6 +97,13 @@ namespace MechBaby
                 int windowTicks = (int)(windowDays * 60000f);
                 int elapsed = now - lastTick;
 
+                if (elapsed < 0)
+                {
+                    Hediff pendingOvulation = mech.health.hediffSet.GetFirstHediffOfDef(ovulationDef);
+                    if (pendingOvulation != null) mech.health.RemoveHediff(pendingOvulation);
+                    continue;
+                }
+
                 // 주기 완료 → 새 배란 시작
                 if (elapsed >= cycleTicks)
                 {
@@ -94,7 +117,7 @@ namespace MechBaby
                 if (isOvulating && !hasOvulationHediff)
                 {
                     // 복부에 부착 (자궁과 같은 위치)
-                    BodyPartRecord abdomen = MechBaby.JobDriver_InstallWomb.FindAbdomenPart(mech);
+                    BodyPartRecord abdomen = MechBaby.JobDriver_InstallWomb.FindGestationSite(mech);
                     Hediff h = HediffMaker.MakeHediff(ovulationDef, mech, abdomen);
                     mech.health.AddHediff(h);
 

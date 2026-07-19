@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_GiveVivianResearchDossier</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_GiveVivianResearchDossier</driverClass>
+    <reportString>&#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xC804;&#xB2EC;&#xD558;&#xB294; &#xC911;.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

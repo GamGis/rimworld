@@ -1,14 +1,10 @@
-# Build output
-obj/
-bin/
-Assemblies/*.dll
-
-# IDE
+# C# build intermediates
+[Oo]bj/
+[Bb]in/
 .vs/
 *.user
 *.suo
-*.csproj.user
 
-# OS
-.DS_Store
+# OS junk
 Thumbs.db
+desktop.ini

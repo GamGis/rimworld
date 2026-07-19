@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Mapwide Psychic Fields</name>
+  <author>GamGi</author>
+  <packageId>gg.mapwidepsychicartifacts</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>Ludeon.RimWorld.Royalty</packageId>
+      <displayName>Royalty</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+  </loadAfter>
+  <description>Combines two psychic artifact improvements in one package.
+
+- Psychic harmonizers apply and retain their mood effect across the entire map.
+- Psychic emanators affect the entire map and work passively without power, breakdowns, flicking, or a pulsing mote.
+- The obsolete vanilla radius ring is hidden.
+
+Psychic animal pulsers and psychic soothe pulsers are already map-wide in vanilla and remain unchanged. No third-party textures are included.</description>
+</ModMetaData>

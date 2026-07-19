@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Marina_Title>Pioneer fleet approaching!</MaidnoidAdventures_Marina_Title>
+  <MaidnoidAdventures_Marina_BothRequirement>A free colonist with Social skill {0} or higher could persuade both Stormmarina and Phantomsail.</MaidnoidAdventures_Marina_BothRequirement>
+  <MaidnoidAdventures_Marina_BothAvailable>{0}'s Social skill of {1} gives them the eloquence to persuade her.</MaidnoidAdventures_Marina_BothAvailable>
+  <MaidnoidAdventures_Marina_BothOption>Persuade SteelVivian</MaidnoidAdventures_Marina_BothOption>
+  <MaidnoidAdventures_Marina_VivianResponse>SteelVivian: "You want both? Greedy. But I do like that kind of ambition~"</MaidnoidAdventures_Marina_VivianResponse>
+  <MaidnoidAdventures_Marina_BothSucceeded>Stormmarina and Phantomsail have joined the colony.</MaidnoidAdventures_Marina_BothSucceeded>
+</LanguageData>

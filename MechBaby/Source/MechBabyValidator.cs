@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using RimWorld;
 using Verse;
 
@@ -15,17 +17,53 @@ namespace MechBaby
             return pawn.def.HasModExtension<CompProperties_CanGestate>();
         }
 
-        // 메카가 휴면 상태?
+        // 인공 자궁 연구가 완료되었는지?
+        public static bool IsWombResearchDone()
+        {
+            ResearchProjectDef research = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(
+                "MechBaby_ArtificialWombResearch");
+            if (research == null) return true; // 연구 def 없으면 제한 없음
+            return research.IsFinished;
+        }
+
+        // ============================================================
+        //  메카가 휴면(수술 가능) 상태인지?
+        //
+        //  [버그 픽스] 핵심은 (C) — 바닐라 Need_MechEnergy.IsSelfShutdown 을 그대로 사용.
+        //  게임 내부 정의:
+        //      IsSelfShutdown => pawn.CurJobDef == JobDefOf.SelfShutdown
+        //                        && pawn.GetPosture().Laying();
+        //  → 명령에 의한 자체종료 / 저전력 자체종료를 "둘 다" 포착한다.
+        //
+        //  이전 버전이 막혔던 이유:
+        //   - HediffDefOf.SelfShutdown 은 '저전력' 셧다운일 때만 부여됨(CurLevel<=0).
+        //     유저가 풀충전 상태에서 명령으로 자체종료시키면 그 hediff 가 안 생겨
+        //     hediff 후보 체크를 통과 못 했다.
+        //   - CompCanBeDormant.Awake 는 플레이어 메카(클러스터 도먼트 미사용)에선 항상 awake.
+        //   - IsCharging() 은 '충전 중'만 잡음(충전 끝나 주차된 셧다운은 놓침).
+        //  Need_MechEnergy.IsSelfShutdown 이 게임이 쓰는 정답이라 이걸로 통일.
+        // ============================================================
         public static bool IsDormant(Pawn mech)
         {
             if (mech == null) return false;
 
+            // (A) 다운 = 확실한 정지 (에너지 고갈로 쓰러진 메카 포함)
+            if (mech.Downed) return true;
+
+            // (B) 클러스터형 도먼트 (야생/고대 메카, Milian 등 CompCanBeDormant 보유 메카)
             CompCanBeDormant dormantComp = mech.GetComp<CompCanBeDormant>();
             if (dormantComp != null && !dormantComp.Awake) return true;
 
+            // (C) 플레이어 메카 self-shutdown — 바닐라 판정 그대로 (명령/저전력 모두 포함)
+            Need_MechEnergy energy = mech.needs?.TryGetNeed<Need_MechEnergy>();
+            if (energy != null && energy.IsSelfShutdown) return true;
+
+            // (D) 충전기에서 충전 '중'
             try { if (mech.IsCharging()) return true; }
             catch { }
 
+            // (E) self-shutdown 계열 hediff (저전력 셧다운 시 HediffDefOf.SelfShutdown 부여됨;
+            //     (C)로 대부분 커버되지만 모드/버전 변형 대비 안전망)
             string[] hediffCandidates = new[]
             {
                 "SelfShutdown", "MechSelfShutdown",
@@ -37,7 +75,44 @@ namespace MechBaby
                 if (def != null && mech.health.hediffSet.HasHediff(def)) return true;
             }
 
-            return mech.Downed;
+            // (F) 외부 모드(WVC - Work Modes 등)의 휴면/셧다운 감지 (리플렉션, 해당 모드 없으면 무해)
+            if (IsDormantByModCompat(mech)) return true;
+
+            return false;
+        }
+
+        // WVC 등은 자체 CompDormantMode(IsSelfShutdown 속성) / 셧다운 잡으로 메카를 재운다.
+        // 하드 참조 없이 리플렉션으로 감지 → 해당 모드 미설치 시 자동으로 false.
+        private static bool IsDormantByModCompat(Pawn mech)
+        {
+            // 1) 컴포넌트 중 bool IsSelfShutdown / Dormant 속성이 true인 것
+            List<ThingComp> comps = mech.AllComps;
+            if (comps != null)
+            {
+                for (int i = 0; i < comps.Count; i++)
+                {
+                    if (PropTrue(comps[i], "IsSelfShutdown")) return true;
+                    if (PropTrue(comps[i], "InShutdownMode")) return true;
+                }
+            }
+
+            // 2) 현재 잡이 셧다운/수면/도먼트 계열이면 휴면으로 간주
+            string jobName = mech.CurJobDef?.defName?.ToLowerInvariant();
+            if (jobName != null &&
+                (jobName.Contains("shutdown") || jobName.Contains("sleeping") || jobName.Contains("dormant")))
+                return true;
+
+            return false;
+        }
+
+        private static bool PropTrue(object obj, string propName)
+        {
+            if (obj == null) return false;
+            PropertyInfo p = obj.GetType().GetProperty(
+                propName, BindingFlags.Public | BindingFlags.Instance);
+            if (p == null || p.PropertyType != typeof(bool)) return false;
+            try { return (bool)p.GetValue(obj); }
+            catch { return false; }
         }
 
         // 자궁 hediff 3종 중 어느 것이든 (T1/T2/T3)
@@ -80,5 +155,10 @@ namespace MechBaby
         public static bool IsValidSpermItem(Thing thing)
             => thing != null && !thing.Destroyed
                 && thing.def == MechBabyDefOf.MechBaby_HumanSperm;
+        public static bool IsValidEmbryoItem(Thing thing)
+            => thing is HumanEmbryo embryo
+                && !embryo.Destroyed
+                && embryo.Mother != null
+                && embryo.Father != null;
     }
 }

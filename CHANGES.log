@@ -1,0 +1,25 @@
+# Shared Change Log
+
+Append new entries at the end. Keep entries factual: no speculative fixes marked as verified.
+
+## 2026-07-19 - MaidnoidAdventures
+
+- Added lore-aware Maid Corps protocol scaffolding for Sortielion, SteelVivian, Stormmarina/Phantomsail, and the future Azurtrail quest line.
+- Added the joint Stormmarina/Phantomsail recruitment dialogue text and the Phantom auxiliary ST-05 channel concept.
+- Centralized ST-05 primary-link selection: a lone Stormmarina or Phantomsail receives the primary link; when both exist, Stormmarina owns the primary link and Phantomsail receives the auxiliary channel.
+- Added a next-tick reconciliation request and a periodic fallback so connection state can recover after asynchronous recruitment/spawn timing.
+- Latest build: Release build succeeded with 0 warnings and 0 errors. XML validation passed for 28 files.
+- Deployment: latest DLL and relevant source files were copied to the local `Source/MaidnoidAdventures` and playable `Mods/MaidnoidAdventures` folders; matching DLL hash was verified.
+- In-game verification still pending for the latest ST-05 connection timing fix. Test that both recruits show their expected connection hediffs and that a 7/6 bandwidth case resolves.
+
+## 2026-07-19 - MaidnoidAdventures (in-game verification)
+
+- MA-001 ST-05 connection fix verified in-game by the user via screenshots: Stormmarina shows `연결 : ST-05 (동기화)` plus `자매 경쟁 강박`, Phantomsail shows `연결: ST-05 사략 보조 채널`, both controlled by 꼬마.
+- Bandwidth resolved from 7/6 to 4/6 with no uncontrolled mechs.
+- No code changed for this entry. `CROSS_REVIEW.md` MA-001 marked Implemented.
+
+## Queue
+
+- MoreRaces: cache the ideology species-diversity calculation; verify the precept is active before applying the mood thought.
+- CozyCompanions: cache the map mascot aura mask so every colonist does not rescan all colony animals.
+2026-07-19 - Collaboration: Added WORK_QUEUE.md for Codex/Claude handoff. It separates in-game verification, next implementation, design decisions, and deferred work; MA-001 ST-05 fleet connection test remains the active verification item.

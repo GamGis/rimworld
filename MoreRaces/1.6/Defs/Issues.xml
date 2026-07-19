@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Defs>
-  <IssueDef>
-    <defName>SpeciesDiversity_Issue_SpeciesDiversity</defName>
-    <label>종족 다양성</label>
-    <iconPath>UI/Issues/SpeciesDiversity</iconPath>
-  </IssueDef>
-</Defs>

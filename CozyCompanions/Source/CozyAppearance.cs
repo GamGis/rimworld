@@ -9,24 +9,10 @@ namespace CozyCompanions
     // ========================================================================
     // CompProperties: XML에서 스킨 이름 리스트 정의
     // ========================================================================
-    //
-    // <comps>
-    //   <li Class="CozyCompanions.CompProperties_CozyAppearance">
-    //     <skins>
-    //       <li>지에엥</li>
-    //       <li>버섯 지에엥</li>
-    //     </skins>
-    //   </li>
-    // </comps>
-    //
-    // 텍스처 경로 규칙:
-    //   index 0 → 기본 texPath (PawnKindDef의 bodyGraphicData)
-    //   index 1 → texPath + "_Alt1"
-    //   index 2 → texPath + "_Alt2"  ...
-    // ========================================================================
     public class CompProperties_CozyAppearance : CompProperties
     {
         public List<string> skins = new List<string>();
+        public float battleFormDrawSize = 3.0f; // 전투 폼 크기 (마스코트별 XML에서 개별 지정)
 
         public CompProperties_CozyAppearance()
         {
@@ -36,25 +22,20 @@ namespace CozyCompanions
 
     // ========================================================================
     // ThingComp: 외형 인덱스 저장 + Gizmo 제공
+    //
+    // [리팩터] 더 이상 공유 def(lifeStage.bodyGraphicData / race.baseBodySize)를
+    // 건드리지 않는다. 외형/크기는 아래 Patch_CozyAnimalGraphic 이
+    // PawnRenderNode_AnimalPart.GraphicFor 결과를 "개체별로" 교체해서 처리한다.
+    // → 같은 종 마스코트가 여럿이어도 각자의 일상 스킨/전투폼이 독립적으로 유지됨.
     // ========================================================================
     public class CompCozyAppearance : ThingComp
     {
         private int skinIndex = 0;
 
-        public CompProperties_CozyAppearance Props
-        {
-            get { return (CompProperties_CozyAppearance)props; }
-        }
+        public CompProperties_CozyAppearance Props => (CompProperties_CozyAppearance)props;
 
-        public int SkinCount
-        {
-            get { return Props.skins.Count; }
-        }
-
-        public int CurrentIndex
-        {
-            get { return skinIndex; }
-        }
+        public int SkinCount => Props.skins.Count;
+        public int CurrentIndex => skinIndex;
 
         public string CurrentSkinName
         {
@@ -67,69 +48,80 @@ namespace CozyCompanions
         }
 
         /// <summary>
-        /// 기본 texPath에서 현재 인덱스에 맞는 texPath 반환.
-        /// index 0 → 기본, index 1 → _Alt1, index 2 → _Alt2 ...
-        /// </summary>
-        /// <summary>
-        /// 기본 texPath는 항상 defName 기준으로 고정 계산.
-        /// lifeStage.bodyGraphicData.texPath를 참조하면 _Alt가 누적되는 버그 발생.
+        /// 현재 상태(스킨 인덱스 + 전투폼 여부)에 맞는 texPath.
+        /// index 0 → 기본, index N → _AltN, 전투폼 → _Battleform (텍스처 존재 시).
         /// </summary>
         public string GetTexPath()
         {
             Pawn pawn = parent as Pawn;
             if (pawn == null) return null;
 
-            // 항상 원본 경로 기준
             string basePath = "Things/Pawn/Animal/Cozy/" + pawn.def.defName + "/" + pawn.def.defName;
+
+            CompCozyBattleForm battleComp = pawn.TryGetComp<CompCozyBattleForm>();
+            if (battleComp != null && battleComp.inBattleMode)
+            {
+                string battlePath = basePath + "_Battleform";
+                if (ContentFinder<Texture2D>.Get(battlePath + "_east", false) != null)
+                    return battlePath;
+            }
 
             if (skinIndex <= 0) return basePath;
             return basePath + "_Alt" + skinIndex;
+        }
+
+        // ── per-pawn 그래픽 빌드 (공유 def 미변형) ──
+        // 바닐라 GraphicFor 결과(vanilla)의 shader/color를 그대로 물려받고
+        // texPath 와 drawSize 만 이 개체 상태에 맞게 바꾼 그래픽을 반환.
+        // GraphicDatabase 는 (path, shader, drawSize, color, colorTwo) 로 전역 캐시하므로
+        // 매 렌더마다 호출해도 실질 비용은 딕셔너리 조회 1회.
+        public Graphic BuildPerPawnGraphic(Graphic vanilla)
+        {
+            Pawn pawn = parent as Pawn;
+            if (pawn == null || vanilla == null) return null;
+
+            string texPath = GetTexPath();
+            if (texPath == null) return null;
+
+            float size = GetDrawSize(pawn);
+            Vector2 ds = new Vector2(size, size);
+
+            return GraphicDatabase.Get<Graphic_Multi>(
+                texPath, vanilla.Shader, ds, vanilla.Color, vanilla.ColorTwo);
+        }
+
+        private float GetDrawSize(Pawn pawn)
+        {
+            // 전투폼 + 배틀 텍스처 존재 → 확대 크기(마스코트별 battleFormDrawSize)
+            CompCozyBattleForm bf = pawn.TryGetComp<CompCozyBattleForm>();
+            if (bf != null && bf.inBattleMode)
+            {
+                string basePath = "Things/Pawn/Animal/Cozy/" + pawn.def.defName + "/" + pawn.def.defName;
+                if (ContentFinder<Texture2D>.Get(basePath + "_Battleform_east", false) != null)
+                    return Props.battleFormDrawSize;
+            }
+
+            // 평상시: 공유 def의 원본 drawSize.
+            // (더 이상 def를 변형하지 않으므로 이 값은 항상 진짜 원본이다)
+            PawnKindLifeStage ls = pawn.ageTracker?.CurKindLifeStage;
+            if (ls?.bodyGraphicData != null) return ls.bodyGraphicData.drawSize.x;
+            return 1f;
         }
 
         public void SetSkin(int index)
         {
             if (index < 0 || index >= SkinCount) return;
             skinIndex = index;
-            ApplyGraphic();
+            RefreshAppearance();
         }
 
-        private void ApplyGraphic()
+        /// <summary>전투 변신 ON/OFF 또는 스킨 변경 시 호출. 렌더 트리만 갱신(그래픽은 GraphicFor에서 개체별 해석).</summary>
+        public void RefreshAppearance()
         {
             Pawn pawn = parent as Pawn;
-            if (pawn == null) return;
-
-            string texPath = GetTexPath();
-            if (texPath == null) return;
-
-            PawnKindLifeStage lifeStage = pawn.ageTracker.CurKindLifeStage;
-            if (lifeStage?.bodyGraphicData == null) return;
-
-            GraphicData gd = lifeStage.bodyGraphicData;
-
-            // texPath 교체
-            gd.texPath = texPath;
-
-            // GraphicData의 내부 캐시(cachedGraphic)를 강제 무효화
-            // → 다음 Graphic 요청 시 새 texPath로 다시 생성됨
-            Traverse.Create(gd).Field("cachedGraphic").SetValue(null);
-
-            // dessicatedBodyGraphicData도 동일 처리
-            if (lifeStage.dessicatedBodyGraphicData != null)
-            {
-                lifeStage.dessicatedBodyGraphicData.texPath = texPath;
-                Traverse.Create(lifeStage.dessicatedBodyGraphicData)
-                    .Field("cachedGraphic").SetValue(null);
-            }
-
-            // renderTree 갱신
-            if (pawn.Drawer?.renderer != null)
-            {
-                pawn.Drawer.renderer.SetAllGraphicsDirty();
-                if (pawn.Drawer.renderer.renderTree != null)
-                {
-                    pawn.Drawer.renderer.renderTree.SetDirty();
-                }
-            }
+            if (pawn?.Drawer?.renderer == null) return;
+            pawn.Drawer.renderer.SetAllGraphicsDirty();
+            pawn.Drawer.renderer.renderTree?.SetDirty();
         }
 
         // ── 세이브/로드 ──
@@ -137,26 +129,21 @@ namespace CozyCompanions
         {
             base.PostExposeData();
             Scribe_Values.Look(ref skinIndex, "cozySkinIndex", 0);
-
-            // 범위 체크
             if (skinIndex < 0 || skinIndex >= SkinCount)
                 skinIndex = 0;
         }
 
-        // ── 스폰 시 외형 복원 ──
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
-            if (respawningAfterLoad && skinIndex > 0)
-            {
-                ApplyGraphic();
-            }
+            // 그래픽은 GraphicFor 후킹으로 매 렌더 개체별 해석되므로 강제 적용은 불필요.
+            // 안전하게 한 번 dirty 처리만.
+            if (respawningAfterLoad) RefreshAppearance();
         }
 
         // ── Gizmo ──
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
-            // 스킨이 2개 이상일 때만 표시
             if (SkinCount <= 1) yield break;
 
             Pawn pawn = parent as Pawn;
@@ -170,21 +157,13 @@ namespace CozyCompanions
                 icon = TexCommand.GatherSpotActive,
                 action = delegate
                 {
-                    // FloatMenu 생성
                     List<FloatMenuOption> options = new List<FloatMenuOption>();
                     for (int i = 0; i < SkinCount; i++)
                     {
-                        int idx = i; // 클로저용 캡처
+                        int idx = i;
                         string label = Props.skins[i];
-
-                        // 현재 선택된 스킨에 체크 표시
-                        if (idx == skinIndex)
-                            label = "✓ " + label;
-
-                        options.Add(new FloatMenuOption(label, delegate
-                        {
-                            SetSkin(idx);
-                        }));
+                        if (idx == skinIndex) label = "✓ " + label;
+                        options.Add(new FloatMenuOption(label, delegate { SetSkin(idx); }));
                     }
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
@@ -192,4 +171,32 @@ namespace CozyCompanions
         }
     }
 
+    // ========================================================================
+    // Patch: 동물 바디 그래픽을 개체별로 교체
+    //
+    // PawnRenderNode_AnimalPart.GraphicFor 은 curKindLifeStage.bodyGraphicData.Graphic
+    // (= 공유 그래픽)을 반환한다. 마스코트면 그 결과를 이 개체의 CompCozyAppearance
+    // 상태(스킨/전투폼)에 맞는 개체별 그래픽으로 교체한다.
+    // shader/color 는 바닐라 결과를 그대로 물려받으므로 헤디프 스킨컬러/셰이더도 보존.
+    // 살아있는 Fresh 렌더만 교체 (시체/부패/건조는 바닐라 유지).
+    // ========================================================================
+    [HarmonyPatch(typeof(PawnRenderNode_AnimalPart), nameof(PawnRenderNode_AnimalPart.GraphicFor))]
+    public static class Patch_CozyAnimalGraphic
+    {
+        public static void Postfix(Pawn pawn, ref Graphic __result)
+        {
+            if (__result == null || pawn == null) return;
+            if (!CozyMascotRegistry.IsMascot(pawn.def)) return;
+            if (pawn.Dead) return;
+
+            PawnRenderer renderer = pawn.Drawer?.renderer;
+            if (renderer != null && renderer.CurRotDrawMode != RotDrawMode.Fresh) return;
+
+            CompCozyAppearance comp = pawn.TryGetComp<CompCozyAppearance>();
+            if (comp == null) return;
+
+            Graphic g = comp.BuildPerPawnGraphic(__result);
+            if (g != null) __result = g;
+        }
+    }
 }

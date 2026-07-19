@@ -6,10 +6,12 @@ using Verse;
 namespace MechBaby
 {
     // 메카노이드의 인공 자궁 임신 상태.
-    // 친부 유전자만 상속 (메카가 어머니 = 생물학적 어머니 없음).
+    // 친부/친모 또는 바닐라 배아 유전자 묶음을 저장하는 메카노이드 임신 상태.
     public class Hediff_MechGestation : HediffWithComps
     {
         public Pawn father;          // 정자 제공자 (유전자 원천)
+        public Pawn mother;          // ovum donor / biological mother
+        public GeneSet embryoGeneSet; // vanilla embryo gene set
 
         // 친부 기반 제노타입/유전자 (출산 시 사용)
         public XenotypeDef xenotype;
@@ -24,6 +26,8 @@ namespace MechBaby
         {
             base.ExposeData();
             Scribe_References.Look(ref father, "father");
+            Scribe_References.Look(ref mother, "mother");
+            Scribe_Deep.Look(ref embryoGeneSet, "embryoGeneSet");
             Scribe_Defs.Look(ref xenotype, "xenotype");
             Scribe_Values.Look(ref xenotypeName, "xenotypeName");
             Scribe_Defs.Look(ref iconDef, "iconDef");
@@ -33,8 +37,41 @@ namespace MechBaby
         private CompProperties_CanGestate GestationProps
             => pawn.def.GetModExtension<CompProperties_CanGestate>();
 
+        private WombTierExtension WombExt
+        {
+            get
+            {
+                if (wombTierExt == null)
+                {
+                    wombTierExt = ResolveWombTierExtension(wombTier);
+                }
+                return wombTierExt;
+            }
+        }
+
+        public static WombTierExtension ResolveWombTierExtension(int tier)
+        {
+            string defName;
+            switch (tier)
+            {
+                case 2:
+                    defName = "MechBaby_BionicWombItem";
+                    break;
+                case 3:
+                    defName = "MechBaby_ArchotechWombItem";
+                    break;
+                default:
+                    defName = "MechBaby_ArtificialWombItem";
+                    break;
+            }
+
+            return DefDatabase<ThingDef>
+                .GetNamedSilentFail(defName)
+                ?.GetModExtension<WombTierExtension>();
+        }
+
         private float GestationDays
-            => wombTierExt?.gestationDays ?? GestationProps?.gestationDays ?? 18f;
+            => WombExt?.gestationDays ?? GestationProps?.gestationDays ?? 18f;
 
         // 임신 총 tick 수
         private int GestationTicks => (int)(GestationDays * 60000f);
@@ -83,7 +120,7 @@ namespace MechBaby
             }
 
             // ReadyToBirth hediff 부착 + 정보 인계
-            BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(pawn);
+            BodyPartRecord abdomen = JobDriver_InstallWomb.FindGestationSite(pawn);
             Hediff_ReadyToBirth readyHediff = (Hediff_ReadyToBirth)HediffMaker.MakeHediff(
                 readyDef, pawn, abdomen);
             readyHediff.TransferFrom(this);
@@ -105,12 +142,24 @@ namespace MechBaby
         public void SetFather(Pawn fatherPawn)
         {
             father = fatherPawn;
-            if (fatherPawn?.genes != null)
-            {
-                xenotype = fatherPawn.genes.Xenotype;
-                xenotypeName = fatherPawn.genes.xenotypeName;
-                iconDef = fatherPawn.genes.iconDef;
-            }
+            CacheXenotypeFrom(fatherPawn);
+        }
+
+        public void SetParentsFromEmbryo(HumanEmbryo embryo)
+        {
+            if (embryo == null) return;
+            mother = embryo.Mother;
+            father = embryo.Father;
+            embryoGeneSet = embryo.GeneSet;
+            CacheXenotypeFrom(father ?? mother);
+        }
+
+        private void CacheXenotypeFrom(Pawn pawn)
+        {
+            if (pawn?.genes == null) return;
+            xenotype = pawn.genes.Xenotype;
+            xenotypeName = pawn.genes.xenotypeName;
+            iconDef = pawn.genes.iconDef;
         }
 
         // 자궁 티어 설정 (이식된 자궁의 익스텐션 정보)
@@ -127,11 +176,24 @@ namespace MechBaby
             XenotypeDef xenotype, string xenotypeName, XenotypeIconDef iconDef,
             WombTierExtension wombTierExt, Hediff hediffToRemove)
         {
-            XenotypeDef babyXenotype = xenotype ?? XenotypeDefOf.Baseliner;
+            DoBirth(mech, father, null, xenotype, xenotypeName, iconDef, null, wombTierExt, hediffToRemove);
+        }
 
-            // 친부 유전자 추출
+        public static void DoBirth(Pawn mech, Pawn father, Pawn mother,
+            XenotypeDef xenotype, string xenotypeName, XenotypeIconDef iconDef,
+            GeneSet embryoGeneSet, WombTierExtension wombTierExt, Hediff hediffToRemove)
+        {
+            // HumanEmbryo.GeneSet already contains the inherited germline genes.
+            // Leaving the xenotype unset lets PawnGenerator roll an unrelated xenotype.
+            bool hasEmbryoGenes = embryoGeneSet?.GenesListForReading?.Count > 0;
+            XenotypeDef babyXenotype = hasEmbryoGenes ? XenotypeDefOf.Baseliner : xenotype;
+
             List<GeneDef> endogenes = null;
-            if (father?.genes != null)
+            if (hasEmbryoGenes)
+            {
+                endogenes = new List<GeneDef>(embryoGeneSet.GenesListForReading);
+            }
+            else if (father?.genes != null)
             {
                 endogenes = new List<GeneDef>();
                 foreach (Gene g in father.genes.Endogenes)
@@ -140,17 +202,18 @@ namespace MechBaby
                 }
             }
 
+            Pawn geneticParent = GetBirthKindParent(mother, father);
+
             // 아이 생성 (신생아)
             PawnGenerationRequest request = new PawnGenerationRequest(
-                kind: PawnKindDefOf.Colonist,
-                faction: mech.Faction,
+                kind: geneticParent?.kindDef ?? PawnKindDefOf.Colonist,  // biological parent race                faction: mech.Faction,
                 context: PawnGenerationContext.NonPlayer,
                 forceGenerateNewPawn: true,
                 allowDowned: true,
                 canGeneratePawnRelations: false,
                 colonistRelationChanceFactor: 0f,
                 fixedBirthName: null,
-                fixedLastName: (father?.Name as NameTriple)?.Last,
+                fixedLastName: ((father ?? mother)?.Name as NameTriple)?.Last,
                 developmentalStages: DevelopmentalStage.Newborn,
                 forcedXenotype: babyXenotype,
                 forcedEndogenes: endogenes,
@@ -161,11 +224,10 @@ namespace MechBaby
 
             Pawn baby = Verse.PawnGenerator.GeneratePawn(request);
 
-            // 가족 관계 등록
-            if (father != null)
-            {
-                baby.relations.AddDirectRelation(PawnRelationDefOf.Parent, father);
-            }
+            // 가족 관계 등록. 생물학적 모친은 마지막에 넣어 vanilla mother slot에서 밀리지 않게 한다.
+            AddParentRelationSafe(baby, father);
+            AddParentRelationSafe(baby, mech);
+            AddParentRelationSafe(baby, mother);
 
             // ===== 양쪽에 표시용 Hediff 부여 (영구) =====
             HediffDef bornDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_BornFromMech");
@@ -187,7 +249,7 @@ namespace MechBaby
                 }
                 else
                 {
-                    BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(mech);
+                    BodyPartRecord abdomen = JobDriver_InstallWomb.FindGestationSite(mech);
                     Hediff_LinkedPawn parentHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(
                         parentDef, mech, abdomen);
                     parentHediff.AddLinkedPawn(baby);
@@ -234,18 +296,37 @@ namespace MechBaby
             // 다음 배란은 정상 주기(예: 24일) 이후 시작됨
             MapComponent_MechOvulationTracker tracker =
                 mech.Map?.GetComponent<MapComponent_MechOvulationTracker>();
-            tracker?.ResetMech(mech);
+            tracker?.BeginNewCycle(mech);
         }
 
         // 내부에서 호출: 인스턴스 필드 → static 메서드로 전달
         private void GiveBirth()
         {
-            DoBirth(pawn, father, xenotype, xenotypeName, iconDef, wombTierExt, this);
+            DoBirth(pawn, father, mother, xenotype, xenotypeName, iconDef, embryoGeneSet, WombExt, this);
+        }
+
+        private static Pawn GetBirthKindParent(Pawn mother, Pawn father)
+        {
+            // HAR races use a custom ThingDef subclass. Keep their species maternal
+            // without introducing a hard compile-time dependency on HAR.
+            if (mother?.kindDef != null && mother.def?.GetType().FullName == "AlienRace.ThingDef_AlienRace")
+            {
+                return mother;
+            }
+
+            return father ?? mother;
         }
 
         // ============================================================
         //  자궁 티어별 신생아 효과
         // ============================================================
+        private static void AddParentRelationSafe(Pawn baby, Pawn parent)
+        {
+            if (baby?.relations == null || parent == null || parent == baby) return;
+            if (parent.relations == null) parent.relations = new Pawn_RelationsTracker(parent);
+            if (baby.relations.DirectRelationExists(PawnRelationDefOf.Parent, parent)) return;
+            baby.relations.AddDirectRelation(PawnRelationDefOf.Parent, parent);
+        }
         public static void ApplyWombTierEffects(Pawn baby, WombTierExtension wombTierExt)
         {
             if (wombTierExt == null) return;

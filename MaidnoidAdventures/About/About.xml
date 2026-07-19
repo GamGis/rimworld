@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>[GG] Maidnoid Adventures</name>
+  <author>GamGi</author>
+  <packageId>gg.silversolmaidnoidadventures</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>ludeon.rimworld.biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>silversol.consti</packageId>
+      <displayName>Silversol's Maidnoid</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>silversol.consti</li>
+    <li>silversol.sortie</li>
+    <li>silversol.steelvivian</li>
+    <li>silversol.marina</li>
+    <li>silversol.azur</li>
+  </loadAfter>
+  <description><![CDATA[
+A fan-made, permission-based addon for Silversol's Maidnoid mods.
+
+Current modules:
+- Sortielion's Lost Cores: return Lionheart subcores to an individual Sortielion or SortieBuster to restore up to ten personal combat upgrades.
+- SteelVivian's Research Collaboration: have a colony researcher write and deliver research dossiers to an individual SteelVivian, improving her research speed by up to 30%.
+- Stormmarina / Phantomsail: a colony negotiator with Social 15 or higher can persuade both during the original arrival choice. Verified gravship operations and combat records unlock fleet navigation and privateer rewards; fielding both units gives Stormmarina a small competitive work-speed bonus.
+
+Other character modules activate only when their original mod is installed.
+]]></description>
+</ModMetaData>
