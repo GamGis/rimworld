@@ -94,6 +94,13 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Build: Release 0 warnings 0 errors; 35 XML valid. Deployed DLL + 5 files; hashes match.
 - In-game verification pending: next SS merchant arrival shows a maid-themed ship name and the SilverTech letter; other orbital traders keep vanilla letters.
 
+## 2026-07-20 - MaidnoidAdventures (dossier WorkGiver + persona priority over ML)
+
+- Bug (user report with stack trace): the research dossier desk had bills but NO WorkGiverDef, so BillUtility.GetWorkgiver errored in the bill config's pawn-restriction dropdown and pawns could never take the bill themselves. Added MaidnoidAdventures_DoBillsResearchDossierDesk (WorkGiver_DoBill, workType Research, fixedBillGiverDefs = the desk, MayRequire silversol.steelvivian to match the desk) plus English DefInjected labels.
+- RimTalk persona priority (user request): MA personas were losing to MechLovers' personality personas because MA's safety guard preserved foreign text. Not a load-order issue. MaidnoidPersonaUtility now also treats MechLovers PersonalityDef.rimTalkPersona texts (collected via reflection, soft) as replaceable, so MA's character personas win for the six maidnoid defs; MechLovers preserves MA's text since it is foreign to ML. User-written custom personas remain protected. Note: applying an ML personality injector persona to one of these six maidnoids will be reverted to the MA persona within ~2500 ticks by design.
+- Build: Release 0 warnings 0 errors; 39 XML valid. Deployed DLL + 3 files with RimWorld closed; hashes match.
+- In-game verification pending: bill pawn-restriction dropdown opens without errors and lists workers; a colonist with Research work enabled writes dossiers at the desk; maidnoid RimTalk personas now override the ML personality text.
+
 ## 2026-07-20 - MaidnoidAdventures (skill sites, tune gizmo position, RimTalk personas)
 
 - SS merchant fully verified in-game (SilverTech letter with ship name "비비안의 심부름꾼", four maidnoid cores in stock). Silver-increase XML deployed after the game closed.

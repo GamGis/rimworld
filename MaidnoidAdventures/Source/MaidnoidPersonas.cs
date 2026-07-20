@@ -228,7 +228,7 @@ namespace MaidnoidAdventures
 
             bool safe = string.IsNullOrEmpty(nCur)
                 || LooksLikeRimTalkDefaultMech(cur)
-                || MaidnoidPersonaUtility.IsOurPersonaText(nCur);
+                || MaidnoidPersonaUtility.IsReplaceablePersonaText(nCur);
             if (!safe)
             {
                 return;
@@ -267,27 +267,62 @@ namespace MaidnoidAdventures
             return key.Translate();
         }
 
-        // 현재 언어 기준 우리 페르소나 텍스트 집합 (사용자 수정본 보존 판정용).
-        public static bool IsOurPersonaText(string normalizedText)
+        // 이 캐릭터들의 페르소나는 MA가 우선한다: 우리 텍스트뿐 아니라
+        // MechLovers 성격 시스템(PersonalityDef.rimTalkPersona)이 써 둔 텍스트도
+        // 교체 가능으로 취급한다. 사용자가 직접 쓴 커스텀 텍스트는 계속 보존된다.
+        public static bool IsReplaceablePersonaText(string normalizedText)
         {
             if (ourTexts == null)
             {
                 ourTexts = new HashSet<string>();
                 foreach (string key in PersonaKeys.Values)
                 {
-                    string text = key.Translate();
-                    if (!text.NullOrEmpty())
-                    {
-                        ourTexts.Add(string.Join(
-                            " ",
-                            text.ToString().Split(
-                                new[] { ' ', '\t', '\r', '\n' },
-                                StringSplitOptions.RemoveEmptyEntries)).Trim());
-                    }
+                    AddNormalized(key.Translate());
                 }
+
+                CollectMechLoversPersonaTexts();
             }
 
             return ourTexts.Contains(normalizedText);
+        }
+
+        private static void AddNormalized(string text)
+        {
+            if (text.NullOrEmpty())
+            {
+                return;
+            }
+
+            ourTexts.Add(string.Join(
+                " ",
+                text.Split(
+                    new[] { ' ', '\t', '\r', '\n' },
+                    StringSplitOptions.RemoveEmptyEntries)).Trim());
+        }
+
+        private static void CollectMechLoversPersonaTexts()
+        {
+            try
+            {
+                Type personalityDefType = HarmonyLib.AccessTools.TypeByName("MechLovers.PersonalityDef");
+                if (personalityDefType == null)
+                {
+                    return;
+                }
+
+                System.Reflection.FieldInfo personaField =
+                    HarmonyLib.AccessTools.Field(personalityDefType, "rimTalkPersona");
+                if (personaField == null)
+                {
+                    return;
+                }
+
+                foreach (Def def in GenDefDatabase.GetAllDefsInDatabaseForDef(personalityDefType))
+                {
+                    AddNormalized(personaField.GetValue(def) as string);
+                }
+            }
+            catch { }
         }
 
         public static void TryApplyTo(Pawn pawn)
