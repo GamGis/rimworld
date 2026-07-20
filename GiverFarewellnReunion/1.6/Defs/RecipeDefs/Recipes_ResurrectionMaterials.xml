@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 추억의 모래: 기버의 흔적(우유·털) + 글리터월드 의약품 병목 -->
+  <RecipeDef>
+    <defName>WB_Make_SandOfMemory</defName>
+    <label>추억의 모래 정제</label>
+    <description>기버가 남긴 우유와 털을, 번화계 약품의 힘을 빌려 추억의 모래로 굳힙니다.</description>
+    <jobString>추억의 모래 정제 중.</jobString>
+    <workAmount>20000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <researchPrerequisite>WB_GiverResurrection</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>WB_Giver_Milk</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WB_Giver_Wool</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>MedicineUltratech</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WB_Giver_Milk</li>
+        <li>WB_Giver_Wool</li>
+        <li>MedicineUltratech</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WB_FnR_SandOfMemory>1</WB_FnR_SandOfMemory>
+    </products>
+  </RecipeDef>
+
+  <!-- 후회의 모래: 흘러간 시간 + 럭시퍼리움 병목 -->
+  <RecipeDef>
+    <defName>WB_Make_SandOfRegret</defName>
+    <label>후회의 모래 정제</label>
+    <description>되돌릴 수 없는 시간을, 금단의 약 루시페륨에 녹여 후회의 모래로 굳힙니다.</description>
+    <jobString>후회의 모래 정제 중.</jobString>
+    <workAmount>20000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <researchPrerequisite>WB_GiverResurrection</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Luciferium</li></thingDefs></filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Chemfuel</li>
+        <li>ComponentIndustrial</li>
+        <li>Luciferium</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WB_FnR_SandOfRegret>1</WB_FnR_SandOfRegret>
+    </products>
+  </RecipeDef>
+
+  <!-- 각오의 모래: 값을 매길 수 없는 것 + 고급부품 병목 -->
+  <RecipeDef>
+    <defName>WB_Make_SandOfResolve</defName>
+    <label>각오의 모래 응결</label>
+    <description>무엇과도 바꿀 수 없는 것들을, 고급 부품으로 응결시켜 각오의 모래로 굳힙니다.</description>
+    <jobString>각오의 모래 응결 중.</jobString>
+    <workAmount>24000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>10</Intellectual>
+    </skillRequirements>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <researchPrerequisite>WB_GiverResurrection</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>50</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>300</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Plasteel</li>
+        <li>Silver</li>
+        <li>ComponentSpacer</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WB_FnR_SandOfResolve>1</WB_FnR_SandOfResolve>
+    </products>
+  </RecipeDef>
+
+</Defs>

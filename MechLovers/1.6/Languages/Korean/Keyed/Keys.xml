@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Menu_Propose>{0}에게 마음을 고백하기</MechLovers_Menu_Propose>
+  <MechLovers_Menu_Breakup>{0}와의 관계 정리하기</MechLovers_Menu_Breakup>
+  <MechLovers_Propose_Done>{0}(이)가 {1}에게 마음을 고백했습니다.</MechLovers_Propose_Done>
+  <MechLovers_Breakup_Done>{0}(이)가 {1}와의 관계를 정리했습니다.</MechLovers_Breakup_Done>
+</LanguageData>

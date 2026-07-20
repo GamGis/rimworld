@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Make_WeddingRing_Silver.label>make silver wedding ring</Make_WeddingRing_Silver.label>
+  <Make_WeddingRing_Silver.description>Craft a wedding ring from silver.</Make_WeddingRing_Silver.description>
+  <Make_WeddingRing_Silver.jobString>Making silver wedding ring</Make_WeddingRing_Silver.jobString>
+  <Make_WeddingRing_Gold.label>make gold wedding ring</Make_WeddingRing_Gold.label>
+  <Make_WeddingRing_Gold.description>Craft a wedding ring from gold.</Make_WeddingRing_Gold.description>
+  <Make_WeddingRing_Gold.jobString>Making gold wedding ring</Make_WeddingRing_Gold.jobString>
+  <Make_WeddingRing_Jade.label>make jade wedding ring</Make_WeddingRing_Jade.label>
+  <Make_WeddingRing_Jade.description>Craft a wedding ring from jade.</Make_WeddingRing_Jade.description>
+  <Make_WeddingRing_Jade.jobString>Making jade wedding ring</Make_WeddingRing_Jade.jobString>
+  <Make_WeddingRingCase.label>make ring case</Make_WeddingRingCase.label>
+  <Make_WeddingRingCase.description>Craft a ring case from leather and plasteel.</Make_WeddingRingCase.description>
+  <Make_WeddingRingCase.jobString>Making ring case</Make_WeddingRingCase.jobString>
+  <Make_WeddingRingBox_Silver.label>make silver proposal ring box</Make_WeddingRingBox_Silver.label>
+  <Make_WeddingRingBox_Silver.description>Place a silver wedding ring into a case.</Make_WeddingRingBox_Silver.description>
+  <Make_WeddingRingBox_Silver.jobString>Making silver proposal ring box</Make_WeddingRingBox_Silver.jobString>
+  <Make_WeddingRingBox_Gold.label>make gold proposal ring box</Make_WeddingRingBox_Gold.label>
+  <Make_WeddingRingBox_Gold.description>Place a gold wedding ring into a case.</Make_WeddingRingBox_Gold.description>
+  <Make_WeddingRingBox_Gold.jobString>Making gold proposal ring box</Make_WeddingRingBox_Gold.jobString>
+  <Make_WeddingRingBox_Jade.label>make jade proposal ring box</Make_WeddingRingBox_Jade.label>
+  <Make_WeddingRingBox_Jade.description>Place a jade wedding ring into a case.</Make_WeddingRingBox_Jade.description>
+  <Make_WeddingRingBox_Jade.jobString>Making jade proposal ring box</Make_WeddingRingBox_Jade.jobString>
+</LanguageData>

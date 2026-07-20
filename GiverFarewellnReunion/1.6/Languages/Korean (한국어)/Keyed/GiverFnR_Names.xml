@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!--
+    '새로운 인연'으로 태어나는 기버의 임의 이름 풀 (쉼표로 구분).
+    자유롭게 추가/삭제/수정 가능 — 재컴파일 불필요.
+    이 키가 없거나 비면 DLL 내장 기본 이름으로 폴백된다.
+    언어별로 다른 이름을 쓰려면 해당 언어 폴더(Languages/<언어>/Keyed/)에 같은 키로 넣어 덮어쓰면 된다.
+  -->
+  <WB_FnR_GiverNames>새벽,봄,별,노을,구름,이슬,바람,하늘,달빛,꽃잎,햇살,안개,서리,물결,가람,다솜,하람,미르</WB_FnR_GiverNames>
+
+  <WB_FnR_ReturnedLabel>기버의 귀환</WB_FnR_ReturnedLabel>
+  <WB_FnR_ReturnedDescWithMaster>떠난 줄 알았던 그 아이가, {0}(의) 곁으로 다시 돌아왔다.</WB_FnR_ReturnedDescWithMaster>
+  <WB_FnR_ReturnedDesc>떠난 줄 알았던 그 아이가 다시 돌아왔다.</WB_FnR_ReturnedDesc>
+
+  <WB_FnR_NoMap>맵을 찾을 수 없습니다.</WB_FnR_NoMap>
+  <WB_FnR_NoKeepsake>제단에 바칠 유품 인형이 없습니다.</WB_FnR_NoKeepsake>
+  <WB_FnR_NeedLoveCalled>'사랑이라 부르던 것'(이)가 필요합니다.</WB_FnR_NeedLoveCalled>
+  <WB_FnR_NoWornDoll>바칠 해진 인형이 없습니다.</WB_FnR_NoWornDoll>
+  <WB_FnR_CreateGiverFailed>기버를 빚어내지 못했습니다.</WB_FnR_CreateGiverFailed>
+  <WB_FnR_AltarNotFound>의식 대상(제단)을 찾지 못했습니다.</WB_FnR_AltarNotFound>
+  <WB_FnR_NewBondLabel>이어지는 인연</WB_FnR_NewBondLabel>
+  <WB_FnR_NewBondDesc>제단에 바친 해진 인형이, 잊혀진 안식처에 깃들어 있던 인연을 이곳으로 이어주었다.\n\n과거의 슬픔은 그 자리에 고이 잠들고, {0}(이)가 새로운 행복을 향해 눈을 떴다.</WB_FnR_NewBondDesc>
+  <WB_FnR_GiverCorpseNotFound>되살릴 기버 시체를 찾지 못했습니다.</WB_FnR_GiverCorpseNotFound>
+  <WB_FnR_NoGiverCorpse>되살릴 기버 시체가 없습니다.</WB_FnR_NoGiverCorpse>
+  <WB_FnR_GiverBedImprinted>기버가 침대 곳곳에 흔적을 남겼습니다. 인형과 딸기 바구니를 가까이 두는 모습이 정말 귀엽습니다.</WB_FnR_GiverBedImprinted>
+  <WB_FnR_GiverBedBerries>기버가 모아둔 딸기 {0}개를 침대맡에 살며시 내려놓았습니다.</WB_FnR_GiverBedBerries>
+  <WB_FnR_Someone>누군가</WB_FnR_Someone>
+  <WB_FnR_NewBondDescWithUser>잊혀진 안식처에 남아 있던 해진 인형이, 그 집에 깃들어 있던 인연을 {0}(에게)로 이어주었다.\n\n과거의 슬픔은 그 자리에 고이 잠들고, {1}(이)가 새로운 행복을 향해 눈을 떴다.</WB_FnR_NewBondDescWithUser>
+  <WB_FnR_GiverRaceNotFound>기버 종족을 찾을 수 없습니다.</WB_FnR_GiverRaceNotFound>
+  <WB_FnR_FarewellKeepsake>{0}(의) 곁에 {1}(의) 유품이 남았습니다.</WB_FnR_FarewellKeepsake>
+
+</LanguageData>

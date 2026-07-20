@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>MechLovers_CerebrexCommunion</defName>
+    <label>세레브렉스 공명</label>
+    <description>세레브렉스 코어의 지성이 이 메카노이드의 시스템에 잔향처럼 스며든다. 작업 속도와 이동 속도가 빨라지고, 방어력이 증가한다.</description>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.1</WorkSpeedGlobal>
+          <MoveSpeed>1.05</MoveSpeed>
+        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.1</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

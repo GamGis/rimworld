@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>MechMilkThought_Magellan</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_Magellan</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>어머니의 따뜻함</label>
+        <description>마젤란의 우유는 묘하게 따뜻해. 부드러운 포옹 같은... 분명히 어머니 같은 감각이야.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_TheBlackGoat</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_TheBlackGoat</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>어둠 속 보이는 길</label>
+        <description>검은 염소의 우유가 혈관을 통해 그림자처럼 흘러. 모든 것이 더 날카롭고, 더 명확하게 느껴져... 하지만 손에 닿지 않는 곳에서 무언가가 속삭여... 짜릿해.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_SteelVivian</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_SteelVivian</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>탁월한 분석력</label>
+        <description>스틸비비안의 우유가 기묘한 명석함을 남겼어. 잠깐이나마, 별들을 횡단하는 과학선의 광대한 지성에 접속한 느낌이었어. 모든 문제에 다음 생각 너머로 답이 기다리고 있는 것만 같네.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_StormMarina</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_StormMarina</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>함장의 시야</label>
+        <description>스톰... 마리나의 우유를 마시고 나니, 머리 위로 별들이 흐르고 항법 데이터가 시야 한쪽에 떠 있는 듯한 감각이 들어. 함장이 직접 짜준 거라는데... 영광인 거겠지?</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_PhantomSail</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_PhantomSail</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>월척이다!</label>
+        <description>팬텀세일의 우유에선 어쩐지 바다 냄새가 나는 것 같아. 수면을 들여다보면 평소엔 보이지 않던 그림자들이 보일 것 같은 기분이 들어. 오늘은 분명 대어를 낚을 수 있겠지.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_Sortie</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_Sortie</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>사자의 심장</label>
+        <description>솔티라이언의 우유를 마시니 몸이 부쩍 가벼워졌어. 통증도 아주 멀게 느껴지고, 시야 끝까지 또렷하게 보여... 마치 잠시나마 라이언하트 부대원이 된 것 같아.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

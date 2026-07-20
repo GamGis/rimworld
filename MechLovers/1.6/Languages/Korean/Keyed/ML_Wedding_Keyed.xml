@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Engage>{0}에게 청혼하기</MechLovers_Engage>
+  <MechLovers_Engage_NotLovers>아직 연인이 아니다</MechLovers_Engage_NotLovers>
+  <MechLovers_Engage_NeedRing>결혼 반지가 필요하다</MechLovers_Engage_NeedRing>
+  <MechLovers_Engage_AlreadyEngaged>이미 약혼했다</MechLovers_Engage_AlreadyEngaged>
+  <MechLovers_Engage_AlreadyMarried>이미 부부다</MechLovers_Engage_AlreadyMarried>
+  <MechLovers_Engage_HasOtherFiance>{0}(와)과 약혼한 상태다</MechLovers_Engage_HasOtherFiance>
+  <MechLovers_Engage_HasSpouse>{0}(와)과 이미 부부다</MechLovers_Engage_HasSpouse>
+  <MechLovers_Engaged_Label>{0}(와)과의 약혼</MechLovers_Engaged_Label>
+  <MechLovers_Engaged_Text>{0}(이)가 {1} 앞에 섰다.\n\n반지는 이미 두 사람의 손가락에 있었다. 그것은 마음의 증표였지, 약속은 아니었다.\n\n오늘 {0}(은)는 약속을 하기로 했다.\n\n{1}(은)는 한참 동안 대답하지 않았다. 연산이 오래 걸렸던 것인지, 아니면 그저 이 순간을 조금 더 붙잡고 싶었던 것인지는 알 수 없다.\n\n이제 예식만 남았다. 하객이 모이고, 두 사람은 나란히 설 것이다.</MechLovers_Engaged_Text>
+  <MechLovers_Married_Label>기계의 맹세</MechLovers_Married_Label>
+  <MechLovers_Married_Text>{0}(와)과 {1}(은)는 모두가 지켜보는 앞에서 서로의 유대를 확인했다.\n\n그것이 사람들이 말하는 결혼과 같은 것인지, 기계가 정말로 사랑을 이해하는지는 아무도 확신할 수 없다.\n\n다만 {1}(은)는 {0}의 이름을 정확히 불렀고, 그 곁을 오래도록 떠나지 않았다.</MechLovers_Married_Text>
+</LanguageData>

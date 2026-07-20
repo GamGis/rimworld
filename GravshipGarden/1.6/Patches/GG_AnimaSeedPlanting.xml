@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- =====================================================================
+       영혼나무 심기 밸런스 패치
+
+       [배경 — 디컴파일로 확인]
+         씨앗 심기는 바닐라 CompPlantable → WorkGiver_PlantSeed → JobDriver_PlantSeed
+         를 그대로 탄다. 이때
+           - 심는 데 걸리는 시간 = PlantProperties.sowWork
+           - 심을 수 있는 지형   = PlantProperties.fertilityMin (CanPlantAt 이 검사)
+         를 사용한다.
+
+         바닐라 영혼나무는 원래 "심을 수 없는 나무"라 이 값들이 심기용으로
+         조정된 적이 없다. 그대로 두면 심는 데 한세월이 걸리고, 비옥도가 낮은
+         모래 같은 땅에도 심어진다.
+
+       [스킬 제한이 없는 이유 — 디컴파일로 확인]
+         sowMinSkill 은 WorkGiver_GrowerSow(성장 구역 파종)에서만 검사된다.
+         씨앗 아이템 심기 경로(CompPlantable → WorkGiver_PlantSeed)는 스킬을
+         보지 않으므로 sowMinSkill 을 넣어도 무시된다. (구라넬렌 포드도 동일)
+         씨앗 자체가 희귀품 상인에게서만 드물게 나오므로 그것이 게이트 역할을 한다.
+
+       [주의]
+         RimWorld 에는 PatchOperationAddOrReplace 가 없다.
+         필드가 이미 있으면 Replace, 없으면 Add 해야 하므로
+         PatchOperationConditional 로 각각 분기한다.
+       ===================================================================== -->
+
+  <!-- ① 심는 시간 (sowWork) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/sowWork</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/sowWork</xpath>
+      <value>
+        <sowWork>1200</sowWork>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+      <value>
+        <sowWork>1200</sowWork>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- ② 최소 비옥도 (모래 0.1 / 자갈 0.6 차단, 흙 0.7~ 만 허용) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/fertilityMin</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/fertilityMin</xpath>
+      <value>
+        <fertilityMin>0.7</fertilityMin>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+      <value>
+        <fertilityMin>0.7</fertilityMin>
+      </value>
+    </nomatch>
+  </Operation>
+
+
+  <!-- ③ 모래/진흙류 명시적 금지 (이중 안전장치) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/terrainBlacklist</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/terrainBlacklist</xpath>
+      <value>
+        <terrainBlacklist>
+          <li>Sand</li>
+          <li>SoftSand</li>
+          <li>Gravel</li>
+          <li>Mud</li>
+          <li>Marsh</li>
+        </terrainBlacklist>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+      <value>
+        <terrainBlacklist>
+          <li>Sand</li>
+          <li>SoftSand</li>
+          <li>Gravel</li>
+          <li>Mud</li>
+          <li>Marsh</li>
+        </terrainBlacklist>
+      </value>
+    </nomatch>
+  </Operation>
+
+</Patch>

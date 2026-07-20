@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_EnterCasketLabel>Enter cryptosleep casket</MechLovers_EnterCasketLabel>
+  <MechLovers_EnterCasketDesc>Send this mechanoid partner to the nearest empty cryptosleep casket.
+
+If it rests in a casket attached to the ship, it launches with you and appears in the ending credits.</MechLovers_EnterCasketDesc>
+  <MechLovers_NoCasketAvailable>No empty cryptosleep casket available.</MechLovers_NoCasketAvailable>
+  <MechLovers_BoardShuttleLabel>Enter shuttle</MechLovers_BoardShuttleLabel>
+  <MechLovers_BoardShuttleDesc>Send this mechanoid partner to the nearest boardable shuttle.
+
+It can ride escape-ending shuttles, such as the Royal Ascent, with your colonists.</MechLovers_BoardShuttleDesc>
+  <MechLovers_NoShuttleAvailable>No boardable shuttle available.</MechLovers_NoShuttleAvailable>
+</LanguageData>

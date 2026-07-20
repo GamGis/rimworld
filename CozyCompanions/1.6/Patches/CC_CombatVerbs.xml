@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ================================================================
+       캬루 (Karyl) — 원거리 verb 2개 추가
+       
+       VEF/MVCF가 없으면 이 패치 전체가 무시됨.
+       MVCF의 RangedAnimals + IntegratedToggle 기능이
+       동물 ThingDef의 verbs를 원거리 공격으로 인식해줌.
+       
+       기본기: 썬더 볼트 — 단일+스플래시, 빠른 쿨다운
+       궁극기: 그림 버스트 — 범위 폭발+기절, 긴 쿨다운
+       ================================================================ -->
+  <Operation Class="PatchOperationSequence" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <success>Always</success>
+    <operations>
+      <!-- verbs 요소가 없으면 먼저 생성 -->
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Karyl"]/verbs</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Karyl"]</xpath>
+        <value>
+          <verbs />
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/ThingDef[defName="Karyl"]/verbs</xpath>
+    <value>
+      <!-- 썬더 볼트 (기본기) -->
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <label>썬더 볼트</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>CC_Bullet_ThunderBolt</defaultProjectile>
+        <warmupTime>1.8</warmupTime>
+        <range>23</range>
+        <defaultCooldownTime>2.5</defaultCooldownTime>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+      <!-- 그림 버스트 (궁극기) -->
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <label>그림 버스트</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>CC_Bullet_GrimBurst</defaultProjectile>
+        <forcedMissRadius>2.5</forcedMissRadius>
+        <warmupTime>3.0</warmupTime>
+        <range>23</range>
+        <defaultCooldownTime>5.0</defaultCooldownTime>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>16</muzzleFlashScale>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ================================================================
+       버터 (Butter) — 원거리 verb 1개 추가
+       
+       짱돌 새총: 단발 둔기, 심플.
+       ================================================================ -->
+  <Operation Class="PatchOperationSequence" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Butter"]/verbs</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Butter"]</xpath>
+        <value>
+          <verbs />
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/ThingDef[defName="Butter"]/verbs</xpath>
+    <value>
+      <!-- 짱돌 새총 -->
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <label>새쭁!</label>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>CC_Bullet_ButterRock</defaultProjectile>
+        <warmupTime>1.5</warmupTime>
+        <range>21</range>
+        <defaultCooldownTime>2.2</defaultCooldownTime>
+        <soundCast>Shot_Revolver</soundCast>
+        <soundCastTail>GunTail_Light</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

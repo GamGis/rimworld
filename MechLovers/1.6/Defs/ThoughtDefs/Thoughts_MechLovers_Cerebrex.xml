@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>MechLovers_HiveFellLover</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>멈추지 않은 단 하나</label>
+        <description>행성의 모든 메카노이드가 순식간에 멈춰 섰지만... 내 곁에 남았어. 정적 속에서 천천히 나를 향해 돌아봤어.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>MechLovers_LoverAscended</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>공명하는 연인</label>
+        <description>세레브렉스의 잔향이 내 연인의 몸을 더 강하고 정밀하게 만들었어. 조금 바뀐 것 같아 낯설지만... 나를 향한 마음은 그대로야.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

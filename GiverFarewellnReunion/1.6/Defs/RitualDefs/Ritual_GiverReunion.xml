@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ 1) 타겟: 제단에서 진행 (소모형 건물 방식) ============ -->
+  <RitualObligationTargetFilterDef>
+    <defName>WB_GiverAltarTarget</defName>
+    <workerClass>RitualObligationTargetWorker_ConsumableBuilding</workerClass>
+    <thingDefs>
+      <li>WB_GiverAltar</li>
+    </thingDefs>
+  </RitualObligationTargetFilterDef>
+
+  <!-- ============ 2) 행동: 제단 주위에 모여 진행 (CelebrationTree 미러링) ============ -->
+  <RitualBehaviorDef>
+    <defName>WB_GiverReunionBehavior</defName>
+    <workerClass>GiverFarewellnReunion.RitualBehaviorWorker_GiverReunion</workerClass>
+    <durationTicks>3000</durationTicks>
+    <roles>
+      <li Class="GiverFarewellnReunion.RitualRoleColonist_GiverMaster">
+        <label>주인</label>
+        <categoryLabel>주인</categoryLabel>
+        <id>mourner</id>
+        <required>True</required>
+        <maxCount>1</maxCount>
+      </li>
+    </roles>
+    <spectatorsLabel>참여자</spectatorsLabel>
+    <spectatorGerund>참여</spectatorGerund>
+    <stages>
+      <li>
+        <defaultDuty>Spectate</defaultDuty>
+        <spectateDistanceOverride>2~4</spectateDistanceOverride>
+        <endTriggers>
+          <li Class="StageEndTrigger_DurationPercentage">
+            <percentage>1</percentage>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>mourner</roleId>
+            <dutyDef>WB_StandAtAltar</dutyDef>
+            <customPositions>
+              <li Class="RitualPosition_InFrontThingCenter" />
+              <li Class="RitualPosition_PreferredAdjacentCellCardinal" />
+              <li Class="RitualPosition_BesideThing" />
+            </customPositions>
+          </li>
+        </roleBehaviors>
+      </li>
+    </stages>
+  </RitualBehaviorDef>
+
+  <!-- ============ 3) 결과: 커스텀 C# worker (1단계는 스텁) ============ -->
+  <RitualOutcomeEffectDef>
+    <defName>WB_GiverReunionOutcome</defName>
+    <description>제단에 바친 것을 매개로, 떠난 기버를 다시 불러온다.</description>
+    <workerClass>GiverFarewellnReunion.RitualOutcomeEffectWorker_GiverReunion</workerClass>
+    <givesDevelopmentPoints>false</givesDevelopmentPoints>
+    <warnOnLowQuality>false</warnOnLowQuality>
+    <comps>
+      <li Class="RitualOutcomeComp_ParticipantCount">
+        <label>참여자 수</label>
+        <curve>
+          <points>
+            <li>(1, 0.2)</li>
+            <li>(3, 0.5)</li>
+            <li>(5, 0.8)</li>
+            <li>(8, 1)</li>
+          </points>
+        </curve>
+      </li>
+    </comps>
+    <outcomeChances>
+      <li>
+        <label>완료</label>
+        <chance>1</chance>
+        <description>재회 의식이 완성되어, 떠난 기버가 돌아온다.</description>
+        <positivityIndex>2</positivityIndex>
+      </li>
+    </outcomeChances>
+  </RitualOutcomeEffectDef>
+
+  <!-- ============ 4) 패턴: 위 셋을 묶고, 아무때나 수동 시작 ============ -->
+  <RitualPatternDef>
+    <defName>WB_GiverReunion</defName>
+    <alwaysStartAnytime>true</alwaysStartAnytime>
+    <ritualObligationTargetFilter>WB_GiverAltarTarget</ritualObligationTargetFilter>
+    <ritualBehavior>WB_GiverReunionBehavior</ritualBehavior>
+    <ritualOutcomeEffect>WB_GiverReunionOutcome</ritualOutcomeEffect>
+    <ritualOnlyForIdeoMembers>false</ritualOnlyForIdeoMembers>
+  </RitualPatternDef>
+
+  <!-- ============ 5) Precept: 이데올로기에 등록 (런타임 주입됨) ============ -->
+  <PreceptDef>
+    <defName>WB_GiverReunionRitual</defName>
+    <label>기버 재회 의식</label>
+    <description>제단에 인형과 '사랑이라 부르던 것'을 바쳐, 떠난 기버를 다시 불러오는 의식.</description>
+    <issue>Ritual</issue>
+    <preceptClass>Precept_Ritual</preceptClass>
+    <ritualPatternBase>WB_GiverReunion</ritualPatternBase>
+    <classic>true</classic>
+    <visible>false</visible>
+    <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+    <useRepeatPenalty>false</useRepeatPenalty>
+    <selectionWeight>1.0</selectionWeight>
+    <capitalizeAsTitle>false</capitalizeAsTitle>
+    <mergeRitualGizmosFromAllIdeos>true</mergeRitualGizmosFromAllIdeos>
+  </PreceptDef>
+
+</Defs>

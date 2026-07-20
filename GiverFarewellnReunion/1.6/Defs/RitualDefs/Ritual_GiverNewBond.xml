@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============ 1) 타겟: 제단에서 진행 ============ -->
+  <RitualObligationTargetFilterDef>
+    <defName>WB_GiverNewBondTarget</defName>
+    <workerClass>RitualObligationTargetWorker_ConsumableBuilding</workerClass>
+    <thingDefs>
+      <li>WB_GiverAltar</li>
+    </thingDefs>
+  </RitualObligationTargetFilterDef>
+
+  <!-- ============ 2) 행동: 제단 앞에서 진행 (재회와 동일 연출, 게이트만 인형) ============ -->
+  <RitualBehaviorDef>
+    <defName>WB_GiverNewBondBehavior</defName>
+    <workerClass>GiverFarewellnReunion.RitualBehaviorWorker_GiverNewBond</workerClass>
+    <durationTicks>3000</durationTicks>
+    <roles>
+      <!-- 새 인연은 기존 주인이 없어도 되므로 일반 콜로니스트 역할 -->
+      <li Class="RitualRoleColonist">
+        <label>인도자</label>
+        <categoryLabel>인도자</categoryLabel>
+        <id>mourner</id>
+        <required>True</required>
+        <maxCount>1</maxCount>
+      </li>
+    </roles>
+    <spectatorsLabel>참여자</spectatorsLabel>
+    <spectatorGerund>참여</spectatorGerund>
+    <stages>
+      <li>
+        <defaultDuty>Spectate</defaultDuty>
+        <spectateDistanceOverride>2~4</spectateDistanceOverride>
+        <endTriggers>
+          <li Class="StageEndTrigger_DurationPercentage">
+            <percentage>1</percentage>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>mourner</roleId>
+            <dutyDef>WB_StandAtAltar</dutyDef>
+            <customPositions>
+              <li Class="RitualPosition_InFrontThingCenter" />
+              <li Class="RitualPosition_PreferredAdjacentCellCardinal" />
+              <li Class="RitualPosition_BesideThing" />
+            </customPositions>
+          </li>
+        </roleBehaviors>
+      </li>
+    </stages>
+  </RitualBehaviorDef>
+
+  <!-- ============ 3) 결과: 인형 소모 → 새 기버 ============ -->
+  <RitualOutcomeEffectDef>
+    <defName>WB_GiverNewBondOutcome</defName>
+    <description>제단에 바친 해진 인형을 매개로, 잊혀진 안식처의 인연을 이어 새 기버를 데려온다.</description>
+    <workerClass>GiverFarewellnReunion.RitualOutcomeEffectWorker_GiverNewBond</workerClass>
+    <givesDevelopmentPoints>false</givesDevelopmentPoints>
+    <warnOnLowQuality>false</warnOnLowQuality>
+    <comps>
+      <li Class="RitualOutcomeComp_ParticipantCount">
+        <label>참여자 수</label>
+        <curve>
+          <points>
+            <li>(1, 0.2)</li>
+            <li>(3, 0.5)</li>
+            <li>(5, 0.8)</li>
+            <li>(8, 1)</li>
+          </points>
+        </curve>
+      </li>
+    </comps>
+    <outcomeChances>
+      <li>
+        <label>완료</label>
+        <chance>1</chance>
+        <description>의식이 완성되어, 새로운 인연이 눈을 뜬다.</description>
+        <positivityIndex>2</positivityIndex>
+      </li>
+    </outcomeChances>
+  </RitualOutcomeEffectDef>
+
+  <!-- ============ 4) 패턴 ============ -->
+  <RitualPatternDef>
+    <defName>WB_GiverNewBond</defName>
+    <alwaysStartAnytime>true</alwaysStartAnytime>
+    <ritualObligationTargetFilter>WB_GiverNewBondTarget</ritualObligationTargetFilter>
+    <ritualBehavior>WB_GiverNewBondBehavior</ritualBehavior>
+    <ritualOutcomeEffect>WB_GiverNewBondOutcome</ritualOutcomeEffect>
+    <ritualOnlyForIdeoMembers>false</ritualOnlyForIdeoMembers>
+  </RitualPatternDef>
+
+  <!-- ============ 5) Precept (런타임 주입됨) ============ -->
+  <PreceptDef>
+    <defName>WB_GiverNewBondRitual</defName>
+    <label>새로운 인연</label>
+    <description>제단에 해진 인형을 바쳐, 잊혀진 안식처에 깃들어 있던 인연을 이어 새로운 기버를 맞이하는 의식.</description>
+    <issue>Ritual</issue>
+    <preceptClass>Precept_Ritual</preceptClass>
+    <ritualPatternBase>WB_GiverNewBond</ritualPatternBase>
+    <classic>true</classic>
+    <visible>false</visible>
+    <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+    <useRepeatPenalty>false</useRepeatPenalty>
+    <selectionWeight>1.0</selectionWeight>
+    <capitalizeAsTitle>false</capitalizeAsTitle>
+    <mergeRitualGizmosFromAllIdeos>true</mergeRitualGizmosFromAllIdeos>
+  </PreceptDef>
+
+</Defs>

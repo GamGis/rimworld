@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechMilk_Magellan.label>Magellan's "special" milk</MechMilk_Magellan.label>
+  <MechMilk_Magellan.description>"Drink up, sweetie."\nA luminescent milk extracted from the maidnoid Magellan. Infused with advanced nano-particles that temporarily enhance manipulation, movement, and blood circulation. Brewed by Magellan's maternal instinct module, it carries a mother's warmth and tender comfort.</MechMilk_Magellan.description>
+
+  <MechMilk_TheBlackGoat.label>The Black Goat's pitch black milk</MechMilk_TheBlackGoat.label>
+  <MechMilk_TheBlackGoat.description>"..."\nA viscous, pitch-black milk extracted from The Black Goat. It pulses faintly with an unnatural warmth and smells of iron and ozone. Those who drink it report heightened awareness and an eerie sense of clarity — but also whispers at the edge of perception. The line between enlightenment and madness grows thin.</MechMilk_TheBlackGoat.description>
+
+  <MechMilk_SteelVivian.label>SteelVivian's analysis milk</MechMilk_SteelVivian.label>
+  <MechMilk_SteelVivian.description>"Hmm~ so that's the kind of taste you have?"\nA shimmering, silvery milk extracted from SteelVivian. It contains microscopic computational nano-particles derived from the vast processing power of the ST-00 SteelVivian science vessel. Those who drink it experience a temporary surge in cognitive ability and research efficiency, as if briefly connected to a stellar-scale neural network.</MechMilk_SteelVivian.description>
+
+  <MechMilk_StormMarina.label>StormMarina's voyage milk</MechMilk_StormMarina.label>
+  <MechMilk_StormMarina.description>"Be honored... and drop the 'Storm' part when you call me."\nA milk extracted from ST-05 StormMarina, captain of Silversol's pioneer fleet. It contains precision navigation nano-particles derived from her fleet command module, temporarily enhancing the drinker's cognition and spatial awareness. The pilot assistance during gravship launch procedures rises dramatically.</MechMilk_StormMarina.description>
+
+  <MechMilk_PhantomSail.label>PhantomSail's sea-breeze milk</MechMilk_PhantomSail.label>
+  <MechMilk_PhantomSail.description>"You know, I could give you something even better~"\nA milk extracted from ST-04 PhantomSail, Silversol's strike captain. Fishing data accumulated from her peacetime hobby is encoded into the nano-particles, granting the drinker a temporary intuition for detecting rare aquatic life beneath the surface. StormMarina might shriek again if she hears about it, but PhantomSail couldn't care less.</MechMilk_PhantomSail.description>
+
+  <MechMilk_Sortie.label>Sortie's valor milk</MechMilk_Sortie.label>
+  <MechMilk_Sortie.description>"Milk's good for you, y'know! Just trust this big sis! Wanna take a picture together?"\nA milk extracted from ST-01 Sortie, First Maidchief of Silversol Heavy Industries. The enhancement nano-particles extracted from her military combat module simultaneously raise the drinker's pain threshold, vision, and mobility. One sip is enough to briefly feel like a member of the Lionheart Squad.</MechMilk_Sortie.description>
+</LanguageData>

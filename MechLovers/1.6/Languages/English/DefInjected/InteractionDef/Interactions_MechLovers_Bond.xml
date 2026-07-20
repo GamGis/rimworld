@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Affection.label>tender touch</MechLovers_Affection.label>
+  <MechLovers_Affection.logRules.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef] stepped close to [RECIPIENT_nameDef] with tenderness.</li>
+    <li>r_logentry->[INITIATOR_nameDef] gently took [RECIPIENT_nameDef]'s hand.</li>
+  </MechLovers_Affection.logRules.rulesStrings>
+</LanguageData>

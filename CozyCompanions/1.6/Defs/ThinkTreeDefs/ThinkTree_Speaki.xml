@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThinkTreeDef>
+    <defName>Speaki_CleanBehavior</defName>
+    <insertTag>Animal_PreWander</insertTag>
+    <insertPriority>100</insertPriority>
+    
+    <thinkRoot Class="ThinkNode_ConditionalHasFaction">
+      <subNodes>
+        <li Class="ThinkNode_ConditionalPawnKind">
+          <pawnKind>Speaki</pawnKind> 
+          <subNodes>
+            <li Class="CozyCompanions.JobGiver_SpeakiClean" />
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+</Defs>

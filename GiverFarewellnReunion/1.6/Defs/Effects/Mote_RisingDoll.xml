@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 부활 의식 때 유품 인형이 스르륵 떠오르며 사라지는 연출용 모트 -->
+  <ThingDef ParentName="MoteBase">
+    <defName>WB_FnR_RisingDollMote</defName>
+    <thingClass>MoteThrown</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Item/Keepsake/WB_Giver_Doll</texPath>
+      <graphicClass>Graphic_Mote</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <mote>
+      <fadeInTime>0.5</fadeInTime>
+      <solidTime>5</solidTime>
+      <fadeOutTime>48</fadeOutTime>
+    </mote>
+  </ThingDef>
+
+</Defs>

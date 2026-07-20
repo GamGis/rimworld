@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 메카: 연인 곁에서 작업/이동 속도 상승 -->
+  <HediffDef>
+    <defName>MechLovers_LoverBond_Mech</defName>
+    <label>연인과의 유대</label>
+    <description>연인이 곁에 있어 회로가 한결 활기차게 돈다. 작업과 이동이 빨라진다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.15</WorkSpeedGlobal>
+          <MoveSpeed>1.1</MoveSpeed>
+          <MechEnergyUsageFactor>0.85</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 메카나이터(사람): 메카 연인과의 교감으로 대역폭 증가 (연인 수만큼, 최대 3) -->
+  <HediffDef>
+    <defName>MechLovers_LoverBond_Mechanitor</defName>
+    <label>메카노이드와의 교감</label>
+    <description>연인과의 깊은 교감이, 더 많은 메카노이드를 다룰 여유를 만든다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>6</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <minSeverity>0</minSeverity>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statOffsets>
+          <MechBandwidth>1</MechBandwidth>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statOffsets>
+          <MechBandwidth>2</MechBandwidth>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statOffsets>
+          <MechBandwidth>3</MechBandwidth>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <statOffsets>
+          <MechBandwidth>4</MechBandwidth>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <statOffsets>
+          <MechBandwidth>5</MechBandwidth>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <statOffsets>
+          <MechBandwidth>6</MechBandwidth>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

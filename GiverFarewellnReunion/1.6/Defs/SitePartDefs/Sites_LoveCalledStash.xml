@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- '사랑이라 부르던 것'이 잠들어 있는 위험한 유적 (위협이 지킴) -->
+  <SitePartDef>
+    <defName>WB_FnR_LoveCalledStash</defName>
+    <label>잊혀진 유적</label>
+    <description>오래된 archotech 파편 하나가 잠들어 있는 폐허. 무언가가 그것을 지키고 있다.</description>
+    <workerClass>GiverFarewellnReunion.SitePartWorker_LoveCalledStash</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>WB_FnR_LoveCalledStash</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 보관소 내용물(LoveCalled)을 맵 중앙 부근에 스폰 (바닐라 GenStep 재활용) -->
+  <GenStepDef>
+    <defName>WB_FnR_LoveCalledStash</defName>
+    <linkWithSite>WB_FnR_LoveCalledStash</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_ItemStash">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

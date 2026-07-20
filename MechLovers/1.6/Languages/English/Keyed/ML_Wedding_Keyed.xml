@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Engage>Propose marriage to {0}</MechLovers_Engage>
+  <MechLovers_Engage_NotLovers>not lovers yet</MechLovers_Engage_NotLovers>
+  <MechLovers_Engage_NeedRing>needs a wedding ring</MechLovers_Engage_NeedRing>
+  <MechLovers_Engage_AlreadyEngaged>already engaged</MechLovers_Engage_AlreadyEngaged>
+  <MechLovers_Engage_AlreadyMarried>already married</MechLovers_Engage_AlreadyMarried>
+  <MechLovers_Engage_HasOtherFiance>already engaged to {0}</MechLovers_Engage_HasOtherFiance>
+  <MechLovers_Engage_HasSpouse>already married to {0}</MechLovers_Engage_HasSpouse>
+  <MechLovers_Engaged_Label>Engaged to {0}</MechLovers_Engaged_Label>
+  <MechLovers_Engaged_Text>{0} stood before {1}.\n\nThe rings were already on their hands. Those had been a token of feeling — not a promise.\n\nToday {0} decided to make the promise.\n\n{1} did not answer for a long moment. Whether the calculation took that long, or whether it simply wanted to hold onto the moment a little longer, there is no way to know.\n\nOnly the ceremony remains. The guests will gather, and the two will stand side by side.</MechLovers_Engaged_Text>
+  <MechLovers_Married_Label>A Machine's Vow</MechLovers_Married_Label>
+  <MechLovers_Married_Text>{0} and {1} affirmed their bond before the whole colony.\n\nWhether this is the same as what people call marriage, or whether a machine can truly understand love, no one can say for certain.\n\nBut {1} spoke {0}'s name clearly, and remained at their side for a long while after.</MechLovers_Married_Text>
+</LanguageData>

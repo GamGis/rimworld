@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Giver: Farewell n Reunion</name>
+  <author>GamGi</author>
+  <packageId>GG.GiverFarewellnReunion</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>기버(Giver) 모드용 작별과 재회 애드온.
+
+이별의 슬픔을 견뎌낸 끝에 그 아이를 다시 만나는 길을 더한다.
+
+- 부활 혈청: 쓰러진 기버의 시체를 직접 되살린다.
+- 기버 제단: 간직한 인형을 바쳐, 시체가 없어도 유언장으로 그 아이를 다시 빚어낸다.
+- 재회 무드 + 달려와 안기는 연출.
+- 유품 인형은 시간으로 사라지지 않고, 재회의 순간에만 흩어진다.
+- 기버 시체 도축 완전 차단.
+
+원본 GiverTheColonyHelper.dll 은 수정하지 않으며, 전부 리플렉션으로 접근한다.
+반드시 Giver 모드 뒤에 로드되어야 한다.
+
+(개인용 애드온 / 원본 제작자 seeki)</description>
+
+  <modDependencies>
+    <li>
+      <packageId>WindChime.GiverTheColonyHelper</packageId>
+      <displayName>Giver</displayName>
+    </li>
+  </modDependencies>
+
+  <loadAfter>
+    <li>WindChime.GiverTheColonyHelper</li>
+  </loadAfter>
+</ModMetaData>

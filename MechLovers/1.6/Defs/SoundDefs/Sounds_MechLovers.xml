@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SoundDef>
+    <defName>MechLovers_ProposeSong</defName>
+    <context>MapOnly</context>
+    <sustain>true</sustain>
+    <priorityMode>PrioritizeNearest</priorityMode>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>Propose</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~45</volumeRange>
+        <pitchRange>1~1</pitchRange>
+        <onCamera>true</onCamera>
+      </li>
+    </subSounds>
+  </SoundDef>
+</Defs>

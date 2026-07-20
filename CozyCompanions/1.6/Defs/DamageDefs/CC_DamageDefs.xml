@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       CC_Damage_Magic — 마법 데미지 (썬더 볼트 메인 타격용)
+       
+       화상 부상을 생성하지만 폭발/화염이 아닌 "순수 마법" 데미지.
+       ================================================================ -->
+  <DamageDef>
+    <defName>CC_Damage_Magic</defName>
+    <label>마법</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <harmsHealth>true</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>true</canInterruptJobs>
+    <externalViolence>true</externalViolence>
+    <hediff>Burn</hediff>
+    <hediffSkin>Burn</hediffSkin>
+    <hediffSolid>Crack</hediffSolid>
+    <harmAllLayersUntilOutside>false</harmAllLayersUntilOutside>
+    <impactSoundType>Bullet</impactSoundType>
+    <defaultArmorPenetration>0.40</defaultArmorPenetration>
+    <buildingDamageFactor>0.3</buildingDamageFactor>
+  </DamageDef>
+
+  <!-- ================================================================
+       CC_Damage_GrimBurst — 그림 버스트 폭발 데미지
+       
+       커스텀 DamageWorker: 기절(1.5초) + Daze 디버프 자동 부여.
+       Projectile_Explosive가 이 DamageDef로 폭발을 생성하면
+       범위 내 모든 적에게 Worker가 적용됨.
+       ================================================================ -->
+  <DamageDef>
+    <defName>CC_Damage_GrimBurst</defName>
+    <label>마법 폭발</label>
+    <workerClass>CozyCompanions.DamageWorker_GrimBurst</workerClass>
+    <isExplosive>true</isExplosive>
+    <harmsHealth>true</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>true</canInterruptJobs>
+    <externalViolence>true</externalViolence>
+    <hediff>Burn</hediff>
+    <hediffSkin>Burn</hediffSkin>
+    <hediffSolid>Crack</hediffSolid>
+    <harmAllLayersUntilOutside>false</harmAllLayersUntilOutside>
+    <defaultArmorPenetration>0.50</defaultArmorPenetration>
+    <buildingDamageFactor>0.5</buildingDamageFactor>
+    <plantDamageFactor>1.5</plantDamageFactor>
+  </DamageDef>
+
+  <!-- ================================================================
+       CC_Damage_ElementalStorm — 븜돌이 원소 폭풍 데미지
+       화염 + Daze 디버프 부여.
+       ================================================================ -->
+  <DamageDef>
+    <defName>CC_Damage_ElementalStorm</defName>
+    <label>원소 폭풍</label>
+    <workerClass>CozyCompanions.DamageWorker_ElementalStorm</workerClass>
+    <isExplosive>true</isExplosive>
+    <harmsHealth>true</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>true</canInterruptJobs>
+    <externalViolence>true</externalViolence>
+    <hediff>Burn</hediff>
+    <hediffSkin>Burn</hediffSkin>
+    <hediffSolid>Crack</hediffSolid>
+    <defaultArmorPenetration>0.40</defaultArmorPenetration>
+    <buildingDamageFactor>0.4</buildingDamageFactor>
+  </DamageDef>
+
+  <!-- ================================================================
+       CC_Damage_JudgmentEnd — 꾸까 심판의 끝 데미지
+       범위 기절 3초.
+       ================================================================ -->
+  <DamageDef>
+    <defName>CC_Damage_JudgmentEnd</defName>
+    <label>심판</label>
+    <workerClass>CozyCompanions.DamageWorker_JudgmentEnd</workerClass>
+    <isExplosive>true</isExplosive>
+    <harmsHealth>true</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <canInterruptJobs>true</canInterruptJobs>
+    <externalViolence>true</externalViolence>
+    <hediff>Bruise</hediff>
+    <hediffSkin>Bruise</hediffSkin>
+    <hediffSolid>Crack</hediffSolid>
+    <defaultArmorPenetration>0.30</defaultArmorPenetration>
+    <buildingDamageFactor>0.2</buildingDamageFactor>
+  </DamageDef>
+
+</Defs>

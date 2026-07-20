@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef Name="MechBaby_WombInstalledBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>정상</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MechBaby_WombInstalledBase">
+    <defName>MechBaby_WombInstalled</defName>
+    <label>인공 자궁</label>
+    <description>인공 자궁이 이식되어 있습니다. 정자를 받아 인간 아이를 잉태할 수 있습니다.</description>
+  </HediffDef>
+
+  <HediffDef ParentName="MechBaby_WombInstalledBase">
+    <defName>MechBaby_WombInstalled_Bionic</defName>
+    <label>생체공학 자궁</label>
+    <description>메카나이트 기반의 생체공학 자궁이 이식되어 있습니다. 빠른 임신 주기와 향상된 보호 기능을 제공합니다.</description>
+  </HediffDef>
+
+  <HediffDef ParentName="MechBaby_WombInstalledBase">
+    <defName>MechBaby_WombInstalled_Archotech</defName>
+    <label>초월공학 자궁</label>
+    <description>초월공학으로 만들어진 신비로운 자궁이 이식되어 있습니다. 아기에게 최적의 환경을 제공합니다.</description>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechBaby_Ovulation</defName>
+    <label>배란</label>
+    <description>인공 자궁의 배란 주기가 도래했습니다. 지금 정자를 주입하거나 침대에서 함께 시간을 보내면 임신할 수 있습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.7, 0.85)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>가임기</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechBaby_Gestation</defName>
+    <label>생명 잉태</label>
+    <description>인공 자궁 내에서 인간 배아가 자라고 있습니다.</description>
+    <hediffClass>MechBaby.Hediff_MechGestation</hediffClass>
+    <defaultLabelColor>(0.85, 0.55, 0.95)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.001</initialSeverity>
+    <stages>
+      <li>
+        <label>초기</label>
+        <minSeverity>0</minSeverity>
+        <statFactors>
+          <MechEnergyUsageFactor>1.10</MechEnergyUsageFactor>
+          <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+      <li>
+        <label>중기</label>
+        <minSeverity>0.34</minSeverity>
+        <statFactors>
+          <MechEnergyUsageFactor>1.15</MechEnergyUsageFactor>
+          <WorkSpeedGlobal>0.90</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+      <li>
+        <label>후기</label>
+        <minSeverity>0.67</minSeverity>
+        <statOffsets>
+          <MoveSpeed>-0.5</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor>1.20</MechEnergyUsageFactor>
+          <WorkSpeedGlobal>0.85</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechBaby_BornFromMech</defName>
+    <label>메카 출생</label>
+    <description>이 사람은 메카노이드의 인공 자궁에서 태어났습니다. 비록 메카가 인간의 어머니 역할을 했지만, 유전적으로는 일반 인간과 다르지 않습니다.</description>
+    <hediffClass>MechBaby.Hediff_LinkedPawn</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>메카 출생</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechBaby_Parent</defName>
+    <label>모성 기록</label>
+    <description>이 메카노이드는 인공 자궁을 통해 인간 아이를 낳았습니다. 모성 기록이 데이터 코어에 영구적으로 남습니다.</description>
+    <hediffClass>MechBaby.Hediff_LinkedPawn</hediffClass>
+    <defaultLabelColor>(1.0, 0.7, 0.85)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>모성 기록</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechBaby_MechaniteEnhancement</defName>
+    <label>메카나이트 강화</label>
+    <description>혈관과 감각 기관에 미세한 메카나이트 입자가 통합되어 신체 능력이 향상되었습니다. 혈액 여과, 순환, 이동, 청각, 시력이 모두 강화되었습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.85, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>Hearing</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>MechBaby_ReadyToBirth</defName>
+    <label>출산 준비 완료</label>
+    <description>인공 자궁 내의 인간 배아가 충분히 성장하여 출산이 가능합니다. 메카나이터가 아기를 꺼내야 합니다.</description>
+    <hediffClass>MechBaby.Hediff_ReadyToBirth</hediffClass>
+    <defaultLabelColor>(1.0, 0.55, 0.7)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <isBad>false</isBad>
+    <makesAlert>true</makesAlert>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <stages>
+      <li>
+        <label>출산 준비 완료</label>
+        <statOffsets>
+          <MoveSpeed>-0.5</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <MechEnergyUsageFactor>1.20</MechEnergyUsageFactor>
+          <WorkSpeedGlobal>0.85</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

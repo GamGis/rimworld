@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>MechLovers_Married</defName>
+    <workerClass>MechLovers.ThoughtWorker_WeddingRing</workerClass>
+    <stages>
+      <li>
+        <label>영원한 사랑의 약속</label>
+        <description>왼손 약지에 끼운 반지가, 연인과 나눈 약속을 떠올리게 한다.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

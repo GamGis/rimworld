@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechMilk_ModName>Mechanoid Milk</MechMilk_ModName>
+  <MechMilk_SettingsTitle>Mechanoid Milk Settings</MechMilk_SettingsTitle>
+  <MechMilk_IntervalMult>Milking interval multiplier: {0}%</MechMilk_IntervalMult>
+  <MechMilk_AmountMult>Milk amount multiplier: {0}%</MechMilk_AmountMult>
+  <MechMilk_RegisteredInfo>Milkable mechanoids:</MechMilk_RegisteredInfo>
+  <MechMilk_Days> days</MechMilk_Days>
+  <MechMilk_ReadyToMilk>Ready to milk</MechMilk_ReadyToMilk>
+  <MechMilk_NextMilking>Next milking: {0} days</MechMilk_NextMilking>
+  <MechMilk_MechBabyCompat>Mechanoid Baby compatibility</MechMilk_MechBabyCompat>
+  <MechMilk_RequireMotherhood>Only mechs with motherhood can be milked</MechMilk_RequireMotherhood>
+  <MechMilk_RequireMotherhood_Tooltip>When enabled: only mechs that are currently pregnant or have given birth can be milked. Mechs without motherhood will not show any milking info on the inspect panel.\n\nWhen disabled: all compatible mechs can be milked (default).</MechMilk_RequireMotherhood_Tooltip>
+  <MechMilk_NotAMotherYet>Mech has no motherhood</MechMilk_NotAMotherYet>
+</LanguageData>

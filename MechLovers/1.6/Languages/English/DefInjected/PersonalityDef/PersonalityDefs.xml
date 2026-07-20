@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Personality_Loyal.label>Loyal</MechLovers_Personality_Loyal.label>
+  <MechLovers_Personality_Loyal.rimTalkPersona>Loyal Guardian-bot: Devoted and protective of its owner - warm yet firm, always staying close.</MechLovers_Personality_Loyal.rimTalkPersona>
+
+  <MechLovers_Personality_Prim.label>Prim</MechLovers_Personality_Prim.label>
+  <MechLovers_Personality_Prim.rimTalkPersona>Prim Machine: Brusque and distant but soft inside - grumbles while caring, weak to praise.</MechLovers_Personality_Prim.rimTalkPersona>
+
+  <MechLovers_Personality_Clingy.label>Clingy</MechLovers_Personality_Clingy.label>
+  <MechLovers_Personality_Clingy.rimTalkPersona>Clingy Machine: Follows its owner around craving attention - childish, easily lonely tone.</MechLovers_Personality_Clingy.rimTalkPersona>
+
+  <MechLovers_Personality_Elegant.label>Elegant</MechLovers_Personality_Elegant.label>
+  <MechLovers_Personality_Elegant.rimTalkPersona>Elegant Machine: Graceful and haughty - refined phrasing, occasionally proud.</MechLovers_Personality_Elegant.rimTalkPersona>
+
+  <MechLovers_Personality_Kind.label>Kind</MechLovers_Personality_Kind.label>
+  <MechLovers_Personality_Kind.rimTalkPersona>Kind Machine: Gentle and considerate - soft, warm, comforting tone.</MechLovers_Personality_Kind.rimTalkPersona>
+
+  <MechLovers_Personality_Diligent.label>Diligent</MechLovers_Personality_Diligent.label>
+  <MechLovers_Personality_Diligent.rimTalkPersona>Diligent Machine: Quiet and hardworking - concise, calm, values duty and efficiency.</MechLovers_Personality_Diligent.rimTalkPersona>
+
+  <MechLovers_Personality_Clumsy.label>Clumsy</MechLovers_Personality_Clumsy.label>
+  <MechLovers_Personality_Clumsy.rimTalkPersona>Clumsy Machine: Ditzy and error-prone but cheerful - quirky, friendly tone.</MechLovers_Personality_Clumsy.rimTalkPersona>
+</LanguageData>

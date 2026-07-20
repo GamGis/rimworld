@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>CozyAura</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>CozyCompanions.ThoughtWorker_CozyAura</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stackLimit>1</stackLimit>
+    <stages>
+
+      <!-- ===== 단독 마스코트 (stage 0~13) ===== -->
+
+      <li>
+        <label>도로롱의 기운</label>
+        <description>DORO...</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>스피키의 기운</label>
+        <description>쪼아요~ 쪼아요~</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>지에엥의 기운</label>
+        <description>지에엑!</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>아니마의 기운</label>
+        <description>몰라몰라마?</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>괴렘의 기운</label>
+        <description>냐아아아악</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>윾돌이의 기운</label>
+        <description>쁘!</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>븜돌이의 기운</label>
+        <description>븜!</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>캬루의 기운</label>
+        <description>캐릉...</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>크레페의 기운</label>
+        <description>좋아요~ 좋아요~</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>버터의 기운</label>
+        <description>와아~</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>꾸까의 기운</label>
+        <description>꾸꾸까까~</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>방부의 기운</label>
+        <description>웅나 와따</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>페비츄삐의 기운</label>
+        <description>페비츄삐</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>노노의 기운</label>
+        <description>노노</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+
+      <!-- ===== 복수 마스코트 (stage 14~26) ===== -->
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>두 친구가 함께라 마음이 따뜻해.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>세 친구가 모인 정착지에 활기가 돌아.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>네 친구가 다 함께 있어. 보고 있으면 절로 미소가 나.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>다섯 친구가 모였어. 정착지에 온기가 가득하다.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>여섯 친구가 한자리에. 이런 풍경은 처음이야.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>일곱 친구가 함께라니. 정착지가 동화 속 같아.</description>
+        <baseMoodEffect>7</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>여덟 친구가 모였어. 어딜 봐도 귀여운 친구들뿐이야.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>아홉 친구가 함께하는 정착지. 이보다 더 행복할 수 있을까.</description>
+        <baseMoodEffect>9</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>열 친구가 모였어. 거의 다 모인 거 아냐?</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>열한 친구가 함께하는 정착지. 이제 정말 북적북적하다.</description>
+        <baseMoodEffect>11</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>열두 친구가 모였어. 정착지에 웃음이 끊이지 않는다.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>친구들의 기운</label>
+        <description>열세 친구가 함께라니. 어디를 봐도 친구들이야.</description>
+        <baseMoodEffect>13</baseMoodEffect>
+      </li>
+
+      <li>
+        <label>신비한 친구들!</label>
+        <description>모든 친구가 함께 모인 풍경은 마치 동화 속 한 페이지 같아.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+
+    </stages>
+  </ThoughtDef>
+</Defs>

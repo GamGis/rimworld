@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= 해진 인형 (아이템 보관소 퀘스트 보상) ================= -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>WB_FnR_WornDoll</defName>
+    <label>해진 인형</label>
+    <description>오랜 세월 누군가의 손을 탄, 올이 풀리고 군데군데 기워진 헝겊 인형. 버려진 것이 아니라 고이 모셔진 듯, 먼지 한 톨 없이 정갈하다. 조용하고 평화로운 어딘가에서, 아직도 주인을 기다리고 있었던 모양이다.
+
+&lt;i&gt;"여기 있었구나. 한참을 찾았어."&lt;/i&gt;</description>
+    <descriptionHyperlinks/>
+    <graphicData>
+      <texPath>GiverFnR/Thing/WornDoll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.85, 0.85)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <techLevel>Neolithic</techLevel>
+    <statBases>
+      <MarketValue>900</MarketValue>
+      <Mass>0.3</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <!-- 관 속 기버의 정체성을 담는다 (genstep이 주입) -->
+      <li Class="GiverFarewellnReunion.CompProperties_WornDollIdentity"/>
+      <!-- 정착민이 다가오면 한 번, 이 집의 이야기를 들려준다 -->
+      <li Class="GiverFarewellnReunion.CompProperties_ApproachDialog">
+        <radius>3.5</radius>
+        <title>잊혀진 안식처</title>
+        <text>나무 벽 사이로 빛바랜 식탁과 침대, 그리고 작은 기버 침대가 보인다. 한쪽 관 속에는 기버 한 마리가 잠들듯 누워 있다.\n\n무슨 일이 있었던 걸까. 떠난 이도, 남은 이도 더는 이곳에 없다. 다만 침대 머리맡에 놓인 해진 인형 하나가, 오래도록 누군가를 기다려 온 듯 정갈하다.\n\n어쩌면 이 인형은, 이 집에 깃들었던 인연을 다른 곳으로 이어줄 마지막 끈일지도 모른다.</text>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

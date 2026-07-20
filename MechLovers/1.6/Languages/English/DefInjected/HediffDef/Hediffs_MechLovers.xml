@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_ProtectiveFury.label>protective fury</MechLovers_ProtectiveFury.label>
+  <MechLovers_ProtectiveFury.description>Its lover was attacked, so it pours all output into combat. It will subside shortly.</MechLovers_ProtectiveFury.description>
+
+  <MechLovers_AvengingFury.label>avenging fury</MechLovers_AvengingFury.label>
+  <MechLovers_AvengingFury.description>Their steel lover was attacked, and fury rises. For a short while they fight harder than usual.</MechLovers_AvengingFury.description>
+
+  <MechLovers_GriefRage.label>grief overload</MechLovers_GriefRage.label>
+  <MechLovers_GriefRage.description>Its lover has fallen. The circuits burn past their limit. It will not stop until everything is shattered.</MechLovers_GriefRage.description>
+
+  <MechLovers_RevivedVigor.label>renewed vigor</MechLovers_RevivedVigor.label>
+  <MechLovers_RevivedVigor.description>I couldn't bring myself to leave my lovers behind. Dragged back from death's door, new energy courses through every part of me.</MechLovers_RevivedVigor.description>
+
+  <MechLovers_LoverReturned.label>lover returned</MechLovers_LoverReturned.label>
+  <MechLovers_LoverReturned.description>The lover it thought it had lost has come back. Its core stabilizes again, and the strength to protect them surges.</MechLovers_LoverReturned.description>
+
+  <MechLovers_CombatSynergy.label>fighting side by side</MechLovers_CombatSynergy.label>
+  <MechLovers_CombatSynergy.description>Their lover fights at their side, covering each other's blind spots for greater power than usual.</MechLovers_CombatSynergy.description>
+</LanguageData>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 주인이 제단 앞 칸까지 스스로 걸어가서 대기. 연설 없음(조용한 추모 분위기 유지).
+       도착하면 'Arrived' 태그를 달아 연출 트리거로 쓴다. -->
+  <DutyDef>
+    <defName>WB_StandAtAltar</defName>
+    <hook>HighPriority</hook>
+    <socialModeMax>Off</socialModeMax>
+    <ritualSpectateTarget>true</ritualSpectateTarget>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <!-- 내 자리(제단 앞 칸)로 정확히 이동 -->
+        <li Class="JobGiver_GotoTravelDestination">
+          <exactCell>true</exactCell>
+          <locomotionUrgency>Jog</locomotionUrgency>
+          <ritualTagOnArrival>Arrived</ritualTagOnArrival>
+        </li>
+        <!-- 도착 후 그 자리에서 대기 (바라보는 방향은 worker가 제단 쪽으로 강제) -->
+        <li Class="ThinkNode_ConditionalAtDutyLocation">
+          <subNodes>
+            <li Class="JobGiver_Idle">
+              <ticks>60</ticks>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+</Defs>

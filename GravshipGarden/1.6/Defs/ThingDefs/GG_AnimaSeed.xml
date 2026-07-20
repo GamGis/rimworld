@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 영혼나무 씨앗.
+       바닐라에는 영혼나무를 새로 심을 방법이 전혀 없다(맵 자연생성뿐).
+       희귀품 상인에게서만 드물게 구할 수 있는 유일한 획득 경로. -->
+  <ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>GG_AnimaSeed</defName>
+    <label>영혼나무 씨앗</label>
+    <description>희미하게 초자연적인 기운이 맴도는 씨앗. 속삭이는 소리가 들려오는 것 같습니다. 비옥한 흙에 심으면 어린 영혼나무로 자라나며, 주변에 영혼 잔디가 퍼질 흙이 넓게 있어야 제 힘을 발휘할 것 같습니다. 이 씨앗은 극히 드물게만 거래됩니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/GG_AnimaSeed</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.3</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <comps>
+      <!-- 바닐라 CompPlantable: 씨앗을 선택하면 "심기" 기즈모가 뜨고,
+           칸을 지정하면 일꾼이 가서 심는다. 구라넬렌 포드와 동일한 시스템.
+           (WorkGiver_PlantSeed / JobDriver_PlantSeed 가 자동으로 처리) -->
+      <li Class="CompProperties_Plantable">
+        <plantDefToSpawn>Plant_TreeAnima</plantDefToSpawn>
+      </li>
+    </comps>
+
+    <tradeability>Buyable</tradeability>
+    <alwaysHaulable>true</alwaysHaulable>
+  </ThingDef>
+
+</Defs>

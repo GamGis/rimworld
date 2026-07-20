@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  CozyCompanions × RimJobWorld exclusion
+
+  Goal:
+  - Keep Cozy Companions mascots out of RJW adult systems.
+  - Pure XML. No rebuild required.
+  - MayRequire="rim.job.world" keeps this harmless when RJW is not installed.
+
+  Notes from RJW 1.6 source:
+  - RaceGroupDef matching uses exact defName matches for both raceNames and pawnKindNames.
+  - Missing part lists mean RJW falls back to its legacy part adder.
+  - Empty part lists mean "explicitly no part" and prevent the legacy fallback.
+  - teenAge=9999 is an extra hard stop for can_do_loving() on these animal races.
+-->
+<Defs>
+  <rjw.RaceGroupDef MayRequire="rim.job.world">
+    <defName>CozyCompanions_NoSex_Group</defName>
+
+    <!-- ThingDef race defNames. Exact match. -->
+    <raceNames>
+      <li>Dororong</li>
+      <li>Speaki</li>
+      <li>Giengi</li>
+      <li>Anima</li>
+      <li>Irem</li>
+      <li>Yuridori</li>
+      <li>Beumdori</li>
+      <li>Karyl</li>
+      <li>Crepe</li>
+      <li>Butter</li>
+      <li>Ggugga</li>
+    </raceNames>
+
+    <!-- PawnKindDef defNames. Also exact match in RJW 1.6. -->
+    <pawnKindNames>
+      <li>Dororong</li>
+      <li>Speaki</li>
+      <li>Giengi</li>
+      <li>Anima</li>
+      <li>Irem</li>
+      <li>Yuridori</li>
+      <li>Beumdori</li>
+      <li>Karyl</li>
+      <li>Crepe</li>
+      <li>Butter</li>
+      <li>Ggugga</li>
+    </pawnKindNames>
+
+    <!-- Disable RJW need/fertility/pregnancy flags. -->
+    <hasSexNeed>false</hasSexNeed>
+    <hasFertility>false</hasFertility>
+    <hasPregnancy>false</hasPregnancy>
+    <oviPregnancy>false</oviPregnancy>
+    <ImplantEggs>false</ImplantEggs>
+
+    <!-- Extra hard lock: RJW comments mention using a very high teenAge to disable sex. -->
+    <teenAge>9999</teenAge>
+    <adultAge>9999</adultAge>
+
+    <!-- Explicitly choose "no RJW parts". Empty lists are important; omitted lists would fall back. -->
+    <anuses></anuses>
+    <femaleBreasts></femaleBreasts>
+    <maleBreasts></maleBreasts>
+    <femaleGenitals></femaleGenitals>
+    <maleGenitals></maleGenitals>
+  </rjw.RaceGroupDef>
+</Defs>

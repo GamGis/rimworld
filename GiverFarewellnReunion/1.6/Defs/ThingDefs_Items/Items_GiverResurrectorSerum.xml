@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>WB_GiverResurrectorSerum</defName>
+    <label>재회의 모래시계</label>
+    <description>세 가지 모래 ─ 추억, 후회, 각오 ─ 를 담아, 멈춘 시간을 거꾸로 흘려보내는 모래시계. 쓰러진 그 아이의 시간을 죽음 이전으로 되돌린다. 주인과의 유대도, 이름도, 마지막 모습 그대로.
+
+&lt;i&gt;"이제서야 너를 다시 만날 수 있다."&lt;/i&gt;</description>
+    <descriptionHyperlinks/>
+    <graphicData>
+      <texPath>GiverFnR/Thing/ResurrectionHourglass</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.4</Mass>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <techLevel>Ultra</techLevel>
+    <tradeability>None</tradeability>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseItem</useJob>
+        <useLabel>재회의 모래시계 사용...</useLabel>
+        <useDuration>250</useDuration>
+        <showUseGizmo>false</showUseGizmo>
+      </li>
+      <!-- 동반 DLL 제공: 사용 시 가까운 기버 시체 자동 부활 -->
+      <li Class="GiverFarewellnReunion.CompProperties_UseEffectReviveGiver"/>
+    </comps>
+  </ThingDef>
+
+</Defs>

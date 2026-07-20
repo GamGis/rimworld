@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_PersonaGiver_Loyal.label>Loyalty persona injector</MechLovers_PersonaGiver_Loyal.label>
+  <MechLovers_PersonaGiver_Loyal.description>An injector that gives a mechanoid the "Loyalty" personality.</MechLovers_PersonaGiver_Loyal.description>
+
+  <MechLovers_PersonaGiver_Prim.label>Primness persona injector</MechLovers_PersonaGiver_Prim.label>
+  <MechLovers_PersonaGiver_Prim.description>An injector that gives a mechanoid the "Primness" personality.</MechLovers_PersonaGiver_Prim.description>
+
+  <MechLovers_PersonaGiver_Clingy.label>Clinginess persona injector</MechLovers_PersonaGiver_Clingy.label>
+  <MechLovers_PersonaGiver_Clingy.description>An injector that gives a mechanoid the "Clinginess" personality.</MechLovers_PersonaGiver_Clingy.description>
+
+  <MechLovers_PersonaGiver_Elegant.label>Elegance persona injector</MechLovers_PersonaGiver_Elegant.label>
+  <MechLovers_PersonaGiver_Elegant.description>An injector that gives a mechanoid the "Elegance" personality.</MechLovers_PersonaGiver_Elegant.description>
+
+  <MechLovers_PersonaGiver_Kind.label>Kindness persona injector</MechLovers_PersonaGiver_Kind.label>
+  <MechLovers_PersonaGiver_Kind.description>An injector that gives a mechanoid the "Kindness" personality.</MechLovers_PersonaGiver_Kind.description>
+
+  <MechLovers_PersonaGiver_Diligent.label>Diligence persona injector</MechLovers_PersonaGiver_Diligent.label>
+  <MechLovers_PersonaGiver_Diligent.description>An injector that gives a mechanoid the "Diligence" personality.</MechLovers_PersonaGiver_Diligent.description>
+
+  <MechLovers_PersonaGiver_Clumsy.label>Clumsiness persona injector</MechLovers_PersonaGiver_Clumsy.label>
+  <MechLovers_PersonaGiver_Clumsy.description>An injector that gives a mechanoid the "Clumsiness" personality.</MechLovers_PersonaGiver_Clumsy.description>
+
+</LanguageData>

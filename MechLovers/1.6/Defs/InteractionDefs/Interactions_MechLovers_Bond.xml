@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <InteractionDef>
+    <defName>MechLovers_Affection</defName>
+    <label>&#xB2E4;&#xC815;&#xD55C; &#xC190;&#xAE38;</label>
+    <workerClass>MechLovers.InteractionWorker_MechAffection</workerClass>
+    <symbol>Things/Mote/SpeechSymbols/Love</symbol>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](&#xC774;)&#xAC00; [RECIPIENT_nameDef]&#xC5D0;&#xAC8C; &#xB2E4;&#xC815;&#xD558;&#xAC8C; &#xB2E4;&#xAC00;&#xC130;&#xB2E4;.</li>
+        <li>r_logentry->[INITIATOR_nameDef](&#xC774;)&#xAC00; [RECIPIENT_nameDef]&#xC758; &#xC190;&#xC744; &#xAC00;&#xB9CC;&#xD788; &#xC7A1;&#xC558;&#xB2E4;.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+</Defs>

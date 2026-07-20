@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 해진 인형이 놓인 평화로운 안식처 (무방비 보관소) -->
+  <SitePartDef>
+    <defName>WB_FnR_WornDollStash</defName>
+    <label>잊혀진 안식처</label>
+    <description>해진 인형 하나가 고이 놓여 있는, 조용하고 평화로운 장소.</description>
+    <workerClass>GiverFarewellnReunion.SitePartWorker_WornDollStash</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>WB_FnR_WornDollStash</li>
+    </tags>
+  </SitePartDef>
+
+  <!-- 잊혀진 안식처: 버려진 나무집 + 관 속 기버 + 해진 인형 -->
+  <GenStepDef>
+    <defName>WB_FnR_WornDollStash</defName>
+    <linkWithSite>WB_FnR_WornDollStash</linkWithSite>
+    <order>480</order>
+    <genStep Class="GiverFarewellnReunion.GenStep_WornDollHouse" />
+  </GenStepDef>
+
+</Defs>

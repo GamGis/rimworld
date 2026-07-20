@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>WB_OfferKeepsakeAtAltar</defName>
+    <driverClass>GiverFarewellnReunion.JobDriver_OfferKeepsakeAtAltar</driverClass>
+    <reportString>기버 부활 의식을 진행하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+</Defs>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Mechanoid Milk</name>
+  <author>GamGi</author>
+  <url></url>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <packageId>GG.MechanoidMama</packageId>
+  <description>메카노이드를 위한 착유 시스템을 추가하는 프레임워크 모드입니다.
+
+지원되는 메카노이드 모드가 설치되어 있으면 특정 메카노이드들은 각자 고유한 효과를 가진 특수 우유를 생산합니다. 일부 우유는 강력한 버프를 제공하며, 메카노이드의 개성과 테마를 반영한 효과를 지니고 있습니다.
+
+Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는 Opus 4.7의 도움을 받아 제작되었습니다.
+
+[지원 모드]
+- Silversol's Azurtrail: 마젤란이 특별한 우유를 생산합니다.
+- Silversol's Steelvivian: 스틸비비안이 분석 우유를 생산합니다.
+- Silversol's Stormmarina: 스톰마리나가 항해 우유를, 팬텀세일이 바닷내음 우유를 생산합니다.
+- Silversol's SortieLion: 솔티라이언이 용맹 우유를 생산합니다.
+- The Black Goat: 검은 염소가 칠흑빛 우유를 생산합니다.
+- More coming soon!
+
+[특징]
+- 확장형 프레임워크 구조: 새로운 메카노이드 모드에 쉽게 확장 가능
+- 메카노이드마다 고유한 버프 제공: 서로 다른 효과를 가진 독특한 우유를 생산합니다. 버프가 강력하기 때문에, 하위 티어보단 상위 티어의 메카노이드들에게 적용됩니다.
+- 메카나이터들은 메카노이드들에게 착유 작업을 수행합니다. 조련이 아닌 제작 영향을 받습니다.
+- 한국어 / 영어 번역(AI) 포함
+
+[Mechanoid Baby 호환]
+Mechanoid Baby 모드가 함께 설치되어 있을 경우, 모드 설정에서 "임신 또는 출산 경험이 있는 메카만 착유 가능" 옵션을 활성화할 수 있습니다.
+
+오류가 발생하면 댓글로 알려주시면 감사하겠습니다. 추가할 메카노이드도 추천 받습니다.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>ludeon.rimworld.biotech</li>
+    <li>silversol.azur</li>
+    <li>silversol.steelvivian</li>
+    <li>silversol.marina</li>
+    <li>silversol.sortie</li>
+    <li>TBG.TheBlackGoat</li>
+    <li>GG.mechBaby</li>
+  </loadAfter>
+</ModMetaData>

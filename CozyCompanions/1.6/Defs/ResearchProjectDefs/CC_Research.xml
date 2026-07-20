@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <defName>CC_Research_BattleAwakening</defName>
+    <label>전투 각성</label>
+    <description>붉은 약을 제작할 수 있게 됩니다. 마스코트 친구들의 숨겨진 전투 잠재력을 각성시킵니다.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>DrugProduction</li>
+    </prerequisites>
+    <tab>Main</tab>
+    <researchViewX>11</researchViewX>
+    <researchViewY>4.5</researchViewY>
+  </ResearchProjectDef>
+</Defs>

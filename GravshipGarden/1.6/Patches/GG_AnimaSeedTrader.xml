@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 영혼나무 씨앗을 희귀품 상인이 드물게 취급.
+       countRange 에 0 이 포함되므로 "안 뜨는 경우"가 더 많다. -->
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="GG_AnimaSeed"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/TraderKindDef[defName="Orbital_Exotic"]/stockGenerators</xpath>
+            <value>
+              <li Class="StockGenerator_SingleDef">
+                <thingDef>GG_AnimaSeed</thingDef>
+                <countRange>0~2</countRange>
+              </li>
+            </value>
+          </match>
+        </li>
+
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/TraderKindDef[defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+            <value>
+              <li Class="StockGenerator_SingleDef">
+                <thingDef>GG_AnimaSeed</thingDef>
+                <countRange>0~1</countRange>
+              </li>
+            </value>
+          </match>
+        </li>
+
+        <li Class="PatchOperationConditional">
+          <xpath>/Defs/TraderKindDef[defName="Caravan_Neolithic_ShamanMerchant"]/stockGenerators</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>/Defs/TraderKindDef[defName="Caravan_Neolithic_ShamanMerchant"]/stockGenerators</xpath>
+            <value>
+              <li Class="StockGenerator_SingleDef">
+                <thingDef>GG_AnimaSeed</thingDef>
+                <countRange>0~1</countRange>
+              </li>
+            </value>
+          </match>
+        </li>
+
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

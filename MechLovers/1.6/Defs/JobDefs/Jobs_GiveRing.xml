@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 연인 메카에게 반지를 끼워주는 작업.
+       A = 반지함, B = 메카 -->
+  <JobDef>
+    <defName>MechLovers_GiveRing</defName>
+    <driverClass>MechLovers.JobDriver_GiveRing</driverClass>
+    <reportString>반지를 건네는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

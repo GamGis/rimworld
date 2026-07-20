@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CC_Bullet_AnimaRecreation.label>recreation</CC_Bullet_AnimaRecreation.label>
+  <CC_Bullet_ButterRock.label>rock</CC_Bullet_ButterRock.label>
+  <CC_Bullet_DorothyShot.label>branding shot</CC_Bullet_DorothyShot.label>
+  <CC_Bullet_ElementalBolt.label>elemental bolt</CC_Bullet_ElementalBolt.label>
+  <CC_Bullet_ElementalStorm.label>elemental storm</CC_Bullet_ElementalStorm.label>
+  <CC_Bullet_GrimBurst.label>grim burst</CC_Bullet_GrimBurst.label>
+  <CC_Bullet_JudgmentEnd.label>bombardment sequence</CC_Bullet_JudgmentEnd.label>
+  <CC_Bullet_ThunderBolt.label>thunder bolt</CC_Bullet_ThunderBolt.label>
+
+</LanguageData>

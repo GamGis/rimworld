@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!--
+    Milira 모드(Milian 메카노이드) 호환 패치.
+
+    Milian 전 유닛(Bishop / Knight / Pawn / Rook / King, I~IV 티어)은
+    모두 동일한 BodyDef "Milian_Body"(fleshType=Mechanoid, mechWeightClass=Milian_Medium,
+    baseBodySize 1.0, HP 300)를 공유하므로, 이 한 줄로 전 유닛이 커버된다.
+
+    MechBaby_Abdomen(기본 150) = 중형 전투 메카(바닐라 Lancer 등)와 동일 사이즈.
+
+    CompProperties_CanGestate 익스텐션은 MechBabyExtensionInjector(코드)가
+    모든 메카노이드 ThingDef에 자동 부여하므로 별도 패치 불필요.
+
+    Milira 미설치 시: xpath 가 Milian_Body 를 못 찾고 success=Always 라서 무해한 no-op.
+    (Patches_MechBody.xml 이 DMS_* / LCB_Mech 등을 처리하는 방식과 동일)
+  -->
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Milian_Body"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <!--
+    [옵션] 작업 드론까지 임신 가능하게 하려면 아래 주석 해제.
+    바디: Milira_DroneFreight(1.0) / Milira_DroneCleansweeper(0.3) / Milira_FloatUnit.
+    드론은 전투 유닛이 아니라 보통은 불필요. 필요 시에만.
+  -->
+  <!--
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Milira_DroneFreight"]/corePart/parts</xpath>
+    <value>
+      <li><def>MechBaby_Abdomen</def><coverage>0</coverage><depth>Inside</depth></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Milira_DroneCleansweeper"]/corePart/parts</xpath>
+    <value>
+      <li><def>MechBaby_Abdomen_Small</def><coverage>0</coverage><depth>Inside</depth></li>
+    </value>
+  </Operation>
+  -->
+
+</Patch>

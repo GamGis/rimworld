@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef Name="MechLovers_PersonaGiverBase" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>0.35</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Loyal</defName>
+    <label>충성 성격 부여기</label>
+    <description>메카노이드에게 '충성' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(232,150,150)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Loyal</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Prim</defName>
+    <label>새침 성격 부여기</label>
+    <description>메카노이드에게 '새침' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(186,150,224)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Prim</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Clingy</defName>
+    <label>응석 성격 부여기</label>
+    <description>메카노이드에게 '응석' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(244,170,205)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Clingy</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Elegant</defName>
+    <label>우아 성격 부여기</label>
+    <description>메카노이드에게 '우아' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(240,205,120)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Elegant</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Kind</defName>
+    <label>상냥 성격 부여기</label>
+    <description>메카노이드에게 '상냥' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(160,220,150)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Kind</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Diligent</defName>
+    <label>성실 성격 부여기</label>
+    <description>메카노이드에게 '성실' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(120,200,205)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Diligent</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_PersonaGiverBase">
+    <defName>MechLovers_PersonaGiver_Clumsy</defName>
+    <label>덜렁 성격 부여기</label>
+    <description>메카노이드에게 '덜렁' 성격을 부여하는 주입기입니다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(244,180,120)</color>
+    </graphicData>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension">
+        <personality>MechLovers_Personality_Clumsy</personality>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

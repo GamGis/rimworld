@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BedBase">
+    <defName>WB_GiverBed</defName>
+    <thingClass>GiverFarewellnReunion.Building_GiverBed</thingClass>
+    <label>기버 침대</label>
+    <description>기버가 좋아하는 푹신푹신한 작은 침대. 새로 지어주려 해도 주인의 흔적이 배어 있어, 기버는 애착 이불처럼 버리지 못하고 직접 한 땀 한 땀 기워 다시 쓴다. 군데군데 덧댄 자국이 오히려 따뜻합니다.</description>
+    <graphicData>
+      <texPath>GiverFnR/Building/WB_GiverBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <designationCategory>Furniture</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <size>(1,1)</size>
+    <fillPercent>0.25</fillPercent>
+    <pathCost>40</pathCost>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>1.0</Flammability>
+      <Comfort>0.88</Comfort>
+      <BedRestEffectiveness>1.1</BedRestEffectiveness>
+      <Beauty>12</Beauty>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <Cloth>50</Cloth>
+      <WB_Giver_Wool>20</WB_Giver_Wool>
+      <RawBerries>5</RawBerries>
+    </costList>
+    <placeWorkers Inherit="False" />
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <building>
+      <bed_humanlike>false</bed_humanlike>
+      <bed_defaultMedical>false</bed_defaultMedical>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+</Defs>

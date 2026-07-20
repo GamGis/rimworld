@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Mascot display names ===== -->
+  <Cozy_Name_Dororong>Dororong</Cozy_Name_Dororong>
+  <Cozy_Name_Speaki>Speaki</Cozy_Name_Speaki>
+  <Cozy_Name_Giengi>Giengi</Cozy_Name_Giengi>
+  <Cozy_Name_Anima>Anima</Cozy_Name_Anima>
+  <Cozy_Name_Irem>Irem</Cozy_Name_Irem>
+  <Cozy_Name_Yuridori>Yuridori</Cozy_Name_Yuridori>
+  <Cozy_Name_Beumdori>Beumdori</Cozy_Name_Beumdori>
+  <Cozy_Name_Bangboo>Bangboo</Cozy_Name_Bangboo>
+  <Cozy_Name_Phoebechubby>Phoebechubby</Cozy_Name_Phoebechubby>
+  <Cozy_Name_Nonno>Nonno</Cozy_Name_Nonno>
+
+  <!-- ===== Arrival notifications ===== -->
+  <Cozy_Arrival_Label_Dororong>Dororong has appeared!</Cozy_Arrival_Label_Dororong>
+  <Cozy_Arrival_Msg_Dororong>A small, pink fluffball — Dororong has appeared, looking for a warm place.\n\nHurry and tame it!</Cozy_Arrival_Msg_Dororong>
+
+  <Cozy_Arrival_Label_Speaki>Speaki has appeared!</Cozy_Arrival_Label_Speaki>
+  <Cozy_Arrival_Msg_Speaki>Speaki has appeared, searching for pumpkins.\n\nSo-good~ So-good~</Cozy_Arrival_Msg_Speaki>
+
+  <Cozy_Arrival_Label_Giengi>Giengi has appeared!</Cozy_Arrival_Label_Giengi>
+  <Cozy_Arrival_Msg_Giengi>A drowsy-looking Giengi has wandered in.\n\nGiengek!</Cozy_Arrival_Msg_Giengi>
+
+  <Cozy_Arrival_Label_Anima>Anima has appeared!</Cozy_Arrival_Label_Anima>
+  <Cozy_Arrival_Msg_Anima>Anima has appeared, looking for Giengi.\n\nAni-ani-ma?</Cozy_Arrival_Msg_Anima>
+
+  <Cozy_Arrival_Label_Irem>Irem has appeared!</Cozy_Arrival_Label_Irem>
+  <Cozy_Arrival_Msg_Irem>A strange yet adorable little cat, Irem, has appeared.\n\nNya-ah-ah-ack!</Cozy_Arrival_Msg_Irem>
+
+  <Cozy_Arrival_Label_Yuridori>Yuridori has appeared!</Cozy_Arrival_Label_Yuridori>
+  <Cozy_Arrival_Msg_Yuridori>Yuridori has appeared, looking for Ppubung.\n\Beu!</Cozy_Arrival_Msg_Yuridori>
+
+  <Cozy_Arrival_Label_Beumdori>Beumdori has appeared!</Cozy_Arrival_Label_Beumdori>
+  <Cozy_Arrival_Msg_Beumdori>Beumdori has appeared, looking for Dunbung.\n\nBeum!</Cozy_Arrival_Msg_Beumdori>
+
+  <Cozy_Arrival_Label_Bangboo>Bangboo has appeared!</Cozy_Arrival_Label_Bangboo>
+  <Cozy_Arrival_Msg_Bangboo>A big-eared Bangboo has appeared near the colony, watching everything with its bright green eyes. Ungna watta!</Cozy_Arrival_Msg_Bangboo>
+
+  <Cozy_Arrival_Label_Phoebechubby>Phoebechubby has appeared!</Cozy_Arrival_Label_Phoebechubby>
+  <Cozy_Arrival_Msg_Phoebechubby>A bright-eyed Phoebechubby has appeared near the colony, greeting everyone with a smile. Phoebechubby!</Cozy_Arrival_Msg_Phoebechubby>
+
+  <Cozy_Arrival_Label_Nonno>Nonno has appeared!</Cozy_Arrival_Label_Nonno>
+  <Cozy_Arrival_Msg_Nonno>A sleepy-looking Nonno has appeared near the colony, taking in its new surroundings at an easy pace. Nonno.</Cozy_Arrival_Msg_Nonno>
+
+  <!-- ===== Escape messages ===== -->
+  <Cozy_Escape_Label>{0} fled!</Cozy_Escape_Label>
+  <Cozy_Escape_Colony>{0} sensed danger and vanished in the blink of an eye!\n\nThey're safe out there somewhere...</Cozy_Escape_Colony>
+  <Cozy_Escape_Wild>Wild {0} sensed danger and vanished in the blink of an eye!\n\nWill we meet again...?</Cozy_Escape_Wild>
+
+  <!-- ===== ThoughtWorker dynamic label ===== -->
+  <Cozy_AuraSuffix>'s aura</Cozy_AuraSuffix>
+
+
+  <CC_BattleForm_Activate>Battle Transformation</CC_BattleForm_Activate>
+  <CC_BattleForm_Activate_Desc>Unleash hidden combat power. Cannot be reused for 15 days after reverting.</CC_BattleForm_Activate_Desc>
+  <CC_BattleForm_Deactivate>Revert</CC_BattleForm_Deactivate>
+  <CC_BattleForm_Deactivate_Desc>Revert from the battle form. A 15-day cooldown applies.</CC_BattleForm_Deactivate_Desc>
+  <CC_BattleForm_Cooldown>Battle form recovering</CC_BattleForm_Cooldown>
+  <CC_BattleForm_Draft>Draft</CC_BattleForm_Draft>
+  <CC_BattleForm_Draft_Desc>Draft a companion in its battle form to command it directly in combat.</CC_BattleForm_Draft_Desc>
+  <CC_RedPill_Awakened>{0}'s combat instincts have awakened!</CC_RedPill_Awakened>
+  <CC_RedPill_NoEffect>This seems to have no effect on this companion.</CC_RedPill_NoEffect>
+  <CC_RedPill_CooldownReset>{0}'s battle-form cooldown has been reset!</CC_RedPill_CooldownReset>
+  <CC_RedPill_AlreadyAwakened>{0} is already awakened.</CC_RedPill_AlreadyAwakened>
+  <Cozy_Arrival_Label_Karyl>Karyl has appeared!</Cozy_Arrival_Label_Karyl>
+  <Cozy_Arrival_Label_Crepe>Crepe has appeared!</Cozy_Arrival_Label_Crepe>
+  <Cozy_Arrival_Label_Butter>Butter has appeared!</Cozy_Arrival_Label_Butter>
+  <Cozy_Arrival_Label_Ggugga>Ggugga has appeared!</Cozy_Arrival_Label_Ggugga>
+  <CC_CombatStance>Combat Stance</CC_CombatStance>
+  <CC_CombatStance_Desc>Enter combat stance. While in stance, you can draft this companion to command ranged and melee attacks.</CC_CombatStance_Desc>
+  <CC_Regen_ScarHealed>{0}'s scar ({1}) has healed through mysterious regeneration.</CC_Regen_ScarHealed>
+  <CC_Regen_PartRegrown>{0}'s {1} has regrown through mysterious regeneration.</CC_Regen_PartRegrown>
+
+</LanguageData>

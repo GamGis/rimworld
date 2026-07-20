@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Light"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Small</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Agrihand"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Small</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Scorcher"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Medium</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Lancer"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="MechBody_SG"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="MechBody_SGV"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="MLGLamiaBody"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="LCB_Mech"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Tunneler"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Large</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Centurion"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Large</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Warqueen"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Huge</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Mech_Diabolus"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Huge</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="Apocriton"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Huge</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Bipedal"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Large</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Caterpillar"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Large</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Chop"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Small</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Hound"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Small</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_Soldat"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_TypeA"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_TypeB"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_TypeB_Ronin"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_TypeB_ShieldS"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Humanoid_TypeB_ShieldL"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_KillDozer"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Huge</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_Synthroid"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>/Defs/BodyDef[defName="DMS_TrashBin"]/corePart/parts</xpath>
+    <value>
+      <li>
+        <def>MechBaby_Abdomen_Small</def>
+        <coverage>0</coverage>
+        <depth>Inside</depth>
+      </li>
+    </value>
+  </Operation>
+
+
+  <!-- ===== 호환: 메카 라벨 한글화 (구 Patches_MechCompatibility.xml) ===== -->
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="Mech_Magellan"]/label</xpath>
+    <value>
+      <label>마젤란</label>
+    </value>
+  </Operation>
+
+</Patch>

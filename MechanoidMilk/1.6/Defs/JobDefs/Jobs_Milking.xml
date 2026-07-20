@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <JobDef>
+    <defName>MilkMechanoid</defName>
+    <driverClass>MechanoidMilk.JobDriver_MilkMech</driverClass>
+    <reportString>TargetA 착유하는 중.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <collideWithPawns>true</collideWithPawns>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
+</Defs>

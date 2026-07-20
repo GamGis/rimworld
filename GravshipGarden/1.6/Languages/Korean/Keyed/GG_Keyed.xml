@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 칸 마우스오버 시 토양/물 줄 끝에 붙는 태그 (하부에 substructure 가 있을 때) -->
+  <GG_SubstructureBelow>중력부양선 하부구조</GG_SubstructureBelow>
+  <!-- 비옥한 토양을 토양이 아닌 곳에 깔려 할 때 -->
+  <GG_MustPlaceOnSoil>토양 위에만 건설할 수 있습니다.</GG_MustPlaceOnSoil>
+  <!-- 토양/물/온천수를 하부구조가 없는 칸에 깔려 할 때 -->
+  <GG_MustBeOnSubstructure>중력부양선 하부구조 위에만 건설할 수 있습니다.</GG_MustBeOnSubstructure>
+</LanguageData>

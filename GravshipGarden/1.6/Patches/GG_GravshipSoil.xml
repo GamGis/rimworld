@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ===================================================================
+       Gravship Garden 핵심 패치
+       바닐라 토양/물 지형을 "건설 가능 + 겹쳐깔기(layerable)"로 변환한다.
+
+       [왜 layerable=true 인가 — 중력선 안전 + 제거 안전, 코드로 검증됨]
+       TerrainGrid 는 top/under/foundation 3개 배열을 따로 둔다.
+       중력선 엔진은 FoundationAt(=foundationGrid)로 Substructure 를 검사하고,
+       layerable 지형은 SetTerrain 에서 topGrid 에만 얹힌다 → Substructure 보존.
+       또한 layerable 이면 underGrid 가 채워져, 바닥 제거 시 RemoveFoundation
+       (=substructure 파괴) 경로를 타지 않는다. 그래서 모든 지형 layerable 필수.
+
+       [연구 단계]
+       1단계 GG_GravshipAgronomy   : 토양(나무)
+       2단계 GG_GravshipTerraforming: 얕은물(화학연료), 비옥한토양(화학연료, 토양위에만)
+       =================================================================== -->
+
+  <!-- [1단계] 토양 = 나무 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TerrainDef[defName="Soil"]</xpath>
+    <value>
+      <designationCategory>Floors</designationCategory>
+      <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
+           costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
+      <statBases>
+        <MarketValue>0</MarketValue>
+      </statBases>
+      <costList>
+        <WoodLog>6</WoodLog>
+      </costList>
+      <researchPrerequisites>
+        <li>GG_GravshipAgronomy</li>
+      </researchPrerequisites>
+          <placeWorkers>
+        <li>GravshipGarden.PlaceWorker_OnlyOnSubstructure</li>
+      </placeWorkers>
+    </value>
+  </Operation>
+
+  <!-- [2단계] 얕은물 = 화학연료. 도섭 가능, 익사 없음.
+       ※ 깊은물(WaterDeep)은 익사/이동불가라 의도적 제외.
+       무료로 하려면 costList 삭제. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TerrainDef[defName="WaterShallow"]</xpath>
+    <value>
+      <designationCategory>Floors</designationCategory>
+      <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
+           costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
+      <statBases>
+        <MarketValue>0</MarketValue>
+      </statBases>
+      <costList>
+        <Chemfuel>5</Chemfuel>
+      </costList>
+      <researchPrerequisites>
+        <li>GG_GravshipTerraforming</li>
+      </researchPrerequisites>
+          <placeWorkers>
+        <li>GravshipGarden.PlaceWorker_OnlyOnSubstructure</li>
+      </placeWorkers>
+    </value>
+  </Operation>
+
+  <!-- [2단계] 비옥한 토양 = 화학연료 + '토양 위에만' (PlaceWorker 로 제한) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TerrainDef[defName="SoilRich"]</xpath>
+    <value>
+      <designationCategory>Floors</designationCategory>
+      <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
+           costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
+      <statBases>
+        <MarketValue>0</MarketValue>
+      </statBases>
+      <costList>
+        <Chemfuel>8</Chemfuel>
+      </costList>
+      <researchPrerequisites>
+        <li>GG_GravshipTerraforming</li>
+      </researchPrerequisites>
+      <placeWorkers>
+        <li>GravshipGarden.PlaceWorker_GravshipRichSoil</li>
+        <li>GravshipGarden.PlaceWorker_OnlyOnSubstructure</li>
+      </placeWorkers>
+    </value>
+  </Operation>
+
+
+  <!-- [2단계] 온천수 HotSpring = 화학연료. 우주 온천용 "씨앗 온천물".
+       canFreeze=false 라 진공/한랭에도 얼지 않고, heatPerTick 으로 약한 난방까지 된다.
+       ParentName="WaterShallowBase" (WaterShallow 와 형제)라 동일 패턴으로 건설 가능화.
+       ※ Gerrymon's Hotspring Expanded 등 온천 시설 모드와 함께 쓰면:
+         이 온천수 옆에 GM_WaterDrill 을 놓아 주변으로 온천을 확장 → 풀/벤치/즐기기 작동. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/TerrainDef[defName="HotSpring"]</xpath>
+    <value>
+      <designationCategory>Floors</designationCategory>
+      <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
+           costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
+      <statBases>
+        <MarketValue>0</MarketValue>
+      </statBases>
+      <costList>
+        <Chemfuel>10</Chemfuel>
+      </costList>
+      <researchPrerequisites>
+        <li>GG_GravshipTerraforming</li>
+      </researchPrerequisites>
+          <placeWorkers>
+        <li>GravshipGarden.PlaceWorker_OnlyOnSubstructure</li>
+      </placeWorkers>
+    </value>
+  </Operation>
+
+  <!-- [부작용 차단] SpringFlood(온천 홍수)는 ParentName="HotSpring" 이라, 위에서 HotSpring 에
+       추가한 designationCategory(Floors) 를 상속받아 건설 메뉴에 딸려 나온다.
+       (ShallowFloodwater 와 동일한 상속 함정.) Inherit="False" 로 끊어 메뉴에서 제외한다. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TerrainDef[defName="SpringFlood"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TerrainDef[defName="SpringFlood"]</xpath>
+      <value>
+        <designationCategory Inherit="False" />
+        <researchPrerequisites Inherit="False" />
+      </value>
+    </match>
+  </Operation>
+
+  <!-- [2단계 부작용 차단] 얕은홍수(ShallowFloodwater)는 ParentName="WaterShallow" 라서
+       위에서 WaterShallow 에 추가한 designationCategory(Floors) 를 상속받아 건설 메뉴에
+       딸려 나온다(RimWorld 는 PatchOperation 적용 후 XML 상속을 해소하기 때문).
+       Inherit="False" 로 그 한 칸만 상속을 끊어 메뉴에서 제외한다.
+       (Marsh/Toxic/Spring Flood 는 부모가 달라 영향 없음 → 건드리지 않는다.) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/TerrainDef[defName="ShallowFloodwater"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/TerrainDef[defName="ShallowFloodwater"]</xpath>
+      <value>
+        <designationCategory Inherit="False" />
+        <researchPrerequisites Inherit="False" />
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 쿨다운 -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleCooldown</defName>
+    <label>전투 변신 회복</label>
+    <description>전투 변신의 부담에서 회복 중입니다. 완전히 회복될 때까지 다시 변신할 수 없습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.6, 0.6, 0.6)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages><li><label>회복 중</label></li></stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 지에엥 — 흑사병 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Giengi</defName>
+    <label>전투 변신 - 더러운 피를 흘리는 자</label>
+    <description>지에엥이 진정한 모습을 되찾았습니다.\n — 발견된, 그리고 아직 발견되지 않은 모든 역병의 집합체. 그 피에 스친 존재는 감염을 피할 수 없다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.4, 0.1, 0.5)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+	<statOffsets>
+          <MeleeHitChance>10.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.50</ArmorRating_Blunt>
+          <MoveSpeed>2.0</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.50</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps />
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_BlackPlague</defName>
+    <label>흑사병</label>
+    <description>검은 질병에 감염되었습니다. 이동이 둔화되고 주변 적에게 독을 전파합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.3, 0.0, 0.4)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.30</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>300~360</disappearsAfterTicks></li>
+      <li Class="CozyCompanions.HediffCompProperties_PlagueSpread">
+        <spreadIntervalTicks>120</spreadIntervalTicks>
+        <spreadRadius>2.5</spreadRadius>
+        <spreadHediffDefName>CC_Hediff_Plague_Poison</spreadHediffDefName>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_Plague_Poison</defName>
+    <label>역병 독</label>
+    <description>근처 감염된 적에게서 퍼진 독에 중독되었습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.5, 0.2, 0.6)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.15</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>240~300</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 윾돌이 — 심검 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Yuridori</defName>
+    <label>전투 변신 - 백뢰</label>
+    <description>윾돌이가 진정한 모습을 되찾았습니다.\n — 백뢰 가의 장녀, 검후의 제자. 하얀 번개가 되어 적을 벤다. 눈으로 좇을 수 없는 연격과 방어를 무의미하게 만드는 일격, 베인 자는 자신이 베였다는 사실조차 뒤늦게 깨닫는다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1.0, 0.9, 0.2)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+	<statOffsets>
+          <MeleeHitChance>14.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+          <MoveSpeed>2.6</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.90</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps />
+  </HediffDef>
+
+  <!-- ========== 괴렘 — 냥냥 수호자 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Irem</defName>
+    <label>전투 변신 - 이렘</label>
+    <description>괴렘이 진정한 모습을 되찾았습니다.\n — "방금 그 말, 날 좋아한다는 거죠?". 모든 공격을 애정으로 되받아치는 소녀. 재생하는 보호막 뒤에서 적을 붙잡아 옴짝달싹 못하게 막아낸다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.6, 0.9, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+	<statOffsets>
+          <MeleeHitChance>8.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.80</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.70</ArmorRating_Blunt>
+          <MoveSpeed>1.5</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.60</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="CozyCompanions.HediffCompProperties_Shield">
+        <regenIntervalTicks>600</regenIntervalTicks>
+        <shieldAmount>45</shieldAmount>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 아니마 — 재창조 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Anima</defName>
+    <label>전투 변신 - 오만의 악</label>
+    <description>아니마가 진정한 모습을 되찾았습니다.\n — 인공신 2호의 '재창조'가 깨어난다. 물질의 구조를 원자 단위로 헤아려 재배열하고, 존재 자체를 왜곡하거나 지워버린다. 그 앞에서는 어떤 방어구도 형태를 유지하지 못한다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1.0, 0.8, 0.3)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+        <statOffsets>
+          <MeleeHitChance>6.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <MoveSpeed>1.5</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+        </statFactors>
+      </li>
+    </stages>
+    <comps />
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_ArmorCrack_Strong</defName>
+    <label>물질 붕괴</label>
+    <description>재창조에 의해 원자 구조가 교란되었습니다. 방어구의 무결성이 심각하게 손상됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(1.0, 0.6, 0.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.25</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.25</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>480</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 븜돌이 — 원소 마스터 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Beumdori</defName>
+    <label>전투 변신 - 마법사</label>
+    <description>븜돌이가 진정한 모습을 되찾았습니다. \n — 다양한 가능성을 품은 소녀의 마력이 해방된다. 충전한 원소를 화염과 냉기로 터뜨리는 엘레멘탈마스터, 그녀의 손끝에서 원소가 재난이 된다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.8, 0.3, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+        <statOffsets>
+          <MeleeHitChance>4.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+          <MoveSpeed>1.2</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+        </statFactors>
+      </li>
+    </stages>
+    <comps />
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_FrostSlow</defName>
+    <label>냉기</label>
+    <description>원소 냉기 마법에 의해 몸이 얼어붙었습니다. 이동과 조작이 심하게 둔화됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.4, 0.7, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li><capacity>Moving</capacity><offset>-0.50</offset></li>
+          <li><capacity>Manipulation</capacity><offset>-0.30</offset></li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>240~300</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 도로롱 — 인헤르트 스나이퍼 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Dororong</defName>
+    <label>전투 변신 - 도로시</label>
+    <description>도로롱이 진정한 모습을 되찾았습니다.\n — 에덴 인헤르트 스쿼드의 리더, 도로시. 천사와도 같은 외모 아래 최고의 무력을 감췄다. '옷이 더러워진다'며 체면을 차릴 땐 압도적인 장거리 저격으로, 낙인이 찍힌 적에겐 그 어떤 엄폐도 소용없다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.2, 0.8, 0.4)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+	<statOffsets>
+          <MeleeHitChance>10.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+          <MoveSpeed>1.6</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+        </statFactors>
+      </li>
+    </stages>
+    <comps />
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_DorothyMark</defName>
+    <label>낙인</label>
+    <description>도로시에 의해 낙인이 찍혔습니다. 받는 피해가 크게 증가합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.0, 1.0, 0.5)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>1.40</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>360</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <!-- ========== 꾸까 — 관리자 ========== -->
+  <HediffDef>
+    <defName>CC_Hediff_BattleForm_Ggugga</defName>
+    <label>전투 변신 - 관리자</label>
+    <description>꾸까가 진정한 모습을 되찾았습니다.\n — 엔드필드 공업의 '비장의 카드', 관리자. 오리지늄과 프로토콜 네트워크를 장악해 아군을 고양시키고, 다양한 시퀀스로 전장을 지배한다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.3, 0.5, 0.9)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <hungerRateFactor>5.0</hungerRateFactor>
+        <statOffsets>
+          <MeleeHitChance>4.0</MeleeHitChance>
+          <ArmorRating_Sharp>0.30</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+          <MoveSpeed>1.2</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="CozyCompanions.HediffCompProperties_AllyBuff">
+        <scanIntervalTicks>120</scanIntervalTicks>
+        <buffRadius>10</buffRadius>
+        <buffHediffDefName>CC_Hediff_AllyInspire</buffHediffDefName>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>CC_Hediff_AllyInspire</defName>
+    <label>오리지늄 고양</label>
+    <description>관리자의 오리지늄 결정으로 강화되었습니다. 전투 효율이 상승합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.5, 0.7, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>4.0</MeleeHitChance>
+          <ShootingAccuracyPawn>4.0</ShootingAccuracyPawn>
+          <MoveSpeed>0.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>300</disappearsAfterTicks></li>
+    </comps>
+  </HediffDef>
+
+  <!-- 역병 융화 — 지에엥이 주변 역병을 흡수해 강화 (자가 감염 → 버프로 전환) -->
+  <HediffDef>
+    <defName>CC_Hediff_PlagueEmpowered</defName>
+    <label>역병 융화</label>
+    <description>역병 그 자체인 디레지에는 주변에 퍼진 역병을 흡수해 더욱 강력해진다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <defaultLabelColor>(0.6, 0.2, 0.7)</defaultLabelColor>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.5</MoveSpeed>
+          <MeleeHitChance>6</MeleeHitChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

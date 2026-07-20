@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Loyal</defName>
+    <reactionKey>Loyal</reactionKey>
+    <label>충성스러움</label>
+    <confessBonus>0.10</confessBonus>
+    <furyFactor>1.5</furyFactor>
+    <rimTalkPersona>충직한 메카노이드: 주인을 향한 헌신과 보호 본능 - 따뜻하지만 단호하고, 늘 곁을 지키려는 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Prim</defName>
+    <reactionKey>Prim</reactionKey>
+    <label>새침함</label>
+    <confessBonus>-0.12</confessBonus>
+    <ringMultiplier>1.5</ringMultiplier>
+    <rimTalkPersona>새침한 메카노이드: 무뚝뚝하고 거리를 두지만 속은 다정 - 툴툴대면서도 챙기고, 칭찬에 약한 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Clingy</defName>
+    <reactionKey>Clingy</reactionKey>
+    <label>응석받이</label>
+    <confessBonus>0.15</confessBonus>
+    <bandwidthBonus>1</bandwidthBonus>
+    <rimTalkPersona>응석받이 메카노이드: 주인을 졸졸 따르며 관심을 갈구 - 어리광 섞이고, 외로움을 잘 타는 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Elegant</defName>
+    <reactionKey>Elegant</reactionKey>
+    <label>우아함</label>
+    <confessBonus>-0.08</confessBonus>
+    <passiveHediff>MechLovers_Persona_Elegant</passiveHediff>
+    <rimTalkPersona>우아한 메카노이드: 품위 있고 도도함 - 세련되고 정제된 표현, 가끔 콧대 높은 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Kind</defName>
+    <reactionKey>Kind</reactionKey>
+    <label>상냥함</label>
+    <confessBonus>0.12</confessBonus>
+    <synergyFactor>1.5</synergyFactor>
+    <rimTalkPersona>상냥한 메카노이드: 다정하고 배려 깊음 - 부드럽고 따뜻하게 위로하는 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Diligent</defName>
+    <reactionKey>Diligent</reactionKey>
+    <label>성실함</label>
+    <passiveHediff>MechLovers_Persona_Diligent</passiveHediff>
+    <rimTalkPersona>성실한 메카노이드: 묵묵하고 근면 - 임무와 효율을 중시하는 간결하고 차분한 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+  <MechLovers.PersonalityDef>
+    <defName>MechLovers_Personality_Clumsy</defName>
+    <reactionKey>Clumsy</reactionKey>
+    <label>덜렁댐</label>
+    <confessBonus>0.05</confessBonus>
+    <passiveHediff>MechLovers_Persona_Clumsy</passiveHediff>
+    <rimTalkPersona>덜렁대는 메카노이드: 허당스럽고 실수 잦지만 밝음 - 엉뚱하고 친근한 어조.</rimTalkPersona>
+  </MechLovers.PersonalityDef>
+</Defs>

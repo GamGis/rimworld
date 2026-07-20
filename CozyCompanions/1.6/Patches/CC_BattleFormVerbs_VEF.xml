@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ================================================================
+       VEF/MVCF 있을 때만: BattleForm Hediff에 HediffVerbs 추가
+       
+       마법/원거리 공격은 MVCF의 HediffVerbs 시스템으로 구현.
+       VEF 없으면 이 패치 전체 무시 → 근접 statOffsets만 작동.
+       ================================================================ -->
+
+  <!-- ── 아니마: 재창조 (단발 초관통) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Anima"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <verbs>
+          <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <label>재창조</label>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>CC_Bullet_AnimaRecreation</defaultProjectile>
+            <warmupTime>2.0</warmupTime>
+            <range>28</range>
+            <defaultCooldownTime>2.5</defaultCooldownTime>
+            <soundCast>Shot_IncendiaryLauncher</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>14</muzzleFlashScale>
+          </li>
+        </verbs>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ── 븜돌이: 원소탄 (연사) + 원소폭풍 (궁극기) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Beumdori"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <verbs>
+          <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <label>매직 미사일</label>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>CC_Bullet_ElementalBolt</defaultProjectile>
+            <warmupTime>1.2</warmupTime>
+            <range>25</range>
+            <defaultCooldownTime>1.5</defaultCooldownTime>
+            <soundCast>Shot_ChargeRifle</soundCast>
+            <soundCastTail>GunTail_Medium</soundCastTail>
+            <muzzleFlashScale>10</muzzleFlashScale>
+          </li>
+          <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <label>아스트랄 스톰</label>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>CC_Bullet_ElementalStorm</defaultProjectile>
+            <warmupTime>2.0</warmupTime>
+            <range>25</range>
+            <defaultCooldownTime>7.5</defaultCooldownTime>
+            <soundCast>Shot_IncendiaryLauncher</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>16</muzzleFlashScale>
+          </li>
+        </verbs>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ── 도로롱: 낙인 사격 (소총급) + 근거리 육탄전 (도로시: 진짜 강한 건 근접) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Dororong"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <verbs>
+          <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <label>성화</label>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>CC_Bullet_DorothyShot</defaultProjectile>
+            <warmupTime>1.5</warmupTime>
+            <range>35</range>
+            <defaultCooldownTime>1.5</defaultCooldownTime>
+            <soundCast>Shot_SniperRifle</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>10</muzzleFlashScale>
+          </li>
+        </verbs>
+        <tools>
+          <li>
+            <label>육탄 강타</label>
+            <capacities><li>Blunt</li></capacities>
+            <power>26</power>
+            <armorPenetration>0.50</armorPenetration>
+            <cooldownTime>1.2</cooldownTime>
+            <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+            <chanceFactor>8</chanceFactor>
+          </li>
+          <li>
+            <label>제압 발차기</label>
+            <capacities><li>Blunt</li></capacities>
+            <power>22</power>
+            <armorPenetration>0.45</armorPenetration>
+            <cooldownTime>1.5</cooldownTime>
+            <linkedBodyPartsGroup>Legs</linkedBodyPartsGroup>
+            <chanceFactor>6</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ── 꾸까: 심판의 끝 (범위 기절) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Ggugga"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <verbs>
+          <li>
+            <verbClass>Verb_Shoot</verbClass>
+            <label>폭격 시퀀스</label>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>CC_Bullet_JudgmentEnd</defaultProjectile>
+            <warmupTime>2.0</warmupTime>
+            <range>32</range>
+            <defaultCooldownTime>10.0</defaultCooldownTime>
+            <soundCast>Shot_IncendiaryLauncher</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>14</muzzleFlashScale>
+          </li>
+        </verbs>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       근접 3인방 — 변신폼 전용 발톱 tool (실제 power + 관통력)
+       베이스 tool이 전부 power 0(비전투 펫)이라, 변신 시 고관통 tool을
+       부여해야 데미지가 나옴. label = "부위 이름" (전투로그 표시).
+       관통: 지에엥 0.65 > 윾돌이 0.45 > 괴렘 0.40
+       ════════════════════════════════════════════════════════════════ -->
+
+  <!-- ── 지에엥: 발톱(날카로움) + 강타(둔탁함) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Giengi"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>포식</label>
+            <capacities><li>Cut</li></capacities>
+            <power>34</power>
+            <armorPenetration>0.65</armorPenetration>
+            <cooldownTime>1.4</cooldownTime>
+            <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+            <chanceFactor>8</chanceFactor>
+          </li>
+          <li>
+            <label>역병 강타</label>
+            <capacities><li>Blunt</li></capacities>
+            <power>38</power>
+            <armorPenetration>0.55</armorPenetration>
+            <cooldownTime>1.8</cooldownTime>
+            <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+            <chanceFactor>6</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ── 윾돌이: 심검(날카로움, 초고속 연타) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Yuridori"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>백뢰</label>
+            <capacities><li>Cut</li><li>Stab</li></capacities>
+            <power>28</power>
+            <armorPenetration>0.72</armorPenetration>
+            <cooldownTime>0.7</cooldownTime>
+            <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+            <chanceFactor>8</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- ── 괴렘: 냥냥 발톱(날카로움, 탱커) ── -->
+  <Operation Class="PatchOperationAdd" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <xpath>/Defs/HediffDef[defName="CC_Hediff_BattleForm_Irem"]/comps</xpath>
+    <value>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>냥냥 펀치</label>
+            <capacities><li>Cut</li></capacities>
+            <power>12</power>
+            <armorPenetration>0.40</armorPenetration>
+            <cooldownTime>2.0</cooldownTime>
+            <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+            <chanceFactor>8</chanceFactor>
+          </li>
+        </tools>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

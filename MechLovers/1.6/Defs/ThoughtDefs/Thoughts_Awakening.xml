@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 각성의 순간 — 그 존재를 인격체로 처음 인식했을 때의 기억 -->
+  <ThoughtDef>
+    <defName>MechLovers_Awakening</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>그 존재를 알아본 순간</label>
+        <description>줄곧 곁에 있었지만 한 번도 제대로 본 적은 없었다. 그것은 도구가 아니었어. 나를 보고 있었어.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+        <baseOpinionOffset>15</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

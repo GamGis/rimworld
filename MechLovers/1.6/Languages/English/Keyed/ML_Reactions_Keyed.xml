@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_Accept_Loyal>{1} stood perfectly still for a long moment, then answered quietly. "...I have been yours from the beginning." Nothing had changed. That devotion simply had a name now.</MechLovers_Accept_Loyal>
+
+  <MechLovers_Reject_Loyal>{1} hesitated, then shook its head. "I am here to protect you." It seemed to believe, for now, that this was enough.</MechLovers_Reject_Loyal>
+
+  <MechLovers_Accept_Prim>{1} looked away. "...It is not as though I was waiting." It did not let go of {0}'s hand, though.</MechLovers_Accept_Prim>
+
+  <MechLovers_Reject_Prim>{1} folded its arms. "You should think a little longer before saying things like that." It seemed unaware that its voice had risen half a tone.</MechLovers_Reject_Prim>
+
+  <MechLovers_Accept_Clingy>{1} answered by throwing itself at {0}. Joints creaked in protest, but it showed no intention of letting go. "You can't go anywhere now. Not ever."</MechLovers_Accept_Clingy>
+
+  <MechLovers_Reject_Clingy>{1} let out a sound like a stifled sob. "Not... not yet. I'm scared." Even so, it would not release the hem of {0}'s coat.</MechLovers_Reject_Clingy>
+
+  <MechLovers_Accept_Elegant>{1} inclined its head slowly — a gesture of formal courtesy. "The honor is mine." Something long-cultivated rested inside those few words.</MechLovers_Accept_Elegant>
+
+  <MechLovers_Reject_Elegant>{1} withdrew, politely. "As I am now, I am not worthy of that feeling." Even the refusal was graceful, which made it hurt all the more.</MechLovers_Reject_Elegant>
+
+  <MechLovers_Accept_Kind>{1} smiled softly. "Thank you for seeing me that way." {0} could not bring themselves to say which of them ought to be thanking the other.</MechLovers_Accept_Kind>
+
+  <MechLovers_Reject_Kind>{1} took {0}'s hand, apologetic. "I don't want you to be hurt. So... would you wait a little longer for me?"</MechLovers_Reject_Kind>
+
+  <MechLovers_Accept_Diligent>{1} fell silent, as though running a calculation. Then, clearly: "I have reviewed it. The conclusion is unchanged." No confession could have been more certain.</MechLovers_Accept_Diligent>
+
+  <MechLovers_Reject_Diligent>{1} answered carefully. "I lack sufficient data to judge." A cold answer — which also meant it was not, yet, a final one.</MechLovers_Reject_Diligent>
+
+  <MechLovers_Accept_Clumsy>{1} startled backward and collided with the wall with a hollow clang. "Yes! I mean — that is — yes!" Several components clattered to the floor. It did not seem to mind.</MechLovers_Accept_Clumsy>
+
+  <MechLovers_Reject_Clumsy>{1} froze completely, its systems apparently stalling for several seconds. "Uh... um... I..." In the end, it could not finish the sentence.</MechLovers_Reject_Clumsy>
+
+</LanguageData>

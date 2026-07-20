@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>WB_GiverAltar</defName>
+    <label>기버 제단</label>
+    <description>떠난 기버를 기리고, 간직한 인형을 바쳐 그 아이를 다시 부르는 제단. 인형의 주인이 홀로 그 앞에 선다.</description>
+    <thingClass>GiverFarewellnReunion.Building_GiverAltar</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>50</pathCost>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <designationCategory>Misc</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <!-- ※ 전용 텍스처 준비 전까지 임시 경로 (인형 아트랑 같이 큐). 핑크박스로 뜨면 정상. -->
+    <graphicData>
+      <texPath>GiverFnR/Building/WB_GiverAltar</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.1,2.2)</drawSize>
+      <shaderType>Cutout</shaderType>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Mass>15</Mass>
+      <Beauty>8</Beauty>
+    </statBases>
+    <size>(1,2)</size>
+    <costList>
+      <Steel>100</Steel>
+      <Jade>25</Jade>
+    </costList>
+    <researchPrerequisites>
+      <li>WB_GiverResurrection</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+</Defs>

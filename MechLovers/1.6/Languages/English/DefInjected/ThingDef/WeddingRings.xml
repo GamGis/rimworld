@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WeddingRing_Silver.label>silver wedding ring</WeddingRing_Silver.label>
+  <WeddingRing_Silver.description>A wedding ring crafted from silver. Place it in a case to make a proposal ring box.</WeddingRing_Silver.description>
+  <WeddingRing_Gold.label>gold wedding ring</WeddingRing_Gold.label>
+  <WeddingRing_Gold.description>A wedding ring crafted from gold. Place it in a case to make a proposal ring box.</WeddingRing_Gold.description>
+  <WeddingRing_Jade.label>jade wedding ring</WeddingRing_Jade.label>
+  <WeddingRing_Jade.description>A wedding ring crafted from jade. Place it in a case to make a proposal ring box.</WeddingRing_Jade.description>
+  <WeddingRingCase.label>empty ring case</WeddingRingCase.label>
+  <WeddingRingCase.description>A velvet case for a ring. Placing a wedding ring inside makes a proposal ring box.</WeddingRingCase.description>
+  <WeddingRingBox_Silver.label>silver proposal ring box</WeddingRingBox_Silver.label>
+  <WeddingRingBox_Silver.description>A proposal ring box holding a silver wedding ring. Offering it during a confession raises the chance of success.</WeddingRingBox_Silver.description>
+  <WeddingRingBox_Gold.label>gold proposal ring box</WeddingRingBox_Gold.label>
+  <WeddingRingBox_Gold.description>A proposal ring box holding a gold wedding ring. Offering it during a confession greatly raises the chance of success.</WeddingRingBox_Gold.description>
+  <WeddingRingBox_Jade.label>jade proposal ring box</WeddingRingBox_Jade.label>
+  <WeddingRingBox_Jade.description>A proposal ring box holding a jade wedding ring. Offering it during a confession hugely raises the chance of success.</WeddingRingBox_Jade.description>
+</LanguageData>

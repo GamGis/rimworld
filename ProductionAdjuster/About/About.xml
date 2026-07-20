@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Special Production Adjuster</name>
+  <author>GamGi</author>
+  <packageId>GG.ProductionAdjuster</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <description>각별한 동물과 인간형 종족의 생산량을 조절하는 모드입니다. 조련은 꽤 매력적인 요소라고 생각하는데, 다양한 문제 때문에 홀대받는 것이 아쉬워서 만들어보았습니다.</description>
+   <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Lib: Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+</ModMetaData>

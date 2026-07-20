@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================= 공통 베이스 (부활 재료) ================= -->
+  <ThingDef Name="WB_FnR_MaterialBase" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>75</stackLimit>
+    <techLevel>Ultra</techLevel>
+    <statBases>
+      <Mass>0.15</Mass>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <!-- ================= 추억의 모래 (A) ================= -->
+  <ThingDef ParentName="WB_FnR_MaterialBase">
+    <defName>WB_FnR_SandOfMemory</defName>
+    <label>추억의 모래</label>
+    <description>기버가 남긴 것을 곱게 갈아 만든, 따뜻한 호박빛 모래. 들여다보면 함께한 날들이 어른거린다.
+
+&lt;i&gt;"딸기를 오물거리던 모습이 떠오른다."&lt;/i&gt;</description>
+    <graphicData>
+      <texPath>GiverFnR/Thing/SandMemory</texPath>
+      <graphicClass>GiverFarewellnReunion.Graphic_PileToBottle</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>WB_FnR_ResurrectionSand</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- ================= 후회의 모래 (B) ================= -->
+  <ThingDef ParentName="WB_FnR_MaterialBase">
+    <defName>WB_FnR_SandOfRegret</defName>
+    <label>후회의 모래</label>
+    <description>흘러간 시간 속에서 건진, 빛바랜 잿빛 모래. 멈춰버린 한 순간처럼 손안에서 굳어 있다.
+
+&lt;i&gt;"왜 그때 곁에 있어주지 못했을까."&lt;/i&gt;</description>
+    <graphicData>
+      <texPath>GiverFnR/Thing/SandRegret</texPath>
+      <graphicClass>GiverFarewellnReunion.Graphic_PileToBottle</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>WB_FnR_ResurrectionSand</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- ================= 각오의 모래 (C) ================= -->
+  <ThingDef ParentName="WB_FnR_MaterialBase">
+    <defName>WB_FnR_SandOfResolve</defName>
+    <label>각오의 모래</label>
+    <description>무엇과도 바꿀 수 없는 것들을 녹여 응결한, 푸른빛 모래. 단단하고 차갑게 빛난다.
+
+&lt;i&gt;"되찾을 수 있다면 무엇이든 해낼게."&lt;/i&gt;</description>
+    <graphicData>
+      <texPath>GiverFnR/Thing/SandResolve</texPath>
+      <graphicClass>GiverFarewellnReunion.Graphic_PileToBottle</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>150</MarketValue>
+    </statBases>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>WB_FnR_ResurrectionSand</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- ================= 사랑이라 부르던 것 (D, 특수 임무로만) ================= -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>WB_FnR_LoveCalled</defName>
+    <label>사랑이라 부르던 것</label>
+    <description>누군가는 이것이 원리를 설명할 수 없는 초월공학의 미세한 파편이라 주장하고, 어떤 이는 아무것도 들어있지 않은 빈 함이라 말한다. 하지만 슬픔에 잠겨 있던 자는 안다. 이것이 그 간절한 마음이 담긴 것임을.
+
+&lt;i&gt;"그 아이의 미소를 다시 보고 싶어."&lt;/i&gt;</description>
+    <graphicData>
+      <texPath>GiverFnR/Thing/LoveCalled</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>5</stackLimit>
+    <techLevel>Archotech</techLevel>
+    <statBases>
+      <MarketValue>2500</MarketValue>
+      <Mass>0.5</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+</Defs>

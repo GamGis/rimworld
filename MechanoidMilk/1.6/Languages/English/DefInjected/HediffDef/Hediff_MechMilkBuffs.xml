@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechMilkBuff_Magellan.label>Magellan's warmth</MechMilkBuff_Magellan.label>
+  <MechMilkBuff_Magellan.description>Magellan's nano-particles are temporarily enhancing manipulation, movement speed, and blood circulation. A comforting maternal warmth permeates the body.</MechMilkBuff_Magellan.description>
+  <MechMilkBuff_Magellan.stages.0.label>mother's warmth</MechMilkBuff_Magellan.stages.0.label>
+
+  <MechMilkBuff_TheBlackGoat.label>The Black Goat's pitch darkness</MechMilkBuff_TheBlackGoat.label>
+  <MechMilkBuff_TheBlackGoat.description>The dark nano-particles from The Black Goat's milk are coursing through the body. Consciousness is heightened, mental break resistance is strengthened, and sensitivity to the void is amplified.</MechMilkBuff_TheBlackGoat.description>
+  <MechMilkBuff_TheBlackGoat.stages.0.label>a path seen in darkness</MechMilkBuff_TheBlackGoat.stages.0.label>
+
+  <MechMilkBuff_SteelVivian.label>SteelVivian's analysis</MechMilkBuff_SteelVivian.label>
+  <MechMilkBuff_SteelVivian.description>SteelVivian's computational nano-particles are temporarily linked to the drinker's neural pathways, enhancing consciousness and research capability. It feels like an artificial ego whispering answers into your mind.</MechMilkBuff_SteelVivian.description>
+  <MechMilkBuff_SteelVivian.stages.0.label>outstanding analysis</MechMilkBuff_SteelVivian.stages.0.label>
+
+  <MechMilkBuff_StormMarina.label>StormMarina's navigation</MechMilkBuff_StormMarina.label>
+  <MechMilkBuff_StormMarina.description>StormMarina's precision navigation nano-particles flow through the neural pathways. It feels as if a navigation console unfolds inside the mind, and the pilot assistance for gravship launches improves dramatically.</MechMilkBuff_StormMarina.description>
+  <MechMilkBuff_StormMarina.stages.0.label>captain's sight</MechMilkBuff_StormMarina.stages.0.label>
+
+  <MechMilkBuff_PhantomSail.label>PhantomSail's intuition</MechMilkBuff_PhantomSail.label>
+  <MechMilkBuff_PhantomSail.description>PhantomSail's catch-data nano-particles are syncing with the drinker's senses. The slightest ripples on the water carry meaning, and the shadows of rare creatures swimming in the depths feel almost within reach.</MechMilkBuff_PhantomSail.description>
+  <MechMilkBuff_PhantomSail.stages.0.label>got a big one!</MechMilkBuff_PhantomSail.stages.0.label>
+
+  <MechMilkBuff_Sortie.label>Sortie's valor</MechMilkBuff_Sortie.label>
+  <MechMilkBuff_Sortie.description>Enhancement nano-particles extracted from Sortie's combat module are temporarily upgrading the drinker's body to military specifications. Pain feels distant, vision sharpens, and footsteps grow light. A fragment of her true nature as a war machine briefly dwells in the drinker's body.</MechMilkBuff_Sortie.description>
+  <MechMilkBuff_Sortie.stages.0.label>lionheart</MechMilkBuff_Sortie.stages.0.label>
+</LanguageData>

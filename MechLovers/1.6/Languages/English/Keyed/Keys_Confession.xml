@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Menu_ProposeRing>Confess to {0} with a ring</MechLovers_Menu_ProposeRing>
+  <MechLovers_Menu_ProposeCooldown>Can confess to {0} again in: {1}</MechLovers_Menu_ProposeCooldown>
+  <MechLovers_Propose_Failed>{0} confessed to {1}, but was rejected.</MechLovers_Propose_Failed>
+</LanguageData>

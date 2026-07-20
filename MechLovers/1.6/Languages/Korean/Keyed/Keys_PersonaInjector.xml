@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Setting_PersonaReroll>인격 재부여/부여 허용</MechLovers_Setting_PersonaReroll>
+  <MechLovers_Setting_PersonaReroll_Tip>인격 재부여기/성격 부여기로 메카의 성격을 바꿀 수 있게 합니다.</MechLovers_Setting_PersonaReroll_Tip>
+  <MechLovers_Menu_PersonaReroll>{0}의 인격 재부여하기</MechLovers_Menu_PersonaReroll>
+  <MechLovers_Menu_PersonaApply>{0}에게 '{1}' 성격 부여하기</MechLovers_Menu_PersonaApply>
+  <MechLovers_PersonaReroll_Done>{0}의 인격이 재구성되었다 — 이제 '{1}'.</MechLovers_PersonaReroll_Done>
+</LanguageData>

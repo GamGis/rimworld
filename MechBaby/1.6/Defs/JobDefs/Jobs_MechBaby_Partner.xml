@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ============================================================
+       메카 측 "사랑 팔로워" 잡.
+
+       [버그 배경]
+       MechBaby.dll(JobDriver_LovinWithMech / MechBabyDefOf)이 이 JobDef를
+       참조하는데, 배포본에서 이 정의가 MechBaby가 아니라 MechLovers 쪽
+       (Jobs_MechBaby_MechLovin.xml)에 잘못 들어가 있었다.
+       → MechBaby만 켜면 JobDef가 없어 DefOf=null → JobMaker.MakeJob(null)
+         → NullReferenceException(MechLovinSync, toilIndex=2) + 그래픽 깨짐/먹통.
+
+       [픽스]
+       이 def를 MechBaby로 이관(추가)한다. driverClass는 이미 MechBaby.dll에
+       존재하므로 XML 전용 — 리빌드 불필요.
+       ※ 반드시 MechLovers 쪽 중복 정의(Jobs_MechBaby_MechLovin.xml)는 삭제할 것.
+         (둘 다 두면 duplicate defName)
+
+       TargetA=인간 파트너, TargetB=더블 침대 (런타임 MakeJob에서 지정).
+       ============================================================ -->
+  <JobDef>
+    <defName>MechBaby_MechLovinPartner</defName>
+    <driverClass>MechBaby.JobDriver_MechLovinPartner</driverClass>
+    <reportString>사랑을 나누는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>false</playerInterruptible>
+    <collideWithPawns>false</collideWithPawns>
+    <suspendable>false</suspendable>
+    <neverShowWeapon>true</neverShowWeapon>
+  </JobDef>
+
+</Defs>

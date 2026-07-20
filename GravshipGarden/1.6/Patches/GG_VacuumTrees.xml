@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ===================================================================
+       특수나무 진공 내성 (Trees in Space 방식)
+       <plant><vacuumResistant>true</vacuumResistant> 를 추가해 우주(진공)에서도
+       죽지 않게 한다. (바닐라 시생나무 Archean 이 쓰는 그 필드)
+
+       각 나무는 DLC 별로 존재하므로, PatchOperationConditional 로 감싸
+       "def 가 실제로 있을 때만" 패치한다(없는 DLC 라도 에러 안 남).
+       시생나무(Archean)는 이미 진공 내성이 있어 제외.
+       =================================================================== -->
+
+  <!-- 영혼나무 Anima (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+      <value><vacuumResistant>true</vacuumResistant></value>
+    </match>
+  </Operation>
+
+  <!-- 영혼풀 Anima Grass (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_GrassAnima"]/plant</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_GrassAnima"]/plant</xpath>
+      <value><vacuumResistant>true</vacuumResistant></value>
+    </match>
+  </Operation>
+
+  <!-- 요정나무 Gauranlen (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeGauranlen"]/plant</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeGauranlen"]/plant</xpath>
+      <value><vacuumResistant>true</vacuumResistant></value>
+    </match>
+  </Operation>
+
+  <!-- 정화나무 Polux (Biotech) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreePolux"]/plant</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreePolux"]/plant</xpath>
+      <value><vacuumResistant>true</vacuumResistant></value>
+    </match>
+  </Operation>
+
+  <!-- 하빈저나무 Harbinger (Anomaly) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeHarbinger"]/plant</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeHarbinger"]/plant</xpath>
+      <value><vacuumResistant>true</vacuumResistant></value>
+    </match>
+  </Operation>
+
+  <!-- 드라이어드 (Ideology) — 진공 내성 스탯 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Dryad_Basic"]/statBases</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Dryad_Basic" or defName="Dryad_Woodmaker" or defName="Dryad_Berrymaker" or defName="Dryad_Medic" or defName="Dryad_Clawer" or defName="Dryad_SpikeCocoon" or defName="Dryad_Barrier" or defName="Dryad_Blossom"]/statBases</xpath>
+      <value><VacuumResistance>1.0</VacuumResistance></value>
+    </match>
+  </Operation>
+
+  <!-- 드라이어드 고치 (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="DryadCocoon"]/statBases</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="DryadCocoon" or defName="GaumakerCocoon"]/statBases</xpath>
+      <value><VacuumResistance>1.0</VacuumResistance></value>
+    </match>
+  </Operation>
+
+</Patch>

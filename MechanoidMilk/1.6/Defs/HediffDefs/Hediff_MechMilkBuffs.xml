@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MechMilkBuff_Magellan</defName>
+    <label>마젤란의 온기</label>
+    <description>마젤란의 나노 입자가 조작 능력, 이동 속도, 혈액 순환을 일시적으로 강화하고 있습니다. 몸 전체에 따뜻한 안도감이 퍼집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.4, 0.8, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>어머니의 따뜻함</label>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.25</offset>
+          </li>
+          <li>
+            <capacity>BloodPumping</capacity>
+            <offset>0.25</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_TheBlackGoat</defName>
+    <label>검은 염소의 칠흑</label>
+    <description>검은 염소 우유의 어두운 나노 입자가 몸속을 흐르고 있습니다. 의식이 고양되고 정신이상에 대한 내성이 강화되며, 공허에 대한 감수성이 증폭됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.3, 0.1, 0.1)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>어둠 속 보이는 길</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+          <StudyEfficiency MayRequire="Ludeon.RimWorld.Anomaly">0.25</StudyEfficiency>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_SteelVivian</defName>
+    <label>스틸비비안의 분석</label>
+    <description>스틸비비안의 연산 나노 입자가 마신 자의 신경 경로에 일시적으로 연결되어 의식과 연구 능력을 강화하고 있습니다. 마치 인공자아가 머릿속에서 답을 속삭여주는 느낌입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.7, 0.9)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>탁월한 분석력</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ResearchSpeed>0.25</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_StormMarina</defName>
+    <label>스톰마리나의 항행</label>
+    <description>스톰마리나의 정밀 항행 나노 입자가 신경 경로를 따라 흐르고 있습니다. 머릿속에 항법 콘솔이 펼쳐진 듯한 감각이 들고, 중력부양선의 이륙 보조 능력이 크게 향상됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.7, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>함장의 시야</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.10</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <PilotingAbility MayRequire="Ludeon.RimWorld.Odyssey">0.45</PilotingAbility>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_PhantomSail</defName>
+    <label>팬텀세일의 직관</label>
+    <description>팬텀세일의 어획 데이터 나노 입자가 마신 자의 감각에 동조하고 있습니다. 수면의 작은 떨림이 의미를 갖고, 깊은 물 속에서 헤엄치는 희귀한 생물들의 그림자가 손에 잡힐 듯합니다. 낚시 어획량과 속도가 크게 향상되어, 희귀한 어종을 마주칠 확률도 비례해 상승합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.85, 0.95)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>월척이다!</label>
+        <statOffsets>
+          <FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.50</FishingYield>
+          <FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.15</FishingSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_Sortie</defName>
+    <label>솔티라이언의 용맹</label>
+    <description>솔티라이언의 전투 모듈에서 추출된 강화 나노 입자가 마신 자의 신체 능력을 일시적으로 군용 사양으로 끌어올리고 있습니다. 통증이 멀게 느껴지고, 시야가 날카로워지며, 발걸음이 가볍습니다. 그녀의 본질인 전쟁병기의 편린이 잠시나마 마신 자의 몸에 깃듭니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1.0, 0.6, 0.2)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>사자의 심장</label>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.20</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <PainShockThreshold>0.20</PainShockThreshold>
+          <ShootingAccuracyPawn>2.0</ShootingAccuracyPawn>
+          <MeleeHitChance>2.0</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

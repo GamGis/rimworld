@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GG_GravshipAgronomy.label>gravship agronomy</GG_GravshipAgronomy.label>
+  <GG_GravshipAgronomy.description>Basic techniques for stabilizing soil structure within a gravitic field. Unlocks laying soil (from wood) over gravship substructure.</GG_GravshipAgronomy.description>
+  <GG_GravshipTerraforming.label>gravship terraforming</GG_GravshipTerraforming.label>
+  <GG_GravshipTerraforming.description>Advanced techniques for channeling water and cultivating fertile soil aboard a gravship. Unlocks filling shallow water and upgrading laid soil into rich soil, both using chemfuel.</GG_GravshipTerraforming.description>
+</LanguageData>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       마스코트 애교 (Aegyo) Thought
+       
+       마스코트가 너즐할 때 바닐라 Nuzzled(+4) 위에 추가로 부여.
+       마스코트 너즐 총 효과: +4(바닐라) + 3(애교) = +7
+       일반 동물 너즐 대비 거의 2배 → 마스코트의 특별함을 체감.
+       
+       stackLimit 5, stackedEffectMultiplier 0.5:
+       1회 +3, 2회 +4.5, 3회 +5.25, ... 최대 5회 = +6.9 정도.
+       
+       번역 키:
+         label → Languages/.../Keyed/ 에서 "CC_Thought_MascotNuzzle_Label"
+         description → "CC_Thought_MascotNuzzle_Desc"
+       ================================================================ -->
+  <ThoughtDef>
+    <defName>CC_Thought_MascotNuzzle</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.75</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>친구들의 애교</label>
+        <description>우리의 귀여운 친구들이 애교를 부리니까 더 귀엽네. 사랑스러워!</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

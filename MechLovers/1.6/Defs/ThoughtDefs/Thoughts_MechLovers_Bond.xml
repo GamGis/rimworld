@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>MechLovers_LoverBond</defName>
+    <workerClass>MechLovers.ThoughtWorker_MechLoverBond</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메카 연인과의 나날</label>
+        <description>연인이 곁에 있다. 낯설지만, 그 조용한 존재가 마음을 놓이게 한다.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>깊어진 유대</label>
+        <description>함께한 시간이 제법 쌓였다. 그 곁이 이제는 익숙하고, 어딘가 따뜻하다.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>오랜 반려</label>
+        <description>수많은 계절을 함께 넘겼다. 금속의 곁에서, 나는 온전하다.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>MechLovers_Anniversary</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>기념일</label>
+        <description>연인과 함께한 또 한 해. 오늘만큼은 이 유대를 조용히 기린다.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>MechLovers_AffectionMoment</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>다정한 순간</label>
+        <description>연인의 손길이 닿았다. 차가운 금속이었지만, 전해진 마음은 분명 따뜻했다.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

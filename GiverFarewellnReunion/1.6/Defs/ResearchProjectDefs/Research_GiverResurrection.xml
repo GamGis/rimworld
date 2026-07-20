@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ResearchProjectDef>
+    <defName>WB_GiverResurrection</defName>
+    <label>기버 부활</label>
+    <description>기버의 생체 구조와 클론 배양 원리를 역설계하여, 쓰러진 기버를 되살리는 혈청을 합성합니다.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Ultra</techLevel>
+    <prerequisites>
+      <li>DrugProduction</li>
+    </prerequisites>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <researchViewX>10</researchViewX>
+    <researchViewY>2</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

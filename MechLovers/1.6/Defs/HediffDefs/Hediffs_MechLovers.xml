@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 메카용: 사람 연인 피격 시. -->
+  <HediffDef>
+    <defName>MechLovers_ProtectiveFury</defName>
+    <label>격노: 연인 보호</label>
+    <description>연인이 공격받자 모든 출력을 전투에 쏟아붓는다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.8</MoveSpeed>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+          <AimingDelayFactor>0.7</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MeleeHitChance>5</MeleeHitChance>
+          <MeleeDodgeChance>8</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 사람용: 메카 연인 피격 시. severity = 메카 연인 수(최대 3) -->
+  <HediffDef>
+    <defName>MechLovers_AvengingFury</defName>
+    <label>연인 복수심</label>
+    <description>메카노이드 연인이 공격받자 분노가 치민다. 곁의 연인이 많을수록 거세진다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>3</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.3</MoveSpeed>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+          <AimingDelayFactor>0.75</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+          <MeleeHitChance>4</MeleeHitChance>
+          <MeleeDodgeChance>6</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.45</MoveSpeed>
+          <IncomingDamageFactor>0.78</IncomingDamageFactor>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+          <AimingDelayFactor>0.65</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MeleeHitChance>6</MeleeHitChance>
+          <MeleeDodgeChance>9</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.6</MoveSpeed>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MeleeDamageFactor>1.4</MeleeDamageFactor>
+          <AimingDelayFactor>0.6</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+          <MeleeHitChance>8</MeleeHitChance>
+          <MeleeDodgeChance>12</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 양쪽 공용: 연인과 근접 협공. severity = 본인 연인 수(최대 3) -->
+  <HediffDef>
+    <defName>MechLovers_CombatSynergy</defName>
+    <label>연인과의 협공</label>
+    <description>연인이 곁에서 함께 싸운다. 서로의 빈틈을 메우며 평소 이상의 위력을 낸다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>3</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300~300</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.15</MoveSpeed>
+          <MeleeDamageFactor>1.12</MeleeDamageFactor>
+          <IncomingDamageFactor>0.92</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+          <MeleeHitChance>3</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.22</MoveSpeed>
+          <MeleeDamageFactor>1.18</MeleeDamageFactor>
+          <IncomingDamageFactor>0.88</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MeleeHitChance>4</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statFactors>
+          <MoveSpeed>1.3</MoveSpeed>
+          <MeleeDamageFactor>1.25</MeleeDamageFactor>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MeleeHitChance>5</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 메카용: 사람 연인 사망 시 폭주 복수 (강력·12시간, 누적 없음) -->
+  <HediffDef>
+    <defName>MechLovers_GriefRage</defName>
+    <label>상실의 폭주</label>
+    <description>연인이 쓰러졌다. 회로가 한계까지 타오른다. 모든 적을 부수기 전까지 멈추지 않는다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>3.0</MoveSpeed>
+          <IncomingDamageFactor>0.4</IncomingDamageFactor>
+          <MeleeDamageFactor>2.0</MeleeDamageFactor>
+          <AimingDelayFactor>0.35</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>8</ShootingAccuracyPawn>
+          <MeleeHitChance>14</MeleeHitChance>
+          <MeleeDodgeChance>25</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 사람용: 부활 후 15일 활력 (누적 없음) -->
+  <HediffDef>
+    <defName>MechLovers_RevivedVigor</defName>
+    <label>되찾은 활력</label>
+    <description>차마 연인들을 두고 떠날 수 없었다. 죽음의 문턱에서 기어이 돌아온 몸 구석구석에 새로운 활기가 돈다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900000~900000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.2</WorkSpeedGlobal>
+          <MoveSpeed>1.15</MoveSpeed>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MeleeHitChance>5</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 메카용: 사람 연인 부활 시 재회 활력 (15일, 누적 없음) -->
+  <HediffDef>
+    <defName>MechLovers_LoverReturned</defName>
+    <label>연인 재회</label>
+    <description>잃은 줄 알았던 연인이 돌아왔습니다. 코어가 다시 안정되고, 지킬 힘이 차오른다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900000~900000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.2</MoveSpeed>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+          <AimingDelayFactor>0.85</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+          <MeleeHitChance>6</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

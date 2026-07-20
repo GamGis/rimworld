@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <CC_Hediff_BattleCooldown.label>battle form recovery</CC_Hediff_BattleCooldown.label>
+  <CC_Hediff_BattleCooldown.description>Recovering from the strain of battle transformation. Cannot transform again until fully recovered.</CC_Hediff_BattleCooldown.description>
+  <CC_Hediff_BattleCooldown.stages.0.label>recovering</CC_Hediff_BattleCooldown.stages.0.label>
+
+  <CC_Hediff_BattleForm_Giengi.label>battle form - One Who Sheds Tainted Blood</CC_Hediff_BattleForm_Giengi.label>
+  <CC_Hediff_BattleForm_Giengi.description>Giengi has awakened their true form. Dark plague energy empowers melee attacks and spreads disease to enemies.</CC_Hediff_BattleForm_Giengi.description>
+  <CC_Hediff_BlackPlague.label>black plague</CC_Hediff_BlackPlague.label>
+  <CC_Hediff_BlackPlague.description>Infected by dark plague energy. Movement slowed and spreading poison to nearby enemies.</CC_Hediff_BlackPlague.description>
+  <CC_Hediff_Plague_Poison.label>plague poison</CC_Hediff_Plague_Poison.label>
+  <CC_Hediff_Plague_Poison.description>Poisoned by plague spreading from a nearby infected enemy.</CC_Hediff_Plague_Poison.description>
+
+  <CC_Hediff_BattleForm_Yuridori.label>battle form - thunder blade</CC_Hediff_BattleForm_Yuridori.label>
+  <CC_Hediff_BattleForm_Yuridori.description>Yuridori has awakened their true form. Lightning-fast strikes with devastating critical hits!</CC_Hediff_BattleForm_Yuridori.description>
+
+  <CC_Hediff_BattleForm_Irem.label>battle form - cat guardian</CC_Hediff_BattleForm_Irem.label>
+  <CC_Hediff_BattleForm_Irem.description>Irem has awakened their true form. An impenetrable guardian with regenerating shield and stunning strikes.</CC_Hediff_BattleForm_Irem.description>
+
+  <CC_Hediff_BattleForm_Anima.label>battle form - recreation</CC_Hediff_BattleForm_Anima.label>
+  <CC_Hediff_BattleForm_Anima.description>Anima has awakened their true form. The power of Recreation - manipulating matter at the atomic level.</CC_Hediff_BattleForm_Anima.description>
+  <CC_Hediff_ArmorCrack_Strong.label>matter disruption</CC_Hediff_ArmorCrack_Strong.label>
+  <CC_Hediff_ArmorCrack_Strong.description>Atomic structure disrupted by Recreation. Armor integrity severely compromised.</CC_Hediff_ArmorCrack_Strong.description>
+
+  <CC_Hediff_BattleForm_Beumdori.label>battle form - elemental master</CC_Hediff_BattleForm_Beumdori.label>
+  <CC_Hediff_BattleForm_Beumdori.description>Beumdori has awakened their true form. Channeling fire and ice into devastating magical attacks.</CC_Hediff_BattleForm_Beumdori.description>
+  <CC_Hediff_FrostSlow.label>frost chill</CC_Hediff_FrostSlow.label>
+  <CC_Hediff_FrostSlow.description>Chilled by elemental ice magic. Movement and manipulation severely hampered.</CC_Hediff_FrostSlow.description>
+
+  <CC_Hediff_BattleForm_Dororong.label>battle form - inherent sniper</CC_Hediff_BattleForm_Dororong.label>
+  <CC_Hediff_BattleForm_Dororong.description>Dororong has awakened their true form. Devastating long-range fire with target marking.</CC_Hediff_BattleForm_Dororong.description>
+  <CC_Hediff_DorothyMark.label>dorothy's mark</CC_Hediff_DorothyMark.label>
+  <CC_Hediff_DorothyMark.description>Marked by Dorothy. Incoming damage significantly increased.</CC_Hediff_DorothyMark.description>
+
+  <CC_Hediff_BattleForm_Ggugga.label>battle form - administrator</CC_Hediff_BattleForm_Ggugga.label>
+  <CC_Hediff_BattleForm_Ggugga.description>Ggugga has awakened their true form. Empowering nearby allies with devastating crowd control.</CC_Hediff_BattleForm_Ggugga.description>
+  <CC_Hediff_AllyInspire.label>originium inspiration</CC_Hediff_AllyInspire.label>
+  <CC_Hediff_AllyInspire.description>Empowered by the Administrator's originium crystals. Combat effectiveness enhanced.</CC_Hediff_AllyInspire.description>
+  <CC_Hediff_PlagueEmpowered.label>plague fusion</CC_Hediff_PlagueEmpowered.label>
+  <CC_Hediff_PlagueEmpowered.description>Deregie, plague incarnate, absorbs the disease spreading nearby to grow even stronger.</CC_Hediff_PlagueEmpowered.description>
+</LanguageData>

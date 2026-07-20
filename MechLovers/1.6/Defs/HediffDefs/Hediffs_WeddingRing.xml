@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <HediffDef>
+    <defName>MechLovers_WeddingRing</defName>
+    <label>결혼반지</label>
+    <description><![CDATA[<i>영원한 사랑을 약속했습니다.</i>]]></description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>1</initialSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <defaultLabelColor>(0.95, 0.85, 0.45)</defaultLabelColor>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechLovers_WeddingRing_Mech</defName>
+    <label>결혼반지</label>
+    <description><![CDATA[<i>영원한 사랑을 약속했습니다.</i>]]></description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <initialSeverity>1</initialSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <defaultLabelColor>(0.95, 0.85, 0.45)</defaultLabelColor>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

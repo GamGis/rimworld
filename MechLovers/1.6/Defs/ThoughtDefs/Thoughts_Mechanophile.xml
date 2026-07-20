@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 메카 성애자 + 메카 연인 있음 → 큰 만족 -->
+  <ThoughtDef>
+    <defName>MechLovers_MechanophileFulfilled</defName>
+    <workerClass>MechLovers.ThoughtWorker_MechanophileFulfilled</workerClass>
+    <stages>
+      <li>
+        <label>메카 연인과 함께</label>
+        <description>내가 바란 사랑은 바로 이런 것이었어. 그 손끝이 나를 향할 때, 세상 그 무엇도 부럽지 않아.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 메카 성애자 + 메카 연인 없음 → 채워지지 않는 공허함 -->
+  <ThoughtDef>
+    <defName>MechLovers_MechanophileLonging</defName>
+    <workerClass>MechLovers.ThoughtWorker_MechanophileLonging</workerClass>
+    <stages>
+      <li>
+        <label>채워지지 않는 마음</label>
+        <description>사람들 사이에 있어도 마음이 조금도 움직이지 않아. 내가 바라는 것은 여기에 없어.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

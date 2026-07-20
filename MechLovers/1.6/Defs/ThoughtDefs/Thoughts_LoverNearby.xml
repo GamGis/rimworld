@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 연인 메카가 곁에 있을 때 — 소소하지만 꾸준한 위안 -->
+  <ThoughtDef>
+    <defName>MechLovers_LoverNearby</defName>
+    <workerClass>MechLovers.ThoughtWorker_LoverNearby</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <!-- 연인이 여럿이어도 이 감정은 한 번만 든다.
+         "곁에 있다"는 사실 자체에 대한 위안이지, 머릿수를 세는 것이 아니다.
+         (중첩되면 메카를 늘어세우는 것만으로 기분을 조작할 수 있게 된다) -->
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>연인이 곁에 있음</label>
+        <description>가까운 곳에서 익숙한 소리가 들려. 특별한 말을 나누지 않아도, 그것만으로 마음이 놓여.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Allows Cozy Companions mascots to survive in vacuum when Odyssey's
+    VacuumResistance stat exists. Kept conditional so the mod can still load
+    without Odyssey.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/StatDef[defName="VacuumResistance"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[@Name="Cozy_AnimalBase"]/statBases</xpath>
+      <value>
+        <VacuumResistance>1.0</VacuumResistance>
+      </value>
+    </match>
+  </Operation>
+</Patch>

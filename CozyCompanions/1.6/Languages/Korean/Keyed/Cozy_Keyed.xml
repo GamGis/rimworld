@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Cozy_Name_Dororong>도로롱</Cozy_Name_Dororong>
+  <Cozy_Name_Speaki>스피키</Cozy_Name_Speaki>
+  <Cozy_Name_Giengi>지에엥</Cozy_Name_Giengi>
+  <Cozy_Name_Anima>아니마</Cozy_Name_Anima>
+  <Cozy_Name_Irem>괴렘</Cozy_Name_Irem>
+  <Cozy_Name_Yuridori>윾돌이</Cozy_Name_Yuridori>
+  <Cozy_Name_Beumdori>븜돌이</Cozy_Name_Beumdori>
+  <Cozy_Name_Karyl>캬루</Cozy_Name_Karyl>
+  <Cozy_Name_Crepe>크레페</Cozy_Name_Crepe>
+  <Cozy_Name_Butter>버터</Cozy_Name_Butter>
+  <Cozy_Name_Ggugga>꾸까</Cozy_Name_Ggugga>
+  <Cozy_Name_Bangboo>방부</Cozy_Name_Bangboo>
+  <Cozy_Name_Phoebechubby>페비츄삐</Cozy_Name_Phoebechubby>
+  <Cozy_Name_Nonno>노노</Cozy_Name_Nonno>
+
+  <Cozy_Arrival_Label_Dororong>도로롱이 나타났다!</Cozy_Arrival_Label_Dororong>
+  <Cozy_Arrival_Msg_Dororong>분홍빛 솜뭉치 도로롱이 정착지 근처에 나타났습니다. 곁에 있으면 따뜻해질 것 같습니다.</Cozy_Arrival_Msg_Dororong>
+
+  <Cozy_Arrival_Label_Speaki>스피키가 나타났다!</Cozy_Arrival_Label_Speaki>
+  <Cozy_Arrival_Msg_Speaki>호박 유령 스피키가 정착지 근처에 나타났습니다. 물걸레를 들고 있는 것 같은데...?</Cozy_Arrival_Msg_Speaki>
+
+  <Cozy_Arrival_Label_Giengi>지에엥이 나타났다!</Cozy_Arrival_Label_Giengi>
+  <Cozy_Arrival_Msg_Giengi>보랏빛 나른한 지에엥이 정착지 근처에 나타났습니다. 혀가 빠져나와 있습니다.</Cozy_Arrival_Msg_Giengi>
+
+  <Cozy_Arrival_Label_Anima>아니마가 나타났다!</Cozy_Arrival_Label_Anima>
+  <Cozy_Arrival_Msg_Anima>신비한 분위기의 아니마가 정착지 근처에 나타났습니다. 어딘가 신성한 기운이 느껴집니다.</Cozy_Arrival_Msg_Anima>
+
+  <Cozy_Arrival_Label_Irem>괴렘이 나타났다!</Cozy_Arrival_Label_Irem>
+  <Cozy_Arrival_Msg_Irem>묘하게 생긴 고양이 괴렘이 정착지 근처에 나타났습니다. 기괴하지만... 귀엽습니다.</Cozy_Arrival_Msg_Irem>
+
+  <Cozy_Arrival_Label_Yuridori>윾돌이가 나타났다!</Cozy_Arrival_Label_Yuridori>
+  <Cozy_Arrival_Msg_Yuridori>동글동글한 윾돌이가 정착지 근처에 나타났습니다. 쁘붕이를 찾아온 것 같습니다. 브!</Cozy_Arrival_Msg_Yuridori>
+
+  <Cozy_Arrival_Label_Beumdori>븜돌이가 나타났다!</Cozy_Arrival_Label_Beumdori>
+  <Cozy_Arrival_Msg_Beumdori>붉은 머리의 븜돌이가 정착지 근처에 나타났습니다. 던붕이를 찾아온 것 같습니다. 븜!</Cozy_Arrival_Msg_Beumdori>
+
+  <Cozy_Arrival_Label_Karyl>캬루가 나타났다!</Cozy_Arrival_Label_Karyl>
+  <Cozy_Arrival_Msg_Karyl>신비한 마법사 고양이 캬루가 정착지 근처에 나타났습니다. 배신같은 것은 절대 하지 않는다고 하네요.</Cozy_Arrival_Msg_Karyl>
+
+  <Cozy_Arrival_Label_Crepe>크레페가 나타났다!</Cozy_Arrival_Label_Crepe>
+  <Cozy_Arrival_Msg_Crepe>깔끔한 메이드 크레페가 정착지 근처에 나타났습니다. 청소 도구를 들고 있네요!</Cozy_Arrival_Msg_Crepe>
+
+  <Cozy_Arrival_Label_Butter>버터가 나타났다!</Cozy_Arrival_Label_Butter>
+  <Cozy_Arrival_Msg_Butter>노란 리본의 활발한 골든 리트리버 버터가 정착지 근처에 나타났습니다. 새총을 들고 있는데, 장난감일까요? 무기일까요?</Cozy_Arrival_Msg_Butter>
+
+  <Cozy_Arrival_Label_Ggugga>꾸까가 나타났다!</Cozy_Arrival_Label_Ggugga>
+  <Cozy_Arrival_Msg_Ggugga>펭귄 옷을 입은 수줍은 꾸까가 정착지 근처에 나타났습니다. 벌써부터 다가와 비비고 싶어하는 눈치입니다.</Cozy_Arrival_Msg_Ggugga>
+
+  <Cozy_Arrival_Label_Bangboo>방부가 나타났다!</Cozy_Arrival_Label_Bangboo>
+  <Cozy_Arrival_Msg_Bangboo>귀가 커다란 방부가 정착지 근처에 나타났습니다. 초록빛 눈으로 이곳저곳을 살피고 있습니다. 웅나 와따!</Cozy_Arrival_Msg_Bangboo>
+
+  <Cozy_Arrival_Label_Phoebechubby>페비츄삐가 나타났다!</Cozy_Arrival_Label_Phoebechubby>
+  <Cozy_Arrival_Msg_Phoebechubby>반짝이는 눈의 페비츄삐가 정착지 근처에 나타났습니다. 가까이 다가와 환하게 웃습니다. 페비츄삐!</Cozy_Arrival_Msg_Phoebechubby>
+
+  <Cozy_Arrival_Label_Nonno>노노가 나타났다!</Cozy_Arrival_Label_Nonno>
+  <Cozy_Arrival_Msg_Nonno>조금 졸린 노노가 정착지 근처에 나타났습니다. 느긋한 걸음으로 주변을 둘러봅니다. 노노.</Cozy_Arrival_Msg_Nonno>
+
+  <!-- ===== 도주 시스템 ===== -->
+  <Cozy_Escape_Label>빛의 속도로 도망쳤습니다!</Cozy_Escape_Label>
+  <Cozy_Escape_Msg>{0}(이)가 위험을 감지하고 빛의 속도로 도망쳤습니다! 언젠가 다시 돌아올지도...</Cozy_Escape_Msg>
+
+  <!-- ===== 무드 접미사 ===== -->
+  <Cozy_AuraSuffix>의 기운</Cozy_AuraSuffix>
+  <Cozy_AuraLabelMulti>친구들이 모임</Cozy_AuraLabelMulti>
+  <Cozy_AuraDescMulti>. 친구들이 이렇게나 모였어!</Cozy_AuraDescMulti>
+
+  <!-- ===== Settings UI ===== -->
+  <Cozy_Settings_MascotToggle_Header>마스코트 등장 설정</Cozy_Settings_MascotToggle_Header>
+  <Cozy_Settings_MoodStages_Header>단계별 무드 수치</Cozy_Settings_MoodStages_Header>
+  <Cozy_Settings_MoodStage>{0}마리: +{1}</Cozy_Settings_MoodStage>
+  <Cozy_Settings_Incident_Header>이벤트 등장 확률</Cozy_Settings_Incident_Header>
+  <Cozy_Settings_IncidentChance>등장 확률: {0} (기본 0.5, 높을수록 자주 등장)</Cozy_Settings_IncidentChance>
+  <Cozy_Settings_MinRefireDays>최소 재등장 간격: {0}일 (기본 5일)</Cozy_Settings_MinRefireDays>
+  <Cozy_Settings_Reset>기본값으로 초기화</Cozy_Settings_Reset>
+
+  <!-- ===== Gizmo: 외형 변경 ===== -->
+  <Cozy_Gizmo_Appearance>외형: {0}</Cozy_Gizmo_Appearance>
+  <Cozy_Gizmo_Appearance_Desc>클릭해서 외형을 선택합니다.</Cozy_Gizmo_Appearance_Desc>
+
+  <!-- 전투 변신 기즈모 -->
+  <CC_BattleForm_Activate>전투 변신</CC_BattleForm_Activate>
+  <CC_BattleForm_Activate_Desc>숨겨진 전투 능력을 해방합니다. 해제 후 15일간 재사용 불가.</CC_BattleForm_Activate_Desc>
+  <CC_BattleForm_Deactivate>변신 해제</CC_BattleForm_Deactivate>
+  <CC_BattleForm_Deactivate_Desc>전투 변신을 해제합니다. 15일간 쿨다운이 적용됩니다.</CC_BattleForm_Deactivate_Desc>
+  <CC_BattleForm_Cooldown>전투 변신 회복 중</CC_BattleForm_Cooldown>
+  <CC_BattleForm_Draft>소집</CC_BattleForm_Draft>
+  <CC_BattleForm_Draft_Desc>전투 변신 상태의 친구를 소집하여 직접 전투 명령을 내릴 수 있습니다.</CC_BattleForm_Draft_Desc>
+
+  <!-- 붉은 약 메시지 -->
+  <CC_RedPill_Awakened>{0}의 전투 본능이 각성했습니다!</CC_RedPill_Awakened>
+  <CC_RedPill_NoEffect>이 친구에게는 효과가 없는 것 같습니다.</CC_RedPill_NoEffect>
+  <CC_RedPill_CooldownReset>{0}의 전투 변신 쿨다운이 초기화되었습니다!</CC_RedPill_CooldownReset>
+  <CC_RedPill_AlreadyAwakened>{0} 친구는 이미 각성 상태입니다.</CC_RedPill_AlreadyAwakened>
+
+  <CC_CombatStance>전투 태세</CC_CombatStance>
+  <CC_CombatStance_Desc>전투 태세로 전환합니다. 태세 중에는 소집하여 원거리·근접 공격을 명령할 수 있습니다.</CC_CombatStance_Desc>
+  <CC_Regen_ScarHealed>{0}의 흉터({1})가 신비한 재생으로 아물었습니다.</CC_Regen_ScarHealed>
+  <CC_Regen_PartRegrown>{0}의 {1}(이)가 신비한 재생으로 되살아났습니다.</CC_Regen_PartRegrown>
+  <Cozy_Escape_Colony>{0}(이)가 위험을 감지하고 빛의 속도로 사라졌습니다!\n\n어딘가에서 무사히 지내고 있겠죠...</Cozy_Escape_Colony>
+  <Cozy_Escape_Wild>야생의 {0}(이)가 위험을 감지하고 빛의 속도로 사라졌습니다!\n\n언젠가 다시 만날 수 있을까요...?</Cozy_Escape_Wild>
+</LanguageData>

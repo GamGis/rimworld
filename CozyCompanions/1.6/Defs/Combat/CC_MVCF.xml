@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       MVCF ModDef — VEF가 있을 때만 로드
+       
+       RangedAnimals: 동물 ThingDef의 verbs를 원거리 공격으로 인식
+       IntegratedToggle: 동물 선택 시 공격 토글 UI 표시
+       ================================================================ -->
+  <MVCF.ModDef MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <defName>CozyCompanions_MVCF</defName>
+    <label>CozyCompanions</label>
+    <description>Combat verbs for CozyCompanions mascots</description>
+    <ActivateFeatures>
+      <li>RangedAnimals</li>
+      <li>HediffVerbs</li>
+      <li>IntegratedToggle</li>
+    </ActivateFeatures>
+  </MVCF.ModDef>
+
+</Defs>

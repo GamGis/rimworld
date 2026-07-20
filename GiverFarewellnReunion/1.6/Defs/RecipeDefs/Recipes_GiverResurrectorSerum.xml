@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RecipeDef>
+    <defName>WB_Make_GiverResurrectorSerum</defName>
+    <label>재회의 모래시계 제작</label>
+    <description>세 가지 모래를 모래시계에 담아 재회의 모래시계를 완성합니다.</description>
+    <jobString>재회의 모래시계 제작 중.</jobString>
+    <workAmount>24000</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Drug</soundWorking>
+    <targetCountAdjustment>1</targetCountAdjustment>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <researchPrerequisite>WB_GiverResurrection</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>WB_FnR_SandOfMemory</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WB_FnR_SandOfRegret</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>WB_FnR_SandOfResolve</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WB_FnR_SandOfMemory</li>
+        <li>WB_FnR_SandOfRegret</li>
+        <li>WB_FnR_SandOfResolve</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WB_GiverResurrectorSerum>1</WB_GiverResurrectorSerum>
+    </products>
+  </RecipeDef>
+
+</Defs>

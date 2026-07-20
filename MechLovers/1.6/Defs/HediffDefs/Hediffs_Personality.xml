@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 우아한: 작업/이동 둘 다 살짝 (고급 올라운더) -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Elegant</defName>
+    <label>우아함</label>
+    <description>모든 동작이 군더더기 없이 매끄럽다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.1</WorkSpeedGlobal>
+          <MoveSpeed>1.1</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 성실한: 순수 일꾼 — 작업속도 강화 -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Diligent</defName>
+    <label>성실함</label>
+    <description>맡은 일을 묵묵히, 빠르게 해낸다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <WorkSpeedGlobal>1.2</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 덜렁대는: 빠릿하지만 손은 좀 덤벙 — 이동 ↑ / 작업 ↓ -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Clumsy</defName>
+    <label>덜렁댐</label>
+    <description>발은 가볍지만 손끝은 가끔 헛돈다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.15</MoveSpeed>
+          <WorkSpeedGlobal>0.95</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

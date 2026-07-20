@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>MechLovers_PersonaInjector</defName>
+    <label>인격 재부여기</label>
+    <description>메카노이드의 인격 패턴을 재구성하는 주입기. 사용하면 메카의 성격이 무작위로 다시 형성된다.</description>
+    <graphicData>
+      <texPath>Things/Item/MechLovers/PersonaInjector</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>220</MarketValue>
+      <Mass>0.35</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <tradeability>Sellable</tradeability>
+    <modExtensions>
+      <li Class="MechLovers.PersonaInjectorExtension" />
+    </modExtensions>
+  </ThingDef>
+</Defs>

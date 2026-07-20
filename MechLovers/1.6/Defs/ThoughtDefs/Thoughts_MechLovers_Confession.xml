@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>MechLovers_ConfessionRejected</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>고백이 거절당함</label>
+        <description>용기를 냈지만… 그 차가운 시선은 미동도 없었다. 한동안은 얼굴을 들 수가 없을 것 같아.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

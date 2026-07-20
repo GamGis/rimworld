@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <PA_SettingsCategory>Animal &amp; Special Production Adjuster</PA_SettingsCategory>
+  <PA_Reset>Reset</PA_Reset>
+  <PA_ShowAllAnimals>🌍 Show all animals (biome editing)</PA_ShowAllAnimals>
+  <PA_ConfigureInMap>Configure this from within an in-game map. (Biome editing: the checkbox above)</PA_ConfigureInMap>
+  <PA_Tag_Human>Human</PA_Tag_Human>
+  <PA_Tag_Special>Special</PA_Tag_Special>
+  <PA_Editing>&lt;color=cyan&gt;Editing: {0}&lt;/color&gt;</PA_Editing>
+  <PA_MilkLabel>&lt;color=yellow&gt;🥛 {0}&lt;/color&gt;</PA_MilkLabel>
+  <PA_WoolLabel>&lt;color=orange&gt;✂️ {0}&lt;/color&gt;</PA_WoolLabel>
+  <PA_EggLabel>&lt;color=#FFE680&gt;🥚 {0}&lt;/color&gt;</PA_EggLabel>
+  <PA_ProductLabel>&lt;color=#88CCFF&gt;📦 {0}&lt;/color&gt;</PA_ProductLabel>
+  <PA_GiverHerbalTea>&lt;color=green&gt;🍵 Giver only: herbal tea production&lt;/color&gt;</PA_GiverHerbalTea>
+  <PA_GatherSpeed>  - Gather speed: {0}x</PA_GatherSpeed>
+  <PA_Fallback_MilkFuel>Milk/Fuel</PA_Fallback_MilkFuel>
+  <PA_Fallback_WoolHarvest>Wool/Harvest</PA_Fallback_WoolHarvest>
+  <PA_Fallback_Egg>egg</PA_Fallback_Egg>
+  <PA_Fallback_Milk>Milk</PA_Fallback_Milk>
+  <PA_Fallback_Product>Product</PA_Fallback_Product>
+  <PA_SpawnBiomeHeader>&lt;color=#88FF88&gt;🌍 Spawn biomes&lt;/color&gt;</PA_SpawnBiomeHeader>
+  <PA_Biome_Default>Default (original habitat)</PA_Biome_Default>
+  <PA_Biome_All>All biomes</PA_Biome_All>
+  <PA_Biome_Specific>Select specific biomes</PA_Biome_Specific>
+  <PA_SpawnFreq>    Spawn frequency: {0}x</PA_SpawnFreq>
+  <PA_Yield>  - Yield: {0}x</PA_Yield>
+  <PA_ProdSpeed>  - Production speed: {0}x</PA_ProdSpeed>
+
+</LanguageData>

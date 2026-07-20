@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- 이데올로기가 자동으로 붙이는 "같은 사상 50% 합류"(RandomRecruit)를
+       우리 재회 의식에서 제외한다. (떠난 기버를 부르는 의식에 외부인 합류는 어울리지 않음) -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RitualAttachableOutcomeEffectDef[defName="RandomRecruit"]/disallowedRituals</xpath>
+    <value>
+      <li>WB_GiverReunion</li>
+    </value>
+  </Operation>
+
+</Patch>

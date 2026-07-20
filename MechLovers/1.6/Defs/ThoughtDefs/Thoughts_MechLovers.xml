@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>MechLovers_BecameMechLover</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메카노이드 연인</label>
+        <description>차갑던 금속이 이제는 내 편이야. 우리는 연인이 되었어. 이상한가? 글쎄, 행복한걸.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechLovers_LostMechLover</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메카노이드 연인과 헤어짐</label>
+        <description>내 연인과 헤어졌다. 분명 온기가 느껴졌는데.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechLovers_HasMechLover</defName>
+    <workerClass>MechLovers.ThoughtWorker_WithMechLover</workerClass>
+    <stages>
+      <li>
+        <label>메카노이드 연인이 있음</label>
+        <description>나에겐 강철로 이루어진 든든한 연인이 있어. 무슨 일이 있어도 날 지켜줄 거야!</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 메카 연인 파괴: 큰 슬픔 (부활 가능성을 알기에 절망까지는 아님) -->
+  <ThoughtDef>
+    <defName>MechLovers_LoverMechDestroyed</defName>
+    <durationDays>12</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>메카노이드 연인이 파괴됨</label>
+        <description>내 연인이 산산조각 났어. 몸만 온전하면 다시 깨울 수 있다고… 스스로 되뇌어.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 메카 연인 부활: 큰 기쁨 -->
+  <ThoughtDef>
+    <defName>MechLovers_LoverMechRevived</defName>
+    <durationDays>10</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>메카노이드 연인이 되살아남</label>
+        <description>배양액 속에서 그 눈에 다시 초점이 생겼어. 돌아왔다. 정말로 돌아왔어...</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechLovers_MarriedMech</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메카노이드와 결혼함</label>
+        <description>나는 기계라고만 생각했던 존재와 평생을 함께하기로 했다. 그것이 인간의 결혼과 같은 것인지는 모르겠지만, 그 이름은 분명 내 곁에 남아 있었다.</description>
+        <baseMoodEffect>12</baseMoodEffect>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

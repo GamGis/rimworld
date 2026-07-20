@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 메카 성애: 사람에게는 끌리지 않지만 메카노이드에게 끌린다. -->
+  <TraitDef>
+    <defName>MechLovers_Mechanophile</defName>
+    <commonality>0.35</commonality>
+    <degreeDatas>
+      <li>
+        <label>메카 성애</label>
+        <description>{PAWN_nameDef}(은)는 사람에게서 아무런 설렘도 느끼지 못한다. 부드러운 살결도, 따뜻한 체온도 {PAWN_possessive} 마음을 움직이지 못한다.\n\n하지만 정교하게 맞물린 기계 관절, 차갑고 매끄러운 장갑판, 그리고 그 안에서 깜빡이는 인공의 지성 앞에서라면 이야기가 다르다. {PAWN_pronoun}에게 사랑이란 오직 메카노이드를 향한 것이다.</description>
+        <degree>0</degree>
+      </li>
+    </degreeDatas>
+  </TraitDef>
+
+</Defs>

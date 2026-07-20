@@ -4,8 +4,9 @@ This directory is the shared source workspace for Codex and Claude Code. Read th
 
 ## Source Of Truth
 
-- `Source/<ModName>/` is the editable source tree.
-- `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\<ModName>/` is the local play-test copy. Treat it as a deployment target, not the place to invent edits.
+- `Source/<ModName>/` is the editable source tree and the ONLY origin. Each mod folder holds everything: `Source/` (C#), plus the full mod content (`1.6/`, `About/`, `Textures/`, `Sounds/`). This whole tree is the git repo; edit here, commit here.
+- `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\<ModName>/` is the local play-test copy and a deployment target only. It holds mod content ONLY — never a `Source/` (C#) subfolder. Never invent edits here; always edit in the workspace and copy out.
+- Layout rule (decided 2026-07-20): workspace `Source/<ModName>/` = source-of-truth (code + content); deployed `Mods/<ModName>/` = content only, no C#. Edits flow one way: workspace → Mods.
 - `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Data/` and `RimWorldWin64_Data/Managed/Assembly-CSharp.dll` are read-only references.
 - `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100/` contains third-party workshop mods. It is read-only reference material. Never alter it.
 - Before copying a built DLL into a playable mod folder, confirm RimWorld is closed.

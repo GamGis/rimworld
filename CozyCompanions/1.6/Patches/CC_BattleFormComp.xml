@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ================================================================
+       전투 변신 가능한 마스코트 7종에 CompCozyBattleForm 주입
+       
+       comps 태그가 없는 ThingDef를 위해:
+       1) comps 존재 확인 → 없으면 생성
+       2) BattleForm comp 추가
+       ================================================================ -->
+
+  <!-- 지에엥 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Giengi"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Giengi"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Giengi"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 윾돌이 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Yuridori"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Yuridori"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Yuridori"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 괴렘 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Irem"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Irem"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Irem"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 아니마 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Anima"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Anima"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Anima"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 븜돌이 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Beumdori"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Beumdori"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Beumdori"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 도로롱 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Dororong"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Dororong"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Dororong"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+  <!-- 꾸까 -->
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>/Defs/ThingDef[defName="Ggugga"]/comps</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>/Defs/ThingDef[defName="Ggugga"]</xpath>
+        <value><comps /></value>
+      </li>
+    </operations>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Ggugga"]/comps</xpath>
+    <value><li Class="CozyCompanions.CompProperties_CozyBattleForm" /></value>
+  </Operation>
+
+</Patch>

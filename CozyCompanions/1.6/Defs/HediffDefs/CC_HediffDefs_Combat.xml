@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       ArmorCrack — 썬더 볼트 디버프
+       
+       마법 에너지가 방어구를 약화시킴.
+       방어력 -15% (날카로움/둔기/열), 5~6초 후 자동 소멸.
+       ================================================================ -->
+  <HediffDef>
+    <defName>CC_Hediff_ArmorCrack</defName>
+    <label>방어 약화</label>
+    <description>마법 에너지가 방어력을 약화시키고 있습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.8, 0.6, 1.0)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.15</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.15</ArmorRating_Blunt>
+          <ArmorRating_Heat>-0.15</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300~360</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ================================================================
+       Daze — 그림 버스트 디버프
+       
+       마법 충격에 의한 혼란 상태.
+       이동 -50%, 조작 -30%, 시야 -30%, 3~4초 후 자동 소멸.
+       
+       원작 "패닉 상태" 의 림월드 번역:
+       기절(1.5초, DamageWorker에서 직접 처리) 후 이 Hediff로 약화.
+       ================================================================ -->
+  <HediffDef>
+    <defName>CC_Hediff_Daze</defName>
+    <label>혼란</label>
+    <description>마법 폭발의 충격으로 정신이 혼미합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>true</isBad>
+    <defaultLabelColor>(1.0, 0.5, 0.8)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.50</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.30</offset>
+          </li>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.30</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>180~240</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

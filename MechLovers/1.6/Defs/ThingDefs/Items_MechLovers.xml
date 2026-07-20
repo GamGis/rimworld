@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ───────── 반지 베이스(추상) ───────── -->
+  <ThingDef Name="MechLovers_WeddingRingBase" ParentName="ResourceBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Item/WeddingRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0</Flammability>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingRingBase">
+    <defName>WeddingRing_Silver</defName>
+    <label>은 결혼반지</label>
+    <description>은으로 세공한 결혼반지. 케이스에 담아 청혼 반지함을 만드는 재료다.</description>
+    <graphicData>
+      <texPath>Things/Item/WeddingRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(235,235,240)</color>
+    </graphicData>
+    <statBases><MarketValue>150</MarketValue></statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingRingBase">
+    <defName>WeddingRing_Gold</defName>
+    <label>금 결혼반지</label>
+    <description>금으로 세공한 결혼반지. 케이스에 담아 청혼 반지함을 만드는 재료다.</description>
+    <graphicData>
+      <texPath>Things/Item/WeddingRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255,215,90)</color>
+    </graphicData>
+    <statBases><MarketValue>250</MarketValue></statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingRingBase">
+    <defName>WeddingRing_Jade</defName>
+    <label>비취 결혼반지</label>
+    <description>비취옥으로 세공한 결혼반지. 케이스에 담아 청혼 반지함을 만드는 재료다.</description>
+    <graphicData>
+      <texPath>Things/Item/WeddingRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(130,220,150)</color>
+    </graphicData>
+    <statBases><MarketValue>350</MarketValue></statBases>
+  </ThingDef>
+
+  <!-- ───────── 빈 케이스 ───────── -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>WeddingRingCase</defName>
+    <label>빈 반지 케이스</label>
+    <description>반지를 담는 벨벳 케이스. 결혼반지를 담으면 청혼 반지함이 된다.</description>
+    <graphicData>
+      <texPath>Things/Item/WeddingRingCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>150</MarketValue>
+      <Mass>0.1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <!-- ───────── 청혼 반지함(부스팅 아이템) ───────── -->
+  <ThingDef Name="MechLovers_WeddingBoxBase" ParentName="ResourceBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Item/WeddingRingCase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <Mass>0.15</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories><li>Manufactured</li></thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingBoxBase">
+    <defName>WeddingRingBox_Silver</defName>
+    <label>은 청혼 반지함</label>
+    <description>은 결혼반지를 담은 청혼 반지함. 고백 시 함께 건네면 성공 확률이 오른다.</description>
+    <statBases><MarketValue>300</MarketValue></statBases>
+    <modExtensions>
+      <li Class="MechLovers.WeddingRingExtension"><confessBonus>0.15</confessBonus></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingBoxBase">
+    <defName>WeddingRingBox_Gold</defName>
+    <label>금 청혼 반지함</label>
+    <description>금 결혼반지를 담은 청혼 반지함. 고백 시 함께 건네면 성공 확률이 크게 오른다.</description>
+    <statBases><MarketValue>400</MarketValue></statBases>
+    <modExtensions>
+      <li Class="MechLovers.WeddingRingExtension"><confessBonus>0.30</confessBonus></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MechLovers_WeddingBoxBase">
+    <defName>WeddingRingBox_Jade</defName>
+    <label>비취 청혼 반지함</label>
+    <description>비취 결혼반지를 담은 청혼 반지함. 고백 시 함께 건네면 성공 확률이 매우 크게 오른다.</description>
+    <statBases><MarketValue>500</MarketValue></statBases>
+    <modExtensions>
+      <li Class="MechLovers.WeddingRingExtension"><confessBonus>0.45</confessBonus></li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

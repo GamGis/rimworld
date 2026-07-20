@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GG_SubstructureBelow>Gravship substructure</GG_SubstructureBelow>
+  <GG_MustPlaceOnSoil>Can only be built on soil.</GG_MustPlaceOnSoil>
+  <GG_MustBeOnSubstructure>Can only be built on gravship substructure.</GG_MustBeOnSubstructure>
+</LanguageData>

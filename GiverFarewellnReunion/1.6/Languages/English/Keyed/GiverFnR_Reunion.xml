@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WB_FnR_ReturnedLabel>The Giver Returns</WB_FnR_ReturnedLabel>
+  <WB_FnR_ReturnedDescWithMaster>The one thought lost has returned to {0}.</WB_FnR_ReturnedDescWithMaster>
+  <WB_FnR_ReturnedDesc>The one thought lost has returned.</WB_FnR_ReturnedDesc>
+  <WB_FnR_NoMap>Could not find the map.</WB_FnR_NoMap>
+  <WB_FnR_NoKeepsake>There is no keepsake doll to offer at the altar.</WB_FnR_NoKeepsake>
+  <WB_FnR_NeedLoveCalled>'That Which Was Called Love' is required.</WB_FnR_NeedLoveCalled>
+  <WB_FnR_NoWornDoll>There is no worn doll to offer.</WB_FnR_NoWornDoll>
+  <WB_FnR_CreateGiverFailed>Could not shape a new Giver.</WB_FnR_CreateGiverFailed>
+  <WB_FnR_AltarNotFound>Could not find the ritual target (altar).</WB_FnR_AltarNotFound>
+  <WB_FnR_NewBondLabel>A Continuing Bond</WB_FnR_NewBondLabel>
+  <WB_FnR_NewBondDesc>The worn doll offered at the altar has carried a bond from a forgotten refuge to this place.\n\nThe grief of the past rests where it belongs, and {0} opens their eyes toward a new happiness.</WB_FnR_NewBondDesc>
+  <WB_FnR_GiverCorpseNotFound>Could not find a Giver corpse to revive.</WB_FnR_GiverCorpseNotFound>
+  <WB_FnR_NoGiverCorpse>There is no Giver corpse to revive.</WB_FnR_NoGiverCorpse>
+  <WB_FnR_GiverBedImprinted>The Giver has left traces all around the bed. Keeping a doll and a basket of berries close by is terribly cute.</WB_FnR_GiverBedImprinted>
+  <WB_FnR_GiverBedBerries>The Giver gently set {0} berries beside the bed.</WB_FnR_GiverBedBerries>
+  <WB_FnR_Someone>someone</WB_FnR_Someone>
+  <WB_FnR_NewBondDescWithUser>A worn doll left in a forgotten refuge has carried the bond it held to {0}.\n\nThe grief of the past rests where it belongs, and {1} opens their eyes toward a new happiness.</WB_FnR_NewBondDescWithUser>
+  <WB_FnR_GiverRaceNotFound>Could not find the Giver race.</WB_FnR_GiverRaceNotFound>
+  <WB_FnR_FarewellKeepsake>{1}'s keepsake was left beside {0}.</WB_FnR_FarewellKeepsake>
+</LanguageData>

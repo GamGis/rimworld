@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       캬루 — 썬더 볼트 (Thunder Bolt) 투사체
+       
+       단일 대상 마법(중) + 주변 1.5칸 스플래시 + ArmorCrack 디버프.
+       커스텀 thingClass로 Impact에서 스플래시/디버프 처리.
+       
+       texPath는 플레이스홀더 — 전용 텍스처 추가 시 교체.
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_ThunderBolt</defName>
+    <label>썬더 볼트</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>CozyCompanions.CC_Projectile_ThunderBolt</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_Magic</damageDef>
+      <damageAmountBase>15</damageAmountBase>
+      <speed>65</speed>
+      <arcHeightFactor>0.3</arcHeightFactor>
+      <armorPenetrationBase>0.40</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       캬루 — 그림 버스트 (Grim Burst) 투사체
+       
+       범위 2.9칸 마법 폭발. DamageWorker_GrimBurst가
+       기절(1.5초) + Daze 디버프를 범위 내 전체 대상에 부여.
+       
+       원작 UB "그림 버스트" 의 림월드 번역.
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_GrimBurst</defName>
+    <label>그림 버스트</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_GrimBurst</damageDef>
+      <damageAmountBase>25</damageAmountBase>
+      <explosionRadius>2.9</explosionRadius>
+      <speed>55</speed>
+      <arcHeightFactor>0.5</arcHeightFactor>
+      <armorPenetrationBase>0.50</armorPenetrationBase>
+      <explosionEffect>ExtinguisherExplosion</explosionEffect>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       버터 — 짱돌 (Slingshot Rock) 투사체
+       
+       단발 둔기 데미지. stoppingPower로 약간의 밀어내기 효과.
+       바닐라 Bullet 클래스 사용 — 특수 효과 없이 심플하게.
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_ButterRock</defName>
+    <thingClass>CozyCompanions.CC_Projectile_ButterRock</thingClass>
+    <label>짱돌</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <speed>50</speed>
+      <stoppingPower>2.0</stoppingPower>
+      <arcHeightFactor>0.4</arcHeightFactor>
+      <armorPenetrationBase>0.25</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       아니마 — 재창조 투사체 (관통 0.95, 28뎀 + 방어감소)
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_AnimaRecreation</defName>
+    <label>재창조</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>CozyCompanions.CC_Projectile_AnimaRecreation</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_Magic</damageDef>
+      <damageAmountBase>42</damageAmountBase>
+      <speed>80</speed>
+      <armorPenetrationBase>0.98</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       븜돌이 — 원소탄 (16뎀, 화상/냉기 랜덤)
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_ElementalBolt</defName>
+    <label>원소탄</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>CozyCompanions.CC_Projectile_ElementalBolt</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_Magic</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <speed>65</speed>
+      <armorPenetrationBase>0.50</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       븜돌이 — 원소 폭풍 (20뎀 범위 2.5, 화염+Daze)
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_ElementalStorm</defName>
+    <label>원소 폭풍</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_ElementalStorm</damageDef>
+      <damageAmountBase>32</damageAmountBase>
+      <explosionRadius>3.5</explosionRadius>
+      <speed>55</speed>
+      <arcHeightFactor>0.4</arcHeightFactor>
+      <armorPenetrationBase>0.55</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       도로롱 — 낙인 사격 (20뎀, 낙인 디버프)
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_DorothyShot</defName>
+    <label>낙인 사격</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>CozyCompanions.CC_Projectile_DorothyMark</thingClass>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <speed>70</speed>
+      <armorPenetrationBase>0.60</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <!-- ================================================================
+       꾸까 — 심판의 끝 (12뎀 범위 2.0, 기절 3초)
+       ================================================================ -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>CC_Bullet_JudgmentEnd</defName>
+    <label>폭격 시퀀스</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>CC_Damage_JudgmentEnd</damageDef>
+      <damageAmountBase>20</damageAmountBase>
+      <explosionRadius>4.5</explosionRadius>
+      <speed>50</speed>
+      <arcHeightFactor>0.3</arcHeightFactor>
+      <armorPenetrationBase>0.45</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+</Defs>

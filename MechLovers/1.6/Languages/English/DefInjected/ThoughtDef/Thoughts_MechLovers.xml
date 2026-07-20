@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_BecameMechLover.stages.0.label>became mech lover</MechLovers_BecameMechLover.stages.0.label>
+  <MechLovers_BecameMechLover.stages.0.description>The cold metal is on my side now. We became lovers. Strange? Maybe. But I'm happy.</MechLovers_BecameMechLover.stages.0.description>
+
+  <MechLovers_LostMechLover.stages.0.label>mech lover broke up with me</MechLovers_LostMechLover.stages.0.label>
+  <MechLovers_LostMechLover.stages.0.description>My mech lover and I broke up. There really was warmth beyond those circuits.</MechLovers_LostMechLover.stages.0.description>
+
+  <MechLovers_HasMechLover.stages.0.label>have a mech lover</MechLovers_HasMechLover.stages.0.label>
+  <MechLovers_HasMechLover.stages.0.description>I have a lover made of steel. No matter what happens, it will protect me.</MechLovers_HasMechLover.stages.0.description>
+
+  <MechLovers_LoverMechDestroyed.stages.0.label>mech lover destroyed</MechLovers_LoverMechDestroyed.stages.0.label>
+  <MechLovers_LoverMechDestroyed.stages.0.description>My lover was torn apart. If the body is intact, it can be woken again... I keep telling myself.</MechLovers_LoverMechDestroyed.stages.0.description>
+
+  <MechLovers_LoverMechRevived.stages.0.label>mech lover revived</MechLovers_LoverMechRevived.stages.0.label>
+  <MechLovers_LoverMechRevived.stages.0.description>Those eyes lit up again inside the vat. It came back. It really came back.</MechLovers_LoverMechRevived.stages.0.description>
+
+  <MechLovers_MarriedMech.stages.0.label>married a mechanoid</MechLovers_MarriedMech.stages.0.label>
+  <MechLovers_MarriedMech.stages.0.description>I chose to spend my life with something I once thought was only a machine. Whether this is the same as a human marriage, I cannot say — but its name remained beside mine.</MechLovers_MarriedMech.stages.0.description>
+</LanguageData>

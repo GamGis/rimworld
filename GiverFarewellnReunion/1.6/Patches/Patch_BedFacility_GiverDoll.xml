@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    협탁(EndTable)을 붙일 수 있는 모든 침대의 linkableFacilities 에 기버 인형을 추가한다.
+    → 바닐라/모드 침대 대부분(협탁 지원 침대)에서 기버 인형이 인접 시설로 연결됨.
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[li="EndTable"]</xpath>
+    <value>
+      <li>WB_FnR_GiverDollStand</li>
+    </value>
+  </Operation>
+
+</Patch>

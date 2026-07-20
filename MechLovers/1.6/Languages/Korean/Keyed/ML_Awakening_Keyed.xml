@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_Awakening_Label>{0}(을)를 알아보다</MechLovers_Awakening_Label>
+  <MechLovers_Awakening_Letter>{0}(은)는 오늘도 {1}과(와) 나란히 일했다.\n\n늘 있던 자리에, 늘 하던 대로. 부르면 오고, 시키면 했다. 그것이 전부라고 생각했다.\n\n그런데 오늘, {0}(이)가 문득 고개를 들었을 때 — {1}(은)는 이미 {0}(을)를 보고 있었다. 명령을 기다리는 눈이 아니었다.\n\n{0}(은)는 그제야 알았다. 이 존재는 지금껏 일을 도운 것이 아니라, 곁에 있어준 것이었다는 것을.</MechLovers_Awakening_Letter>
+  <MechLovers_Awakening_Letter_Personality>{0}(은)는 오늘도 {1}과(와) 나란히 일했다.\n\n늘 있던 자리에, 늘 하던 대로. 부르면 오고, 시키면 했다. 그것이 전부라고 생각했다.\n\n그런데 오늘, {0}(이)가 문득 고개를 들었을 때 — {1}(은)는 이미 {0}(을)를 보고 있었다. 명령을 기다리는 눈이 아니었다.\n\n{0}(은)는 그제야 알았다. 이 존재는 지금껏 일을 도운 것이 아니라, 곁에 있어준 것이었다는 것을.\n\n{2}. 그것은 누군가 프로그래밍한 값이 아니라, 이 존재가 세상을 대하는 방식이었다.</MechLovers_Awakening_Letter_Personality>
+
+</LanguageData>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>MechBaby_BirthedByMyMech_Mechanitor</defName>
+    <durationDays>15</durationDays>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>메카노이드 출산</label>
+        <description>나의 메카노이드가 나의 아이를 출산했어. 생명의 탄생은 그 출처가 어디든 신비롭고 위대한 일이야.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechBaby_BirthedByMech_Colonist</defName>
+    <durationDays>10</durationDays>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>새 생명의 탄생</label>
+        <description>메카노이드의 인공 자궁에서 새 생명이 태어났어. 과정이 어떻든, 생명의 탄생은 그 자체로 축복할 일이지.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechBaby_LovinWithMech</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메카 연인</label>
+        <description>나의 메카노이드와 친밀한 시간을 보냈어. 단순히 차가운 금속이 아니라 따뜻한 무언가를 느낄 수 있어...</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechBaby_LovinWithMech_Archotech</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>초월적 환희</label>
+        <description>초월공학으로 빚어진 그녀의 몸 안에서는 그 어떤 인간의 감각으로도 닿을 수 없는 깊이의 경험이 있었어. 마치 영혼이 한층 더 가까워진 것 같아...</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

@@ -176,3 +176,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Buffs for the other unit lines (Sortie/Vivian/Azur subordinates) are intentionally NOT designed yet - to be brainstormed jointly (user + Codex + Claude) per WORK_QUEUE MA-002.
 - Build: Release 0 warnings 0 errors. All XML valid. Deployed DLL + 4 XML + source to Mods/MaidnoidAdventures with RimWorld closed; all hashes match.
 - In-game verification pending: with 2+ Stormmarina or Phantomsail units, all units receive the reward hediff once unlocked; every tuning Stormmarina speeds up the grav engine; all units' inspect strings show "active"; existing saves migrate (old representative-only hediff stays valid, others gain it on the next reconcile).
+
+## 2026-07-20 - Workspace/Mods folder split (option B)
+
+- Decision: workspace `Source/<ModName>/` is the single source-of-truth holding BOTH C# and full mod content (1.6/About/Textures/Sounds); deployed `Mods/<ModName>/` holds content only (no C# Source subfolder). One-way flow workspace -> Mods.
+- Restored MaidnoidAdventures 1.6/About content in the workspace via `git checkout` (the user had removed it while reorganizing).
+- Copied full content from the game Mods folder into the workspace for the 8 mods that were previously C#-only there: CozyCompanions, GiverFarewellnReunion, GravshipGarden, HaremBed, MechBaby, MechLovers, MechanoidMilk, ProductionAdjuster. These now match MA/Mapwide/MoreRaces which already had content tracked.
+- Removed the stray `Source/` (C#) folder from deployed `Mods/MapwidePsychicArtifacts/` after verifying the workspace copy contained every file. No other deployed mod of ours had a Source subfolder.
+- Result: 408 files added to git (205 XML, 187 textures, 8 DLL, 1 sound); all mod XML/About/Textures now version-controlled and backed up. No gameplay code changed. RimWorld not touched beyond deleting that one editor-only Source folder.
+- AGENTS.md "Source Of Truth" section updated to document the layout rule.

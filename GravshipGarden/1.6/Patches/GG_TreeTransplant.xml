@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- =====================================================================
+       특수나무를 "파내서 옮겨심기" 가능하게 한다.
+
+       [바닐라 활용 — 디컴파일로 확인]
+         RimWorld.MinifiedTree 가 이미 존재한다.
+           - InnerTree      : 나무 객체를 통째로 보관 → 성장도, 구라넬렌 연결강도/
+                              드라이어드, 아니마 영혼풀 진행도가 전부 그대로 유지된다.
+           - ticksTillDeath : 파낸 나무는 시간이 지나면 죽는다(긴장감 내장)
+           - Alert_MinifiedTreeAboutToDie : 죽기 전 경고 알림까지 바닐라 제공
+
+       따라서 커스텀 묘목 아이템이 필요 없다.
+       ThingDef 에 minifiedDef 를 달아주면 바닐라의 파내기(Uninstall) /
+       재설치(Install) 흐름을 그대로 탄다.
+
+       DLC 가 없으면 해당 나무 def 자체가 없으므로 PatchOperationFindMod /
+       Conditional 로 감싸 안전하게 처리한다.
+       ===================================================================== -->
+
+  <!-- 영혼나무 (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]</xpath>
+      <value>
+        <minifiedDef>MinifiedTree</minifiedDef>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 요정나무 (Ideology) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeGauranlen"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeGauranlen"]</xpath>
+      <value>
+        <minifiedDef>MinifiedTree</minifiedDef>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 정화나무 (Biotech) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreePolux"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreePolux"]</xpath>
+      <value>
+        <minifiedDef>MinifiedTree</minifiedDef>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 하빈저나무 (Anomaly) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeHarbinger"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeHarbinger"]</xpath>
+      <value>
+        <minifiedDef>MinifiedTree</minifiedDef>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 시생나무 (Odyssey) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeArchean"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="Plant_TreeArchean"]</xpath>
+      <value>
+        <minifiedDef>MinifiedTree</minifiedDef>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

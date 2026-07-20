@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Menu_ProposeRing>{0}에게 반지와 함께 고백하기</MechLovers_Menu_ProposeRing>
+  <MechLovers_Menu_ProposeCooldown>{0}에게 다시 고백하기까지: {1}</MechLovers_Menu_ProposeCooldown>
+  <MechLovers_Propose_Failed>{0}(이)가 {1}에게 고백했지만, 거절당하고 말았습니다.</MechLovers_Propose_Failed>
+</LanguageData>

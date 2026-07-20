@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <PawnRelationDef>
+    <defName>MechLovers_MechLover</defName>
+    <label>mech lover</label>
+    <opinionOffset>40</opinionOffset>
+    <importance>80</importance>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+
+  <PawnRelationDef>
+    <defName>MechLovers_MechSpouse</defName>
+    <label>mech spouse</label>
+    <opinionOffset>60</opinionOffset>
+    <importance>90</importance>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+
+  <PawnRelationDef>
+    <defName>MechLovers_MechBirthParent</defName>
+    <label>mech parent</label>
+    <importance>65</importance>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+
+  <PawnRelationDef>
+    <defName>MechLovers_MechBirthChild</defName>
+    <label>mech child</label>
+    <importance>65</importance>
+    <familyByBloodRelation>false</familyByBloodRelation>
+  </PawnRelationDef>
+</Defs>

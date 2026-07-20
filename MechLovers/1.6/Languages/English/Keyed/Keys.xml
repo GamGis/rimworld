@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_Menu_Propose>Confess feelings to {0}</MechLovers_Menu_Propose>
+  <MechLovers_Menu_Breakup>End relationship with {0}</MechLovers_Menu_Breakup>
+  <MechLovers_Propose_Done>{0} confessed their feelings to {1}.</MechLovers_Propose_Done>
+  <MechLovers_Breakup_Done>{0} ended their relationship with {1}.</MechLovers_Breakup_Done>
+</LanguageData>

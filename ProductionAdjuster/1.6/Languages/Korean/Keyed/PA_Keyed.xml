@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <PA_SettingsCategory>동물 및 특별 생산 조절</PA_SettingsCategory>
+  <PA_Reset>초기화</PA_Reset>
+  <PA_ShowAllAnimals>🌍 모든 동물 표시 (바이옴 편집)</PA_ShowAllAnimals>
+  <PA_ConfigureInMap>게임 내 맵에서 설정하세요. (바이옴 편집은 위 체크박스)</PA_ConfigureInMap>
+  <PA_Tag_Human>인간</PA_Tag_Human>
+  <PA_Tag_Special>각별</PA_Tag_Special>
+  <PA_Editing>&lt;color=cyan&gt;편집: {0}&lt;/color&gt;</PA_Editing>
+  <PA_MilkLabel>&lt;color=yellow&gt;🥛 {0}&lt;/color&gt;</PA_MilkLabel>
+  <PA_WoolLabel>&lt;color=orange&gt;✂️ {0}&lt;/color&gt;</PA_WoolLabel>
+  <PA_EggLabel>&lt;color=#FFE680&gt;🥚 {0}&lt;/color&gt;</PA_EggLabel>
+  <PA_ProductLabel>&lt;color=#88CCFF&gt;📦 {0}&lt;/color&gt;</PA_ProductLabel>
+  <PA_GiverHerbalTea>&lt;color=green&gt;🍵 기버 전용: 허브티 생산&lt;/color&gt;</PA_GiverHerbalTea>
+  <PA_GatherSpeed>  - 채집 속도: {0}x</PA_GatherSpeed>
+  <PA_Fallback_MilkFuel>우유/연료</PA_Fallback_MilkFuel>
+  <PA_Fallback_WoolHarvest>털/수확물</PA_Fallback_WoolHarvest>
+  <PA_Fallback_Egg>알</PA_Fallback_Egg>
+  <PA_Fallback_Milk>우유</PA_Fallback_Milk>
+  <PA_Fallback_Product>생산물</PA_Fallback_Product>
+  <PA_SpawnBiomeHeader>&lt;color=#88FF88&gt;🌍 등장 바이옴&lt;/color&gt;</PA_SpawnBiomeHeader>
+  <PA_Biome_Default>기본 (원래 서식지)</PA_Biome_Default>
+  <PA_Biome_All>모든 바이옴</PA_Biome_All>
+  <PA_Biome_Specific>특정 바이옴 선택</PA_Biome_Specific>
+  <PA_SpawnFreq>    등장 빈도: {0}x</PA_SpawnFreq>
+  <PA_Yield>  - 생산량: {0}x</PA_Yield>
+  <PA_ProdSpeed>  - 생산 속도: {0}x</PA_ProdSpeed>
+
+</LanguageData>

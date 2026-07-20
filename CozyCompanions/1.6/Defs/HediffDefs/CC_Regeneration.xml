@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ================================================================
+       신비한 재생 — 모든 마스코트 패시브
+       
+       흉터/만성질환: ~12시간마다 50% 확률로 1개 치유
+       결손 부위: ~12시간마다 30% 확률로 1개 재생
+       
+       마스코트들은 신비한 존재이므로 자연 치유력을 가짐.
+       게임 시작 시 자동 부여되며 제거 불가.
+       ================================================================ -->
+  <HediffDef>
+    <defName>CC_Hediff_CozyRegeneration</defName>
+    <label>신비한 재생</label>
+    <description>신비한 존재 특유의 자연 치유력입니다. 상처가 빠르게 아물고, 잃어버린 신체 부위도 시간이 지나면 재생됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.5, 1.0, 0.7)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <label>활성</label>
+        <statOffsets>
+          <InjuryHealingFactor>3.0</InjuryHealingFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="CozyCompanions.HediffCompProperties_CozyRegeneration">
+        <checkIntervalTicks>30000</checkIntervalTicks>
+        <scarHealChance>0.5</scarHealChance>
+        <regrowChance>0.3</regrowChance>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

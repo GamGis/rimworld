@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <JobDef>
+    <defName>HaremBed_JoinPile</defName>
+    <driverClass>HaremBed.JobDriver_JoinHaremBed</driverClass>
+    <reportString>휴식 중.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+</Defs>

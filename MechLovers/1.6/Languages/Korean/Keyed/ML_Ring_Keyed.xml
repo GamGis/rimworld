@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_Ring_Give>{0}에게 반지 끼워주기</MechLovers_Ring_Give>
+  <MechLovers_Ring_NotLovers>아직 연인이 아니다</MechLovers_Ring_NotLovers>
+  <MechLovers_Ring_AlreadyWorn>이미 반지를 끼고 있다</MechLovers_Ring_AlreadyWorn>
+  <MechLovers_Ring_NoBox>결혼 반지함이 없다</MechLovers_Ring_NoBox>
+  <MechLovers_Ring_Given>{0}(이)가 {1}에게 반지를 끼워주었다. 이제 청혼할 수 있다.</MechLovers_Ring_Given>
+
+</LanguageData>

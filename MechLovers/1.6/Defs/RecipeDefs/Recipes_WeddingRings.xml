@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 반지 베이스(추상) -->
+  <RecipeDef Name="MechLovers_MakeRingBase" Abstract="True">
+    <workAmount>1000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <recipeUsers>
+      <li>ElectricSmithy</li>
+      <li>FueledSmithy</li>
+    </recipeUsers>
+    <researchPrerequisite>Smithing</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeRingBase">
+    <defName>Make_WeddingRing_Silver</defName>
+    <label>은 결혼반지 제작</label>
+    <description>은으로 결혼반지를 제작합니다.</description>
+    <jobString>은 결혼반지 제작하는 중</jobString>
+    <products><WeddingRing_Silver>1</WeddingRing_Silver></products>
+    <ingredients>
+      <li><filter><thingDefs><li>Silver</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Silver</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeRingBase">
+    <defName>Make_WeddingRing_Gold</defName>
+    <label>금 결혼반지 제작</label>
+    <description>금으로 결혼반지를 제작합니다.</description>
+    <jobString>금 결혼반지 제작하는 중</jobString>
+    <products><WeddingRing_Gold>1</WeddingRing_Gold></products>
+    <ingredients>
+      <li><filter><thingDefs><li>Gold</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Gold</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeRingBase">
+    <defName>Make_WeddingRing_Jade</defName>
+    <label>비취 결혼반지 제작</label>
+    <description>비취옥으로 결혼반지를 제작합니다.</description>
+    <jobString>비취 결혼반지 제작하는 중</jobString>
+    <products><WeddingRing_Jade>1</WeddingRing_Jade></products>
+    <ingredients>
+      <li><filter><thingDefs><li>Jade</li></thingDefs></filter><count>50</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>Jade</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- 빈 케이스: 가죽 아무거나 50 + 플라스틸 25 -->
+  <RecipeDef>
+    <defName>Make_WeddingRingCase</defName>
+    <label>반지 케이스 제작</label>
+    <description>가죽과 플라스틸로 반지 케이스를 제작합니다.</description>
+    <jobString>반지 케이스 제작하는 중</jobString>
+    <workAmount>1000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>ElectricSmithy</li>
+      <li>FueledSmithy</li>
+    </recipeUsers>
+    <products><WeddingRingCase>1</WeddingRingCase></products>
+    <ingredients>
+      <li><filter><categories><li>Leathers</li></categories></filter><count>50</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>25</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Leathers</li></categories>
+      <thingDefs><li>Plasteel</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- 청혼 반지함: 반지 1 + 케이스 1 (추가 재료 없음) -->
+  <RecipeDef Name="MechLovers_MakeBoxBase" Abstract="True">
+    <workAmount>2000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <recipeUsers>
+      <li>CraftingSpot</li>
+      <li>ElectricSmithy</li>
+      <li>FueledSmithy</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeBoxBase">
+    <defName>Make_WeddingRingBox_Silver</defName>
+    <label>은 청혼 반지함 제작</label>
+    <description>은 결혼반지를 함에 담습니다.</description>
+    <jobString>은 청혼 반지함 제작하는 중</jobString>
+    <products><WeddingRingBox_Silver>1</WeddingRingBox_Silver></products>
+    <ingredients>
+      <li><filter><thingDefs><li>WeddingRing_Silver</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>WeddingRingCase</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WeddingRing_Silver</li><li>WeddingRingCase</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeBoxBase">
+    <defName>Make_WeddingRingBox_Gold</defName>
+    <label>금 청혼 반지함 제작</label>
+    <description>금 결혼반지를 함에 담습니다.</description>
+    <jobString>금 청혼 반지함 제작하는 중</jobString>
+    <products><WeddingRingBox_Gold>1</WeddingRingBox_Gold></products>
+    <ingredients>
+      <li><filter><thingDefs><li>WeddingRing_Gold</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>WeddingRingCase</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WeddingRing_Gold</li><li>WeddingRingCase</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MechLovers_MakeBoxBase">
+    <defName>Make_WeddingRingBox_Jade</defName>
+    <label>비취 청혼 반지함 제작</label>
+    <description>비취 결혼반지를 함에 담습니다.</description>
+    <jobString>비취 청혼 반지함 제작하는 중</jobString>
+    <products><WeddingRingBox_Jade>1</WeddingRingBox_Jade></products>
+    <ingredients>
+      <li><filter><thingDefs><li>WeddingRing_Jade</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>WeddingRingCase</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter><thingDefs><li>WeddingRing_Jade</li><li>WeddingRingCase</li></thingDefs></fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

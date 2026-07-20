@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="DrugBase" MayRequire="OskarPotocki.VanillaFactionsExpanded.Core">
+    <defName>CC_Drug_RedPill</defName>
+    <label>붉은 약</label>
+    <description>마스코트 친구들의 잠재력을 각성시키는 신비한 붉은 알약입니다. 특정 마스코트에게 투여하면 영구적으로 변신 능력을 해금합니다. 절대 입에 넣지 마세요!\n\n이미 각성한 마스코트에게 다시 투여하면 전투 변신 쿨다운을 초기화합니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/CC_RedPill</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <rotatable>false</rotatable>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.05</Mass>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <foodType>Processed</foodType>
+      <drugCategory>Medical</drugCategory>
+      <baseIngestTicks>120</baseIngestTicks>
+      <outcomeDoers>
+        <li Class="CozyCompanions.IngestionOutcomeDoer_BattleAwaken" />
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>CC_Research_BattleAwakening</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+      <workSkill>Intellectual</workSkill>
+      <soundWorking>Recipe_Drug</soundWorking>
+    </recipeMaker>
+    <costList>
+      <Luciferium>10</Luciferium>
+      <MedicineUltratech>10</MedicineUltratech>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1020</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

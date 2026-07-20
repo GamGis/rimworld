@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- ================================================================
+       캬루(Karyl) / 버터(Butter) 에 "전투 태세" comp 등록.
+       → 전투 태세 ON 일 때만 소집 토글이 뜨는 게이팅 소집.
+
+       ※ 이 패치를 쓰면 VEF 상시 소집 패치(CC_Draftable_KaruButter.xml)는
+         삭제할 것. (중복/상시 소집 방지)
+       ※ CC 자체 comp라 VEF 의존성 없음 (MayRequire 불필요).
+       ================================================================ -->
+
+  <!-- Butter: 기존 <comps> 에 추가 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Butter"]/comps</xpath>
+    <value>
+      <li Class="CozyCompanions.CompProperties_CozyCombatStance" />
+    </value>
+  </Operation>
+
+  <!-- Karyl: <comps> 노드가 없으므로 새로 생성 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThingDef[defName="Karyl"]</xpath>
+    <value>
+      <comps>
+        <li Class="CozyCompanions.CompProperties_CozyCombatStance" />
+      </comps>
+    </value>
+  </Operation>
+
+</Patch>

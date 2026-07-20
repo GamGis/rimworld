@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MechLovers_Ring_Give>Give a ring to {0}</MechLovers_Ring_Give>
+  <MechLovers_Ring_NotLovers>not lovers yet</MechLovers_Ring_NotLovers>
+  <MechLovers_Ring_AlreadyWorn>already wearing rings</MechLovers_Ring_AlreadyWorn>
+  <MechLovers_Ring_NoBox>no wedding ring box available</MechLovers_Ring_NoBox>
+  <MechLovers_Ring_Given>{0} placed a ring on {1}. They can now be proposed to.</MechLovers_Ring_Given>
+
+</LanguageData>
