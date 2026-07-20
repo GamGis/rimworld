@@ -102,6 +102,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Version-migration safety: previous persona texts are kept in a LegacyPersonaTexts list treated as replaceable, so already-applied v1 texts upgrade to v2 instead of being mistaken for user customs. Future text revisions should move the old strings into that list.
 - Build: Release 0 warnings 0 errors; Language XML valid. Deployment initially pending (game running), completed together with the v3 update below.
 
+## 2026-07-20 - MaidnoidAdventures (sister care fix: custom repair driver)
+
+- In-game test: hediff did not appear while Marina repaired ("메카 수리 중"). Cause found by decompiling the base maidnoid mod (allowlab.dll): maid repairs use SteelVivian.JobDriver_SteelVivianRepairMech, which extends JobDriver directly, so the `is JobDriver_RepairMech` check never matched. The custom driver uses the same TargetIndex.A layout and the same MechRepairSpeed stat formula (verified), so the hediff's stat factor applies once recognized.
+- UpdateSisterCareHediff now also accepts that driver type (resolved once via AccessTools.TypeByName, soft - null-safe when the base mod changes). Build 0/0, deployed DLL + source with RimWorld closed; hashes match.
+- In-game verification pending: blue 새침한 보살핌 hediff while Marina repairs Phantomsail via the maid repair job.
+
 ## 2026-07-20 - MaidnoidAdventures (sister repair reworked as visible hediff)
 
 - Per user direction the silent TicksPerHeal patch was replaced: new hediff MaidnoidAdventures_StormSisterCare ("새침한 보살핌" / "prim devotion", Marina-blue label) carries MechRepairSpeed x1.5 in its stage, so the vanilla repair formula picks it up with no Harmony patch. Description quote: "정말 손이 많이 간다니까!"

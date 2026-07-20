@@ -352,6 +352,26 @@ namespace MaidnoidAdventures
             EnsureHediff(phantomsail, ComposureHediff, active);
         }
 
+        // 메이드노이드 본체 모드의 커스텀 수리 드라이버. 바닐라 JobDriver_RepairMech를
+        // 상속하지 않지만 타겟 A와 MechRepairSpeed 스탯 공식은 동일하다(디컴파일 확인).
+        private const string MaidRepairDriverTypeName = "SteelVivian.JobDriver_SteelVivianRepairMech";
+        private static Type maidRepairDriverType;
+        private static bool maidRepairDriverResolved;
+
+        private static Type MaidRepairDriverType
+        {
+            get
+            {
+                if (!maidRepairDriverResolved)
+                {
+                    maidRepairDriverResolved = true;
+                    maidRepairDriverType = HarmonyLib.AccessTools.TypeByName(MaidRepairDriverTypeName);
+                }
+
+                return maidRepairDriverType;
+            }
+        }
+
         // 새침한 보살핌: 팬텀세일을 수리하는 동안에만 수리 속도 헤디프를 유지한다.
         // 헤디프의 Disappears 타이머(180틱)가 안전망이라, 갱신이 끊기면 자연 소멸한다.
         public static void UpdateSisterCareHediff(Pawn storm)
@@ -362,8 +382,10 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            bool repairingSister =
-                storm.jobs?.curDriver is JobDriver_RepairMech
+            Verse.AI.JobDriver driver = storm.jobs?.curDriver;
+            bool isRepairDriver = driver is JobDriver_RepairMech
+                || (driver != null && MaidRepairDriverType?.IsInstanceOfType(driver) == true);
+            bool repairingSister = isRepairDriver
                 && storm.CurJob?.GetTarget(TargetIndex.A).Pawn?.def?.defName == PhantomsailDefName;
 
             Hediff existing = storm.health.hediffSet.GetFirstHediffOfDef(careDef);
