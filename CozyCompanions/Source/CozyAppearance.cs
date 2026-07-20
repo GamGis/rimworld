@@ -49,7 +49,7 @@ namespace CozyCompanions
 
         /// <summary>
         /// 현재 상태(스킨 인덱스 + 전투폼 여부)에 맞는 texPath.
-        /// index 0 → 기본, index N → _AltN, 전투폼 → _Battleform (텍스처 존재 시).
+        /// index 0 → 기본, index N → _AltN, 전투폼 → _BattleformRW(설정 시) 또는 _Battleform.
         /// </summary>
         public string GetTexPath()
         {
@@ -61,13 +61,34 @@ namespace CozyCompanions
             CompCozyBattleForm battleComp = pawn.TryGetComp<CompCozyBattleForm>();
             if (battleComp != null && battleComp.inBattleMode)
             {
-                string battlePath = basePath + "_Battleform";
-                if (ContentFinder<Texture2D>.Get(battlePath + "_east", false) != null)
+                string battlePath = ResolveBattleformPath(basePath);
+                if (battlePath != null)
                     return battlePath;
             }
 
             if (skinIndex <= 0) return basePath;
             return basePath + "_Alt" + skinIndex;
+        }
+
+        /// <summary>
+        /// 전투폼 텍스처 경로 결정. 설정에서 "전투 각성 - 림월드풍"이 켜져 있고
+        /// _BattleformRW 텍스처가 있으면 그것을, 아니면 기존 _Battleform을 쓴다.
+        /// 둘 다 없으면 null (평상시 그래픽 유지).
+        /// </summary>
+        private static string ResolveBattleformPath(string basePath)
+        {
+            if (CozyCompanionsMod_Settings.Settings?.battleFormRimworldStyle == true)
+            {
+                string rwPath = basePath + "_BattleformRW";
+                if (ContentFinder<Texture2D>.Get(rwPath + "_east", false) != null)
+                    return rwPath;
+            }
+
+            string classicPath = basePath + "_Battleform";
+            if (ContentFinder<Texture2D>.Get(classicPath + "_east", false) != null)
+                return classicPath;
+
+            return null;
         }
 
         // ── per-pawn 그래픽 빌드 (공유 def 미변형) ──
@@ -97,7 +118,7 @@ namespace CozyCompanions
             if (bf != null && bf.inBattleMode)
             {
                 string basePath = "Things/Pawn/Animal/Cozy/" + pawn.def.defName + "/" + pawn.def.defName;
-                if (ContentFinder<Texture2D>.Get(basePath + "_Battleform_east", false) != null)
+                if (ResolveBattleformPath(basePath) != null)
                     return Props.battleFormDrawSize;
             }
 

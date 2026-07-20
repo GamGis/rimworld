@@ -17,6 +17,9 @@ namespace CozyCompanions
         public float incidentChance = DefaultIncidentChance;
         public float minRefireDays = DefaultMinRefireDays;
 
+        // ── 전투 각성 - 림월드풍 일러스트 사용 ──
+        public bool battleFormRimworldStyle = false;
+
         // 기본값
         public static readonly float[] DefaultMood = { 1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f, 11f, 12f, 13f, 14f };
         public const float DefaultIncidentChance = 0.5f;
@@ -66,6 +69,7 @@ namespace CozyCompanions
             Scribe_Collections.Look(ref moodByCount, "moodByCount", LookMode.Value);
             Scribe_Values.Look(ref incidentChance, "incidentChance", DefaultIncidentChance);
             Scribe_Values.Look(ref minRefireDays, "minRefireDays", DefaultMinRefireDays);
+            Scribe_Values.Look(ref battleFormRimworldStyle, "battleFormRimworldStyle", false);
 
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
@@ -122,6 +126,7 @@ namespace CozyCompanions
             float contentHeight = 30f + 12f + (mascotCount * 26f) + 12f
                                 + 30f + 4f + (mascotCount * 56f) + 12f
                                 + 30f + 4f + (2 * 56f) + 12f   // 이벤트 확률 섹션
+                                + 30f + 12f                    // 전투 각성 스타일 섹션
                                 + 35f + 40f;
 
             Rect viewRect = new Rect(0f, 0f, inRect.width - 16f, contentHeight);
@@ -195,6 +200,19 @@ namespace CozyCompanions
 
             listing.GapLine();
 
+            // ── 섹션 4: 전투 각성 스타일 ──
+            bool prevRw = Settings.battleFormRimworldStyle;
+            listing.CheckboxLabeled(
+                "Cozy_Settings_BattleFormRW".Translate(),
+                ref Settings.battleFormRimworldStyle,
+                "Cozy_Settings_BattleFormRW_Tip".Translate());
+            if (prevRw != Settings.battleFormRimworldStyle)
+            {
+                RefreshBattleFormGraphics();
+            }
+
+            listing.GapLine();
+
             // ── 리셋 버튼 ──
             if (listing.ButtonText("Cozy_Settings_Reset".Translate()))
             {
@@ -210,11 +228,44 @@ namespace CozyCompanions
 
                 Settings.incidentChance = CozyCompanionsSettings.DefaultIncidentChance;
                 Settings.minRefireDays = CozyCompanionsSettings.DefaultMinRefireDays;
+                bool wasRw = Settings.battleFormRimworldStyle;
+                Settings.battleFormRimworldStyle = false;
                 Settings.ApplyIncidentSettings();
+                if (wasRw)
+                {
+                    RefreshBattleFormGraphics();
+                }
             }
 
             listing.End();
             Widgets.EndScrollView();
+        }
+
+        // 토글 변경 시 전투 변신 중인 마스코트의 그래픽을 즉시 갱신한다.
+        private static void RefreshBattleFormGraphics()
+        {
+            if (Current.ProgramState != ProgramState.Playing || Find.Maps == null)
+            {
+                return;
+            }
+
+            foreach (Map map in Find.Maps)
+            {
+                IReadOnlyList<Pawn> pawns = map?.mapPawns?.AllPawnsSpawned;
+                if (pawns == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn pawn = pawns[i];
+                    if (pawn != null && CozyMascotRegistry.IsMascot(pawn.def))
+                    {
+                        pawn.TryGetComp<CompCozyAppearance>()?.RefreshAppearance();
+                    }
+                }
+            }
         }
     }
 }

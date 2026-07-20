@@ -74,6 +74,8 @@
   <Cozy_Settings_IncidentChance>등장 확률: {0} (기본 0.5, 높을수록 자주 등장)</Cozy_Settings_IncidentChance>
   <Cozy_Settings_MinRefireDays>최소 재등장 간격: {0}일 (기본 5일)</Cozy_Settings_MinRefireDays>
   <Cozy_Settings_Reset>기본값으로 초기화</Cozy_Settings_Reset>
+  <Cozy_Settings_BattleFormRW>전투 각성 - 림월드풍</Cozy_Settings_BattleFormRW>
+  <Cozy_Settings_BattleFormRW_Tip>전투 각성 시 림월드풍으로 다시 그린 일러스트를 사용합니다. 끄면 기존 각성 이미지가 나옵니다.</Cozy_Settings_BattleFormRW_Tip>
 
   <!-- ===== Gizmo: 외형 변경 ===== -->
   <Cozy_Gizmo_Appearance>외형: {0}</Cozy_Gizmo_Appearance>

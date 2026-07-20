@@ -89,6 +89,8 @@
   <Cozy_Settings_IncidentChance>Arrival chance: {0} (default 0.5; higher = more frequent)</Cozy_Settings_IncidentChance>
   <Cozy_Settings_MinRefireDays>Minimum days between arrivals: {0} (default 5)</Cozy_Settings_MinRefireDays>
   <Cozy_Settings_Reset>Reset to defaults</Cozy_Settings_Reset>
+  <Cozy_Settings_BattleFormRW>Battle awakening - RimWorld style</Cozy_Settings_BattleFormRW>
+  <Cozy_Settings_BattleFormRW_Tip>Use the redrawn RimWorld-style illustrations for battle awakening. Turn off to keep the original awakening art.</Cozy_Settings_BattleFormRW_Tip>
 
   <!-- ===== Gizmo: appearance ===== -->
   <Cozy_Gizmo_Appearance>Appearance: {0}</Cozy_Gizmo_Appearance>
