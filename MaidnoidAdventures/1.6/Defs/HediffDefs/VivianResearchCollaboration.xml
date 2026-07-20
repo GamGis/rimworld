@@ -1,23 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
+  <!--
+    severity = 제출한 연구 협력 기록 수 (1~50), 권당 연구 속도 +2%.
+    10권마다 붙는 메카노이드 스킬 레벨 보너스(MechAdditionalSkillLevel)는
+    해당 스탯 모드가 로드된 경우에만 C#(VivianResearchCompInjector)에서 주입된다.
+  -->
   <HediffDef MayRequire="silversol.steelvivian">
     <defName>MaidnoidAdventures_VivianResearchCollaboration</defName>
-    <label>&#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;</label>
-    <description>&#xC815;&#xCC29;&#xBBFC;&#xB4E4;&#xC774; &#xC791;&#xC131;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xBC14;&#xD0D5;&#xC73C;&#xB85C; &#xBE44;&#xBE44;&#xC548;&#xC774; &#xC5F0;&#xAD6C; &#xCCB4;&#xACC4;&#xB97C; &#xB2E4;&#xB4EC;&#xACE0; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;. &#xC774; &#xD6A8;&#xACFC;&#xB294; &#xBE44;&#xBE44;&#xC548; &#xAC1C;&#xCCB4;&#xBCC4;&#xB85C; &#xAE30;&#xB85D;&#xB418;&#xBA70;, &#xCD5C;&#xB300; &#xC5F4; &#xAD8C;&#xAE4C;&#xC9C0; &#xB204;&#xC801;&#xB429;&#xB2C8;&#xB2E4;.</description>
+    <label>연구 협력망</label>
+    <description>정착민들이 작성한 연구 협력 기록을 바탕으로 비비안이 연구 체계를 다듬고 있습니다. 이 효과는 비비안 개체별로 기록되며, 최대 쉰 권까지 누적됩니다. 열 권을 채울 때마다 연산 체계가 한 단계 확장됩니다.</description>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>
-    <maxSeverity>10</maxSeverity>
+    <maxSeverity>50</maxSeverity>
     <stages>
-      <li><minSeverity>1</minSeverity><statFactors><ResearchSpeed>1.03</ResearchSpeed></statFactors></li>
-      <li><minSeverity>2</minSeverity><statFactors><ResearchSpeed>1.06</ResearchSpeed></statFactors></li>
-      <li><minSeverity>3</minSeverity><statFactors><ResearchSpeed>1.09</ResearchSpeed></statFactors></li>
-      <li><minSeverity>4</minSeverity><statFactors><ResearchSpeed>1.12</ResearchSpeed></statFactors></li>
-      <li><minSeverity>5</minSeverity><statFactors><ResearchSpeed>1.15</ResearchSpeed></statFactors></li>
-      <li><minSeverity>6</minSeverity><statFactors><ResearchSpeed>1.18</ResearchSpeed></statFactors></li>
-      <li><minSeverity>7</minSeverity><statFactors><ResearchSpeed>1.21</ResearchSpeed></statFactors></li>
-      <li><minSeverity>8</minSeverity><statFactors><ResearchSpeed>1.24</ResearchSpeed></statFactors></li>
-      <li><minSeverity>9</minSeverity><statFactors><ResearchSpeed>1.27</ResearchSpeed></statFactors></li>
-      <li><minSeverity>10</minSeverity><statFactors><ResearchSpeed>1.30</ResearchSpeed></statFactors></li>
+      <li><minSeverity>1</minSeverity><statFactors><ResearchSpeed>1.02</ResearchSpeed></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><ResearchSpeed>1.04</ResearchSpeed></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><ResearchSpeed>1.06</ResearchSpeed></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><ResearchSpeed>1.08</ResearchSpeed></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><ResearchSpeed>1.10</ResearchSpeed></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><ResearchSpeed>1.12</ResearchSpeed></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><ResearchSpeed>1.14</ResearchSpeed></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><ResearchSpeed>1.16</ResearchSpeed></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><ResearchSpeed>1.18</ResearchSpeed></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><ResearchSpeed>1.20</ResearchSpeed></statFactors></li>
+      <li><minSeverity>11</minSeverity><statFactors><ResearchSpeed>1.22</ResearchSpeed></statFactors></li>
+      <li><minSeverity>12</minSeverity><statFactors><ResearchSpeed>1.24</ResearchSpeed></statFactors></li>
+      <li><minSeverity>13</minSeverity><statFactors><ResearchSpeed>1.26</ResearchSpeed></statFactors></li>
+      <li><minSeverity>14</minSeverity><statFactors><ResearchSpeed>1.28</ResearchSpeed></statFactors></li>
+      <li><minSeverity>15</minSeverity><statFactors><ResearchSpeed>1.30</ResearchSpeed></statFactors></li>
+      <li><minSeverity>16</minSeverity><statFactors><ResearchSpeed>1.32</ResearchSpeed></statFactors></li>
+      <li><minSeverity>17</minSeverity><statFactors><ResearchSpeed>1.34</ResearchSpeed></statFactors></li>
+      <li><minSeverity>18</minSeverity><statFactors><ResearchSpeed>1.36</ResearchSpeed></statFactors></li>
+      <li><minSeverity>19</minSeverity><statFactors><ResearchSpeed>1.38</ResearchSpeed></statFactors></li>
+      <li><minSeverity>20</minSeverity><statFactors><ResearchSpeed>1.40</ResearchSpeed></statFactors></li>
+      <li><minSeverity>21</minSeverity><statFactors><ResearchSpeed>1.42</ResearchSpeed></statFactors></li>
+      <li><minSeverity>22</minSeverity><statFactors><ResearchSpeed>1.44</ResearchSpeed></statFactors></li>
+      <li><minSeverity>23</minSeverity><statFactors><ResearchSpeed>1.46</ResearchSpeed></statFactors></li>
+      <li><minSeverity>24</minSeverity><statFactors><ResearchSpeed>1.48</ResearchSpeed></statFactors></li>
+      <li><minSeverity>25</minSeverity><statFactors><ResearchSpeed>1.50</ResearchSpeed></statFactors></li>
+      <li><minSeverity>26</minSeverity><statFactors><ResearchSpeed>1.52</ResearchSpeed></statFactors></li>
+      <li><minSeverity>27</minSeverity><statFactors><ResearchSpeed>1.54</ResearchSpeed></statFactors></li>
+      <li><minSeverity>28</minSeverity><statFactors><ResearchSpeed>1.56</ResearchSpeed></statFactors></li>
+      <li><minSeverity>29</minSeverity><statFactors><ResearchSpeed>1.58</ResearchSpeed></statFactors></li>
+      <li><minSeverity>30</minSeverity><statFactors><ResearchSpeed>1.60</ResearchSpeed></statFactors></li>
+      <li><minSeverity>31</minSeverity><statFactors><ResearchSpeed>1.62</ResearchSpeed></statFactors></li>
+      <li><minSeverity>32</minSeverity><statFactors><ResearchSpeed>1.64</ResearchSpeed></statFactors></li>
+      <li><minSeverity>33</minSeverity><statFactors><ResearchSpeed>1.66</ResearchSpeed></statFactors></li>
+      <li><minSeverity>34</minSeverity><statFactors><ResearchSpeed>1.68</ResearchSpeed></statFactors></li>
+      <li><minSeverity>35</minSeverity><statFactors><ResearchSpeed>1.70</ResearchSpeed></statFactors></li>
+      <li><minSeverity>36</minSeverity><statFactors><ResearchSpeed>1.72</ResearchSpeed></statFactors></li>
+      <li><minSeverity>37</minSeverity><statFactors><ResearchSpeed>1.74</ResearchSpeed></statFactors></li>
+      <li><minSeverity>38</minSeverity><statFactors><ResearchSpeed>1.76</ResearchSpeed></statFactors></li>
+      <li><minSeverity>39</minSeverity><statFactors><ResearchSpeed>1.78</ResearchSpeed></statFactors></li>
+      <li><minSeverity>40</minSeverity><statFactors><ResearchSpeed>1.80</ResearchSpeed></statFactors></li>
+      <li><minSeverity>41</minSeverity><statFactors><ResearchSpeed>1.82</ResearchSpeed></statFactors></li>
+      <li><minSeverity>42</minSeverity><statFactors><ResearchSpeed>1.84</ResearchSpeed></statFactors></li>
+      <li><minSeverity>43</minSeverity><statFactors><ResearchSpeed>1.86</ResearchSpeed></statFactors></li>
+      <li><minSeverity>44</minSeverity><statFactors><ResearchSpeed>1.88</ResearchSpeed></statFactors></li>
+      <li><minSeverity>45</minSeverity><statFactors><ResearchSpeed>1.90</ResearchSpeed></statFactors></li>
+      <li><minSeverity>46</minSeverity><statFactors><ResearchSpeed>1.92</ResearchSpeed></statFactors></li>
+      <li><minSeverity>47</minSeverity><statFactors><ResearchSpeed>1.94</ResearchSpeed></statFactors></li>
+      <li><minSeverity>48</minSeverity><statFactors><ResearchSpeed>1.96</ResearchSpeed></statFactors></li>
+      <li><minSeverity>49</minSeverity><statFactors><ResearchSpeed>1.98</ResearchSpeed></statFactors></li>
+      <li><minSeverity>50</minSeverity><statFactors><ResearchSpeed>2.00</ResearchSpeed></statFactors></li>
     </stages>
   </HediffDef>
 </Defs>

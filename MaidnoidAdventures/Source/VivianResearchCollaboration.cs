@@ -10,6 +10,11 @@ namespace MaidnoidAdventures
     {
         private const string VivianDefName = "Mech_Steelvivian";
 
+        // Mechanoid Modifications Addon - Skill Level and Work modifications
+        // (Gege.mechanoidmodificationsLevelAndWork)가 정의하는 스탯.
+        // 이 모드가 로드된 경우에만 10권 단위 스킬 보너스를 주입한다.
+        private const string MechSkillStatDefName = "MechAdditionalSkillLevel";
+
         static VivianResearchCompInjector()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(VivianDefName);
@@ -17,6 +22,8 @@ namespace MaidnoidAdventures
             {
                 return;
             }
+
+            InjectSkillBonusStages();
 
             if (def.comps == null)
             {
@@ -33,6 +40,41 @@ namespace MaidnoidAdventures
 
             def.comps.Add(new CompProperties_VivianResearchProgress());
         }
+
+        // 열 권마다 메카노이드 스킬 +1 (최대 +4, 40권). 스탯 모드가 없으면 아무것도 하지 않는다.
+        private static void InjectSkillBonusStages()
+        {
+            StatDef skillStat = DefDatabase<StatDef>.GetNamedSilentFail(MechSkillStatDefName);
+            HediffDef hediff = VivianResearchUtility.CollaborationHediff;
+            if (skillStat == null || hediff?.stages == null)
+            {
+                return;
+            }
+
+            bool injected = false;
+            for (int i = 0; i < hediff.stages.Count; i++)
+            {
+                HediffStage stage = hediff.stages[i];
+                int bonus = System.Math.Min(4, (int)(stage.minSeverity / 10f));
+                if (bonus <= 0)
+                {
+                    continue;
+                }
+
+                if (stage.statOffsets == null)
+                {
+                    stage.statOffsets = new List<StatModifier>();
+                }
+
+                stage.statOffsets.Add(new StatModifier { stat = skillStat, value = bonus });
+                injected = true;
+            }
+
+            if (injected)
+            {
+                hediff.description += "\n\n" + "MaidnoidAdventures_VivianResearch_SkillBonusDesc".Translate();
+            }
+        }
     }
 
     public class CompProperties_VivianResearchProgress : CompProperties
@@ -45,7 +87,13 @@ namespace MaidnoidAdventures
 
     public class Comp_VivianResearchProgress : ThingComp
     {
-        public const int MaxSubmittedDossiers = 10;
+        public const int MaxSubmittedDossiers = 50;
+
+        // 메이드단 프로토콜 해금 시점은 종전과 같은 10권을 유지한다.
+        public const int ProtocolUnlockDossiers = 10;
+
+        // 이 간격마다 연산 체계 확장(스킬 보너스 단계) 마일스톤 메시지를 보낸다.
+        public const int MilestoneInterval = 10;
 
         private int submittedDossiers;
 
@@ -81,7 +129,7 @@ namespace MaidnoidAdventures
 
             submittedDossiers++;
             EnsureCollaborationHediff();
-            if (FullyCollaborating)
+            if (submittedDossiers >= ProtocolUnlockDossiers)
             {
                 MaidCorpsProtocolUtility.Progress?.UnlockVivianProtocol();
             }
@@ -312,6 +360,16 @@ namespace MaidnoidAdventures
                 {
                     Messages.Message(
                         "MaidnoidAdventures_VivianResearch_FullyCollaborating".Translate(Vivian.LabelShort),
+                        Vivian,
+                        MessageTypeDefOf.PositiveEvent,
+                        false);
+                }
+                else if (progress.SubmittedDossiers % Comp_VivianResearchProgress.MilestoneInterval == 0)
+                {
+                    Messages.Message(
+                        "MaidnoidAdventures_VivianResearch_Milestone".Translate(
+                            Vivian.LabelShort,
+                            progress.SubmittedDossiers),
                         Vivian,
                         MessageTypeDefOf.PositiveEvent,
                         false);

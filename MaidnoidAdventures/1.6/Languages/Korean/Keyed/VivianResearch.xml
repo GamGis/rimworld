@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-+  <MaidnoidAdventures_VivianResearch_Give>{0}(&#xC774;)&#xAC00; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xAC80;&#xD1A0;&#xD558;&#xAC8C; &#xD558;&#xAE30;</MaidnoidAdventures_VivianResearch_Give>
-  <MaidnoidAdventures_VivianResearch_NoDossier>&#xC804;&#xB2EC; &#xAC00;&#xB2A5;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC774; &#xC5C6;&#xC74C;</MaidnoidAdventures_VivianResearch_NoDossier>
-  <MaidnoidAdventures_VivianResearch_Complete>&#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;&#xC774; &#xC774;&#xBBF8; &#xC644;&#xC131;&#xB428;</MaidnoidAdventures_VivianResearch_Complete>
-  <MaidnoidAdventures_VivianResearch_Unavailable>&#xC774; &#xBA54;&#xCE74;&#xB178;&#xC774;&#xB4DC;&#xB294; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xAC80;&#xD1A0;&#xD560; &#xC218; &#xC5C6;&#xC74C;</MaidnoidAdventures_VivianResearch_Unavailable>
-  <MaidnoidAdventures_VivianResearch_Inspect>&#xAC80;&#xD1A0;&#xD55C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
-  <MaidnoidAdventures_VivianResearch_Delivered>{0}(&#xC774;)&#xAC00; {1}&#xC5D0;&#xAC8C; &#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xC804;&#xB2EC;&#xD588;&#xC2B5;&#xB2C8;&#xB2E4;. &#xC5F0;&#xAD6C; &#xCCB4;&#xACC4;&#xAC00; &#xC815;&#xAD50;&#xD574;&#xC9D1;&#xB2C8;&#xB2E4;. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
-  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}&#xC758; &#xC5F0;&#xAD6C; &#xD611;&#xB825;&#xB9DD;&#xC774; &#xC644;&#xC131;&#xB418;&#xC5C8;&#xC2B5;&#xB2C8;&#xB2E4;.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+  <MaidnoidAdventures_VivianResearch_Give>{0}(이)가 연구 협력 기록을 검토하게 하기</MaidnoidAdventures_VivianResearch_Give>
+  <MaidnoidAdventures_VivianResearch_NoDossier>전달 가능한 연구 협력 기록이 없음</MaidnoidAdventures_VivianResearch_NoDossier>
+  <MaidnoidAdventures_VivianResearch_Complete>연구 협력망이 이미 완성됨</MaidnoidAdventures_VivianResearch_Complete>
+  <MaidnoidAdventures_VivianResearch_Unavailable>이 메카노이드는 연구 협력 기록을 검토할 수 없음</MaidnoidAdventures_VivianResearch_Unavailable>
+  <MaidnoidAdventures_VivianResearch_Inspect>검토한 연구 협력 기록: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
+  <MaidnoidAdventures_VivianResearch_Delivered>{0}(이)가 {1}에게 연구 협력 기록을 전달했습니다. 연구 체계가 정교해집니다. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
+  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}의 연구 협력망이 완성되었습니다.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+  <MaidnoidAdventures_VivianResearch_Milestone>{0}의 연산 체계가 한 단계 확장되었습니다. (연구 협력 기록 {1}권)</MaidnoidAdventures_VivianResearch_Milestone>
+  <MaidnoidAdventures_VivianResearch_SkillBonusDesc>연구 협력 기록 열 권을 채울 때마다 이 기체의 메카노이드 스킬 레벨이 1씩 증가합니다. (최대 +4)</MaidnoidAdventures_VivianResearch_SkillBonusDesc>
 </LanguageData>
