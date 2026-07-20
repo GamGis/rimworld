@@ -225,3 +225,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Vanilla auto-generates the Administer_CC_Drug_RedPill operation for every pawn (RecipeDefGenerator.DrugAdministerDefs, verified in decompile). At startup RedPillAdministerRestriction now swaps that implied recipe's workerClass to Recipe_AdministerRedPill (Recipe_AdministerIngestible subclass) whose AvailableOnNow only allows races with CompCozyBattleForm attached - i.e. the seven awakening-capable mascots. Other mascots, animals, and humans no longer see the operation.
 - Build: Release 0 warnings 0 errors. DLL deployed with RimWorld closed; hash match; workspace 1.6/Assemblies synced.
 - In-game verification pending: red pill operation appears only on the seven battleform mascots; still works there (awaken + cooldown reset).
+
+## 2026-07-21 - CozyCompanions workshop patch notes
+
+- Added Korean and English Steam BBCode patch notes covering the three new mascots, 14-mascot stacking aura/arrival behavior, optional RimWorld-style battle awakening art, Red Pill target restriction, completed English localization, and the safer scoped spawn filters.
+- Saved as `CozyCompanions/WORKSHOP_PATCH_NOTES.md`. This documentation-only change does not alter the deployed mod.
