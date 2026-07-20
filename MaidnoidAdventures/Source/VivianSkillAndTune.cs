@@ -77,7 +77,9 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            // 비비안의 작업 종류(제작/예술/연구)에 실제로 관여하는 지점만 좁게 패치한다.
+            // 바닐라에서 폰 단위로 mechFixedSkillLevel을 읽는 게임플레이 지점 전부
+            // (전체 어셈블리 디컴파일로 전수 확인). 서드파티 작업 탭 모드의 표시는
+            // 각자 자체 계산이므로 여기서 다루지 않는다.
             MethodBase[] targets =
             {
                 AccessTools.Method(
@@ -86,6 +88,13 @@ namespace MaidnoidAdventures
                     new[] { typeof(Pawn), typeof(SkillDef), typeof(bool) }),
                 AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
                 AccessTools.Method(typeof(SkillRequirement), nameof(SkillRequirement.PawnSatisfies)),
+                AccessTools.Method(typeof(MechanitorUtility), nameof(MechanitorUtility.AnyPlayerMechCanDoWork)),
+                AccessTools.Method(typeof(Alert_NeedMiner), nameof(Alert_NeedMiner.GetReport)),
+                AccessTools.Method(
+                    typeof(GenConstruct),
+                    nameof(GenConstruct.CanConstruct),
+                    new[] { typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool), typeof(JobDef) }),
+                AccessTools.Method(typeof(WorkGiver_GrowerSow), nameof(WorkGiver_GrowerSow.JobOnCell)),
             };
 
             HarmonyMethod transpiler = new HarmonyMethod(
@@ -441,15 +450,31 @@ namespace MaidnoidAdventures
                 vivianDef.comps = new List<CompProperties>();
             }
 
+            int trackerIndex = -1;
             for (int i = 0; i < vivianDef.comps.Count; i++)
             {
-                if (vivianDef.comps[i] is CompProperties_VivianThirdTuneSlot)
+                CompProperties props = vivianDef.comps[i];
+                if (props is CompProperties_VivianThirdTuneSlot)
                 {
                     return;
                 }
+
+                if (props?.compClass?.FullName == TrackerTypeName)
+                {
+                    trackerIndex = i;
+                }
             }
 
-            vivianDef.comps.Add(new CompProperties_VivianThirdTuneSlot());
+            // 원본 조율 추적기 comp 바로 뒤에 끼워 넣어 기즈모가
+            // "튜닝 대상 2"와 다음 comp(플레어 카운터 등) 사이에 표시되게 한다.
+            if (trackerIndex >= 0)
+            {
+                vivianDef.comps.Insert(trackerIndex + 1, new CompProperties_VivianThirdTuneSlot());
+            }
+            else
+            {
+                vivianDef.comps.Add(new CompProperties_VivianThirdTuneSlot());
+            }
         }
 
         public static void RefillTuneDuration(Hediff hediff)

@@ -94,6 +94,15 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Build: Release 0 warnings 0 errors; 35 XML valid. Deployed DLL + 5 files; hashes match.
 - In-game verification pending: next SS merchant arrival shows a maid-themed ship name and the SilverTech letter; other orbital traders keep vanilla letters.
 
+## 2026-07-20 - MaidnoidAdventures (skill sites, tune gizmo position, RimTalk personas)
+
+- SS merchant fully verified in-game (SilverTech letter with ship name "비비안의 심부름꾼", four maidnoid cores in stock). Silver-increase XML deployed after the game closed.
+- Mech skill: user's session has NO Gege mod loaded (confirmed via Player.log mod list), so the standalone path is active. The work-tab tooltip showing 16 is a third-party mech work tab mod's own display of RaceProps.mechFixedSkillLevel - cosmetic only. For gameplay completeness the standalone transpiler now covers ALL vanilla per-pawn read sites (full-assembly decompile sweep): quality, bill range, skill requirement, MechanitorUtility.AnyPlayerMechCanDoWork, Alert_NeedMiner.GetReport, GenConstruct.CanConstruct, WorkGiver_GrowerSow.JobOnCell. Quick user test: set a bill's allowed skill range to 17-20 - a 10+ dossier Vivian is now allowed.
+- Third tune slot gizmo: comp is now inserted into Mech_Steelvivian.comps right AFTER the original tuning tracker comp so "튜닝 대상 3" renders between "튜닝 대상 2" and the original mod's later gizmos (user request). Existing saves pick the new order up on load.
+- RimTalk personas (user request, mirroring MechLovers' RimTalkBridge): new MaidnoidPersonas.cs with a reflection-only bridge (inactive without RimTalk), per-character Keyed personas (Korean/English) for Marina, Phantomsail, Vivian, Sortie(+Buster shares), Azurtrail, and Comp_MaidnoidPersona injected onto those six defs applying the persona on spawn plus a 2500-tick retry. Only empty/RimTalk-default/our-own texts are replaced; user-edited personas are preserved.
+- Build: Release 0 warnings 0 errors; 37 XML valid. Deployed DLL + 4 files with RimWorld closed; hashes match.
+- In-game verification pending: gizmo position next to 튜닝 대상 2; maidnoid pawns speak in-character via RimTalk; bill skill-range test above.
+
 ## 2026-07-20 - MaidnoidAdventures (SS merchant letter fix + stock tuning)
 
 - In-game test: custom ship name worked ("미드나잇 티타임") but the vanilla-style letter remained. Root cause found in Player.log: the arrival came from the Orbital Trade Column mod (nephlite.orbitaltradecolumn), whose own summon code bypasses IncidentWorker_OrbitalTraderArrival, so the incident prefix never ran.
