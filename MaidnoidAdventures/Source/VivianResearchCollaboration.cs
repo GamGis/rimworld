@@ -10,11 +10,6 @@ namespace MaidnoidAdventures
     {
         private const string VivianDefName = "Mech_Steelvivian";
 
-        // Mechanoid Modifications Addon - Skill Level and Work modifications
-        // (Gege.mechanoidmodificationsLevelAndWork)가 정의하는 스탯.
-        // 이 모드가 로드된 경우에만 10권 단위 스킬 보너스를 주입한다.
-        private const string MechSkillStatDefName = "MechAdditionalSkillLevel";
-
         static VivianResearchCompInjector()
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(VivianDefName);
@@ -41,10 +36,12 @@ namespace MaidnoidAdventures
             def.comps.Add(new CompProperties_VivianResearchProgress());
         }
 
-        // 열 권마다 메카노이드 스킬 +1 (최대 +4, 40권). 스탯 모드가 없으면 아무것도 하지 않는다.
+        // 열 권마다 메카노이드 스킬 +1 (최대 +4, 40권).
+        // 스탯은 MechSkillLevelUtility가 결정한다: Gege 모드가 있으면 그쪽 스탯,
+        // 없으면 자체 스탯(MaidnoidAdventures_MechSkillLevelOffset) + 자체 패치.
         private static void InjectSkillBonusStages()
         {
-            StatDef skillStat = DefDatabase<StatDef>.GetNamedSilentFail(MechSkillStatDefName);
+            StatDef skillStat = MechSkillLevelUtility.ActiveStat;
             HediffDef hediff = VivianResearchUtility.CollaborationHediff;
             if (skillStat == null || hediff?.stages == null)
             {

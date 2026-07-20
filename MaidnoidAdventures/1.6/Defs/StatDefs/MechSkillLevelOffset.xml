@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    자체 메카노이드 추가 스킬 레벨 스탯.
+    Gege의 Mechanoid Modifications 모드가 로드된 경우에는 그쪽 스탯
+    (MechAdditionalSkillLevel)을 대신 사용하므로 이 스탯은 쓰이지 않는다.
+    (MechSkillLevelUtility 참고)
+  -->
+  <StatDef ParentName="MechStatBase">
+    <defName>MaidnoidAdventures_MechSkillLevelOffset</defName>
+    <label>추가 스킬 레벨</label>
+    <description>메카노이드의 고정 스킬 레벨에 더해지는 추가 레벨입니다.</description>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <maxValue>10</maxValue>
+    <toStringStyle>Integer</toStringStyle>
+    <displayPriorityInCategory>2020</displayPriorityInCategory>
+    <showIfUndefined>false</showIfUndefined>
+  </StatDef>
+</Defs>

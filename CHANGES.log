@@ -86,6 +86,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Build: Release 0 warnings 0 errors. All 31 XML files valid. Deployed DLL + 7 XML/source files with RimWorld closed; hashes match.
 - In-game verification pending: SS merchant arrival shows correct label/stock; Vivian dossier count continues past 10; skill stat rises at 10/20/30/40 with the Gege mod; milestone messages appear; protocol still unlocks at 10.
 
+## 2026-07-20 - MaidnoidAdventures (standalone mech skill + Vivian third tune slot)
+
+- Per user direction the Gege mod is reference-only, not a dependency. New MechSkillLevelUtility resolves the active stat: Gege's MechAdditionalSkillLevel when that mod is loaded (no double patching), otherwise our own new StatDef MaidnoidAdventures_MechSkillLevelOffset. When standalone, MechSkillPatches transpiles exactly three vanilla read sites relevant to Vivian's work (QualityUtility.GenerateQualityCreatedByPawn, Bill.PawnAllowedToStartAnew, SkillRequirement.PawnSatisfies — each verified by decompile to read RaceProps.mechFixedSkillLevel) replacing the field read with mechFixedSkillLevel + stat value; warns instead of throwing on pattern mismatch.
+- 50-dossier special reward implemented (user picked option 1): Vivian can tune three mechanoids at once. The original CompSteelVivianTuningTracker hardcodes two slots, so Comp_VivianThirdTuneSlot (injected onto Mech_Steelvivian) stores a third slot with its own scribe keys, daily hediff refresh (reflection call to HediffComp_ViviantuneDuration.RefillToFull), gizmo #3 reusing the original mod's translation keys, and inspect line. Harmony: prefix on OnSuccessfulTune (claims/replaces slot 3 only when slots 1-2 are full and the network is complete), postfix on IsRemembered (so re-tune/untune dialogs recognize slot 3), postfix on JobDriver_CastViviantuneTouch.RemoveTargetFromCasterTracker (untune clears slot 3). Everything gated on AccessTools.TypeByName - absent Vivian mod installs nothing.
+- FullyCollaborating message now mentions the three-way tuning (Korean/English Keyed).
+- Build: Release 0 warnings 0 errors. 32 XML valid. Deployed DLL + 7 files with RimWorld closed; hashes match.
+- In-game verification pending: without Gege mod the skill bonus still affects product quality/bill ranges at 10+ dossiers; with Gege mod no Harmony conflicts logged; at 50 dossiers a third tune sticks alongside two existing tunes, survives save/load, refreshes daily, and untune on the third target works.
+
 ## 2026-07-20 - MaidnoidAdventures (MA-002 fleet-wide rewards)
 
 - User decision: reward hediffs are fleet-wide, not representative-linked (fits the orbital-main-body lore and the future maid-corps-wide buff direction). Connection wiring (ST-05 primary link / auxiliary channel) intentionally stays representative-based for bandwidth reasons.

@@ -1,0 +1,542 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MaidnoidAdventures
+{
+    /// <summary>
+    /// 메카노이드 유효 스킬 레벨 지원.
+    /// Gege의 Mechanoid Modifications 모드가 로드되어 있으면 그쪽 스탯
+    /// (MechAdditionalSkillLevel)을 그대로 사용해 이중 패치를 피하고,
+    /// 없으면 자체 스탯 + 자체 트랜스파일러로 같은 효과를 낸다.
+    /// </summary>
+    public static class MechSkillLevelUtility
+    {
+        public const string ForeignStatDefName = "MechAdditionalSkillLevel";
+        public const string OwnStatDefName = "MaidnoidAdventures_MechSkillLevelOffset";
+
+        private static StatDef activeStat;
+        private static bool resolved;
+
+        public static bool UsingForeignStat { get; private set; }
+
+        public static StatDef ActiveStat
+        {
+            get
+            {
+                if (!resolved)
+                {
+                    resolved = true;
+                    StatDef foreign = DefDatabase<StatDef>.GetNamedSilentFail(ForeignStatDefName);
+                    if (foreign != null)
+                    {
+                        activeStat = foreign;
+                        UsingForeignStat = true;
+                    }
+                    else
+                    {
+                        activeStat = DefDatabase<StatDef>.GetNamedSilentFail(OwnStatDefName);
+                    }
+                }
+
+                return activeStat;
+            }
+        }
+
+        // 자체 트랜스파일러가 원본의 RaceProps.mechFixedSkillLevel 읽기를 이 호출로 치환한다.
+        public static int EffectiveLevel(Pawn pawn)
+        {
+            int level = pawn.RaceProps.mechFixedSkillLevel;
+            StatDef stat = ActiveStat;
+            if (stat != null)
+            {
+                level += Mathf.RoundToInt(pawn.GetStatValue(stat));
+            }
+
+            return level;
+        }
+    }
+
+    internal static class MechSkillPatches
+    {
+        private static readonly MethodInfo RacePropsGetter =
+            AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.RaceProps));
+
+        private static readonly FieldInfo MechFixedSkillLevelField =
+            AccessTools.Field(typeof(RaceProperties), nameof(RaceProperties.mechFixedSkillLevel));
+
+        public static void TryInstall(Harmony harmony)
+        {
+            // Gege 모드가 있으면 그쪽 패치가 이미 스탯을 반영하므로 건드리지 않는다.
+            if (DefDatabase<StatDef>.GetNamedSilentFail(MechSkillLevelUtility.ForeignStatDefName) != null)
+            {
+                return;
+            }
+
+            // 비비안의 작업 종류(제작/예술/연구)에 실제로 관여하는 지점만 좁게 패치한다.
+            MethodBase[] targets =
+            {
+                AccessTools.Method(
+                    typeof(QualityUtility),
+                    nameof(QualityUtility.GenerateQualityCreatedByPawn),
+                    new[] { typeof(Pawn), typeof(SkillDef), typeof(bool) }),
+                AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
+                AccessTools.Method(typeof(SkillRequirement), nameof(SkillRequirement.PawnSatisfies)),
+            };
+
+            HarmonyMethod transpiler = new HarmonyMethod(
+                typeof(MechSkillPatches), nameof(ReplaceMechSkillRead));
+            foreach (MethodBase target in targets)
+            {
+                if (target == null)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    harmony.Patch(target, transpiler: transpiler);
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning(
+                        $"[MaidnoidAdventures] Failed to patch mech skill read in {target?.DeclaringType?.Name}.{target?.Name}: {ex.Message}");
+                }
+            }
+        }
+
+        public static IEnumerable<CodeInstruction> ReplaceMechSkillRead(
+            IEnumerable<CodeInstruction> instructions,
+            MethodBase original)
+        {
+            var codes = new List<CodeInstruction>(instructions);
+            var result = new List<CodeInstruction>(codes.Count);
+            int replaced = 0;
+
+            for (int i = 0; i < codes.Count; i++)
+            {
+                if (i + 1 < codes.Count
+                    && codes[i].Calls(RacePropsGetter)
+                    && codes[i + 1].LoadsField(MechFixedSkillLevelField))
+                {
+                    CodeInstruction call = CodeInstruction.Call(
+                        typeof(MechSkillLevelUtility), nameof(MechSkillLevelUtility.EffectiveLevel));
+                    call.labels.AddRange(codes[i].labels);
+                    call.blocks.AddRange(codes[i].blocks);
+                    result.Add(call);
+                    i++;
+                    replaced++;
+                    continue;
+                }
+
+                result.Add(codes[i]);
+            }
+
+            if (replaced == 0)
+            {
+                Log.Warning(
+                    $"[MaidnoidAdventures] Expected a mechFixedSkillLevel read in {original}, found none. Vanilla behavior left intact.");
+            }
+
+            return result;
+        }
+    }
+
+    /// <summary>
+    /// 비비안 연구 협력망 50권 보상: 동시 조율 슬롯 2 → 3 확장.
+    /// 원본 CompSteelVivianTuningTracker는 슬롯 2개가 하드코딩되어 있으므로,
+    /// 3번째 슬롯은 이 comp가 병행 저장하고 원본 로직을 리플렉션+패치로 보완한다.
+    /// 원본 모드가 없으면 아무것도 설치되지 않는다.
+    /// </summary>
+    public class CompProperties_VivianThirdTuneSlot : CompProperties
+    {
+        public CompProperties_VivianThirdTuneSlot()
+        {
+            compClass = typeof(Comp_VivianThirdTuneSlot);
+        }
+    }
+
+    public class Comp_VivianThirdTuneSlot : ThingComp
+    {
+        private const int TicksPerDay = 60000;
+        public const string ViviantuneHediffDefName = "Hediff_Viviantune";
+
+        private int tunedTargetThingId3 = -1;
+        private int nextDailyTick = -1;
+        private int cachedId3 = -1;
+        private string cachedLabel3;
+
+        public int TunedTargetThingId3
+        {
+            get => tunedTargetThingId3;
+            set
+            {
+                tunedTargetThingId3 = value;
+                cachedId3 = -1;
+                cachedLabel3 = null;
+            }
+        }
+
+        public bool RewardUnlocked =>
+            (parent as Pawn)?.TryGetComp<Comp_VivianResearchProgress>()?.FullyCollaborating == true;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref tunedTargetThingId3, "maidnoidTunedTargetThingId3", -1);
+            Scribe_Values.Look(ref nextDailyTick, "maidnoidThirdTuneNextDailyTick", -1);
+        }
+
+        public override void CompTickRare()
+        {
+            base.CompTickRare();
+            int now = Find.TickManager.TicksGame;
+            if (nextDailyTick < 0)
+            {
+                nextDailyTick = now + TicksPerDay;
+                return;
+            }
+
+            if (now < nextDailyTick)
+            {
+                return;
+            }
+
+            nextDailyTick = now + TicksPerDay;
+            if (tunedTargetThingId3 <= 0)
+            {
+                return;
+            }
+
+            Pawn target = FindPlayerPawnByThingId(tunedTargetThingId3);
+            if (target?.health == null)
+            {
+                TunedTargetThingId3 = -1;
+                return;
+            }
+
+            HediffDef tuneDef = DefDatabase<HediffDef>.GetNamedSilentFail(ViviantuneHediffDefName);
+            if (tuneDef == null)
+            {
+                return;
+            }
+
+            Hediff hediff = target.health.hediffSet.GetFirstHediffOfDef(tuneDef);
+            if (hediff == null)
+            {
+                hediff = HediffMaker.MakeHediff(tuneDef, target);
+                hediff.Severity = 0.01f;
+                target.health.AddHediff(hediff);
+            }
+
+            VivianThirdTuneSlotPatches.RefillTuneDuration(hediff);
+        }
+
+        public void RemoveViviantuneFromCurrentTarget(HediffDef tuneDef)
+        {
+            if (tunedTargetThingId3 <= 0)
+            {
+                return;
+            }
+
+            tuneDef = tuneDef ?? DefDatabase<HediffDef>.GetNamedSilentFail(ViviantuneHediffDefName);
+            Pawn target = FindPlayerPawnByThingId(tunedTargetThingId3);
+            Hediff hediff = tuneDef == null
+                ? null
+                : target?.health?.hediffSet?.GetFirstHediffOfDef(tuneDef);
+            if (hediff != null)
+            {
+                target.health.RemoveHediff(hediff);
+            }
+        }
+
+        public static Pawn FindPlayerPawnByThingId(int thingId)
+        {
+            if (thingId <= 0)
+            {
+                return null;
+            }
+
+            List<Map> maps = Find.Maps;
+            if (maps != null)
+            {
+                for (int i = 0; i < maps.Count; i++)
+                {
+                    List<Pawn> pawns = maps[i]?.mapPawns?.AllPawns;
+                    if (pawns == null)
+                    {
+                        continue;
+                    }
+
+                    for (int j = 0; j < pawns.Count; j++)
+                    {
+                        Pawn pawn = pawns[j];
+                        if (pawn != null
+                            && pawn.thingIDNumber == thingId
+                            && pawn.Faction == Faction.OfPlayer)
+                        {
+                            return pawn;
+                        }
+                    }
+                }
+            }
+
+            List<Pawn> worldPawns = Find.WorldPawns?.AllPawnsAlive;
+            if (worldPawns != null)
+            {
+                for (int k = 0; k < worldPawns.Count; k++)
+                {
+                    Pawn pawn = worldPawns[k];
+                    if (pawn != null
+                        && pawn.thingIDNumber == thingId
+                        && pawn.Faction == Faction.OfPlayer)
+                    {
+                        return pawn;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+            {
+                yield return gizmo;
+            }
+
+            if (Find.Selector == null
+                || Find.Selector.NumSelected != 1
+                || (!RewardUnlocked && tunedTargetThingId3 <= 0))
+            {
+                yield break;
+            }
+
+            // 원본 조율 기즈모(1, 2번 슬롯)와 같은 번역 키를 슬롯 번호 3으로 재사용한다.
+            Pawn target = FindPlayerPawnByThingId(tunedTargetThingId3);
+            Command_Action command = new Command_Action();
+            if (target != null)
+            {
+                command.defaultLabel = "Viviantune_TargetGizmo_Label".Translate(3, target.LabelShort);
+                command.defaultDesc = "Viviantune_TargetGizmo_Desc".Translate(3);
+                command.icon = PortraitsCache.Get(
+                    target, new Vector2(128f, 128f), Rot4.South, default, 1f, true, true, true, true, null, null, false, null);
+                command.action = delegate
+                {
+                    if (target.Spawned)
+                    {
+                        CameraJumper.TryJumpAndSelect(target);
+                    }
+                    else
+                    {
+                        Find.Selector.ClearSelection();
+                        Find.Selector.Select(target);
+                        Messages.Message(
+                            "Viviantune_TargetGizmo_NotSpawnedMessage".Translate(target.LabelShort),
+                            MessageTypeDefOf.NeutralEvent,
+                            false);
+                    }
+                };
+            }
+            else
+            {
+                command.defaultLabel = "Viviantune_TargetGizmo_NoneLabel".Translate(3);
+                command.defaultDesc = "Viviantune_TargetGizmo_NoneDesc".Translate(3);
+                command.Disabled = true;
+            }
+
+            yield return command;
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (tunedTargetThingId3 <= 0)
+            {
+                return null;
+            }
+
+            if (cachedId3 != tunedTargetThingId3)
+            {
+                cachedId3 = tunedTargetThingId3;
+                cachedLabel3 = FindPlayerPawnByThingId(tunedTargetThingId3)?.LabelShort;
+            }
+
+            // 원본 CompSteelVivianTuningTracker의 인스펙트 문자열 형식을 따른다.
+            return cachedLabel3.NullOrEmpty() ? null : "Tuned: " + cachedLabel3;
+        }
+    }
+
+    internal static class VivianThirdTuneSlotPatches
+    {
+        private const string TrackerTypeName = "proj.vivian.CompSteelVivianTuningTracker";
+        private const string JobDriverTypeName = "proj.vivian.JobDriver_CastViviantuneTouch";
+        private const string DurationCompTypeName = "proj.vivian.HediffComp_ViviantuneDuration";
+
+        private static FieldInfo tunedTargetThingId1Field;
+        private static FieldInfo tunedTargetThingId2Field;
+        private static Type durationCompType;
+        private static MethodInfo refillMethod;
+
+        public static void TryInstall(Harmony harmony)
+        {
+            Type trackerType = AccessTools.TypeByName(TrackerTypeName);
+            Type jobDriverType = AccessTools.TypeByName(JobDriverTypeName);
+            if (trackerType == null || jobDriverType == null)
+            {
+                return;
+            }
+
+            tunedTargetThingId1Field = AccessTools.Field(trackerType, "tunedTargetThingId1");
+            tunedTargetThingId2Field = AccessTools.Field(trackerType, "tunedTargetThingId2");
+            durationCompType = AccessTools.TypeByName(DurationCompTypeName);
+            refillMethod = durationCompType == null
+                ? null
+                : AccessTools.Method(durationCompType, "RefillToFull");
+
+            MethodInfo onSuccessfulTune = AccessTools.Method(trackerType, "OnSuccessfulTune");
+            MethodInfo isRemembered = AccessTools.Method(trackerType, "IsRemembered");
+            MethodInfo removeFromTracker = AccessTools.Method(jobDriverType, "RemoveTargetFromCasterTracker");
+            if (onSuccessfulTune == null
+                || isRemembered == null
+                || removeFromTracker == null
+                || tunedTargetThingId1Field == null
+                || tunedTargetThingId2Field == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SteelVivian tuning tracker layout changed; third tune slot disabled.");
+                return;
+            }
+
+            harmony.Patch(
+                onSuccessfulTune,
+                prefix: new HarmonyMethod(
+                    typeof(VivianThirdTuneSlotPatches), nameof(OnSuccessfulTunePrefix)));
+            harmony.Patch(
+                isRemembered,
+                postfix: new HarmonyMethod(
+                    typeof(VivianThirdTuneSlotPatches), nameof(IsRememberedPostfix)));
+            harmony.Patch(
+                removeFromTracker,
+                postfix: new HarmonyMethod(
+                    typeof(VivianThirdTuneSlotPatches), nameof(RemoveTargetFromCasterTrackerPostfix)));
+
+            InjectComp();
+        }
+
+        private static void InjectComp()
+        {
+            ThingDef vivianDef = DefDatabase<ThingDef>.GetNamedSilentFail("Mech_Steelvivian");
+            if (vivianDef == null)
+            {
+                return;
+            }
+
+            if (vivianDef.comps == null)
+            {
+                vivianDef.comps = new List<CompProperties>();
+            }
+
+            for (int i = 0; i < vivianDef.comps.Count; i++)
+            {
+                if (vivianDef.comps[i] is CompProperties_VivianThirdTuneSlot)
+                {
+                    return;
+                }
+            }
+
+            vivianDef.comps.Add(new CompProperties_VivianThirdTuneSlot());
+        }
+
+        public static void RefillTuneDuration(Hediff hediff)
+        {
+            if (refillMethod == null || !(hediff is HediffWithComps withComps) || withComps.comps == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < withComps.comps.Count; i++)
+            {
+                HediffComp comp = withComps.comps[i];
+                if (comp != null && comp.GetType() == durationCompType)
+                {
+                    refillMethod.Invoke(comp, null);
+                    return;
+                }
+            }
+        }
+
+        // 원본 슬롯 2개가 모두 찼고 협력망이 완성(50권)된 비비안이면
+        // 새 조율 대상을 3번 슬롯이 대신 맡고 원본의 교체 로직을 건너뛴다.
+        public static bool OnSuccessfulTunePrefix(
+            ThingComp __instance,
+            Pawn newTarget,
+            HediffDef viviantuneDef)
+        {
+            Comp_VivianThirdTuneSlot thirdSlot =
+                (__instance?.parent as Pawn)?.TryGetComp<Comp_VivianThirdTuneSlot>();
+            if (thirdSlot == null || newTarget == null)
+            {
+                return true;
+            }
+
+            int thingId = newTarget.thingIDNumber;
+            if (thingId <= 0)
+            {
+                return true;
+            }
+
+            if (thirdSlot.TunedTargetThingId3 == thingId)
+            {
+                return false;
+            }
+
+            int id1 = (int)tunedTargetThingId1Field.GetValue(__instance);
+            int id2 = (int)tunedTargetThingId2Field.GetValue(__instance);
+            if (id1 <= 0 || id2 <= 0 || !thirdSlot.RewardUnlocked)
+            {
+                return true;
+            }
+
+            // 세 슬롯이 모두 찬 상태의 새 조율은 3번 슬롯을 교체한다 (1, 2번은 유지).
+            thirdSlot.RemoveViviantuneFromCurrentTarget(viviantuneDef);
+            thirdSlot.TunedTargetThingId3 = thingId;
+            return false;
+        }
+
+        // 원본의 기억 검사에 3번 슬롯을 포함시켜 재조율 확인/해제 흐름이 작동하게 한다.
+        public static void IsRememberedPostfix(ThingComp __instance, int thingId, ref bool __result)
+        {
+            if (__result || thingId <= 0)
+            {
+                return;
+            }
+
+            Comp_VivianThirdTuneSlot thirdSlot =
+                (__instance?.parent as Pawn)?.TryGetComp<Comp_VivianThirdTuneSlot>();
+            if (thirdSlot != null && thirdSlot.TunedTargetThingId3 == thingId)
+            {
+                __result = true;
+            }
+        }
+
+        // 조율 해제가 3번 슬롯 대상이었다면 이쪽 기록도 지운다.
+        public static void RemoveTargetFromCasterTrackerPostfix(Verse.AI.JobDriver __instance, Pawn target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            Comp_VivianThirdTuneSlot thirdSlot = __instance?.pawn?.TryGetComp<Comp_VivianThirdTuneSlot>();
+            if (thirdSlot != null && thirdSlot.TunedTargetThingId3 == target.thingIDNumber)
+            {
+                thirdSlot.TunedTargetThingId3 = -1;
+            }
+        }
+    }
+}

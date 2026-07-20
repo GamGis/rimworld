@@ -6,7 +6,7 @@
   <MaidnoidAdventures_VivianResearch_Unavailable>이 메카노이드는 연구 협력 기록을 검토할 수 없음</MaidnoidAdventures_VivianResearch_Unavailable>
   <MaidnoidAdventures_VivianResearch_Inspect>검토한 연구 협력 기록: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
   <MaidnoidAdventures_VivianResearch_Delivered>{0}(이)가 {1}에게 연구 협력 기록을 전달했습니다. 연구 체계가 정교해집니다. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
-  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}의 연구 협력망이 완성되었습니다.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}의 연구 협력망이 완성되었습니다. 이제 동시에 세 기체를 조율할 수 있습니다.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
   <MaidnoidAdventures_VivianResearch_Milestone>{0}의 연산 체계가 한 단계 확장되었습니다. (연구 협력 기록 {1}권)</MaidnoidAdventures_VivianResearch_Milestone>
   <MaidnoidAdventures_VivianResearch_SkillBonusDesc>연구 협력 기록 열 권을 채울 때마다 이 기체의 메카노이드 스킬 레벨이 1씩 증가합니다. (최대 +4)</MaidnoidAdventures_VivianResearch_SkillBonusDesc>
 </LanguageData>

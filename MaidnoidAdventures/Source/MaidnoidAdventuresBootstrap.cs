@@ -13,6 +13,8 @@ namespace MaidnoidAdventures
             var harmony = new Harmony(HarmonyId);
             MarinaChoiceIntegration.TryInstall(harmony);
             MarinaFleetProgressIntegration.TryInstall(harmony);
+            MechSkillPatches.TryInstall(harmony);
+            VivianThirdTuneSlotPatches.TryInstall(harmony);
         }
     }
 }
