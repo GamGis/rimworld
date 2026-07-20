@@ -102,6 +102,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Version-migration safety: previous persona texts are kept in a LegacyPersonaTexts list treated as replaceable, so already-applied v1 texts upgrade to v2 instead of being mistaken for user customs. Future text revisions should move the old strings into that list.
 - Build: Release 0 warnings 0 errors; Language XML valid. Deployment initially pending (game running), completed together with the v3 update below.
 
+## 2026-07-20 - MaidnoidAdventures (sister repair reworked as visible hediff)
+
+- Per user direction the silent TicksPerHeal patch was replaced: new hediff MaidnoidAdventures_StormSisterCare ("새침한 보살핌" / "prim devotion", Marina-blue label) carries MechRepairSpeed x1.5 in its stage, so the vanilla repair formula picks it up with no Harmony patch. Description quote: "정말 손이 많이 간다니까!"
+- Comp_MarinaFleetProgress.CompTick now checks every 60 ticks (Stormmarina only): while her current job driver is JobDriver_RepairMech targeting a Phantomsail the hediff is kept refreshed; otherwise removed. A 180-tick HediffCompProperties_Disappears timer is the cleanup safety net if updates stop (job interrupted, save quirks).
+- Removed: RepairTicksPerHealPostfix and the sisterRepairSpeedFactor config field (speed factor now lives in the hediff XML). The temporary flavor line in 자매 경쟁 강박's description was reverted since the buff is now visible on its own.
+- Build: Release 0 warnings 0 errors; XML valid. Deployed DLL + 5 files with RimWorld closed; hashes match.
+- In-game verification pending: hediff appears (blue) while Marina repairs Phantomsail, disappears when done, and repair is visibly faster; note the caveat that a custom repair job NOT derived from JobDriver_RepairMech would not trigger it.
+
 ## 2026-07-20 - MaidnoidAdventures (pod tooltip fix + sister repair speed)
 
 - In-game verified by user: privateer commission unlocked at 30 kills with the fleet letter; actual pod cooldown correctly 3 days; personas and SS merchant (silver 11427) all working. Remaining cosmetic issue: the ability tooltip still showed the def's base 4.5-day cooldown.

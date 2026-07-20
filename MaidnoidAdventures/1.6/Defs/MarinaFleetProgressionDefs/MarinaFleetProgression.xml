@@ -7,8 +7,6 @@
     <privateerPodCooldownTicks>180000</privateerPodCooldownTicks>
     <stormTuneBonusTicks>40</stormTuneBonusTicks>
     <competitionCheckIntervalTicks>600</competitionCheckIntervalTicks>
-    <!-- 스톰마리나가 팬텀세일을 수리할 때의 수리 속도 배율 -->
-    <sisterRepairSpeedFactor>1.5</sisterRepairSpeedFactor>
     <gravshipQuestDefNames>
       <li>SurveySite</li>
       <li>Gravcore_MechanoidRelay</li>

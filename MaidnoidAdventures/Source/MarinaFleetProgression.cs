@@ -15,7 +15,6 @@ namespace MaidnoidAdventures
         public int privateerPodCooldownTicks = 180000;
         public int stormTuneBonusTicks = 40;
         public int competitionCheckIntervalTicks = 600;
-        public float sisterRepairSpeedFactor = 1.5f;
         public List<string> gravshipQuestDefNames = new List<string>();
 
         public override IEnumerable<string> ConfigErrors()
@@ -48,11 +47,6 @@ namespace MaidnoidAdventures
             if (competitionCheckIntervalTicks <= 0)
             {
                 yield return "competitionCheckIntervalTicks must be greater than zero.";
-            }
-
-            if (sisterRepairSpeedFactor < 1f)
-            {
-                yield return "sisterRepairSpeedFactor must be at least 1.";
             }
         }
     }
@@ -112,6 +106,7 @@ namespace MaidnoidAdventures
         private const string StormRewardHediffDefName = "MaidnoidAdventures_StormRouteCertification";
         private const string PhantomsailRewardHediffDefName = "MaidnoidAdventures_PhantomsailPrivateerCommission";
         private const string CompetitionHediffDefName = "MaidnoidAdventures_StormSisterCompetition";
+        private const string SisterCareHediffDefName = "MaidnoidAdventures_StormSisterCare";
         private const string ComposureHediffDefName = "MaidnoidAdventures_PhantomsailSisterComposure";
         private const string PhantomsailAuxiliaryConnectionHediffDefName =
             "MaidnoidAdventures_PhantomsailAuxiliaryConnection";
@@ -121,6 +116,7 @@ namespace MaidnoidAdventures
         private static HediffDef stormRewardHediff;
         private static HediffDef phantomsailRewardHediff;
         private static HediffDef competitionHediff;
+        private static HediffDef sisterCareHediff;
         private static HediffDef composureHediff;
         private static HediffDef phantomsailAuxiliaryConnectionHediff;
         private static HediffDef primaryConnectionHediff;
@@ -141,6 +137,9 @@ namespace MaidnoidAdventures
 
         public static HediffDef ComposureHediff => composureHediff
             ?? (composureHediff = DefDatabase<HediffDef>.GetNamedSilentFail(ComposureHediffDefName));
+
+        public static HediffDef SisterCareHediff => sisterCareHediff
+            ?? (sisterCareHediff = DefDatabase<HediffDef>.GetNamedSilentFail(SisterCareHediffDefName));
 
         public static HediffDef PhantomsailAuxiliaryConnectionHediff =>
             phantomsailAuxiliaryConnectionHediff
@@ -353,6 +352,41 @@ namespace MaidnoidAdventures
             EnsureHediff(phantomsail, ComposureHediff, active);
         }
 
+        // 새침한 보살핌: 팬텀세일을 수리하는 동안에만 수리 속도 헤디프를 유지한다.
+        // 헤디프의 Disappears 타이머(180틱)가 안전망이라, 갱신이 끊기면 자연 소멸한다.
+        public static void UpdateSisterCareHediff(Pawn storm)
+        {
+            HediffDef careDef = SisterCareHediff;
+            if (careDef == null || storm?.health?.hediffSet == null)
+            {
+                return;
+            }
+
+            bool repairingSister =
+                storm.jobs?.curDriver is JobDriver_RepairMech
+                && storm.CurJob?.GetTarget(TargetIndex.A).Pawn?.def?.defName == PhantomsailDefName;
+
+            Hediff existing = storm.health.hediffSet.GetFirstHediffOfDef(careDef);
+            if (repairingSister)
+            {
+                if (existing == null)
+                {
+                    existing = HediffMaker.MakeHediff(careDef, storm);
+                    storm.health.AddHediff(existing);
+                }
+
+                HediffComp_Disappears disappears = existing.TryGetComp<HediffComp_Disappears>();
+                if (disappears != null)
+                {
+                    disappears.ticksToDisappear = 180;
+                }
+            }
+            else if (existing != null)
+            {
+                storm.health.RemoveHediff(existing);
+            }
+        }
+
         public static void ReconcileCompetitionHediffs()
         {
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
@@ -452,13 +486,25 @@ namespace MaidnoidAdventures
             MarinaFleetProgressUtility.ScheduleFleetConnectionReconcile();
         }
 
+        private const int SisterCareCheckIntervalTicks = 60;
+
         public override void CompTick()
         {
             base.CompTick();
             Pawn pawn = Pawn;
+            if (pawn == null)
+            {
+                return;
+            }
+
+            if (pawn.def?.defName == MarinaFleetProgressUtility.StormDefName
+                && pawn.IsHashIntervalTick(SisterCareCheckIntervalTicks))
+            {
+                MarinaFleetProgressUtility.UpdateSisterCareHediff(pawn);
+            }
+
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
-            if (pawn == null
-                || config == null
+            if (config == null
                 || !pawn.IsHashIntervalTick(config.competitionCheckIntervalTicks))
             {
                 return;

@@ -69,13 +69,6 @@ namespace MaidnoidAdventures
                 postfix: new HarmonyMethod(typeof(MarinaFleetProgressIntegration), nameof(AbilityGetTooltipPostfix)),
                 label: "AbilityDef.GetTooltip");
 
-            MethodInfo repairTicksPerHeal = AccessTools.PropertyGetter(
-                typeof(JobDriver_RepairMech), "TicksPerHeal");
-            TryPatch(
-                harmony,
-                repairTicksPerHeal,
-                postfix: new HarmonyMethod(typeof(MarinaFleetProgressIntegration), nameof(RepairTicksPerHealPostfix)),
-                label: "JobDriver_RepairMech.TicksPerHeal");
         }
 
         private static void TryInstallGravshipLaunchPatch(Harmony harmony)
@@ -203,27 +196,6 @@ namespace MaidnoidAdventures
             }
         }
 
-        // 자매 정비: 스톰마리나가 팬텀세일을 수리할 때 수리 간격을 단축한다.
-        private static void RepairTicksPerHealPostfix(JobDriver_RepairMech __instance, ref int __result)
-        {
-            MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
-            if (config == null || config.sisterRepairSpeedFactor <= 1f)
-            {
-                return;
-            }
-
-            Pawn worker = __instance?.pawn;
-            Pawn target = __instance?.job?.GetTarget(Verse.AI.TargetIndex.A).Pawn;
-            if (worker?.def?.defName != MarinaFleetProgressUtility.StormDefName
-                || target?.def?.defName != MarinaFleetProgressUtility.PhantomsailDefName)
-            {
-                return;
-            }
-
-            __result = Math.Max(
-                1,
-                (int)Math.Round(__result / config.sisterRepairSpeedFactor));
-        }
 
         private static void TryPatch(
             Harmony harmony,
