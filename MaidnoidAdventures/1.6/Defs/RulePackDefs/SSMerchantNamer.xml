@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- SS 상선 전용 함명 생성기. TradeShip 생성자 패치(SSMerchantFlavor)가 사용한다. -->
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerSSMerchant</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[adj] [noun]</li>
+        <li>r_name->[adj] [noun]</li>
+        <li>r_name->[adj] [noun]</li>
+        <li>r_name->비비안의 심부름꾼</li>
+        <li>r_name->ST-00 직할 보급선</li>
+        <li>r_name->실버테크 순회 보급함</li>
+        <li>adj->은빛</li>
+        <li>adj->새하얀</li>
+        <li>adj->정갈한</li>
+        <li>adj->문라이트</li>
+        <li>adj->스타더스트</li>
+        <li>adj->미드나잇</li>
+        <li>noun->에이프런</li>
+        <li>noun->티세트</li>
+        <li>noun->프릴</li>
+        <li>noun->왈츠</li>
+        <li>noun->세레나데</li>
+        <li>noun->티타임</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

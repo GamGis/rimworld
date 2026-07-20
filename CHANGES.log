@@ -86,6 +86,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Build: Release 0 warnings 0 errors. All 31 XML files valid. Deployed DLL + 7 XML/source files with RimWorld closed; hashes match.
 - In-game verification pending: SS merchant arrival shows correct label/stock; Vivian dossier count continues past 10; skill stat rises at 10/20/30/40 with the Gege mod; milestone messages appear; protocol still unlocks at 10.
 
+## 2026-07-20 - MaidnoidAdventures (SS merchant flavor)
+
+- In-game test showed the SS merchant arriving with a random vanilla ship name and the generic no-faction letter; user asked for SteelVivian/maidnoid flavor.
+- New RulePackDef MaidnoidAdventures_NamerSSMerchant (maid-themed Korean ship names, e.g. 은빛 에이프런/문라이트 세레나데 plus fixed names like 비비안의 심부름꾼). SSMerchantFlavor postfixes the TradeShip(TraderKindDef, Faction) constructor to rename only our trader's ships, covering every creation path.
+- Custom arrival letter: prefix on IncidentWorker_OrbitalTraderArrival.TryExecuteWorker — when the weighted pick lands on our trader it sends the SilverTech-flavored Keyed letter (MaidnoidAdventures_SSMerchantArrival, Korean/English) and reproduces the vanilla ship-spawn flow; any other trader pick is handed back to the original method untouched (vanilla CanSpawn reused via reflection).
+- Build: Release 0 warnings 0 errors; 35 XML valid. Deployed DLL + 5 files; hashes match.
+- In-game verification pending: next SS merchant arrival shows a maid-themed ship name and the SilverTech letter; other orbital traders keep vanilla letters.
+
 ## 2026-07-20 - MaidnoidAdventures (standalone mech skill + Vivian third tune slot)
 
 - Per user direction the Gege mod is reference-only, not a dependency. New MechSkillLevelUtility resolves the active stat: Gege's MechAdditionalSkillLevel when that mod is loaded (no double patching), otherwise our own new StatDef MaidnoidAdventures_MechSkillLevelOffset. When standalone, MechSkillPatches transpiles exactly three vanilla read sites relevant to Vivian's work (QualityUtility.GenerateQualityCreatedByPawn, Bill.PawnAllowedToStartAnew, SkillRequirement.PawnSatisfies — each verified by decompile to read RaceProps.mechFixedSkillLevel) replacing the field read with mechFixedSkillLevel + stat value; warns instead of throwing on pattern mismatch.

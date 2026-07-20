@@ -15,6 +15,7 @@ namespace MaidnoidAdventures
             MarinaFleetProgressIntegration.TryInstall(harmony);
             MechSkillPatches.TryInstall(harmony);
             VivianThirdTuneSlotPatches.TryInstall(harmony);
+            SSMerchantFlavor.TryInstall(harmony);
         }
     }
 }
