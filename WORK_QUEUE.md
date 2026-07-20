@@ -107,11 +107,13 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 - [ ] `Patch_EmbryoGizmo.cs`의 영어 하드코딩 2곳 → Keyed 이전 (한/영).
 - DLL은 소스와 일치 확인됨.
 
-### REL-CC: CozyCompanions — 짧은 수정 후 승인
+### REL-CC: CozyCompanions — 수정 완료, 인게임 확인 후 승인 (2026-07-21)
 
-- [ ] 영어 Keyed 11개 추가 (목록은 REL-001 항목 4).
-- [ ] 전역 `PawnGenerator.GeneratePawn` Prefix 제거 또는 PawnKind 선택 지점으로 축소 (`__result` 미지정 false 반환 → null 위험, 확정됨).
-- [ ] About에 신규 마스코트 3명(방부, 피비, 논노) 반영.
+- [x] 영어 Keyed: 코덱스가 찾은 11개 + 추가 발견분(카루·크레페·버터·꾸까의 이름 키 4개와 도착 메시지 4개 — 변수 경유 호출이라 grep에 안 걸렸던 누락) + 윾돌이 메시지 `\n\B` 오타 수정.
+- [x] 전역 `PawnGenerator.GeneratePawn` Prefix 제거 (근거: 마스코트는 어떤 바이옴 야생 목록에도 없고, 무리 이주·농장 동물·트레이더 짐꾼 경로는 개별 패치가 이미 차단 — 소스 확인). `MascotSpawnGuard` 플래그와 인시던트 쪽 설정부도 함께 정리.
+- [x] About 갱신: 마스코트 14명 전체 명단(신규 방부·페비츄삐·노노 포함) + 전투 변신·도주 특징 추가.
+- 빌드 Release 0/0, XML 유효, DLL·Keyed·About 배포 및 해시 확인 완료.
+- [ ] 인게임 확인: 영어 설정/기즈모 표기, 마스코트 도착 이벤트 정상 작동(차단 제거 후에도 야생 스폰 없음).
 
 ### REL-ML: MechLovers — 보류
 

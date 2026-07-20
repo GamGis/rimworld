@@ -9,6 +9,10 @@
   <Cozy_Name_Irem>Irem</Cozy_Name_Irem>
   <Cozy_Name_Yuridori>Yuridori</Cozy_Name_Yuridori>
   <Cozy_Name_Beumdori>Beumdori</Cozy_Name_Beumdori>
+  <Cozy_Name_Karyl>Karyl</Cozy_Name_Karyl>
+  <Cozy_Name_Crepe>Crepe</Cozy_Name_Crepe>
+  <Cozy_Name_Butter>Butter</Cozy_Name_Butter>
+  <Cozy_Name_Ggugga>Ggugga</Cozy_Name_Ggugga>
   <Cozy_Name_Bangboo>Bangboo</Cozy_Name_Bangboo>
   <Cozy_Name_Phoebechubby>Phoebechubby</Cozy_Name_Phoebechubby>
   <Cozy_Name_Nonno>Nonno</Cozy_Name_Nonno>
@@ -30,7 +34,7 @@
   <Cozy_Arrival_Msg_Irem>A strange yet adorable little cat, Irem, has appeared.\n\nNya-ah-ah-ack!</Cozy_Arrival_Msg_Irem>
 
   <Cozy_Arrival_Label_Yuridori>Yuridori has appeared!</Cozy_Arrival_Label_Yuridori>
-  <Cozy_Arrival_Msg_Yuridori>Yuridori has appeared, looking for Ppubung.\n\Beu!</Cozy_Arrival_Msg_Yuridori>
+  <Cozy_Arrival_Msg_Yuridori>Yuridori has appeared, looking for Ppubung.\n\nBeu!</Cozy_Arrival_Msg_Yuridori>
 
   <Cozy_Arrival_Label_Beumdori>Beumdori has appeared!</Cozy_Arrival_Label_Beumdori>
   <Cozy_Arrival_Msg_Beumdori>Beumdori has appeared, looking for Dunbung.\n\nBeum!</Cozy_Arrival_Msg_Beumdori>
@@ -65,9 +69,30 @@
   <CC_RedPill_CooldownReset>{0}'s battle-form cooldown has been reset!</CC_RedPill_CooldownReset>
   <CC_RedPill_AlreadyAwakened>{0} is already awakened.</CC_RedPill_AlreadyAwakened>
   <Cozy_Arrival_Label_Karyl>Karyl has appeared!</Cozy_Arrival_Label_Karyl>
+  <Cozy_Arrival_Msg_Karyl>The mysterious sorcerer cat Karyl has appeared near the colony. She insists she would never, ever betray anyone.</Cozy_Arrival_Msg_Karyl>
   <Cozy_Arrival_Label_Crepe>Crepe has appeared!</Cozy_Arrival_Label_Crepe>
+  <Cozy_Arrival_Msg_Crepe>The tidy maid Crepe has appeared near the colony, cleaning tools in hand!</Cozy_Arrival_Msg_Crepe>
   <Cozy_Arrival_Label_Butter>Butter has appeared!</Cozy_Arrival_Label_Butter>
+  <Cozy_Arrival_Msg_Butter>Butter, a lively golden retriever with a yellow ribbon, has appeared near the colony. She's holding a slingshot — a toy? Or a weapon?</Cozy_Arrival_Msg_Butter>
   <Cozy_Arrival_Label_Ggugga>Ggugga has appeared!</Cozy_Arrival_Label_Ggugga>
+  <Cozy_Arrival_Msg_Ggugga>A shy Ggugga in a penguin suit has appeared near the colony, already looking like it wants to snuggle up.</Cozy_Arrival_Msg_Ggugga>
+
+  <!-- ===== Multi-mascot aura ===== -->
+  <Cozy_AuraLabelMulti>friends gathered</Cozy_AuraLabelMulti>
+  <Cozy_AuraDescMulti>. So many friends have gathered!</Cozy_AuraDescMulti>
+
+  <!-- ===== Settings UI ===== -->
+  <Cozy_Settings_MascotToggle_Header>Mascot spawn settings</Cozy_Settings_MascotToggle_Header>
+  <Cozy_Settings_MoodStages_Header>Mood per stage</Cozy_Settings_MoodStages_Header>
+  <Cozy_Settings_MoodStage>{0} mascots: +{1}</Cozy_Settings_MoodStage>
+  <Cozy_Settings_Incident_Header>Arrival event chance</Cozy_Settings_Incident_Header>
+  <Cozy_Settings_IncidentChance>Arrival chance: {0} (default 0.5; higher = more frequent)</Cozy_Settings_IncidentChance>
+  <Cozy_Settings_MinRefireDays>Minimum days between arrivals: {0} (default 5)</Cozy_Settings_MinRefireDays>
+  <Cozy_Settings_Reset>Reset to defaults</Cozy_Settings_Reset>
+
+  <!-- ===== Gizmo: appearance ===== -->
+  <Cozy_Gizmo_Appearance>Appearance: {0}</Cozy_Gizmo_Appearance>
+  <Cozy_Gizmo_Appearance_Desc>Click to choose an appearance.</Cozy_Gizmo_Appearance_Desc>
   <CC_CombatStance>Combat Stance</CC_CombatStance>
   <CC_CombatStance_Desc>Enter combat stance. While in stance, you can draft this companion to command ranged and melee attacks.</CC_CombatStance_Desc>
   <CC_Regen_ScarHealed>{0}'s scar ({1}) has healed through mysterious regeneration.</CC_Regen_ScarHealed>

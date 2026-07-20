@@ -194,3 +194,11 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Fixed now: MA workspace<->Mods drift resolved. Deployed-side text refinements (Sortie/Buster/Azurtrail persona polish, MarinaChoice speaker-prefix removal) adopted into the workspace as canonical; the replaced persona variants were appended to LegacyPersonaTexts so applied personas upgrade; MA rebuilt (0 warnings 0 errors) and 1.6/About mirrored workspace->Mods with 0 hash mismatches (also restores 2 Korean DefInjected SortieCore files missing from the deployed copy and normalizes line endings).
 - Queued: RELEASE section added to WORK_QUEUE with per-mod checklists (MB about+keyed, CC keys+pawngen+about, ML ship-ending dedup+keys+tests+about, GG release-DLL+tests, common build script, MM fishing dedup next release).
 - In-game verification pending: GravshipGarden still loads cleanly WITH Royalty (patch behavior unchanged); MA personas/dialogue unchanged in game after mirror.
+
+## 2026-07-21 - CozyCompanions (REL-CC release prep)
+
+- English Keyed completed: the 11 keys from Codex's review PLUS additionally discovered gaps the grep missed because they are called through registry fields, not string literals - Cozy_Name_{Karyl,Crepe,Butter,Ggugga} and Cozy_Arrival_Msg_{Karyl,Crepe,Butter,Ggugga}; also fixed a "\n\B" escape typo in the Yuridori arrival message.
+- Removed the global PawnGenerator.GeneratePawn blocking prefix and the MascotSpawnGuard flag (REL-001 item 3: returned false without __result -> callers could receive null). Safe because mascots are in no biome wild list (verified: no wildBiomes in Races_Animal_Cozy.xml) and herd migration / farm-animals-wander-in / trader group paths are each blocked by dedicated patches. IncidentWorker_MascotArrival's flag set/reset removed accordingly; a comment at the old site documents the removal rationale.
+- About.xml description updated from the 4-mascot era to the full 14-mascot roster (including new Bangboo/Phoebechubby/Nonno) plus battle-transformation and flee-return feature lines.
+- Build: Release 0 warnings 0 errors; all CC XML valid. Deployed DLL + English Keyed + About with RimWorld closed; hashes match; workspace 1.6/Assemblies copy synced.
+- In-game verification pending: English settings/gizmo strings resolve; mascot arrival incident still spawns; no wild mascot spawns after prefix removal.

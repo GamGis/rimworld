@@ -55,4 +55,6 @@
   <MechBaby_EmbryoImplantFailed>Embryo implantation into {0} failed.</MechBaby_EmbryoImplantFailed>
   <MechBaby_InvalidEmbryo>This embryo is missing biological parent data.</MechBaby_InvalidEmbryo>
   <MechBaby_EmbryoImplantViaMenu>Use the mech's right-click menu to implant an embryo.</MechBaby_EmbryoImplantViaMenu>
+  <MechBaby_UseEmbryoTransferProcedure>Use MechBaby's embryo-transfer procedure for this mechanoid.</MechBaby_UseEmbryoTransferProcedure>
+  <MechBaby_CannotReceiveHumanEmbryo>This pawn cannot receive a human embryo.</MechBaby_CannotReceiveHumanEmbryo>
 </LanguageData>

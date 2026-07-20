@@ -18,7 +18,7 @@ namespace MechBaby
             if (pawn?.RaceProps?.IsMechanoid != true)
                 return true;
 
-            __result = new AcceptanceReport("Use MechBaby's embryo-transfer procedure.");
+            __result = new AcceptanceReport("MechBaby_UseEmbryoTransferProcedure".Translate());
             return false;
         }
 
@@ -30,7 +30,7 @@ namespace MechBaby
             if (!(__exception is NullReferenceException))
                 return __exception;
 
-            __result = new AcceptanceReport("This pawn cannot receive a human embryo.");
+            __result = new AcceptanceReport("MechBaby_CannotReceiveHumanEmbryo".Translate());
             return null;
         }
     }

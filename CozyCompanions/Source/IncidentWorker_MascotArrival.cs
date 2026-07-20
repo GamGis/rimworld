@@ -49,21 +49,12 @@ namespace CozyCompanions
                 }
             }
 
-            Pawn mascot;
-            try
-            {
-                MascotSpawnGuard.AllowMascotSpawn = true;
-                mascot = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
-                    kind: kindDef,
-                    faction: null,
-                    context: PawnGenerationContext.NonPlayer,
-                    forceGenerateNewPawn: true
-                ));
-            }
-            finally
-            {
-                MascotSpawnGuard.AllowMascotSpawn = false;
-            }
+            Pawn mascot = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                kind: kindDef,
+                faction: null,
+                context: PawnGenerationContext.NonPlayer,
+                forceGenerateNewPawn: true
+            ));
 
             if (mascot == null) return false;
 

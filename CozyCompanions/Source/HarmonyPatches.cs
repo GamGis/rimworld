@@ -196,41 +196,10 @@ namespace CozyCompanions
         }
     }
 
-    /// <summary>
-    /// 범용 안전망: Pawn 생성 시 마스코트가 야생/퀘스트 맥락으로
-    /// 생성되면 차단. NonPlayer 컨텍스트 + faction null + 마스코트 = 차단.
-    /// 단, 우리 IncidentWorker_MascotArrival에서 생성하는 건 허용해야 하므로
-    /// 플래그를 사용.
-    /// </summary>
-    public static class MascotSpawnGuard
-    {
-        [ThreadStatic]
-        public static bool AllowMascotSpawn;
-    }
-
-    [HarmonyPatch(typeof(PawnGenerator), nameof(PawnGenerator.GeneratePawn), new[] { typeof(PawnGenerationRequest) })]
-    public static class Patch_PawnGenerator_BlockWildMascots
-    {
-        public static bool Prefix(PawnGenerationRequest request)
-        {
-            // 우리 Incident에서 호출할 때는 허용
-            if (MascotSpawnGuard.AllowMascotSpawn) return true;
-
-            // 개발자 모드에서는 스폰 허용 (dev 도구 사용)
-            if (Prefs.DevMode) return true;
-
-            // 마스코트가 아니면 통과
-            if (request.KindDef == null || !CozyMascotRegistry.IsMascot(request.KindDef))
-                return true;
-
-            // 플레이어 팩션 소속이면 통과 (구매/길들이기 등)
-            if (request.Faction != null && request.Faction.IsPlayer)
-                return true;
-
-            // 그 외 (퀘스트, 야생, 이벤트 등) → 차단
-            Log.Message($"[CozyCompanions] Blocked mascot '{request.KindDef.defName}' spawn in non-player context");
-            return false;
-        }
-    }
+    // 참고(2026-07-21): 과거 이 자리에 있던 PawnGenerator.GeneratePawn 전역 차단
+    // Prefix는 제거됐다. __result를 지정하지 않고 false를 반환해 호출자가 null을
+    // 받을 수 있었기 때문이다(코덱스 리뷰 REL-001 항목 3). 마스코트는 어떤 바이옴
+    // 야생 목록에도 없고, 무리 이주·농장 동물·트레이더 짐꾼 경로는 위의 개별
+    // 패치가 안전하게 막고 있으므로 전역 차단 없이도 자연 스폰은 발생하지 않는다.
 
 }

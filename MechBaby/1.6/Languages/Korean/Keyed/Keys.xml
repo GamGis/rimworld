@@ -55,4 +55,6 @@
   <MechBaby_EmbryoImplantFailed>{0}에 대한 배아 이식에 실패했습니다.</MechBaby_EmbryoImplantFailed>
   <MechBaby_InvalidEmbryo>이 배아에는 생물학적 부모 정보가 없습니다.</MechBaby_InvalidEmbryo>
   <MechBaby_EmbryoImplantViaMenu>배아 이식은 메카 우클릭 메뉴에서 진행하세요.</MechBaby_EmbryoImplantViaMenu>
+  <MechBaby_UseEmbryoTransferProcedure>이 메카노이드에는 전용 배아 이식 절차를 사용하세요.</MechBaby_UseEmbryoTransferProcedure>
+  <MechBaby_CannotReceiveHumanEmbryo>이 대상에게는 인간 배아를 이식할 수 없습니다.</MechBaby_CannotReceiveHumanEmbryo>
 </LanguageData>
