@@ -185,3 +185,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Removed the stray `Source/` (C#) folder from deployed `Mods/MapwidePsychicArtifacts/` after verifying the workspace copy contained every file. No other deployed mod of ours had a Source subfolder.
 - Result: 408 files added to git (205 XML, 187 textures, 8 DLL, 1 sound); all mod XML/About/Textures now version-controlled and backed up. No gameplay code changed. RimWorld not touched beyond deleting that one editor-only Source folder.
 - AGENTS.md "Source Of Truth" section updated to document the layout rule.
+
+## 2026-07-21 - Codex pre-release review processed (verdicts in CROSS_REVIEW REL-001)
+
+- Verified Codex's seven findings against source; all checked items confirmed (details in CROSS_REVIEW.md REL-001).
+- Fixed now: GravshipGarden GG_AnimaSeedPlanting.xml wrapped in an outer Royalty-existence conditional (three inner ops as a PatchOperationSequence) so loading without Royalty no longer errors; XML validated and deployed.
+- Fixed now: .claude/ added to .gitignore; MoreRaces SpeciesDiversity.png/.dds copied into the workspace (workspace now complete origin).
+- Fixed now: MA workspace<->Mods drift resolved. Deployed-side text refinements (Sortie/Buster/Azurtrail persona polish, MarinaChoice speaker-prefix removal) adopted into the workspace as canonical; the replaced persona variants were appended to LegacyPersonaTexts so applied personas upgrade; MA rebuilt (0 warnings 0 errors) and 1.6/About mirrored workspace->Mods with 0 hash mismatches (also restores 2 Korean DefInjected SortieCore files missing from the deployed copy and normalizes line endings).
+- Queued: RELEASE section added to WORK_QUEUE with per-mod checklists (MB about+keyed, CC keys+pawngen+about, ML ship-ending dedup+keys+tests+about, GG release-DLL+tests, common build script, MM fishing dedup next release).
+- In-game verification pending: GravshipGarden still loads cleanly WITH Royalty (patch behavior unchanged); MA personas/dialogue unchanged in game after mirror.

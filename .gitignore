@@ -8,3 +8,6 @@
 # OS junk
 Thumbs.db
 desktop.ini
+
+# Claude Code local settings
+.claude/

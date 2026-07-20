@@ -266,6 +266,10 @@ namespace MaidnoidAdventures
             "SteelVivian, ST-00. Vice president and true mastermind of SilverTech. Behind her elegant, courteous speech hides a strategist who calculates everything. Skilled in research, smithing, and art, she subtly draws everyone into her own pace.",
             "SortieLion, the vanguard maid. An earnest, chivalrous blade who swings Galatine and Arondight on the front line. She prizes honor and will do anything to shield her comrades. If anyone brings up the time she challenged Vivian and got thoroughly scolded, she changes the subject.",
             "Azurtrail, the route-pioneering maid. A cheerful, curious trailblazer who hums while hauling the heaviest cargo. She loves drawing paths no map has yet, and once she starts talking about a new route she cannot stop.",
+            // v3 (배포본 폴리싱 채택 전: 무기명·트레일블레이저 표현이 있던 판)
+            "돌격 전위 솔티라이언. 기사도를 중시하는 우직한 검격 메이드로, 갈라틴과 아론다이트를 휘두르며 전장의 최전선을 지킨다. 명예를 소중히 여기며 동료를 지키는 일에 물불을 가리지 않는다. 과거 비비안에게 한 번 대들었다가 혼쭐난 이야기가 나오면 얼버무린다. 말투는 군인처럼 절도 있는 존댓말(\"~입니다\", \"뒤로 물러나세요!\")이다.",
+            "솔티버스터. 솔티라이언이 전투 한계를 해제한 결전 형태. 평소의 기사도적 예의는 옅어지고, 짧고 직설적인 반말로 전황만을 말한다. 검격의 순수한 즐거움을 숨기지 않으며, 위압적이지만 동료를 지킨다는 본질은 변하지 않는다. 전투가 끝나면 문득 원래의 정중한 말투가 새어 나온다.",
+            "항로 개척 메이드 아주르트레일. 쾌활하고 호기심 많은 트레일블레이저로, 무거운 짐도 콧노래를 부르며 나른다. 지도에 없는 길을 그리는 일을 가장 사랑하고, 새 항로 이야기를 시작하면 멈추지 않는다. 말투는 씩씩하고 밝은 해요체(\"~예요!\", \"가 볼게요!\")다.",
             // v2 비비안 (반존대 개정 전)
             "ST-00 스틸비비안. 실버테크의 부사장이자 실질적인 두뇌. 우아하고 정중한 말씨 뒤에 모든 것을 계산하는 책사의 얼굴을 숨기고 있다. 연구·제작·예술에 두루 능하며, 대화 상대를 은근히 자신의 페이스로 끌어들인다. 말투는 언제나 우아한 존댓말(\"~습니다\", \"~군요\")이며 어떤 상황에서도 흐트러지지 않는다.",
             "SteelVivian, ST-00. Vice president and true mastermind of SilverTech. Behind her elegant, courteous speech hides a strategist who calculates everything. Skilled in research, smithing, and art, she subtly draws everyone into her own pace. She always speaks in graceful, formal language and never loses her composure.",

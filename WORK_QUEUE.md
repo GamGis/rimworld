@@ -97,6 +97,40 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 4. 둘이 같은 맵에 있으면 팬텀세일에게 `자매 간의 협동`(구 `느긋한 자신감`, +5% 작업 속도)이 생기고, 마리나가 죽거나 맵을 떠나면 사라진다.
 5. (신규) `자매 간의 협동` 라벨: '자'가 팬텀세일 빨강, '매'가 마리나 파랑으로 표시 (경쟁 강박과 반전 깔맞춤).
 
+## RELEASE - 창작마당 업데이트 준비 (코덱스 리뷰 2026-07-21, 판정은 `CROSS_REVIEW.md` REL-001)
+
+권장 순서: **MB → CC → (별도 테스트 라운드) ML·GG**. MM·PA는 이번 업데이트 없음.
+
+### REL-MB: MechBaby — 거의 승인
+
+- [ ] About에 난자·배아 획득 경로 설명 추가.
+- [ ] `Patch_EmbryoGizmo.cs`의 영어 하드코딩 2곳 → Keyed 이전 (한/영).
+- DLL은 소스와 일치 확인됨.
+
+### REL-CC: CozyCompanions — 짧은 수정 후 승인
+
+- [ ] 영어 Keyed 11개 추가 (목록은 REL-001 항목 4).
+- [ ] 전역 `PawnGenerator.GeneratePawn` Prefix 제거 또는 PawnKind 선택 지점으로 축소 (`__result` 미지정 false 반환 → null 위험, 확정됨).
+- [ ] About에 신규 마스코트 3명(방부, 피비, 논노) 반영.
+
+### REL-ML: MechLovers — 보류
+
+- [ ] 우주선 엔딩 이중 구현 정리: `Patch_ShipEnding.cs`(반경 10칸 자동 탈출) 제거, 명시적 탑승(`Patch_MechLoverEndings.cs`)을 정본으로.
+- [ ] `MechLovers_Setting_MechSocial`(+`_Tip`) Keyed 한/영 추가.
+- [ ] 관·셔틀 엔딩과 유대/기념일 인게임 테스트.
+- [ ] About의 "지원 예정" 문구를 구현 현황에 맞게 갱신.
+
+### REL-GG: GravshipGarden — 보류
+
+- [x] Royalty 미설치 가드 (2026-07-21 수정·배포 완료 — 바깥 Conditional로 3개 작업 래핑).
+- [ ] Release 구성으로 재빌드·재배포 (현 배포 DLL은 Debug 추정).
+- [ ] 특수나무 이식·씨앗·구세이브 인게임 테스트.
+
+### REL-공통
+
+- [ ] 공통 빌드 스크립트: Release 빌드 → 1.6/Assemblies 반영 → 해시 확인 → Mods 배포 고정 (GG·MM·PA의 Debug DLL 정리 겸용).
+- [ ] (다음 MM 릴리즈) 낚시 중복 패치 정리: `FishingPatches.cs` vs `Patch_FishingPhantomSail.cs` 한쪽만 유지.
+
 ## DESIGN
 
 ### MA-002: 메이드노이드 보상 범위

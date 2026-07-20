@@ -153,6 +153,24 @@ Use this file for proposals that need a second agent's technical review before t
 
 ---
 
+## REL-001 - Codex pre-release review (2026-07-21) - claim-by-claim verdicts
+
+**Status:** Reviewing (verified by Claude against source; per-item disposition below)
+
+Codex reviewed all six released mods for workshop update readiness. Claude independently re-verified each claim:
+
+1. **GG Royalty guard** - `Confirmed` and **Implemented** same day. `GG_AnimaSeedPlanting.xml`'s three conditionals had nomatch->Add ops targeting `Plant_TreeAnima/plant`, which does not exist without Royalty -> patch error. All three ops are now wrapped in an outer PatchOperationConditional on the tree's existence (PatchOperationSequence in match, nothing in nomatch). XML valid, deployed.
+2. **ML dual ship-ending implementations** - `Confirmed`. `Patch_ShipEnding.cs` auto-sends mech lovers within 10 cells of the ship at CountdownEnded; `Patch_MechLoverEndings.cs` provides explicit casket/shuttle boarding. Coexistence means an unboarded nearby lover still auto-departs. Disposition: during ML release prep, delete the old auto-send patch and keep explicit boarding (matches the existing WORK_QUEUE ML-001 plan to merge after boarding tests).
+3. **CC global PawnGenerator block** - `Confirmed`. `Patch_PawnGenerator_BlockWildMascots.Prefix` returns false without setting `__result` -> callers receive null Pawn (NRE risk in other mods/events). Disposition: fix during CC release prep - remove the global prefix (wander-in + incident-candidate blocks already exist) or narrow to kind-selection sites; if kept, set `__result` safely is NOT possible (must return a pawn), so removal/narrowing is the fix.
+4. **Missing translations** - `Confirmed`. CC: exactly 11 Cozy_* keys used in C# have no English Keyed entry. ML: `MechLovers_Setting_MechSocial`(+`_Tip`) exist only in code, missing in BOTH languages. Disposition: add during respective release prep.
+5. **Workspace sync gaps** - `Confirmed` and **Resolved** same day: `.claude/` added to .gitignore; MoreRaces SpeciesDiversity PNG/DDS copied into the workspace; MA workspace<->Mods drift resolved - the two deployed-side text refinements (persona wording polish, MarinaChoice speaker prefix removal) were adopted INTO the workspace as canonical, replaced persona variants added to LegacyPersonaTexts, then MA content mirrored workspace->Mods (0 hash mismatches; also restores 2 Korean DefInjected files missing from the deployed copy).
+6. **Debug-config deployed DLLs (GG/MM/PA) + per-mod output paths** - `Plausible` (Codex decompile; not re-verified). Disposition: queued - standard build+deploy script.
+7. **MM duplicate fishing patches** - `Plausible` (both files exist; depth not re-verified). Disposition: queued for next MechanoidMilk release.
+
+**Decision:** Items 1 and 5 closed. Items 2-4 folded into the release-prep checklists in WORK_QUEUE (REL section). Items 6-7 queued.
+
+---
+
 ## Template - Copy Below For A New Proposal
 
 ## ID - Short title

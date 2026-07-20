@@ -25,10 +25,20 @@
          RimWorld 에는 PatchOperationAddOrReplace 가 없다.
          필드가 이미 있으면 Replace, 없으면 Add 해야 하므로
          PatchOperationConditional 로 각각 분기한다.
+
+       [Royalty 가드]
+         Plant_TreeAnima 는 Royalty DLC 정의다. Royalty 가 없으면 내부의
+         nomatch(Add) 가 존재하지 않는 노드를 대상으로 실행되어 패치 오류가
+         나므로, 나무 자체의 존재를 확인하는 바깥 조건으로 전체를 감싼다.
        ===================================================================== -->
 
-  <!-- ① 심는 시간 (sowWork) -->
   <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+
+  <!-- ① 심는 시간 (sowWork) -->
+  <li Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/sowWork</xpath>
     <match Class="PatchOperationReplace">
       <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/sowWork</xpath>
@@ -42,10 +52,10 @@
         <sowWork>1200</sowWork>
       </value>
     </nomatch>
-  </Operation>
+  </li>
 
   <!-- ② 최소 비옥도 (모래 0.1 / 자갈 0.6 차단, 흙 0.7~ 만 허용) -->
-  <Operation Class="PatchOperationConditional">
+  <li Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/fertilityMin</xpath>
     <match Class="PatchOperationReplace">
       <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/fertilityMin</xpath>
@@ -59,11 +69,11 @@
         <fertilityMin>0.7</fertilityMin>
       </value>
     </nomatch>
-  </Operation>
+  </li>
 
 
   <!-- ③ 모래/진흙류 명시적 금지 (이중 안전장치) -->
-  <Operation Class="PatchOperationConditional">
+  <li Class="PatchOperationConditional">
     <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/terrainBlacklist</xpath>
     <match Class="PatchOperationReplace">
       <xpath>/Defs/ThingDef[defName="Plant_TreeAnima"]/plant/terrainBlacklist</xpath>
@@ -89,6 +99,10 @@
         </terrainBlacklist>
       </value>
     </nomatch>
+  </li>
+
+      </operations>
+    </match>
   </Operation>
 
 </Patch>
