@@ -10,8 +10,10 @@ namespace MaidnoidAdventures
 {
     /// <summary>
     /// SS 상선 연출: 전용 함명 룰팩과 실버테크풍 도착 레터.
-    /// 함명은 TradeShip 생성자 postfix로 바꿔 어떤 생성 경로든 적용되고,
-    /// 도착 레터는 궤도 상선 인시던트 prefix가 SS 상선일 때만 대체한다.
+    /// 함명은 TradeShip 생성자 postfix로 어떤 생성 경로든 적용된다.
+    /// 레터는 모든 상선 도착 경로(바닐라 인시던트, 궤도 무역 기둥 등 서드파티 호출)가
+    /// 반드시 거치는 PassingShipManager.AddShip postfix에서, 방금 전송된
+    /// 바닐라 형식 레터를 걷어내고 전용 레터로 교체한다.
     /// </summary>
     internal static class SSMerchantFlavor
     {
@@ -31,9 +33,9 @@ namespace MaidnoidAdventures
         {
             ConstructorInfo shipCtor = AccessTools.Constructor(
                 typeof(TradeShip), new[] { typeof(TraderKindDef), typeof(Faction) });
-            MethodInfo tryExecute = AccessTools.Method(
-                typeof(IncidentWorker_OrbitalTraderArrival), "TryExecuteWorker");
-            if (shipCtor == null || tryExecute == null)
+            MethodInfo addShip = AccessTools.Method(
+                typeof(PassingShipManager), nameof(PassingShipManager.AddShip));
+            if (shipCtor == null || addShip == null)
             {
                 Log.Warning("[MaidnoidAdventures] Orbital trader hooks not found; SS merchant flavor disabled.");
                 return;
@@ -43,8 +45,8 @@ namespace MaidnoidAdventures
                 shipCtor,
                 postfix: new HarmonyMethod(typeof(SSMerchantFlavor), nameof(TradeShipCtorPostfix)));
             harmony.Patch(
-                tryExecute,
-                prefix: new HarmonyMethod(typeof(SSMerchantFlavor), nameof(TryExecuteWorkerPrefix)));
+                addShip,
+                postfix: new HarmonyMethod(typeof(SSMerchantFlavor), nameof(AddShipPostfix)));
         }
 
         public static void TradeShipCtorPostfix(TradeShip __instance, TraderKindDef def)
@@ -65,63 +67,58 @@ namespace MaidnoidAdventures
             __instance.name = NameGenerator.GenerateName(NamerDef, extantNames);
         }
 
-        // SS 상선이 뽑혔을 때만 바닐라 레터 대신 실버테크풍 레터를 보낸다.
-        // 다른 상선이 뽑히면 parms.traderKind만 채워 원본 로직에 넘긴다.
-        public static bool TryExecuteWorkerPrefix(
-            IncidentWorker_OrbitalTraderArrival __instance,
-            IncidentParms parms,
-            ref bool __result)
+        public static void AddShipPostfix(PassingShipManager __instance, PassingShip vis)
         {
-            TraderKindDef ours = TraderDef;
-            if (ours == null)
+            TradeShip tradeShip = vis as TradeShip;
+            if (tradeShip == null || tradeShip.def != TraderDef)
             {
-                return true;
+                return;
             }
 
-            Map map = (Map)parms.target;
-            TraderKindDef chosen = parms.traderKind;
-            if (chosen == null)
-            {
-                MethodInfo canSpawn = AccessTools.Method(
-                    typeof(IncidentWorker_OrbitalTraderArrival), "CanSpawn");
-                if (canSpawn == null)
-                {
-                    return true;
-                }
+            bool removedVanillaLetter = TryRemoveVanillaArrivalLetter(tradeShip);
 
-                if (!DefDatabase<TraderKindDef>.AllDefs
-                    .Where(x => (bool)canSpawn.Invoke(__instance, new object[] { map, x }))
-                    .TryRandomElementByWeight(t => t.CalculatedCommonality, out chosen))
-                {
-                    __result = false;
-                    return false;
-                }
-
-                parms.traderKind = chosen;
-            }
-
-            if (chosen != ours)
-            {
-                return true;
-            }
-
-            TradeShip tradeShip = new TradeShip(chosen);
-            tradeShip.WasAnnounced = false;
-            bool hasPoweredConsole = map.listerBuildings.allBuildingsColonist.Any(
+            // 바닐라와 같은 조건 유지: 전원 들어온 통신 콘솔이 있어야 알림을 보낸다.
+            Map map = __instance.map;
+            bool hasPoweredConsole = map != null && map.listerBuildings.allBuildingsColonist.Any(
                 b => b.def.IsCommsConsole
                     && (b.GetComp<CompPowerTrader>() == null || b.GetComp<CompPowerTrader>().PowerOn));
-            if (hasPoweredConsole)
+            if (!hasPoweredConsole && !removedVanillaLetter)
             {
-                Find.LetterStack.ReceiveLetter(
-                    tradeShip.def.LabelCap,
-                    "MaidnoidAdventures_SSMerchantArrival".Translate(tradeShip.name),
-                    LetterDefOf.PositiveEvent);
-                tradeShip.WasAnnounced = true;
+                return;
             }
 
-            map.passingShipManager.AddShip(tradeShip);
-            tradeShip.GenerateThings();
-            __result = true;
+            Find.LetterStack.ReceiveLetter(
+                tradeShip.def.LabelCap,
+                "MaidnoidAdventures_SSMerchantArrival".Translate(tradeShip.name),
+                LetterDefOf.PositiveEvent);
+            tradeShip.WasAnnounced = true;
+        }
+
+        // 방금 다른 코드가 보낸 이 상선의 도착 레터(함명이 본문에 포함된 것)를 제거한다.
+        private static bool TryRemoveVanillaArrivalLetter(TradeShip tradeShip)
+        {
+            if (tradeShip.name.NullOrEmpty() || Find.LetterStack == null)
+            {
+                return false;
+            }
+
+            List<Letter> letters = Find.LetterStack.LettersListForReading;
+            for (int i = letters.Count - 1; i >= 0; i--)
+            {
+                ChoiceLetter letter = letters[i] as ChoiceLetter;
+                if (letter == null)
+                {
+                    continue;
+                }
+
+                string text = letter.Text.ToString();
+                if (!text.NullOrEmpty() && text.Contains(tradeShip.name))
+                {
+                    Find.LetterStack.RemoveLetter(letter);
+                    return true;
+                }
+            }
+
             return false;
         }
     }

@@ -94,6 +94,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Build: Release 0 warnings 0 errors; 35 XML valid. Deployed DLL + 5 files; hashes match.
 - In-game verification pending: next SS merchant arrival shows a maid-themed ship name and the SilverTech letter; other orbital traders keep vanilla letters.
 
+## 2026-07-20 - MaidnoidAdventures (SS merchant letter fix + stock tuning)
+
+- In-game test: custom ship name worked ("미드나잇 티타임") but the vanilla-style letter remained. Root cause found in Player.log: the arrival came from the Orbital Trade Column mod (nephlite.orbitaltradecolumn), whose own summon code bypasses IncidentWorker_OrbitalTraderArrival, so the incident prefix never ran.
+- SSMerchantFlavor reworked: the incident-worker prefix was replaced with a postfix on PassingShipManager.AddShip - the one chokepoint every arrival path uses. For our trader it removes the just-sent vanilla-format letter (matched by ship name in the letter text) and sends the SilverTech letter; announcement still requires a powered comms console unless a vanilla letter was already sent. Ship naming stays on the TradeShip constructor postfix.
+- Stock tuning per user feedback: silver 1200-2400 -> 3000-5500 ("they're rich"), SubcoreBasic 1-3 -> 1-2, SubcoreHigh 0-1 -> 1-2, added SubcoreMarina (MayRequire silversol.marina) and SubcoreAzur (MayRequire silversol.Azur) 1-2 each. Note: Subcorelion abundance partly comes from the original mod's own trader injector (lioncore.Subcorelion_TraderInjector) stacking with our stock.
+- Build: Release 0 warnings 0 errors; XML valid. Deployed DLL + 2 files with RimWorld closed; hashes match.
+- In-game verification pending: SS merchant summoned via the trade column (or natural arrival) shows the SilverTech letter exactly once; marina/azur cores appear; silver 3000+.
+
 ## 2026-07-20 - MaidnoidAdventures (standalone mech skill + Vivian third tune slot)
 
 - Per user direction the Gege mod is reference-only, not a dependency. New MechSkillLevelUtility resolves the active stat: Gege's MechAdditionalSkillLevel when that mod is loaded (no double patching), otherwise our own new StatDef MaidnoidAdventures_MechSkillLevelOffset. When standalone, MechSkillPatches transpiles exactly three vanilla read sites relevant to Vivian's work (QualityUtility.GenerateQualityCreatedByPawn, Bill.PawnAllowedToStartAnew, SkillRequirement.PawnSatisfies — each verified by decompile to read RaceProps.mechFixedSkillLevel) replacing the field read with mechFixedSkillLevel + stat value; warns instead of throwing on pattern mismatch.

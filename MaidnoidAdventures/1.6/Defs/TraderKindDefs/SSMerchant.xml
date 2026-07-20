@@ -14,11 +14,11 @@
     <stockGenerators>
       <li Class="StockGenerator_SingleDef">
         <thingDef>Silver</thingDef>
-        <countRange>1200~2400</countRange>
+        <countRange>3000~5500</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>SubcoreBasic</thingDef>
-        <countRange>1~3</countRange>
+        <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>SubcoreRegular</thingDef>
@@ -26,7 +26,7 @@
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>SubcoreHigh</thingDef>
-        <countRange>0~1</countRange>
+        <countRange>1~2</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>SignalChip</thingDef>
@@ -46,6 +46,14 @@
       </li>
       <li Class="StockGenerator_SingleDef" MayRequire="silversol.sortie">
         <thingDef>Subcorelion</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.marina">
+        <thingDef>SubcoreMarina</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.Azur">
+        <thingDef>SubcoreAzur</thingDef>
         <countRange>1~2</countRange>
       </li>
     </stockGenerators>
