@@ -362,21 +362,25 @@ namespace MaidnoidAdventures
             yield return command;
         }
 
-        public override string CompInspectStringExtra()
+        // 인스펙트 표시는 원본 추적기의 "Tuned: ..." 줄에 이어 붙인다
+        // (VivianThirdTuneSlotPatches.InspectStringPostfix). 이 comp는 줄을 만들지 않는다.
+        public string CurrentTargetLabel
         {
-            if (tunedTargetThingId3 <= 0)
+            get
             {
-                return null;
-            }
+                if (tunedTargetThingId3 <= 0)
+                {
+                    return null;
+                }
 
-            if (cachedId3 != tunedTargetThingId3)
-            {
-                cachedId3 = tunedTargetThingId3;
-                cachedLabel3 = FindPlayerPawnByThingId(tunedTargetThingId3)?.LabelShort;
-            }
+                if (cachedId3 != tunedTargetThingId3)
+                {
+                    cachedId3 = tunedTargetThingId3;
+                    cachedLabel3 = FindPlayerPawnByThingId(tunedTargetThingId3)?.LabelShort;
+                }
 
-            // 원본 CompSteelVivianTuningTracker의 인스펙트 문자열 형식을 따른다.
-            return cachedLabel3.NullOrEmpty() ? null : "Tuned: " + cachedLabel3;
+                return cachedLabel3;
+            }
         }
     }
 
@@ -410,6 +414,7 @@ namespace MaidnoidAdventures
             MethodInfo onSuccessfulTune = AccessTools.Method(trackerType, "OnSuccessfulTune");
             MethodInfo isRemembered = AccessTools.Method(trackerType, "IsRemembered");
             MethodInfo removeFromTracker = AccessTools.Method(jobDriverType, "RemoveTargetFromCasterTracker");
+            MethodInfo inspectString = AccessTools.Method(trackerType, "CompInspectStringExtra");
             if (onSuccessfulTune == null
                 || isRemembered == null
                 || removeFromTracker == null
@@ -433,6 +438,13 @@ namespace MaidnoidAdventures
                 removeFromTracker,
                 postfix: new HarmonyMethod(
                     typeof(VivianThirdTuneSlotPatches), nameof(RemoveTargetFromCasterTrackerPostfix)));
+            if (inspectString != null)
+            {
+                harmony.Patch(
+                    inspectString,
+                    postfix: new HarmonyMethod(
+                        typeof(VivianThirdTuneSlotPatches), nameof(InspectStringPostfix)));
+            }
 
             InjectComp();
         }
@@ -547,6 +559,22 @@ namespace MaidnoidAdventures
             {
                 __result = true;
             }
+        }
+
+        // 3번 슬롯 대상을 원본의 "Tuned: ..." 인스펙트 줄에 이어 붙인다.
+        public static void InspectStringPostfix(ThingComp __instance, ref string __result)
+        {
+            Comp_VivianThirdTuneSlot thirdSlot =
+                (__instance?.parent as Pawn)?.TryGetComp<Comp_VivianThirdTuneSlot>();
+            string label3 = thirdSlot?.CurrentTargetLabel;
+            if (label3.NullOrEmpty())
+            {
+                return;
+            }
+
+            __result = __result.NullOrEmpty()
+                ? "Tuned: " + label3
+                : __result + ", " + label3;
         }
 
         // 조율 해제가 3번 슬롯 대상이었다면 이쪽 기록도 지운다.
