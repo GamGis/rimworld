@@ -202,3 +202,11 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - About.xml description updated from the 4-mascot era to the full 14-mascot roster (including new Bangboo/Phoebechubby/Nonno) plus battle-transformation and flee-return feature lines.
 - Build: Release 0 warnings 0 errors; all CC XML valid. Deployed DLL + English Keyed + About with RimWorld closed; hashes match; workspace 1.6/Assemblies copy synced.
 - In-game verification pending: English settings/gizmo strings resolve; mascot arrival incident still spawns; no wild mascot spawns after prefix removal.
+
+## 2026-07-21 - MechBaby (REL-MB release prep)
+
+- About.xml updated to document both supported conception paths: artificial-womb ovulation with sperm/intimacy, and Biotech ovum extraction -> fertilized human embryo -> mech implantation. Biological mother/father genes and relations plus the carrier mech's parent record are now described accurately.
+- Moved the two user-visible English AcceptanceReport literals in Patch_EmbryoGizmo.cs to Korean/English Keyed entries (`MechBaby_UseEmbryoTransferProcedure`, `MechBaby_CannotReceiveHumanEmbryo`). No pregnancy gameplay logic changed in this release-prep pass.
+- Build: Release 0 warnings, 0 errors. Parsed all 26 MechBaby XML files successfully; Korean Keyed duplicate check passed.
+- Deployed workspace `About/` and `1.6/` to `Mods/MechBaby` with RimWorld closed. Verified 29 source files against the deployed copy: 0 missing, 0 hash mismatches.
+- Workshop patch notes saved in `MechBaby/WORKSHOP_PATCH_NOTES.md`. REL-MB release checklist closed; long-term pregnancy/ovulation/power balance remains observation-only.

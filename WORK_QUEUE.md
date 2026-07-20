@@ -103,9 +103,10 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 
 ### REL-MB: MechBaby — 거의 승인
 
-- [ ] About에 난자·배아 획득 경로 설명 추가.
-- [ ] `Patch_EmbryoGizmo.cs`의 영어 하드코딩 2곳 → Keyed 이전 (한/영).
-- DLL은 소스와 일치 확인됨.
+- [x] About에 난자·배아 획득 경로 설명 추가.
+- [x] `Patch_EmbryoGizmo.cs`의 영어 하드코딩 2곳 → Keyed 이전 (한/영).
+- [x] Release 빌드 0/0, XML 26개 유효, 워크스페이스와 게임 배포본 해시 일치.
+- 창작마당 업데이트 승인. 장기 플레이에서 임신/배란/전력 밸런스만 계속 관찰한다.
 
 ### REL-CC: CozyCompanions — 수정 완료, 인게임 확인 후 승인 (2026-07-21)
 
