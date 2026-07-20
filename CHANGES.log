@@ -100,7 +100,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Per user direction SortieBuster now has its OWN persona key (MaidnoidAdventures_Persona_SortieBuster) - limiter-released decisive form, blunt casual speech that slips back into politeness after battle - instead of sharing SortieLion's.
 - All six personas now state their speech register explicitly, anchored to observed in-game dialogue: Vivian graceful formal (~습니다/~군요), SortieLion soldierly formal (~입니다), SortieBuster blunt casual, Marina prim 해요체, Phantomsail drawn-out casual (마리~?), Azurtrail bright 해요체.
 - Version-migration safety: previous persona texts are kept in a LegacyPersonaTexts list treated as replaceable, so already-applied v1 texts upgrade to v2 instead of being mistaken for user customs. Future text revisions should move the old strings into that list.
-- Build: Release 0 warnings 0 errors; Language XML valid. DEPLOYMENT PENDING - RimWorld was running; copy DLL + 2 Keyed XML + MaidnoidPersonas.cs to Mods/MaidnoidAdventures after the game closes.
+- Build: Release 0 warnings 0 errors; Language XML valid. Deployment initially pending (game running), completed together with the v3 update below.
+
+## 2026-07-20 - MaidnoidAdventures (persona v3: Vivian semi-formal)
+
+- Per user direction Vivian's speech register changed from strict formal to elegant 반존대: soft 해요체 base ("~이에요", "~하죠") with occasional indulgent casual slips ("~란다", "~겠지?") conveying ease and seniority. Korean and English personas updated; the v2 Vivian texts were moved into LegacyPersonaTexts so already-applied personas upgrade in place.
+- Build 0/0, XML valid. Deployed (RimWorld closed): DLL + both Keyed persona files + MaidnoidPersonas.cs, covering the pending v2 deployment as well; hashes match.
 
 ## 2026-07-20 - MaidnoidAdventures (dossier WorkGiver + persona priority over ML)
 

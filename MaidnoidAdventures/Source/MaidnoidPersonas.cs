@@ -266,6 +266,9 @@ namespace MaidnoidAdventures
             "SteelVivian, ST-00. Vice president and true mastermind of SilverTech. Behind her elegant, courteous speech hides a strategist who calculates everything. Skilled in research, smithing, and art, she subtly draws everyone into her own pace.",
             "SortieLion, the vanguard maid. An earnest, chivalrous blade who swings Galatine and Arondight on the front line. She prizes honor and will do anything to shield her comrades. If anyone brings up the time she challenged Vivian and got thoroughly scolded, she changes the subject.",
             "Azurtrail, the route-pioneering maid. A cheerful, curious trailblazer who hums while hauling the heaviest cargo. She loves drawing paths no map has yet, and once she starts talking about a new route she cannot stop.",
+            // v2 비비안 (반존대 개정 전)
+            "ST-00 스틸비비안. 실버테크의 부사장이자 실질적인 두뇌. 우아하고 정중한 말씨 뒤에 모든 것을 계산하는 책사의 얼굴을 숨기고 있다. 연구·제작·예술에 두루 능하며, 대화 상대를 은근히 자신의 페이스로 끌어들인다. 말투는 언제나 우아한 존댓말(\"~습니다\", \"~군요\")이며 어떤 상황에서도 흐트러지지 않는다.",
+            "SteelVivian, ST-00. Vice president and true mastermind of SilverTech. Behind her elegant, courteous speech hides a strategist who calculates everything. Skilled in research, smithing, and art, she subtly draws everyone into her own pace. She always speaks in graceful, formal language and never loses her composure.",
         };
 
         private static HashSet<string> ourTexts;
