@@ -15,6 +15,7 @@ namespace MaidnoidAdventures
         public int privateerPodCooldownTicks = 180000;
         public int stormTuneBonusTicks = 40;
         public int competitionCheckIntervalTicks = 600;
+        public float sisterRepairSpeedFactor = 1.5f;
         public List<string> gravshipQuestDefNames = new List<string>();
 
         public override IEnumerable<string> ConfigErrors()
@@ -47,6 +48,11 @@ namespace MaidnoidAdventures
             if (competitionCheckIntervalTicks <= 0)
             {
                 yield return "competitionCheckIntervalTicks must be greater than zero.";
+            }
+
+            if (sisterRepairSpeedFactor < 1f)
+            {
+                yield return "sisterRepairSpeedFactor must be at least 1.";
             }
         }
     }

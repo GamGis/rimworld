@@ -58,6 +58,24 @@ namespace MaidnoidAdventures
                 startCooldown,
                 prefix: new HarmonyMethod(typeof(MarinaFleetProgressIntegration), nameof(AbilityStartCooldownPrefix)),
                 label: "Ability.StartCooldown");
+
+            MethodInfo abilityTooltip = AccessTools.Method(
+                typeof(AbilityDef),
+                nameof(AbilityDef.GetTooltip),
+                new[] { typeof(Pawn) });
+            TryPatch(
+                harmony,
+                abilityTooltip,
+                postfix: new HarmonyMethod(typeof(MarinaFleetProgressIntegration), nameof(AbilityGetTooltipPostfix)),
+                label: "AbilityDef.GetTooltip");
+
+            MethodInfo repairTicksPerHeal = AccessTools.PropertyGetter(
+                typeof(JobDriver_RepairMech), "TicksPerHeal");
+            TryPatch(
+                harmony,
+                repairTicksPerHeal,
+                postfix: new HarmonyMethod(typeof(MarinaFleetProgressIntegration), nameof(RepairTicksPerHealPostfix)),
+                label: "JobDriver_RepairMech.TicksPerHeal");
         }
 
         private static void TryInstallGravshipLaunchPatch(Harmony harmony)
@@ -157,6 +175,54 @@ namespace MaidnoidAdventures
             }
 
             ticks = Math.Min(ticks, config.privateerPodCooldownTicks);
+        }
+
+        // 사략선장 인가 보유 폰의 포드 능력 툴팁에서 원본 재사용 대기시간(4.5일)을
+        // 단축된 값(3일)으로 치환한다. 실제 쿨다운은 StartCooldown prefix가 처리한다.
+        private static void AbilityGetTooltipPostfix(AbilityDef __instance, Pawn pawn, ref string __result)
+        {
+            MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
+            if (config == null
+                || __instance?.defName != MarinaFleetProgressUtility.TransportPodAbilityDefName
+                || pawn == null
+                || string.IsNullOrEmpty(__result)
+                || !MarinaFleetProgressUtility.HasHediff(
+                    pawn,
+                    MarinaFleetProgressUtility.PhantomsailRewardHediff))
+            {
+                return;
+            }
+
+            string original = __instance.cooldownTicksRange.min.ToStringTicksToPeriod(
+                allowSeconds: true, shortForm: false, canUseDecimals: true, allowYears: false);
+            string reduced = config.privateerPodCooldownTicks.ToStringTicksToPeriod(
+                allowSeconds: true, shortForm: false, canUseDecimals: true, allowYears: false);
+            if (original != reduced)
+            {
+                __result = __result.Replace(original, reduced);
+            }
+        }
+
+        // 자매 정비: 스톰마리나가 팬텀세일을 수리할 때 수리 간격을 단축한다.
+        private static void RepairTicksPerHealPostfix(JobDriver_RepairMech __instance, ref int __result)
+        {
+            MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
+            if (config == null || config.sisterRepairSpeedFactor <= 1f)
+            {
+                return;
+            }
+
+            Pawn worker = __instance?.pawn;
+            Pawn target = __instance?.job?.GetTarget(Verse.AI.TargetIndex.A).Pawn;
+            if (worker?.def?.defName != MarinaFleetProgressUtility.StormDefName
+                || target?.def?.defName != MarinaFleetProgressUtility.PhantomsailDefName)
+            {
+                return;
+            }
+
+            __result = Math.Max(
+                1,
+                (int)Math.Round(__result / config.sisterRepairSpeedFactor));
         }
 
         private static void TryPatch(

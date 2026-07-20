@@ -102,6 +102,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Version-migration safety: previous persona texts are kept in a LegacyPersonaTexts list treated as replaceable, so already-applied v1 texts upgrade to v2 instead of being mistaken for user customs. Future text revisions should move the old strings into that list.
 - Build: Release 0 warnings 0 errors; Language XML valid. Deployment initially pending (game running), completed together with the v3 update below.
 
+## 2026-07-20 - MaidnoidAdventures (pod tooltip fix + sister repair speed)
+
+- In-game verified by user: privateer commission unlocked at 30 kills with the fleet letter; actual pod cooldown correctly 3 days; personas and SS merchant (silver 11427) all working. Remaining cosmetic issue: the ability tooltip still showed the def's base 4.5-day cooldown.
+- Tooltip fix: postfix on AbilityDef.GetTooltip(Pawn) - for CallMarinaPod on a pawn holding the privateer commission hediff, the base cooldown period string is replaced with the reduced one (config.privateerPodCooldownTicks). Actual cooldown continues to be handled by the StartCooldown prefix.
+- New sister maintenance buff (user request): when a Stormmarina repairs a Phantomsail, repair speed is multiplied by sisterRepairSpeedFactor (new MarinaFleetProgressionDef field, default 1.5, ConfigErrors guard >= 1) via a postfix on JobDriver_RepairMech.TicksPerHeal that checks worker/target defNames. Direction is Marina -> Phantomsail only. A flavor line was added to the 자매 경쟁 강박 description (Korean + English) for discoverability.
+- Build: Release 0 warnings 0 errors; XML valid. Deployed DLL + 5 files with RimWorld closed; hashes match.
+- In-game verification pending: pod tooltip shows 3 days on commission holders; Marina repairing Phantomsail visibly heals faster (repair interval 120 -> 80 ticks per HP at stat 1.0 x factor 1.5).
+
 ## 2026-07-20 - MaidnoidAdventures (third tune slot inspect line merged)
 
 - User report: the third tune slot showed its own separate "Tuned: ..." inspect line under the original's. Comp_VivianThirdTuneSlot no longer emits an inspect line; a new postfix on the original tracker's CompInspectStringExtra appends the slot-3 target to the existing line ("Tuned: a, b, c"), or creates the line if the original returned none.
