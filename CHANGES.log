@@ -101,6 +101,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Stock tuning per user feedback: silver 1200-2400 -> 3000-5500 ("they're rich"), SubcoreBasic 1-3 -> 1-2, SubcoreHigh 0-1 -> 1-2, added SubcoreMarina (MayRequire silversol.marina) and SubcoreAzur (MayRequire silversol.Azur) 1-2 each. Note: Subcorelion abundance partly comes from the original mod's own trader injector (lioncore.Subcorelion_TraderInjector) stacking with our stock.
 - Build: Release 0 warnings 0 errors; XML valid. Deployed DLL + 2 files with RimWorld closed; hashes match.
 - In-game verification pending: SS merchant summoned via the trade column (or natural arrival) shows the SilverTech letter exactly once; marina/azur cores appear; silver 3000+.
+- In-game verified (user screenshots): SilverTech letter with custom ship name "비비안의 심부름꾼" displayed once via the trade column path; all four maidnoid cores plus chips in stock; silver present. SS merchant flavor closed.
+- Follow-up: silver raised again per user request, 3000-5500 -> 10000-20000. Source updated and committed; DEPLOYMENT PENDING - RimWorld was running at deploy time, copy Defs/TraderKindDefs/SSMerchant.xml to the Mods folder after the game closes.
 
 ## 2026-07-20 - MaidnoidAdventures (standalone mech skill + Vivian third tune slot)
 

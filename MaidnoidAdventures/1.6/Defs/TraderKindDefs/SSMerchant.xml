@@ -14,7 +14,7 @@
     <stockGenerators>
       <li Class="StockGenerator_SingleDef">
         <thingDef>Silver</thingDef>
-        <countRange>3000~5500</countRange>
+        <countRange>10000~20000</countRange>
       </li>
       <li Class="StockGenerator_SingleDef">
         <thingDef>SubcoreBasic</thingDef>
