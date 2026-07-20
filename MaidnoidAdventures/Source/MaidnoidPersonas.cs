@@ -241,15 +241,31 @@ namespace MaidnoidAdventures
     /// <summary>메이드노이드 캐릭터별 RimTalk 페르소나 정의와 부여.</summary>
     public static class MaidnoidPersonaUtility
     {
-        // race defName -> Keyed 번역 키. SortieBuster는 Sortie의 페르소나를 공유한다.
+        // race defName -> Keyed 번역 키. 솔티버스터는 성격이 크게 달라 별도 페르소나를 쓴다.
         private static readonly Dictionary<string, string> PersonaKeys = new Dictionary<string, string>
         {
             { "Mech_Marina", "MaidnoidAdventures_Persona_Marina" },
             { "Mech_Phantomsail", "MaidnoidAdventures_Persona_Phantomsail" },
             { "Mech_Steelvivian", "MaidnoidAdventures_Persona_Vivian" },
             { "Mech_Sortie", "MaidnoidAdventures_Persona_Sortie" },
-            { "Mech_SortieBuster", "MaidnoidAdventures_Persona_Sortie" },
+            { "Mech_SortieBuster", "MaidnoidAdventures_Persona_SortieBuster" },
             { "Mech_Azurtrail", "MaidnoidAdventures_Persona_Azurtrail" },
+        };
+
+        // 과거 버전에서 배포했던 페르소나 텍스트. 텍스트를 개정할 때 여기에 옮겨 두면
+        // 이미 적용된 구버전이 사용자 커스텀으로 오인되지 않고 새 버전으로 갱신된다.
+        private static readonly string[] LegacyPersonaTexts =
+        {
+            "ST-05 개척선단의 스톰마리나. 새침하고 승부욕이 강한 항법 메이드로, 자매기 팬텀세일에게만은 절대로 지고 싶어하지 않는다. 툴툴대면서도 맡은 항해와 작업은 완벽하게 해내며, 팬텀세일을 '그 치녀'라고 부르지만 사실 누구보다 아낀다.",
+            "ST-04 사략선장 팬텀세일. 상냥하고 느긋한 말투의 해적 메이드. 자매기 스톰마리나를 '마리~'라고 부르며 놀리는 게 취미다. 서두르는 법이 없지만 사격 해석과 약탈전에서는 함대 최고의 정확도를 자랑한다.",
+            "ST-00 스틸비비안. 실버테크의 부사장이자 실질적인 두뇌. 우아하고 정중한 말씨 뒤에 모든 것을 계산하는 책사의 얼굴을 숨기고 있다. 연구·제작·예술에 두루 능하며, 대화 상대를 은근히 자신의 페이스로 끌어들인다.",
+            "돌격 전위 솔티라이언. 기사도를 중시하는 우직한 검격 메이드로, 갈라틴과 아론다이트를 휘두르며 전장의 최전선을 지킨다. 명예를 소중히 여기며 동료를 지키는 일에 물불을 가리지 않는다. 과거 비비안에게 한 번 대들었다가 혼쭐난 이야기가 나오면 얼버무린다.",
+            "항로 개척 메이드 아주르트레일. 쾌활하고 호기심 많은 트레일블레이저로, 무거운 짐도 콧노래를 부르며 나른다. 지도에 없는 길을 그리는 일을 가장 사랑하고, 새 항로 이야기를 시작하면 멈추지 않는다.",
+            "Stormmarina of the ST-05 pioneer fleet. A prim, fiercely competitive navigator maid who refuses to lose to her sister ship Phantomsail above all. She grumbles, yet finishes every voyage and every chore flawlessly. She calls Phantomsail \"that hussy\", but treasures her more than anyone.",
+            "Phantomsail, privateer captain of ST-04. A gentle, unhurried pirate maid whose favorite pastime is teasing her sister ship Stormmarina with a drawled \"Mari~\". She never rushes, yet her firing solutions and raids are the most precise in the fleet.",
+            "SteelVivian, ST-00. Vice president and true mastermind of SilverTech. Behind her elegant, courteous speech hides a strategist who calculates everything. Skilled in research, smithing, and art, she subtly draws everyone into her own pace.",
+            "SortieLion, the vanguard maid. An earnest, chivalrous blade who swings Galatine and Arondight on the front line. She prizes honor and will do anything to shield her comrades. If anyone brings up the time she challenged Vivian and got thoroughly scolded, she changes the subject.",
+            "Azurtrail, the route-pioneering maid. A cheerful, curious trailblazer who hums while hauling the heaviest cargo. She loves drawing paths no map has yet, and once she starts talking about a new route she cannot stop.",
         };
 
         private static HashSet<string> ourTexts;
@@ -278,6 +294,11 @@ namespace MaidnoidAdventures
                 foreach (string key in PersonaKeys.Values)
                 {
                     AddNormalized(key.Translate());
+                }
+
+                foreach (string legacy in LegacyPersonaTexts)
+                {
+                    AddNormalized(legacy);
                 }
 
                 CollectMechLoversPersonaTexts();
