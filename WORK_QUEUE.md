@@ -124,7 +124,10 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 
 10/10 수집 보상 설계 메모 (사용자 제안 2026-07-20, 구현 착수 대기):
 
-- 스틸비비안 연구 기록 10/10: "스킬 레벨 향상" 컨셉 — **실현 가능(사용자 정정, 디컴파일 재검증)**. 메카노이드는 스킬 트래커 대신 `RaceProps.mechFixedSkillLevel`(비비안 16)을 쓰고, 바닐라 `QualityUtility.GenerateQualityCreatedByPawn`이 품질 판정 시 이 값을 직접 읽음. 구현 방식: def의 `mechFixedSkillLevel` 직접 변경은 금지(전역 def 상태 — 적대 스폰 기체까지 영향 + 세이브 간 누수). 대신 보상 헤디프 보유 폰에 한해 품질 판정 지점을 하모니 패치로 +N 보정하고, 연구 속도 등 스탯 효과는 헤디프 statOffsets로 처리. MA-002 결정에 따라 함대 전체 적용.
+- 스틸비비안 연구 기록 10/10: "스킬 레벨 향상" 컨셉 — **실현 가능(사용자 정정, 디컴파일 재검증)**. 메카노이드는 스킬 트래커 대신 `RaceProps.mechFixedSkillLevel`(비비안 16)을 쓰고, 바닐라 `QualityUtility.GenerateQualityCreatedByPawn` 등이 이 값을 직접 읽음. def의 `mechFixedSkillLevel` 직접 변경은 금지(전역 def 상태 — 적대 스폰 기체까지 영향 + 세이브 간 누수).
+  - **권장 구현 (참고 모드 소스 분석 완료, workshop 3266163248 `Gege.mechanoidmodificationsLevelAndWork`)**: 이 모드는 커스텀 스탯 `MechAdditionalSkillLevel`(0~10)을 정의하고, 유효 레벨 = `mechFixedSkillLevel + 스탯값`으로 바닐라 읽기 지점 8곳(품질 판정·Bill 허용·건설·SkillRequirement·파종·치료 등)을 일괄 트랜스파일러로 교체함. 사용자가 이 모드를 사용 중이므로, 보상 헤디프에 `statOffsets`로 `MechAdditionalSkillLevel +N`만 얹으면 하모니 패치 없이 XML만으로 완성 — `PatchOperationFindMod`로 해당 모드 로드 시에만 statOffset을 주입(소프트 의존).
+  - 미로드 시 폴백: 연구/작업 스탯 offsets만 적용 (또는 자체 품질 패치 — 구현 시 결정).
+  - MA-002 결정에 따라 함대 전체 적용.
 - 솔티라이언 서브코어 10/10: 버프 유지한 채 `Mech_SortieBuster`(defName 소스 검증됨)로 무료 업그레이드, 선택형. 구현 방식: ThingDef 제자리 교체는 불가하므로 "새 솔티버스터 폰 생성 → 이전 대상(공명 헤디프 단계, 이름, 통제 연결, 컨트롤 그룹) 복사 → 기존 폰 제거" 치환 흐름. GiverFnR 재회 리츄얼의 폰 치환 패턴 재활용 가능. UI는 10/10 달성 시 기즈모 + 확인 다이얼로그, 되돌리기 불가 경고 필수.
 - **SS 상선** (SilverSol 상선, 사용자 명명 2026-07-20): 관련 아이템을 판매하는 전용 상인. 재고 구상 — 바닐라 서브코어(기본/표준/고급), 메이드노이드 서브코어(예: SteelVivian 모드의 `SubcoreVivian` 계열, 각 캐릭터 모드 로드 시에만 `MayRequire`로), 기타 메카노이드 관련 희귀품(시그널 칩 등, 목록 추후 확정). 구현: 신규 TraderKindDef(궤도 상인) 또는 기존 TraderKindDef에 PatchOperation으로 StockGenerator 추가 — XML만으로 가능. 밸런스 장치: 높은 가격 + 재고 1~2개 한정 (상선 구매가 수집 서사를 싱겁게 만들지 않도록). MA-004 세계관과 연결하면 SilverTech 소속 상선이라는 설정 연출도 가능.
 
