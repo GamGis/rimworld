@@ -202,4 +202,38 @@ namespace CozyCompanions
     // 야생 목록에도 없고, 무리 이주·농장 동물·트레이더 짐꾼 경로는 위의 개별
     // 패치가 안전하게 막고 있으므로 전역 차단 없이도 자연 스폰은 발생하지 않는다.
 
+    // ========================================================================
+    // 붉은 약 투여 수술 제한
+    //
+    // "Administer_CC_Drug_RedPill"은 바닐라 RecipeDefGenerator가 약물마다
+    // 자동 생성하는 투여 레시피라 기본으로 모든 폰의 수술 탭에 나타난다.
+    // 시작 시 workerClass를 아래 서브클래스로 바꿔, 전투 각성이 가능한
+    // (CompCozyBattleForm이 부착된) 종에게만 표시되게 한다.
+    // ========================================================================
+    [StaticConstructorOnStartup]
+    public static class RedPillAdministerRestriction
+    {
+        static RedPillAdministerRestriction()
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("Administer_CC_Drug_RedPill");
+            if (recipe != null)
+            {
+                recipe.workerClass = typeof(Recipe_AdministerRedPill);
+            }
+        }
+    }
+
+    public class Recipe_AdministerRedPill : Recipe_AdministerIngestible
+    {
+        public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null)
+        {
+            Pawn pawn = thing as Pawn;
+            if (pawn?.def == null || !pawn.def.HasComp(typeof(CompCozyBattleForm)))
+            {
+                return false;
+            }
+
+            return base.AvailableOnNow(thing, part);
+        }
+    }
 }

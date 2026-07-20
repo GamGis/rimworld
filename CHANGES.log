@@ -218,3 +218,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - CozyAppearance: new ResolveBattleformPath helper prefers <base>_BattleformRW when the setting is on and the texture exists, falling back to <base>_Battleform; used by both GetTexPath and GetDrawSize (battleFormDrawSize applies to either art set). Toggling the setting (or reset) refreshes graphics of all spawned mascots immediately.
 - Build: Release 0 warnings 0 errors (one IReadOnlyList cast fixed during build); XML valid. Deployed via bash after a PowerShell Remove-Item sandbox guard aborted the first deploy attempt without executing (lesson: that guard rejects the whole command pre-execution - deploy copies and deletes in separate commands, deletes via bash). Verified: 21 textures deployed, fresh DLL hash identical on both sides, both Keyed files match.
 - In-game verification pending: toggle ON swaps awakening art to the new illustrations (including mid-transformation), OFF restores original art; per-mascot draw size looks right with the new art.
+
+## 2026-07-21 - CozyCompanions (red pill administer restricted to awakening-capable mascots)
+
+- RW battle art toggle verified in-game by the user ("잘되네").
+- Vanilla auto-generates the Administer_CC_Drug_RedPill operation for every pawn (RecipeDefGenerator.DrugAdministerDefs, verified in decompile). At startup RedPillAdministerRestriction now swaps that implied recipe's workerClass to Recipe_AdministerRedPill (Recipe_AdministerIngestible subclass) whose AvailableOnNow only allows races with CompCozyBattleForm attached - i.e. the seven awakening-capable mascots. Other mascots, animals, and humans no longer see the operation.
+- Build: Release 0 warnings 0 errors. DLL deployed with RimWorld closed; hash match; workspace 1.6/Assemblies synced.
+- In-game verification pending: red pill operation appears only on the seven battleform mascots; still works there (awaken + cooldown reset).
