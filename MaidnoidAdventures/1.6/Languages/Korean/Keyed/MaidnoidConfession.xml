@@ -22,16 +22,16 @@
   <MechLovers_Reject_Mech_Phantomsail>{1}(은)는 느릿하게 고개를 기울였다. "서두르지 마~ 나는 어디 안 가니까." 거절이라기엔 너무 다정한 목소리였다.</MechLovers_Reject_Mech_Phantomsail>
 
   <!-- ST-00 스틸비비안 — 우아한 반존대, 여유와 지배욕 -->
-  <MechLovers_Accept_Mech_Steelvivian>{1}(은)는 서류에서 눈을 떼지 않은 채 미소지었다. "그 말을 꺼내기까지 몇 번을 계산하셨을까요." 그리고 마침내 {0}을(를) 바라보았다. "좋아요. 나쁘지 않은 제안이란다."</MechLovers_Accept_Mech_Steelvivian>
+  <MechLovers_Accept_Mech_Steelvivian>{1}(은)는 서류에서 눈을 떼지 않은 채 미소지었다. "그 말을 꺼내기까지 몇 번을 계산하셨을까요...?" 그리고 마침내 {0}을(를) 바라보았다. "좋아. 나쁘지 않은 제안이네."</MechLovers_Accept_Mech_Steelvivian>
   <MechLovers_Reject_Mech_Steelvivian>{1}(은)는 찻잔을 내려놓았다. "당신을 곁에 두는 방법은 여러 가지가 있어요. 그중 하나를 서둘러 고를 필요는 없겠죠." 거절인지 유예인지 알 수 없는 말투였다.</MechLovers_Reject_Mech_Steelvivian>
 
-  <!-- ST-01 솔티라이언 — 군인식 존댓말, 붙임성 좋지만 어설픔 -->
-  <MechLovers_Accept_Mech_Sortie>{1}(은)는 자세를 고쳐 세우더니 경례를 붙였다. "제1 메이드장, 삼가 그 마음 접수하겠습니다!" 그러고는 스스로도 이상했는지 손을 내리고 웃어버렸다.</MechLovers_Accept_Mech_Sortie>
-  <MechLovers_Reject_Mech_Sortie>{1}(은)는 헬멧을 매만지며 시선을 피했다. "저, 그런 건 잘 몰라서… 일단 순찰부터 돌고 오겠습니다!" 그리고 정말로 순찰을 나가버렸다.</MechLovers_Reject_Mech_Sortie>
+  <!-- ST-01 솔티라이언 — 살가운 누나 같은 반말, 덜렁대지만 사실은 연기 -->
+  <MechLovers_Accept_Mech_Sortie>{1}(은)는 눈을 동그랗게 뜨더니 {0}의 두 손을 덥석 잡았다. "진짜? 나야? 아 잠깐, 이건 기념으로 남겨야 해!" 그러고는 사진부터 찍자며 {0}을(를) 끌고 갔다. 대답은 이미 한 셈이었다.</MechLovers_Accept_Mech_Sortie>
+  <MechLovers_Reject_Mech_Sortie>{1}(은)는 잠시 말을 잃었다가, 애써 평소처럼 웃어 보였다. "…나, 생각보다 무거운 애야. 너한테 지우고 싶지 않아." 늘 덜렁대던 목소리가 그 순간만 이상하리만치 또렷했다.</MechLovers_Reject_Mech_Sortie>
 
-  <!-- 솔티 버스터 — 짧고 직설적인 반말, 전투 후엔 정중함이 새어 나옴 -->
-  <MechLovers_Accept_Mech_SortieBuster>{1}(은)는 대검을 어깨에 걸친 채 짧게 답했다. "좋아. 받아들이지." 그리고 잠시 후, 평소보다 낮은 목소리로 덧붙였다. "…감사합니다. 이런 말은, 오랜만이라서."</MechLovers_Accept_Mech_SortieBuster>
-  <MechLovers_Reject_Mech_SortieBuster>{1}(은)는 시선을 전장 쪽으로 돌렸다. "지금은 아니야. 아직 끝나지 않았어." 무엇이 끝나지 않았는지는 말하지 않았다.</MechLovers_Reject_Mech_SortieBuster>
+  <!-- 솔티 버스터 — 절도 있는 군인식 존댓말, 감정을 드러내지 않음 -->
+  <MechLovers_Accept_Mech_SortieBuster>{1}(은)는 전황 보고를 하듯 짧게 답했다. "수리(受理)하겠습니다." 그리고 잠시 침묵한 뒤, 아주 잠깐 평소의 목소리가 새어 나왔다. "…고마워. 이런 나라도 괜찮다면."</MechLovers_Accept_Mech_SortieBuster>
+  <MechLovers_Reject_Mech_SortieBuster>{1}(은)는 시선을 전장 쪽으로 고정한 채 답했다. "현 사양으로는 응할 수 없습니다. 물러나십시오." 그 말투가 누구를 지키려는 것인지는, 본인만 알고 있었다.</MechLovers_Reject_Mech_SortieBuster>
 
   <!-- ST-02 아주르트레일 — 밝은 해요체, 물질적 집착 -->
   <MechLovers_Accept_Mech_Azurtrail>{1}(은)는 날개를 활짝 펴며 웃었다. "좋아요! 그럼 이제 제 항로에 당신도 포함이에요." 그러고는 손을 내밀었다. "참고로 기념일 선물은 은화로 부탁드려요."</MechLovers_Accept_Mech_Azurtrail>

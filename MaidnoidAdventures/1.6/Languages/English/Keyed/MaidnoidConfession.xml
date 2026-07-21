@@ -25,13 +25,13 @@
   <MechLovers_Accept_Mech_Steelvivian>{1} smiled without looking up from her papers. "I wonder how many times you ran the numbers before saying that." At last she met {0}'s eyes. "Very well. Not a bad proposal at all, dear."</MechLovers_Accept_Mech_Steelvivian>
   <MechLovers_Reject_Mech_Steelvivian>{1} set down her teacup. "There are many ways to keep you close. No need to rush into choosing one." Whether that was a refusal or a deferral was impossible to tell.</MechLovers_Reject_Mech_Steelvivian>
 
-  <!-- ST-01 SortieLion - soldierly formal, endearingly clumsy -->
-  <MechLovers_Accept_Mech_Sortie>{1} straightened up and snapped a salute. "First Maid Captain, accepting those feelings with honor!" Then, realizing how it sounded, she lowered her hand and laughed at herself.</MechLovers_Accept_Mech_Sortie>
-  <MechLovers_Reject_Mech_Sortie>{1} fussed with her helmet and looked away. "I'm, ah, not well versed in such matters. I'll go run a patrol first!" And she actually went on patrol.</MechLovers_Reject_Mech_Sortie>
+  <!-- ST-01 SortieLion - warm older-sister casual, scatterbrained by design -->
+  <MechLovers_Accept_Mech_Sortie>{1}'s eyes went wide and she grabbed both of {0}'s hands. "Really? Me? Wait, hold on - we have to get a picture of this!" And off she went, dragging {0} along. The answer had already been given.</MechLovers_Accept_Mech_Sortie>
+  <MechLovers_Reject_Mech_Sortie>{1} lost her words for a moment, then made herself smile the way she always did. "...I'm heavier than I look. I don't want to put that on you." Just for that instant, her usually scattered voice was strangely clear.</MechLovers_Reject_Mech_Sortie>
 
-  <!-- SortieBuster - blunt and casual, politeness slipping back through -->
-  <MechLovers_Accept_Mech_SortieBuster>{1} answered shortly, greatsword resting on her shoulder. "Fine. Accepted." A moment later, in a lower voice: "...Thank you. It has been a long time since anyone said that."</MechLovers_Accept_Mech_SortieBuster>
-  <MechLovers_Reject_Mech_SortieBuster>{1} turned her gaze back toward the field. "Not now. It isn't over yet." She did not say what wasn't over.</MechLovers_Reject_Mech_SortieBuster>
+  <!-- SortieBuster - clipped military formal, emotion kept off the surface -->
+  <MechLovers_Accept_Mech_SortieBuster>{1} answered as briefly as a status report. "Acknowledged." Then, after a silence, her old voice slipped through for just a moment. "...Thank you. If you'll have me like this."</MechLovers_Accept_Mech_SortieBuster>
+  <MechLovers_Reject_Mech_SortieBuster>{1} kept her eyes fixed on the field. "This configuration cannot comply. Stand back." Who exactly that was meant to protect, only she knew.</MechLovers_Reject_Mech_SortieBuster>
 
   <!-- ST-02 Azurtrail - bright and spirited, unabashedly materialistic -->
   <MechLovers_Accept_Mech_Azurtrail>{1} spread her wings wide and beamed. "Alright! That means you're on my route now." Then she held out a hand. "For the record, anniversary gifts in silver, please."</MechLovers_Accept_Mech_Azurtrail>

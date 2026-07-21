@@ -272,3 +272,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - This works because RimWorld merges Keyed translations across active mods; the same mechanism already lets MaidnoidAdventures reuse the Vivian mod's Viviantune_TargetGizmo_* keys. Both files document the convention (MechLovers_Accept_<defName> / _Reject_<defName>) and MechLoversProposeUtil now points to the new location in a comment.
 - Removed the stale copies from the deployed MechLovers folder; deployed the new files under MaidnoidAdventures. 120 XML valid, MechLovers rebuilt, DLL hash identical across build output, workspace and Mods.
 - build-deploy.ps1: replaced the final Format-Table with direct Write-Host lines. Format-Table threw a NullReferenceException whenever the script output was piped into Select-Object, which made a successful deploy look like a failure.
+
+## 2026-07-21 - Sortie/Buster persona corrected (v4)
+
+- User caught that SortieLion's persona was wrong: the original mod describes her as "not especially bright, but friendly enough to liven up the settlement... give her time and she'll want a photo with you", and the Buster description states the foolish manner is a deliberate act. The soldierly register belonged on Buster, not on Sortie.
+- Rewrote both personas in Korean and English. SortieLion is now a warm older-sister casual speaker who likes small decorations, is not sharp, and pesters colonists for photos, with a note that the scatterbrained manner is deliberate. SortieBuster took over the clipped military formal register, emotionally flat, with the Shenlong-war origin of the form and the rare slip back into her gentle voice.
+- Also rewrote both characters' confession lines to match: Sortie drags the colonist off for a commemorative photo on acceptance and, on rejection, drops the act for one clear sentence; Buster answers like a status report and lets the old voice through only briefly.
+- The four replaced persona strings (Korean and English, Sortie and Buster) were appended to LegacyPersonaTexts so personas already applied to pawns upgrade instead of being treated as user edits.
+- Build: MA Release 0 errors; 41 XML valid; DLL and all four translation files deployed with hashes matching.
+- In-game verification pending: Sortie and Buster speak in the corrected registers via RimTalk, and their confession lines show the new text.
