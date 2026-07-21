@@ -86,11 +86,28 @@ Maidnoid Adventures 애드온 제작을 위한 설정 문의입니다.
 
 ## 제작 레시피에서 확인된 것 (2026-07-21 추가 조사)
 
-- `Gestate_Mech_Azurtrail` → **SubcoreAzur**
-- `Gestate_Mech_DARaven`(대거 레이븐) → **SubcoreAzur** ← 같은 코어!
-- `Gestate_Mech_Shepherdi`(셰퍼디) → SubcoreRegular (범용 코어, 별개)
+**넘버링이 레시피 설명문에 직접 박혀 있음:**
+- `Gestate_Mech_Azurtrail`: "**Gestate ST-02 Azurtrail.**" → **아주르트레일 = ST-02 확정**
+- `Gestate_Mech_DARaven`: "**Gestate ST-02X Dagger Raven.**" → 대거 레이븐 = ST-02X 확정
+- 솔티버스터: "Gestate Sortielion Buster Model. It is her proud prime, and the
+  photo she wishes she could hide." → **번호 표기 없음** (ST-01X 여부는 미확인)
+
+**서브코어 계통:**
+- 아주르트레일·대거 레이븐 → **둘 다 SubcoreAzur** (같은 코어)
+- 셰퍼디 → SubcoreRegular (범용, 별개)
 - 그 외 아주르 소대: 슈라이크 Regular / 허니윙 Basic / 레이드레이븐·페닉시아 High
   / 마젤란 Basic+High
+
+**팬텀세일 연결 — 우리 MA-001 해석과 일치함 (중요):**
+- `Gestate_Mech_Phantomsail`: "**Phantomsail's main body stays right next to
+  Marina, so it uses the StormMarine Subcore for the connection.**"
+- → 팬텀세일의 본체가 마리나 본체 바로 옆에 있어서 **연결에 스톰마리나 서브코어를
+  사용**한다는 것이 원작 설정. 우리가 만든 "팬텀세일은 ST-05에서 파생된 보조 채널을
+  쓴다"는 해석이 원작과 부합함. → **질문 C-1의 전반부는 사실상 해결됨.**
+
+**기타 발견:**
+- 비비안 배양: "Gestate a **clone** of Steelvivian"
+- 아우로라 배양: "Gestate '**Project kingmaker**'-Aurora" (미설명 프로젝트명)
 
 ## 마그나 포트리스 계열 (원작자 갤러리 글 + 개발 스크린샷, 2026-07-20~21)
 
@@ -189,12 +206,11 @@ Maidnoid Adventures 애드온 제작을 위한 설정 문의입니다.
 
 ## C. 캐릭터 (이미 만든 연출 검증)
 
-**C-1. 팬텀세일의 ST-05 보조 채널 해석이 맞나요?** ⚠️ *이미 배포된 동작*
-- 마리나와 팬텀세일을 함께 영입하면, 마리나가 주 연결을 유지하고 **팬텀세일은
-  성능을 조금 낮춘 보조 채널**을 쓰도록 구현했습니다.
-- 팬텀세일이 원래 ST-04 본인이니 **ST-04 계통의 자체 연결**을 갖는 게 더
-  맞을까요? 아니면 지금 해석이 자연스러운가요?
-- 자매 사이의 감정선은 경쟁·애정 중 어느 쪽에 무게를 두는 게 맞을까요?
+**C-1. 마리나와 팬텀세일 자매의 감정선은 어느 쪽에 무게를 두는 게 맞을까요?**
+- 연결 방식은 레시피 설명("팬텀세일의 본체가 마리나 옆에 있어 스톰마리나
+  서브코어를 사용")에서 확인했고, 저희 구현(마리나가 주 연결 / 팬텀세일은
+  ST-05 파생 보조 채널)도 그에 맞춰 두었습니다.
+- 남은 질문은 **감정선**입니다. 경쟁·애증·돌봄 중 어느 쪽이 맞나요?
   (현재 마리나 `자매 경쟁 강박`, 팬텀세일 `자매 간의 협동`으로 대칭 연출 중)
 
 **C-2. 라이언하트 코어 10개 회수 → 솔티 버스터 사양 해금, 괜찮을까요?**
