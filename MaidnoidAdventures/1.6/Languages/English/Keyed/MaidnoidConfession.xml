@@ -2,8 +2,15 @@
 <LanguageData>
   <!--
     Character-specific confession reactions for the numbered maidnoids.
-    MechLoversProposeUtil.ReactionText checks the defName key before the
-    personality key. {0} = confessing colonist, {1} = mech.
+
+    The keys belong to MechLovers (its ReactionText looks them up), but the
+    lines live here so all character voice work sits beside this mod's RimTalk
+    personas (MaidnoidPersonas.xml). Translation keys are shared across active
+    mods, so defining them here resolves correctly.
+
+    Convention: MechLovers_Accept_<mech defName> / MechLovers_Reject_<mech defName>
+    Lookup order is character-specific -> personality -> generic.
+    {0} = confessing colonist, {1} = mech.
   -->
 
   <!-- ST-05 Stormmarina - prim, bristles at any mention of Phantomsail -->

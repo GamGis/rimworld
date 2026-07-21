@@ -120,4 +120,7 @@ foreach ($name in $Mod) {
 }
 
 Write-Host ''
-$results | Format-Table -AutoSize
+# Format-Table 은 파이프로 잘릴 때(Select-Object 등) 예외를 내므로 직접 출력한다.
+foreach ($r in $results) {
+    Write-Host ("{0,-24} {1,-24} {2}" -f $r.Mod, $r.Status, $r.Hash)
+}

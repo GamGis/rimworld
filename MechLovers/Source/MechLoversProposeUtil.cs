@@ -54,7 +54,9 @@ namespace MechLovers
         {
             string prefix = accepted ? "MechLovers_Accept_" : "MechLovers_Reject_";
 
-            // 1) 캐릭터 전용 대사 (defName 기준, 해당 키가 번역에 있을 때만)
+            // 1) 캐릭터 전용 대사 (defName 기준, 해당 키가 번역에 있을 때만).
+            //    이 모드는 키만 조회하고 내용은 갖지 않는다. 메이드노이드 대사는
+            //    MaidnoidAdventures 의 MaidnoidConfession.xml 에 있다.
             string defName = mech?.def?.defName;
             if (!defName.NullOrEmpty())
             {

@@ -2,9 +2,15 @@
 <LanguageData>
   <!--
     고유 넘버링 메이드노이드 전용 고백 반응.
-    MechLoversProposeUtil.ReactionText 가 defName 키를 성격 대사보다 먼저 찾는다.
+
+    키 이름은 MechLovers 소유이지만(그쪽 ReactionText 가 조회), 대사 내용은
+    이 모드의 RimTalk 페르소나(MaidnoidPersonas.xml)와 말투를 맞춰야 하므로
+    캐릭터 텍스트를 한곳에 모으기 위해 MaidnoidAdventures 에 둔다.
+    번역 키는 활성 모드 전체가 공유하므로 여기 정의해도 정상 동작한다.
+
+    규칙: MechLovers_Accept_<기체 defName> / MechLovers_Reject_<기체 defName>
+    조회 우선순위는 캐릭터 전용 → 성격별 → 기본.
     {0} = 고백한 정착민, {1} = 메카.
-    말투는 MaidnoidAdventures의 RimTalk 페르소나와 맞춘다.
   -->
 
   <!-- ST-05 스톰마리나 — 새침한 해요체, 팬텀세일 언급에 발끈 -->

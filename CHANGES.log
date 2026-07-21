@@ -265,3 +265,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Verified by user in-game beforehand: the red pill operation does not appear on humans or non-battleform mascots (REL-CC item), and the bond hediffs are present on both sides (연인과의 유대 / 메카노이드와의 교감).
 - Builds: MA and ML Release 0 errors via build-deploy.ps1; 118 XML valid; all new files deployed and hash-verified.
 - In-game verification pending: protocols now appear only on their own family (Magellan should keep only the Azur protocol), relation shows 메카 연인 in Korean, and confessing to a numbered maidnoid gives the character line instead of the personality line.
+
+## 2026-07-21 - Maidnoid confession lines moved to MaidnoidAdventures
+
+- Per user preference the character-specific confession lines were moved from MechLovers to MaidnoidAdventures (ML_Reactions_Maidnoid.xml -> MaidnoidConfession.xml, Korean and English). Rationale: the lines are written to match this mod's RimTalk personas, so all character voice work stays together, and MechLovers stays a generic mod that owns the lookup but not maidnoid content.
+- This works because RimWorld merges Keyed translations across active mods; the same mechanism already lets MaidnoidAdventures reuse the Vivian mod's Viviantune_TargetGizmo_* keys. Both files document the convention (MechLovers_Accept_<defName> / _Reject_<defName>) and MechLoversProposeUtil now points to the new location in a comment.
+- Removed the stale copies from the deployed MechLovers folder; deployed the new files under MaidnoidAdventures. 120 XML valid, MechLovers rebuilt, DLL hash identical across build output, workspace and Mods.
+- build-deploy.ps1: replaced the final Format-Table with direct Write-Host lines. Format-Table threw a NullReferenceException whenever the script output was piped into Select-Object, which made a successful deploy look like a failure.
