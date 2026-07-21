@@ -230,3 +230,13 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 
 - Added Korean and English Steam BBCode patch notes covering the three new mascots, 14-mascot stacking aura/arrival behavior, optional RimWorld-style battle awakening art, Red Pill target restriction, completed English localization, and the safer scoped spawn filters.
 - Saved as `CozyCompanions/WORKSHOP_PATCH_NOTES.md`. This documentation-only change does not alter the deployed mod.
+
+## 2026-07-21 - MechLovers (REL-ML release prep)
+
+- Ship-ending duplication resolved (REL-001 item 2): deleted Patch_ShipEnding.cs, the old prefix on ShipCountdown.CountdownEnded that auto-sent every mech lover within 10 cells to the world pawn pool. Explicit boarding (Patch_MechLoverEndings: casket/shuttle gizmos plus the CompShuttle.IsAllowed postfix) is now the only path.
+- Verified before deleting, against the decompiled game: FindCryptosleepCasketFor, Building_Casket.Accepts and JobDriver_EnterCryptosleepCasket impose no humanlike/mechanoid restriction, and ShipCountdown.CountdownEnded lists any casket ContainedThing in the ending credits. So a mech lover placed in a casket still departs and is named in the credits - the removed patch was not carrying required behavior.
+- Removed the now-unused Keys_ShipEnding.xml (Korean and English) that only served the deleted patch's letter.
+- Added the missing settings Keyed entries in both languages: MechLovers_Setting_MechSocial and _Tip (they existed only in code).
+- About.xml refreshed in both languages: the MechBaby parent-relation line and the moods line said "planned" although HasMechBabyParentLink and eight ThoughtDefs are implemented. Feature list now covers marriage, personality injectors, bonds/anniversaries, mech social interactions, ending companionship, Cerebrex reactions, and RimTalk persona synergy. Auto-lovin' jobs were dropped from the text since no such JobDef exists.
+- Build: Release 0 warnings 0 errors; 78 XML valid. Deployed DLL + About + both Keyed files with RimWorld closed, stale ShipEnding keys removed from the deployed copy; hashes match.
+- In-game verification still pending (REL-ML): casket and shuttle boarding actually depart with the lover, settings toggle shows translated text, bonds/anniversaries behave over a long game.
