@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!--
+    Character-specific confession reactions for the numbered maidnoids.
+    MechLoversProposeUtil.ReactionText checks the defName key before the
+    personality key. {0} = confessing colonist, {1} = mech.
+  -->
+
+  <!-- ST-05 Stormmarina - prim, bristles at any mention of Phantomsail -->
+  <MechLovers_Accept_Mech_Marina>{1} shut down the navigation console and said nothing for a long moment. "...That wasn't on any of my charts." Then, quietly: "And don't tell Phantomsail yet. She'd never let me hear the end of it."</MechLovers_Accept_Mech_Marina>
+  <MechLovers_Reject_Mech_Marina>{1} turned back to the console. "I'm plotting a route right now. Later, when things settle." The screen was blank, but {0} chose not to mention it.</MechLovers_Reject_Mech_Marina>
+
+  <!-- ST-04 Phantomsail - lazy, teasing -->
+  <MechLovers_Accept_Mech_Phantomsail>{1} grinned and slung an arm over {0}'s shoulder. "Sure~ Though Mari's going to be insufferable when she finds out." She showed no intention of letting go.</MechLovers_Accept_Mech_Phantomsail>
+  <MechLovers_Reject_Mech_Phantomsail>{1} tilted her head slowly. "No rush~ I'm not going anywhere." For a refusal, it was far too fond.</MechLovers_Reject_Mech_Phantomsail>
+
+  <!-- ST-00 SteelVivian - gracefully semi-formal, quietly possessive -->
+  <MechLovers_Accept_Mech_Steelvivian>{1} smiled without looking up from her papers. "I wonder how many times you ran the numbers before saying that." At last she met {0}'s eyes. "Very well. Not a bad proposal at all, dear."</MechLovers_Accept_Mech_Steelvivian>
+  <MechLovers_Reject_Mech_Steelvivian>{1} set down her teacup. "There are many ways to keep you close. No need to rush into choosing one." Whether that was a refusal or a deferral was impossible to tell.</MechLovers_Reject_Mech_Steelvivian>
+
+  <!-- ST-01 SortieLion - soldierly formal, endearingly clumsy -->
+  <MechLovers_Accept_Mech_Sortie>{1} straightened up and snapped a salute. "First Maid Captain, accepting those feelings with honor!" Then, realizing how it sounded, she lowered her hand and laughed at herself.</MechLovers_Accept_Mech_Sortie>
+  <MechLovers_Reject_Mech_Sortie>{1} fussed with her helmet and looked away. "I'm, ah, not well versed in such matters. I'll go run a patrol first!" And she actually went on patrol.</MechLovers_Reject_Mech_Sortie>
+
+  <!-- SortieBuster - blunt and casual, politeness slipping back through -->
+  <MechLovers_Accept_Mech_SortieBuster>{1} answered shortly, greatsword resting on her shoulder. "Fine. Accepted." A moment later, in a lower voice: "...Thank you. It has been a long time since anyone said that."</MechLovers_Accept_Mech_SortieBuster>
+  <MechLovers_Reject_Mech_SortieBuster>{1} turned her gaze back toward the field. "Not now. It isn't over yet." She did not say what wasn't over.</MechLovers_Reject_Mech_SortieBuster>
+
+  <!-- ST-02 Azurtrail - bright and spirited, unabashedly materialistic -->
+  <MechLovers_Accept_Mech_Azurtrail>{1} spread her wings wide and beamed. "Alright! That means you're on my route now." Then she held out a hand. "For the record, anniversary gifts in silver, please."</MechLovers_Accept_Mech_Azurtrail>
+  <MechLovers_Reject_Mech_Azurtrail>{1} thought it over, then shook her head. "I still have so many routes left to chart." And then she added, "But I'll come find you first every time I land!"</MechLovers_Reject_Mech_Azurtrail>
+</LanguageData>

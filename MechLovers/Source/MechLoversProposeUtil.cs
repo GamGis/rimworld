@@ -48,21 +48,34 @@ namespace MechLovers
             return Mathf.Clamp(c, 0.02f, 0.98f);
         }
 
-        // 성격이 있으면 그 성격 전용 대사를, 없으면 기본 대사를 돌려준다.
-        // 같은 "수락"이라도 충성스러운 메카와 새침한 메카의 반응은 달라야 한다.
+        // 대사 우선순위: 캐릭터 전용 → 성격별 → 기본.
+        // 고유 넘버링 메이드노이드처럼 확립된 인물은 성격 대사보다 본인 대사가 어울린다.
         private static string ReactionText(Pawn worker, Pawn mech, bool accepted)
         {
+            string prefix = accepted ? "MechLovers_Accept_" : "MechLovers_Reject_";
+
+            // 1) 캐릭터 전용 대사 (defName 기준, 해당 키가 번역에 있을 때만)
+            string defName = mech?.def?.defName;
+            if (!defName.NullOrEmpty())
+            {
+                string named = prefix + defName;
+                if (named.CanTranslate())
+                    return named.Translate(worker.LabelShort, mech.LabelShort);
+            }
+
+            // 2) 성격별 대사
             PersonalityDef pers = MechLoversMod.PersonalitiesOn
                 ? mech.TryGetComp<Comp_MechPersonality>()?.Personality : null;
 
             string key = pers?.reactionKey;
             if (!key.NullOrEmpty())
             {
-                string full = (accepted ? "MechLovers_Accept_" : "MechLovers_Reject_") + key;
+                string full = prefix + key;
                 if (full.CanTranslate())
                     return full.Translate(worker.LabelShort, mech.LabelShort);
             }
 
+            // 3) 기본 대사
             return (accepted ? "MechLovers_Propose_Done" : "MechLovers_Propose_Failed")
                    .Translate(worker.LabelShort, mech.LabelShort);
         }

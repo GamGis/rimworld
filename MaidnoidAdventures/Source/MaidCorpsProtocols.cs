@@ -9,7 +9,22 @@ namespace MaidnoidAdventures
     public class MaidCorpsProtocolDef : Def
     {
         public int reconcileIntervalTicks = 600;
+
+        // 부서(계열)별 하위 기체 목록. 각 프로토콜은 자기 계열에만 적용된다.
+        public List<string> sortieSubordinates = new List<string>();
+        public List<string> vivianSubordinates = new List<string>();
+        public List<string> stormSubordinates = new List<string>();
+        public List<string> azurSubordinates = new List<string>();
+
+        // 구버전 호환: 계열 구분 없이 쓰던 통합 목록.
+        // 위 네 목록이 비어 있을 때만 사용되며, 이 경우 종전처럼 전 계열에 적용된다.
         public List<string> subordinateDefNames = new List<string>();
+
+        public bool HasPerFamilyLists =>
+            (sortieSubordinates != null && sortieSubordinates.Count > 0)
+            || (vivianSubordinates != null && vivianSubordinates.Count > 0)
+            || (stormSubordinates != null && stormSubordinates.Count > 0)
+            || (azurSubordinates != null && azurSubordinates.Count > 0);
 
         public override IEnumerable<string> ConfigErrors()
         {
@@ -23,9 +38,9 @@ namespace MaidnoidAdventures
                 yield return "reconcileIntervalTicks must be greater than zero.";
             }
 
-            if (subordinateDefNames == null || subordinateDefNames.Count == 0)
+            if (!HasPerFamilyLists && (subordinateDefNames == null || subordinateDefNames.Count == 0))
             {
-                yield return "subordinateDefNames must contain at least one defName.";
+                yield return "At least one subordinate list must contain a defName.";
             }
         }
     }
@@ -40,6 +55,11 @@ namespace MaidnoidAdventures
 
         private static MaidCorpsProtocolDef config;
         private static HashSet<string> subordinateDefNames;
+        private static HashSet<string> sortieFamily;
+        private static HashSet<string> vivianFamily;
+        private static HashSet<string> stormFamily;
+        private static HashSet<string> azurFamily;
+        private static bool familiesResolved;
         private static HediffDef sortieProtocolHediff;
         private static HediffDef vivianProtocolHediff;
         private static HediffDef stormProtocolHediff;
@@ -63,32 +83,84 @@ namespace MaidnoidAdventures
         private static HediffDef AzurProtocolHediff => azurProtocolHediff
             ?? (azurProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(AzurProtocolHediffDefName));
 
+        private static void AddAll(HashSet<string> set, List<string> names)
+        {
+            if (names == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < names.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(names[i]))
+                {
+                    set.Add(names[i]);
+                }
+            }
+        }
+
         public static bool IsEligibleSubordinate(Pawn pawn)
         {
             string defName = pawn?.def?.defName;
-            if (defName == null)
-            {
-                return false;
-            }
 
             if (subordinateDefNames == null)
             {
                 subordinateDefNames = new HashSet<string>(StringComparer.Ordinal);
                 MaidCorpsProtocolDef protocolDef = Config;
-                if (protocolDef?.subordinateDefNames != null)
+                if (protocolDef != null)
                 {
-                    for (int i = 0; i < protocolDef.subordinateDefNames.Count; i++)
+                    // 계열 목록과 구버전 통합 목록을 모두 합쳐 "하위 기체인가" 판정에 쓴다.
+                    AddAll(subordinateDefNames, protocolDef.subordinateDefNames);
+                    AddAll(subordinateDefNames, protocolDef.sortieSubordinates);
+                    AddAll(subordinateDefNames, protocolDef.vivianSubordinates);
+                    AddAll(subordinateDefNames, protocolDef.stormSubordinates);
+                    AddAll(subordinateDefNames, protocolDef.azurSubordinates);
+                }
+            }
+
+            return defName != null && subordinateDefNames.Contains(defName);
+        }
+
+        // 부서별 목록 준비. 계열 목록이 하나도 없으면 구버전 통합 목록을
+        // 네 계열 모두에 사용해 종전 동작을 유지한다.
+        private static void EnsureFamilies()
+        {
+            if (familiesResolved)
+            {
+                return;
+            }
+
+            familiesResolved = true;
+            MaidCorpsProtocolDef cfg = Config;
+
+            if (cfg == null || !cfg.HasPerFamilyLists)
+            {
+                IsEligibleSubordinate(null); // 통합 목록 초기화
+                sortieFamily = vivianFamily = stormFamily = azurFamily = subordinateDefNames;
+                return;
+            }
+
+            sortieFamily = ToSet(cfg.sortieSubordinates);
+            vivianFamily = ToSet(cfg.vivianSubordinates);
+            stormFamily = ToSet(cfg.stormSubordinates);
+            azurFamily = ToSet(cfg.azurSubordinates);
+        }
+
+        private static HashSet<string> ToSet(List<string> names)
+        {
+            HashSet<string> set = new HashSet<string>(StringComparer.Ordinal);
+            if (names != null)
+            {
+                for (int i = 0; i < names.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(names[i]))
                     {
-                        string configuredDefName = protocolDef.subordinateDefNames[i];
-                        if (!string.IsNullOrEmpty(configuredDefName))
-                        {
-                            subordinateDefNames.Add(configuredDefName);
-                        }
+                        set.Add(names[i]);
                     }
                 }
             }
 
-            return subordinateDefNames.Contains(defName);
+            return set;
         }
 
         public static void ReconcilePawn(Pawn pawn)
@@ -98,12 +170,20 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            EnsureFamilies();
+            string defName = pawn.def.defName;
             MaidCorpsProtocolWorldComponent progress = Progress;
             bool playerOwned = pawn.Faction == Faction.OfPlayer && !pawn.Dead;
-            EnsureHediff(pawn, SortieProtocolHediff, playerOwned && progress?.SortieProtocolUnlocked == true);
-            EnsureHediff(pawn, VivianProtocolHediff, playerOwned && progress?.VivianProtocolUnlocked == true);
-            EnsureHediff(pawn, StormProtocolHediff, playerOwned && progress?.StormProtocolUnlocked == true);
-            EnsureHediff(pawn, AzurProtocolHediff, playerOwned && progress?.AzurProtocolUnlocked == true);
+
+            // 각 프로토콜은 자기 계열 하위 기체에게만 적용된다.
+            EnsureHediff(pawn, SortieProtocolHediff,
+                playerOwned && progress?.SortieProtocolUnlocked == true && sortieFamily.Contains(defName));
+            EnsureHediff(pawn, VivianProtocolHediff,
+                playerOwned && progress?.VivianProtocolUnlocked == true && vivianFamily.Contains(defName));
+            EnsureHediff(pawn, StormProtocolHediff,
+                playerOwned && progress?.StormProtocolUnlocked == true && stormFamily.Contains(defName));
+            EnsureHediff(pawn, AzurProtocolHediff,
+                playerOwned && progress?.AzurProtocolUnlocked == true && azurFamily.Contains(defName));
         }
 
         public static void ReconcileAll()

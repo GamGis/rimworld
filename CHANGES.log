@@ -255,3 +255,13 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - User tested the ship launch with a mech lover placed via the 동면관 탑승 gizmo. Credits listed "탈출한 정착민: Trofim, 마젤란 1" and left the other four colonists behind, confirming a mech in a cryptosleep casket departs and is named in the ending.
 - Critically, the other mechs on the map (스크랩 퀸, 비비안스폰, 베스페라크, 워 엠프리스) did not depart - they only produced the vanilla control-loss messages. This confirms the removal of Patch_ShipEnding stopped the old radius-10 auto-send behavior.
 - REL-ML remaining in-game items: shuttle boarding, bond stage at 15 days plus the mechanitor bandwidth +1, and the one-shot anniversary letter at one year.
+
+## 2026-07-21 - MaidCorps protocols split per family + ML translation and confession fixes
+
+- User asked why Magellan carried the "비비안 최적화 패키지". Cause: MaidCorpsProtocolDef had a single flat subordinateDefNames list, so every unlocked protocol applied to every subordinate and the buffs stacked corps-wide as more were unlocked.
+- MaidCorpsProtocolDef now has per-family lists (sortieSubordinates, vivianSubordinates, stormSubordinates, azurSubordinates); ReconcilePawn only grants a protocol to its own family. The legacy subordinateDefNames field is kept and used for all four families when no per-family list is present, so an older config still behaves as before. Eligibility checks union every list.
+- Fixed untranslated relation labels: MechLovers had NO Korean DefInjected folder at all, and four PawnRelationDef labels are English in the base defs, so Korean games showed "mech lover". Added Korean DefInjected/PawnRelationDef with 메카 연인 / 메카 배우자 / 메카 부모 / 메카 자녀. (Other defs were unaffected because their base labels are already Korean.)
+- Confession lines: MechLoversProposeUtil.ReactionText now resolves character-specific keys first (MechLovers_Accept_<defName> / _Reject_<defName>), falling back to the personality reactionKey and then the generic line. Added accept and reject lines in Korean and English for the six persona'd maidnoids (Marina, Phantomsail, SteelVivian, SortieLion, SortieBuster, Azurtrail), matching their RimTalk persona speech registers.
+- Verified by user in-game beforehand: the red pill operation does not appear on humans or non-battleform mascots (REL-CC item), and the bond hediffs are present on both sides (연인과의 유대 / 메카노이드와의 교감).
+- Builds: MA and ML Release 0 errors via build-deploy.ps1; 118 XML valid; all new files deployed and hash-verified.
+- In-game verification pending: protocols now appear only on their own family (Magellan should keep only the Azur protocol), relation shows 메카 연인 in Korean, and confessing to a numbered maidnoid gives the character line instead of the personality line.
