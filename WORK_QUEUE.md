@@ -118,20 +118,20 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 
 ### REL-ML: MechLovers — 보류
 
-- [ ] 우주선 엔딩 이중 구현 정리: `Patch_ShipEnding.cs`(반경 10칸 자동 탈출) 제거, 명시적 탑승(`Patch_MechLoverEndings.cs`)을 정본으로.
-- [ ] `MechLovers_Setting_MechSocial`(+`_Tip`) Keyed 한/영 추가.
+- [x] 우주선 엔딩 이중 구현 정리 (2026-07-21): `Patch_ShipEnding.cs` 제거. 바닐라 디컴파일로 관 진입에 종족 제약이 없고 크레딧이 관 내용물을 그대로 표기함을 확인 후 삭제. 전용 Keyed(Keys_ShipEnding)도 정리.
+- [x] `MechLovers_Setting_MechSocial`(+`_Tip`) Keyed 한/영 추가 (2026-07-21).
 - [ ] 관·셔틀 엔딩과 유대/기념일 인게임 테스트.
-- [ ] About의 "지원 예정" 문구를 구현 현황에 맞게 갱신.
+- [x] About 갱신 (2026-07-21): MechBaby 부모 관계·무드가 이미 구현돼 있어 "예정" 문구 수정, 실제 기능(결혼·인격 부여기·유대/기념일·사회 상호작용·엔딩 동반·세레브렉스·RimTalk) 반영. 미구현인 auto-lovin 문구는 삭제.
 
 ### REL-GG: GravshipGarden — 보류
 
 - [x] Royalty 미설치 가드 (2026-07-21 수정·배포 완료 — 바깥 Conditional로 3개 작업 래핑).
-- [ ] Release 구성으로 재빌드·재배포 (현 배포 DLL은 Debug 추정).
+- [x] Release 재빌드·재배포 (2026-07-21): build-deploy.ps1로 처리, 디컴파일로 AssemblyConfiguration("Release") 확인.
 - [ ] 특수나무 이식·씨앗·구세이브 인게임 테스트.
 
 ### REL-공통
 
-- [ ] 공통 빌드 스크립트: Release 빌드 → 1.6/Assemblies 반영 → 해시 확인 → Mods 배포 고정 (GG·MM·PA의 Debug DLL 정리 겸용).
+- [x] 공통 빌드 스크립트 (2026-07-21): `build-deploy.ps1` 추가, 11개 모드 전체 Release 재배포 완료. AGENTS.md에 표준 경로로 명시.
 - [ ] (다음 MM 릴리즈) 낚시 중복 패치 정리: `FishingPatches.cs` vs `Patch_FishingPhantomSail.cs` 한쪽만 유지.
 
 ## DESIGN
