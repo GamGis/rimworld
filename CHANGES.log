@@ -240,3 +240,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - About.xml refreshed in both languages: the MechBaby parent-relation line and the moods line said "planned" although HasMechBabyParentLink and eight ThoughtDefs are implemented. Feature list now covers marriage, personality injectors, bonds/anniversaries, mech social interactions, ending companionship, Cerebrex reactions, and RimTalk persona synergy. Auto-lovin' jobs were dropped from the text since no such JobDef exists.
 - Build: Release 0 warnings 0 errors; 78 XML valid. Deployed DLL + About + both Keyed files with RimWorld closed, stale ShipEnding keys removed from the deployed copy; hashes match.
 - In-game verification still pending (REL-ML): casket and shuttle boarding actually depart with the lover, settings toggle shows translated text, bonds/anniversaries behave over a long game.
+
+## 2026-07-21 - Common build/deploy script + Release DLLs for all mods (REL-공통, REL-GG)
+
+- Added build-deploy.ps1 at the workspace root, fixing the queued "빌드 경로가 모드마다 제각각" item. Output paths genuinely differ (Assemblies\, ..\1.6\Assemblies\, bin, MSBuild default), so the script builds Release, locates the produced DLL by AssemblyName regardless of path, copies it into the workspace <Mod>/1.6/Assemblies/, aborts game-folder deployment while RimWorld is running, deploys, and verifies SHA256 across workspace and Mods.
+- Fixed during testing: the first version only accepted a DLL newer than the build start, so an incremental build with nothing to compile reported "DLL 못 찾음" (hit on GravshipGarden). It now falls back to the newest existing output and excludes the workspace 1.6/Assemblies copy from the candidate list so a stale deploy target can never be mistaken for build output.
+- Ran it across all 11 mods: every one built Release 0 errors and deployed with matching hashes.
+- Verified by decompiling the deployed DLLs that GravshipGarden, MechanoidMilk and ProductionAdjuster now report AssemblyConfiguration("Release"), closing REL-001 item 6 (they had been Debug builds).
+- AGENTS.md documents the script as the standard build/deploy path.
+- Note: this rebuilt and redeployed every mod's DLL, so all deployed assemblies now match current source. In-game smoke test recommended across mods, not just GravshipGarden.

@@ -29,6 +29,7 @@ This directory is the shared source workspace for Codex and Claude Code. Read th
 - Do not use reward hacking: rewards must be tied to clear gameplay progress, have a narrow scope, and fit the source character or mod's established balance.
 - Verify external package IDs from the source mod's `About.xml`; do not infer them from folder names or display names.
 - Keep source and deployed DLL synchronized. After a C# change, build the affected project and replace only that mod's matching DLL/source files.
+- Prefer `build-deploy.ps1` at the workspace root for this. It builds Release (output paths differ per mod, so it locates the produced DLL), copies it into the workspace `<Mod>/1.6/Assemblies/`, refuses to touch the game folder while RimWorld is running, deploys, and verifies SHA256. Usage: `.\build-deploy.ps1 GravshipGarden` (one or more mods), no argument for all, `-NoDeploy` to build only.
 
 ## XML, Localization, And Metadata
 
