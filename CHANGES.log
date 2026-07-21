@@ -249,3 +249,9 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Verified by decompiling the deployed DLLs that GravshipGarden, MechanoidMilk and ProductionAdjuster now report AssemblyConfiguration("Release"), closing REL-001 item 6 (they had been Debug builds).
 - AGENTS.md documents the script as the standard build/deploy path.
 - Note: this rebuilt and redeployed every mod's DLL, so all deployed assemblies now match current source. In-game smoke test recommended across mods, not just GravshipGarden.
+
+## 2026-07-21 - MechLovers ship ending verified in-game
+
+- User tested the ship launch with a mech lover placed via the 동면관 탑승 gizmo. Credits listed "탈출한 정착민: Trofim, 마젤란 1" and left the other four colonists behind, confirming a mech in a cryptosleep casket departs and is named in the ending.
+- Critically, the other mechs on the map (스크랩 퀸, 비비안스폰, 베스페라크, 워 엠프리스) did not depart - they only produced the vanilla control-loss messages. This confirms the removal of Patch_ShipEnding stopped the old radius-10 auto-send behavior.
+- REL-ML remaining in-game items: shuttle boarding, bond stage at 15 days plus the mechanitor bandwidth +1, and the one-shot anniversary letter at one year.
