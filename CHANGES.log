@@ -365,3 +365,26 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 부수 정리: CozyCompanions/1.6/Languages/English/DefInjected/ 아래 브레이스 미확장으로 생긴 빈 junk 폴더
   "{ThingDef,DamageDef,HediffDef,RecipeDef,ThoughtDef}" 삭제(워크스페이스+배포본). RimWorld가 스킵하던 것.
 - ML/CC 빌드·배포·해시 일치. 미검증: 영어로 게임 실행 시 성격 라벨/페르소나가 영어로 표시되는지 인게임 확인.
+
+[2026-07-21] Claude — 한국어 조사 형식 수정 + 유대 기념일 다중 파트너/테스트 주기
+- 한국어 조사(josa) 자동 치환 형식 오류 수정. RimWorld LanguageWorker_Korean.JosaPattern은
+  여는 괄호가 앞에 오는 형태만 치환한다: (은)는 (이)가 (을)를 (와)과 (으)로 (아)야 (이)어 (이).
+  "은(는)" "을(를)" "과(와)"처럼 괄호가 뒤면 치환 안 되고 "trofim은(는)" 그대로 노출됨.
+  전 모드 트리 전수 검색 → 5개 라인 수정:
+  · MA/MaidnoidConfession.xml: {0}은(는)→{0}(은)는(L18), {0}을(를)→{0}(을)를(L25,L29)
+  · ML/ML_Awakening_Keyed.xml: {1}과(와)→{1}(와)과(L5,L6)
+  재검색 결과 잔여 0건.
+- 유대 기념일(GameComponent_MechLoverAnniversary): 최연장 파트너 1명만 검사하던 것을
+  모든 메카 파트너 전수 검사로 변경(CheckAnniversaries). 각 파트너의 관계 시작 시각 기준으로
+  개별 기념일 발동.
+- ⚠ 테스트값 적용(배포 전 원복 필요): 주기 1년→12시간(PeriodTicks 3600000→30000),
+  검사 간격 하루→1시간(CheckIntervalTicks 60000→2500). 12시간 경계를 놓치지 않게 검사 빈도 상향.
+- ML/MA 빌드·배포·해시 일치.
+
+[2026-07-21] Claude — 유대 기념일 파트너 단위 중복 제거 + 테스트값 원복
+- 인게임 테스트에서 중복 발견: 한 메카에 연인+약혼(+배우자) 관계가 겹치면 관계마다 편지가 떠
+  (솔티라이언 2개, 마젤란 2개) 파트너당 시작 시각도 제각각(6년/77년)이었다.
+- 수정: CheckAnniversaries를 관계 순회 → 파트너(메카) 단위 중복 제거로 변경(_partnerStartTicks).
+  같은 파트너의 여러 관계 중 가장 이른 시작 시각만 사용 → 파트너당 편지 1개, 숫자 일관.
+- 테스트값 원복: PeriodTicks 30000→3600000L(1년), CheckIntervalTicks 2500→60000(하루). 검증 완료.
+- ML 빌드·배포·해시 일치.

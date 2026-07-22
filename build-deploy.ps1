@@ -116,6 +116,54 @@ foreach ($name in $Mod) {
         }
     }
 
+    # 콘텐츠(Defs/Languages/Patches/Textures/About 등) 동기화.
+    # DLL만 배포하던 탓에 XML 수정이 게임에 반영되지 않는 사고가 반복돼 추가했다.
+    # 워크스페이스가 원본이지만 게임 폴더를 직접 편집하는 경우가 있으므로,
+    # 배포본이 더 최신인 파일은 덮어쓰지 않고 CONFLICT 로 보고만 한다.
+    if (-not $NoDeploy -and -not $deployBlocked) {
+        $depRoot = Join-Path $modsRoot $name
+        if (Test-Path $depRoot) {
+            $copied = 0
+            $conflicts = @()
+            $skipDirs = @('\Source\', '\obj\', '\bin\', '\.git\', '\1.6\Assemblies\')
+
+            foreach ($file in Get-ChildItem $modDir -Recurse -File -ErrorAction SilentlyContinue) {
+                $rel = $file.FullName.Substring($modDir.Length).TrimStart('\')
+                $relDir = '\' + $rel
+                if ($skipDirs | Where-Object { $relDir -like "*$_*" }) { continue }
+                # 작업 메모는 배포 대상이 아니다
+                if ($rel -like '*.md') { continue }
+
+                $target = Join-Path $depRoot $rel
+                if (Test-Path $target) {
+                    $t = Get-Item $target
+                    # 내용이 같으면 할 일 없음. Copy-Item 이 수정 시각을 보존하지 않아
+                    # 시각 비교만으로는 방금 배포한 파일도 '더 최신'으로 잡히므로 해시로 판정한다.
+                    if ($t.Length -eq $file.Length -and
+                        (Get-FileHash $target).Hash -eq (Get-FileHash $file.FullName).Hash) {
+                        if ($t.LastWriteTime -ne $file.LastWriteTime) { $t.LastWriteTime = $file.LastWriteTime }
+                        continue
+                    }
+                    # 내용이 다르고 배포본이 더 최신 = 게임 폴더에서 직접 수정했을 가능성
+                    if ($t.LastWriteTime -gt $file.LastWriteTime) { $conflicts += $rel; continue }
+                }
+                else {
+                    $targetDir = Split-Path $target -Parent
+                    if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Force $targetDir | Out-Null }
+                }
+                Copy-Item $file.FullName $target -Force
+                # 다음 실행에서 방향 판정이 의미를 갖도록 수정 시각을 원본과 맞춘다
+                (Get-Item $target).LastWriteTime = $file.LastWriteTime
+                $copied++
+            }
+
+            if ($copied -gt 0) { Write-Host "  콘텐츠 $copied 개 반영" -ForegroundColor DarkGray }
+            foreach ($c in $conflicts) {
+                Write-Warning "$name : 배포본이 더 최신이라 건너뜀 (게임 폴더에서 직접 수정?) -> $c"
+            }
+        }
+    }
+
     $results += [pscustomobject]@{ Mod = $name; Status = $status; Hash = $hash.Substring(0, 16) }
 }
 

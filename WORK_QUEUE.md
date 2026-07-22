@@ -238,6 +238,15 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 - 실사용 테스트 지속.
 - `JobGiver_GetRest`의 두 Postfix는 향후 리팩터링 때 순서를 명시하거나 하나로 합칠지 검토한다.
 
+### GravshipGarden
+
+- GG-002: 물/흙 타일 경계가 자연 지형처럼 부드럽게 이어지지 않고 "칼로 자른 듯" 날카롭게 처리됨
+  (창작마당 댓글 2026-07-21). 호수정원 등을 꾸밀 때 미관이 아쉽다는 피드백.
+  · 조사 필요: 바닐라 자연 지형의 경계 부드러움은 terrain edge/smoothing(예: `TerrainDef`의
+    `edgeType`, `renderPrecedence`, Fertility/자연 타일의 자동 블렌딩) 처리 방식 확인.
+  · 우리 물·흙 타일 TerrainDef가 이 경계 처리를 어떻게 지정하는지 대조 후, 자연 타일과 같은
+    부드러운 경계가 나오도록 조정 검토. 상태: `조사 대기`.
+
 ### GiverFarewellnReunion / MoreRaces
 
 - GiverFnR은 현재 배포 보류. 소스-DLL 동기화 및 번역은 재개 결정 때 진행한다.
