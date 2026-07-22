@@ -137,6 +137,26 @@ namespace MechLovers
                 typeof(Patch_EndGameMechCredits),
                 nameof(Patch_EndGameMechCredits.Prefix));
 
+            // 메카 성애) 사람 상대 로맨스 차단 — 세 경로 모두 덮는다.
+            //  · RomanceEligiblePair: 플레이어 우클릭/사회탭 로맨스 판정
+            //  · AttractedToGender: 성별 끌림 기반 후보 추림
+            //  · InteractionWorker_RomanceAttempt.RandomSelectionWeight: AI 자율 유혹(위 둘을 안 탐)
+            TryPatch(harmony,
+                AccessTools.Method(typeof(RelationsUtility), nameof(RelationsUtility.RomanceEligiblePair)),
+                "RomanceEligiblePair",
+                typeof(Patch_RomanceEligiblePair),
+                nameof(Patch_RomanceEligiblePair.Postfix));
+            TryPatch(harmony,
+                AccessTools.Method(typeof(RelationsUtility), nameof(RelationsUtility.AttractedToGender)),
+                "AttractedToGender",
+                typeof(Patch_AttractedToGender),
+                nameof(Patch_AttractedToGender.Postfix));
+            TryPatch(harmony,
+                AccessTools.Method(typeof(InteractionWorker_RomanceAttempt), "RandomSelectionWeight"),
+                "RomanceAttemptWeight",
+                typeof(Patch_RomanceAttempt_Weight),
+                nameof(Patch_RomanceAttempt_Weight.Postfix));
+
             // 메카 ThingDef에 사회 탭 등록
             try
             {

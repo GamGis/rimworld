@@ -388,3 +388,20 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   같은 파트너의 여러 관계 중 가장 이른 시작 시각만 사용 → 파트너당 편지 1개, 숫자 일관.
 - 테스트값 원복: PeriodTicks 30000→3600000L(1년), CheckIntervalTicks 2500→60000(하루). 검증 완료.
 - ML 빌드·배포·해시 일치.
+
+[2026-07-21] Claude — 메카 성애(Mechanophile) 인간 로맨스 차단 버그 수정 (인게임 발견)
+- 증상: 메카 성애 특성 정착민(브라이스)이 인간 여성(셀)을 "유혹하는 중". 특성 설명은
+  "사람에게 끌리지 않는다"인데 실제로 아무것도 안 막고 있었음.
+- 원인: Mechanophile.cs의 Patch_RomanceEligiblePair / Patch_AttractedToGender가 클래스로 정의만
+  되어 있고 [HarmonyPatch] 어트리뷰트도, PatchAll도, 수동 harmony.Patch 등록도 없어 완전한 죽은 코드.
+  → 특성이 로맨스를 한 번도 막은 적 없음.
+- 추가 원인(디컴파일 확인): AI 자율 유혹 경로 InteractionWorker_RomanceAttempt.RandomSelectionWeight는
+  AttractedToGender/RomanceEligiblePair를 아예 참조하지 않음. 위 두 패치만으로는 자율 유혹이 안 막힘.
+  (AttractedToGender 호출처는 RelationsUtility.RomanceEligiblePair@188, RomanceOption@339 뿐;
+   RomanceEligiblePair 호출처는 RomanceOption@345, SocialCardUtility@1099 — 전부 플레이어 경로.)
+- 수정: 세 패치를 HarmonyPatches 등록.
+  · RelationsUtility.RomanceEligiblePair (우클릭/사회탭 로맨스 판정)
+  · RelationsUtility.AttractedToGender (성별 끌림 후보 추림)
+  · InteractionWorker_RomanceAttempt.RandomSelectionWeight (AI 자율 유혹) — 신규 Patch_RomanceAttempt_Weight,
+    메카 성애자↔사람이면 가중치 0. 우리 코드는 AttractedToGender 미의존 확인 → 메카 고백엔 영향 없음.
+- ML 빌드·배포·해시 일치. 미검증: 재시작 후 메카 성애자가 사람을 유혹/고백 못 하고 메카에는 정상 고백되는지.

@@ -87,6 +87,24 @@ namespace MechLovers
         }
     }
 
+    // ---------- AI 자율 로맨스(유혹) 차단 ----------
+    // InteractionWorker_RomanceAttempt.RandomSelectionWeight는 성별 끌림/RomanceEligiblePair를
+    // 보지 않으므로(디컴파일 확인), 위 두 패치만으로는 AI가 스스로 사람에게 걸어오는 유혹을 못 막는다.
+    // 메카 성애자 ↔ 사람 조합이면 이 상호작용의 선택 가중치를 0으로 만들어 시도 자체를 차단한다.
+    public static class Patch_RomanceAttempt_Weight
+    {
+        public static void Postfix(Pawn initiator, Pawn recipient, ref float __result)
+        {
+            if (__result <= 0f) return;
+
+            if ((MechanophileUtil.IsMechanophile(initiator) && MechanophileUtil.IsHumanTarget(recipient)) ||
+                (MechanophileUtil.IsMechanophile(recipient) && MechanophileUtil.IsHumanTarget(initiator)))
+            {
+                __result = 0f;
+            }
+        }
+    }
+
     // ---------- 메카 연인이 있을 때의 기분 (특성 전용) ----------
     // 일반 폰도 메카 연인이 있으면 기분이 오르지만(ThoughtWorker_WithMechLover),
     // 메카 성애자는 "이게 바로 내가 원하던 것" 이라 더 큰 보너스를 받는다.
