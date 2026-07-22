@@ -71,17 +71,14 @@ namespace MechLovers
                 HasRelationEither(MechLoversDefOf.MechLovers_MechSpouse, human, mech))
                 return new AcceptanceReport("MechLovers_Engage_AlreadyMarried".Translate());
 
-            Pawn otherFiance = GetOtherRelationPawn(human, PawnRelationDefOf.Fiance, mech)
-                               ?? GetOtherRelationPawn(mech, PawnRelationDefOf.Fiance, human);
-            if (otherFiance != null)
-                return new AcceptanceReport("MechLovers_Engage_HasOtherFiance".Translate(otherFiance.LabelShort));
-
-            Pawn spouse = GetOtherRelationPawn(human, PawnRelationDefOf.Spouse, mech)
-                          ?? GetOtherRelationPawn(mech, PawnRelationDefOf.Spouse, human)
-                          ?? GetOtherRelationPawn(human, MechLoversDefOf.MechLovers_MechSpouse, mech)
-                          ?? GetOtherRelationPawn(mech, MechLoversDefOf.MechLovers_MechSpouse, human);
-            if (spouse != null)
-                return new AcceptanceReport("MechLovers_Engage_HasSpouse".Translate(spouse.LabelShort));
+            // 다른 약혼자/배우자가 있어도 막지 않는다. 바닐라도 복수 약혼·결혼 자체는 허용하고,
+            // 이념 계율(GotMarried_SpouseCount_*)로만 제한한다
+            // — InteractionWorker_MarriageProposal.RandomSelectionWeight와 동일한 판정을 쓴다.
+            // 이념이 없으면 DoerWillingToDo가 항상 true라 제한이 걸리지 않는다.
+            // 메카는 Ideo가 없으므로 사람 쪽만 확인한다.
+            if (!new HistoryEvent(human.GetHistoryEventForSpouseAndFianceCountPlusOne(),
+                    human.Named(HistoryEventArgsNames.Doer)).DoerWillingToDo())
+                return new AcceptanceReport("IdeoligionForbids".Translate());
 
             return true;
         }
@@ -103,13 +100,6 @@ namespace MechLovers
         {
             if (def == null || a?.relations == null || b?.relations == null) return false;
             return a.relations.DirectRelationExists(def, b) || b.relations.DirectRelationExists(def, a);
-        }
-
-        private static Pawn GetOtherRelationPawn(Pawn pawn, PawnRelationDef def, Pawn except)
-        {
-            if (pawn?.relations == null || def == null) return null;
-            Pawn other = pawn.relations.GetFirstDirectRelationPawn(def);
-            return other != null && other != except ? other : null;
         }
 
         public static void Engage(Pawn human, Pawn mech)
@@ -316,10 +306,17 @@ namespace MechLovers
             int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
             Prune(now);
 
-            string lower = text.ToLowerInvariant();
-            bool looksLikeMarriage = lower.Contains("결혼식") || lower.Contains("marriage") || lower.Contains("wedding");
-            bool looksLikeCancel = lower.Contains("취소") || lower.Contains("called off") || lower.Contains("cancelled") || lower.Contains("canceled");
-            if (!looksLikeMarriage || !looksLikeCancel) return false;
+            // 언어 독립: 바닐라 "결혼식 취소" 메시지 템플릿(MessageMarriageCeremonyCalledOff)의
+            // 고정 조각으로 판정한다. 구버전/보조로 한국어·영어 리터럴도 함께 인정한다.
+            bool looksLikeCalledOff = MechLoversI18n.ContainsKeyTemplate(text, "MessageMarriageCeremonyCalledOff");
+            if (!looksLikeCalledOff)
+            {
+                string lower = text.ToLowerInvariant();
+                bool looksLikeMarriage = lower.Contains("결혼식") || lower.Contains("marriage") || lower.Contains("wedding");
+                bool looksLikeCancel = lower.Contains("취소") || lower.Contains("called off") || lower.Contains("cancelled") || lower.Contains("canceled");
+                looksLikeCalledOff = looksLikeMarriage && looksLikeCancel;
+            }
+            if (!looksLikeCalledOff) return false;
 
             for (int i = 0; i < completedPairs.Count; i++)
             {

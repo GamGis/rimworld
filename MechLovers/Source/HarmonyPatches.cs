@@ -130,6 +130,13 @@ namespace MechLovers
                 typeof(Patch_LoverRevival),
                 nameof(Patch_LoverRevival.Postfix));
 
+            // 로얄티 승천 엔딩) "탈출한 정착민" 목록에 동승한 플레이어 메카 추가
+            TryPatchPrefix(harmony,
+                AccessTools.Method(typeof(QuestPart_EndGame), nameof(QuestPart_EndGame.Notify_QuestSignalReceived)),
+                "EndGameMechCredits",
+                typeof(Patch_EndGameMechCredits),
+                nameof(Patch_EndGameMechCredits.Prefix));
+
             // 메카 ThingDef에 사회 탭 등록
             try
             {
@@ -306,19 +313,36 @@ namespace MechLovers
             if (!MechWeddingUtil.IsMech(__instance)) return;
             if (__result.NullOrEmpty()) return;
 
-            // CompInspectStringExtra adds the expressive ML line. Vanilla Lord duties add a second,
-            // generic line like "결혼식 참여 중: 떠드는 중." once mechanoids are enrolled in the Lord.
-            if (!__result.Contains("결혼식 참여 중:")) return;
+            // CompInspectStringExtra가 표현력 있는 ML 라인을 추가한다. 메카를 결혼식 Lord에
+            // 편입시키면 바닐라가 "결혼식 참여 중: 떠드는 중." 같은 일반 라인을 하나 더 붙인다.
+            // 언어 독립: 바닐라 Lord 접두어(LordReportAttendingMarriageCeremony)로 라인을 식별하고,
+            // 우리 Comp가 실제로 만드는 라인만 남긴다.
+            string prefix = MechLoversI18n.MarriageLordPrefix;
+            if (prefix.NullOrEmpty() || !__result.Contains(prefix)) return;
+
+            // 남길 우리 라인이 없으면(결혼식 맥락 아님) 아무것도 지우지 않는다.
+            string ourLine = Comp_MechPersonality.WeddingInspectLine(__instance)?.Trim();
+            if (ourLine.NullOrEmpty()) return;
 
             string[] lines = __result.Split('\n');
             List<string> kept = new List<string>(lines.Length);
+            bool ourLineKept = false;
             for (int i = 0; i < lines.Length; i++)
             {
                 string line = lines[i];
                 string trimmed = line.Trim();
-                bool isWeddingLine = trimmed.StartsWith("결혼식 참여 중:") || trimmed.StartsWith("결혼식 참여중:");
-                bool isMechLoversLine = trimmed.Contains("와 결혼!") || trimmed.Contains("의 곁을 지키는 중.");
-                if (isWeddingLine && !isMechLoversLine) continue;
+
+                if (trimmed.StartsWith(prefix))
+                {
+                    // 접두어로 시작하는 라인은 우리 라인 한 개만 유지, 나머지(바닐라 일반 라인)는 제거.
+                    if (!ourLineKept && trimmed == ourLine)
+                    {
+                        ourLineKept = true;
+                        kept.Add(line.TrimEnd('\r'));
+                    }
+                    continue;
+                }
+
                 kept.Add(line.TrimEnd('\r'));
             }
 

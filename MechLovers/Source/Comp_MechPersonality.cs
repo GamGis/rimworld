@@ -115,7 +115,10 @@ namespace MechLovers
             return result;
         }
 
-        private static string WeddingInspectLine(Pawn mech)
+        // 우리가 만드는 결혼식 표시 라인. 바닐라 Lord 접두어(LordReportAttendingMarriageCeremony)를
+        // 그대로 써서 어떤 언어에서도 바닐라 라인과 스타일이 맞고, 중복 제거도 언어 독립적으로 된다.
+        // HarmonyPatches의 중복 제거 패치가 이 값을 그대로 비교하므로 internal 로 노출한다.
+        internal static string WeddingInspectLine(Pawn mech)
         {
             if (!MechWeddingUtil.IsMech(mech) || mech.Map?.lordManager == null) return null;
 
@@ -123,13 +126,15 @@ namespace MechLovers
             Pawn celebrant = null;
             if (!TryFindMarriageContext(mech, out partner, out celebrant)) return null;
 
+            string prefix = MechLoversI18n.MarriageLordPrefix;
+
             if (partner != null)
-                return "결혼식 참여 중: " + partner.LabelShort + "와 결혼!";
+                return prefix + ": " + "MechLovers_Wedding_Inspect_Marrying".Translate(partner.LabelShort);
 
             if (celebrant != null)
-                return "결혼식 참여 중: " + celebrant.LabelShort + "의 곁을 지키는 중.";
+                return prefix + ": " + "MechLovers_Wedding_Inspect_Guarding".Translate(celebrant.LabelShort);
 
-            return "결혼식 참여 중.";
+            return prefix.EndWithPeriod();
         }
 
         private static bool TryFindMarriageContext(Pawn mech, out Pawn partner, out Pawn celebrant)
@@ -249,6 +254,11 @@ namespace MechLovers
             if (inspect.NullOrEmpty()) return false;
             if (!ContainsAnyPawnLabel(inspect, mech)) return false;
 
+            // 결혼식 진행 중인 폰의 인스펙트 라인은 바닐라 Lord 접두어를 포함한다(언어 독립).
+            string prefix = MechLoversI18n.MarriageLordPrefix;
+            if (!prefix.NullOrEmpty() && inspect.Contains(prefix)) return true;
+
+            // 구버전/영어권 폴백
             return inspect.Contains("결혼") ||
                    inspect.IndexOf("marry", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    inspect.IndexOf("marriage", StringComparison.OrdinalIgnoreCase) >= 0 ||

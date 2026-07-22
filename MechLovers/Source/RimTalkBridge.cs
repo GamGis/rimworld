@@ -104,19 +104,52 @@ namespace MechLovers
             }
         }
 
-        // All MechLovers RimTalk persona texts.
-        // We auto-replace only empty/default/our own texts, preserving user-edited custom personas.
+        // MechLovers가 적용한 RimTalk 페르소나 텍스트 집합.
+        // 비어있음/기본값/우리 텍스트일 때만 자동 교체하고, 사용자가 수정한 커스텀 페르소나는 보존한다.
+        //
+        // 언어 교차 버그 수정: DefDatabase의 rimTalkPersona는 "현재 언어" 값만 담는다.
+        // 한국어로 페르소나가 적용되어 세이브에 저장된 뒤 중국어 등으로 켜면, 저장된 한국어
+        // 텍스트가 이 집합(현재=중국어)에 없어서 "사용자 커스텀"으로 오인 → 재번역이 막혔다.
+        // 그래서 우리가 배포한 모든 언어(한국어 원본 + 영어)의 페르소나 원문을 상시 포함시켜,
+        // 이전 언어로 적용된 페르소나도 우리 것으로 인식하고 활성 언어로 다시 번역되게 한다.
+        // ※ PersonalityDefs.xml(한국어 원본) 및 English DefInjected와 동기화 유지.
+        private static readonly string[] ShippedPersonaTexts =
+        {
+            // 한국어 (Def 원본)
+            "충직한 메카노이드: 주인을 향한 헌신과 보호 본능 - 따뜻하지만 단호하고, 늘 곁을 지키려는 어조.",
+            "새침한 메카노이드: 무뚝뚝하고 거리를 두지만 속은 다정 - 툴툴대면서도 챙기고, 칭찬에 약한 어조.",
+            "응석받이 메카노이드: 주인을 졸졸 따르며 관심을 갈구 - 어리광 섞이고, 외로움을 잘 타는 어조.",
+            "우아한 메카노이드: 품위 있고 도도함 - 세련되고 정제된 표현, 가끔 콧대 높은 어조.",
+            "상냥한 메카노이드: 다정하고 배려 깊음 - 부드럽고 따뜻하게 위로하는 어조.",
+            "성실한 메카노이드: 묵묵하고 근면 - 임무와 효율을 중시하는 간결하고 차분한 어조.",
+            "덜렁대는 메카노이드: 허당스럽고 실수 잦지만 밝음 - 엉뚱하고 친근한 어조.",
+            // English (DefInjected)
+            "Loyal Guardian-bot: Devoted and protective of its owner - warm yet firm, always staying close.",
+            "Prim Machine: Brusque and distant but soft inside - grumbles while caring, weak to praise.",
+            "Clingy Machine: Follows its owner around craving attention - childish, easily lonely tone.",
+            "Elegant Machine: Graceful and haughty - refined phrasing, occasionally proud.",
+            "Kind Machine: Gentle and considerate - soft, warm, comforting tone.",
+            "Diligent Machine: Quiet and hardworking - concise, calm, values duty and efficiency.",
+            "Clumsy Machine: Ditzy and error-prone but cheerful - quirky, friendly tone.",
+        };
+
         private static HashSet<string> OurTexts()
         {
             if (_ourTexts != null) return _ourTexts;
 
             _ourTexts = new HashSet<string>();
+            // 활성 언어의 현재 def 값
             foreach (PersonalityDef pd in DefDatabase<PersonalityDef>.AllDefsListForReading)
             {
                 if (!string.IsNullOrEmpty(pd.rimTalkPersona))
                 {
                     _ourTexts.Add(Normalize(pd.rimTalkPersona));
                 }
+            }
+            // 배포된 모든 언어의 원문(이전 세션에서 다른 언어로 적용됐던 경우 인식용)
+            foreach (string t in ShippedPersonaTexts)
+            {
+                _ourTexts.Add(Normalize(t));
             }
 
             return _ourTexts;
