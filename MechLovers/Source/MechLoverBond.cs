@@ -49,15 +49,16 @@ namespace MechLovers
     // 하루에 한 번만 관계 기념일을 검사한다. 같은 쌍의 연인/약혼/배우자 중복은 가장 이른 관계만 쓴다.
     public class GameComponent_MechLoverAnniversary : GameComponent
     {
-        private const int DayTicks = 60000;
-        private const long YearTicks = 3600000L;
+        // 유대 기념일: 관계 시작으로부터 1년(=60일)마다, 하루에 한 번 검사한다.
+        private const int CheckIntervalTicks = 60000;
+        private const long PeriodTicks = 3600000L;
 
         public GameComponent_MechLoverAnniversary(Game game) { }
 
         public override void GameComponentTick()
         {
             int now = Find.TickManager.TicksGame;
-            if (now % DayTicks != 0)
+            if (now % CheckIntervalTicks != 0)
             {
                 return;
             }
@@ -68,41 +69,63 @@ namespace MechLovers
                 List<Pawn> colonists = maps[i].mapPawns.FreeColonistsSpawned;
                 for (int j = 0; j < colonists.Count; j++)
                 {
-                    CheckAnniversary(colonists[j], now);
+                    CheckAnniversaries(colonists[j], now);
                 }
             }
         }
 
-        private static void CheckAnniversary(Pawn human, int now)
+        // 파트너(메카) 단위로 중복 없이 검사한다. 같은 메카에 연인·약혼·배우자 관계가
+        // 겹쳐 있어도 기념일은 한 번만 나며, 시작 시각은 가장 이른 관계(=처음 맺어진 시점)를 쓴다.
+        private static readonly Dictionary<Pawn, int> _partnerStartTicks = new Dictionary<Pawn, int>();
+
+        private static void CheckAnniversaries(Pawn human, int now)
         {
-            Pawn mech;
-            int startTicks;
-            if (human?.needs?.mood == null ||
-                !MechLoverRelationUtility.TryGetOldestLivingMechPartner(human, out mech, out startTicks) ||
-                startTicks <= 0)
+            if (human?.needs?.mood == null || human.relations?.DirectRelations == null)
             {
                 return;
             }
 
-            long elapsedTicks = now - startTicks;
-            if (elapsedTicks < YearTicks)
+            _partnerStartTicks.Clear();
+            List<DirectPawnRelation> relations = human.relations.DirectRelations;
+            for (int i = 0; i < relations.Count; i++)
             {
-                return;
+                DirectPawnRelation rel = relations[i];
+                Pawn mech = rel.otherPawn;
+                if (!MechLoverRelationUtility.IsPartnerRelation(rel.def) || mech == null || mech.Dead ||
+                    mech.RaceProps == null || !mech.RaceProps.IsMechanoid || rel.startTicks <= 0)
+                {
+                    continue;
+                }
+
+                // 같은 파트너의 여러 관계 중 가장 이른 시작 시각만 남긴다.
+                if (!_partnerStartTicks.TryGetValue(mech, out int existing) || rel.startTicks < existing)
+                {
+                    _partnerStartTicks[mech] = rel.startTicks;
+                }
             }
 
-            long currentYears = elapsedTicks / YearTicks;
-            long previousYears = (elapsedTicks - DayTicks) / YearTicks;
-            if (currentYears <= previousYears)
+            foreach (KeyValuePair<Pawn, int> kv in _partnerStartTicks)
             {
-                return;
-            }
+                long elapsedTicks = now - kv.Value;
+                if (elapsedTicks < PeriodTicks)
+                {
+                    continue;
+                }
 
-            human.needs.mood.thoughts.memories.TryGainMemory(MechLoverBondDefOf.MechLovers_Anniversary);
-            Find.LetterStack.ReceiveLetter(
-                "MechLovers_AnniversaryLetterLabel".Translate(),
-                "MechLovers_AnniversaryLetterText".Translate(human.LabelShort, mech.LabelShort, currentYears),
-                LetterDefOf.PositiveEvent,
-                new LookTargets(human, mech));
+                long currentPeriods = elapsedTicks / PeriodTicks;
+                long previousPeriods = (elapsedTicks - CheckIntervalTicks) / PeriodTicks;
+                if (currentPeriods <= previousPeriods)
+                {
+                    continue;
+                }
+
+                human.needs.mood.thoughts.memories.TryGainMemory(MechLoverBondDefOf.MechLovers_Anniversary);
+                Find.LetterStack.ReceiveLetter(
+                    "MechLovers_AnniversaryLetterLabel".Translate(),
+                    "MechLovers_AnniversaryLetterText".Translate(human.LabelShort, kv.Key.LabelShort, currentPeriods),
+                    LetterDefOf.PositiveEvent,
+                    new LookTargets(human, kv.Key));
+            }
         }
     }
 
