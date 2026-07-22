@@ -16,6 +16,7 @@ namespace MaidnoidAdventures
             MechSkillPatches.TryInstall(harmony);
             VivianThirdTuneSlotPatches.TryInstall(harmony);
             SSMerchantFlavor.TryInstall(harmony);
+            DossierBillRestriction.TryInstall(harmony);
         }
     }
 }

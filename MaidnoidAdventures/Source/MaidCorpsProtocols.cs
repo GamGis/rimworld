@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -178,8 +179,10 @@ namespace MaidnoidAdventures
             // 각 프로토콜은 자기 계열 하위 기체에게만 적용된다.
             EnsureHediff(pawn, SortieProtocolHediff,
                 playerOwned && progress?.SortieProtocolUnlocked == true && sortieFamily.Contains(defName));
+            // 비비안 패키지만 단계형: 전달한 연구 협력 기록 10권마다 +2%p (최대 5단계 = +10%).
             EnsureHediff(pawn, VivianProtocolHediff,
-                playerOwned && progress?.VivianProtocolUnlocked == true && vivianFamily.Contains(defName));
+                playerOwned && progress?.VivianProtocolUnlocked == true && vivianFamily.Contains(defName),
+                progress?.VivianProtocolTier ?? 1);
             EnsureHediff(pawn, StormProtocolHediff,
                 playerOwned && progress?.StormProtocolUnlocked == true && stormFamily.Contains(defName));
             EnsureHediff(pawn, AzurProtocolHediff,
@@ -194,7 +197,7 @@ namespace MaidnoidAdventures
             }
         }
 
-        private static void EnsureHediff(Pawn pawn, HediffDef hediffDef, bool shouldHave)
+        private static void EnsureHediff(Pawn pawn, HediffDef hediffDef, bool shouldHave, int severity = 1)
         {
             if (pawn?.health?.hediffSet == null || hediffDef == null)
             {
@@ -206,7 +209,13 @@ namespace MaidnoidAdventures
             {
                 if (current == null)
                 {
-                    pawn.health.AddHediff(HediffMaker.MakeHediff(hediffDef, pawn));
+                    current = HediffMaker.MakeHediff(hediffDef, pawn);
+                    current.Severity = severity;
+                    pawn.health.AddHediff(current);
+                }
+                else if (current.Severity != severity)
+                {
+                    current.Severity = severity;
                 }
                 return;
             }
@@ -283,12 +292,17 @@ namespace MaidnoidAdventures
         private bool vivianProtocolUnlocked;
         private bool stormProtocolUnlocked;
         private bool azurProtocolUnlocked;
+        private int vivianProtocolTier = 1;
         private bool needsInitialReconcile = true;
+
+        // 비비안 패키지 단계 상한. 기록 50권 = 5단계 = +10%.
+        public const int MaxVivianProtocolTier = 5;
 
         public bool SortieProtocolUnlocked => sortieProtocolUnlocked;
         public bool VivianProtocolUnlocked => vivianProtocolUnlocked;
         public bool StormProtocolUnlocked => stormProtocolUnlocked;
         public bool AzurProtocolUnlocked => azurProtocolUnlocked;
+        public int VivianProtocolTier => vivianProtocolTier;
 
         public MaidCorpsProtocolWorldComponent(World world) : base(world)
         {
@@ -301,6 +315,7 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref vivianProtocolUnlocked, "maidCorpsVivianProtocolUnlocked", false);
             Scribe_Values.Look(ref stormProtocolUnlocked, "maidCorpsStormProtocolUnlocked", false);
             Scribe_Values.Look(ref azurProtocolUnlocked, "maidCorpsAzurProtocolUnlocked", false);
+            Scribe_Values.Look(ref vivianProtocolTier, "maidCorpsVivianProtocolTier", 1);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -341,6 +356,22 @@ namespace MaidnoidAdventures
             Unlock(ref vivianProtocolUnlocked);
         }
 
+        // 기록 수가 늘어날 때마다 호출. 단계가 실제로 오를 때만 재적용한다.
+        public void SetVivianProtocolTier(int tier)
+        {
+            tier = Mathf.Clamp(tier, 1, MaxVivianProtocolTier);
+            if (tier == vivianProtocolTier)
+            {
+                return;
+            }
+
+            vivianProtocolTier = tier;
+            if (vivianProtocolUnlocked)
+            {
+                MaidCorpsProtocolUtility.ReconcileAll();
+            }
+        }
+
         public void UnlockStormProtocol()
         {
             Unlock(ref stormProtocolUnlocked);
@@ -364,7 +395,9 @@ namespace MaidnoidAdventures
 
         private void DiscoverExistingCompletions()
         {
-            if (!sortieProtocolUnlocked || !vivianProtocolUnlocked)
+            // 단계가 아직 최대가 아니면 기록 수를 다시 읽어야 하므로 계속 순회한다.
+            // 셋 다 확정되면 이 순회는 더 이상 돌지 않는다.
+            if (!sortieProtocolUnlocked || !vivianProtocolUnlocked || vivianProtocolTier < MaxVivianProtocolTier)
             {
                 foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
                 {
@@ -379,13 +412,19 @@ namespace MaidnoidAdventures
                         sortieProtocolUnlocked = true;
                     }
 
-                    if (!vivianProtocolUnlocked
-                        && VivianResearchUtility.GetProgress(pawn)?.FullyCollaborating == true)
+                    Comp_VivianResearchProgress vivian = VivianResearchUtility.GetProgress(pawn);
+                    if (vivian != null)
                     {
-                        vivianProtocolUnlocked = true;
+                        if (!vivianProtocolUnlocked && vivian.FullyCollaborating)
+                        {
+                            vivianProtocolUnlocked = true;
+                        }
+
+                        SetVivianProtocolTier(vivian.SubmittedDossiers / Comp_VivianResearchProgress.MilestoneInterval);
                     }
 
-                    if (sortieProtocolUnlocked && vivianProtocolUnlocked)
+                    if (sortieProtocolUnlocked && vivianProtocolUnlocked
+                        && vivianProtocolTier >= MaxVivianProtocolTier)
                     {
                         break;
                     }

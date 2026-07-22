@@ -128,7 +128,10 @@ namespace MaidnoidAdventures
             EnsureCollaborationHediff();
             if (submittedDossiers >= ProtocolUnlockDossiers)
             {
-                MaidCorpsProtocolUtility.Progress?.UnlockVivianProtocol();
+                MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
+                progress?.UnlockVivianProtocol();
+                // 10권마다 하위 기체 패키지가 한 단계 정밀해진다 (+2%p, 최대 5단계).
+                progress?.SetVivianProtocolTier(submittedDossiers / MilestoneInterval);
             }
             return true;
         }
