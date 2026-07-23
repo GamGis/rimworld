@@ -127,7 +127,9 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 
 - [x] Royalty 미설치 가드 (2026-07-21 수정·배포 완료 — 바깥 Conditional로 3개 작업 래핑).
 - [x] Release 재빌드·재배포 (2026-07-21): build-deploy.ps1로 처리, 디컴파일로 AssemblyConfiguration("Release") 확인.
-- [ ] 특수나무 이식·씨앗·구세이브 인게임 테스트.
+- [~] 특수나무 이식·씨앗·구세이브 인게임 테스트. 이식·씨앗 확인 완료(2026-07-23):
+  씨앗(CompPlantable)은 이전부터, 파낸 나무 이식은 RoofHarmony GameComponent 재작성 후
+  자연 조화 연구 완료 시 지붕 아래 심기 정상. 남은 것: 구세이브 로드.
 
 ### REL-공통
 
