@@ -505,3 +505,42 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - XML 2개 파싱 정상. `dotnet build -c Release --no-restore` 성공(경고 0, 오류 0),
   워크스페이스 DLL SHA256 `E201584C0A6F4BF69DE366C90B92D686DDB419FCF6BDA1EF3BE65EC910F85160`.
 - 플레이 폴더 배포는 RimWorld 종료를 확인했으나 Codex 앱 승인 경로의 모델 연결 오류로 실행되지 않음. 인게임 미검증.
+
+[2026-07-23] Claude — MA-002 Phase 2a: 아주르 파견 보상 부스트 (전리품+상단)
+- 원작 Azurtrail 애드온(3582470804/Assemblies/Azurtrail.dll) 디컴파일로 후킹 지점 3개 확정(네임스페이스 Azurtrail):
+  · 전리품: CompFlyReturnPayload.OnLanded(Map,IntVec3) — 가중치 옵션 롤 → stackCount → val2.stackCount=stackCount → GenPlace.TryPlaceThing
+  · 상단:   CompFlyReturnCallTrader.OnLanded(Map,IntVec3) — enabled 시 IncidentDefOf.TraderCaravanArrival 강제 실행
+  · 임무:   Projectile_FlyVisual_Return.TryGiveRandomQuest_Safe(Map,Pawn) — comp.enabled=false 후 GiveQuest 카테고리 인시던트 실행 (Phase 2b)
+- 신규 AzurDispatchBoost.cs (소프트 의존, Azurtrail 미로드 시 TryInstall 자동 스킵):
+  · AzurDispatchBoostUtil: BonusRate = AzurProtocolTier × 0.05 (0~0.20). ScaleCount(확률적 반올림: 정수부+소수부 확률 +1). RollExtra.
+  · 전리품 = 트랜스파일러: OnLanded 안 첫 `stfld Thing::stackCount` 직전에 ScaleCount 삽입(롤 이후·배치 이전 값 스케일). 못 찾으면 경고 후 무동작.
+  · 상단 = Postfix: ___enabled && RollExtra 시 TraderCaravanArrival 1회 더.
+  · Bootstrap에 TryInstall 등록.
+- 빌드 성공(해시 14346D6A, 컴파일 클린). RimWorld 실행 중이라 게임 폴더 배포는 보류(재시작 필요). 미커밋.
+- 남음: Phase 2b(임무 추가 발생 — Projectile_FlyVisual_Return.TryGiveRandomQuest_Safe Postfix, comp 리플렉션),
+  Phase 3(아주르 컨디션 유발기 임무 → tier 지급, ProblemCauser 재활용, Royalty 소프트 게이트).
+
+[2026-07-24] Claude — MA-002 Phase 2a 정정: 후킹 지점 교체 (GPT 교차검토 반영)
+- GPT 검토가 치명적 오류 포착: 이전 2a는 CompFlyReturnPayload.OnLanded / CompFlyReturnCallTrader.OnLanded 를
+  패치했으나, 이 두 메서드는 원작 어셈블리 내부 호출처가 0개인 미사용 구현. 컴파일은 됐지만 실효 0.
+- 디컴파일 재확인(Azurtrail.decompiled.cs): 실제 귀환 보상은 Projectile_FlyVisual_Return 이 착지 시
+  line 2805-2807 에서 세 private static 헬퍼를 직접 호출 → 이것이 진짜 후킹 대상:
+  · 전리품: Projectile_FlyVisual_Return.TryDropConfiguredItem(Map,IntVec3,Pawn)
+  · 상단:   Projectile_FlyVisual_Return.TryCallRandomTrader_Safe(Map,Pawn)
+  · 임무:   Projectile_FlyVisual_Return.TryGiveRandomQuest_Safe(Map,Pawn)  ← Phase 2b
+- AzurDispatchBoost.cs 재작성(전리품+상단만, 2a 범위):
+  · 전리품 트랜스파일러: TryDropConfiguredItem 안 `Math.Min(num, val.stackLimit)`(=stackCount 클램프)의
+    Math.Min(int,int) 호출을 ScaleAndClamp(int,int)로 교체. 증폭 후에도 stackLimit 로 클램프 →
+    75제한 아이템이 90짜리 비정상 단일 스택이 되는 문제 방지(GPT #2, 제한 정책 채택).
+  · 상단 트랜스파일러: TryCallRandomTrader_Safe 안 검증된 `worker.TryExecute(val6)` 호출을
+    TraderExecuteWithBonus(worker, val6)로 교체 → 원작이 고른 faction/traderKind(val6) 그대로 재사용,
+    원본 성공 후 RollExtra 확률로 1회 더 실행(GPT #3, 빈 파라미터 재발행 제거).
+  · 플레이어 소유 파견에만 적용(GPT #4): 각 메서드 진입/이탈에 ScopePrefix/ScopeFinalizer 로
+    pawn.Faction.IsPlayer 를 thread-static 스코프에 기록, EffectiveRate 가 그 스코프에서만 BonusRate 반환.
+  · 메서드 매칭은 Harmony ci.Calls(MethodInfo)(Equals 기반)로 견고화. 타깃 미발견 시 경고 후 무동작(방어).
+  · 소프트 의존 유지: Azurtrail.Projectile_FlyVisual_Return 타입 없으면 TryInstall 자동 스킵.
+- 빌드 성공(경고 0, 오류 0), 워크스페이스 DLL MD5 CB11850D... . RimWorld 종료 확인 후 게임 폴더 배포 완료(SHA256 3곳 일치).
+- 인게임 검증 불가 상태: BonusRate = AzurProtocolTier×0.05 인데 AzurProtocolTier 는 Phase 3(컨디션 유발기 임무)가
+  지급하므로 현재 항상 0 → 부스트 미발동. 정적 검증(호출 그래프 대조 + 트랜스파일러 타깃 존재)으로 확정.
+- 남음: Phase 2b(임무 추가 발생 — TryGiveRandomQuest_Safe, CompFlyReturnCallQuest.enabled 리플렉션 게이트),
+  Phase 3(아주르 컨디션 유발기 임무 → tier 지급).

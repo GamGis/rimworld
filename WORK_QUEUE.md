@@ -193,7 +193,9 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 - 원작 3능력: OP:Supply(`options` 아이템), OP:Shepherd(`callTraderOnReturn` 상단 소환), OP:Scout(`callQuestOnReturn` 임무 생성). 전부 같은 comp.
 - 전리품 수량: ×(1 + 0.05×단계). 4단 = +20% 수량.
 - 상단/임무: `0.05×단계` 확률로 1개 추가 발생(소수 대신 확률). 4단 = 20%로 +1.
-- 구현: 원작 어셈블리 디컴파일 → 전리품 지급/상단·임무 소환 메서드 하모니 후킹(Azurtrail 로드 시에만).
+- 구현: 원작 어셈블리 디컴파일 → 실제 귀환 보상 경로 하모니 후킹(Azurtrail 로드 시에만). 실제 지급은 귀환 투사체
+  `Azurtrail.Projectile_FlyVisual_Return` 이 착지 시 세 private static 헬퍼를 직접 호출: `TryDropConfiguredItem`(전리품)/
+  `TryCallRandomTrader_Safe`(상단)/`TryGiveRandomQuest_Safe`(임무). (컴포넌트의 `*.OnLanded` 는 미사용 죽은 코드 — 후킹 금지.)
 
 아주르 임무 = 새 전용 임무(사용자 결정): 바닐라 ProblemCauser 퀘스트 재활용(해적/메카 전초기지 + 컨디션 유발기,
 `conditionCauser.Destroyed` 완료 신호). 아주르 전용 능력/기즈모로 발주 → 완료 시 아주르 stage +1. 4개 시설(태양차단기/독성/기후/EMI).
@@ -201,8 +203,12 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
 Phase 분할:
 - **Phase 1 (완료, 2026-07-23):** 솔티·스톰 bool→tier 단계화, WorldComponent tier 플러밍(SetXTier), 솔티·스톰 Hediff defs 단계화. 아주르는 하위 Hediff 없이 tier만 저장하며 해금은 미연결.
 - **Phase 1.1 (완료, 2026-07-23):** 전역 tier는 모든 플레이어 대표 기체의 최대 진행도로만 상승, 구세이브 bool 해금값 이관, 비비안 10권 해금 자가 복구, 옛 아주르 적재량 헤디프 무효화·자동 제거.
-- **Phase 2:** 아주르 파견 보상 증폭(원작 어셈블리 후킹).
-- **Phase 3:** 아주르 컨디션 유발기 전용 임무(ProblemCauser 재활용 + 완료→stage). D-1 관련이나 개발일지 지지.
+- **Phase 2a (완료, 2026-07-24):** 전리품·상단 부스트. 후킹 지점 정정(초안은 미사용 `*.OnLanded` 를 잘못 겨냥 — GPT 교차검토 포착).
+  전리품 = `TryDropConfiguredItem` 안 `Math.Min(num,stackLimit)`→`ScaleAndClamp`(클램프 유지, 초과 스택 방지).
+  상단 = `TryCallRandomTrader_Safe` 안 검증된 `worker.TryExecute(val6)`→래퍼(동일 파라미터 재사용, 성공 후 확률로 1회 더).
+  플레이어 소유 파견만 적용(thread-static 스코프). 빌드·배포 완료. 인게임 검증은 tier>0 필요(Phase 3 이후 가능).
+- **Phase 2b:** 임무 추가 발생 — `TryGiveRandomQuest_Safe` 후킹. `CompFlyReturnCallQuest.enabled` 리플렉션 게이트 + RollExtra.
+- **Phase 3:** 아주르 컨디션 유발기 전용 임무(ProblemCauser 재활용 + 완료→stage → AzurProtocolTier 지급). D-1 관련이나 개발일지 지지.
 
 수집 보상 진행 (2026-07-20):
 
@@ -317,6 +323,24 @@ Phase 분할:
 
 - GiverFnR은 현재 배포 보류. 소스-DLL 동기화 및 번역은 재개 결정 때 진행한다.
 - MoreRaces 전체 번역은 MR-001 수정 후 별도 작업으로 둔다.
+
+### FUT-001: 재앙 사냥꾼
+
+상태: `LATER` — 현재 MA 작업이 끝날 때까지 설계·구현하지 않는다.
+
+- 민간 전설·신화의 괴물을 추적해 사냥하고 고유 전리품을 얻는 대형 콘텐츠 모드.
+- 드래곤 5종 사냥 후 트루 드래곤 흑룡 출현, 웬디고·고블린 군락 등을 장기 후보로 둔다.
+- 처음 착수할 때는 전체 목록을 한꺼번에 만들지 않고, 괴물 1종의 `추적 퀘스트 → 전투 → 전리품` 수직 슬라이스부터 검증한다.
+- 제국 의뢰·괴물 사냥 이념·유니크 사냥꾼 영입은 핵심 사냥 루프가 안정된 뒤 확장한다.
+
+### FUT-002: 특성 성장
+
+상태: `LATER` — 현재 MA 작업이 끝날 때까지 설계·구현하지 않는다.
+
+- 폰이 특정 행동 조건을 누적 달성하면 기존 특성이 상위 특성으로 성장하는 모드.
+- 예시(잠정): `가벼운 발` 상태로 누적 1만 타일 이동 → `신속`. 실제 TraitDef와 성장 조합은 착수 전에 검증한다.
+- 전 폰 매틱 스캔은 금지. 이동·작업·전투 등 관련 사건에서만 진행도를 누적하고 `Scribe_*`로 저장하는 구조를 우선한다.
+- 특성 충돌·제거/교체 규칙, 중복 보상 방지, 진행도 표시와 성장 알림을 먼저 공통 프레임워크로 설계한다.
 
 ## Claude Handoff Prompt
 

@@ -17,6 +17,7 @@ namespace MaidnoidAdventures
             VivianThirdTuneSlotPatches.TryInstall(harmony);
             SSMerchantFlavor.TryInstall(harmony);
             DossierBillRestriction.TryInstall(harmony);
+            AzurDispatchBoostUtil.TryInstall(harmony);
         }
     }
 }
