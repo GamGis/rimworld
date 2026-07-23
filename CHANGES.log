@@ -479,3 +479,17 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - GG 빌드·배포·해시 일치(68D80764C966D89B).
 - 참고: GPT가 이 기능을 없는 줄 알고 재발명(RoofHarmony.cs/GG_AnimaRoof.xml)하려 했으나, 이미 존재했고
   실제 결함은 "이식 경로 미커버"였음. Claude가 그 결함을 수정. GG_AnimaRoof.xml 등 중복 미생성 확인.
+
+[2026-07-23] Claude — MA-002 Phase 1: 메이드단 프로토콜 전 계열 단계화
+- 합의(C+) 후 구현 착수. 솔티/스톰을 비비안처럼 단계형으로 개조, 아주르는 tier만 저장(하위 헤디프 제거).
+- WorldComponent: sortie/storm/azur bool→int tier. MaxSortie=10/Vivian=5/Storm=2/Azur=4.
+  SetSortieProtocolTier/SetStormProtocolTier/SetAzurProtocolTier(공통 SetTier 헬퍼) + tier getter. Scribe 키 tier로 교체
+  (구 bool 키 폐기 — DiscoverExistingCompletions가 소스에서 tier 재계산해 자가 복구).
+- ReconcilePawn: 솔티/스톰 severity=tier. 아주르는 하위 헤디프 아니라 파견 보상 부스트(Phase 2)라 EnsureHediff 제외.
+- 호출부: SortieCoreRecovery.TryRestoreOneCore → 코어 회수 때마다 SetSortieProtocolTier(recoveredCores)
+  (기존엔 10개 완성 시에만 해금 → 이제 코어당 -1% 점증). MarinaFleetProgression → SetStormProtocolTier(퀘스트 완료 수 0~2).
+- Hediff defs: SortieFrontlineProtocol 10단계(IncomingDamageFactor 0.99→0.90), StormRouteNetworkProtocol 2단계(MoveSpeed 1.05/1.10).
+  AzurLogisticsProtocol(CarryingCapacity) def·azurFamily는 미사용으로 남김(무해, GetNamedSilentFail).
+- MA 빌드·배포·해시 일치(9C69531E). 잔존 옛 메서드 참조 0.
+- 남음: Phase 2(아주르 파견 보상 부스트, 원작 어셈블리 후킹), Phase 3(아주르 컨디션 유발기 임무).
+- 인게임 미검증: 솔티 코어 회수당 단계 상승/피해 감소, 스톰 퀘스트당 이동 상승, 기존 세이브 tier 자가 복구.

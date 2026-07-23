@@ -829,7 +829,6 @@ namespace MaidnoidAdventures
             if (stormRewardUnlocked && phantomsailRewardUnlocked && !combinedCompletionLetterSent)
             {
                 combinedCompletionLetterSent = true;
-                MaidCorpsProtocolUtility.Progress?.UnlockStormProtocol();
                 if (notify)
                 {
                     Find.LetterStack.ReceiveLetter(
@@ -839,10 +838,9 @@ namespace MaidnoidAdventures
                 }
             }
 
-            if (stormRewardUnlocked && phantomsailRewardUnlocked)
-            {
-                MaidCorpsProtocolUtility.Progress?.UnlockStormProtocol();
-            }
+            // 마리나 항법 인증 + 팬텀 사략 인가 각 1단계 (이동 +5%씩, 최대 2단계).
+            MaidCorpsProtocolUtility.Progress?.SetStormProtocolTier(
+                (stormRewardUnlocked ? 1 : 0) + (phantomsailRewardUnlocked ? 1 : 0));
         }
 
         private void ApplyStormTuneBonus()

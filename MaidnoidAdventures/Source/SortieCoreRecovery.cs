@@ -105,10 +105,8 @@ namespace MaidnoidAdventures
 
             recoveredCores++;
             EnsureResonanceHediff();
-            if (FullyRestored)
-            {
-                MaidCorpsProtocolUtility.Progress?.UnlockSortieProtocol();
-            }
+            // 코어 1개당 프로토콜 1단계 (피해 -0.01씩, 최대 10단계).
+            MaidCorpsProtocolUtility.Progress?.SetSortieProtocolTier(recoveredCores);
             return true;
         }
 

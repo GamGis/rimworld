@@ -3,15 +3,21 @@
   <HediffDef>
     <defName>MaidnoidAdventures_SortieFrontlineProtocol</defName>
     <label>전선 단결 프로토콜</label>
-    <description>복구된 ST-01의 배치 기록과 전선 정비 요령이 메이드단 하위 기체에 공유됩니다. 친근하지만 노련한 제1 메이드장의 지휘 아래, 기체들이 피해를 조금 더 안정적으로 견딥니다.</description>
+    <description>복구된 ST-01의 배치 기록과 전선 정비 요령이 메이드단 하위 기체에 공유됩니다. 친근하지만 노련한 제1 메이드장의 지휘 아래, 기체들이 피해를 조금 더 안정적으로 견딥니다. 회수한 라이온하트 코어 1개마다 지휘가 한 단계씩 정밀해집니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 심각도 = 회수한 라이온하트 코어 수 (1~10). 단계당 피해 -1%, 최대 -10%. -->
     <stages>
-      <li>
-        <statFactors>
-          <IncomingDamageFactor>0.99</IncomingDamageFactor>
-        </statFactors>
-      </li>
+      <li><minSeverity>1</minSeverity><label>1차 편성</label><statFactors><IncomingDamageFactor>0.99</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>2차 편성</label><statFactors><IncomingDamageFactor>0.98</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>3차 편성</label><statFactors><IncomingDamageFactor>0.97</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>4차 편성</label><statFactors><IncomingDamageFactor>0.96</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>5차 편성</label><statFactors><IncomingDamageFactor>0.95</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>6차 편성</label><statFactors><IncomingDamageFactor>0.94</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>7차 편성</label><statFactors><IncomingDamageFactor>0.93</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>8차 편성</label><statFactors><IncomingDamageFactor>0.92</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>9차 편성</label><statFactors><IncomingDamageFactor>0.91</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>완전 지휘</label><statFactors><IncomingDamageFactor>0.90</IncomingDamageFactor></statFactors></li>
     </stages>
   </HediffDef>
 
@@ -64,15 +70,13 @@
   <HediffDef>
     <defName>MaidnoidAdventures_StormRouteNetworkProtocol</defName>
     <label>개척선단 항로망</label>
-    <description>스톰마리나의 항법 인증과 팬텀세일의 사략 인가가 하나의 항로망으로 정리되었습니다. 완고한 선단장이 정한 이동 절차 덕분에 하위 기체들의 기동이 조금 빨라집니다.</description>
+    <description>스톰마리나의 항법 인증과 팬텀세일의 사략 인가가 하나의 항로망으로 정리되었습니다. 완고한 선단장이 정한 이동 절차 덕분에 하위 기체들의 기동이 빨라집니다. 두 인가를 모두 확보할수록 항로망이 촘촘해집니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 심각도 = 완료한 인가 수 (1~2: 마리나 항법 인증, 팬텀 사략 인가). 단계당 이동 +5%, 최대 +10%. -->
     <stages>
-      <li>
-        <statFactors>
-          <MoveSpeed>1.02</MoveSpeed>
-        </statFactors>
-      </li>
+      <li><minSeverity>1</minSeverity><label>단일 인가</label><statFactors><MoveSpeed>1.05</MoveSpeed></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>완전 항로망</label><statFactors><MoveSpeed>1.10</MoveSpeed></statFactors></li>
     </stages>
   </HediffDef>
 

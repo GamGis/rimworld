@@ -181,6 +181,28 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
     PTSD 치료 서사(D-2)를 통해 해금. 생산 차단 = CC 붉은약처럼 레시피 workerClass 스왑/PatchOperation으로 실현 가능.
   → ML-001(엔딩 연계)·1기 제한 구상·D-2와 묶임. D-2 답변 후 본격 설계.
 
+**MA-002 구현 설계 확정 (2026-07-23) + 단계(Phase) 분할:**
+
+단계 조건·수치 (전부 단계형, 비비안 방식 재활용):
+- 솔티: 라이온하트 코어 1개 = 1단계. `IncomingDamageFactor` 단계당 −0.01, 최대 10단(→0.90). 저장: recoveredCores(0~10)를 tier로.
+- 비비안: 연구 10권 = 1단계. WorkSpeed 단계당 +2%, 최대 5단(+10%). 현행 유지.
+- 스톰: 마리나 항법 인증 퀘스트 + 팬텀 사략 인가 퀘스트 각 1단계. MoveSpeed 단계당 +5%, 최대 2단(+10%).
+- 아주르: 컨디션 유발기 파괴 임무 1개 = 1단계, 최대 4단. 효과 = "파견 보상" 증폭(아래).
+
+아주르 파견 보상 증폭 (원작 Azurtrail 애드온 `Azurtrail.CompProperties_AbilityFlyAwayReturn` 소프트 후킹):
+- 원작 3능력: OP:Supply(`options` 아이템), OP:Shepherd(`callTraderOnReturn` 상단 소환), OP:Scout(`callQuestOnReturn` 임무 생성). 전부 같은 comp.
+- 전리품 수량: ×(1 + 0.05×단계). 4단 = +20% 수량.
+- 상단/임무: `0.05×단계` 확률로 1개 추가 발생(소수 대신 확률). 4단 = 20%로 +1.
+- 구현: 원작 어셈블리 디컴파일 → 전리품 지급/상단·임무 소환 메서드 하모니 후킹(Azurtrail 로드 시에만).
+
+아주르 임무 = 새 전용 임무(사용자 결정): 바닐라 ProblemCauser 퀘스트 재활용(해적/메카 전초기지 + 컨디션 유발기,
+`conditionCauser.Destroyed` 완료 신호). 아주르 전용 능력/기즈모로 발주 → 완료 시 아주르 stage +1. 4개 시설(태양차단기/독성/기후/EMI).
+
+Phase 분할:
+- **Phase 1 (서사 무관, 착수 가능):** 솔티·스톰 bool→tier 단계화, 아주르 4단 Hediff def 신설, WorldComponent tier 플러밍(SetXTier), Hediff defs 단계화. 아주르 해금은 미연결.
+- **Phase 2:** 아주르 파견 보상 증폭(원작 어셈블리 후킹).
+- **Phase 3:** 아주르 컨디션 유발기 전용 임무(ProblemCauser 재활용 + 완료→stage). D-1 관련이나 개발일지 지지.
+
 수집 보상 진행 (2026-07-20):
 
 - ~~SS 상선~~ → 구현·배포 완료. `MaidnoidAdventures_Orbital_SSMerchant` 궤도 상선 (commonality 0.6): 바닐라 서브코어 3종(1~3/1~2/0~1), 칩 3종(각 0~1), `Subcorevivian`·`Subcorelion`(각 1~2, 캐릭터 모드 로드 시에만), 은 1200~2400. 재고 소량 원칙으로 수집 서사 보호. 인게임 확인: 궤도 상선 도착 시 "SS 상선" 표기와 재고 구성.
