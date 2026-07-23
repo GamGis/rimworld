@@ -21,7 +21,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/TerrainDef[defName="Soil"]</xpath>
     <value>
-      <designationCategory>Floors</designationCategory>
+      <designationCategory>Odyssey</designationCategory>
       <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
            costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
       <statBases>
@@ -45,7 +45,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/TerrainDef[defName="WaterShallow"]</xpath>
     <value>
-      <designationCategory>Floors</designationCategory>
+      <designationCategory>Odyssey</designationCategory>
       <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
            costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
       <statBases>
@@ -67,7 +67,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/TerrainDef[defName="SoilRich"]</xpath>
     <value>
-      <designationCategory>Floors</designationCategory>
+      <designationCategory>Odyssey</designationCategory>
       <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
            costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
       <statBases>
@@ -95,7 +95,7 @@
   <Operation Class="PatchOperationAdd">
     <xpath>/Defs/TerrainDef[defName="HotSpring"]</xpath>
     <value>
-      <designationCategory>Floors</designationCategory>
+      <designationCategory>Odyssey</designationCategory>
       <!-- [wealth 버그 픽스] 바닐라 자연 흙/물 타일이 전부 기지가치에 잡히는 것 방지.
            costList가 있으면 WealthWatcher가 모든 해당 타일을 합산하므로 MarketValue=0으로 무력화. -->
       <statBases>
@@ -114,7 +114,7 @@
   </Operation>
 
   <!-- [부작용 차단] SpringFlood(온천 홍수)는 ParentName="HotSpring" 이라, 위에서 HotSpring 에
-       추가한 designationCategory(Floors) 를 상속받아 건설 메뉴에 딸려 나온다.
+       추가한 designationCategory(Odyssey) 를 상속받아 건설 메뉴에 딸려 나온다.
        (ShallowFloodwater 와 동일한 상속 함정.) Inherit="False" 로 끊어 메뉴에서 제외한다. -->
   <Operation Class="PatchOperationConditional">
     <xpath>/Defs/TerrainDef[defName="SpringFlood"]</xpath>
@@ -128,7 +128,7 @@
   </Operation>
 
   <!-- [2단계 부작용 차단] 얕은홍수(ShallowFloodwater)는 ParentName="WaterShallow" 라서
-       위에서 WaterShallow 에 추가한 designationCategory(Floors) 를 상속받아 건설 메뉴에
+       위에서 WaterShallow 에 추가한 designationCategory(Odyssey) 를 상속받아 건설 메뉴에
        딸려 나온다(RimWorld 는 PatchOperation 적용 후 XML 상속을 해소하기 때문).
        Inherit="False" 로 그 한 칸만 상속을 끊어 메뉴에서 제외한다.
        (Marsh/Toxic/Spring Flood 는 부모가 달라 영향 없음 → 건드리지 않는다.) -->

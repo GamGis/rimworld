@@ -25,8 +25,16 @@ namespace GravshipGarden
     [HarmonyPatch(typeof(TerrainGrid), nameof(TerrainGrid.SetTerrain))]
     public static class Patch_GravshipSoilUnderGrid
     {
-        // 우리 모드가 건설 가능하게 만든 지형들
+        // 우리 모드가 중력선 위에 놓는 지형들. 일반 정원 지형과 테두리 바닥 모두
+        // 하부구조 아래의 원래 지형을 보존해야 철거 뒤에 우주/행성 지형이 바뀌지 않는다.
         public static readonly HashSet<string> OurTerrains = new HashSet<string>
+        {
+            "Soil", "SoilRich", "WaterShallow", "HotSpring", "GG_GardenRim"
+        };
+
+        // 자연스럽게 섞일 필요가 있는 것은 자연 지형 4종뿐이다. 금속 테두리는 의도적으로
+        // 하드 엣지를 유지해 정원의 외곽선을 또렷하게 만든다.
+        public static readonly HashSet<string> FadeTerrains = new HashSet<string>
         {
             "Soil", "SoilRich", "WaterShallow", "HotSpring"
         };
@@ -38,17 +46,27 @@ namespace GravshipGarden
                 && OurTerrains.Contains(newTerr.defName);
         }
 
-        // 덮어쓰기 직전의 top 지형을 기록(원래 바닥 보존용).
-        public static void Prefix(IntVec3 c, TerrainDef newTerr, Map ___map, out TerrainDef __state)
+        // 덮어쓰기 직전의 지형 레이어를 기록한다. 일반 바닥(layerable)은 SetTerrain 안에서
+        // underGrid를 기본 모래로 채울 수 있으므로, 기존 underGrid가 비어 있었는지도 알아야 한다.
+        public struct TerrainPlacementState
         {
-            __state = null;
+            public TerrainDef Top;
+            public TerrainDef Under;
+        }
+
+        // 덮어쓰기 직전의 지형 레이어를 기록(원래 바닥 보존용).
+        public static void Prefix(IntVec3 c, TerrainDef newTerr, Map ___map, out TerrainPlacementState __state)
+        {
+            __state = default(TerrainPlacementState);
             if (Applies(newTerr, ___map))
             {
-                __state = ___map.terrainGrid.TopTerrainAt(c);
+                TerrainGrid grid = ___map.terrainGrid;
+                __state.Top = grid.TopTerrainAt(c);
+                __state.Under = grid.UnderTerrainAt(c);
             }
         }
 
-        public static void Postfix(IntVec3 c, TerrainDef newTerr, Map ___map, TerrainDef __state)
+        public static void Postfix(IntVec3 c, TerrainDef newTerr, Map ___map, TerrainPlacementState __state)
         {
             if (!Applies(newTerr, ___map))
             {
@@ -63,7 +81,10 @@ namespace GravshipGarden
             {
                 return;
             }
-            if (grid.UnderTerrainAt(c) != null)
+            // 원래부터 두 레이어가 있던 일반 바닥만 그대로 보존한다. 새 정원 테두리는
+            // layerable 이라 엔진이 기본 모래를 자동으로 넣지만, 그 경우에는 아래에서
+            // 실제 원래 지형(Space 포함)으로 교체해야 한다.
+            if (newTerr.layerable && __state.Under != null)
             {
                 return;
             }
@@ -76,7 +97,7 @@ namespace GravshipGarden
             //
             //   ※ 진공 노출은 effective terrain(TerrainAt = topGrid 의 흙)을 기준으로 판정되므로,
             //     underGrid 에 Space 가 있어도 흙이 덮인 칸은 진공이 되지 않는다(인게임 확인 권장).
-            TerrainDef oldTop = __state;
+            TerrainDef oldTop = __state.Top;
             TerrainDef preserve;
             if (oldTop != null && oldTop != newTerr && !oldTop.isFoundation)
             {
