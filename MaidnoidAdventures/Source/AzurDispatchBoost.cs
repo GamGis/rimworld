@@ -25,8 +25,9 @@ namespace MaidnoidAdventures
     //           확률적 반올림으로 증폭한다(초과 단일 스택을 만들지 않는 제한 정책).
     //   상단:   원작이 이미 faction/traderKind 를 검증해 만든 IncidentParms(val6)를 그대로 재사용해,
     //           원본 성공 후 0.05×단계 확률로 1회 더 실행한다.
-    //   임무:   이 파견에 임무 보상이 걸려 있었을 때만(comp.enabled 리플렉션 확인), 원본 발주 후
-    //           0.05×단계 확률로 GiveQuest_Random 인시던트를 1회 더 발주한다.
+    //   임무:   이 파견에 임무 보상이 걸려 있었고(comp.enabled 리플렉션 확인) "원본 발주가 실제로
+    //           성공했을 때만", 성공한 그 def/target 조합으로 0.05×단계 확률로 1회 더 발주한다.
+    //           (GiveQuest_Random 이든 원작 폴백 경로든, 성공 경로를 그대로 보존.)
     //
     // 원작 어셈블리에 소프트 의존 — Azurtrail 이 로드됐을 때만, 해당 메서드에만 패치한다.
     // 플레이어 소유 파견에만 적용되도록 각 메서드 진입 시 pawn 소속을 thread-static 스코프에 기록한다.
@@ -38,6 +39,7 @@ namespace MaidnoidAdventures
 
         [System.ThreadStatic] private static bool _playerDispatch;
         [System.ThreadStatic] private static bool _questActive;
+        [System.ThreadStatic] private static bool _questBonusResolved;
 
         // 임무 comp(CompFlyReturnCallQuest)과 그 enabled 필드 — 소프트 의존이라 리플렉션으로 해석해 캐시.
         private static System.Type _questCompType;
@@ -66,6 +68,7 @@ namespace MaidnoidAdventures
         {
             _playerDispatch = false;
             _questActive = false;
+            _questBonusResolved = false;
         }
 
         // 임무: 원작이 comp.enabled 를 false 로 지우기 전에, 플레이어 소유 + 임무 보상 설정 여부를 스코프에 기록.
@@ -73,6 +76,7 @@ namespace MaidnoidAdventures
         {
             ScopePrefix(pawn); // _playerDispatch 설정
             _questActive = false;
+            _questBonusResolved = false;
 
             if (!_playerDispatch || _questEnabledField == null || _questCompType == null)
             {
@@ -86,24 +90,20 @@ namespace MaidnoidAdventures
             }
         }
 
-        // 임무: 원작이 임무를 발주한 뒤, 확률로 GiveQuest 인시던트를 한 번 더 발주한다.
-        public static void QuestBonusPostfix(Map map)
+        // 임무: 원작 내부 TryExecuteIncident_Safe(def,target)가 "실제 성공"한 첫 지점에서만,
+        // 확률로 같은 def/target 조합을 1회 더 발주한다. GiveQuest_Random 뿐 아니라 원작의
+        // 폴백(GiveQuest 카테고리 셔플) 경로가 성공했을 때도 그 성공 경로를 그대로 따라간다.
+        public static void IncidentSuccessPostfix(IncidentDef def, IIncidentTarget target, bool __result)
         {
-            if (!_questActive || map == null || !RollExtra())
+            if (!_questActive || _questBonusResolved || !__result)
             {
                 return;
             }
 
-            IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail("GiveQuest_Random");
-            if (def?.Worker == null)
+            _questBonusResolved = true; // 파견 1회당 보너스 판정도 1회만
+            if (RollExtra())
             {
-                return;
-            }
-
-            // 원작 TryGiveRandomQuest_Safe 와 동일하게 맵 → 월드 순으로 강제 발주 시도.
-            if (!TryFireQuest(def, map))
-            {
-                TryFireQuest(def, Find.World);
+                TryFireQuest(def, target);
             }
         }
 
@@ -249,19 +249,24 @@ namespace MaidnoidAdventures
                 Log.Warning("[MaidnoidAdventures] Azur trader boost: TryCallRandomTrader_Safe not found — trader boost inactive (Azurtrail may have changed).");
             }
 
-            // 임무(Phase 2b): TryGiveRandomQuest_Safe(Map, Pawn)
+            // 임무(Phase 2b): TryGiveRandomQuest_Safe(Map, Pawn) = 스코프 관리(Prefix/Finalizer)만.
+            // 실제 보너스 판정은 내부 TryExecuteIncident_Safe(IncidentDef,IIncidentTarget) 의 "첫 성공" Postfix 에서 —
+            // 원본이 정말 임무를 발주했을 때만, 성공한 그 def/target 조합 그대로 1회 더 시도한다.
             _questCompType = AccessTools.TypeByName("Azurtrail.CompFlyReturnCallQuest");
             _questEnabledField = _questCompType != null ? AccessTools.Field(_questCompType, "enabled") : null;
             MethodBase giveQuest = AccessTools.Method(projectile, "TryGiveRandomQuest_Safe",
                 new[] { typeof(Map), typeof(Pawn) });
-            if (giveQuest != null && _questCompType != null && _questEnabledField != null)
+            MethodBase execIncident = AccessTools.Method(projectile, "TryExecuteIncident_Safe",
+                new[] { typeof(IncidentDef), typeof(IIncidentTarget) });
+            if (giveQuest != null && execIncident != null && _questCompType != null && _questEnabledField != null)
             {
                 try
                 {
                     harmony.Patch(giveQuest,
                         prefix: new HarmonyMethod(typeof(AzurDispatchBoostUtil), nameof(QuestScopePrefix)),
-                        postfix: new HarmonyMethod(typeof(AzurDispatchBoostUtil), nameof(QuestBonusPostfix)),
                         finalizer: scopeFinalizer);
+                    harmony.Patch(execIncident,
+                        postfix: new HarmonyMethod(typeof(AzurDispatchBoostUtil), nameof(IncidentSuccessPostfix)));
                 }
                 catch (System.Exception e)
                 {
@@ -270,7 +275,7 @@ namespace MaidnoidAdventures
             }
             else
             {
-                Log.Warning("[MaidnoidAdventures] Azur quest boost: TryGiveRandomQuest_Safe / CompFlyReturnCallQuest.enabled not found — quest boost inactive (Azurtrail may have changed).");
+                Log.Warning("[MaidnoidAdventures] Azur quest boost: TryGiveRandomQuest_Safe / TryExecuteIncident_Safe / CompFlyReturnCallQuest.enabled not found — quest boost inactive (Azurtrail may have changed).");
             }
         }
     }

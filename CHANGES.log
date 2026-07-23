@@ -555,3 +555,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - ScopeFinalizer 가 _playerDispatch·_questActive 동시 해제. 빌드 클린(0/0), 배포 완료(SHA256 3곳 일치).
 - 이로써 파견 보상 3종(전리품·상단·임무) 부스트 구현 완료. 인게임 발동은 AzurProtocolTier>0(Phase 3) 필요.
 - 남음: Phase 3(아주르 컨디션 유발기 전용 임무 → AzurProtocolTier 지급, ProblemCauser 재활용, Royalty 소프트 게이트).
+
+[2026-07-24] Claude — MA-002 Phase 2b 보정: 원본 성공 확인 후에만 보너스 임무 (GPT 재검토 반영)
+- GPT 재검토: 종전 2b는 comp.enabled 만 보고 Postfix 에서 보너스를 굴려서 (1) 원본 발주가 전부 실패해도
+  보너스 임무만 생길 수 있고 (2) 원본이 폴백(GiveQuest 카테고리 셔플)으로 성공해도 추가분은 GiveQuest_Random 만
+  시도해 성공 경로를 보존하지 못함 — "원본 성공 후 확률로 1개 더" 설계와 불일치.
+- 보정(권장안 그대로): TryGiveRandomQuest_Safe 는 Prefix/Finalizer 로 _questActive/_questBonusResolved 스코프만 관리.
+  원작 내부 TryExecuteIncident_Safe(IncidentDef,IIncidentTarget)에 Postfix 추가 —
+  `_questActive && __result && !_questBonusResolved` 인 "첫 실제 성공"에서만 _questBonusResolved=true 후
+  RollExtra 1회, 통과 시 성공한 동일 def/target 으로 TryFireQuest. 종전 QuestBonusPostfix 제거.
+  → 원본 성공 시에만 보너스, GiveQuest_Random·폴백 경로 모두 그대로 보존, 파견 1회당 판정 1회.
+- ScaleAndClamp(전리품)는 최대 스택(75/75)의 보너스를 잘라내는 안전 우선 정책 — GPT 확인 후 의도적 절충으로 유지.
+  (정확한 +20%가 필요해지면 초과분 별도 스택 배치로 후속 가능. Phase 3 차단 사유 아님.)
+- 빌드 클린(0/0), 배포 완료(SHA256 3곳 일치). GPT 승인 상태: 2a 승인, 2b 본 보정으로 승인 조건 충족 → Phase 3 착수 가능.
