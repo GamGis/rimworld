@@ -67,7 +67,7 @@ namespace GravshipGarden
             }
 
             TerrainDef terrain = __instance.TerrainAt(c);
-            if (terrain == null || !Patch_GravshipSoilUnderGrid.FadeTerrains.Contains(terrain.defName))
+            if (terrain == null || !Patch_GravshipSoilUnderGrid.OurTerrains.Contains(terrain.defName))
             {
                 return true;
             }
