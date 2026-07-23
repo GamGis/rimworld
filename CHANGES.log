@@ -493,3 +493,15 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - MA 빌드·배포·해시 일치(9C69531E). 잔존 옛 메서드 참조 0.
 - 남음: Phase 2(아주르 파견 보상 부스트, 원작 어셈블리 후킹), Phase 3(아주르 컨디션 유발기 임무).
 - 인게임 미검증: 솔티 코어 회수당 단계 상승/피해 감소, 스톰 퀘스트당 이동 상승, 기존 세이브 tier 자가 복구.
+
+[2026-07-23] Codex — MA-002 Phase 1.1: 전역 단계·구세이브 이관 보정
+- 전역 tier를 개별 기체 진행도로 덮어쓰던 문제 수정. 솔티·비비안은 모든 플레이어 기체의 최대 진행도만 반영하고,
+  공개 tier 갱신 메서드도 기존 단계보다 낮은 값을 거부해 두 번째 저진행 기체가 전역 보상을 낮출 수 없게 함.
+- 구세이브의 `maidCorpsSortieProtocolUnlocked`/`maidCorpsStormProtocolUnlocked` bool을 각각 10/2단계로 이관.
+  비비안 자가 복구 조건도 잘못된 50권 완주에서 원래 해금 조건인 10권으로 수정.
+- 옛 `AzurLogisticsProtocol`의 CarryingCapacity 효과 제거. Def는 저장된 헤디프 참조가 깨지지 않도록 무효한 호환 껍데기로
+  유지하고, 첫 프로토콜 조정 때 기존 폰에서 자동 제거하도록 함.
+- WORK_QUEUE의 적재량 보상·아주르 Hediff 신설 문구를 파견 보상 tier 저장 설계로 정정하고 Phase 1.1 완료 표시.
+- XML 2개 파싱 정상. `dotnet build -c Release --no-restore` 성공(경고 0, 오류 0),
+  워크스페이스 DLL SHA256 `E201584C0A6F4BF69DE366C90B92D686DDB419FCF6BDA1EF3BE65EC910F85160`.
+- 플레이 폴더 배포는 RimWorld 종료를 확인했으나 Codex 앱 승인 경로의 모델 연결 오류로 실행되지 않음. 인게임 미검증.

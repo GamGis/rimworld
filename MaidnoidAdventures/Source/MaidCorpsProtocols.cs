@@ -52,7 +52,8 @@ namespace MaidnoidAdventures
         private const string SortieProtocolHediffDefName = "MaidnoidAdventures_SortieFrontlineProtocol";
         private const string VivianProtocolHediffDefName = "MaidnoidAdventures_VivianOptimizationProtocol";
         private const string StormProtocolHediffDefName = "MaidnoidAdventures_StormRouteNetworkProtocol";
-        private const string AzurProtocolHediffDefName = "MaidnoidAdventures_AzurLogisticsProtocol";
+        // 이전 적재량 프로토콜이 저장된 폰에서 헤디프를 안전하게 제거하기 위한 호환용 Def.
+        private const string LegacyAzurProtocolHediffDefName = "MaidnoidAdventures_AzurLogisticsProtocol";
 
         private static MaidCorpsProtocolDef config;
         private static HashSet<string> subordinateDefNames;
@@ -64,7 +65,7 @@ namespace MaidnoidAdventures
         private static HediffDef sortieProtocolHediff;
         private static HediffDef vivianProtocolHediff;
         private static HediffDef stormProtocolHediff;
-        private static HediffDef azurProtocolHediff;
+        private static HediffDef legacyAzurProtocolHediff;
 
         public static MaidCorpsProtocolDef Config => config
             ?? (config = DefDatabase<MaidCorpsProtocolDef>.GetNamedSilentFail(ConfigDefName));
@@ -81,8 +82,8 @@ namespace MaidnoidAdventures
         private static HediffDef StormProtocolHediff => stormProtocolHediff
             ?? (stormProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(StormProtocolHediffDefName));
 
-        private static HediffDef AzurProtocolHediff => azurProtocolHediff
-            ?? (azurProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(AzurProtocolHediffDefName));
+        private static HediffDef LegacyAzurProtocolHediff => legacyAzurProtocolHediff
+            ?? (legacyAzurProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(LegacyAzurProtocolHediffDefName));
 
         private static void AddAll(HashSet<string> set, List<string> names)
         {
@@ -189,6 +190,9 @@ namespace MaidnoidAdventures
             int stormTier = progress?.StormProtocolTier ?? 0;
             EnsureHediff(pawn, StormProtocolHediff,
                 playerOwned && stormTier > 0 && stormFamily.Contains(defName), stormTier);
+
+            // Phase 1 이전 세이브에 남은 적재량 헤디프는 새 파견 보상 설계와 중첩되지 않게 제거한다.
+            EnsureHediff(pawn, LegacyAzurProtocolHediff, false);
         }
 
         public static void ReconcileAll()
@@ -323,9 +327,37 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref stormProtocolTier, "maidCorpsStormProtocolTier", 0);
             Scribe_Values.Look(ref azurProtocolTier, "maidCorpsAzurProtocolTier", 0);
 
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                MigrateLegacyUnlockFlags();
+            }
+
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                sortieProtocolTier = Mathf.Clamp(sortieProtocolTier, 0, MaxSortieProtocolTier);
+                vivianProtocolTier = Mathf.Clamp(vivianProtocolTier, 1, MaxVivianProtocolTier);
+                stormProtocolTier = Mathf.Clamp(stormProtocolTier, 0, MaxStormProtocolTier);
+                azurProtocolTier = Mathf.Clamp(azurProtocolTier, 0, MaxAzurProtocolTier);
                 needsInitialReconcile = true;
+            }
+        }
+
+        private void MigrateLegacyUnlockFlags()
+        {
+            bool legacySortieUnlocked = false;
+            bool legacyStormUnlocked = false;
+            Scribe_Values.Look(ref legacySortieUnlocked, "maidCorpsSortieProtocolUnlocked", false);
+            Scribe_Values.Look(ref legacyStormUnlocked, "maidCorpsStormProtocolUnlocked", false);
+
+            // 예전 bool은 각각 모든 조건을 완료했을 때만 true였으므로 최대 단계로 정확히 이관할 수 있다.
+            if (legacySortieUnlocked)
+            {
+                sortieProtocolTier = Mathf.Max(sortieProtocolTier, MaxSortieProtocolTier);
+            }
+
+            if (legacyStormUnlocked)
+            {
+                stormProtocolTier = Mathf.Max(stormProtocolTier, MaxStormProtocolTier);
             }
         }
 
@@ -354,7 +386,7 @@ namespace MaidnoidAdventures
 
         public void SetSortieProtocolTier(int tier)
         {
-            SetTier(ref sortieProtocolTier, tier, MaxSortieProtocolTier);
+            RaiseTier(ref sortieProtocolTier, tier, MaxSortieProtocolTier);
         }
 
         public void UnlockVivianProtocol()
@@ -366,7 +398,7 @@ namespace MaidnoidAdventures
         public void SetVivianProtocolTier(int tier)
         {
             tier = Mathf.Clamp(tier, 1, MaxVivianProtocolTier);
-            if (tier == vivianProtocolTier)
+            if (tier <= vivianProtocolTier)
             {
                 return;
             }
@@ -380,14 +412,14 @@ namespace MaidnoidAdventures
 
         public void SetStormProtocolTier(int tier)
         {
-            SetTier(ref stormProtocolTier, tier, MaxStormProtocolTier);
+            RaiseTier(ref stormProtocolTier, tier, MaxStormProtocolTier);
         }
 
         // 아주르는 하위 헤디프가 없고 파견 보상 부스트(Phase 2 하모니 패치)가 이 tier를 실시간으로 읽는다.
-        // 따라서 ReconcileAll이 필수는 아니지만, 일관성을 위해 SetTier를 함께 쓴다.
+        // 따라서 ReconcileAll이 필수는 아니지만, 일관성을 위해 RaiseTier를 함께 쓴다.
         public void SetAzurProtocolTier(int tier)
         {
-            SetTier(ref azurProtocolTier, tier, MaxAzurProtocolTier);
+            RaiseTier(ref azurProtocolTier, tier, MaxAzurProtocolTier);
         }
 
         private static void Unlock(ref bool unlocked)
@@ -401,10 +433,10 @@ namespace MaidnoidAdventures
             MaidCorpsProtocolUtility.ReconcileAll();
         }
 
-        private static void SetTier(ref int current, int tier, int max)
+        private static void RaiseTier(ref int current, int tier, int max)
         {
             tier = Mathf.Clamp(tier, 0, max);
-            if (tier == current)
+            if (tier <= current)
             {
                 return;
             }
@@ -415,11 +447,15 @@ namespace MaidnoidAdventures
 
         private void DiscoverExistingCompletions()
         {
-            // 각 계열 단계를 소스에서 다시 계산한다(기존 세이브 자가 복구 + 진행도 반영).
-            // 여기서는 필드만 직접 갱신하고, 실제 재적용은 호출부에서 ReconcileAll이 담당한다.
+            // 각 계열의 모든 플레이어 기체에서 가장 높은 진행도를 찾는다.
+            // 전역 단계는 영구 진행도이므로 더 낮은 개별 기체나 소스 누락으로 감소시키지 않는다.
             if (sortieProtocolTier < MaxSortieProtocolTier
                 || !vivianProtocolUnlocked || vivianProtocolTier < MaxVivianProtocolTier)
             {
+                int discoveredSortieTier = sortieProtocolTier;
+                int discoveredVivianTier = vivianProtocolTier;
+                bool discoveredVivianUnlock = vivianProtocolUnlocked;
+
                 foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
                 {
                     if (pawn?.Faction != Faction.OfPlayer || pawn.Dead)
@@ -431,29 +467,36 @@ namespace MaidnoidAdventures
                     Comp_SortieCoreProgress sortie = SortieCoreUtility.GetProgress(pawn);
                     if (sortie != null)
                     {
-                        sortieProtocolTier = Mathf.Clamp(sortie.RecoveredCores, 0, MaxSortieProtocolTier);
+                        discoveredSortieTier = Mathf.Max(discoveredSortieTier,
+                            Mathf.Clamp(sortie.RecoveredCores, 0, MaxSortieProtocolTier));
                     }
 
                     // 비비안: 기록 10권당 1단계 (bool+tier 병행 유지)
                     Comp_VivianResearchProgress vivian = VivianResearchUtility.GetProgress(pawn);
                     if (vivian != null)
                     {
-                        if (!vivianProtocolUnlocked && vivian.FullyCollaborating)
+                        if (!discoveredVivianUnlock
+                            && vivian.SubmittedDossiers >= Comp_VivianResearchProgress.ProtocolUnlockDossiers)
                         {
-                            vivianProtocolUnlocked = true;
+                            discoveredVivianUnlock = true;
                         }
 
-                        vivianProtocolTier = Mathf.Clamp(
-                            vivian.SubmittedDossiers / Comp_VivianResearchProgress.MilestoneInterval,
-                            1, MaxVivianProtocolTier);
+                        discoveredVivianTier = Mathf.Max(discoveredVivianTier,
+                            Mathf.Clamp(
+                                vivian.SubmittedDossiers / Comp_VivianResearchProgress.MilestoneInterval,
+                                1, MaxVivianProtocolTier));
                     }
 
-                    if (sortieProtocolTier >= MaxSortieProtocolTier
-                        && vivianProtocolUnlocked && vivianProtocolTier >= MaxVivianProtocolTier)
+                    if (discoveredSortieTier >= MaxSortieProtocolTier
+                        && discoveredVivianUnlock && discoveredVivianTier >= MaxVivianProtocolTier)
                     {
                         break;
                     }
                 }
+
+                sortieProtocolTier = discoveredSortieTier;
+                vivianProtocolUnlocked = discoveredVivianUnlock;
+                vivianProtocolTier = discoveredVivianTier;
             }
 
             // 스톰: 마리나 항법 인증 + 팬텀 사략 인가 각 1단계 (0~2)
@@ -462,7 +505,8 @@ namespace MaidnoidAdventures
             {
                 int stormCount = (fleetProgress.StormRewardUnlocked ? 1 : 0)
                                  + (fleetProgress.PhantomsailRewardUnlocked ? 1 : 0);
-                stormProtocolTier = Mathf.Clamp(stormCount, 0, MaxStormProtocolTier);
+                stormProtocolTier = Mathf.Max(stormProtocolTier,
+                    Mathf.Clamp(stormCount, 0, MaxStormProtocolTier));
             }
         }
     }
