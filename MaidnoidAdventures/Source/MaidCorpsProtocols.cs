@@ -303,6 +303,11 @@ namespace MaidnoidAdventures
         private int azurProtocolTier;      // 컨디션 유발기 임무 완료 수 0~4 (효과 = 파견 보상 부스트, 하위 헤디프 없음)
         private bool needsInitialReconcile = true;
 
+        // 아주르 유발기 소탕 임무 (Phase 3). 시설 인덱스는 AzurCauserMissionUtility.Facilities 순서 고정.
+        private List<bool> azurFacilityCleared;   // 시설 4개 완료 비트 (완료 수 = azurProtocolTier)
+        private int azurMissionQuestId = -1;      // 진행 중 임무의 Quest.id (-1 = 없음)
+        private int azurMissionFacility = -1;     // 진행 중 임무의 시설 인덱스
+
         public const int MaxSortieProtocolTier = 10;   // 코어 10개 = 피해 -10%
         public const int MaxVivianProtocolTier = 5;    // 기록 50권 = 작업 +10%
         public const int MaxStormProtocolTier = 2;     // 두 퀘스트 = 이동 +10%
@@ -326,6 +331,9 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref vivianProtocolTier, "maidCorpsVivianProtocolTier", 1);
             Scribe_Values.Look(ref stormProtocolTier, "maidCorpsStormProtocolTier", 0);
             Scribe_Values.Look(ref azurProtocolTier, "maidCorpsAzurProtocolTier", 0);
+            Scribe_Collections.Look(ref azurFacilityCleared, "maidCorpsAzurFacilityCleared", LookMode.Value);
+            Scribe_Values.Look(ref azurMissionQuestId, "maidCorpsAzurMissionQuestId", -1);
+            Scribe_Values.Look(ref azurMissionFacility, "maidCorpsAzurMissionFacility", -1);
 
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
@@ -338,7 +346,21 @@ namespace MaidnoidAdventures
                 vivianProtocolTier = Mathf.Clamp(vivianProtocolTier, 1, MaxVivianProtocolTier);
                 stormProtocolTier = Mathf.Clamp(stormProtocolTier, 0, MaxStormProtocolTier);
                 azurProtocolTier = Mathf.Clamp(azurProtocolTier, 0, MaxAzurProtocolTier);
+                EnsureAzurFacilityList();
                 needsInitialReconcile = true;
+            }
+        }
+
+        private void EnsureAzurFacilityList()
+        {
+            if (azurFacilityCleared == null)
+            {
+                azurFacilityCleared = new List<bool>();
+            }
+
+            while (azurFacilityCleared.Count < MaxAzurProtocolTier)
+            {
+                azurFacilityCleared.Add(false);
             }
         }
 
@@ -382,6 +404,103 @@ namespace MaidnoidAdventures
                 DiscoverExistingCompletions();
                 MaidCorpsProtocolUtility.ReconcileAll();
             }
+
+            // 아주르 임무 진행 중일 때만 가볍게 폴링 (250틱).
+            if (azurMissionQuestId >= 0 && Find.TickManager.TicksGame % 250 == 0)
+            {
+                CheckAzurMission();
+            }
+        }
+
+        public bool IsAzurFacilityCleared(int facility)
+        {
+            EnsureAzurFacilityList();
+            return facility >= 0 && facility < azurFacilityCleared.Count && azurFacilityCleared[facility];
+        }
+
+        public bool HasActiveAzurMission => azurMissionQuestId >= 0;
+
+        public int ActiveAzurMissionFacility => HasActiveAzurMission ? azurMissionFacility : -1;
+
+        public void BeginAzurMission(int facility, Quest quest)
+        {
+            if (quest == null)
+            {
+                return;
+            }
+
+            azurMissionQuestId = quest.id;
+            azurMissionFacility = facility;
+        }
+
+        private void CheckAzurMission()
+        {
+            Quest quest = FindQuestById(azurMissionQuestId);
+            if (quest == null)
+            {
+                // 임무가 사라짐(디버그 삭제 등) — 재발주 가능하게 해제.
+                azurMissionQuestId = -1;
+                azurMissionFacility = -1;
+                return;
+            }
+
+            QuestState state = quest.State;
+            if (state == QuestState.Ongoing || state == QuestState.NotYetAccepted)
+            {
+                return;
+            }
+
+            int facility = azurMissionFacility;
+            azurMissionQuestId = -1;
+            azurMissionFacility = -1;
+
+            if (state != QuestState.EndedSuccess)
+            {
+                return; // 실패/무효 — 시설 비트 없이 재발주만 허용.
+            }
+
+            EnsureAzurFacilityList();
+            if (facility >= 0 && facility < azurFacilityCleared.Count && !azurFacilityCleared[facility])
+            {
+                azurFacilityCleared[facility] = true;
+            }
+
+            int cleared = 0;
+            for (int i = 0; i < azurFacilityCleared.Count; i++)
+            {
+                if (azurFacilityCleared[i])
+                {
+                    cleared++;
+                }
+            }
+
+            int before = azurProtocolTier;
+            SetAzurProtocolTier(cleared);
+            if (azurProtocolTier > before)
+            {
+                Messages.Message(
+                    "아주르 병참 프로토콜이 " + azurProtocolTier + "단계로 상승했습니다. 파견 보상 +" + (azurProtocolTier * 5) + "%.",
+                    MessageTypeDefOf.PositiveEvent);
+            }
+        }
+
+        private static Quest FindQuestById(int id)
+        {
+            List<Quest> quests = Find.QuestManager?.QuestsListForReading;
+            if (quests == null)
+            {
+                return null;
+            }
+
+            for (int i = 0; i < quests.Count; i++)
+            {
+                if (quests[i].id == id)
+                {
+                    return quests[i];
+                }
+            }
+
+            return null;
         }
 
         public void SetSortieProtocolTier(int tier)

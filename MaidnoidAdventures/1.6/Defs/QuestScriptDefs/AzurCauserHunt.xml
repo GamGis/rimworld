@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-002 Phase 3: 아주르 유발기 소탕 임무.
+       바닐라 Royalty ProblemCauser 스크립트의 축약 복제. 자연 발생하지 않고(rootSelectionWeight 0)
+       아주르트레일 기즈모(C# AzurCauserMissionUtility)가 슬레이트에 아래 변수를 채워 직접 발주한다:
+         points        — 위협 포인트
+         siteFaction   — 해적 또는 메카노이드 세력 (C#에서 선택)
+         sitePartDefs  — [지정한 유발기 SitePartDef, Outpost 또는 MechClusterForceNoConditionCauser]
+       problemCauserLabel / conditionCauser 슬레이트 변수와 conditionCauser.Destroyed 시그널은
+       바닐라 SitePartWorker_ConditionCauser 가 자동으로 세팅한다.
+       이 Def 자체가 Royalty SitePartDef 를 참조하지 않으므로 Royalty 미설치여도 로드는 안전하다
+       (발주 게이트는 C# 에서 Royalty 활성 확인). -->
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_AzurCauserHunt</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->아주르 소탕 지령: [problemCauserLabel]</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->아주르트레일의 장거리 정찰이 [map_definite] 인근에서 [problemCauserLabel](을)를 가동 중인 적 전초기지를 포착했습니다. [allSitePartsDescriptions]\n\n부대를 보내 전초기지를 공격하고 시설을 파괴할 때까지 전초기지는 사라지지 않습니다. 시설을 파괴하면 아주르트레일의 병참망이 한 단계 확장됩니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <questAvailableLetterDef>NewQuest_ThreatBig</questAvailableLetterDef>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>1~10</value>
+        </li>
+
+        <li Class="QuestNode_GetMap" />
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <li Class="QuestNode_Signal">
+          <inSignal>conditionCauser.Destroyed</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label TKey="LetterLabelSuccess">[problemCauserLabel] 파괴됨</label>
+                <letterDef>PositiveEvent</letterDef>
+                <text TKey="LetterTextSuccess">[map_definite]에 영향을 주던 [problemCauserLabel](을)를 파괴했습니다! 아주르트레일이 확보한 항로 정보로 병참망이 확장됩니다.</text>
+              </li>
+              <li Class="QuestNode_Notify_PlayerRaidedSomeone">
+                <getRaidersFromMapParent>$site</getRaidersFromMapParent>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

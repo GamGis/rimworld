@@ -568,3 +568,25 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - ScaleAndClamp(전리품)는 최대 스택(75/75)의 보너스를 잘라내는 안전 우선 정책 — GPT 확인 후 의도적 절충으로 유지.
   (정확한 +20%가 필요해지면 초과분 별도 스택 배치로 후속 가능. Phase 3 차단 사유 아님.)
 - 빌드 클린(0/0), 배포 완료(SHA256 3곳 일치). GPT 승인 상태: 2a 승인, 2b 본 보정으로 승인 조건 충족 → Phase 3 착수 가능.
+
+[2026-07-24] Claude — MA-002 Phase 3: 아주르 유발기 소탕 임무 (tier 지급 경로 완성)
+- 신규 Defs/QuestScriptDefs/AzurCauserHunt.xml: MaidnoidAdventures_AzurCauserHunt.
+  바닐라 Royalty ProblemCauser 스크립트 축약 복제(rootSelectionWeight 0 = 자연 발생 없음, autoAccept).
+  C#이 슬레이트로 points/siteFaction/sitePartDefs(지정 유발기 + Outpost 또는 MechClusterForceNoConditionCauser)를
+  주입 → GetSiteTile → GenerateSite → conditionCauser.Destroyed 시그널 → 성공 편지 + End Success.
+  problemCauserLabel/conditionCauser 시그널은 바닐라 SitePartWorker_ConditionCauser 가 자동 세팅(디컴파일 확인).
+  텍스트는 한국어 기본, 조사 자동 처리 (을)를 패턴 사용. QuestUnique 는 의도적으로 제외(동일 세력 재발주 차단 방지).
+- 신규 AzurCauserMission.cs:
+  · AzurCauserMissionInjector([StaticConstructorOnStartup]): Mech_Azurtrail def 에 기즈모 comp 주입(미로드 시 스킵).
+  · 시설 4종 = SitePartDef SunBlocker/ToxicSpewer/ClimateAdjuster/EMIDynamo (인덱스 = 세이브 비트와 1:1, 순서 고정).
+    메뉴 라벨은 SitePartDef.LabelCap — 바닐라 한국어 번역을 그대로 탄다.
+  · 기즈모 게이트: Royalty 활성 / 동시 1건 / 시설당 1회 / 플레이어 홈맵 존재 / 적 세력(해적·메카) 존재.
+  · 발주: DefaultThreatPointsNow(최소 400) → GenerateQuestAndMakeAvailable(autoAccept 는 QuestGen 이 자체 수락,
+    디컴파일 확인) → SendLetterQuestAvailable → BeginAzurMission(퀘스트 id 저장). 생성 예외는 catch 후 메시지.
+- MaidCorpsProtocols.cs WorldComponent 확장:
+  · azurFacilityCleared(List<bool> 4) / azurMissionQuestId / azurMissionFacility 저장(ExposeData + PostLoadInit 보정).
+  · 임무 진행 중일 때만 250틱 폴링: 퀘스트 소실→해제, EndedSuccess→시설 비트 기록 + SetAzurProtocolTier(완료 수)
+    + 단계 상승 메시지, 실패/무효→비트 없이 해제(재발주 허용).
+- 빌드 클린(0/0), XML 파싱 정상, 배포 완료(SHA256 3곳 일치, 퀘스트 XML 콘텐츠 싱크 반영).
+- 미검증(인게임): 기즈모 노출, 발주→사이트 생성, 유발기 파괴→tier 상승, tier>0 후 파견 보상 부스트 발동(=Phase 2 최초 실검증).
+- 후속: C# 기즈모/메시지 문자열 Keyed 영어 번역 + 퀘스트 텍스트 영어 DefInjected(기존 KR기본+EN주입 관례 따름).
