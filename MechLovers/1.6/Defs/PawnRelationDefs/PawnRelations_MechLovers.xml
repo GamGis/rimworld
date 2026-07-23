@@ -2,7 +2,7 @@
 <Defs>
   <PawnRelationDef>
     <defName>MechLovers_MechLover</defName>
-    <label>mech lover</label>
+    <label>메카 연인</label>
     <opinionOffset>40</opinionOffset>
     <importance>80</importance>
     <familyByBloodRelation>false</familyByBloodRelation>
@@ -10,7 +10,7 @@
 
   <PawnRelationDef>
     <defName>MechLovers_MechSpouse</defName>
-    <label>mech spouse</label>
+    <label>메카 배우자</label>
     <opinionOffset>60</opinionOffset>
     <importance>90</importance>
     <familyByBloodRelation>false</familyByBloodRelation>
@@ -18,14 +18,14 @@
 
   <PawnRelationDef>
     <defName>MechLovers_MechBirthParent</defName>
-    <label>mech parent</label>
+    <label>메카 부모</label>
     <importance>65</importance>
     <familyByBloodRelation>false</familyByBloodRelation>
   </PawnRelationDef>
 
   <PawnRelationDef>
     <defName>MechLovers_MechBirthChild</defName>
-    <label>mech child</label>
+    <label>메카 자녀</label>
     <importance>65</importance>
     <familyByBloodRelation>false</familyByBloodRelation>
   </PawnRelationDef>
