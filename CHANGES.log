@@ -405,3 +405,48 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   · InteractionWorker_RomanceAttempt.RandomSelectionWeight (AI 자율 유혹) — 신규 Patch_RomanceAttempt_Weight,
     메카 성애자↔사람이면 가중치 0. 우리 코드는 AttractedToGender 미의존 확인 → 메카 고백엔 영향 없음.
 - ML 빌드·배포·해시 일치. 미검증: 재시작 후 메카 성애자가 사람을 유혹/고백 못 하고 메카에는 정상 고백되는지.
+
+[2026-07-21] Claude — MM 낚시 중복 패치 정리 + GG 자연 바닥 탭 이동 + GG-002 원인 규명
+- MechanoidMilk: Patch_FishingPhantomSail.cs(Patch_FishingUtility_GetCatchesFor) 삭제.
+  FishingPatches.GetCatchesFor_Prefix가 동일 희귀어획 로직 + 개체수 감소 플래그까지 포함하는 상위집합인데,
+  양쪽 다 FishingUtility.GetCatchesFor에 Prefix를 걸어(하나는 [HarmonyPatch]+PatchAll, 하나는 수동)
+  10% 롤이 이중 처리되던 중복. 파일 삭제만으로 PatchAll 등록 해제. 빌드 정상(다른 참조 없음 확인).
+- GravshipGarden: GG_GravshipSoil.xml의 Soil/WaterShallow/SoilRich/HotSpring designationCategory를
+  Floors → Odyssey 로 변경. 중력선 건물(GravEngine/GravshipHull/GravFieldExtender/GravAnchor 등)이 전부
+  Odyssey 카테고리를 쓰는 것 확인 → 자연 바닥이 바닥 탭이 아니라 중력부양선 탭에 뜬다. 상속 함정 방지용
+  SpringFlood/ShallowFloodwater Inherit="False"는 그대로 유효(주석의 Floors 표기만 Odyssey로 갱신).
+- GG-002(타일 경계 날카로움) 원인 규명(수정 아님): GG 잘못 아님. 바닐라 SectionLayer_Terrain.Regenerate가
+  경계 페이드를 그릴 때 조건에 FoundationAt(item)==null && FoundationAt(c)==null 이 있어, 중력선 substructure
+  (Foundation) 위 지형은 페이드를 아예 안 그림 → 하드 엣지. GG 지형은 substructure 보존 위해 layerable 필수라
+  우회 불가. 유일한 해법은 해당 렌더 메서드 트랜스파일러(핫패스, 성능/버전 리스크). 사용자 판단 대기(A 구현/B 보류).
+
+[2026-07-21] Claude — ML 번역: JobDef 영어 추가 + PawnRelationDef base 언어 통일(→한국어)
+- JobDef 영어 번역 누락 수정(창작마당 제보). base JobDef reportString이 한국어인데 English DefInjected/JobDef
+  폴더가 없어 영어에서 작업 표시가 한국어로 나오던 문제. English/DefInjected/JobDef/Jobs_MechLovers.xml 신규:
+  MechLovers_GiveRing/Propose/UsePersonaInjector 3개 reportString 영어화. (JobDef는 바닐라 타입이라 폴더명 JobDef OK)
+- PawnRelationDef 언어 방향 통일: 기존 base=영어 + 한국어 DefInjected(어제 추가) 구조를, 모드 전체 관례
+  (base=한국어 + 영어 DefInjected)에 맞춰 뒤집음. base 라벨 4개 영어→한국어(메카 연인/배우자/부모/자녀),
+  기존 영어 DefInjected 유지, 중복이 된 한국어 DefInjected 파일 삭제(git rm) + 빈 폴더 정리.
+  ※ 부작용: 미번역 제3언어에서 관계 라벨이 영어가 아니라 한국어로 폴백됨. 단 모드의 나머지가 이미 그러하므로
+    일관성 우선(사용자 지시). 배포본의 stale 한국어 DefInjected 폴더도 삭제.
+- 드리프트 역이관: Keys_Endings.xml이 게임 폴더에서 직접 수정됨(사용자) — "황실 승천"→"왕실의 승인"
+  (MechLovers_BoardShuttleDesc). 배포 스크립트가 CONFLICT로 보존, 워크스페이스로 역이관.
+- ML 빌드·배포·해시 일치. 미검증: 영어로 실행 시 작업 표시/관계 라벨 영어 정상, 한국어 관계 라벨 정상.
+
+[2026-07-21] Claude — GG-002 인게임 결과 반영(A 유지) + 외곽 마감 후속 등록
+- 인게임: 내부 블렌딩(물↔흙↔비옥토↔온천) 자연스러워짐. 정원 외곽(정원↔금속 갑판)은 반듯한 사각 유지.
+- 원인 확정(Data 참조): Substructure renderPrecedence=399+edgeType=Hard, 흙=340. 흙이 갑판 위로 페이드
+  불가(precedence 미달), 갑판은 Hard라 제외. FoundationAt 우회와 무관한 엔진 규칙.
+- 결정: A 유지(내부 블렌딩은 실제 개선). GG-002 = "내부 경계 개선 완료 / 외곽 마감 미해결(부분 완료)".
+  외곽은 precedence 해킹 대신 정원 테두리/프레임 디자인으로 후속(GG-003, LATER). GPT 검토 동일.
+- 코드 변경 없음(GPT 검토 반영한 범위 축소 버전 유지). 문서만 갱신(WORK_QUEUE/CROSS_REVIEW).
+
+[2026-07-23] Codex — GG-003 중력선 정원 외곽 금속 테두리 구현
+- 내부 토양·물 페이드는 기존 렌더 패치를 유지한다. 중력선 Substructure(하드 엣지, precedence 399)와 자연
+  지형의 바닐라 외곽 페이드는 성립하지 않으므로, 외곽을 억지로 흙으로 번지게 하지 않고 선택 배치형
+  `GG_GardenRim`(정원 테두리)을 추가했다. Odyssey 탭에서 연구 `중력 토양학` 완료 후, 빈 하부구조에
+  강철 3개로 한 칸 너비의 어두운 금속 프레임을 둘러 정원 경계를 의도적인 구조물로 마감한다.
+- `Patch_GravshipSoilUnderGrid`는 새 layerable 테두리의 엔진 기본 underGrid(Sand)를 원래 top 지형으로
+  교체하도록 보강했다. 그래서 궤도에서 테두리와 하부구조를 모두 철거해도 Space가 Sand로 바뀌지 않는다.
+  기존 토양/물의 원래 바닥 보존 경로는 유지했고, 페이드 우회 대상은 자연 지형 4종으로 분리해 금속 테두리가
+  렌더 패치 영향으로 흐려지지 않게 했다.

@@ -206,3 +206,44 @@ Codex reviewed all six released mods for workshop update readiness. Claude indep
 - Evidence:
 
 **Decision:**
+
+---
+
+## GG-002 - 중력선 정원 타일 경계 페이드 복원
+
+**Status:** Implemented by Claude, awaiting GPT verification + in-game test
+
+**Goal:** 중력선 substructure 위 GG 정원 지형(흙/얕은물/비옥토양/온천)의 경계를 자연 지형처럼 부드럽게 잇는다. (창작마당 댓글: "칼로 자른듯 날카롭게" 나옴)
+
+**Affected mods/files:**
+- GravshipGarden/Source/Patch_GravshipTerrainEdgeFade.cs (신규)
+
+**Observed behavior or request:** 물/흙 타일을 붙여 깔아도 자연 지형처럼 부드러운 테두리가 아니라 하드 엣지로 잘림.
+
+**Proposed change:** 렌더 메서드 Verse.SectionLayer_Terrain.Regenerate 실행 구간에만 TerrainGrid.FoundationAt(IntVec3)이 null을 반환하게 하여, 경계 페이드 조건을 통과시킨다. 스레드로컬 플래그(Prefix set / Finalizer reset)로 스코프 한정.
+
+**Evidence supplied by proposer:**
+- 디컴파일 SectionLayer_Terrain.cs L86 경계 조건에 `FoundationAt(item)==null && FoundationAt(c)==null` 존재 → Foundation 위 지형은 페이드 submesh 미생성.
+- 같은 파일 전체에서 FoundationAt 호출은 L86 한 곳뿐(grep 확인) → 렌더 스코프 동안 null 처리해도 부작용 최소.
+- 바닐라 Soil/SoilRich edgeType=FadeRough, WaterShallow=Water(자연 블렌딩 대상). GG는 별도 TerrainDef를 만들지 않고 바닐라를 패치만 하므로 edgeType 정상.
+- GG 지형은 substructure 보존 위해 layerable 필수(GG_GravshipSoil.xml 주석) → 조건 우회 불가, 렌더 레벨 해법만 가능.
+
+**Risks / compatibility concerns:**
+- 렌더 핫패스(섹션 재생성)에서 FoundationAt에 스레드로컬 bool 체크 추가 — 호출당 극소 비용, 페이드 submesh 증가분이 실제 비용.
+- Regenerate 내 다른 렌더 서브콜이 FoundationAt(IntVec3)을 쓰면 함께 null 처리됨 — 파일 내 유일 호출이라 현재는 없음. 상위 스택에서 SectionLayer_Terrain.Regenerate가 호출하는 GetMaterialFor/AllowRenderingFor 등이 FoundationAt을 안 쓰는지 GPT 재확인 요망.
+- Finalizer는 __exception 반환으로 예외 전파 유지(삼키지 않음).
+- edgeType=Hard 건설 바닥은 원래 조건에서 제외되어 영향 없음(목재/석재 타일 불변).
+
+**Required verification:**
+- Build: 완료(해시 8B5344C4A288CFC1, 컴파일 클린).
+- XML: 해당 없음(C# 전용).
+- In-game: (1) 중력선 위 흙-물 인접 경계가 자연스럽게 섞이는지 (2) 중력선 밖 일반 지형/건설 바닥 렌더 변화 없는지 (3) 성능(TPS/프레임) 저하 없는지 (4) 저장/로드 후 정상.
+
+**Reviewer findings (GPT):**
+- Verdict: Confirmed (범위 축소 조건부).
+- Evidence: Regenerate 내 FoundationAt 사용은 경계 조건 1곳뿐, GetMaterialFor/AllowRenderingFor 추가 호출 없음, TerrainAt(c)는 FoundationAt 미호출(재귀 없음), ThreadStatic+Finalizer 정리 정상·예외 미삼킴, TPS 영향 미미(메시 재생성 시에만).
+- 개선 요구: 범위가 넓음 → 렌더 중 "우리 지형" 셀일 때만 null 처리하도록 필터 추가(TerrainAt(c) → Patch_GravshipSoilUnderGrid.OurTerrains).
+
+**Applied (Claude, 2026-07-21):** GPT 권장 Prefix로 교체 — InRegenerate + __instance.TerrainAt(c)가 OurTerrains(Soil/SoilRich/WaterShallow/HotSpring)에 속할 때만 __result=null. 재빌드/배포(해시 7B4D60CEC139E56C).
+
+**Decision (2026-07-21, 인게임 확인 후):** A 유지. 내부 블렌딩(물↔흙↔비옥토↔온천)은 자연스러워짐 — 실제 개선이라 유지. 정원 외곽(정원↔금속 갑판)은 Substructure(renderPrecedence=399, edgeType=Hard) vs 흙(340) 때문에 엔진 규칙상 페이드 불가로 확정 — FoundationAt 우회와 무관. GG-002는 "내부 경계 개선 완료 / 외곽 마감 미해결(부분 완료)". 외곽은 precedence 해킹 대신 '정원 테두리/프레임' 디자인으로 후속(GG-003, LATER). GPT 최종 추천도 동일(당장 되돌리지 않기, 완료 아닌 부분 완료로 관리).

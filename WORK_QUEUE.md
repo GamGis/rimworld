@@ -245,7 +245,30 @@ Codex와 Claude Code가 함께 보는 작업 큐입니다. 작업 전에는 반�
   · 조사 필요: 바닐라 자연 지형의 경계 부드러움은 terrain edge/smoothing(예: `TerrainDef`의
     `edgeType`, `renderPrecedence`, Fertility/자연 타일의 자동 블렌딩) 처리 방식 확인.
   · 우리 물·흙 타일 TerrainDef가 이 경계 처리를 어떻게 지정하는지 대조 후, 자연 타일과 같은
-    부드러운 경계가 나오도록 조정 검토. 상태: `조사 대기`.
+    부드러운 경계가 나오도록 조정 검토.
+  · 원인 규명 완료(2026-07-21): 바닐라 SectionLayer_Terrain.Regenerate가 Foundation(중력선 substructure)
+    위에서는 경계 페이드를 안 그림(조건에 FoundationAt==null 요구). GG 지형은 layerable 필수라 우회 불가.
+  · 구현(Claude, 2026-07-21): Patch_GravshipTerrainEdgeFade.cs — Regenerate 스코프 동안만 FoundationAt을
+    null 처리해 페이드 복원. 상세·검증 포인트는 CROSS_REVIEW.md GG-002.
+  · GPT 검증 완료(Confirmed): 범위를 우리 지형으로 한정하도록 필터 추가 권장 → 반영(TerrainAt(c)가
+    OurTerrains일 때만 처리).
+  · 인게임 결과(2026-07-21): 내부 블렌딩(물↔흙↔비옥토↔온천)은 자연스러워짐. 그러나 정원 외곽(정원 vs
+    금속 갑판)은 여전히 반듯한 사각. 원인 확정: Substructure renderPrecedence=399+edgeType=Hard vs 흙 340
+    → 흙이 갑판 위로 페이드 불가(precedence), 갑판은 Hard라 제외. FoundationAt 우회와 무관한 엔진 규칙.
+  · 결정: **A 유지**(내부 블렌딩은 실제 개선). 상태: `내부 경계 개선 완료 — 외곽 마감 미해결(부분 완료)`.
+
+### GG-003: 중력선 정원 외곽 테두리/프레임
+
+상태: `구현 — 인게임 검증 대기` (2026-07-23)
+
+- 외곽 하드 엣지를 precedence 해킹으로 억지로 페이드시키지 말고(일반 맵 렌더 붕괴·미관 리스크),
+  낮은 화단 턱/금속 프레임 같은 '정원 테두리' 표현으로 의도적으로 마감. 그러면 하드 엣지가 결함이 아니라
+  우주선 정원 구조물처럼 보인다. 전용 중력선 토양 Def + 별도 렌더링으로 실제 외곽 페이드도 가능하나
+  구현·호환 비용이 크고 흙이 갑판에 반 타일 번지면 오히려 지저분할 수 있음 → 테두리 디자인 우선 검토.
+- 구현: `GG_GardenRim` 선택형 금속 바닥을 Odyssey 탭에 추가. 중력 토양학 연구 뒤 빈 하부구조에만
+  배치하며, 정원 바깥을 한 칸 너비로 두르면 하드 엣지가 마감선으로 보인다. 기존 정원 타일·세이브는 변경하지 않는다.
+- 검증: 궤도에서 테두리→하부구조 순서 철거 시 Space 복원, 행성에서 원래 지형 복원, 테두리/내부 블렌딩 렌더,
+  연구·배치 제한·영문 표기 확인.
 
 ### GiverFarewellnReunion / MoreRaces
 
