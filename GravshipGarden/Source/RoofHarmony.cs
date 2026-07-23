@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -10,31 +9,32 @@ namespace GravshipGarden
     //
     // [문제]
     //   중력부양선 안에 정원을 꾸미는 것이 이 모드의 컨셉인데,
-    //   영혼나무를 실내에 심으면 "지붕에 막힘" 이라며 거부당한다.
+    //   영혼나무 등을 실내에 심으면 "지붕에 막힘" 이라며 거부당한다.
     //
     // [원인 — 디컴파일로 확인]
-    //   CompPlantable.CanPlantAt(IntVec3 cell, Map map) 의 흐름:
-    //       plantDefToSpawn.plant.interferesWithRoof  →  cell.Roofed()  →  거부
-    //   광량도 온도도 아니고, PlantProperties.interferesWithRoof 라는
-    //   플래그 하나가 지붕을 막고 있다.
+    //   PlantProperties.interferesWithRoof 플래그 하나가 지붕을 막는다.
+    //   그런데 이 플래그를 보는 곳이 여러 갈래다:
+    //     · 씨앗   : CompPlantable.CanPlantAt
+    //     · 파종   : WorkGiver_GrowerSow
+    //     · 이식   : Designator_Replant / WorkGiver_Replant / JobDriver_Replant(매틱 FailOn)
+    //     · 지붕건설: RoofUtility / Designator_AreaBuildRoof / Command_SetPlantToGrow
+    //   전부 "배치·지붕 상호작용" 판정이며, 성장·명상·야생 생성·렌더링과는 무관하다.
     //
-    // [해결]
-    //   XML 로 interferesWithRoof 를 꺼버리면 간단하지만, 그러면
-    //   연구와 무관하게 처음부터 아무 데나 심을 수 있게 된다.
-    //   "자연 조화" 연구를 마쳐야 비로소 천장 아래에서도 뿌리내린다 —
-    //   그것이 이 연구의 서사에 맞다.
+    // [해결 — 방식 변경 이력]
+    //   예전엔 CompPlantable.CanPlantAt 만 Harmony 로 감싸 그 순간에만 플래그를 내렸다.
+    //   → 씨앗 심기는 됐지만 "파낸 나무 이식"은 별도 경로라 여전히 막혔고,
+    //     특히 JobDriver_Replant 의 FailOn 은 매 틱 평가되는 람다라 임시 플래그로는 못 잡았다.
+    //   그래서 연구 상태에 맞춰 def 값 자체를 세팅하는 방식으로 바꿨다.
+    //   interferesWithRoof 가 순수 배치 판정 플래그임을 전수 확인했으므로 부작용이 없고,
+    //   씨앗·파종·이식·지붕건설 전 경로를 한 번에, 비동기 문제 없이 커버한다.
     //
-    //   그래서 XML 은 바닐라 그대로 두고,
-    //   판정이 이루어지는 그 순간에만 플래그를 잠시 내렸다가 되돌린다.
-    //     Prefix  : 연구가 끝났으면 interferesWithRoof = false 로 잠시 바꾼다
-    //     Finalizer: 예외가 나든 말든 반드시 원래 값으로 되돌린다
-    //
-    //   이 방식이면 다른 모드나 바닐라의 def 값을 영구히 바꾸지 않는다.
+    // [연구 게이트]
+    //   "자연 조화"(GG_HarmonicMeditation) 연구를 마쳐야 풀린다.
+    //   세이브마다 연구 상태가 다르므로 게임 로드 시(FinalizeInit)와, 연구가 중간에
+    //   완료되는 경우를 위해 주기적으로(2500틱) 현재 게임 기준으로 다시 적용한다.
     //
     // [남는 조건]
-    //   지붕이 열렸다고 공짜는 아니다.
-    //   실내에서 자라려면 여전히 광량(태양등)과 온도가 필요하다.
-    //   정원을 제대로 갖추라는 조건은 그대로 남는다.
+    //   지붕이 열렸다고 공짜는 아니다. 실내에서 자라려면 여전히 광량(태양등)과 온도가 필요하다.
     // ============================================================
 
     [DefOf]
@@ -47,97 +47,84 @@ namespace GravshipGarden
 
     public static class RoofHarmonyUtil
     {
-        // 자연 조화 연구가 끝났는가
+        // 지붕 제약을 풀어줄 특수 나무들 (DLC 가 없으면 def 자체가 없어 자동 무해)
+        private static readonly string[] SpecialTreeNames =
+        {
+            "Plant_TreeAnima",       // 영혼나무 (Ideology)
+            "Plant_TreeGauranlen",   // 요정나무 (Ideology)
+            "Plant_TreePolux",       // 정화나무 (Biotech)
+            "Plant_TreeHarbinger",   // 하빈저나무 (Anomaly)
+            "Plant_TreeArchean",     // 시생나무 (Odyssey)
+        };
+
+        private static List<PlantProperties> targets;
+
         public static bool HarmonyResearched =>
             GG_HarmonyDefOf.GG_HarmonicMeditation != null
             && GG_HarmonyDefOf.GG_HarmonicMeditation.IsFinished;
 
-        // 지붕 제약을 풀어줄 특수 나무들
-        // (DLC 가 없으면 def 자체가 없으므로 자동으로 무해하다)
-        private static readonly string[] SpecialTreeNames =
+        private static List<PlantProperties> Targets
         {
-            "Plant_TreeAnima",       // 영혼나무
-            "Plant_TreeGauranlen",   // 요정나무
-            "Plant_TreePolux",       // 정화나무
-            "Plant_TreeHarbinger",   // 하빈저나무
-            "Plant_TreeArchean",     // 시생나무
-        };
-
-        private static HashSet<ThingDef> cache;
-
-        public static bool IsSpecialTree(ThingDef def)
-        {
-            if (def == null) return false;
-            if (cache == null)
+            get
             {
-                cache = new HashSet<ThingDef>();
-                foreach (string n in SpecialTreeNames)
+                if (targets == null)
                 {
-                    ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(n);
-                    if (d != null) cache.Add(d);
+                    targets = new List<PlantProperties>();
+                    foreach (string n in SpecialTreeNames)
+                    {
+                        ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(n);
+                        if (d?.plant != null)
+                        {
+                            targets.Add(d.plant);
+                        }
+                    }
                 }
+
+                return targets;
             }
-            return cache.Contains(def);
-        }
-    }
-
-    // ---------- 심기 판정 동안만 지붕 제약을 내린다 ----------
-    //   instance AcceptanceReport CompPlantable.CanPlantAt(IntVec3 cell, Map map)
-    public static class Patch_CanPlantAt_Roof
-    {
-        // Prefix 에서 값을 바꾸고, Finalizer 에서 되돌린다.
-        // (Postfix 가 아니라 Finalizer 를 쓰는 이유: 원본이 예외를 던져도
-        //  def 값이 바뀐 채로 남으면 안 되기 때문이다.)
-        public static void Prefix(CompPlantable __instance, out PlantRoofState __state)
-        {
-            __state = default(PlantRoofState);
-
-            if (!RoofHarmonyUtil.HarmonyResearched) return;
-
-            ThingDef plantDef = __instance?.Props?.plantDefToSpawn;
-            if (plantDef?.plant == null) return;
-            if (!RoofHarmonyUtil.IsSpecialTree(plantDef)) return;
-            if (!plantDef.plant.interferesWithRoof) return;   // 이미 꺼져 있으면 건드릴 것 없다
-
-            // 잠시 내린다
-            __state.plant = plantDef.plant;
-            __state.changed = true;
-            plantDef.plant.interferesWithRoof = false;
         }
 
-        public static void Finalizer(PlantRoofState __state)
+        // 현재 게임의 연구 상태에 맞춰 지붕 제약을 적용(연구 완료 시 해제)/복구한다.
+        public static void Apply()
         {
-            // 무슨 일이 있었든 원래대로 되돌린다
-            if (__state.changed && __state.plant != null)
-                __state.plant.interferesWithRoof = true;
-        }
-    }
-
-    // Prefix → Finalizer 사이에 값을 넘기기 위한 작은 상자
-    public struct PlantRoofState
-    {
-        public PlantProperties plant;
-        public bool changed;
-    }
-
-    [StaticConstructorOnStartup]
-    public static class GG_RoofPatches
-    {
-        static GG_RoofPatches()
-        {
-            Harmony h = new Harmony("GG.GravshipGarden.roof");
-            try
+            bool allowUnderRoof = HarmonyResearched;
+            List<PlantProperties> list = Targets;
+            for (int i = 0; i < list.Count; i++)
             {
-                h.Patch(
-                    AccessTools.Method(typeof(CompPlantable), "CanPlantAt"),
-                    prefix: new HarmonyMethod(typeof(Patch_CanPlantAt_Roof),
-                                              nameof(Patch_CanPlantAt_Roof.Prefix)),
-                    finalizer: new HarmonyMethod(typeof(Patch_CanPlantAt_Roof),
-                                                 nameof(Patch_CanPlantAt_Roof.Finalizer)));
+                list[i].interferesWithRoof = !allowUnderRoof;
             }
-            catch (System.Exception e)
+        }
+    }
+
+    // GameComponent 는 (Game) 생성자를 가지면 RimWorld 가 게임마다 자동 인스턴스화한다.
+    public class GameComponent_RoofHarmony : GameComponent
+    {
+        private bool hasApplied;
+        private bool lastResearched;
+
+        public GameComponent_RoofHarmony(Game game) { }
+
+        public override void FinalizeInit()
+        {
+            RoofHarmonyUtil.Apply();
+            lastResearched = RoofHarmonyUtil.HarmonyResearched;
+            hasApplied = true;
+        }
+
+        public override void GameComponentTick()
+        {
+            if (Find.TickManager.TicksGame % 2500 != 0)
             {
-                Log.Error("[GravshipGarden] roof patch failed: " + e);
+                return;
+            }
+
+            // 연구가 중간에 완료/변경된 경우에만 다시 적용한다.
+            bool now = RoofHarmonyUtil.HarmonyResearched;
+            if (!hasApplied || now != lastResearched)
+            {
+                RoofHarmonyUtil.Apply();
+                lastResearched = now;
+                hasApplied = true;
             }
         }
     }
