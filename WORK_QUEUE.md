@@ -210,7 +210,11 @@ Phase 분할:
 - **Phase 2b (완료, 2026-07-24):** 임무 추가 발생 — `TryGiveRandomQuest_Safe` Prefix/Postfix. Prefix가 `CompFlyReturnCallQuest.enabled`
   (리플렉션)로 임무 보상 존재 + 플레이어 소유를 스코프에 기록, Postfix가 RollExtra 시 `GiveQuest_Random` 1회 더 발주(맵→월드).
   파견 보상 3종(전리품·상단·임무) 부스트 구현 완료. 발동은 tier>0(Phase 3) 이후.
-- **Phase 3:** 아주르 컨디션 유발기 전용 임무(ProblemCauser 재활용 + 완료→stage → AzurProtocolTier 지급). D-1 관련이나 개발일지 지지.
+- **Phase 3 (구현 완료, 2026-07-24 — 인게임 미검증):** 아주르 유발기 소탕 임무. 전용 QuestScriptDef(ProblemCauser 축약 복제,
+  자연 발생 없음)를 Mech_Azurtrail 기즈모로 발주. 시설 4종(SunBlocker/ToxicSpewer/ClimateAdjuster/EMIDynamo) 각 1회,
+  동시 1건, Royalty 소프트 게이트. 유발기 파괴→Success→WorldComponent 폴링이 시설 비트 기록 + AzurProtocolTier=완료 수.
+  인게임 확인 필요: 기즈모 노출 → 발주 → 사이트 공략 → tier 상승 → 파견 보상 부스트 발동(Phase 2 최초 실검증).
+  후속: 신규 문자열 EN 번역(Keyed/DefInjected).
 
 수집 보상 진행 (2026-07-20):
 
