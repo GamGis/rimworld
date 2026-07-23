@@ -544,3 +544,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   지급하므로 현재 항상 0 → 부스트 미발동. 정적 검증(호출 그래프 대조 + 트랜스파일러 타깃 존재)으로 확정.
 - 남음: Phase 2b(임무 추가 발생 — TryGiveRandomQuest_Safe, CompFlyReturnCallQuest.enabled 리플렉션 게이트),
   Phase 3(아주르 컨디션 유발기 임무 → tier 지급).
+
+[2026-07-24] Claude — MA-002 Phase 2b: 아주르 파견 임무 추가 발생
+- Projectile_FlyVisual_Return.TryGiveRandomQuest_Safe(Map,Pawn) 후킹(Prefix/Postfix). 원작이 comp.enabled 를
+  false 로 지우기 전에 Prefix 로 "임무 보상이 걸려 있었는지 + 플레이어 소유"를 thread-static(_questActive)에 기록.
+- CompFlyReturnCallQuest.enabled 는 소프트 의존이라 AccessTools.TypeByName + AccessTools.Field 로 리플렉션 해석·캐시.
+  타입/필드/메서드 중 하나라도 없으면 경고 후 임무 부스트 미설치(전리품·상단은 정상 동작).
+- Postfix: _questActive && RollExtra 시 GiveQuest_Random 인시던트를 맵→월드 순으로 강제 발주(원작 경로와 동일).
+  실제 발주 가능한 임무가 없으면 CanFireNow 에서 무동작 — 스퍼리어스 임무 없음.
+- ScopeFinalizer 가 _playerDispatch·_questActive 동시 해제. 빌드 클린(0/0), 배포 완료(SHA256 3곳 일치).
+- 이로써 파견 보상 3종(전리품·상단·임무) 부스트 구현 완료. 인게임 발동은 AzurProtocolTier>0(Phase 3) 필요.
+- 남음: Phase 3(아주르 컨디션 유발기 전용 임무 → AzurProtocolTier 지급, ProblemCauser 재활용, Royalty 소프트 게이트).

@@ -207,7 +207,9 @@ Phase 분할:
   전리품 = `TryDropConfiguredItem` 안 `Math.Min(num,stackLimit)`→`ScaleAndClamp`(클램프 유지, 초과 스택 방지).
   상단 = `TryCallRandomTrader_Safe` 안 검증된 `worker.TryExecute(val6)`→래퍼(동일 파라미터 재사용, 성공 후 확률로 1회 더).
   플레이어 소유 파견만 적용(thread-static 스코프). 빌드·배포 완료. 인게임 검증은 tier>0 필요(Phase 3 이후 가능).
-- **Phase 2b:** 임무 추가 발생 — `TryGiveRandomQuest_Safe` 후킹. `CompFlyReturnCallQuest.enabled` 리플렉션 게이트 + RollExtra.
+- **Phase 2b (완료, 2026-07-24):** 임무 추가 발생 — `TryGiveRandomQuest_Safe` Prefix/Postfix. Prefix가 `CompFlyReturnCallQuest.enabled`
+  (리플렉션)로 임무 보상 존재 + 플레이어 소유를 스코프에 기록, Postfix가 RollExtra 시 `GiveQuest_Random` 1회 더 발주(맵→월드).
+  파견 보상 3종(전리품·상단·임무) 부스트 구현 완료. 발동은 tier>0(Phase 3) 이후.
 - **Phase 3:** 아주르 컨디션 유발기 전용 임무(ProblemCauser 재활용 + 완료→stage → AzurProtocolTier 지급). D-1 관련이나 개발일지 지지.
 
 수집 보상 진행 (2026-07-20):
