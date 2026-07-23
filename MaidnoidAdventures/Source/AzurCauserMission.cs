@@ -183,7 +183,9 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        public static void OpenFacilityMenu()
+        // 남은 시설 중 하나를 무작위로 골라 발주한다 (사용자 결정: 아주르트레일이 정찰 중 발견한 것을
+        // 소탕해 달라고 요청하는 서사 — 어떤 시설이 걸릴지는 상황에 달렸다).
+        public static void LaunchRandomMission()
         {
             MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
             if (progress == null)
@@ -191,28 +193,21 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            List<FloatMenuOption> options = new List<FloatMenuOption>(FacilitySitePartDefNames.Length);
+            List<int> remaining = new List<int>(FacilitySitePartDefNames.Length);
             for (int i = 0; i < FacilitySitePartDefNames.Length; i++)
             {
-                int facility = i;
-                string label = FacilityLabel(facility);
-
-                if (progress.IsAzurFacilityCleared(facility))
+                if (!progress.IsAzurFacilityCleared(i) && FacilitySitePart(i) != null)
                 {
-                    options.Add(new FloatMenuOption(label + " (소탕 완료)", null));
-                    continue;
+                    remaining.Add(i);
                 }
-
-                if (FacilitySitePart(facility) == null)
-                {
-                    options.Add(new FloatMenuOption(label + " (사용 불가)", null));
-                    continue;
-                }
-
-                options.Add(new FloatMenuOption(label + " 소탕 임무 발주", () => TryLaunchMission(facility)));
             }
 
-            Find.WindowStack.Add(new FloatMenu(options));
+            if (remaining.Count == 0)
+            {
+                return; // DisabledReason 이 이미 걸러주지만 방어적으로.
+            }
+
+            TryLaunchMission(remaining[Rand.Range(0, remaining.Count)]);
         }
 
         public static void TryLaunchMission(int facility)
@@ -336,12 +331,13 @@ namespace MaidnoidAdventures
 
             Command_Action command = new Command_Action
             {
-                defaultLabel = "유발기 소탕 임무",
-                defaultDesc = "아주르트레일의 정찰망으로 컨디션 유발기(태양 차단기·독성 물질 살포기·기후 조정기·EMI 다이나모)를 "
-                    + "운용하는 적 전초기지를 찾아 소탕 임무를 발주합니다. 시설 하나를 파괴할 때마다 병참망이 확장되어 "
-                    + "파견 보상이 5%씩 늘어납니다(최대 20%). 임무는 한 번에 하나만 진행할 수 있습니다.",
+                defaultLabel = "유발기 소탕 요청",
+                defaultDesc = "아주르트레일이 보급 항로 정찰 중 발견한 컨디션 유발기 전초기지의 소탕을 요청합니다. "
+                    + "어떤 시설(태양 차단기·독성 물질 살포기·기후 조정기·EMI 다이나모)이 발견될지는 상황에 따라 다릅니다. "
+                    + "시설 하나를 파괴할 때마다 병참망이 확장되어 파견 보상이 5%씩 늘어납니다(최대 20%). "
+                    + "요청은 한 번에 하나만 받을 수 있습니다.",
                 icon = Icon,
-                action = AzurCauserMissionUtility.OpenFacilityMenu,
+                action = AzurCauserMissionUtility.LaunchRandomMission,
             };
 
             string reason = AzurCauserMissionUtility.DisabledReason();
