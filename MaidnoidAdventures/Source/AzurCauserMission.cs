@@ -74,6 +74,37 @@ namespace MaidnoidAdventures
             return def != null ? def.LabelCap.ToString() : FacilitySitePartDefNames[facility];
         }
 
+        // 임무 기준 홈맵 선택. 지표 정착지 우선(사이트 거리·유발기 영향권이 의미 있음),
+        // 없으면 우주(중력부양선) 홈맵도 허용 — 스크립트의 GetMap(canBeSpace) 및 [map_definite] 텍스트가 이를 쓴다.
+        private static Map PickHomeMap()
+        {
+            Map surface = null;
+            Map any = null;
+
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                Map map = maps[i];
+                if (map == null || !map.IsPlayerHome || map.IsPocketMap)
+                {
+                    continue;
+                }
+
+                if (any == null)
+                {
+                    any = map;
+                }
+
+                bool isSpace = map.Tile.Valid && map.Tile.LayerDef != null && map.Tile.LayerDef.isSpace;
+                if (!isSpace && (surface == null || map.mapPawns.FreeColonists.Count > surface.mapPawns.FreeColonists.Count))
+                {
+                    surface = map;
+                }
+            }
+
+            return surface ?? any;
+        }
+
         // 전초기지를 세울 적 세력 선택: 해적 우선 후보 + 메카노이드, 있는 쪽 중 무작위.
         private static Faction PickSiteFaction(out SitePartDef escortPart)
         {
@@ -207,12 +238,40 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            Map homeMap = PickHomeMap();
+            if (homeMap == null)
+            {
+                Messages.Message("플레이어 정착지가 없어 소탕 임무를 발주할 수 없습니다.", MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
+
             float points = Mathf.Max(StorytellerUtility.DefaultThreatPointsNow(Find.World), 400f);
 
             Slate slate = new Slate();
             slate.Set("points", points);
+            slate.Set("map", homeMap);
             slate.Set("siteFaction", siteFaction);
             slate.Set("sitePartDefs", new List<SitePartDef> { causerPart, escortPart });
+
+            // 발주 전 생성 가능 검사 (GPT 검토 반영): 유효한 사이트 타일이 없으면
+            // 사이트 없는 빈 퀘스트가 Ongoing 으로 남아 다음 임무를 막을 수 있다.
+            // CanRun 은 내부에서 slate.DeepCopy() 를 쓰므로 이 슬레이트를 그대로 넘겨도 안전하다.
+            bool canRun;
+            try
+            {
+                canRun = script.CanRun(slate, homeMap);
+            }
+            catch (System.Exception e)
+            {
+                Log.Warning("[MaidnoidAdventures] Azur causer-hunt CanRun check failed: " + e.Message);
+                canRun = false;
+            }
+
+            if (!canRun)
+            {
+                Messages.Message("지금은 소탕 임무에 적합한 지점을 찾지 못했습니다. 잠시 후 다시 시도해 주세요.", MessageTypeDefOf.RejectInput, historical: false);
+                return;
+            }
 
             Quest quest;
             try

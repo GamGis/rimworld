@@ -32,7 +32,11 @@
           <value>1~10</value>
         </li>
 
-        <li Class="QuestNode_GetMap" />
+        <!-- canBeSpace: 중력부양선(우주) 정착지도 map 으로 인정 — 이게 없으면 우주 콜로니에서
+             map 슬레이트 변수가 비어 [map_definite] 문법 오류 + 사이트 거리 기준점 상실이 발생한다. -->
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
 
         <li Class="QuestNode_SubScript">
           <def>Util_AdjustPointsForDistantFight</def>

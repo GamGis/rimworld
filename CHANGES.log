@@ -590,3 +590,17 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 빌드 클린(0/0), XML 파싱 정상, 배포 완료(SHA256 3곳 일치, 퀘스트 XML 콘텐츠 싱크 반영).
 - 미검증(인게임): 기즈모 노출, 발주→사이트 생성, 유발기 파괴→tier 상승, tier>0 후 파견 보상 부스트 발동(=Phase 2 최초 실검증).
 - 후속: C# 기즈모/메시지 문자열 Keyed 영어 번역 + 퀘스트 텍스트 영어 DefInjected(기존 KR기본+EN주입 관례 따름).
+
+[2026-07-24] Claude — MA-002 Phase 3 수정: map 슬레이트 미설정(문법 오류·원거리 사이트) + CanRun 게이트
+- 인게임 발주 테스트에서 Grammar unresolvable([map_definite]) 오류 2건 + 사이트가 1~10칸이 아닌 원거리에 생성.
+- 원인(디컴파일 추적): QuestGenUtility.AddSlateVars 는 텍스트의 [map_definite] 를 슬레이트 "map" 에서 풀고,
+  QuestNode_GetSiteTile.TryFindTile 도 slate "map" 의 타일을 거리 기준점으로 쓴다. 그런데 QuestNode_GetMap 은
+  기본 canBeSpace=false 라 우주(중력부양선) 홈맵을 거부 → map 미설정 → 텍스트/거리 동시 파손.
+- 수정:
+  · AzurCauserHunt.xml: GetMap 에 canBeSpace=true.
+  · AzurCauserMission.cs: PickHomeMap()(지표 홈맵 우선, 없으면 우주 홈맵)으로 슬레이트에 map 을 직접 주입.
+  · GPT P1 반영: 생성 전 script.CanRun(slate, homeMap) 검사 — 유효 타일 없으면 빈 퀘스트가 Ongoing 으로 남아
+    다음 발주를 영구히 막는 문제 예방. CanRun 은 내부 slate.DeepCopy() 사용 확인(안전). 예외는 warning 후 발주 취소.
+- 한계: 지표 홈맵이 없는 순수 우주 콜로니면 사이트 거리 기준점이 바닐라 규칙상 무효(원거리 사이트) — 바닐라 동작.
+- 빌드 클린(0/0), 배포 완료(SHA256 3곳 일치, XML 콘텐츠 싱크 반영).
+- GPT P2(선택식 메뉴 vs 랜덤 발주)는 명세 결정 사항으로 사용자 확인 대기.
