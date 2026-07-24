@@ -806,3 +806,5 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 [2026-07-25] Codex - Reworked MaidnoidAdventures campaign settings into a two-column Scenario/General selector with a single dynamic description panel. Missing-addon gating and the current-save lock notice remain visible.
 
 [2026-07-25] Codex - Phase 1 started: added a soft SteelVivian arrival adapter that pauses only the original mechlink-triggered Vivian offer in Scenario mode. General mode and existing-save flow continue unchanged.
+
+[2026-07-25] Codex - Fixed Scenario new-world initialization after an in-game test showed RimWorld can finalize a newly generated world through a load-shaped path. New colonies are now distinguished by active Game.InitData while true legacy saves still default to General mode. Added a save-persistent, one-time Scenario campaign briefing with overview, progression rules, and first-objective tabs in Korean and English.

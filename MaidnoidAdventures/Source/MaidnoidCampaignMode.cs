@@ -364,6 +364,7 @@ namespace MaidnoidAdventures
     public sealed partial class MaidnoidCampaignWorldComponent : WorldComponent
     {
         private MaidnoidCampaignMode mode = MaidnoidCampaignMode.Unset;
+        private bool scenarioBriefingShown;
 
         public MaidnoidCampaignMode Mode => mode;
 
@@ -384,6 +385,10 @@ namespace MaidnoidAdventures
                 ref mode,
                 "maidnoidCampaignMode",
                 MaidnoidCampaignMode.Unset);
+            Scribe_Values.Look(
+                ref scenarioBriefingShown,
+                "maidnoidScenarioBriefingShown",
+                false);
             ExposeMilestones();
         }
 
@@ -396,12 +401,17 @@ namespace MaidnoidAdventures
                 if (mode == MaidnoidCampaignMode.Scenario)
                 {
                     ScheduleScenarioQuestReconciliation();
+                    ScheduleScenarioBriefing();
                 }
 
                 return;
             }
 
-            if (fromLoad)
+            // RimWorld can finalize the newly generated world through a load-shaped
+            // path. Game.InitData remains available until StartedNewGame, so it is
+            // the reliable boundary between a new colony and a real legacy save.
+            bool isStartingNewGame = Current.Game?.InitData != null;
+            if (fromLoad && !isStartingNewGame)
             {
                 // 이 필드가 없는 저장은 모두 기존 저장이다. 사용자 설정과 무관하게
                 // 일반 모드로 고정하여 원본 합류·생산 흐름을 건드리지 않는다.
@@ -429,6 +439,7 @@ namespace MaidnoidAdventures
 
             mode = MaidnoidCampaignMode.Scenario;
             ScheduleScenarioQuestReconciliation();
+            ScheduleScenarioBriefing();
         }
 
         private static void ScheduleScenarioQuestReconciliation()
@@ -438,6 +449,27 @@ namespace MaidnoidAdventures
                 Current.Game
                     ?.GetComponent<GameComponent_QuestChains>()
                     ?.TryScheduleQuests();
+            });
+        }
+
+        private void ScheduleScenarioBriefing()
+        {
+            if (scenarioBriefingShown)
+            {
+                return;
+            }
+
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                if (scenarioBriefingShown
+                    || !IsScenario
+                    || Find.WindowStack == null)
+                {
+                    return;
+                }
+
+                scenarioBriefingShown = true;
+                Find.WindowStack.Add(new Dialog_MaidnoidScenarioBriefing());
             });
         }
 

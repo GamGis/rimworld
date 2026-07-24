@@ -12,4 +12,18 @@
   <MaidnoidAdventures_Settings_ScenarioUnavailable>Scenario mode requires these active add-ons: {0}</MaidnoidAdventures_Settings_ScenarioUnavailable>
   <MaidnoidAdventures_Settings_ScenarioFallback>This new world will start in General mode because required add-ons are missing: {0}</MaidnoidAdventures_Settings_ScenarioFallback>
   <MaidnoidAdventures_Settings_CurrentSaveMode>Locked progression mode for the current save: {0}</MaidnoidAdventures_Settings_CurrentSaveMode>
+
+  <MaidnoidAdventures_Briefing_Title>Maidnoid Adventures</MaidnoidAdventures_Briefing_Title>
+  <MaidnoidAdventures_Briefing_Subtitle>Silvertech Expedition Link · Scenario Campaign Initiated</MaidnoidAdventures_Briefing_Subtitle>
+  <MaidnoidAdventures_Briefing_OverviewTab>Campaign overview</MaidnoidAdventures_Briefing_OverviewTab>
+  <MaidnoidAdventures_Briefing_RulesTab>Progression rules</MaidnoidAdventures_Briefing_RulesTab>
+  <MaidnoidAdventures_Briefing_FirstObjectiveTab>First objective</MaidnoidAdventures_Briefing_FirstObjectiveTab>
+  <MaidnoidAdventures_Briefing_OverviewTitle>Build a Maidnoid corps through a continuous story</MaidnoidAdventures_Briefing_OverviewTitle>
+  <MaidnoidAdventures_Briefing_OverviewBody>This save is permanently set to Scenario mode. Instead of the original add-ons' immediate arrivals, you will unlock Silvertech commanders and corps units in sequence through mechlink communications and connected missions.&#10;&#10;The campaign follows a consistent progression: the expedition fleet finds a lead, your colony explores and retrieves it, Vivian's division analyzes the recovered technology, and the field divisions test it.</MaidnoidAdventures_Briefing_OverviewBody>
+  <MaidnoidAdventures_Briefing_RulesTitle>Unlocks and production limits</MaidnoidAdventures_Briefing_RulesTitle>
+  <MaidnoidAdventures_Briefing_RulesBody>• Commander, adjutant, and senior units cannot be produced before completing their respective missions.&#10;&#10;• Units with a unique identity are generally limited to one. Mass-production units become available after earning their commander's authorization.&#10;&#10;• Unlocks earned from quest success are permanently recorded in this save. Repeated success signals cannot grant the same reward twice.</MaidnoidAdventures_Briefing_RulesBody>
+  <MaidnoidAdventures_Briefing_FirstObjectiveTitle>The mechlink and first contact</MaidnoidAdventures_Briefing_FirstObjectiveTitle>
+  <MaidnoidAdventures_Briefing_FirstObjectiveBody>Your first objective is to secure a mechlink. In Scenario mode, installing it will not immediately open SteelVivian's original recruitment offer.&#10;&#10;Instead, Chapter 0 establishes contact with ST-00 SteelVivian's orbital link and leads into cooperation authorization and the Vivian division unlocks.</MaidnoidAdventures_Briefing_FirstObjectiveBody>
+  <MaidnoidAdventures_Briefing_Once>This briefing is shown once for this save.</MaidnoidAdventures_Briefing_Once>
+  <MaidnoidAdventures_Briefing_Start>Confirm and begin</MaidnoidAdventures_Briefing_Start>
 </LanguageData>
