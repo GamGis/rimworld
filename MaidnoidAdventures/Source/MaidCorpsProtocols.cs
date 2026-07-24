@@ -52,6 +52,8 @@ namespace MaidnoidAdventures
         private const string SortieProtocolHediffDefName = "MaidnoidAdventures_SortieFrontlineProtocol";
         private const string VivianProtocolHediffDefName = "MaidnoidAdventures_VivianOptimizationProtocol";
         private const string StormProtocolHediffDefName = "MaidnoidAdventures_StormRouteNetworkProtocol";
+        // 아주르 병참 프로토콜 정보용 헤디프 (아주르트레일 본체에만, 스탯 효과 없음).
+        private const string AzurNetworkProtocolHediffDefName = "MaidnoidAdventures_AzurLogisticsNetworkProtocol";
         // 이전 적재량 프로토콜이 저장된 폰에서 헤디프를 안전하게 제거하기 위한 호환용 Def.
         private const string LegacyAzurProtocolHediffDefName = "MaidnoidAdventures_AzurLogisticsProtocol";
 
@@ -65,6 +67,7 @@ namespace MaidnoidAdventures
         private static HediffDef sortieProtocolHediff;
         private static HediffDef vivianProtocolHediff;
         private static HediffDef stormProtocolHediff;
+        private static HediffDef azurNetworkProtocolHediff;
         private static HediffDef legacyAzurProtocolHediff;
 
         public static MaidCorpsProtocolDef Config => config
@@ -81,6 +84,9 @@ namespace MaidnoidAdventures
 
         private static HediffDef StormProtocolHediff => stormProtocolHediff
             ?? (stormProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(StormProtocolHediffDefName));
+
+        private static HediffDef AzurNetworkProtocolHediff => azurNetworkProtocolHediff
+            ?? (azurNetworkProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(AzurNetworkProtocolHediffDefName));
 
         private static HediffDef LegacyAzurProtocolHediff => legacyAzurProtocolHediff
             ?? (legacyAzurProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(LegacyAzurProtocolHediffDefName));
@@ -167,6 +173,21 @@ namespace MaidnoidAdventures
 
         public static void ReconcilePawn(Pawn pawn)
         {
+            if (pawn == null)
+            {
+                return;
+            }
+
+            bool playerOwned = pawn.Faction == Faction.OfPlayer && !pawn.Dead;
+
+            // 아주르 병참 프로토콜 — 아주르트레일 본체에만 정보용 헤디프를 표시(스탯 효과 없음).
+            // 다른 계열과 달리 효과가 하위 기체 스탯 버프가 아니라 파견 보상 부스트라, 하위 기체 판정과 별개로 처리한다.
+            if (pawn.def?.defName == AzurCauserMissionUtility.AzurCarrierDefName)
+            {
+                int azurTier = Progress?.AzurProtocolTier ?? 0;
+                EnsureHediff(pawn, AzurNetworkProtocolHediff, playerOwned && azurTier > 0, Mathf.Max(1, azurTier));
+            }
+
             if (!IsEligibleSubordinate(pawn))
             {
                 return;
@@ -175,7 +196,6 @@ namespace MaidnoidAdventures
             EnsureFamilies();
             string defName = pawn.def.defName;
             MaidCorpsProtocolWorldComponent progress = Progress;
-            bool playerOwned = pawn.Faction == Faction.OfPlayer && !pawn.Dead;
 
             // 각 프로토콜은 자기 계열 하위 기체에게만 적용된다.
             // 전 계열 단계형 — severity = tier. 아주르는 하위 헤디프가 아니라 파견 보상 부스트라 여기서 제외.

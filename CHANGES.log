@@ -648,3 +648,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 앞서 발견한 git↔게임 폴더 GizmoDesc 불일치를, 사용자가 게임 폴더에서 직접 수정한 짧은 버전(시설 목록 미표기)으로 통일.
   워크스페이스 한국어 GizmoDesc 를 그 문구로 맞추고(이제 3곳 해시 일치), 영어도 "(sun blocker, …)" 목록 제거.
   퀘스트가 이미 시설명을 알려주므로 툴팁은 간결하게. Def(XML)만 변경, DLL 무변경. 배포 완료(SHA256 일치).
+
+[2026-07-24] Claude — MA-002 Phase 3: 아주르 병참 프로토콜 정보용 헤디프 (사용자 요청)
+- 다른 계열과 달리 아주르 효과는 파견 보상 부스트(폰 스탯 아님)라 헤디프가 없었음. 진행도 가시성 위해 아주르트레일
+  본체(Mech_Azurtrail)에 정보용 헤디프 신설(스탯 효과 0, 단계 라벨에 파견 보상 % 표기).
+- 신규 HediffDef MaidnoidAdventures_AzurLogisticsNetworkProtocol: maxSeverity 4, 단계 4(1차~완전 병참망, +5~20%).
+  statFactors/Offsets 없음 — 표시 전용. 폐기된 AzurLogisticsProtocol 은 그대로 호환용 유지.
+- MaidCorpsProtocols.cs: ReconcilePawn 을 하위 기체 판정 이전에 아주르 캐리어(Mech_Azurtrail) 경로로 확장 —
+  severity = AzurProtocolTier, tier 0이면 제거. RaiseTier→ReconcileAll 로 tier-up 즉시 갱신, 주기 폴링으로도 유지.
+- AzurCauserMission.cs: AzurCarrierDefName 상수화(인젝터·리컨사일 공용), Comp_AzurMissionCommand.PostSpawnSetup 에서
+  ReconcilePawn 호출해 스폰 즉시 헤디프 반영.
+- 영어 DefInjected(HediffDef/MaidCorpsProtocols.xml)에 label/description/단계 라벨 4종 추가(영어 유저도 % 확인 가능).
+- 빌드 클린(0/0), XML 3종 파싱 정상, 배포 완료(SHA256 3곳 일치, DLL+콘텐츠 싱크).
+- 미검증(인게임): 아주르트레일 건강 탭에 헤디프 표시, tier 상승 시 단계 라벨/%가 즉시 갱신되는지.

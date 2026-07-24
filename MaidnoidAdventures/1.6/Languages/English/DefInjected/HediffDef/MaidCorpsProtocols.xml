@@ -8,4 +8,10 @@
   <MaidnoidAdventures_StormRouteNetworkProtocol.description>Stormmarina's navigation certification and Phantomsail's privateer commission have been consolidated into one route network. The inflexible captain's movement procedures make subordinate units slightly faster.</MaidnoidAdventures_StormRouteNetworkProtocol.description>
   <MaidnoidAdventures_AzurLogisticsProtocol.label>deprecated logistics protocol</MaidnoidAdventures_AzurLogisticsProtocol.label>
   <MaidnoidAdventures_AzurLogisticsProtocol.description>A compatibility record from an earlier version. It is removed automatically after loading.</MaidnoidAdventures_AzurLogisticsProtocol.description>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.label>Azur logistics protocol</MaidnoidAdventures_AzurLogisticsNetworkProtocol.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.description>Every condition-causer facility Azurtrail clears widens her supply routes, so the rewards she brings back from a dispatch (loot, trade caravans, quests) increase. Each facility destroyed adds 5% to dispatch rewards, reaching +20% once all four are cleared.\n\nThis protocol is only a progress readout — it has no effect on Azurtrail's own stats.</MaidnoidAdventures_AzurLogisticsNetworkProtocol.description>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.0.label>route network I (dispatch rewards +5%)</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.0.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.1.label>route network II (dispatch rewards +10%)</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.1.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.2.label>route network III (dispatch rewards +15%)</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.2.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.3.label>full logistics network (dispatch rewards +20%)</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.3.label>
 </LanguageData>

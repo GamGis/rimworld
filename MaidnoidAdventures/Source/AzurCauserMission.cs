@@ -22,7 +22,7 @@ namespace MaidnoidAdventures
     {
         static AzurCauserMissionInjector()
         {
-            ThingDef azur = DefDatabase<ThingDef>.GetNamedSilentFail("Mech_Azurtrail");
+            ThingDef azur = DefDatabase<ThingDef>.GetNamedSilentFail(AzurCauserMissionUtility.AzurCarrierDefName);
             if (azur?.race == null || !azur.race.IsMechanoid)
             {
                 return; // Azurtrail 애드온 미로드 — 조용히 스킵
@@ -57,6 +57,9 @@ namespace MaidnoidAdventures
         };
 
         public const string QuestScriptDefName = "MaidnoidAdventures_AzurCauserHunt";
+
+        // 아주르 병참 프로토콜(정보용 헤디프)과 소탕 임무 기즈모를 다는 본체 기체.
+        public const string AzurCarrierDefName = "Mech_Azurtrail";
 
         public static SitePartDef FacilitySitePart(int facility)
         {
@@ -315,6 +318,13 @@ namespace MaidnoidAdventures
 
                 return _icon;
             }
+        }
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            // 아주르 병참 프로토콜 정보용 헤디프를 즉시 반영(다음 주기 폴링을 기다리지 않도록).
+            MaidCorpsProtocolUtility.ReconcilePawn(parent as Pawn);
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
