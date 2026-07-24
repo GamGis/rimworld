@@ -768,3 +768,33 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 사용자 결정을 설계 본문과 WORK_QUEUE에 통합: 유니카 재건 선단+신 셴롱 상회 두 FactionDef, 둘 다 영구 적대,
   후반 병렬 추적 뒤 내분 최종장, 기존 저장 일반 고정, 시나리오 새 지구 전용, 중도 전환 불가.
 - 문서만 변경. C#·XML 콘텐츠 빌드 및 게임 폴더 배포 없음.
+
+[2026-07-25] Codex — MA 시나리오 비트와 최종 수성전 아이디어 기록
+- `MAdocuments/MA_SCENARIO_BEATS.md`를 추가해 사용자 발 해금 흐름을 보존: 메크링크→비비안 임무→내기 대사로
+  솔티 해금→솔티 임무로 아주르 해금의 본선, 중력부양선 코어 기반 마리나/팬텀 병렬 선택.
+- 지휘관 동시 해금은 고유 인격 없는 진짜 양산형만 대상으로 제한. 세이렌 같은 부관급은 가벼운 전용 임무,
+  마젤란 같은 고위 기체는 어려운 특수 임무와 동일 인격 1기 제한을 적용하는 3등급 정책을 설계 정본과 큐에 반영.
+- ST-01X는 라이언하트 코어 전부+솔티 사단 완료+PTSD 회복, ST-02X는 유발기 4종+아주르 사단 완료+
+  셰퍼디 추적·PTSD 회복 뒤 전환 권한을 여는 흐름으로 기록. 무료 추가 개체 지급은 배제.
+- 최종 공동 전초기지를 공동 수성→유니카 측 고기방패 무전 노출→셴롱 측 배신 명령→상호 적대 전환→
+  지휘부 궤멸의 단계로 정리. 내분은 플레이어의 충분한 돌파 뒤 시작하며 핵심 목표를 자동 완료하지 않음.
+- RimWorld 1.6 `Faction`/`FactionDef`를 재검증해 `permanentEnemy=true`가 모든 세력과 우호도 -100으로
+  고정되는 충돌을 확인. 두 FactionDef는 서로만 `permanentEnemyToEveryoneExcept` 예외로 두어 플레이어와는
+  영구 적대, 서로는 최종장 전까지 동맹이 가능하게 하는 엔진 대응으로 정정.
+- 문서만 변경. C#·XML 콘텐츠 빌드 및 게임 폴더 배포 없음.
+
+[2026-07-25] Codex — MA-005 Phase 0 저장 모드와 VEF 발행 게이트 구현
+- `MaidnoidCampaignMode.cs` 추가: 다음 새 지구의 일반/시나리오 기본값을 고르는 ModSettings와 저장별 불변
+  `MaidnoidCampaignWorldComponent` 구현. 일반 모드가 기본이며 모드 필드가 없는 기존 저장은 설정과 무관하게
+  일반 모드로 초기화. 새 시나리오 저장은 Steelvivian/Stormmarina/SortieLion/Azurtrail 4종을 모두 확인.
+- 설정 화면에 일반/시나리오 차이, 새 지구 전용·중도 전환 불가, 누락 애드온과 현재 저장의 고정 모드를
+  한국어·영어 Keyed 문자열로 표시. 필수 애드온이 빠진 상태에서 시나리오 새 게임을 시도하면 일반 모드로
+  안전하게 폴백하고 경고.
+- Vanilla Expanded Framework를 About.xml과 빌드 참조의 필수 의존성으로 추가. MA 시나리오 Def 전용
+  `MaidnoidScenarioQuestExtension`과 두 겹 게이트 구현: VEF `TryScheduleQuest` 예약 차단 +
+  `QuestUtils.CreateQuest` 직접 발행 차단. 다른 VQE 체인은 통과시키고, 애드온이 빠진 시나리오 저장은 보류.
+- `MaidnoidMilestone`의 명시적 저장 값과 `QuestPart_MaidnoidCampaignMilestone`을 공유 계약으로 추가.
+  XML QuestScriptDef용 `QuestNode_MaidnoidCampaignMilestone`도 제공해 성공 신호가 MA의 영구 해금에 한 번만
+  반영되도록 하고, 퀘스트 결과·재시도 상태는 VEF에만 남김.
+- Release `--no-restore` 빌드 성공(경고 0, 오류 0). About/Keyed XML 파싱과 한영 설정 키 대칭 확인.
+  RimWorld는 종료 상태였으나 승인 연결 오류로 게임 Mods 폴더 배포·인게임 검증·Git 커밋은 미수행.

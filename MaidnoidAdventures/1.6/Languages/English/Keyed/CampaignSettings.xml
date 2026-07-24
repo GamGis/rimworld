@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Settings_Category>Maidnoid Adventures</MaidnoidAdventures_Settings_Category>
+  <MaidnoidAdventures_Settings_ModeHeader>Progression mode for new worlds</MaidnoidAdventures_Settings_ModeHeader>
+  <MaidnoidAdventures_Settings_NewGameOnly>This choice only applies to the next new world you start. A save's progression mode cannot be changed after it is created. Existing saves always open in General mode.</MaidnoidAdventures_Settings_NewGameOnly>
+
+  <MaidnoidAdventures_Settings_GeneralLabel>General mode</MaidnoidAdventures_Settings_GeneralLabel>
+  <MaidnoidAdventures_Settings_GeneralDesc>Keeps the original add-ons' arrival and production flow. Maidnoid Adventures personas, hediffs, research, core and fleet progression, and additional buffs remain available.</MaidnoidAdventures_Settings_GeneralDesc>
+
+  <MaidnoidAdventures_Settings_ScenarioLabel>Scenario mode</MaidnoidAdventures_Settings_ScenarioLabel>
+  <MaidnoidAdventures_Settings_ScenarioDesc>Unlock commanders and corps units through an expanded continuous story. One-unit limits and pre-unlock production restrictions apply to commander, adjutant, and senior units. Requires a new world and cannot be changed after the game begins.</MaidnoidAdventures_Settings_ScenarioDesc>
+  <MaidnoidAdventures_Settings_ScenarioUnavailable>Scenario mode requires these active add-ons: {0}</MaidnoidAdventures_Settings_ScenarioUnavailable>
+  <MaidnoidAdventures_Settings_ScenarioFallback>This new world will start in General mode because required add-ons are missing: {0}</MaidnoidAdventures_Settings_ScenarioFallback>
+  <MaidnoidAdventures_Settings_CurrentSaveMode>Locked progression mode for the current save: {0}</MaidnoidAdventures_Settings_CurrentSaveMode>
+</LanguageData>

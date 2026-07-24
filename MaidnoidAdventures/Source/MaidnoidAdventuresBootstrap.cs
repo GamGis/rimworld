@@ -18,6 +18,7 @@ namespace MaidnoidAdventures
             SSMerchantFlavor.TryInstall(harmony);
             DossierBillRestriction.TryInstall(harmony);
             AzurDispatchBoostUtil.TryInstall(harmony);
+            MaidnoidScenarioQuestGate.TryInstall(harmony);
         }
     }
 }

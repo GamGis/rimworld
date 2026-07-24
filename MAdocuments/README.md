@@ -5,6 +5,7 @@ Maidnoid Adventures의 설정, 시나리오, 원본 조사 자료는 이 폴더�
 ## 진행 중 설계
 
 - [`MA_SCENARIO_DESIGN.md`](MA_SCENARIO_DESIGN.md): MA-004 적대 세력과 MA-005 시나리오 모드의 공동 설계 정본
+- [`MA_SCENARIO_BEATS.md`](MA_SCENARIO_BEATS.md): 사용자 발 시나리오 장면, 해금 순서와 공동 브레인스토밍 대기 항목
 - [`VQE_QUESTLINE_REFERENCE.md`](VQE_QUESTLINE_REFERENCE.md): Vanilla Quests Expanded 4종과 VEF 퀘스트 체인 구조 분석
 
 ## 원작 설정

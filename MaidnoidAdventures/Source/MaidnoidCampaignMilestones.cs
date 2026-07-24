@@ -1,0 +1,140 @@
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.Planet;
+using RimWorld.QuestGen;
+using Verse;
+using Verse.Grammar;
+
+namespace MaidnoidAdventures
+{
+    // 저장 호환을 위해 명시적 값을 사용한다. 새 항목은 기존 값 사이에 끼우지 않는다.
+    public enum MaidnoidMilestone
+    {
+        None = 0,
+
+        VivianCorpsUnlocked = 10,
+        SortieCorpsUnlocked = 20,
+        GravshipCommandChoiceUnlocked = 30,
+        AzurCorpsUnlocked = 40,
+
+        UnicaIntelRecovered = 50,
+        ShenlongIntelRecovered = 60,
+        ShepherdiRecovered = 70,
+        CampaignCompleted = 80,
+
+        SortieDivisionComplete = 110,
+        SortieBusterUnlocked = 120,
+
+        AzurDivisionComplete = 210,
+        DaggerRavenUnlocked = 220
+    }
+
+    internal static class MaidnoidCampaignUtility
+    {
+        public static MaidnoidCampaignWorldComponent Progress =>
+            Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
+    }
+
+    public sealed partial class MaidnoidCampaignWorldComponent
+    {
+        private List<MaidnoidMilestone> completedMilestones =
+            new List<MaidnoidMilestone>();
+
+        public IReadOnlyList<MaidnoidMilestone> CompletedMilestones =>
+            completedMilestones;
+
+        public bool HasMilestone(MaidnoidMilestone milestone)
+        {
+            return milestone != MaidnoidMilestone.None
+                && completedMilestones.Contains(milestone);
+        }
+
+        public bool TryCompleteMilestone(MaidnoidMilestone milestone)
+        {
+            if (!IsScenario
+                || milestone == MaidnoidMilestone.None
+                || completedMilestones.Contains(milestone))
+            {
+                return false;
+            }
+
+            completedMilestones.Add(milestone);
+            return true;
+        }
+
+        private void ExposeMilestones()
+        {
+            Scribe_Collections.Look(
+                ref completedMilestones,
+                "maidnoidCampaignMilestones",
+                LookMode.Value);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (completedMilestones == null)
+                {
+                    completedMilestones = new List<MaidnoidMilestone>();
+                }
+                else
+                {
+                    var unique = new HashSet<MaidnoidMilestone>();
+                    completedMilestones.RemoveAll(
+                        milestone => milestone == MaidnoidMilestone.None
+                            || !unique.Add(milestone));
+                }
+            }
+        }
+    }
+
+    // 퀘스트 성공 신호를 저장 마일스톤으로 변환하는 유일한 경계다.
+    // VEF는 퀘스트 결과·재발행을, MA는 영구 해금만 각각 소유한다.
+    public sealed class QuestPart_MaidnoidCampaignMilestone : QuestPart
+    {
+        public string inSignalSuccess;
+        public MaidnoidMilestone milestone;
+
+        public override void Notify_QuestSignalReceived(Signal signal)
+        {
+            base.Notify_QuestSignalReceived(signal);
+
+            if (signal.tag == inSignalSuccess)
+            {
+                MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(milestone);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref inSignalSuccess, "inSignalSuccess");
+            Scribe_Values.Look(
+                ref milestone,
+                "milestone",
+                MaidnoidMilestone.None);
+        }
+    }
+
+    // XML QuestScriptDef에서도 같은 QuestPart를 추가할 수 있게 하는 얇은 노드다.
+    public sealed class QuestNode_MaidnoidCampaignMilestone : QuestNode
+    {
+        public SlateRef<string> inSignalSuccess;
+        public MaidnoidMilestone milestone;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return milestone != MaidnoidMilestone.None
+                && !inSignalSuccess.GetValue(slate).NullOrEmpty();
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            var part = new QuestPart_MaidnoidCampaignMilestone
+            {
+                inSignalSuccess = inSignalSuccess.GetValue(slate),
+                milestone = milestone
+            };
+            RimWorld.QuestGen.QuestGen.quest.AddPart(part);
+        }
+    }
+}
