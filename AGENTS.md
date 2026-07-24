@@ -54,6 +54,7 @@ For a review, lead with real bugs or risks, cite the exact file and line where p
 
 - MechLovers, MechBaby, CozyCompanions, and MaidnoidAdventures have active cross-mod work. Check their current `Source` and `CHANGES.log` entry before editing.
 - MaidnoidAdventures uses optional Silversol mods. Character-specific integrations must remain soft dependencies and preserve the original workshop mods unchanged.
+- Before writing MaidnoidAdventures lore, dialogue, rewards, or quests, check `SILVERSOL_SOURCE_LORE.md`; it indexes the five original mods' Korean ThingDef lore plus related recipes, abilities, hediffs, and Keyed dialogue.
 - MoreRaces and CozyAura cache work are queued. Do not start them incidentally while changing another mod.
 - Silversol maidnoid workshop folders (read-only reference, `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>`): 3565656194 maidnoid base `silversol.consti`, 3666728559 Stormmarina `silversol.marina`, 3630900013 Steelvivian `silversol.steelvivian`, 3578749821 SortieLion `silversol.sortie`, 3582470804 Azurtrail `silversol.Azur`.
 - QOL-001 reference workshop folders (read-only): 3367195720 Map-Wide Range Psychic Harmonizer `OceanicOxen.MapWideRangeHarmonizer`, 3718099460 Psychic Emanator - Improvements `HyouSol.PsychicEmanatorChanges`.

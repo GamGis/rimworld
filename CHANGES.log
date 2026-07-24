@@ -680,3 +680,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 구세이브 호환을 위해 기존 Hediff defName, 설정 필드명, 과거 페르소나 자동 교체 문자열은 유지.
 - XML 44개 파싱 정상. Release 빌드 성공, 콘텐츠와 DLL을 플레이 테스트 폴더에 배포하고 SHA256 일치 확인(D4509A9B2836D544...).
 - 인게임 확인 필요: 합동 영입 버튼이 사교 12에서 열리는지, 기존 팬텀세일의 건강/진행도/편지가 새 명칭으로 표시되는지.
+
+[2026-07-24] Codex — 실버솔 원본 모드 한국어 설정 전수 색인
+- 5개 원본 모드의 About.xml로 packageId를 재확인하고, 한국어 ThingDef 설명 94개를 전수 확인.
+- 관련 RecipeDef·AbilityDef·HediffDef·Keyed까지 보강 조사해 기체 계보, 무기 일화, 궤도 연결, 도착 대사와 역할 설정을 함께 대조.
+- 신규 `SILVERSOL_SOURCE_LORE.md`에 로어가 있는 원본 항목을 모드·번역 키별로 정리하고, 단순 성능 설명과 추정을 구분.
+- `LORE_QUESTIONS.md`의 과거 “한국어 파일 전부 확인” 표현을 정정하고 새 색인을 연결.
+- 대거 레이븐 관계를 “현재 아주르와 동일한 물리 개체”가 아니라 “아주르의 전쟁 행동 패턴을 재현한 ST-02X 모델”로 명료화.
