@@ -821,3 +821,11 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 라벨/설명 한국어 기본 + 영어 DefInjected. XML 2종 파싱 정상, 배포 완료.
 - 미검증(인게임): 세력 생성, 습격 발생, 카피 메이드노이드 혼성 스폰, 영구 적대 표시.
 - 남음: 상호 배신/엔딩 내분 자멸 이벤트, 전용 적대 텍스처, 구출 훅(A-3), 전초기지 사이트.
+
+[2026-07-25] Claude — MA-004 FactionDef 로드 오류 3종 수정
+- 인게임 로드 시 FactionDef 오류 3종 발생(원인: Pirate는 PirateBandBase 부모에서 상속받는 필드를 인라인 정의에서 누락):
+  ① configurableAtWorldCreation — FactionDef에 없는 필드 → 제거.
+  ② humanlikeFaction인데 backstory categories 없음 → backstoryFilters(categories: Pirate) 추가.
+  ③ raidLootValueFromPointsCurve 필수 → Factions_Base 값(35→15 … 4000→1000)으로 추가.
+- 두 세력(UnicaReclamation/NeoShenlong) 모두에 일괄 반영. XML 파싱 정상, 배포 완료.
+- 인게임 재확인 필요: 오류 없이 로드, 세력 2개 생성, 습격 스폰.
