@@ -14,7 +14,7 @@
   -->
 
   <!-- ST-05 Stormmarina - prim, bristles at any mention of Phantomsail -->
-  <MechLovers_Accept_Mech_Marina>{1} shut down the navigation console and said nothing for a long moment. "...That wasn't on any of my charts." Then, quietly: "And don't tell Phantomsail yet. She'd never let me hear the end of it."</MechLovers_Accept_Mech_Marina>
+  <MechLovers_Accept_Mech_Marina>{1} shut down the navigation console and said nothing for a long moment. "...That wasn't on any of my charts." Then, quietly: "And don't tell that one yet. She'd never let me hear the end of it."</MechLovers_Accept_Mech_Marina>
   <MechLovers_Reject_Mech_Marina>{1} turned back to the console. "I'm plotting a route right now. Later, when things settle." The screen was blank, but {0} chose not to mention it.</MechLovers_Reject_Mech_Marina>
 
   <!-- ST-04 Phantomsail - lazy, teasing -->
@@ -22,8 +22,8 @@
   <MechLovers_Reject_Mech_Phantomsail>{1} tilted her head slowly. "No rush~ I'm not going anywhere." For a refusal, it was far too fond.</MechLovers_Reject_Mech_Phantomsail>
 
   <!-- ST-00 SteelVivian - gracefully semi-formal, quietly possessive -->
-  <MechLovers_Accept_Mech_Steelvivian>{1} smiled without looking up from her papers. "I wonder how many times you ran the numbers before saying that." At last she met {0}'s eyes. "Very well. Not a bad proposal at all, dear."</MechLovers_Accept_Mech_Steelvivian>
-  <MechLovers_Reject_Mech_Steelvivian>{1} set down her teacup. "There are many ways to keep you close. No need to rush into choosing one." Whether that was a refusal or a deferral was impossible to tell.</MechLovers_Reject_Mech_Steelvivian>
+  <MechLovers_Accept_Mech_Steelvivian>{1} curled the corner of her mouth without looking up from her papers. "I counted every time you hesitated before saying that." At last she met {0}'s eyes with a languid smile. "Very well. Watching just how long you last should prove entertaining enough."</MechLovers_Accept_Mech_Steelvivian>
+  <MechLovers_Reject_Mech_Steelvivian>{1} tipped her teacup with elegance. "There are any number of ways to keep you close. None of them need be the one you'd prefer." It was less a refusal than an undisguised delight in holding the leash.</MechLovers_Reject_Mech_Steelvivian>
 
   <!-- ST-01 SortieLion - warm older-sister casual, scatterbrained by design -->
   <MechLovers_Accept_Mech_Sortie>{1}'s eyes went wide and she grabbed both of {0}'s hands. "Really? Me? Wait, hold on - we have to get a picture of this!" And off she went, dragging {0} along. The answer had already been given.</MechLovers_Accept_Mech_Sortie>
@@ -34,6 +34,6 @@
   <MechLovers_Reject_Mech_SortieBuster>{1} kept her eyes fixed on the field. "This configuration cannot comply. Stand back." Who exactly that was meant to protect, only she knew.</MechLovers_Reject_Mech_SortieBuster>
 
   <!-- ST-02 Azurtrail - bright and spirited, unabashedly materialistic -->
-  <MechLovers_Accept_Mech_Azurtrail>{1} spread her wings wide and beamed. "Alright! That means you're on my route now." Then she held out a hand. "For the record, anniversary gifts in silver, please."</MechLovers_Accept_Mech_Azurtrail>
-  <MechLovers_Reject_Mech_Azurtrail>{1} thought it over, then shook her head. "I still have so many routes left to chart." And then she added, "But I'll come find you first every time I land!"</MechLovers_Reject_Mech_Azurtrail>
+  <MechLovers_Accept_Mech_Azurtrail>{1} let out a graceful little laugh. "Took you long enough to decide, didn't it? Well - I do admire that kind of nerve." Then she slid a hand out, palm up. "Anniversary gifts in silver, if you please. The more the better."</MechLovers_Accept_Mech_Azurtrail>
+  <MechLovers_Reject_Mech_Azurtrail>{1} tilted her head with a polite smile. "Oho, I'm flattered, truly - but I've far too many routes left to profit from just now." Then, more seriously: "Ask again if you come into money. ...I'm joking. Half joking."</MechLovers_Reject_Mech_Azurtrail>
 </LanguageData>
