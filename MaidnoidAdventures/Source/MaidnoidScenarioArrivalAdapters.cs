@@ -13,6 +13,12 @@ namespace MaidnoidAdventures
         public static void TryInstall(Harmony harmony)
         {
             SteelVivianArrivalAdapter.TryInstall(harmony);
+            StormmarinaArrivalAdapter.TryInstall(harmony);
+        }
+
+        public static bool AllowOriginalArrival()
+        {
+            return !(MaidnoidCampaignUtility.Progress?.IsScenario ?? false);
         }
     }
 
@@ -64,7 +70,59 @@ namespace MaidnoidAdventures
         // 일반 모드와 기존 저장은 원본 흐름을 그대로 통과시키고, 시나리오만 보류한다.
         public static bool MechlinkDetectedPrefix()
         {
-            return !(MaidnoidCampaignUtility.Progress?.IsScenario ?? false);
+            return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+    }
+
+    internal static class StormmarinaArrivalAdapter
+    {
+        private const string ArrivalComponentTypeName =
+            "Marina.WorldComp_MarinaOnce";
+        private const string ShowChoiceMethodName =
+            "ShowGrantChoiceDialog";
+
+        public static void TryInstall(Harmony harmony)
+        {
+            Type arrivalComponentType =
+                AccessTools.TypeByName(ArrivalComponentTypeName);
+            if (arrivalComponentType == null)
+            {
+                return;
+            }
+
+            MethodInfo showChoice = AccessTools.Method(
+                arrivalComponentType,
+                ShowChoiceMethodName);
+            if (showChoice == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Stormmarina arrival choice "
+                    + "entry point was not found; scenario arrival hold is inactive.");
+                return;
+            }
+
+            try
+            {
+                harmony.Patch(
+                    showChoice,
+                    prefix: new HarmonyMethod(
+                        typeof(StormmarinaArrivalAdapter),
+                        nameof(ShowChoicePrefix)));
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Stormmarina scenario arrival hold "
+                    + "could not be installed: "
+                    + exception.Message);
+            }
+        }
+
+        // 원본은 새 게임 초기 스캔과 메크링크 설치 이벤트 양쪽에서 이 메서드로
+        // 합류 선택창을 연다. 공통 출구 하나만 막아 원본 상태를 훼손하지 않는다.
+        public static bool ShowChoicePrefix()
+        {
+            return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
         }
     }
 }

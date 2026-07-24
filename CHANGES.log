@@ -809,6 +809,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 
 [2026-07-25] Codex - Fixed Scenario new-world initialization after an in-game test showed RimWorld can finalize a newly generated world through a load-shaped path. New colonies are now distinguished by active Game.InitData while true legacy saves still default to General mode. Added a save-persistent, one-time Scenario campaign briefing with overview, progression rules, and first-objective tabs in Korean and English.
 
+[2026-07-25] Codex - Added the Stormmarina Scenario arrival adapter after in-game testing identified the three-button Phantom/decline/Marina window as a separate original-mod route. The adapter gates the shared ShowGrantChoiceDialog endpoint used by both new-game scanning and mechlink installation, leaving General mode unchanged.
+
 [2026-07-25] Claude — MA-004 적대 세력 2종 FactionDef 골격
 - 신규 Defs/FactionDefs/MA004_HostileFactions.xml: 두 세력 (§0 결정 반영, 둘 다 permanentEnemy=true, Spacer):
   · MaidnoidAdventures_UnicaReclamation (유니카 재건 선단, 메리 유니카 후계) — 아이콘 Salvagers, 청록 색상.
