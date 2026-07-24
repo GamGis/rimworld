@@ -747,3 +747,13 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Claude가 만든 `MA_SCENARIO_DESIGN.md` 초안을 확장·통합: 일반/시나리오 모드의 저장별 선택, 기존 저장 가져오기, 비비안→마리나/팬텀→솔티→아주르 장 구성, 셰퍼디 5장, 장급 1기 정책, 원본 자동 합류 어댑터 경계를 정리.
 - SortieLion 원본 DLL에서 특수 파견 호출을 재검증: `Uniquecall` 호출의 일반 지원 수×2% 확률, 영구 3기+써티폭스 임시 지원 후보 구조. 시나리오에서는 영구 3기만 전용 임무로 확정 개방하고 일반 모드 RNG와 써티폭스는 유지하는 정책으로 확정.
 - 구현·빌드·배포 없음(설계 문서만 변경). Claude의 적대 세력/QuestScriptDef 작업과 겹치지 않도록 상태 머신·원본 연동·퀘스트 콘텐츠의 소유 경계를 문서화.
+
+[2026-07-25] Claude — MAdocuments 폴더 신설 + 시나리오 설계 사용자 확정 결정·VE 분석 반영
+- 폴더 정리: MA 전용 문서 3개(LORE_QUESTIONS/MA_SCENARIO_DESIGN/SILVERSOL_SOURCE_LORE)를 MAdocuments/ 로 이동
+  (git mv). AGENTS.md·WORK_QUEUE.md의 참조 경로 갱신. 워크스페이스 공용 문서(WORK_QUEUE/CROSS_REVIEW/QUEUE_STATUS)는 루트 유지.
+- MA_SCENARIO_DESIGN.md에 "§0 사용자 확정 결정" 최상위 절 추가(충돌 시 정본): ① 적대 세력 2개 병존(유니카 재건 선단
+  +신 셴롱 상회, 겉협력·상호배신·엔딩 내분 자멸) ② 시나리오 모드=설정 후 새 지구 전용(기존 세이브 일반 고정),
+  모드별 설명문 제공 ③ 중도 전환 불가 ④ 영구 적대·화해 불가(구출은 개별 기체만). GPT 초안과 충돌하는 §2.2/§4.1은 §0이 override.
+- VE 퀘스트 모드 4종(Ancients/Cryptoforge/Generator/Deadlife) 분석: VEF QuestChainDef+QuestChainWorker 체인 방식.
+  바닐라/오디세이 1.6엔 네이티브 퀘스트 체인 def 없음(확인). 결정: VEF 의존 없이 하이브리드(타입드 WorldComponent
+  오케스트레이션 + 챕터별 네이티브 QuestScriptDef). CA 문자열 딕셔너리·VEF 하드의존 둘 다 회피.
