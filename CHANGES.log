@@ -711,3 +711,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   '셰퍼디 언니가' 정리, LetterText '아주르트레일이'→'제가'·'파견 보상'→'창고'. 기즈모 '유발기'→'전초기지 소탕 요청',
   AllCleared에 '방해' 추가. 워크스페이스↔게임 드리프트 해소(SHA256 일치).
 - XML 파싱 정상, 배포 완료.
+
+[2026-07-24] Claude — 아주르 고백 승낙 편대 비행 은유 + player-facing em-dash 전면 제거 (사용자 피드백)
+- 아주르 승낙 대사 앞부분을 편대 비행 은유로: "당신의 비행에 어울려 드릴게요. 에셜론이라고 하죠. 앞서는 기체의
+  비스듬히 뒤에서, 사각을 지켜 주는 자리 말이에요." ('제형 편대' 명칭과 '—'는 사용자 요청으로 제외). 뒷부분(은화) 유지.
+- 사용자 지적 반영: player-facing 텍스트에서 '—'(em-dash) 전면 제거. 페르소나(마리나·솔티·비비안·아주르 KR/EN),
+  아주르 병참 헤디프 설명(EN), StormSisterCare 설명(EN)의 '—'를 마침표/쉼표/괄호로 교체. XML 주석은 미대상.
+- XML 6종 파싱 정상, 배포 완료.
