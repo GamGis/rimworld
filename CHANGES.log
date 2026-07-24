@@ -757,3 +757,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - VE 퀘스트 모드 4종(Ancients/Cryptoforge/Generator/Deadlife) 분석: VEF QuestChainDef+QuestChainWorker 체인 방식.
   바닐라/오디세이 1.6엔 네이티브 퀘스트 체인 def 없음(확인). 결정: VEF 의존 없이 하이브리드(타입드 WorldComponent
   오케스트레이션 + 챕터별 네이티브 QuestScriptDef). CA 문자열 딕셔너리·VEF 하드의존 둘 다 회피.
+
+[2026-07-25] Codex — VQE 퀘스트 체인 교차검토와 MA-004/MA-005 확정안 통합
+- `MAdocuments/README.md` 색인과 `VQE_QUESTLINE_REFERENCE.md`를 추가. Deadlife/Generator/Cryptoforge/Ancients의
+  1.6 XML과 VEF.dll을 대조해 `QuestChainDef`, 선행 성공 조건, 병렬 분기 합류, 실패 재제안, 고유 인물 저장,
+  60틱 미래 발행 목록의 실제 소유권을 기록.
+- 초기 VEF 미사용 결론을 교차검토 결과로 정정. 퀘스트 이력·예약·UI는 VEF가, 저장 모드·원본 합류 게이트·장급
+  해금은 MA WorldComponent가 각각 한 번만 소유하는 구조로 확정. 일반 모드에서는 MA 표식 퀘스트만 차단하는
+  좁은 스케줄링 게이트를 사용하며 다른 VQE 체인에는 관여하지 않음.
+- 사용자 결정을 설계 본문과 WORK_QUEUE에 통합: 유니카 재건 선단+신 셴롱 상회 두 FactionDef, 둘 다 영구 적대,
+  후반 병렬 추적 뒤 내분 최종장, 기존 저장 일반 고정, 시나리오 새 지구 전용, 중도 전환 불가.
+- 문서만 변경. C#·XML 콘텐츠 빌드 및 게임 폴더 배포 없음.
