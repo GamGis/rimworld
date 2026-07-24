@@ -742,3 +742,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   MA-004와 D-1/D-2를 연결. 일반 모드 = 현행 유지(버프만).
 - 분담 명시: Claude=MA-004 / GPT=특수 파견 확정 호출 / 퀘스트라인=공동. 미정 4건(세력명·기본 모드·
   중도 전환·permanentEnemy)은 사용자 결정 대기. 문서만 추가, 코드 무변경.
+[2026-07-24] Codex — MA-005 시나리오 모드와 특수 파견 확정 합류 설계
+- Caravan Adventures 1.6의 스토리 구조를 로컬 원본과 DLL에서 확인: 단일 WorldComponent 상태, 직접 발행 QuestScriptDef, 월드 오브젝트 방문·대화·전투 연결, 필수 거점 복구 흐름을 설계 참고로 채택.
+- Claude가 만든 `MA_SCENARIO_DESIGN.md` 초안을 확장·통합: 일반/시나리오 모드의 저장별 선택, 기존 저장 가져오기, 비비안→마리나/팬텀→솔티→아주르 장 구성, 셰퍼디 5장, 장급 1기 정책, 원본 자동 합류 어댑터 경계를 정리.
+- SortieLion 원본 DLL에서 특수 파견 호출을 재검증: `Uniquecall` 호출의 일반 지원 수×2% 확률, 영구 3기+써티폭스 임시 지원 후보 구조. 시나리오에서는 영구 3기만 전용 임무로 확정 개방하고 일반 모드 RNG와 써티폭스는 유지하는 정책으로 확정.
+- 구현·빌드·배포 없음(설계 문서만 변경). Claude의 적대 세력/QuestScriptDef 작업과 겹치지 않도록 상태 머신·원본 연동·퀘스트 콘텐츠의 소유 경계를 문서화.
