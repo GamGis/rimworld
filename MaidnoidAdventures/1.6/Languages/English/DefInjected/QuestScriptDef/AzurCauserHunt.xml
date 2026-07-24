@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MA-002 Phase 3: Azur condition-causer hunt quest.
+       questName/questDescription use the rulesStrings index path (keep the "keyword->" prefix).
+       The success letter is a custom-def node, so it uses the real node path
+       (root.nodes.7 = the QuestNode_Signal, .node.nodes.0 = the QuestNode_Letter), not a TKey. -->
+  <MaidnoidAdventures_AzurCauserHunt.questNameRules.rulesStrings.0>questName->Azurtrail's sweep request: [problemCauserLabel]</MaidnoidAdventures_AzurCauserHunt.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_AzurCauserHunt.questDescriptionRules.rulesStrings.0>questDescription->Master! It's Azurtrail. While scouting the supply routes I found something odd near [map_definite]. An enemy outpost is running [problemCauserLabel], and I just can't fly through that sky because of it! If it stays, the dispatch route gets cut off. Send a team to smash that facility and I'll open the way again! I'll attach the scouting notes I gathered too.\n\n[allSitePartsDescriptions].\n\nThe outpost won't disappear until the facility is destroyed. Once it's broken, Azurtrail reclaims the blocked route and her logistics network widens by one tier.</MaidnoidAdventures_AzurCauserHunt.questDescriptionRules.rulesStrings.0>
+
+  <MaidnoidAdventures_AzurCauserHunt.root.nodes.7.node.nodes.0.label>[problemCauserLabel] destroyed</MaidnoidAdventures_AzurCauserHunt.root.nodes.7.node.nodes.0.label>
+  <MaidnoidAdventures_AzurCauserHunt.root.nodes.7.node.nodes.0.text>Master, I did it! The [problemCauserLabel] that was blocking the route near [map_definite] is finally gone. I can fly that sky again — Azurtrail will weave the newly opened route into the logistics network!</MaidnoidAdventures_AzurCauserHunt.root.nodes.7.node.nodes.0.text>
+</LanguageData>

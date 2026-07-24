@@ -2,17 +2,17 @@
 <LanguageData>
   <!-- MA-002 Phase 3: 아주르 유발기 소탕 임무 기즈모/메시지. -->
   <MaidnoidAdventures_AzurMission_GizmoLabel>유발기 소탕 요청</MaidnoidAdventures_AzurMission_GizmoLabel>
-  <MaidnoidAdventures_AzurMission_GizmoDesc>아주르트레일이 보급 항로 정찰 중 발견한 컨디션 유발기 전초기지의 소탕을 요청합니다. 어떤 시설이 발견될지는 상황에 따라 다릅니다. 시설 하나를 파괴할 때마다 병참망이 확장되어 파견 보상이 5%씩 늘어납니다(최대 20%). 요청은 한 번에 하나만 받을 수 있습니다.</MaidnoidAdventures_AzurMission_GizmoDesc>
+  <MaidnoidAdventures_AzurMission_GizmoDesc>아주르트레일이 보급 항로 정찰 중 발견한 전초기지의 소탕을 요청합니다. 어떤 시설이 발견될지는 상황에 따라 다릅니다. 시설 하나를 파괴할 때마다 병참망이 확장되어 파견 보상이 5%씩 늘어납니다(최대 20%). 요청은 한 번에 하나만 받을 수 있습니다.</MaidnoidAdventures_AzurMission_GizmoDesc>
 
   <MaidnoidAdventures_AzurMission_Disabled_Royalty>로열티 DLC가 필요합니다.</MaidnoidAdventures_AzurMission_Disabled_Royalty>
   <MaidnoidAdventures_AzurMission_Disabled_NoWorld>월드가 준비되지 않았습니다.</MaidnoidAdventures_AzurMission_Disabled_NoWorld>
   <MaidnoidAdventures_AzurMission_Disabled_Active>이미 진행 중인 소탕 임무가 있습니다: {0}</MaidnoidAdventures_AzurMission_Disabled_Active>
   <MaidnoidAdventures_AzurMission_Disabled_AllCleared>모든 유발기 시설을 소탕했습니다.</MaidnoidAdventures_AzurMission_Disabled_AllCleared>
-  <MaidnoidAdventures_AzurMission_Disabled_NoHome>플레이어 정착지가 없습니다.</MaidnoidAdventures_AzurMission_Disabled_NoHome>
+  <MaidnoidAdventures_AzurMission_Disabled_NoHome>적합한 정착지가 없습니다.</MaidnoidAdventures_AzurMission_Disabled_NoHome>
 
   <MaidnoidAdventures_AzurMission_Fail_MissingDef>소탕 임무를 생성할 수 없습니다 (필요한 Def 누락).</MaidnoidAdventures_AzurMission_Fail_MissingDef>
   <MaidnoidAdventures_AzurMission_Fail_NoFaction>전초기지를 세울 적 세력(해적 또는 메카노이드)이 없습니다.</MaidnoidAdventures_AzurMission_Fail_NoFaction>
-  <MaidnoidAdventures_AzurMission_Fail_NoHome>플레이어 정착지가 없어 소탕 임무를 발주할 수 없습니다.</MaidnoidAdventures_AzurMission_Fail_NoHome>
+  <MaidnoidAdventures_AzurMission_Fail_NoHome>적합한 정착지가 없어 소탕 임무를 발주할 수 없습니다.</MaidnoidAdventures_AzurMission_Fail_NoHome>
   <MaidnoidAdventures_AzurMission_Fail_NoSite>지금은 소탕 임무에 적합한 지점을 찾지 못했습니다. 잠시 후 다시 시도해 주세요.</MaidnoidAdventures_AzurMission_Fail_NoSite>
   <MaidnoidAdventures_AzurMission_Fail_GenFailed>소탕 임무 생성에 실패했습니다. 잠시 후 다시 시도해 주세요.</MaidnoidAdventures_AzurMission_Fail_GenFailed>
 

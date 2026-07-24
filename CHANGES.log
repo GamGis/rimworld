@@ -661,3 +661,14 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 영어 DefInjected(HediffDef/MaidCorpsProtocols.xml)에 label/description/단계 라벨 4종 추가(영어 유저도 % 확인 가능).
 - 빌드 클린(0/0), XML 3종 파싱 정상, 배포 완료(SHA256 3곳 일치, DLL+콘텐츠 싱크).
 - 미검증(인게임): 아주르트레일 건강 탭에 헤디프 표시, tier 상승 시 단계 라벨/%가 즉시 갱신되는지.
+
+[2026-07-24] Claude — MA-002 Phase 3: 아주르 소탕 퀘스트 영어 DefInjected + Keyed 문구 동기화
+- 신규 English/DefInjected/QuestScriptDef/AzurCauserHunt.xml: 퀘스트 이름/설명/성공편지 영어화.
+  · 이름·설명: questNameRules/questDescriptionRules.rulesStrings.0 (인덱스 경로, "keyword->" 접두 유지).
+  · 성공편지: 커스텀 def이라 TKey 하드코딩 매핑에 없으므로 실제 노드 경로 root.nodes.7.node.nodes.0.label/.text 사용
+    (바닐라 ProblemCauser.root.nodes.12.node.nodes.0 패턴과 동일 구조, 디컴파일 TKeySystemHardcodedMapping 확인).
+  · 아주르트레일 1인칭 "Master!" 톤 유지, [map_definite]/[problemCauserLabel]/[allSitePartsDescriptions] 태그 보존.
+- 사용자가 게임 폴더에서 추가로 다듬은 Keyed 문구 3건을 정본으로 반영(KO+EN): GizmoDesc에서 "컨디션 유발기" 제거,
+  NoHome 사유 "플레이어 정착지"→"적합한 정착지". 워크스페이스를 최신화해 배포 시 드리프트 해소(3곳 SHA256 일치).
+- XML 파싱 정상, 배포 완료.
+- 인게임 확인 필요(영어): 퀘스트 이름/설명/성공편지가 영어로 뜨는지(특히 노드 경로 편지). 누락되면 경로 조정.
