@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_UnicaReclamation.label>Unica Reclamation Fleet</MaidnoidAdventures_UnicaReclamation.label>
+  <MaidnoidAdventures_UnicaReclamation.description>A frontier fleet formed from the remnants and salvage crews of Merry Unica, the bankrupt colonization corporation. They style themselves the heirs of the company that once erased Shepherdi under a crossfire, and they work market-bought older-model copy maidnoids like disposable tools. They have no strength to face SilverTech head-on, but out in the frontier their reclaimed wreckage and degraded knock-offs are enough to throw their weight around.</MaidnoidAdventures_UnicaReclamation.description>
+  <MaidnoidAdventures_UnicaReclamation.pawnSingular>fleet hand</MaidnoidAdventures_UnicaReclamation.pawnSingular>
+  <MaidnoidAdventures_UnicaReclamation.pawnsPlural>fleet hands</MaidnoidAdventures_UnicaReclamation.pawnsPlural>
+  <MaidnoidAdventures_UnicaReclamation.leaderTitle>fleet master</MaidnoidAdventures_UnicaReclamation.leaderTitle>
+
+  <MaidnoidAdventures_NeoShenlong.label>Neo-Shenlong Trading Company</MaidnoidAdventures_NeoShenlong.label>
+  <MaidnoidAdventures_NeoShenlong.description>An armed frontier trading outfit that scooped up the name of Shenlong Heavy Industries, which evaporated along with its flagship warship. They cannot come close to imitating old Shenlong's heavy engineering, but with looted weapons and market-bought copy maidnoids they bleed the frontier trade routes dry. They have shaken hands with the Unica Reclamation Fleet, but it is only a provisional alliance in which each covets the other's inheritance.</MaidnoidAdventures_NeoShenlong.description>
+  <MaidnoidAdventures_NeoShenlong.pawnSingular>company hand</MaidnoidAdventures_NeoShenlong.pawnSingular>
+  <MaidnoidAdventures_NeoShenlong.pawnsPlural>company hands</MaidnoidAdventures_NeoShenlong.pawnsPlural>
+  <MaidnoidAdventures_NeoShenlong.leaderTitle>company head</MaidnoidAdventures_NeoShenlong.leaderTitle>
+</LanguageData>

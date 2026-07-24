@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004: 몰락한 셴롱·메리 유니카의 후계를 자칭하는 두 변방 세력.
+       실버테크와 정면으로 붙으면 상대가 안 되지만, 변방계에서는 시판 카피 메이드노이드와 사병으로 설친다.
+       둘 다 영구 적대(화해 불가). 겉으로는 협력하지만 서로 뒤통수를 노리며, 엔딩 무렵 내분으로 자멸한다(후속 이벤트).
+       라벨/설명은 한국어 기본, 영어는 DefInjected. 세력 아이콘은 임시로 바닐라 텍스처 재사용.
+       카피 메이드노이드 PawnKind는 원작 캐릭터 모드에 MayRequire 소프트 참조 — 미로드 시 인간 구성만 남는다. -->
+
+  <!-- ============ 유니카 재건 선단 (메리 유니카 후계) ============ -->
+  <FactionDef>
+    <defName>MaidnoidAdventures_UnicaReclamation</defName>
+    <label>유니카 재건 선단</label>
+    <description>도산한 행성개척기업 메리 유니카의 잔당과 유산 회수업자들이 뭉친 변방 선단. 파괴된 셰퍼디를 십자포화로 지워 버린 옛 회사의 후계를 자칭하며, 시중에서 사들인 구버전 카피 메이드노이드를 도구처럼 부린다. 실버테크와 정면으로 맞설 힘은 없지만, 변방계에서는 회수한 잔해와 열화 복제품으로 그럭저럭 위세를 부린다.</description>
+    <pawnSingular>선단원</pawnSingular>
+    <pawnsPlural>선단원들</pawnsPlural>
+    <listOrderPriority>12</listOrderPriority>
+    <settlementGenerationWeight>0.5</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <configurableAtWorldCreation>true</configurableAtWorldCreation>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>선단장</leaderTitle>
+    <permanentEnemy>true</permanentEnemy>
+    <techLevel>Spacer</techLevel>
+    <factionIconPath>World/WorldObjects/Expanding/Salvagers</factionIconPath>
+    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
+    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.20, 0.42, 0.40)</li>
+      <li>(0.45, 0.70, 0.66)</li>
+    </colorSpectrum>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <raidLootMaker>PirateRaidLootMaker</raidLootMaker>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0,35)</li>
+        <li>(70, 50)</li>
+        <li>(700, 100)</li>
+        <li>(1300, 150)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <!-- 인간 사병/메카나이터 (Core, 항상 사용 가능) -->
+          <Scavenger>10</Scavenger>
+          <Mercenary_Gunner>10</Mercenary_Gunner>
+          <Mercenary_Sniper>6</Mercenary_Sniper>
+          <Mercenary_Slasher>4</Mercenary_Slasher>
+          <Mercenary_Heavy>4</Mercenary_Heavy>
+          <Grenadier_Destructive>1</Grenadier_Destructive>
+          <PirateBoss>4</PirateBoss>
+          <!-- 카피 메이드노이드 (구버전 열화품) — 소프트 참조 -->
+          <Mech_Seiren MayRequire="silversol.marina">3</Mech_Seiren>
+          <Mech_Marinecrew MayRequire="silversol.marina">4</Mech_Marinecrew>
+          <Mech_Thirtyfox MayRequire="silversol.sortie">3</Mech_Thirtyfox>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <!-- ============ 신 셴롱 상회 (셴롱 중공 후계) ============ -->
+  <FactionDef>
+    <defName>MaidnoidAdventures_NeoShenlong</defName>
+    <label>신 셴롱 상회</label>
+    <description>우주전함째 증발한 셴롱 중공의 이름을 주워 든 변방 무장 상회. 옛 셴롱의 중공업 기술은 흉내조차 내지 못하지만, 노획한 병기와 시판 카피 메이드노이드를 앞세워 변방 항로를 뜯어먹는다. 유니카 재건 선단과 겉으로는 손을 잡았지만, 서로가 서로의 유산을 노리는 잠정 동맹일 뿐이다.</description>
+    <pawnSingular>상회원</pawnSingular>
+    <pawnsPlural>상회원들</pawnsPlural>
+    <listOrderPriority>11</listOrderPriority>
+    <settlementGenerationWeight>0.5</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <configurableAtWorldCreation>true</configurableAtWorldCreation>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>회주</leaderTitle>
+    <permanentEnemy>true</permanentEnemy>
+    <techLevel>Spacer</techLevel>
+    <factionIconPath>World/WorldObjects/Expanding/PirateOutpost</factionIconPath>
+    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
+    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.62, 0.16, 0.12)</li>
+      <li>(0.90, 0.52, 0.30)</li>
+    </colorSpectrum>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <raidLootMaker>PirateRaidLootMaker</raidLootMaker>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0,35)</li>
+        <li>(70, 50)</li>
+        <li>(700, 100)</li>
+        <li>(1300, 150)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <Thrasher>4</Thrasher>
+          <Mercenary_Gunner>10</Mercenary_Gunner>
+          <Mercenary_Heavy>6</Mercenary_Heavy>
+          <Mercenary_Slasher>5</Mercenary_Slasher>
+          <Grenadier_Destructive>2</Grenadier_Destructive>
+          <PirateBoss>4</PirateBoss>
+          <!-- 카피 메이드노이드 (전투형 열화품) — 소프트 참조 -->
+          <Mech_Lionetta MayRequire="silversol.sortie">4</Mech_Lionetta>
+          <Mech_LionSpawn MayRequire="silversol.sortie">3</Mech_LionSpawn>
+          <Mech_Marinecrew MayRequire="silversol.marina">3</Mech_Marinecrew>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

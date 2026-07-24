@@ -808,3 +808,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 [2026-07-25] Codex - Phase 1 started: added a soft SteelVivian arrival adapter that pauses only the original mechlink-triggered Vivian offer in Scenario mode. General mode and existing-save flow continue unchanged.
 
 [2026-07-25] Codex - Fixed Scenario new-world initialization after an in-game test showed RimWorld can finalize a newly generated world through a load-shaped path. New colonies are now distinguished by active Game.InitData while true legacy saves still default to General mode. Added a save-persistent, one-time Scenario campaign briefing with overview, progression rules, and first-objective tabs in Korean and English.
+
+[2026-07-25] Claude — MA-004 적대 세력 2종 FactionDef 골격
+- 신규 Defs/FactionDefs/MA004_HostileFactions.xml: 두 세력 (§0 결정 반영, 둘 다 permanentEnemy=true, Spacer):
+  · MaidnoidAdventures_UnicaReclamation (유니카 재건 선단, 메리 유니카 후계) — 아이콘 Salvagers, 청록 색상.
+  · MaidnoidAdventures_NeoShenlong (신 셴롱 상회, 셴롱 후계) — 아이콘 PirateOutpost, 적색 색상.
+- PawnGroupMaker: 인간 용병(Core: Scavenger/Mercenary_*/Grenadier/PirateBoss/Thrasher) + 카피 메이드노이드
+  MayRequire 소프트 참조(silversol.marina: Mech_Seiren/Marinecrew, silversol.sortie: Mech_Lionetta/LionSpawn/Thirtyfox).
+  각 mech은 ThingDef와 동명의 PawnKindDef 존재 확인. 원작 미로드 시 인간 구성만 남음.
+- 아이콘은 임시로 바닐라 텍스처 재사용(사용자 지시). requiredCountAtGameStart 1 + configurableAtWorldCreation
+  (신규 게임 자동 포함; 기존 세이브 미존재 시 동작은 인게임 확인 필요 — MA-004는 시나리오 신규 게임 전용 흐름과 정합).
+- 라벨/설명 한국어 기본 + 영어 DefInjected. XML 2종 파싱 정상, 배포 완료.
+- 미검증(인게임): 세력 생성, 습격 발생, 카피 메이드노이드 혼성 스폰, 영구 적대 표시.
+- 남음: 상호 배신/엔딩 내분 자멸 이벤트, 전용 적대 텍스처, 구출 훅(A-3), 전초기지 사이트.
