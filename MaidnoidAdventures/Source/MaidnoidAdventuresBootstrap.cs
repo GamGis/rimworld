@@ -19,6 +19,7 @@ namespace MaidnoidAdventures
             DossierBillRestriction.TryInstall(harmony);
             AzurDispatchBoostUtil.TryInstall(harmony);
             MaidnoidScenarioQuestGate.TryInstall(harmony);
+            MaidnoidScenarioArrivalAdapters.TryInstall(harmony);
         }
     }
 }
