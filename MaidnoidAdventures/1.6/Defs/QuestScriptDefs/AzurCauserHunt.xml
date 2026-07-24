@@ -24,7 +24,8 @@
         <li>questDescription->주인님! 아주르트레일이에요. 파견 항로를 살피다가 [map_definite] 근처에서 이상한 걸 찾았어요. 적 전초기지가 [problemCauserLabel](을)를 돌리고 있는데, 저것 때문에 그 하늘로는 도무지 날아갈 수가 없더라고요! 이대로 두면 파견 항로가 막혀 버려요. 부대를 보내서 저 시설만 부숴 주시면, 제가 다시 그 길을 뚫어 볼게요! [allSitePartsDescriptions]\n\n시설을 파괴할 때까지 전초기지는 사라지지 않아요. 시설이 부서지면 아주르트레일이 막혔던 항로를 되찾아, 파견 병참망이 한 단계 더 넓어져요.</li>
       </rulesStrings>
     </questDescriptionRules>
-    <questAvailableLetterDef>NewQuest_ThreatBig</questAvailableLetterDef>
+    <!-- 아주르트레일의 요청이므로 습격용 빨간 레터(NewQuest_ThreatBig)가 아닌 일반 퀘스트 레터. -->
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <root Class="QuestNode_Sequence">
       <nodes>
         <li Class="QuestNode_Set">
