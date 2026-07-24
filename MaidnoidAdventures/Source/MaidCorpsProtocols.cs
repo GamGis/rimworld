@@ -479,7 +479,7 @@ namespace MaidnoidAdventures
             if (azurProtocolTier > before)
             {
                 Messages.Message(
-                    "아주르 병참 프로토콜이 " + azurProtocolTier + "단계로 상승했습니다. 파견 보상 +" + (azurProtocolTier * 5) + "%.",
+                    "MaidnoidAdventures_AzurProtocol_TierUp".Translate(azurProtocolTier, azurProtocolTier * 5),
                     MessageTypeDefOf.PositiveEvent);
             }
         }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MA-002 Phase 3: Azur condition-causer hunt mission gizmo/messages. -->
+  <MaidnoidAdventures_AzurMission_GizmoLabel>Request causer sweep</MaidnoidAdventures_AzurMission_GizmoLabel>
+  <MaidnoidAdventures_AzurMission_GizmoDesc>Azurtrail asks you to clear out an enemy outpost running a condition causer that she spotted while scouting supply routes. Which facility turns up (sun blocker, toxic spewer, climate adjuster, or EMI dynamo) depends on the situation. Each facility you destroy extends her logistics network, raising dispatch rewards by 5% (up to 20%). Only one request can be active at a time.</MaidnoidAdventures_AzurMission_GizmoDesc>
+
+  <MaidnoidAdventures_AzurMission_Disabled_Royalty>Requires the Royalty DLC.</MaidnoidAdventures_AzurMission_Disabled_Royalty>
+  <MaidnoidAdventures_AzurMission_Disabled_NoWorld>The world is not ready yet.</MaidnoidAdventures_AzurMission_Disabled_NoWorld>
+  <MaidnoidAdventures_AzurMission_Disabled_Active>A sweep mission is already in progress: {0}</MaidnoidAdventures_AzurMission_Disabled_Active>
+  <MaidnoidAdventures_AzurMission_Disabled_AllCleared>All causer facilities have been swept.</MaidnoidAdventures_AzurMission_Disabled_AllCleared>
+  <MaidnoidAdventures_AzurMission_Disabled_NoHome>You have no player settlement.</MaidnoidAdventures_AzurMission_Disabled_NoHome>
+
+  <MaidnoidAdventures_AzurMission_Fail_MissingDef>Cannot create the sweep mission (a required def is missing).</MaidnoidAdventures_AzurMission_Fail_MissingDef>
+  <MaidnoidAdventures_AzurMission_Fail_NoFaction>There is no enemy faction (pirate or mechanoid) to host the outpost.</MaidnoidAdventures_AzurMission_Fail_NoFaction>
+  <MaidnoidAdventures_AzurMission_Fail_NoHome>No player settlement, so the sweep mission cannot be issued.</MaidnoidAdventures_AzurMission_Fail_NoHome>
+  <MaidnoidAdventures_AzurMission_Fail_NoSite>No suitable site could be found for the sweep mission right now. Please try again later.</MaidnoidAdventures_AzurMission_Fail_NoSite>
+  <MaidnoidAdventures_AzurMission_Fail_GenFailed>Failed to generate the sweep mission. Please try again later.</MaidnoidAdventures_AzurMission_Fail_GenFailed>
+
+  <MaidnoidAdventures_AzurProtocol_TierUp>The Azur logistics protocol has risen to tier {0}. Dispatch rewards +{1}%.</MaidnoidAdventures_AzurProtocol_TierUp>
+</LanguageData>

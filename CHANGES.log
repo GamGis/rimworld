@@ -628,3 +628,11 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 [2026-07-24] Claude — MA-002 Phase 3: 퀘스트 레터를 일반 레터로 (사용자 요청)
 - questAvailableLetterDef NewQuest_ThreatBig(습격용 빨간 레터) → NewQuest(일반 중립 퀘스트 레터).
   아주르트레일의 요청이라 습격 경보가 아닌 일반 알림이 맞음. Def(XML)만 변경, DLL 무변경. 배포 완료.
+
+[2026-07-24] Claude — MA-002 Phase 3: 하드코딩 한국어 문구 → Keyed 이관 (영어 유저 대응)
+- AzurCauserMission.cs 의 기즈모 라벨/툴팁 + 비활성 사유 5종 + 발주 실패 메시지 5종, MaidCorpsProtocols.cs 의
+  아주르 tier 상승 메시지를 전부 "Key".Translate() 로 교체(하드코딩 제거).
+- 신규 Keyed 파일 Languages/{Korean,English}/Keyed/AzurMission.xml (동일 키셋). 한국어=기존 문구,
+  영어=번역. Disabled_Active 는 {0}=시설명, AzurProtocol_TierUp 은 {0}=단계 {1}=퍼센트 인자.
+- 프로젝트 관례(기본 한국어 + 영어 병행) 준수. 이로써 영어 유저가 이 기능에서 한국어를 보던 문제 해소.
+- 빌드 클린(0/0), 양쪽 Keyed XML 파싱 정상, 배포 완료(SHA256 3곳 일치, DLL+콘텐츠 싱크).
