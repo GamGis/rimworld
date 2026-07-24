@@ -17,14 +17,20 @@
     <settlementGenerationWeight>0.5</settlementGenerationWeight>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
     <maxCountAtGameStart>1</maxCountAtGameStart>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>62</configurationListOrderPriority>
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>선단장</leaderTitle>
     <permanentEnemy>true</permanentEnemy>
     <techLevel>Spacer</techLevel>
+    <allowedCultures><li>Kriminul</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/Salvagers</factionIconPath>
-    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
-    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <!-- settlementTexturePath 는 기본값이 null 이라 반드시 명시해야 한다. 없으면 월드 렌더에서
+         Settlement.Material 이 매 프레임 ArgumentNullException 을 던져 정상 진행이 불가능하다. -->
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionNameMaker>MaidnoidAdventures_NamerFactionUnica</factionNameMaker>
+    <settlementNameMaker>MaidnoidAdventures_NamerSettlementUnica</settlementNameMaker>
     <colorSpectrum>
       <li>(0.20, 0.42, 0.40)</li>
       <li>(0.45, 0.70, 0.66)</li>
@@ -89,14 +95,19 @@
     <settlementGenerationWeight>0.5</settlementGenerationWeight>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
     <maxCountAtGameStart>1</maxCountAtGameStart>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>61</configurationListOrderPriority>
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>회주</leaderTitle>
     <permanentEnemy>true</permanentEnemy>
     <techLevel>Spacer</techLevel>
+    <allowedCultures><li>Kriminul</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/PirateOutpost</factionIconPath>
-    <factionNameMaker>NamerFactionOutlander</factionNameMaker>
-    <settlementNameMaker>NamerSettlementOutlander</settlementNameMaker>
+    <!-- settlementTexturePath 미지정 시 월드 렌더 크래시(위 세력 주석 참고). -->
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionNameMaker>MaidnoidAdventures_NamerFactionShenlong</factionNameMaker>
+    <settlementNameMaker>MaidnoidAdventures_NamerSettlementShenlong</settlementNameMaker>
     <colorSpectrum>
       <li>(0.62, 0.16, 0.12)</li>
       <li>(0.90, 0.52, 0.30)</li>

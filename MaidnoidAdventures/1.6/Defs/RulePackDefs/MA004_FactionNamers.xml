@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004 두 적대 세력의 이름·정착지명 생성기.
+       바닐라 Outlander 네이머는 무의미한 음절 조합("카오라")을 뽑아 세력 컨셉이 드러나지 않으므로 전용 네이머를 쓴다.
+       바닐라 심볼([AnimalBadass] 등)은 영어 단어를 섞어 오므로 참조하지 않고, 로컬 심볼만으로 조합한다.
+       한국어 기본 + 영어 DefInjected(rulePack.rulesStrings.N). -->
+
+  <!-- ===== 유니카 재건 선단: 잔해 인양·유산 회수 컨셉 ===== -->
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerFactionUnica</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[uniPre] [uniCore]</li>
+        <li>r_name->[uniPre] [uniCore]</li>
+        <li>r_name->유니카 [uniCore]</li>
+
+        <li>uniPre->제2</li>
+        <li>uniPre->제5</li>
+        <li>uniPre->제7</li>
+        <li>uniPre->제13</li>
+        <li>uniPre->잿빛</li>
+        <li>uniPre->폐선</li>
+        <li>uniPre->유산</li>
+        <li>uniPre->흑조</li>
+
+        <li>uniCore->재건선단</li>
+        <li>uniCore->회수선단</li>
+        <li>uniCore->인양선단</li>
+        <li>uniCore->잔해선단</li>
+        <li>uniCore->해체선단</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerSettlementUnica</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[uniSitePre] [uniSiteCore]</li>
+        <li>r_name->[uniSiteCore] [uniSiteNum]호</li>
+
+        <li>uniSitePre->제2</li>
+        <li>uniSitePre->제4</li>
+        <li>uniSitePre->제9</li>
+        <li>uniSitePre->잿빛</li>
+        <li>uniSitePre->녹슨</li>
+        <li>uniSitePre->버려진</li>
+
+        <li>uniSiteCore->인양기지</li>
+        <li>uniSiteCore->회수항</li>
+        <li>uniSiteCore->해체장</li>
+        <li>uniSiteCore->폐선장</li>
+        <li>uniSiteCore->적치장</li>
+
+        <li>uniSiteNum->2</li>
+        <li>uniSiteNum->3</li>
+        <li>uniSiteNum->6</li>
+        <li>uniSiteNum->11</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ===== 신 셴롱 상회: 무장 상단·항로 수탈 컨셉 ===== -->
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerFactionShenlong</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[shenPre] [shenCore]</li>
+        <li>r_name->[shenPre] [shenCore]</li>
+        <li>r_name->신 셴롱 [shenCore]</li>
+
+        <li>shenPre->제3</li>
+        <li>shenPre->제6</li>
+        <li>shenPre->제8</li>
+        <li>shenPre->붉은</li>
+        <li>shenPre->강철</li>
+        <li>shenPre->흑룡</li>
+        <li>shenPre->노획</li>
+        <li>shenPre->파산</li>
+
+        <li>shenCore->무장상회</li>
+        <li>shenCore->교역상회</li>
+        <li>shenCore->중계상회</li>
+        <li>shenCore->상단</li>
+        <li>shenCore->상회</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerSettlementShenlong</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[shenSitePre] [shenSiteCore]</li>
+        <li>r_name->[shenSiteCore] [shenSiteNum]호</li>
+
+        <li>shenSitePre->제3</li>
+        <li>shenSitePre->제5</li>
+        <li>shenSitePre->제12</li>
+        <li>shenSitePre->붉은</li>
+        <li>shenSitePre->강철</li>
+        <li>shenSitePre->외곽</li>
+
+        <li>shenSiteCore->교역거점</li>
+        <li>shenSiteCore->하역장</li>
+        <li>shenSiteCore->중계항</li>
+        <li>shenSiteCore->창고항</li>
+        <li>shenSiteCore->상관</li>
+
+        <li>shenSiteNum->1</li>
+        <li>shenSiteNum->4</li>
+        <li>shenSiteNum->7</li>
+        <li>shenSiteNum->9</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>

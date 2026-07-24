@@ -829,3 +829,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   ③ raidLootValueFromPointsCurve 필수 → Factions_Base 값(35→15 … 4000→1000)으로 추가.
 - 두 세력(UnicaReclamation/NeoShenlong) 모두에 일괄 반영. XML 파싱 정상, 배포 완료.
 - 인게임 재확인 필요: 오류 없이 로드, 세력 2개 생성, 습격 스폰.
+
+[2026-07-25] Claude — MA-004 월드 렌더 크래시 수정 + 전용 세력/정착지 네이머
+- 인게임: 세력 생성은 되지만 월드에서 매 프레임 ArgumentNullException(key) 발생해 진행 불가.
+  원인: Settlement.Material 이 Faction.def.settlementTexturePath 를 읽는데 이 필드는 기본값 null 이며
+  바닐라도 세력마다 직접 지정한다(부모 상속 아님, 디컴파일 확인). 두 세력에 DefaultSettlement 경로 명시로 해결.
+- 함께 누락돼 있던 Pirate 대비 필드 3종 추가: maxConfigurableAtWorldCreation(9999),
+  configurationListOrderPriority(62/61), allowedCultures(Kriminul).
+- 전용 네이머 신설(Defs/RulePackDefs/MA004_FactionNamers.xml): 바닐라 Outlander 네이머가 무의미한 음절
+  ("카오라")을 뽑아 컨셉이 안 드러나던 문제 해결. 로컬 심볼만 조합(바닐라 심볼은 영어 단어 혼입되어 미사용).
+  · 유니카: "제7 회수선단"·"잿빛 잔해선단"·"유니카 인양선단" / 정착지 "녹슨 해체장"·"회수항 6호"
+  · 셴롱:   "붉은 무장상회"·"흑룡 상단"·"신 셴롱 교역상회" / 정착지 "외곽 중계항"·"하역장 4호"
+  영어 DefInjected(rulePack.rulesStrings.N 인덱스 대응) 동시 작성.
+- XML 3종 파싱 정상, 배포 완료. 인게임 재확인 필요: 오류 없이 월드 진행, 세력·정착지 이름 표기.
