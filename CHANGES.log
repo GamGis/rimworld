@@ -643,3 +643,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   독립 캡션(마침표 종결)으로 배치. Def(XML)만 변경, DLL 무변경. XML 파싱 정상, 배포 완료.
 - 배포 중 발견: Languages/Korean/Keyed/AzurMission.xml 의 게임 폴더 복사본이 워크스페이스와 내용 상이(GizmoDesc의
   시설 목록 유무). 게임 폴더에서 직접 수정된 것으로 보여 배포 스크립트가 보호(스킵). 사용자 결정 후 git↔game 동기화 예정.
+
+[2026-07-24] Claude — MA-002 Phase 3: 기즈모 툴팁 Keyed 정본 정리 (사용자 결정=짧은 버전)
+- 앞서 발견한 git↔게임 폴더 GizmoDesc 불일치를, 사용자가 게임 폴더에서 직접 수정한 짧은 버전(시설 목록 미표기)으로 통일.
+  워크스페이스 한국어 GizmoDesc 를 그 문구로 맞추고(이제 3곳 해시 일치), 영어도 "(sun blocker, …)" 목록 제거.
+  퀘스트가 이미 시설명을 알려주므로 툴팁은 간결하게. Def(XML)만 변경, DLL 무변경. 배포 완료(SHA256 일치).
