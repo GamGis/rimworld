@@ -17,6 +17,10 @@ namespace MaidnoidAdventures
         public List<string> stormSubordinates = new List<string>();
         public List<string> azurSubordinates = new List<string>();
 
+        // 넘버링 대표 기체(양산형이 아닌 본체). 계열 하위 목록과 합쳐 "플레이어 소유 메이드노이드 전체"
+        // 집합을 이루며, 전역 프로토콜(비비안 / 버스터 10단계) 대상 판정에 쓴다.
+        public List<string> numberedUnits = new List<string>();
+
         // 구버전 호환: 계열 구분 없이 쓰던 통합 목록.
         // 위 네 목록이 비어 있을 때만 사용되며, 이 경우 종전처럼 전 계열에 적용된다.
         public List<string> subordinateDefNames = new List<string>();
@@ -59,6 +63,7 @@ namespace MaidnoidAdventures
 
         private static MaidCorpsProtocolDef config;
         private static HashSet<string> subordinateDefNames;
+        private static HashSet<string> numberedUnits;
         private static HashSet<string> sortieFamily;
         private static HashSet<string> vivianFamily;
         private static HashSet<string> stormFamily;
@@ -129,6 +134,25 @@ namespace MaidnoidAdventures
             return defName != null && subordinateDefNames.Contains(defName);
         }
 
+        // 전역 프로토콜(비비안 해금 시 / 버스터 10단계) 대상 = 플레이어 소유 메이드노이드 전체.
+        // 계열 하위 기체(IsEligibleSubordinate) ∪ 넘버링 대표 기체. 일반 메카노이드는 제외.
+        public static bool IsGlobalMaidnoidRecipient(Pawn pawn)
+        {
+            if (IsEligibleSubordinate(pawn))
+            {
+                return true;
+            }
+
+            string defName = pawn?.def?.defName;
+            if (numberedUnits == null)
+            {
+                numberedUnits = new HashSet<string>(StringComparer.Ordinal);
+                AddAll(numberedUnits, Config?.numberedUnits);
+            }
+
+            return defName != null && numberedUnits.Contains(defName);
+        }
+
         // 부서별 목록 준비. 계열 목록이 하나도 없으면 구버전 통합 목록을
         // 네 계열 모두에 사용해 종전 동작을 유지한다.
         private static void EnsureFamilies()
@@ -188,7 +212,7 @@ namespace MaidnoidAdventures
                 EnsureHediff(pawn, AzurNetworkProtocolHediff, playerOwned && azurTier > 0, Mathf.Max(1, azurTier));
             }
 
-            if (!IsEligibleSubordinate(pawn))
+            if (!IsGlobalMaidnoidRecipient(pawn))
             {
                 return;
             }
@@ -197,16 +221,20 @@ namespace MaidnoidAdventures
             string defName = pawn.def.defName;
             MaidCorpsProtocolWorldComponent progress = Progress;
 
-            // 각 프로토콜은 자기 계열 하위 기체에게만 적용된다.
-            // 전 계열 단계형 — severity = tier. 아주르는 하위 헤디프가 아니라 파견 보상 부스트라 여기서 제외.
+            // 솔티(버스터): 코어 1~9단계는 솔티 직속 계열에만, 10단계(완전 복구)부터
+            // 버스터 전투 지휘가 메이드단 전체로 확장된다. (원작자 표현 "버스터 전체적용")
             int sortieTier = progress?.SortieProtocolTier ?? 0;
+            bool sortieRecipient = sortieTier >= MaidCorpsProtocolWorldComponent.MaxSortieProtocolTier
+                || sortieFamily.Contains(defName);
             EnsureHediff(pawn, SortieProtocolHediff,
-                playerOwned && sortieTier > 0 && sortieFamily.Contains(defName), sortieTier);
+                playerOwned && sortieTier > 0 && sortieRecipient, sortieTier);
 
+            // 비비안: 해금 즉시 메이드단 전체 최적화(전역). 여기까지 왔으면 이미 전역 대상이다.
             EnsureHediff(pawn, VivianProtocolHediff,
-                playerOwned && progress?.VivianProtocolUnlocked == true && vivianFamily.Contains(defName),
+                playerOwned && progress?.VivianProtocolUnlocked == true,
                 progress?.VivianProtocolTier ?? 1);
 
+            // 스톰: 개척 함대 하위 기체 계열 유지(비전역).
             int stormTier = progress?.StormProtocolTier ?? 0;
             EnsureHediff(pawn, StormProtocolHediff,
                 playerOwned && stormTier > 0 && stormFamily.Contains(defName), stormTier);

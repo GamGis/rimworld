@@ -718,3 +718,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 사용자 지적 반영: player-facing 텍스트에서 '—'(em-dash) 전면 제거. 페르소나(마리나·솔티·비비안·아주르 KR/EN),
   아주르 병참 헤디프 설명(EN), StormSisterCare 설명(EN)의 '—'를 마침표/쉼표/괄호로 교체. XML 주석은 미대상.
 - XML 6종 파싱 정상, 배포 완료.
+
+[2026-07-24] Claude — MA-002 비비안·버스터 전체적용 (A2 + B2, GPT 설계 반영)
+- 스코프 A2(플레이어 소유 메이드노이드 전체) + B2(솔티 1~9단계 직속 계열, 10단계=버스터 완전 복구 시 전역).
+  GPT 지적 수용: IsEligibleSubordinate는 4계열 합집합일 뿐 넘버링 본체가 빠지고, 계열엔 이미 일부 넘버링이 포함돼
+  내 초안(단순 3줄, A1)은 틀렸음.
+- config def에 numberedUnits 목록(Mech_Sortie/SortieBuster/Steelvivian/Marina/Phantomsail/Azurtrail) 추가.
+  MaidCorpsProtocolDef.numberedUnits 필드 신설.
+- MaidCorpsProtocols.cs: IsGlobalMaidnoidRecipient(pawn) = IsEligibleSubordinate ∪ numberedUnits(일반 메카 제외).
+  ReconcilePawn 조기 반환을 이 판정으로 교체. 비비안=해금 시 전역, 솔티=tier>=MaxSortieProtocolTier(10)면 전역·아니면
+  sortieFamily, 스톰=stormFamily 유지. 버스터 실맵 존재 검사 없이 SortieProtocolTier>=10 조건이라 구세이브·사망에 안정적.
+- 헤디프 설명문(KR+EN): 비비안 "메이드단 전체", 솔티 "코어 복구 중 직속 부대 정밀화, 완전 복구 시 버스터 지휘가 전체로 확장".
+- 빌드 클린(0/0), XML 3종 파싱 정상, 배포 완료(DLL+콘텐츠).
+- 인게임 확인 필요: 비비안 해금 시 넘버링 포함 전 메이드에 작업속도, 솔티 9단계까지 계열만·10단계에서 전체로 피해감소 확장.

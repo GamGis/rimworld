@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>MaidnoidAdventures_SortieFrontlineProtocol</defName>
     <label>전선 단결 프로토콜</label>
-    <description>복구된 ST-01의 배치 기록과 전선 정비 요령이 메이드단 하위 기체에 공유됩니다. 친근하지만 노련한 제1 메이드장의 지휘 아래, 기체들이 피해를 조금 더 안정적으로 견딥니다. 회수한 라이온하트 코어 1개마다 지휘가 한 단계씩 정밀해집니다.</description>
+    <description>복구된 ST-01의 배치 기록과 전선 정비 요령이 솔티라이언 직속 부대에 공유됩니다. 라이온하트 코어를 회수하는 동안에는 직속 부대의 지휘가 한 단계씩 정밀해지고, 코어를 완전히 복구하면 버스터의 전투 지휘가 메이드단 전체로 확장됩니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <!-- 심각도 = 회수한 라이온하트 코어 수 (1~10). 단계당 피해 -1%, 최대 -10%. -->
@@ -24,7 +24,7 @@
   <HediffDef>
     <defName>MaidnoidAdventures_VivianOptimizationProtocol</defName>
     <label>비비안 최적화 패키지</label>
-    <description>스틸비비안이 검토를 마친 연구 기록을 바탕으로 하위 기체의 작업 루틴을 다시 조율했습니다. 실버테크의 실세답게 사소한 낭비조차 그냥 두지 않습니다. 전달한 연구 협력 기록 10권마다 조율이 한 단계씩 정밀해집니다.</description>
+    <description>스틸비비안이 검토를 마친 연구 기록을 바탕으로 메이드단 전체의 작업 루틴을 다시 조율했습니다. 실버테크의 실세답게 사소한 낭비조차 그냥 두지 않습니다. 전달한 연구 협력 기록 10권마다 조율이 한 단계씩 정밀해집니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <!-- 심각도 = 전달한 연구 협력 기록 수 / 10 (1~5단계). MaidCorpsProtocolUtility가 갱신한다. -->

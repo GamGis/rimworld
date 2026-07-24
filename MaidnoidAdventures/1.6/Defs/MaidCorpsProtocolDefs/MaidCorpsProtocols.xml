@@ -46,5 +46,17 @@
       <li>Mech_Shepherdi</li>
       <li>Mech_Shurike</li>
     </azurSubordinates>
+
+    <!-- 넘버링 대표 기체(양산형이 아닌 본체). 계열 하위 목록과 합쳐 "플레이어 소유 메이드노이드 전체"를
+         이루며, 전역 프로토콜(비비안 해금 시 / 버스터 10단계) 대상에 포함된다. 계열 목록에 이미 들어 있는
+         넘버링(대거레이븐·마젤란·그레이스·채리엇 등)은 여기 중복 기재하지 않아도 IsEligibleSubordinate로 판정됨. -->
+    <numberedUnits>
+      <li>Mech_Sortie</li>
+      <li>Mech_SortieBuster</li>
+      <li>Mech_Steelvivian</li>
+      <li>Mech_Marina</li>
+      <li>Mech_Phantomsail</li>
+      <li>Mech_Azurtrail</li>
+    </numberedUnits>
   </MaidnoidAdventures.MaidCorpsProtocolDef>
 </Defs>
