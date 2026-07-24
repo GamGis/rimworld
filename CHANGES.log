@@ -802,3 +802,5 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 [2026-07-25] Codex - Registered MaidnoidAdventuresMod in About.xml so RimWorld creates the campaign settings UI. Deployment remains pending game-closed verification.
 
 [2026-07-25] Codex - Removed the invalid About.xml modClass tag after RimWorld 1.6 rejected it; Mod subclasses are discovered from the assembly.
+
+[2026-07-25] Codex - Reworked MaidnoidAdventures campaign settings into a two-column Scenario/General selector with a single dynamic description panel. Missing-addon gating and the current-save lock notice remain visible.

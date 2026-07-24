@@ -50,62 +50,278 @@ namespace MaidnoidAdventures
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
-            var listing = new Listing_Standard();
-            listing.Begin(inRect);
+            MaidnoidCampaignSettingsDrawer.Draw(inRect, Settings);
+            base.DoSettingsWindowContents(inRect);
+        }
+    }
 
-            listing.Label("MaidnoidAdventures_Settings_ModeHeader".Translate());
-            listing.Label("MaidnoidAdventures_Settings_NewGameOnly".Translate());
-            listing.GapLine();
+    internal static class MaidnoidCampaignSettingsDrawer
+    {
+        private const float SelectorHeight = 52f;
+        private const float SectionGap = 12f;
+        private const float PanelPadding = 14f;
+        private const float RadioButtonSize = 24f;
+        private const float MinimumDescriptionHeight = 132f;
 
-            if (listing.RadioButton(
-                "MaidnoidAdventures_Settings_GeneralLabel".Translate(),
-                Settings.newGameMode == MaidnoidCampaignMode.General,
-                tooltip: "MaidnoidAdventures_Settings_GeneralDesc".Translate()))
-            {
-                Settings.newGameMode = MaidnoidCampaignMode.General;
-            }
-
-            listing.Label("MaidnoidAdventures_Settings_GeneralDesc".Translate());
-            listing.Gap();
-
+        public static void Draw(
+            Rect inRect,
+            MaidnoidAdventuresSettings settings)
+        {
             bool scenarioAvailable =
-                MaidnoidScenarioAvailability.TryGetMissingDisplayNames(out string missingDisplayNames);
+                MaidnoidScenarioAvailability.TryGetMissingDisplayNames(
+                    out string missingDisplayNames);
+
+            Rect selectorRect = new Rect(
+                inRect.x,
+                inRect.y,
+                inRect.width,
+                SelectorHeight);
+            DrawModeSelector(
+                selectorRect,
+                settings,
+                scenarioAvailable,
+                missingDisplayNames);
+
+            float descriptionTop = selectorRect.yMax + SectionGap;
+            float descriptionHeight = DrawSelectedModeDescription(
+                new Rect(
+                    inRect.x,
+                    descriptionTop,
+                    inRect.width,
+                    inRect.yMax - descriptionTop),
+                settings.newGameMode,
+                scenarioAvailable,
+                missingDisplayNames);
+
+            DrawCurrentSaveMode(
+                new Rect(
+                    inRect.x,
+                    descriptionTop + descriptionHeight + SectionGap,
+                    inRect.width,
+                    inRect.yMax
+                        - descriptionTop
+                        - descriptionHeight
+                        - SectionGap));
+        }
+
+        private static void DrawModeSelector(
+            Rect rect,
+            MaidnoidAdventuresSettings settings,
+            bool scenarioAvailable,
+            string missingDisplayNames)
+        {
+            Widgets.DrawMenuSection(rect);
+
+            Rect innerRect = rect.ContractedBy(1f);
+            float halfWidth = innerRect.width / 2f;
+            Rect scenarioRect = new Rect(
+                innerRect.x,
+                innerRect.y,
+                halfWidth,
+                innerRect.height);
+            Rect generalRect = new Rect(
+                scenarioRect.xMax,
+                innerRect.y,
+                innerRect.xMax - scenarioRect.xMax,
+                innerRect.height);
+
             string scenarioTooltip = scenarioAvailable
                 ? "MaidnoidAdventures_Settings_ScenarioDesc".Translate()
-                : "MaidnoidAdventures_Settings_ScenarioUnavailable".Translate(missingDisplayNames);
+                : "MaidnoidAdventures_Settings_ScenarioUnavailable".Translate(
+                    missingDisplayNames);
 
-            if (listing.RadioButton(
+            if (DrawModeOption(
+                scenarioRect,
                 "MaidnoidAdventures_Settings_ScenarioLabel".Translate(),
-                Settings.newGameMode == MaidnoidCampaignMode.Scenario,
-                0f,
-                scenarioTooltip,
-                null,
-                disabled: !scenarioAvailable))
+                settings.newGameMode == MaidnoidCampaignMode.Scenario,
+                !scenarioAvailable,
+                scenarioTooltip))
             {
-                Settings.newGameMode = MaidnoidCampaignMode.Scenario;
+                settings.newGameMode = MaidnoidCampaignMode.Scenario;
             }
 
-            listing.Label("MaidnoidAdventures_Settings_ScenarioDesc".Translate());
-
-            if (!scenarioAvailable)
+            if (DrawModeOption(
+                generalRect,
+                "MaidnoidAdventures_Settings_GeneralLabel".Translate(),
+                settings.newGameMode == MaidnoidCampaignMode.General,
+                false,
+                "MaidnoidAdventures_Settings_GeneralDesc".Translate()))
             {
-                listing.Label(
-                    "MaidnoidAdventures_Settings_ScenarioUnavailable".Translate(
-                        missingDisplayNames));
+                settings.newGameMode = MaidnoidCampaignMode.General;
             }
 
+            Widgets.DrawLineVertical(
+                innerRect.center.x,
+                innerRect.y,
+                innerRect.height);
+        }
+
+        private static bool DrawModeOption(
+            Rect rect,
+            string label,
+            bool selected,
+            bool disabled,
+            string tooltip)
+        {
+            if (selected)
+            {
+                Widgets.DrawHighlightSelected(rect);
+            }
+            else if (!disabled)
+            {
+                Widgets.DrawHighlightIfMouseover(rect);
+            }
+
+            bool clicked = !disabled && Widgets.ButtonInvisible(rect);
+
+            Color previousColor = GUI.color;
+            GameFont previousFont = Text.Font;
+            TextAnchor previousAnchor = Text.Anchor;
+
+            if (disabled)
+            {
+                GUI.color = Color.gray;
+            }
+
+            Text.Font = GameFont.Medium;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(rect.ContractedBy(8f), label);
+
+            Text.Font = previousFont;
+            Text.Anchor = previousAnchor;
+            GUI.color = previousColor;
+
+            Widgets.RadioButton(
+                new Vector2(
+                    rect.xMax - RadioButtonSize - 10f,
+                    rect.center.y - RadioButtonSize / 2f),
+                selected,
+                disabled);
+            TooltipHandler.TipRegion(rect, tooltip);
+            return clicked;
+        }
+
+        private static float DrawSelectedModeDescription(
+            Rect availableRect,
+            MaidnoidCampaignMode selectedMode,
+            bool scenarioAvailable,
+            string missingDisplayNames)
+        {
+            bool scenarioSelected =
+                selectedMode == MaidnoidCampaignMode.Scenario;
+            string title = scenarioSelected
+                ? "MaidnoidAdventures_Settings_ScenarioLabel".Translate()
+                : "MaidnoidAdventures_Settings_GeneralLabel".Translate();
+            string description = scenarioSelected
+                ? "MaidnoidAdventures_Settings_ScenarioDesc".Translate()
+                : "MaidnoidAdventures_Settings_GeneralDesc".Translate();
+            string newGameOnly =
+                "MaidnoidAdventures_Settings_NewGameOnly".Translate();
+            string unavailable = !scenarioAvailable
+                ? "MaidnoidAdventures_Settings_ScenarioUnavailable".Translate(
+                    missingDisplayNames)
+                : string.Empty;
+
+            float textWidth = availableRect.width - PanelPadding * 2f;
+            Text.Font = GameFont.Small;
+            float descriptionTextHeight = Text.CalcHeight(
+                description,
+                textWidth);
+            float newGameTextHeight = Text.CalcHeight(
+                newGameOnly,
+                textWidth);
+            float unavailableTextHeight = unavailable.NullOrEmpty()
+                ? 0f
+                : Text.CalcHeight(unavailable, textWidth) + 8f;
+            float panelHeight = Mathf.Max(
+                MinimumDescriptionHeight,
+                PanelPadding
+                    + 28f
+                    + 8f
+                    + descriptionTextHeight
+                    + 12f
+                    + newGameTextHeight
+                    + unavailableTextHeight
+                    + PanelPadding);
+            panelHeight = Mathf.Min(panelHeight, availableRect.height);
+
+            Rect panelRect = new Rect(
+                availableRect.x,
+                availableRect.y,
+                availableRect.width,
+                panelHeight);
+            Widgets.DrawMenuSection(panelRect);
+
+            Rect contentRect = panelRect.ContractedBy(PanelPadding);
+            Text.Font = GameFont.Medium;
+            Widgets.Label(
+                new Rect(contentRect.x, contentRect.y, contentRect.width, 28f),
+                title);
+
+            float currentY = contentRect.y + 36f;
+            Text.Font = GameFont.Small;
+            Widgets.Label(
+                new Rect(
+                    contentRect.x,
+                    currentY,
+                    contentRect.width,
+                    descriptionTextHeight),
+                description);
+            currentY += descriptionTextHeight + 12f;
+
+            Color previousColor = GUI.color;
+            GUI.color = Color.gray;
+            Widgets.Label(
+                new Rect(
+                    contentRect.x,
+                    currentY,
+                    contentRect.width,
+                    newGameTextHeight),
+                newGameOnly);
+            currentY += newGameTextHeight;
+
+            if (!unavailable.NullOrEmpty())
+            {
+                GUI.color = new Color(1f, 0.72f, 0.3f);
+                Widgets.Label(
+                    new Rect(
+                        contentRect.x,
+                        currentY + 8f,
+                        contentRect.width,
+                        unavailableTextHeight - 8f),
+                    unavailable);
+            }
+
+            GUI.color = previousColor;
+            Text.Font = GameFont.Small;
+            return panelHeight;
+        }
+
+        private static void DrawCurrentSaveMode(Rect availableRect)
+        {
             MaidnoidCampaignWorldComponent campaign =
                 Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
-            if (campaign != null && campaign.Mode != MaidnoidCampaignMode.Unset)
+            if (campaign == null
+                || campaign.Mode == MaidnoidCampaignMode.Unset
+                || availableRect.height <= 0f)
             {
-                listing.GapLine();
-                listing.Label(
-                    "MaidnoidAdventures_Settings_CurrentSaveMode".Translate(
-                        campaign.ModeLabel));
+                return;
             }
 
-            listing.End();
-            base.DoSettingsWindowContents(inRect);
+            string currentSaveMode =
+                "MaidnoidAdventures_Settings_CurrentSaveMode".Translate(
+                    campaign.ModeLabel);
+            Text.Font = GameFont.Small;
+            float labelHeight = Text.CalcHeight(
+                currentSaveMode,
+                availableRect.width - PanelPadding * 2f);
+            Rect panelRect = new Rect(
+                availableRect.x,
+                availableRect.y,
+                availableRect.width,
+                labelHeight + PanelPadding * 2f);
+            Widgets.DrawMenuSection(panelRect);
+            Widgets.Label(panelRect.ContractedBy(PanelPadding), currentSaveMode);
         }
     }
 
