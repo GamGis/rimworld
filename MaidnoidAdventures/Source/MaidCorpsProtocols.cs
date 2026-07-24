@@ -638,7 +638,7 @@ namespace MaidnoidAdventures
                 vivianProtocolTier = discoveredVivianTier;
             }
 
-            // 스톰: 마리나 항법 인증 + 팬텀 사략 인가 각 1단계 (0~2)
+            // 스톰: 마리나 항법 인증 + 팬텀 돌격대장 인가 각 1단계 (0~2)
             MarinaFleetProgressWorldComponent fleetProgress = MarinaFleetProgressUtility.Progress;
             if (fleetProgress != null)
             {

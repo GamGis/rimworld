@@ -170,7 +170,7 @@ namespace MaidnoidAdventures
             ticks = Math.Min(ticks, config.privateerPodCooldownTicks);
         }
 
-        // 사략선장 인가 보유 폰의 포드 능력 툴팁에서 원본 재사용 대기시간(4.5일)을
+        // 돌격대장 인가 보유 폰의 포드 능력 툴팁에서 원본 재사용 대기시간(4.5일)을
         // 단축된 값(3일)으로 치환한다. 실제 쿨다운은 StartCooldown prefix가 처리한다.
         private static void AbilityGetTooltipPostfix(AbilityDef __instance, Pawn pawn, ref string __result)
         {

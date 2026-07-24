@@ -10,8 +10,8 @@
 
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_PhantomsailPrivateerCommission</defName>
-    <label>사략선장 인가</label>
-    <description>충분한 전투 실적으로 실버테크의 사략 작전 권한을 인정받았습니다. 스톰마린 포드 호출의 재사용 대기시간이 단축됩니다. 궤도의 본체가 인가를 공유하므로, 정착지의 모든 팬텀세일 기체에 적용됩니다.</description>
+    <label>돌격대장 인가</label>
+    <description>충분한 제압 실적으로 실버테크의 특수작전 권한을 인정받았습니다. 스톰마린 포드 호출의 재사용 대기시간이 단축됩니다. 궤도의 본체가 인가를 공유하므로, 정착지의 모든 팬텀세일 기체에 적용됩니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
   </HediffDef>
@@ -73,7 +73,7 @@
 
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_PhantomsailAuxiliaryConnection</defName>
-    <label>연결: ST-05 사략 보조 채널</label>
+    <label>연결: ST-05 전술 보조 채널</label>
     <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 대역폭을 대신 부담하는 주 회선은 스톰마리나가 유지하지만, 팬텀세일은 이 채널을 통해 근접 난전용 사격 해석을 빠르게 되돌려 받습니다.\n\n"나는 이 채널로도 만족해~"</description>
     <defaultLabelColor>(1, 0.45, 0.5)</defaultLabelColor>
     <isBad>false</isBad>

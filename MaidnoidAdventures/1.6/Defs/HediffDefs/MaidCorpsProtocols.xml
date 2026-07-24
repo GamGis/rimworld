@@ -70,10 +70,10 @@
   <HediffDef>
     <defName>MaidnoidAdventures_StormRouteNetworkProtocol</defName>
     <label>개척선단 항로망</label>
-    <description>스톰마리나의 항법 인증과 팬텀세일의 사략 인가가 하나의 항로망으로 정리되었습니다. 완고한 선단장이 정한 이동 절차 덕분에 하위 기체들의 기동이 빨라집니다. 두 인가를 모두 확보할수록 항로망이 촘촘해집니다.</description>
+    <description>스톰마리나의 항법 인증과 팬텀세일의 돌격대장 인가가 하나의 항로망으로 정리되었습니다. 완고한 선단장이 정한 이동 절차 덕분에 하위 기체들의 기동이 빨라집니다. 두 인가를 모두 확보할수록 항로망이 촘촘해집니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
-    <!-- 심각도 = 완료한 인가 수 (1~2: 마리나 항법 인증, 팬텀 사략 인가). 단계당 이동 +5%, 최대 +10%. -->
+    <!-- 심각도 = 완료한 인가 수 (1~2: 마리나 항법 인증, 팬텀 돌격대장 인가). 단계당 이동 +5%, 최대 +10%. -->
     <stages>
       <li><minSeverity>1</minSeverity><label>단일 인가</label><statFactors><MoveSpeed>1.05</MoveSpeed></statFactors></li>
       <li><minSeverity>2</minSeverity><label>완전 항로망</label><statFactors><MoveSpeed>1.10</MoveSpeed></statFactors></li>

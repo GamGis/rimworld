@@ -12,7 +12,7 @@ namespace MaidnoidAdventures
         private const string DialogTypeName = "Marina.Dialog_MarinaGrantChoice";
         private const string GrantWorldComponentTypeName = "Marina.WorldComp_MarinaOnce";
         private const string PhantomsailDefName = "Mech_Phantomsail";
-        private const int RequiredSocialLevel = 15;
+        private const int RequiredSocialLevel = 12;
 
         private static FieldInfo centerTextField;
         private static FieldInfo centerActionField;
