@@ -636,3 +636,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   영어=번역. Disabled_Active 는 {0}=시설명, AzurProtocol_TierUp 은 {0}=단계 {1}=퍼센트 인자.
 - 프로젝트 관례(기본 한국어 + 영어 병행) 준수. 이로써 영어 유저가 이 기능에서 한국어를 보던 문제 해소.
 - 빌드 클린(0/0), 양쪽 Keyed XML 파싱 정상, 배포 완료(SHA256 3곳 일치, DLL+콘텐츠 싱크).
+
+[2026-07-24] Claude — MA-002 Phase 3: 퀘스트 설명 끝맺음 자연화 (사용자 피드백)
+- [allSitePartsDescriptions]가 "…전초기지" 명사구로 끝나 아주르트레일의 감탄문 뒤에 바로 붙으니 문장이 끊긴 듯 보이던 문제.
+- 정찰 정보를 별도 문단으로 분리하고 앞에 "제가 정찰한 정보도 같이 붙여 둘게요." 안내 문장을 넣어, [allSitePartsDescriptions]를
+  독립 캡션(마침표 종결)으로 배치. Def(XML)만 변경, DLL 무변경. XML 파싱 정상, 배포 완료.
+- 배포 중 발견: Languages/Korean/Keyed/AzurMission.xml 의 게임 폴더 복사본이 워크스페이스와 내용 상이(GizmoDesc의
+  시설 목록 유무). 게임 폴더에서 직접 수정된 것으로 보여 배포 스크립트가 보호(스킵). 사용자 결정 후 git↔game 동기화 예정.
