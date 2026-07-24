@@ -798,3 +798,5 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   반영되도록 하고, 퀘스트 결과·재시도 상태는 VEF에만 남김.
 - Release `--no-restore` 빌드 성공(경고 0, 오류 0). About/Keyed XML 파싱과 한영 설정 키 대칭 확인.
   RimWorld는 종료 상태였으나 승인 연결 오류로 게임 Mods 폴더 배포·인게임 검증·Git 커밋은 미수행.
+
+[2026-07-25] Codex - Registered MaidnoidAdventuresMod in About.xml so RimWorld creates the campaign settings UI. Deployment remains pending game-closed verification.
