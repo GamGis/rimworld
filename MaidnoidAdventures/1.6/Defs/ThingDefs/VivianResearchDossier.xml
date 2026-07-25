@@ -10,6 +10,9 @@
       <color>(0.42,0.65,0.8)</color>
     </graphicData>
     <stackLimit>25</stackLimit>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
     <statBases>
       <MarketValue>45</MarketValue>
       <Mass>0.1</Mass>

@@ -14,6 +14,8 @@ namespace MaidnoidAdventures
         NeedStandardMechtech,
         NeedDesk,
         NeedDossier,
+        NeedTradeBeacon,
+        NeedDossierInBeaconRange,
         Ready,
         Complete
     }
@@ -82,7 +84,132 @@ namespace MaidnoidAdventures
                 return MaidnoidDossierTrialState.NeedDossier;
             }
 
-            return MaidnoidDossierTrialState.Ready;
+            if (AnyHomeMapHasSubmissionRoute())
+            {
+                return MaidnoidDossierTrialState.Ready;
+            }
+
+            if (!AnyHomeMapHasPoweredTradeBeacon())
+            {
+                return MaidnoidDossierTrialState.NeedTradeBeacon;
+            }
+
+            return MaidnoidDossierTrialState.NeedDossierInBeaconRange;
+        }
+
+        public static Thing FindTransmitDossier(Map map)
+        {
+            if (map == null || DossierDef == null)
+            {
+                return null;
+            }
+
+            foreach (Building_OrbitalTradeBeacon beacon
+                in Building_OrbitalTradeBeacon.AllPowered(map))
+            {
+                foreach (IntVec3 cell in beacon.TradeableCells)
+                {
+                    List<Thing> things = cell.GetThingList(map);
+                    for (int index = 0; index < things.Count; index++)
+                    {
+                        Thing thing = things[index];
+                        if (thing?.def == DossierDef
+                            && !thing.Destroyed)
+                        {
+                            return thing;
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        public static bool HasPoweredTradeBeacon(Map map)
+        {
+            if (map == null)
+            {
+                return false;
+            }
+
+            foreach (Building_OrbitalTradeBeacon unused
+                in Building_OrbitalTradeBeacon.AllPowered(map))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private static bool AnyHomeMapHasSubmissionRoute()
+        {
+            List<Map> maps = Find.Maps;
+            if (maps == null)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < maps.Count; index++)
+            {
+                Map map = maps[index];
+                if (map?.IsPlayerHome != true)
+                {
+                    continue;
+                }
+
+                if (FindTransmitDossier(map) != null
+                    || HasLocalSteelVivianAndDossier(map))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool AnyHomeMapHasPoweredTradeBeacon()
+        {
+            List<Map> maps = Find.Maps;
+            if (maps == null)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < maps.Count; index++)
+            {
+                Map map = maps[index];
+                if (map?.IsPlayerHome == true
+                    && HasPoweredTradeBeacon(map))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool HasLocalSteelVivianAndDossier(Map map)
+        {
+            if (map?.mapPawns?.AllPawnsSpawned == null
+                || DossierDef == null
+                || map.listerThings.ThingsOfDef(DossierDef).Count == 0)
+            {
+                return false;
+            }
+
+            IReadOnlyList<Pawn> pawns =
+                map.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn?.Faction == Faction.OfPlayer
+                    && VivianResearchUtility.IsSupportedVivian(pawn))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public static bool TrySchedule()
@@ -212,6 +339,12 @@ namespace MaidnoidAdventures
                     case MaidnoidDossierTrialState.NeedDossier:
                         return "MaidnoidAdventures_DossierTrial_NeedDossier"
                             .Translate();
+                    case MaidnoidDossierTrialState.NeedTradeBeacon:
+                        return "MaidnoidAdventures_DossierTrial_NeedTradeBeacon"
+                            .Translate();
+                    case MaidnoidDossierTrialState.NeedDossierInBeaconRange:
+                        return "MaidnoidAdventures_DossierTrial_NeedBeaconRange"
+                            .Translate();
                     case MaidnoidDossierTrialState.Ready:
                         return "MaidnoidAdventures_DossierTrial_Ready"
                             .Translate();
@@ -311,14 +444,26 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            Thing dossier =
-                VivianResearchUtility.FindReachableDossier(worker);
-            if (dossier == null)
+            if (!MaidnoidDossierTrialUtility.HasPoweredTradeBeacon(
+                    worker.Map))
             {
                 yield return new FloatMenuOption(
                     label
                         + " ("
-                        + "MaidnoidAdventures_VivianResearch_NoDossier"
+                        + "MaidnoidAdventures_DossierTrial_NoTradeBeacon"
+                            .Translate()
+                        + ")",
+                    null);
+                yield break;
+            }
+
+            if (MaidnoidDossierTrialUtility.FindTransmitDossier(
+                    worker.Map) == null)
+            {
+                yield return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "MaidnoidAdventures_DossierTrial_NoBeaconDossier"
                             .Translate()
                         + ")",
                     null);
@@ -343,21 +488,18 @@ namespace MaidnoidAdventures
                 label,
                 delegate
                 {
-                    Thing reachableDossier =
-                        VivianResearchUtility.FindReachableDossier(
-                            worker);
                     JobDef jobDef =
                         MaidnoidDossierTrialUtility.TransmitJobDef;
-                    if (reachableDossier == null || jobDef == null)
+                    if (jobDef == null
+                        || MaidnoidDossierTrialUtility
+                            .FindTransmitDossier(worker.Map) == null)
                     {
                         return;
                     }
 
                     Job job = JobMaker.MakeJob(
                         jobDef,
-                        reachableDossier,
                         clickedThing);
-                    job.count = 1;
                     worker.jobs.TryTakeOrderedJob(
                         job,
                         JobTag.Misc);
@@ -373,23 +515,13 @@ namespace MaidnoidAdventures
     {
         private const int TransmissionTicks = 360;
 
-        private Thing Dossier =>
-            job.GetTarget(TargetIndex.A).Thing;
-
         private Thing CommsConsole =>
-            job.GetTarget(TargetIndex.B).Thing;
+            job.GetTarget(TargetIndex.A).Thing;
 
         public override bool TryMakePreToilReservations(
             bool errorOnFailed)
         {
             return pawn.Reserve(
-                    Dossier,
-                    job,
-                    1,
-                    1,
-                    null,
-                    errorOnFailed)
-                && pawn.Reserve(
                     CommsConsole,
                     job,
                     1,
@@ -400,8 +532,7 @@ namespace MaidnoidAdventures
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
-            this.FailOnDespawnedOrNull(TargetIndex.B);
+            this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(
                 () => !MaidnoidDossierTrialUtility.IsActive
                     || !MaidnoidDossierTrialUtility.IsPoweredComms(
@@ -409,20 +540,12 @@ namespace MaidnoidAdventures
 
             yield return Toils_Goto.GotoThing(
                 TargetIndex.A,
-                PathEndMode.ClosestTouch);
-            yield return Toils_Haul.StartCarryThing(
-                TargetIndex.A,
-                false,
-                false,
-                false);
-            yield return Toils_Goto.GotoThing(
-                TargetIndex.B,
                 PathEndMode.Touch);
 
             Toil transmit = Toils_General.Wait(
                 TransmissionTicks,
-                TargetIndex.B);
-            transmit.WithProgressBarToilDelay(TargetIndex.B);
+                TargetIndex.A);
+            transmit.WithProgressBarToilDelay(TargetIndex.A);
             transmit.handlingFacing = true;
             transmit.tickAction = delegate
             {
@@ -436,9 +559,10 @@ namespace MaidnoidAdventures
             Toil finish = new Toil();
             finish.initAction = delegate
             {
-                Thing carried = pawn.carryTracker.CarriedThing;
-                if (carried == null
-                    || carried.Destroyed
+                Thing dossier =
+                    MaidnoidDossierTrialUtility.FindTransmitDossier(
+                        CommsConsole?.Map);
+                if (dossier == null
                     || !MaidnoidDossierTrialUtility.IsActive
                     || !MaidnoidDossierTrialUtility.IsPoweredComms(
                         CommsConsole))
@@ -447,7 +571,7 @@ namespace MaidnoidAdventures
                     return;
                 }
 
-                Thing consumed = carried.SplitOff(1);
+                Thing consumed = dossier.SplitOff(1);
                 consumed.Destroy(DestroyMode.Vanish);
                 MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
                 FleckMaker.ThrowMetaIcon(
