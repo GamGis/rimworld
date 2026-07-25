@@ -111,7 +111,7 @@ namespace MaidnoidAdventures
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Aurora",
-                MaidnoidMilestone.VivianProductionUnlocked,
+                MaidnoidMilestone.AuroraProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Grace",
@@ -211,6 +211,7 @@ namespace MaidnoidAdventures
                 case MaidnoidMilestone.SortieProductionUnlocked:
                 case MaidnoidMilestone.MarinaProductionUnlocked:
                 case MaidnoidMilestone.AzurProductionUnlocked:
+                case MaidnoidMilestone.AuroraProductionUnlocked:
                     return "MaidnoidAdventures_Production_LineLocked"
                         .Translate(productLabel);
                 default:

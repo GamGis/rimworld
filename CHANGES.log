@@ -920,3 +920,9 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   creating a parallel tick loop. Added developer actions for issuing and instantly completing the calibration quest.
 - Preserved and included the user's RimWorld-style Korean wording updates for Chapter 0, campaign settings/briefing,
   and the two hostile-faction descriptions.
+
+[2026-07-25] Codex - Moved Aurora out of the initial local-production authorization reward after in-game review.
+- The first production certification now unlocks only the five basic Silvertech light frames and Vivianspawn.
+- Aurora now requires its own explicit, save-safe AuroraProductionUnlocked milestone, reserved for a later mission
+  aligned with its Ultra Mechtech research tier. Existing Scenario saves adopt the narrower gate immediately;
+  General mode and the original research/material requirements remain unchanged.
