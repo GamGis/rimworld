@@ -984,3 +984,9 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 내 코드 단독 빌드는 클린(0/0). 단, 공용 워크스페이스에서 Codex 가 MaidnoidDossierTrial.cs 를 편집 중이며
   현재 미커밋 상태가 컴파일 오류 2건(IReadOnlyList→List 변환, 상태 enum→bool 대입)이라 통합 빌드·배포는 보류.
   Codex 파일은 소유 경계에 따라 건드리지 않았고, 해당 파일이 컴파일되면 배포한다.
+
+[2026-07-25] Claude — 보류됐던 배포 완료 (Codex 빌드 정리 후)
+- Codex 가 MaidnoidDossierTrial.cs 편집을 마치고 c1a0d10..e6cc32a 로 커밋하여 컴파일 오류 2건이 해소됨.
+- 통합 Release 빌드 클린(경고 0, 오류 0). MA-004 첫 회수반 습격(7d910f2)과 Codex 의 비비안 기록 검증 퀘스트가
+  함께 게임 폴더에 배포됨(SHA256 3곳 일치, 콘텐츠 2건 반영).
+- 인게임 확인 대기: 통보 후 3~6일 내 "첫 회수반" 습격 발생과 유니카 로스터 혼성 편성.
