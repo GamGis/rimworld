@@ -75,10 +75,17 @@
           <Mercenary_Heavy>4</Mercenary_Heavy>
           <Grenadier_Destructive>1</Grenadier_Destructive>
           <PirateBoss>4</PirateBoss>
-          <!-- 카피 메이드노이드 (구버전 열화품) — 소프트 참조 -->
-          <Mech_Seiren MayRequire="silversol.marina">3</Mech_Seiren>
-          <Mech_Marinecrew MayRequire="silversol.marina">4</Mech_Marinecrew>
-          <Mech_Thirtyfox MayRequire="silversol.sortie">3</Mech_Thirtyfox>
+          <!-- 카피 메이드노이드 — 유니카 계열: 인양·하역·노동 기체를 개조해 소모품처럼 투입한다.
+               수적으로 밀고 오는 잡졸 위주 + 드물게 중장비. 넘버링·서사 기체와 U(커스텀) 사양은 제외
+               (열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
+          <Mech_Marinecrew MayRequire="silversol.marina">6</Mech_Marinecrew>
+          <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>
+          <Mech_Porterline MayRequire="silversol.consti">4</Mech_Porterline>
+          <Mech_Primera MayRequire="silversol.consti">4</Mech_Primera>
+          <Mech_Lenoire MayRequire="silversol.consti">3</Mech_Lenoire>
+          <Mech_Harvester MayRequire="silversol.consti">2</Mech_Harvester>
+          <Mech_Strix MayRequire="silversol.consti">2</Mech_Strix>
+          <Mech_TriSera MayRequire="silversol.consti">1</Mech_TriSera>
         </options>
       </li>
     </pawnGroupMakers>
@@ -150,10 +157,18 @@
           <Mercenary_Slasher>5</Mercenary_Slasher>
           <Grenadier_Destructive>2</Grenadier_Destructive>
           <PirateBoss>4</PirateBoss>
-          <!-- 카피 메이드노이드 (전투형 열화품) — 소프트 참조 -->
-          <Mech_Lionetta MayRequire="silversol.sortie">4</Mech_Lionetta>
-          <Mech_LionSpawn MayRequire="silversol.sortie">3</Mech_LionSpawn>
-          <Mech_Marinecrew MayRequire="silversol.marina">3</Mech_Marinecrew>
+          <!-- 카피 메이드노이드 — 셴롱 계열: 항로를 덮치는 비행체와 노획 전투 기체 위주.
+               유니카(해양·노동)와 로스터가 겹치지 않게 분리했다. U(커스텀) 사양·넘버링·서사 기체는 제외. -->
+          <Mech_Shurike MayRequire="silversol.Azur">5</Mech_Shurike>
+          <Mech_Honeywing MayRequire="silversol.Azur">4</Mech_Honeywing>
+          <Mech_Raidraven MayRequire="silversol.Azur">4</Mech_Raidraven>
+          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>
+          <Mech_LionSpawn MayRequire="silversol.sortie">4</Mech_LionSpawn>
+          <Mech_Lionetta MayRequire="silversol.sortie">3</Mech_Lionetta>
+          <Mech_Thirtyfox MayRequire="silversol.sortie">2</Mech_Thirtyfox>
+          <Mech_Sisti MayRequire="silversol.consti">3</Mech_Sisti>
+          <Mech_Iskorka MayRequire="silversol.consti">2</Mech_Iskorka>
+          <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>
         </options>
       </li>
     </pawnGroupMakers>

@@ -844,3 +844,16 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   · 셴롱:   "붉은 무장상회"·"흑룡 상단"·"신 셴롱 교역상회" / 정착지 "외곽 중계항"·"하역장 4호"
   영어 DefInjected(rulePack.rulesStrings.N 인덱스 대응) 동시 작성.
 - XML 3종 파싱 정상, 배포 완료. 인게임 재확인 필요: 오류 없이 월드 진행, 세력·정착지 이름 표기.
+
+[2026-07-25] Claude — MA-004 두 세력 카피 기체 로스터 분리 (사용자 요청)
+- 종전에는 마린크루가 양쪽에 겹치고 배분이 임의였음. 세력 컨셉대로 완전 분리(중복 0, 스크립트 검증):
+  · 유니카 재건 선단 = 해양 인양·하역·노동 기체를 개조 투입: Marinecrew(6)·Seiren(2)·Porterline(4)·
+    Primera(4)·Lenoire(3)·Harvester(2)·Strix(2)·TriSera(1). 잡졸 위주 + 드물게 중장비(TriSera cp480).
+  · 신 셴롱 상회 = 항로를 덮치는 비행체 + 노획 전투 기체: Shurike(5)·Honeywing(4)·Raidraven(4)·
+    Phoenixia(2)·LionSpawn(4)·Lionetta(3)·Thirtyfox(2)·Sisti(3)·Iskorka(2)·Fulmina(1).
+- 제외 기준 확립: ① combatPower 미정의 유틸 기체(Consti/Sweepy/Tiki/Vaniya/Slag/Urchin/LifterU/Mayumi)는
+  습격 포인트 계산이 깨지므로 제외 ② 넘버링·서사 기체(TechRegina ST-03/Magellan PA-02/DARaven ST-02X/
+  Shepherdi 5장/Artemis·Parvati 특수파견 관련/ALisa 명명 캐릭터) 제외 ③ U(커스텀) 상위 사양은
+  "구버전 열화 카피" 컨셉에 맞지 않아 제외하고 기본 사양만 사용.
+- 가중치는 combatPower 반비례(저코스트 다수 + 고코스트 희소)로 배분. XML 파싱 정상, 배포 완료.
+- 인게임 확인 필요: 두 세력 습격 시 각자 로스터대로 스폰되는지(유니카=해양·노동형, 셴롱=비행·전투형).
