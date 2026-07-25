@@ -269,11 +269,17 @@ namespace MaidnoidAdventures
         public override void StartedNewGame()
         {
             MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
+            MaidnoidChapterZeroUtility.TryScheduleIfReady();
+            MaidnoidCampaignUtility.Progress
+                ?.TryResumeChapterZeroNegotiation();
         }
 
         public override void LoadedGame()
         {
             MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
+            MaidnoidChapterZeroUtility.TryScheduleIfReady();
+            MaidnoidCampaignUtility.Progress
+                ?.TryResumeChapterZeroNegotiation();
         }
     }
 }

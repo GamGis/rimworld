@@ -72,6 +72,15 @@ namespace MaidnoidAdventures
             "proj.vivian.WorldComp_VivianMechlinkPrompt";
         private const string MechlinkDetectedMethodName =
             "OnMechlinkDetected";
+        private const string MarkResolvedMethodName =
+            "MarkResolved";
+        private const string OpenDialogMethodName =
+            "OpenDialogFromLetter";
+
+        private static MethodInfo getComponentMethod;
+        private static MethodInfo openDialogMethod;
+        private static FieldInfo promptResolvedField;
+        private static FieldInfo nextIssueTickField;
 
         public static void TryInstall(Harmony harmony)
         {
@@ -85,11 +94,29 @@ namespace MaidnoidAdventures
             MethodInfo mechlinkDetected = AccessTools.Method(
                 promptComponentType,
                 MechlinkDetectedMethodName);
-            if (mechlinkDetected == null)
+            MethodInfo markResolved = AccessTools.Method(
+                promptComponentType,
+                MarkResolvedMethodName);
+            getComponentMethod = AccessTools.Method(promptComponentType, "Get");
+            openDialogMethod = AccessTools.Method(
+                promptComponentType,
+                OpenDialogMethodName);
+            promptResolvedField = AccessTools.Field(
+                promptComponentType,
+                "promptResolved");
+            nextIssueTickField = AccessTools.Field(
+                promptComponentType,
+                "nextIssueTick");
+
+            if (mechlinkDetected == null
+                || markResolved == null
+                || getComponentMethod == null
+                || openDialogMethod == null)
             {
                 Log.Warning(
                     "[MaidnoidAdventures] SteelVivian mechlink arrival "
-                    + "entry point was not found; scenario arrival hold is inactive.");
+                    + "or negotiation entry point was not found; "
+                    + "scenario arrival hold is inactive.");
                 return;
             }
 
@@ -100,6 +127,11 @@ namespace MaidnoidAdventures
                     prefix: new HarmonyMethod(
                         typeof(SteelVivianArrivalAdapter),
                         nameof(MechlinkDetectedPrefix)));
+                harmony.Patch(
+                    markResolved,
+                    postfix: new HarmonyMethod(
+                        typeof(SteelVivianArrivalAdapter),
+                        nameof(MarkResolvedPostfix)));
             }
             catch (Exception exception)
             {
@@ -114,7 +146,61 @@ namespace MaidnoidAdventures
         // 일반 모드와 기존 저장은 원본 흐름을 그대로 통과시키고, 시나리오만 보류한다.
         public static bool MechlinkDetectedPrefix()
         {
-            return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+            if (MaidnoidScenarioArrivalAdapters.AllowOriginalArrival())
+            {
+                return true;
+            }
+
+            MaidnoidChapterZeroUtility.TryScheduleIfReady();
+            return false;
+        }
+
+        public static void MarkResolvedPostfix()
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (progress?.IsScenario == true)
+            {
+                progress.ResolveChapterZeroNegotiation();
+            }
+        }
+
+        public static bool TryOpenScenarioNegotiation()
+        {
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                if (component == null)
+                {
+                    return false;
+                }
+
+                if (promptResolvedField?.GetValue(component) is bool resolved
+                    && resolved)
+                {
+                    MaidnoidCampaignUtility.Progress
+                        ?.ResolveChapterZeroNegotiation();
+                    return true;
+                }
+
+                int currentTick = Find.TickManager?.TicksGame ?? 0;
+                if (nextIssueTickField?.GetValue(component) is int nextTick
+                    && nextTick > currentTick)
+                {
+                    return false;
+                }
+
+                openDialogMethod?.Invoke(component, new object[] { null });
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SteelVivian scenario negotiation "
+                    + "could not be opened: "
+                    + exception.Message);
+                return false;
+            }
         }
     }
 

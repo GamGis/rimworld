@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterZero_NeedMechlink>회선 상태: 홈맵에 메크링크를 보유한 정착민이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedMechlink>
+  <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신 콘솔이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
+  <MaidnoidAdventures_ChapterZero_Progress>ST-00 회선 동기화: {0}%</MaidnoidAdventures_ChapterZero_Progress>
+  <MaidnoidAdventures_ChapterZero_AwaitingResponse>회선 상태: 연결 완료. 스틸비비안의 협력 제안에 응답하십시오.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
+  <MaidnoidAdventures_ChapterZero_DebugIssued>0장 퀘스트 발행을 요청했습니다.</MaidnoidAdventures_ChapterZero_DebugIssued>
+  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>0장을 발행할 수 없습니다. 시나리오 모드, 메크링크, 활성 퀘스트 상태를 확인하십시오.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 회선 동기화를 즉시 완료했습니다.</MaidnoidAdventures_ChapterZero_DebugCompleted>
+  <MaidnoidAdventures_ChapterZero_DebugNoQuest>진행 중인 0장 퀘스트가 없습니다.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
+</LanguageData>

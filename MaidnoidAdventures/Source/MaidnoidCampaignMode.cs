@@ -391,6 +391,7 @@ namespace MaidnoidAdventures
                 "maidnoidScenarioBriefingAcknowledged",
                 false);
             ExposeMilestones();
+            ExposeChapterZero();
         }
 
         public override void FinalizeInit(bool fromLoad)
@@ -505,6 +506,9 @@ namespace MaidnoidAdventures
     // 일반 모드에서 다른 VQE 퀘스트 체인을 막지 않도록 별도 상태를 갖지 않는다.
     public sealed class MaidnoidScenarioQuestExtension : DefModExtension
     {
+        public bool requiresMechlink;
+        public MaidnoidMilestone requiredMilestone;
+        public MaidnoidMilestone blockedByMilestone;
     }
 
     internal static class MaidnoidScenarioQuestGate
@@ -582,9 +586,30 @@ namespace MaidnoidAdventures
 
             MaidnoidCampaignWorldComponent campaign =
                 Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
-            return campaign != null
-                && campaign.IsScenario
-                && MaidnoidScenarioAvailability.TryGetMissingDisplayNames(out _);
+            if (campaign == null
+                || !campaign.IsScenario
+                || !MaidnoidScenarioAvailability.TryGetMissingDisplayNames(
+                    out _))
+            {
+                return false;
+            }
+
+            MaidnoidScenarioQuestExtension extension =
+                quest.GetModExtension<MaidnoidScenarioQuestExtension>();
+            if (extension.requiresMechlink
+                && !MaidnoidChapterZeroUtility.HasPlayerMechlink())
+            {
+                return false;
+            }
+
+            if (extension.requiredMilestone != MaidnoidMilestone.None
+                && !campaign.HasMilestone(extension.requiredMilestone))
+            {
+                return false;
+            }
+
+            return extension.blockedByMilestone == MaidnoidMilestone.None
+                || !campaign.HasMilestone(extension.blockedByMilestone);
         }
     }
 }

@@ -874,6 +874,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 
 [2026-07-25] Codex - Fixed MaidnoidCampaignGameComponent construction after RimWorld's Game.FillComponents reported MissingMethodException. Added the required public Game-argument constructor; no save-state migration is involved.
 
+[2026-07-25] Codex - Implemented MA Scenario Chapter 0, "The Silvertech Link." A mechlink now schedules the VEF campaign quest only in Scenario mode. The colony accumulates six powered hours with a comms console and a mechanitor on a home map, then opens SteelVivian's original three-result negotiation without duplicating its spawn/overseer logic. The quest succeeds and records VivianCorpsUnlocked only after an actual response; postpone remains pending and uses the original re-contact timer. Added save-safe pending negotiation state, load reconciliation, English/Korean localization, and two developer actions for issuing the chapter and completing alignment.
+
 [2026-07-25] Claude — MA-004 두 세력이 서로 적대로 뜨던 문제 수정 (설계상 잠정 동맹이어야 함)
 - 원인: permanentEnemy=true 는 Faction.GetInitialGoodwill 에서 상대가 누구든 -100 을 반환하므로 플레이어뿐 아니라
   두 후계 세력 사이도 적대가 된다(디컴파일 확인).

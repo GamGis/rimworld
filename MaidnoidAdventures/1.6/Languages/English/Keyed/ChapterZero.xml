@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterZero_NeedMechlink>Link status: a colonist with a mechlink must be present on a home map.</MaidnoidAdventures_ChapterZero_NeedMechlink>
+  <MaidnoidAdventures_ChapterZero_NeedConsole>Link status: a powered comms console is required.</MaidnoidAdventures_ChapterZero_NeedConsole>
+  <MaidnoidAdventures_ChapterZero_Progress>ST-00 link synchronization: {0}%</MaidnoidAdventures_ChapterZero_Progress>
+  <MaidnoidAdventures_ChapterZero_AwaitingResponse>Link status: connection established. Respond to SteelVivian's offer of cooperation.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
+  <MaidnoidAdventures_ChapterZero_DebugIssued>Chapter 0 quest scheduling requested.</MaidnoidAdventures_ChapterZero_DebugIssued>
+  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>Chapter 0 could not be issued. Check Scenario mode, mechlink availability, and active quest state.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 link synchronization completed instantly.</MaidnoidAdventures_ChapterZero_DebugCompleted>
+  <MaidnoidAdventures_ChapterZero_DebugNoQuest>No Chapter 0 quest is currently active.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
+</LanguageData>

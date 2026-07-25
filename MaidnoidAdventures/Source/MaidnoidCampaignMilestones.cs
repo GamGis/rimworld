@@ -131,7 +131,8 @@ namespace MaidnoidAdventures
             Slate slate = RimWorld.QuestGen.QuestGen.slate;
             var part = new QuestPart_MaidnoidCampaignMilestone
             {
-                inSignalSuccess = inSignalSuccess.GetValue(slate),
+                inSignalSuccess = QuestGenUtility.HardcodedSignalWithQuestID(
+                    inSignalSuccess.GetValue(slate)),
                 milestone = milestone
             };
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
