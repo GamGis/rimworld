@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MA-004: one-time notice from the two hostile factions, one quadrum (15 days) after cooperation with SteelVivian begins. -->
+  <MaidnoidAdventures_HostileIntro_Label>Notice from two successors</MaidnoidAdventures_HostileIntro_Label>
+  <MaidnoidAdventures_HostileIntro_Text>Two transmissions arrived on the same day.\n\nThe Unica Reclamation Fleet informs you that the SilverTech-built units in this colony have been classified as "assets pending recovery". Their argument: the registered owner is a bankrupt company, so whatever it left behind belongs to its successor. The document even lists an estimated appraisal value at the bottom.\n\nThe Neo-Shenlong Trading Company cites the very same clause. It simply says that the successor is them.\n\nBoth notices describe the other as a "cooperating partner", yet between the lines each is clearly keeping an eye on the other. Whichever of them wins, the conclusion is the same. They intend to take the units here.</MaidnoidAdventures_HostileIntro_Text>
+</LanguageData>
