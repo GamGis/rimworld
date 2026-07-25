@@ -68,20 +68,30 @@ namespace MaidnoidAdventures
     internal sealed class MaidnoidScenarioProductionPolicy
         : IMaidnoidProductionPolicy
     {
+        private static readonly HashSet<string> ManagedPackageIds =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                "silversol.consti",
+                "silversol.steelvivian",
+                "silversol.sortie",
+                "silversol.marina",
+                "silversol.azur"
+            };
+
         private static readonly MaidnoidProductionRule[] Rules =
         {
             new MaidnoidProductionRule(
                 "Gestate_Mech_Vivian",
-                MaidnoidMilestone.VivianCorpsUnlocked,
+                MaidnoidMilestone.VivianProductionUnlocked,
                 MaidnoidProductionTier.UniqueIdentity,
                 "Mech_Steelvivian"),
             new MaidnoidProductionRule(
                 "Vivianspawn",
-                MaidnoidMilestone.VivianCorpsUnlocked,
+                MaidnoidMilestone.VivianProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Aurora",
-                MaidnoidMilestone.VivianCorpsUnlocked,
+                MaidnoidMilestone.VivianProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Grace",
@@ -105,9 +115,17 @@ namespace MaidnoidAdventures
             MaidnoidCampaignWorldComponent campaign =
                 MaidnoidCampaignUtility.Progress;
             if (campaign?.IsScenario != true
-                || !TryGetRule(recipe, out MaidnoidProductionRule rule))
+                || !IsManagedRecipe(recipe))
             {
                 return true;
+            }
+
+            if (!TryGetRule(recipe, out MaidnoidProductionRule rule))
+            {
+                rejectionReason =
+                    "MaidnoidAdventures_Production_LineLocked"
+                    .Translate(ProductLabel(recipe));
+                return false;
             }
 
             if (!campaign.HasMilestone(rule.RequiredMilestone))
@@ -134,6 +152,13 @@ namespace MaidnoidAdventures
             return true;
         }
 
+        private static bool IsManagedRecipe(RecipeDef recipe)
+        {
+            string packageId = recipe?.modContentPack?.PackageId;
+            return !packageId.NullOrEmpty()
+                && ManagedPackageIds.Contains(packageId);
+        }
+
         private static bool TryGetRule(
             RecipeDef recipe,
             out MaidnoidProductionRule rule)
@@ -158,17 +183,27 @@ namespace MaidnoidAdventures
             MaidnoidProductionRule rule,
             RecipeDef recipe)
         {
-            TaggedString productLabel =
-                recipe.ProducedThingDef?.LabelCap ?? recipe.LabelCap;
-            if (rule.RequiredMilestone
-                == MaidnoidMilestone.VivianCorpsUnlocked)
+            TaggedString productLabel = ProductLabel(recipe);
+            switch (rule.RequiredMilestone)
             {
-                return "MaidnoidAdventures_Production_ChapterZeroLocked"
-                    .Translate(productLabel);
+                case MaidnoidMilestone.CoreProductionUnlocked:
+                case MaidnoidMilestone.VivianProductionUnlocked:
+                case MaidnoidMilestone.SortieProductionUnlocked:
+                case MaidnoidMilestone.MarinaProductionUnlocked:
+                case MaidnoidMilestone.AzurProductionUnlocked:
+                    return "MaidnoidAdventures_Production_LineLocked"
+                        .Translate(productLabel);
+                default:
+                    return "MaidnoidAdventures_Production_MissionLocked"
+                        .Translate(productLabel);
             }
+        }
 
-            return "MaidnoidAdventures_Production_MissionLocked"
-                .Translate(productLabel);
+        private static TaggedString ProductLabel(RecipeDef recipe)
+        {
+            return recipe?.ProducedThingDef?.LabelCap
+                ?? recipe?.LabelCap
+                ?? "Unknown".Translate();
         }
 
         private static bool PlayerHasRecoverableIdentity(

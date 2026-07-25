@@ -29,7 +29,13 @@ namespace MaidnoidAdventures
         DaggerRavenUnlocked = 220,
 
         GraceRidgeUnlocked = 310,
-        CinderChariotUnlocked = 320
+        CinderChariotUnlocked = 320,
+
+        CoreProductionUnlocked = 330,
+        VivianProductionUnlocked = 340,
+        SortieProductionUnlocked = 350,
+        MarinaProductionUnlocked = 360,
+        AzurProductionUnlocked = 370
     }
 
     internal static class MaidnoidCampaignUtility

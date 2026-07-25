@@ -878,6 +878,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 
 [2026-07-25] Codex - Added the first Scenario production policy for the Vivian division. Before Chapter 0 resolves, all five SteelVivian-addon gestation recipes are unavailable. Vivian authorization unlocks the mass-production Vivianspawn and Aurora lines; ST-00 SteelVivian is limited to one recoverable player identity, while ST-07 Grace Ridge and ST-09 Cinder Chariot remain reserved for dedicated future unlock milestones and the same one-identity rule. General mode remains untouched. The gate also blocks pasted/direct bills and pauses incompatible legacy in-progress gestation safely.
 
+[2026-07-25] Codex - Corrected the Scenario production boundary after in-game testing showed base Maidnoid and other add-on recipes still visible, and clarified that Chapter 0 grants cooperation rather than a production line. All mech-gestation recipes originating from the five supported Silversol packages now remain unavailable until an explicit production or unique-unit milestone permits them. Vivian cooperation and Vivian production are separate save milestones, so the correction applies immediately to existing Scenario saves without starting a new world. General mode remains unchanged.
+
 [2026-07-25] Claude — MA-004 두 세력이 서로 적대로 뜨던 문제 수정 (설계상 잠정 동맹이어야 함)
 - 원인: permanentEnemy=true 는 Faction.GetInitialGoodwill 에서 상대가 누구든 -100 을 반환하므로 플레이어뿐 아니라
   두 후계 세력 사이도 적대가 된다(디컴파일 확인).
