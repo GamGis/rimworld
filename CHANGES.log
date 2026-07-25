@@ -964,3 +964,23 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   최종장 내분 복선을 깔았다.
 - 빌드 클린(0/0), XML 2종 파싱 정상, 배포 완료.
 - 미검증(인게임): 비비안 합류 후 15일 경과 시 편지 1회 수신, 재로드 후 중복 발송 없음.
+
+[2026-07-25] Codex - Corrected dossier storage and orbital submission after in-game testing.
+- Research dossiers now belong to the vanilla Items > Misc storage category, so stockpiles and shelves can accept them.
+- Removed the fragile custom haul-to-console path. Orbital submission now follows RimWorld trade semantics: store one
+  dossier inside a powered orbital trade beacon's coverage, then have a colonist operate the powered comms console.
+  The console job consumes one covered dossier only after the transmission finishes.
+- Direct delivery to a local SteelVivian remains unchanged. Quest status and Korean/English instructions now distinguish
+  a missing powered beacon from a dossier that has not yet been placed inside beacon coverage.
+
+[2026-07-25] Claude — MA-004 통보 후속: 첫 회수반 습격 (1회성)
+- 통보가 빈말이 아니었음을 보여주는 후속 연출. MaidnoidHostileIntroWorldComponent 확장:
+  · 통보 발송 후 3~6일(180,000~360,000틱) 뒤 "회수"를 통보한 쪽(유니카 우선)이 습격 1회.
+  · 위협도는 평시의 0.75배(최소 300)로 낮춤 — 전투가 아니라 자산 회수 시연 성격.
+  · IncidentDefOf.RaidEnemy 를 forced 로 실행하고 customLetterLabel/Text 로 전용 문구를 얹음.
+  · 정착지가 없거나 두 세력이 사라진 동안에는 폐기하지 않고 1일 뒤 재시도. firstRaidTick/firstRaidDone Scribe 저장으로 중복 방지.
+- Keyed(KR+EN) 추가: "첫 회수반" — 선두는 무장했지만 뒤쪽에 적치 장비를 끌고 온 편성이라, 이들에게 기체는
+  싸울 상대가 아니라 목록의 품목이라는 톤. KR/EN 키 4개 대칭 확인.
+- 내 코드 단독 빌드는 클린(0/0). 단, 공용 워크스페이스에서 Codex 가 MaidnoidDossierTrial.cs 를 편집 중이며
+  현재 미커밋 상태가 컴파일 오류 2건(IReadOnlyList→List 변환, 상태 enum→bool 대입)이라 통합 빌드·배포는 보류.
+  Codex 파일은 소유 경계에 따라 건드리지 않았고, 해당 파일이 컴파일되면 배포한다.

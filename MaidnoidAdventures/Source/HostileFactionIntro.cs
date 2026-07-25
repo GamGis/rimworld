@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -34,8 +35,19 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_NeoShenlong",
         };
 
+        // 통보 뒤 첫 회수반이 오기까지의 간격(3~6일). 통보가 빈말이 아니었음을 보여주는 1회성 습격.
+        private const int FirstRaidMinDelayTicks = 180000;
+        private const int FirstRaidMaxDelayTicks = 360000;
+        private const int FirstRaidRetryTicks = 60000;
+
+        // 첫 회수반은 위협이 아니라 시연이므로 평시 위협도의 일부만 쓴다.
+        private const float FirstRaidPointsFactor = 0.75f;
+        private const float FirstRaidMinPoints = 300f;
+
         private int cooperationStartTick = -1;
         private bool declarationSent;
+        private int firstRaidTick = -1;
+        private bool firstRaidDone;
 
         public MaidnoidHostileIntroWorldComponent(World world) : base(world)
         {
@@ -46,6 +58,8 @@ namespace MaidnoidAdventures
             base.ExposeData();
             Scribe_Values.Look(ref cooperationStartTick, "maidnoidHostileIntroCooperationTick", -1);
             Scribe_Values.Look(ref declarationSent, "maidnoidHostileIntroDeclarationSent", false);
+            Scribe_Values.Look(ref firstRaidTick, "maidnoidHostileIntroFirstRaidTick", -1);
+            Scribe_Values.Look(ref firstRaidDone, "maidnoidHostileIntroFirstRaidDone", false);
         }
 
         // 캠페인 조정기가 장 진행에 맞춰 직접 시점을 잡고 싶을 때 쓰는 진입점.
@@ -61,9 +75,14 @@ namespace MaidnoidAdventures
         {
             base.WorldComponentTick();
 
-            if (declarationSent || Find.TickManager == null
-                || Find.TickManager.TicksGame % CheckIntervalTicks != 0)
+            if (Find.TickManager == null || Find.TickManager.TicksGame % CheckIntervalTicks != 0)
             {
+                return;
+            }
+
+            if (declarationSent)
+            {
+                TryFirstRecoveryRaid();
                 return;
             }
 
@@ -107,9 +126,10 @@ namespace MaidnoidAdventures
             return false;
         }
 
-        private void TrySendDeclaration()
+        // 살아 있는 MA-004 세력 목록. 통보 순서(유니카 우선)를 그대로 쓴다.
+        private static List<Faction> LivingHostileFactions()
         {
-            List<Faction> senders = new List<Faction>(HostileFactionDefNames.Length);
+            List<Faction> factions = new List<Faction>(HostileFactionDefNames.Length);
             for (int i = 0; i < HostileFactionDefNames.Length; i++)
             {
                 FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail(HostileFactionDefNames[i]);
@@ -121,9 +141,64 @@ namespace MaidnoidAdventures
                 Faction faction = Find.FactionManager?.FirstFactionOfDef(def);
                 if (faction != null && !faction.defeated)
                 {
-                    senders.Add(faction);
+                    factions.Add(faction);
                 }
             }
+
+            return factions;
+        }
+
+        // 통보 며칠 뒤, 자산을 실제로 걷으러 오는 첫 회수반. 한 번만 발생한다.
+        private void TryFirstRecoveryRaid()
+        {
+            if (firstRaidDone)
+            {
+                return;
+            }
+
+            if (firstRaidTick < 0)
+            {
+                firstRaidTick = Find.TickManager.TicksGame
+                    + Rand.RangeInclusive(FirstRaidMinDelayTicks, FirstRaidMaxDelayTicks);
+                return;
+            }
+
+            if (Find.TickManager.TicksGame < firstRaidTick)
+            {
+                return;
+            }
+
+            List<Faction> factions = LivingHostileFactions();
+            Map map = Find.AnyPlayerHomeMap;
+            if (factions.Count == 0 || map == null)
+            {
+                // 정착지가 없거나 두 세력이 사라진 동안에는 미루기만 한다(통보만 남기고 조용히 폐기하지 않는다).
+                firstRaidTick = Find.TickManager.TicksGame + FirstRaidRetryTicks;
+                return;
+            }
+
+            // 자산을 "회수"하겠다고 통보한 쪽이 먼저 온다.
+            Faction raider = factions[0];
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(IncidentCategoryDefOf.ThreatBig, map);
+            parms.faction = raider;
+            parms.forced = true;
+            parms.points = Mathf.Max(FirstRaidMinPoints, parms.points * FirstRaidPointsFactor);
+            parms.customLetterLabel = "MaidnoidAdventures_HostileFirstRaid_Label".Translate();
+            parms.customLetterText = "MaidnoidAdventures_HostileFirstRaid_Text".Translate(raider.Name);
+
+            if (IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
+            {
+                firstRaidDone = true;
+            }
+            else
+            {
+                firstRaidTick = Find.TickManager.TicksGame + FirstRaidRetryTicks;
+            }
+        }
+
+        private void TrySendDeclaration()
+        {
+            List<Faction> senders = LivingHostileFactions();
 
             // 두 세력 모두 없으면(구세이브·세력 제외 등) 통보 자체를 보류한다. 한쪽만 있어도 문구는 성립한다.
             if (senders.Count == 0)

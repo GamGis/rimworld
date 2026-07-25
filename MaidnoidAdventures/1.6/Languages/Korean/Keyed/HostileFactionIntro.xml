@@ -3,4 +3,8 @@
   <!-- MA-004: 스틸비비안 협력 시작 후 1분기(15일)에 한 번 도착하는 두 적대 세력의 통보. -->
   <MaidnoidAdventures_HostileIntro_Label>두 후계자의 통보</MaidnoidAdventures_HostileIntro_Label>
   <MaidnoidAdventures_HostileIntro_Text>같은 날, 두 곳에서 통신이 들어왔습니다.\n\n유니카 재건 선단은 이 정착지의 실버테크제 기체를 '회수 대상 자산'으로 분류했다고 통보합니다. 서류상 소유주가 도산한 회사이니 남은 자산은 후계자에게 귀속된다는 주장입니다. 문서 말미에는 감정 예정가까지 적혀 있습니다.\n\n신 셴롱 상회는 같은 조항을 인용합니다. 다만 그 후계자가 자기들이라고 말합니다.\n\n두 통보는 서로를 '협력 관계'라고 부르지만, 문장 사이에서 상대를 견제하는 기색이 읽힙니다. 어느 쪽이 이기든 결론은 같습니다. 그들은 이곳의 기체를 가져갈 생각입니다.</MaidnoidAdventures_HostileIntro_Text>
+
+  <!-- 통보 3~6일 뒤 도착하는 첫 회수반. {0} = 세력 이름. -->
+  <MaidnoidAdventures_HostileFirstRaid_Label>첫 회수반</MaidnoidAdventures_HostileFirstRaid_Label>
+  <MaidnoidAdventures_HostileFirstRaid_Text>{0}이(가) 통보한 '회수'를 실제로 집행하러 왔습니다.\n\n선두에 선 인원은 무기를 들었지만, 뒤쪽에는 적치용 장비를 끌고 온 자들이 섞여 있습니다. 전투를 하러 온 것이 아니라 물건을 실어 가려고 온 편성입니다.\n\n이들에게 이곳의 기체는 싸울 상대가 아니라 목록에 적힌 품목입니다.</MaidnoidAdventures_HostileFirstRaid_Text>
 </LanguageData>
