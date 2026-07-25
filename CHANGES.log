@@ -990,3 +990,7 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 통합 Release 빌드 클린(경고 0, 오류 0). MA-004 첫 회수반 습격(7d910f2)과 Codex 의 비비안 기록 검증 퀘스트가
   함께 게임 폴더에 배포됨(SHA256 3곳 일치, 콘텐츠 2건 반영).
 - 인게임 확인 대기: 통보 후 3~6일 내 "첫 회수반" 습격 발생과 유니카 로스터 혼성 편성.
+
+[2026-07-25] Codex - 사용자 제공 연구 협력 기록 전용 이미지 적용.
+- 투명 배경 512x512 PNG를 Textures/Things/Item/ResearchDossier.png로 추가.
+- 임시 산업용 부품 그래픽을 색상 변조 없는 Graphic_Single 전용 텍스처로 교체.
