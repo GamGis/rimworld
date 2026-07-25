@@ -68,6 +68,7 @@ namespace MaidnoidAdventures
             }
 
             completedMilestones.Add(milestone);
+            ScheduleScenarioQuestReconciliation();
             return true;
         }
 

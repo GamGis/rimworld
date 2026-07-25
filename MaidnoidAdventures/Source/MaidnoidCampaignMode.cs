@@ -442,7 +442,7 @@ namespace MaidnoidAdventures
             ScheduleScenarioQuestReconciliation();
         }
 
-        private static void ScheduleScenarioQuestReconciliation()
+        internal static void ScheduleScenarioQuestReconciliation()
         {
             LongEventHandler.ExecuteWhenFinished(delegate
             {

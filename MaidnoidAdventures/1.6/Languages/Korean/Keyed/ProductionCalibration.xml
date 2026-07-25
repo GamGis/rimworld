@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ProductionCalibration_NeedMechanitor>공정 상태: 같은 지도에 메크링크를 가진 정착민이 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedMechanitor>
+  <MaidnoidAdventures_ProductionCalibration_NeedComms>공정 상태: 같은 지도에 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedComms>
+  <MaidnoidAdventures_ProductionCalibration_NeedGestator>공정 상태: 같은 지도에 전원이 공급되는 소형 메카노이드 배양기가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedGestator>
+  <MaidnoidAdventures_ProductionCalibration_NeedSameMap>공정 상태: 메크링크 보유자·통신기·소형 배양기를 같은 지도에 준비해야 합니다.</MaidnoidAdventures_ProductionCalibration_NeedSameMap>
+  <MaidnoidAdventures_ProductionCalibration_Progress>현지 생산 공정 검증: {0}%</MaidnoidAdventures_ProductionCalibration_Progress>
+  <MaidnoidAdventures_ProductionCalibration_Complete>공정 상태: 검증 완료. 현지 생산 승인을 처리하고 있습니다.</MaidnoidAdventures_ProductionCalibration_Complete>
+  <MaidnoidAdventures_ProductionCalibration_DebugIssued>현지 생산 인증 임무 발행을 요청했습니다.</MaidnoidAdventures_ProductionCalibration_DebugIssued>
+  <MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>현지 생산 인증 임무를 발행할 수 없습니다. 시나리오 모드와 0장 완료 상태를 확인하십시오.</MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>
+  <MaidnoidAdventures_ProductionCalibration_DebugCompleted>현지 생산 공정 검증을 즉시 완료했습니다.</MaidnoidAdventures_ProductionCalibration_DebugCompleted>
+  <MaidnoidAdventures_ProductionCalibration_DebugNoQuest>진행 중인 현지 생산 인증 임무가 없습니다.</MaidnoidAdventures_ProductionCalibration_DebugNoQuest>
+</LanguageData>

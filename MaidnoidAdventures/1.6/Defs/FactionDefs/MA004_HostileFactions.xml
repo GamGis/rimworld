@@ -10,7 +10,7 @@
   <FactionDef>
     <defName>MaidnoidAdventures_UnicaReclamation</defName>
     <label>유니카 재건 선단</label>
-    <description>도산한 행성개척기업 메리 유니카의 잔당과 유산 회수업자들이 뭉친 변방 선단. 파괴된 셰퍼디를 십자포화로 지워 버린 옛 회사의 후계를 자칭하며, 시중에서 사들인 구버전 카피 메이드노이드를 도구처럼 부린다. 실버테크와 정면으로 맞설 힘은 없지만, 변방계에서는 회수한 잔해와 열화 복제품으로 그럭저럭 위세를 부린다.</description>
+    <description>도산한 행성개척기업 메리 유니카의 잔당과 유산 회수업자들이 뭉친 변방 선단입니다. 파괴된 셰퍼디를 십자포화로 지워 버린 옛 회사의 후계를 자칭하며, 시중에서 사들인 구버전 카피 메이드노이드를 도구처럼 부립니다. 실버테크와 정면으로 맞설 힘은 없지만, 변방계에서는 회수한 잔해와 열화 복제품으로 그럭저럭 위세를 부립니다.</description>
     <pawnSingular>선단원</pawnSingular>
     <pawnsPlural>선단원들</pawnsPlural>
     <listOrderPriority>12</listOrderPriority>
@@ -102,7 +102,7 @@
   <FactionDef>
     <defName>MaidnoidAdventures_NeoShenlong</defName>
     <label>신 셴롱 상회</label>
-    <description>우주전함째 증발한 셴롱 중공의 이름을 주워 든 변방 무장 상회. 옛 셴롱의 중공업 기술은 흉내조차 내지 못하지만, 노획한 병기와 시판 카피 메이드노이드를 앞세워 변방 항로를 뜯어먹는다. 유니카 재건 선단과 겉으로는 손을 잡았지만, 서로가 서로의 유산을 노리는 잠정 동맹일 뿐이다.</description>
+    <description>우주전함째 증발한 셴롱 중공의 이름을 주워 든 변방 무장 상회입니다. 옛 셴롱의 중공업 기술은 흉내조차 내지 못하지만, 노획한 병기와 시판 카피 메이드노이드를 앞세워 변방 항로를 뜯어먹습니다. 유니카 재건 선단과 겉으로는 손을 잡았지만, 서로가 서로의 유산을 노리는 잠정 동맹일 뿐입니다.</description>
     <pawnSingular>상회원</pawnSingular>
     <pawnsPlural>상회원들</pawnsPlural>
     <listOrderPriority>11</listOrderPriority>

@@ -81,6 +81,26 @@ namespace MaidnoidAdventures
         private static readonly MaidnoidProductionRule[] Rules =
         {
             new MaidnoidProductionRule(
+                "Consti",
+                MaidnoidMilestone.CoreProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Sweepy",
+                MaidnoidMilestone.CoreProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Mayumi",
+                MaidnoidMilestone.CoreProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Vaniya",
+                MaidnoidMilestone.CoreProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Tiki",
+                MaidnoidMilestone.CoreProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
                 "Gestate_Mech_Vivian",
                 MaidnoidMilestone.VivianProductionUnlocked,
                 MaidnoidProductionTier.UniqueIdentity,
