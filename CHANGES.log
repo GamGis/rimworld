@@ -873,3 +873,17 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - XML 파싱 정상, 배포 완료.
 
 [2026-07-25] Codex - Fixed MaidnoidCampaignGameComponent construction after RimWorld's Game.FillComponents reported MissingMethodException. Added the required public Game-argument constructor; no save-state migration is involved.
+
+[2026-07-25] Claude — MA-004 두 세력이 서로 적대로 뜨던 문제 수정 (설계상 잠정 동맹이어야 함)
+- 원인: permanentEnemy=true 는 Faction.GetInitialGoodwill 에서 상대가 누구든 -100 을 반환하므로 플레이어뿐 아니라
+  두 후계 세력 사이도 적대가 된다(디컴파일 확인).
+- 수정: 양쪽 모두 permanentEnemy 제거 → permanentEnemyToEveryoneExcept 에 상대 세력만 등재.
+  · 서로: -100 회피 → 초기 우호도 0 → 중립(겉으로 협력하는 잠정 동맹). §0 서사와 일치.
+  · 플레이어: 목록에 없으므로 여전히 -100 영구 적대이며 TryAffectGoodwillWith 도 차단(화해 불가 유지, 결정 ④).
+  · 그 외 NPC 세력: 목록 밖이라 적대 유지(바닐라 해적도 permanentEnemy 로 동일하게 동작).
+- 엔딩 내분 이벤트에서 이 중립 관계를 적대로 뒤집으면 "상호 배신 → 자멸" 연출이 그대로 성립한다.
+- XML 파싱 정상, 배포 완료. 인게임 재확인: 새 지구에서 두 세력이 서로 중립으로 표시되는지.
+- 조사 결과(이름 관련, 미착수): 지도자 칭호는 이념이 있으면 Ideo.leaderTitleMale 이 def.leaderTitle 을 덮으므로
+  "흰두의 두목" 같은 표기가 나온다(Faction.LeaderTitle). 개인 이름은 allowedCultures(Kriminul)의
+  CultureDef.pawnNameMaker 에서 온다. 둘 다 커스텀 CultureDef(pawnNameMaker/leaderTitleMaker RulePack)로
+  교체 가능 — 작명 방향 확정 후 진행 예정.

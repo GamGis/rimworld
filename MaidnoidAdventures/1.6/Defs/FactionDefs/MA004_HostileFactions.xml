@@ -22,7 +22,13 @@
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>선단장</leaderTitle>
-    <permanentEnemy>true</permanentEnemy>
+    <!-- permanentEnemy(true)는 플레이어뿐 아니라 "모든" 세력에 -100을 주므로 두 후계 세력이 서로도 적대가 된다
+         (Faction.GetInitialGoodwill 확인). 겉으로는 협력하는 잠정 동맹이어야 하므로, 상대 세력만 예외로 둔
+         permanentEnemyToEveryoneExcept 를 쓴다. 목록에 없는 플레이어에게는 여전히 -100 영구 적대이고
+         우호도 변경도 차단된다(Faction.TryAffectGoodwillWith). 엔딩 내분 이벤트에서 이 관계를 적대로 뒤집는다. -->
+    <permanentEnemyToEveryoneExcept>
+      <li>MaidnoidAdventures_NeoShenlong</li>
+    </permanentEnemyToEveryoneExcept>
     <techLevel>Spacer</techLevel>
     <allowedCultures><li>Kriminul</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/Salvagers</factionIconPath>
@@ -107,7 +113,10 @@
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>회주</leaderTitle>
-    <permanentEnemy>true</permanentEnemy>
+    <!-- 위 세력 주석 참고. 유니카 재건 선단만 예외로 두어 서로는 중립(잠정 동맹), 플레이어에게는 영구 적대. -->
+    <permanentEnemyToEveryoneExcept>
+      <li>MaidnoidAdventures_UnicaReclamation</li>
+    </permanentEnemyToEveryoneExcept>
     <techLevel>Spacer</techLevel>
     <allowedCultures><li>Kriminul</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/PirateOutpost</factionIconPath>
