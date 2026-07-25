@@ -262,6 +262,10 @@ namespace MaidnoidAdventures
     // 게임 시작 완료 시점만 전달하며, 저장 상태의 소유권은 월드 컴포넌트에 둔다.
     public sealed class MaidnoidCampaignGameComponent : GameComponent
     {
+        public MaidnoidCampaignGameComponent(Game game)
+        {
+        }
+
         public override void StartedNewGame()
         {
             MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();

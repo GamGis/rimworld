@@ -871,3 +871,5 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
     세이렌(보급/하역, 인양 선단 컨셉과 부합)·마린크루·포터라인·하베스터(능력 없음) 전부 cp와 실제 위력이 상응.
 - 제외 기준에 항목 추가: ④ combatPower가 실제 위력을 크게 밑도는 기체(광역 폭격 등)는 습격 포인트를 왜곡하므로 제외.
 - XML 파싱 정상, 배포 완료.
+
+[2026-07-25] Codex - Fixed MaidnoidCampaignGameComponent construction after RimWorld's Game.FillComponents reported MissingMethodException. Added the required public Game-argument constructor; no save-state migration is involved.
