@@ -935,3 +935,17 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   a colonist haul the dossier to a powered player comms console and transmit it to the orbital ST-00 link.
 - Completion records the save-safe VivianDossierTrialCompleted milestone and opens the contract for the first
   field-data mission. The path is event-driven and adds no global tick scan; General mode is unchanged.
+
+[2026-07-25] Claude — MA-004 적대 세력 전초기지 사이트 2종 (4A/4B/5장 전장 기반)
+- 설계 문서 §10 동시 작업 경계에 따라 Claude 소유 범위(SitePart/GenStep)만 진행. 캠페인 조정기 계약 타입은
+  아직 준비 전이므로 퀘스트 연결은 보류.
+- 신규 Defs/SitePartDefs/MA004_HostileOutposts.xml:
+  · MaidnoidAdventures_UnicaBreakingYard (해체장) — 회수 선체·기체를 뜯는 현장. 태그 MaidnoidAdventures_HostileOutpost + _UnicaOutpost.
+  · MaidnoidAdventures_ShenlongTransitDepot (중계항) — 노획 화물 중계 거점. 태그 _HostileOutpost + _ShenlongOutpost.
+  · 각각 GenStepDef 2개(GenStep_Outpost order 400 / GenStep_Power 401)를 linkWithSite 로 연결.
+- 바닐라 Outpost 를 ParentName 으로 상속하지 않고 명시 정의: 상속 시 ItemStashQuestThreat 등 바닐라 퀘스트 태그가
+  따라와 아무 세력에게나 "유니카 해체장"이 붙어 세력 서사가 깨질 수 있음. 전용 태그만 부여해 우리 퀘스트에서만 선택.
+- applyFactionColorToSiteTexture 로 세력색 적용(유니카 청록 / 셴롱 적색), 도착 레터·접근 문구도 세력별로 작성.
+  텍스처는 바닐라 Outpost 재사용(전용 아트는 후속).
+- 영어 DefInjected(label/description/approach/arrivedLetter) 동시 작성. XML 2종 파싱 정상, 배포 완료.
+- 미검증(인게임): 사이트 생성·공략, 세력색 표시. 남음: 4A/4B 퀘스트 연결(계약 타입 후), 구속된 카피 기체 구출 훅.

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004 두 적대 세력의 공략 대상 전초기지.
+       바닐라 Outpost 구조(SitePartWorker_Outpost + GenStep_Outpost + GenStep_Power)를 그대로 쓰되,
+       ParentName 상속은 쓰지 않는다. 바닐라 Outpost 의 태그(ItemStashQuestThreat 등)를 물려받으면
+       바닐라 퀘스트가 아무 세력에게나 "유니카 해체장"을 붙일 수 있어 세력 서사가 깨진다.
+       전용 태그(MaidnoidAdventures_HostileOutpost)만 달아 우리 퀘스트에서만 선택되게 한다.
+       세력 색이 사이트 텍스처에 적용되므로(applyFactionColorToSiteTexture) 유니카=청록, 셴롱=적색으로 구분된다.
+       4A(유니카의 잔해)·4B(셴롱의 도약로)·5장(두 유산의 파국)의 전장 기반. -->
+
+  <!-- ===== 유니카 재건 선단: 해체장 ===== -->
+  <SitePartDef>
+    <defName>MaidnoidAdventures_UnicaBreakingYard</defName>
+    <label>해체장</label>
+    <description>유니카 재건 선단이 회수한 선체와 기체를 뜯어내는 현장입니다. 절단기와 적치대 사이에 아직 값이 남은 부품과, 값이 다한 것으로 분류된 카피 기체가 함께 쌓여 있습니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>이 지역에 유니카 재건 선단의 해체장이 있습니다. 절단 작업이 멈추지 않은 채 경비가 배치되어 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>300</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_HostileOutpost</li>
+      <li>MaidnoidAdventures_UnicaOutpost</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_UnicaBreakingYard</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaBreakingYard</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_UnicaBreakingYardPower</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaBreakingYard</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <!-- ===== 신 셴롱 상회: 중계항 ===== -->
+  <SitePartDef>
+    <defName>MaidnoidAdventures_ShenlongTransitDepot</defName>
+    <label>중계항</label>
+    <description>신 셴롱 상회가 변방 항로에서 뜯어낸 물량을 모아 넘기는 중계 거점입니다. 하역대에는 출처를 지운 화물이 쌓여 있고, 장부를 지키는 무장 인원이 상주합니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>이 지역에 신 셴롱 상회의 중계항이 있습니다. 화물과 장부를 지키는 무장 인원이 배치되어 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>300</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_HostileOutpost</li>
+      <li>MaidnoidAdventures_ShenlongOutpost</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShenlongTransitDepot</defName>
+    <linkWithSite>MaidnoidAdventures_ShenlongTransitDepot</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShenlongTransitDepotPower</defName>
+    <linkWithSite>MaidnoidAdventures_ShenlongTransitDepot</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+</Defs>
