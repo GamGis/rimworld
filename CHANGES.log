@@ -889,3 +889,19 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   "흰두의 두목" 같은 표기가 나온다(Faction.LeaderTitle). 개인 이름은 allowedCultures(Kriminul)의
   CultureDef.pawnNameMaker 에서 온다. 둘 다 커스텀 CultureDef(pawnNameMaker/leaderTitleMaker RulePack)로
   교체 가능 — 작명 방향 확정 후 진행 예정.
+
+[2026-07-25] Claude — MA-004 전용 문화 신설: 인물 이름·지도자 칭호 세력별 분리 (사용자 선택 C안)
+- 문제: allowedCultures=Kriminul(해적) 때문에 서양식 이름("조슈아 마조트")이 나오고, 이념 활성 시
+  Ideo.leaderTitleMale 이 def.leaderTitle 을 덮어 "흰두의 두목" 같은 칭호가 표기됨(Faction.LeaderTitle 확인).
+- 신규 Defs/CultureDefs/MA004_Cultures.xml: MaidnoidAdventures_CultureUnica / _CultureShenlong.
+  pawnNameMaker·leaderTitleMaker 만 우리 것으로 교체하고, 이념 이름·신격·축제 생성기는 바닐라 Kriminul 것을
+  재사용해 이념 생성이 깨지지 않게 함. ConfigErrors 요구사항 충족(styleItemTags: Urban/NoBeard·Punk, allowedPlaceTags: OriginSpacer).
+- 신규 Defs/RulePackDefs/MA004_CultureNamers.xml (계약: r_name 루트 + NameTriple.FromString 파싱, r_leaderTitle 루트):
+  · 유니카(사무적 기업 잔당): 성 8종(마조트·사이토·쿠로다 등) + 이름 8종, 별칭은 장부·재고·감정사·청산 등 사무 용어.
+    칭호 = 수석 회수관/인양 상무/자산 관리인/청산 담당/제3선단장.
+  · 셴롱(무장 상단): 성 8종(샤오·첸·웨이 등) + 이름 8종, 별칭은 이빨·갈고리·외눈·붉은손·셈꾼(거친 별칭 비중 50%).
+    칭호 = 회주/대방/객주/큰손/항로 대주.
+  · 성을 앞에 두어 기업·상단 호칭 느낌을 살림. 지도자 칭호는 GlobalStructure 를 include 하지 않고 p=100 으로
+    직접 정의해 이념 접두어("흰두의")가 섞이지 않게 차단.
+- 영어 DefInjected 2종 작성(로마자 이름 + 영어 직함). KR/EN rulesStrings 인덱스 대칭 스크립트 검증(23/6/23/6 일치).
+- XML 5종 파싱 정상, 배포 완료. 인게임 재확인: 새 지구에서 지도자·습격 인간 폰 이름과 칭호 표기.

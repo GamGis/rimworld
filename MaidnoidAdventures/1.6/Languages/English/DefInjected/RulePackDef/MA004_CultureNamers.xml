@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MA-004 culture namers. Indices must match the Korean rulesStrings order exactly. -->
+
+  <!-- Unica: fallen-corporation remnants, clerical titles -->
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.0>r_name(p=3)->[uniSur] [uniGiv]</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.1>r_name(p=1)->[uniSur] '[uniNick]' [uniGiv]</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.2>uniSur->Mazot</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.3>uniSur->Saito</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.4>uniSur->Berk</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.5>uniSur->Kuroda</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.6>uniSur->Domingo</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.7>uniSur->Amano</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.8>uniSur->Scherr</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.9>uniSur->Okabe</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.10>uniGiv->Rei</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.11>uniGiv->Eugene</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.12>uniGiv->Harin</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.12>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.13>uniGiv->Theo</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.13>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.14>uniGiv->Mina</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.14>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.15>uniGiv->Sora</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.15>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.16>uniGiv->Noa</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.16>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.17>uniGiv->Yuri</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.17>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.18>uniNick->Ledger</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.18>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.19>uniNick->Stock</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.19>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.20>uniNick->Appraiser</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.20>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.21>uniNick->Writeoff</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.21>
+  <MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.22>uniNick->Third</MaidnoidAdventures_NamerPersonUnica.rulePack.rulesStrings.22>
+
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.0>r_leaderTitle(p=100)->[uniTitle]</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.1>uniTitle->chief salvage officer</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.2>uniTitle->director of recovery</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.3>uniTitle->asset manager</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.4>uniTitle->liquidation officer</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.5>uniTitle->third fleet master</MaidnoidAdventures_LeaderTitleUnica.rulePack.rulesStrings.5>
+
+  <!-- Neo-Shenlong: armed trading houses, merchant titles plus rough monikers -->
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.0>r_name(p=2)->[shenSur] [shenGiv]</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.1>r_name(p=2)->[shenSur] '[shenNick]' [shenGiv]</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.2>shenSur->Xiao</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.3>shenSur->Chen</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.4>shenSur->Wei</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.5>shenSur->Fan</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.6>shenSur->Long</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.7>shenSur->Hu</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.8>shenSur->Tang</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.9>shenSur->Yan</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.10>shenGiv->Ming</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.11>shenGiv->Hao</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.12>shenGiv->Jun</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.12>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.13>shenGiv->Ling</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.13>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.14>shenGiv->Fei</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.14>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.15>shenGiv->Yao</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.15>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.16>shenGiv->Rui</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.16>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.17>shenGiv->Gang</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.17>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.18>shenNick->Fang</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.18>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.19>shenNick->Hook</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.19>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.20>shenNick->One-Eye</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.20>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.21>shenNick->Redhand</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.21>
+  <MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.22>shenNick->Tally</MaidnoidAdventures_NamerPersonShenlong.rulePack.rulesStrings.22>
+
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.0>r_leaderTitle(p=100)->[shenTitle]</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.1>shenTitle->company head</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.2>shenTitle->grand broker</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.3>shenTitle->factor</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.4>shenTitle->big hand</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.5>shenTitle->route magnate</MaidnoidAdventures_LeaderTitleShenlong.rulePack.rulesStrings.5>
+</LanguageData>

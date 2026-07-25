@@ -30,7 +30,8 @@
       <li>MaidnoidAdventures_NeoShenlong</li>
     </permanentEnemyToEveryoneExcept>
     <techLevel>Spacer</techLevel>
-    <allowedCultures><li>Kriminul</li></allowedCultures>
+    <!-- 전용 문화: 인물 이름(성 우선)과 지도자 칭호를 세력 컨셉에 맞춘다. -->
+    <allowedCultures><li>MaidnoidAdventures_CultureUnica</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/Salvagers</factionIconPath>
     <!-- settlementTexturePath 는 기본값이 null 이라 반드시 명시해야 한다. 없으면 월드 렌더에서
          Settlement.Material 이 매 프레임 ArgumentNullException 을 던져 정상 진행이 불가능하다. -->
@@ -118,7 +119,8 @@
       <li>MaidnoidAdventures_UnicaReclamation</li>
     </permanentEnemyToEveryoneExcept>
     <techLevel>Spacer</techLevel>
-    <allowedCultures><li>Kriminul</li></allowedCultures>
+    <!-- 전용 문화: 상단 직함 + 거친 별칭. -->
+    <allowedCultures><li>MaidnoidAdventures_CultureShenlong</li></allowedCultures>
     <factionIconPath>World/WorldObjects/Expanding/PirateOutpost</factionIconPath>
     <!-- settlementTexturePath 미지정 시 월드 렌더 크래시(위 세력 주석 참고). -->
     <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>

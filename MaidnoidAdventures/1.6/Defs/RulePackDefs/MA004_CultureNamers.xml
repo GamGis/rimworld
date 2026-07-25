@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004 두 세력의 인물 이름·지도자 칭호 생성기.
+       기본 Kriminul(해적) 문화가 서양식 이름("조슈아 마조트")과 이념 기반 칭호("흰두의 두목")를 뽑아
+       세력 컨셉과 어긋나던 문제를 해결한다.
+         · 인물 이름: CultureDef.pawnNameMaker 가 r_name 을 루트로 쓰고 결과를 NameTriple.FromString 이 파싱한다
+           (형식: "성 이름" 또는 "성 '별칭' 이름"). 성을 앞에 두어 기업·상단 호칭 느낌을 살린다.
+         · 지도자 칭호: IdeoFoundation 이 culture.leaderTitleMaker 를 include 하고 r_leaderTitle 을 루트로 생성한다.
+           바닐라 LeaderTitleMaker_GlobalStructure 를 include 하지 않고 직접 정의해 이념 접두어가 섞이지 않게 한다. -->
+
+  <!-- ===== 유니카 재건 선단: 몰락 기업 잔당, 사무적 직함 ===== -->
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerPersonUnica</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=3)->[uniSur] [uniGiv]</li>
+        <li>r_name(p=1)->[uniSur] '[uniNick]' [uniGiv]</li>
+
+        <li>uniSur->마조트</li>
+        <li>uniSur->사이토</li>
+        <li>uniSur->베르크</li>
+        <li>uniSur->쿠로다</li>
+        <li>uniSur->도밍고</li>
+        <li>uniSur->아마노</li>
+        <li>uniSur->셰르</li>
+        <li>uniSur->오카베</li>
+
+        <li>uniGiv->레이</li>
+        <li>uniGiv->유진</li>
+        <li>uniGiv->하린</li>
+        <li>uniGiv->테오</li>
+        <li>uniGiv->미나</li>
+        <li>uniGiv->소라</li>
+        <li>uniGiv->노아</li>
+        <li>uniGiv->유리</li>
+
+        <li>uniNick->장부</li>
+        <li>uniNick->재고</li>
+        <li>uniNick->감정사</li>
+        <li>uniNick->청산</li>
+        <li>uniNick->세 번째</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>MaidnoidAdventures_LeaderTitleUnica</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_leaderTitle(p=100)->[uniTitle]</li>
+
+        <li>uniTitle->수석 회수관</li>
+        <li>uniTitle->인양 상무</li>
+        <li>uniTitle->자산 관리인</li>
+        <li>uniTitle->청산 담당</li>
+        <li>uniTitle->제3선단장</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ===== 신 셴롱 상회: 무장 상단, 상단 직함 + 거친 별칭 ===== -->
+  <RulePackDef>
+    <defName>MaidnoidAdventures_NamerPersonShenlong</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name(p=2)->[shenSur] [shenGiv]</li>
+        <li>r_name(p=2)->[shenSur] '[shenNick]' [shenGiv]</li>
+
+        <li>shenSur->샤오</li>
+        <li>shenSur->첸</li>
+        <li>shenSur->웨이</li>
+        <li>shenSur->판</li>
+        <li>shenSur->롱</li>
+        <li>shenSur->후</li>
+        <li>shenSur->탕</li>
+        <li>shenSur->옌</li>
+
+        <li>shenGiv->밍</li>
+        <li>shenGiv->하오</li>
+        <li>shenGiv->준</li>
+        <li>shenGiv->링</li>
+        <li>shenGiv->페이</li>
+        <li>shenGiv->야오</li>
+        <li>shenGiv->루이</li>
+        <li>shenGiv->강</li>
+
+        <li>shenNick->이빨</li>
+        <li>shenNick->갈고리</li>
+        <li>shenNick->외눈</li>
+        <li>shenNick->붉은손</li>
+        <li>shenNick->셈꾼</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>MaidnoidAdventures_LeaderTitleShenlong</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_leaderTitle(p=100)->[shenTitle]</li>
+
+        <li>shenTitle->회주</li>
+        <li>shenTitle->대방</li>
+        <li>shenTitle->객주</li>
+        <li>shenTitle->큰손</li>
+        <li>shenTitle->항로 대주</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>
