@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Verse;
 
@@ -13,6 +14,8 @@ namespace MaidnoidAdventures
 
         private BriefingPage selectedPage = BriefingPage.Overview;
         private Vector2 scrollPosition;
+        private readonly Action onAcknowledged;
+        private bool acknowledgmentSent;
 
         private enum BriefingPage
         {
@@ -23,14 +26,29 @@ namespace MaidnoidAdventures
 
         public override Vector2 InitialSize => new Vector2(720f, 620f);
 
-        public Dialog_MaidnoidScenarioBriefing()
+        public Dialog_MaidnoidScenarioBriefing(Action onAcknowledged)
         {
+            this.onAcknowledged = onAcknowledged;
             forcePause = true;
             absorbInputAroundWindow = true;
+            onlyOneOfTypeAllowed = true;
             closeOnAccept = false;
             closeOnCancel = true;
             closeOnClickedOutside = false;
             doCloseX = true;
+        }
+
+        public override void PostClose()
+        {
+            base.PostClose();
+
+            if (acknowledgmentSent)
+            {
+                return;
+            }
+
+            acknowledgmentSent = true;
+            onAcknowledged?.Invoke();
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -238,6 +256,20 @@ namespace MaidnoidAdventures
                     return "MaidnoidAdventures_Briefing_OverviewBody"
                         .Translate();
             }
+        }
+    }
+
+    // 게임 시작 완료 시점만 전달하며, 저장 상태의 소유권은 월드 컴포넌트에 둔다.
+    public sealed class MaidnoidCampaignGameComponent : GameComponent
+    {
+        public override void StartedNewGame()
+        {
+            MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
+        }
+
+        public override void LoadedGame()
+        {
+            MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
         }
     }
 }

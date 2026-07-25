@@ -14,11 +14,55 @@ namespace MaidnoidAdventures
         {
             SteelVivianArrivalAdapter.TryInstall(harmony);
             StormmarinaArrivalAdapter.TryInstall(harmony);
+            SortieLionArrivalAdapter.TryInstall(harmony);
+            AzurtrailArrivalAdapter.TryInstall(harmony);
         }
 
         public static bool AllowOriginalArrival()
         {
             return !(MaidnoidCampaignUtility.Progress?.IsScenario ?? false);
+        }
+
+        public static void TryPatchGate(
+            Harmony harmony,
+            string componentTypeName,
+            string methodName,
+            Type patchType,
+            string prefixName,
+            string displayName)
+        {
+            Type componentType = AccessTools.TypeByName(componentTypeName);
+            if (componentType == null)
+            {
+                return;
+            }
+
+            MethodInfo target = AccessTools.Method(componentType, methodName);
+            if (target == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] "
+                    + displayName
+                    + " arrival entry point "
+                    + methodName
+                    + " was not found; that scenario route is inactive.");
+                return;
+            }
+
+            try
+            {
+                harmony.Patch(
+                    target,
+                    prefix: new HarmonyMethod(patchType, prefixName));
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] "
+                    + displayName
+                    + " scenario arrival hold could not be installed: "
+                    + exception.Message);
+            }
         }
     }
 
@@ -121,6 +165,59 @@ namespace MaidnoidAdventures
         // 원본은 새 게임 초기 스캔과 메크링크 설치 이벤트 양쪽에서 이 메서드로
         // 합류 선택창을 연다. 공통 출구 하나만 막아 원본 상태를 훼손하지 않는다.
         public static bool ShowChoicePrefix()
+        {
+            return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+    }
+
+    internal static class SortieLionArrivalAdapter
+    {
+        private const string ArrivalComponentTypeName =
+            "Sortie.WorldComp_SortieOnce";
+        private const string GrantMethodName =
+            "GrantOrConsumeBySetting";
+
+        public static void TryInstall(Harmony harmony)
+        {
+            MaidnoidScenarioArrivalAdapters.TryPatchGate(
+                harmony,
+                ArrivalComponentTypeName,
+                GrantMethodName,
+                typeof(SortieLionArrivalAdapter),
+                nameof(GrantPrefix),
+                "SortieLion");
+        }
+
+        public static bool GrantPrefix()
+        {
+            return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+    }
+
+    internal static class AzurtrailArrivalAdapter
+    {
+        private const string ArrivalComponentTypeName =
+            "Azur.WorldComp_AzurOnce";
+
+        public static void TryInstall(Harmony harmony)
+        {
+            MaidnoidScenarioArrivalAdapters.TryPatchGate(
+                harmony,
+                ArrivalComponentTypeName,
+                "InitialScanAndMaybeGrant",
+                typeof(AzurtrailArrivalAdapter),
+                nameof(ArrivalPrefix),
+                "Azurtrail");
+            MaidnoidScenarioArrivalAdapters.TryPatchGate(
+                harmony,
+                ArrivalComponentTypeName,
+                "OnMechlinkInstalled",
+                typeof(AzurtrailArrivalAdapter),
+                nameof(ArrivalPrefix),
+                "Azurtrail");
+        }
+
+        public static bool ArrivalPrefix()
         {
             return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
         }

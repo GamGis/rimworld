@@ -364,7 +364,8 @@ namespace MaidnoidAdventures
     public sealed partial class MaidnoidCampaignWorldComponent : WorldComponent
     {
         private MaidnoidCampaignMode mode = MaidnoidCampaignMode.Unset;
-        private bool scenarioBriefingShown;
+        private bool scenarioBriefingAcknowledged;
+        private bool scenarioBriefingQueued;
 
         public MaidnoidCampaignMode Mode => mode;
 
@@ -386,8 +387,8 @@ namespace MaidnoidAdventures
                 "maidnoidCampaignMode",
                 MaidnoidCampaignMode.Unset);
             Scribe_Values.Look(
-                ref scenarioBriefingShown,
-                "maidnoidScenarioBriefingShown",
+                ref scenarioBriefingAcknowledged,
+                "maidnoidScenarioBriefingAcknowledged",
                 false);
             ExposeMilestones();
         }
@@ -401,7 +402,6 @@ namespace MaidnoidAdventures
                 if (mode == MaidnoidCampaignMode.Scenario)
                 {
                     ScheduleScenarioQuestReconciliation();
-                    ScheduleScenarioBriefing();
                 }
 
                 return;
@@ -439,7 +439,6 @@ namespace MaidnoidAdventures
 
             mode = MaidnoidCampaignMode.Scenario;
             ScheduleScenarioQuestReconciliation();
-            ScheduleScenarioBriefing();
         }
 
         private static void ScheduleScenarioQuestReconciliation()
@@ -452,25 +451,40 @@ namespace MaidnoidAdventures
             });
         }
 
-        private void ScheduleScenarioBriefing()
+        internal void TryShowScenarioBriefing()
         {
-            if (scenarioBriefingShown)
+            if (scenarioBriefingAcknowledged
+                || scenarioBriefingQueued
+                || !IsScenario)
             {
                 return;
             }
 
+            scenarioBriefingQueued = true;
             LongEventHandler.ExecuteWhenFinished(delegate
             {
-                if (scenarioBriefingShown
+                scenarioBriefingQueued = false;
+
+                if (scenarioBriefingAcknowledged
                     || !IsScenario
+                    || !ReferenceEquals(
+                        MaidnoidCampaignUtility.Progress,
+                        this)
                     || Find.WindowStack == null)
                 {
                     return;
                 }
 
-                scenarioBriefingShown = true;
-                Find.WindowStack.Add(new Dialog_MaidnoidScenarioBriefing());
+                Find.WindowStack.Add(
+                    new Dialog_MaidnoidScenarioBriefing(
+                        AcknowledgeScenarioBriefing));
             });
+        }
+
+        private void AcknowledgeScenarioBriefing()
+        {
+            scenarioBriefingAcknowledged = true;
+            scenarioBriefingQueued = false;
         }
 
         private static void WarnScenarioFallback(string missingDisplayNames)
