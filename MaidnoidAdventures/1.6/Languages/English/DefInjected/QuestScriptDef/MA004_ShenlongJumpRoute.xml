@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Chapter 4B. Node path: root.nodes.8 is the AllEnemiesDefeated signal, .node.nodes.0 its letter. -->
+  <MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>questName->Chapter 4B: Shenlong's Jump Route</MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>questDescription->Wreckage alone brings nothing back. You also need the coordinates of that thousand-year-old battlefield and the procedure for reaching a sealed core.\n\nAzurtrail worked back through the route ledgers and found where that material went: a Neo-Shenlong Trading Company transit depot. It is filed as cargo with its origin scrubbed off, bundled together with Shenlong Heavy Industries' jump-technology documents, and it is due to be passed on.\n\n[allSitePartsDescriptions].\n\nTake the transit depot and recover the ledgers and access procedures. Once the next load ships out, the material scatters.</MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>
+
+  <MaidnoidAdventures_ShenlongJumpRoute.root.nodes.8.node.nodes.0.label>Shenlong intel recovered</MaidnoidAdventures_ShenlongJumpRoute.root.nodes.8.node.nodes.0.label>
+  <MaidnoidAdventures_ShenlongJumpRoute.root.nodes.8.node.nodes.0.text>The transit depot has been cleared. The ledgers on the unloading racks yielded the coordinates of the old battlefield and the procedure for opening the sealed core.\n\nTucked behind the ledgers was also a copy of the Unica Reclamation Fleet's appraisal list. The two "cooperating partners" had each been quietly duplicating the other's records.\n\nSteelVivian reports that the wreckage and the procedures are now both in hand. What remains is the base the two of them share.</MaidnoidAdventures_ShenlongJumpRoute.root.nodes.8.node.nodes.0.text>
+</LanguageData>

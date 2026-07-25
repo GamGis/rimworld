@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 4B장: 셴롱의 도약로.
+       신 셴롱 상회의 중계항을 공략해 접근 절차와 항로 좌표를 회수한다.
+       4A(유니카의 잔해)와 병렬이며 순서는 상관없다. 둘 다 성공해야 5장이 열린다.
+       마일스톤 ShenlongIntelRecovered. -->
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_ShenlongJumpRoute</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->4B장: 셴롱의 도약로</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->잔해만으로는 아무것도 되살릴 수 없습니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차가 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions].\n\n중계항을 공략해 장부와 접근 절차를 회수하십시오. 다음 하역이 끝나면 자료는 흩어집니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~14</value>
+        </li>
+
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li>
+              <tag>MaidnoidAdventures_ShenlongOutpost</tag>
+            </li>
+          </sitePartsTags>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>셴롱 측 자료 회수</label>
+                <text>중계항이 정리되었습니다. 하역대의 장부에서 천 년 전 격전지의 좌표와, 봉인된 코어의 접근 절차가 회수되었습니다.\n\n장부 뒤편에는 유니카 재건 선단에서 넘어온 감정 목록의 사본도 끼워져 있었습니다. 협력 관계라던 두 세력이 서로의 자료를 몰래 베껴 두고 있었던 것입니다.\n\n스틸비비안은 이제 잔해와 절차가 모두 모였다고 통보했습니다. 남은 것은 두 세력이 함께 쓰는 거점입니다.</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>ShenlongIntelRecovered</milestone>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurCorpsUnlocked</requiredMilestone>
+        <blockedByMilestone>ShenlongIntelRecovered</blockedByMilestone>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

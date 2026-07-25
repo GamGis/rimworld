@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 4A장: 유니카의 잔해.
+       유니카 재건 선단의 해체장을 공략해 셰퍼디 잔해와 인격 데이터 일부를 회수한다.
+       4B(셴롱의 도약로)와 병렬이며, 둘 다 성공해야 5장이 열린다(마일스톤 UnicaIntelRecovered / ShenlongIntelRecovered).
+       사이트는 MA-004 전용 SitePartDef(해체장)와 세력을 강제해 다른 세력·다른 퀘스트와 섞이지 않게 한다. -->
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_UnicaWreckage</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->4A장: 유니카의 잔해</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions].\n\n해체장을 공략해 잔해를 회수하십시오. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~14</value>
+        </li>
+
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li>
+              <tag>MaidnoidAdventures_UnicaOutpost</tag>
+            </li>
+          </sitePartsTags>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <!-- 공략 완료 = site.AllEnemiesDefeated (바닐라 BanditCamp 와 동일).
+             MapRemoved 는 맵을 떠날 때라 늦고, 캐러밴이 남아 있으면 신호가 오지 않는다. -->
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>유니카 측 자료 회수</label>
+                <text>해체장이 정리되었습니다. 적치대 사이에서 감정 대기표가 붙은 코어 조각과, 천 년 전 배치 기록이 남은 잔해가 회수되었습니다.\n\n스틸비비안은 조각의 손상이 심하지만 인격 데이터의 흔적이 확실히 남아 있다고 확인했습니다. 다만 이것만으로는 무엇도 복구할 수 없습니다. 접근 절차와 항로 좌표는 다른 쪽이 쥐고 있습니다.</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>UnicaIntelRecovered</milestone>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurCorpsUnlocked</requiredMilestone>
+        <blockedByMilestone>UnicaIntelRecovered</blockedByMilestone>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

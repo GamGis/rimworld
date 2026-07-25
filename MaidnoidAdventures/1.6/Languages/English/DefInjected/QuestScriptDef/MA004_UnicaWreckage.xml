@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Chapter 4A. Node path: root.nodes.8 is the AllEnemiesDefeated signal, .node.nodes.0 its letter. -->
+  <MaidnoidAdventures_UnicaWreckage.questNameRules.rulesStrings.0>questName->Chapter 4A: Unica's Wreckage</MaidnoidAdventures_UnicaWreckage.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_UnicaWreckage.questDescriptionRules.rulesStrings.0>questDescription->The route records Azurtrail traced break off at a single point: a breaking yard belonging to the Unica Reclamation Fleet.\n\nCross-checking their appraisal lists, SteelVivian found the wreckage of the 002 Shepherdi Company - destroyed a thousand years ago - listed there as an "unclassified asset". Among it are core fragments that may still hold personality data.\n\n[allSitePartsDescriptions].\n\nTake the breaking yard and recover the wreckage. Once the cutting is finished, all that will be left is scrap.</MaidnoidAdventures_UnicaWreckage.questDescriptionRules.rulesStrings.0>
+
+  <MaidnoidAdventures_UnicaWreckage.root.nodes.8.node.nodes.0.label>Unica intel recovered</MaidnoidAdventures_UnicaWreckage.root.nodes.8.node.nodes.0.label>
+  <MaidnoidAdventures_UnicaWreckage.root.nodes.8.node.nodes.0.text>The breaking yard has been cleared. Pulled from between the stockpiles: core fragments still carrying appraisal tags, and wreckage that retains deployment records from a thousand years ago.\n\nSteelVivian confirms the fragments are badly damaged but that traces of personality data are unmistakably present. On their own, though, they restore nothing. The access procedures and route coordinates are held by the other party.</MaidnoidAdventures_UnicaWreckage.root.nodes.8.node.nodes.0.text>
+</LanguageData>
