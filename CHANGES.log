@@ -926,3 +926,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Aurora now requires its own explicit, save-safe AuroraProductionUnlocked milestone, reserved for a later mission
   aligned with its Ultra Mechtech research tier. Existing Scenario saves adopt the narrower gate immediately;
   General mode and the original research/material requirements remain unchanged.
+
+[2026-07-25] Codex - Added the Scenario research-collaboration onboarding quest, "A Verifiable Record."
+- After local production authorization, the quest asks the player to finish Standard mechtech, build the existing
+  research dossier desk, and have a non-mechanoid colonist write one dossier.
+- Submitting the dossier through the existing SteelVivian delivery job completes the quest and keeps its normal
+  per-Vivian research progress. Saves that chose a Chapter 0 reward without a local SteelVivian can instead have
+  a colonist haul the dossier to a powered player comms console and transmit it to the orbital ST-00 link.
+- Completion records the save-safe VivianDossierTrialCompleted milestone and opens the contract for the first
+  field-data mission. The path is event-driven and adds no global tick scan; General mode is unchanged.

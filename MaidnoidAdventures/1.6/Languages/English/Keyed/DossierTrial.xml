@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_DossierTrial_NeedResearch>Collaboration status: Standard mechtech research is required.</MaidnoidAdventures_DossierTrial_NeedResearch>
+  <MaidnoidAdventures_DossierTrial_NeedDesk>Collaboration status: construct a research dossier desk.</MaidnoidAdventures_DossierTrial_NeedDesk>
+  <MaidnoidAdventures_DossierTrial_NeedDossier>Collaboration status: a colonist must write one research dossier.</MaidnoidAdventures_DossierTrial_NeedDossier>
+  <MaidnoidAdventures_DossierTrial_Ready>Collaboration status: dossier ready. Deliver it to SteelVivian or transmit it through a comms console.</MaidnoidAdventures_DossierTrial_Ready>
+  <MaidnoidAdventures_DossierTrial_Complete>Collaboration status: first research dossier reviewed.</MaidnoidAdventures_DossierTrial_Complete>
+  <MaidnoidAdventures_DossierTrial_Transmit>Transmit research dossier over the ST-00 link</MaidnoidAdventures_DossierTrial_Transmit>
+  <MaidnoidAdventures_DossierTrial_NoPower>the comms console has no power</MaidnoidAdventures_DossierTrial_NoPower>
+  <MaidnoidAdventures_DossierTrial_Transmitted>{0} transmitted a research dossier over the ST-00 link.</MaidnoidAdventures_DossierTrial_Transmitted>
+  <MaidnoidAdventures_DossierTrial_DebugIssued>Research collaboration trial quest scheduling requested.</MaidnoidAdventures_DossierTrial_DebugIssued>
+  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>The research collaboration trial could not be issued. Check Scenario mode and local production authorization.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
+  <MaidnoidAdventures_DossierTrial_DebugCompleted>Research collaboration trial completed instantly.</MaidnoidAdventures_DossierTrial_DebugCompleted>
+  <MaidnoidAdventures_DossierTrial_DebugNoQuest>No research collaboration trial is currently active.</MaidnoidAdventures_DossierTrial_DebugNoQuest>
+</LanguageData>

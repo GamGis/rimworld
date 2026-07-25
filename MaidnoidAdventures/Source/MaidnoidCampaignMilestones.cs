@@ -36,7 +36,9 @@ namespace MaidnoidAdventures
         SortieProductionUnlocked = 350,
         MarinaProductionUnlocked = 360,
         AzurProductionUnlocked = 370,
-        AuroraProductionUnlocked = 380
+        AuroraProductionUnlocked = 380,
+
+        VivianDossierTrialCompleted = 390
     }
 
     internal static class MaidnoidCampaignUtility

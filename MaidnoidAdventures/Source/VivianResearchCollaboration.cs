@@ -126,6 +126,7 @@ namespace MaidnoidAdventures
 
             submittedDossiers++;
             EnsureCollaborationHediff();
+            MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
             if (submittedDossiers >= ProtocolUnlockDossiers)
             {
                 MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;

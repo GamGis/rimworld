@@ -7,4 +7,12 @@
     <casualInterruptible>false</casualInterruptible>
     <playerInterruptible>true</playerInterruptible>
   </JobDef>
+
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_TransmitVivianResearchDossier</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_TransmitVivianResearchDossier</driverClass>
+    <reportString>연구 협력 기록을 궤도로 전송하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
 </Defs>

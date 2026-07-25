@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_DossierTrial_NeedResearch>협력 상태: 표준 기계공학 연구가 필요합니다.</MaidnoidAdventures_DossierTrial_NeedResearch>
+  <MaidnoidAdventures_DossierTrial_NeedDesk>협력 상태: 연구 기록 작성대를 건설해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDesk>
+  <MaidnoidAdventures_DossierTrial_NeedDossier>협력 상태: 정착민이 연구 협력 기록 한 권을 작성해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDossier>
+  <MaidnoidAdventures_DossierTrial_Ready>협력 상태: 기록 준비 완료. 스틸비비안에게 전달하거나 통신기로 전송하십시오.</MaidnoidAdventures_DossierTrial_Ready>
+  <MaidnoidAdventures_DossierTrial_Complete>협력 상태: 첫 연구 기록 검토 완료.</MaidnoidAdventures_DossierTrial_Complete>
+  <MaidnoidAdventures_DossierTrial_Transmit>연구 협력 기록을 ST-00 회선으로 전송</MaidnoidAdventures_DossierTrial_Transmit>
+  <MaidnoidAdventures_DossierTrial_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_DossierTrial_NoPower>
+  <MaidnoidAdventures_DossierTrial_Transmitted>{0}(이)가 연구 협력 기록을 ST-00 회선으로 전송했습니다.</MaidnoidAdventures_DossierTrial_Transmitted>
+  <MaidnoidAdventures_DossierTrial_DebugIssued>연구 협력 시험 임무 발행을 요청했습니다.</MaidnoidAdventures_DossierTrial_DebugIssued>
+  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>연구 협력 시험 임무를 발행할 수 없습니다. 시나리오 모드와 현지 생산 인증 완료 상태를 확인하십시오.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
+  <MaidnoidAdventures_DossierTrial_DebugCompleted>연구 협력 시험을 즉시 완료했습니다.</MaidnoidAdventures_DossierTrial_DebugCompleted>
+  <MaidnoidAdventures_DossierTrial_DebugNoQuest>진행 중인 연구 협력 시험 임무가 없습니다.</MaidnoidAdventures_DossierTrial_DebugNoQuest>
+</LanguageData>
