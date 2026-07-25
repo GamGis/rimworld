@@ -420,7 +420,7 @@ namespace MaidnoidAdventures
             FloatMenuContext context)
         {
             Pawn worker = context.FirstSelectedPawn;
-            if (!MaidnoidDossierTrialUtility.IsActive
+            if (!MaidnoidResearchSubmissionRouter.IsSubmissionQuestActive
                 || clickedThing?.def?.defName != "CommsConsole"
                 || clickedThing.Faction != Faction.OfPlayer
                 || worker?.Faction != Faction.OfPlayer
@@ -534,7 +534,8 @@ namespace MaidnoidAdventures
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(
-                () => !MaidnoidDossierTrialUtility.IsActive
+                () => !MaidnoidResearchSubmissionRouter
+                    .IsSubmissionQuestActive
                     || !MaidnoidDossierTrialUtility.IsPoweredComms(
                         CommsConsole));
 
@@ -563,7 +564,8 @@ namespace MaidnoidAdventures
                     MaidnoidDossierTrialUtility.FindTransmitDossier(
                         CommsConsole?.Map);
                 if (dossier == null
-                    || !MaidnoidDossierTrialUtility.IsActive
+                    || !MaidnoidResearchSubmissionRouter
+                        .IsSubmissionQuestActive
                     || !MaidnoidDossierTrialUtility.IsPoweredComms(
                         CommsConsole))
                 {
@@ -573,7 +575,7 @@ namespace MaidnoidAdventures
 
                 Thing consumed = dossier.SplitOff(1);
                 consumed.Destroy(DestroyMode.Vanish);
-                MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
+                MaidnoidResearchSubmissionRouter.NotifyDossierSubmitted();
                 FleckMaker.ThrowMetaIcon(
                     CommsConsole.Position,
                     CommsConsole.Map,

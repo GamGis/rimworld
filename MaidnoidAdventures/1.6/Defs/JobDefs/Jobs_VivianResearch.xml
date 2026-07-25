@@ -15,4 +15,12 @@
     <casualInterruptible>false</casualInterruptible>
     <playerInterruptible>true</playerInterruptible>
   </JobDef>
+
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RequestVivianFieldAnalysis</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RequestVivianFieldAnalysis</driverClass>
+    <reportString>ST-00 회선에 다음 현장 분석을 요청하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
 </Defs>

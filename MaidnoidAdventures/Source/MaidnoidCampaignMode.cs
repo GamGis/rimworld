@@ -392,6 +392,7 @@ namespace MaidnoidAdventures
                 false);
             ExposeMilestones();
             ExposeChapterZero();
+            ExposeVivianFieldAnalysis();
         }
 
         public override void FinalizeInit(bool fromLoad)

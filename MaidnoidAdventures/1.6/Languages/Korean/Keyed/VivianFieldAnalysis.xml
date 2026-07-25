@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FieldAnalysis_Request>ST-00에 다음 현장 분석 요청</MaidnoidAdventures_FieldAnalysis_Request>
+  <MaidnoidAdventures_FieldAnalysis_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_FieldAnalysis_NoPower>
+  <MaidnoidAdventures_FieldAnalysis_Preparing>현장 자료 정리 중: {0} 남음</MaidnoidAdventures_FieldAnalysis_Preparing>
+  <MaidnoidAdventures_FieldAnalysis_Requested>{0}(이)가 ST-00 회선에 다음 현장 분석을 요청했습니다.</MaidnoidAdventures_FieldAnalysis_Requested>
+  <MaidnoidAdventures_FieldAnalysis_Progress>전선 기록 재구성: 연구 협력 기록 {0}/{1}권 제출</MaidnoidAdventures_FieldAnalysis_Progress>
+  <MaidnoidAdventures_FieldAnalysis_Submitted>전선 기록 재구성 자료를 제출했습니다. ({0}/{1})</MaidnoidAdventures_FieldAnalysis_Submitted>
+  <MaidnoidAdventures_FieldAnalysis_Complete>전선 기록 재구성 완료. ST-01 지휘 서명을 확인했습니다.</MaidnoidAdventures_FieldAnalysis_Complete>
+  <MaidnoidAdventures_FieldAnalysis_DebugIssued>현장 분석 임무 발행을 요청했습니다.</MaidnoidAdventures_FieldAnalysis_DebugIssued>
+  <MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>현장 분석 임무를 발행할 수 없습니다. 시나리오 모드와 연구 협력 기준 통과 상태를 확인하십시오.</MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>
+  <MaidnoidAdventures_FieldAnalysis_DebugCompleted>현장 분석 임무를 즉시 완료했습니다.</MaidnoidAdventures_FieldAnalysis_DebugCompleted>
+  <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>진행 중인 현장 분석 임무가 없습니다.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
+</LanguageData>

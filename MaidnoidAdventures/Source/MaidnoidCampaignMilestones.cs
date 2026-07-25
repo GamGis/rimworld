@@ -38,7 +38,9 @@ namespace MaidnoidAdventures
         AzurProductionUnlocked = 370,
         AuroraProductionUnlocked = 380,
 
-        VivianDossierTrialCompleted = 390
+        VivianDossierTrialCompleted = 390,
+        VivianFieldAnalysisRequested = 400,
+        VivianFieldAnalysisCompleted = 410
     }
 
     internal static class MaidnoidCampaignUtility
@@ -71,6 +73,11 @@ namespace MaidnoidAdventures
             }
 
             completedMilestones.Add(milestone);
+            if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
+            {
+                BeginVivianFieldAnalysisPreparation();
+            }
+
             ScheduleScenarioQuestReconciliation();
             return true;
         }
