@@ -71,6 +71,14 @@ namespace MechLovers
             if (MechanophileUtil.IsMechanophile(target) && MechanophileUtil.IsHumanTarget(initiator))
             {
                 __result = new AcceptanceReport("MechLovers_NotAttractedToHumans".Translate(target.LabelShort));
+                return;
+            }
+
+            // 인격이 부여되지 않은 기체는 관계 대상이 아니다.
+            if (target != null && target.RaceProps != null && target.RaceProps.IsMechanoid
+                && !Comp_MechPersonality.AllowsRelationship(target))
+            {
+                __result = new AcceptanceReport("MechLovers_NoPersonalityYet".Translate(target.LabelShort));
             }
         }
     }
@@ -101,7 +109,20 @@ namespace MechLovers
                 (MechanophileUtil.IsMechanophile(recipient) && MechanophileUtil.IsHumanTarget(initiator)))
             {
                 __result = 0f;
+                return;
             }
+
+            // 인격이 부여되지 않은 기체에게는 AI 가 스스로 유혹을 걸지 않는다.
+            if (IsMechWithoutPersonality(initiator) || IsMechWithoutPersonality(recipient))
+            {
+                __result = 0f;
+            }
+        }
+
+        private static bool IsMechWithoutPersonality(Pawn pawn)
+        {
+            return pawn?.RaceProps != null && pawn.RaceProps.IsMechanoid
+                && !Comp_MechPersonality.AllowsRelationship(pawn);
         }
     }
 

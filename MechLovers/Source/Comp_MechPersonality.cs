@@ -23,11 +23,23 @@ namespace MechLovers
         public PersonalityDef Personality => personality;
         public bool HasPersonality => personality != null;
 
+        // 인격은 자동으로 붙지 않는다. 플레이어가 인격 주입기로 부여해야 생긴다.
+        // (적대 세력이 굴리는 양산형 기체에까지 성격이 붙어 어색하다는 피드백 반영)
+        // 주입기의 "무작위 부여" 경로는 SetPersonality(null) → RerollPersonality 가 담당한다.
         public void EnsureRolled()
         {
             if (personality != null) return;
             var all = DefDatabase<PersonalityDef>.AllDefsListForReading;
             if (all.Count > 0) personality = all.RandomElement();
+        }
+
+        // 관계(고백·연인·약혼) 대상이 될 수 있는지. 인격 시스템을 켠 저장에서는 인격이 부여된 기체만 해당한다.
+        // 시스템을 끈 저장에서는 인격 개념 자체가 없으므로 종전처럼 제한하지 않는다.
+        public static bool AllowsRelationship(Pawn mech)
+        {
+            if (!MechLoversMod.PersonalitiesOn) return true;
+            Comp_MechPersonality comp = mech?.TryGetComp<Comp_MechPersonality>();
+            return comp != null && comp.HasPersonality;
         }
 
         public void RerollPersonality()
@@ -60,7 +72,8 @@ namespace MechLovers
         {
             base.PostSpawnSetup(respawningAfterLoad);
             if (!(parent is Pawn p) || !p.RaceProps.IsMechanoid) return;
-            EnsureRolled();
+            // 여기서 EnsureRolled 를 부르지 않는다. 인격은 주입기로 부여될 때만 생긴다.
+            // 이미 인격이 저장돼 있던 기존 기체는 아래 두 호출로 그대로 복원된다.
             SyncPassive();
             PushRimTalk();
         }

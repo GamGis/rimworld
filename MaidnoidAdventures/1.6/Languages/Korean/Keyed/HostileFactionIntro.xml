@@ -6,5 +6,5 @@
 
   <!-- 통보 3~6일 뒤 도착하는 첫 회수반. {0} = 세력 이름. -->
   <MaidnoidAdventures_HostileFirstRaid_Label>첫 회수반</MaidnoidAdventures_HostileFirstRaid_Label>
-  <MaidnoidAdventures_HostileFirstRaid_Text>{0}이(가) 통보한 '회수'를 실제로 집행하러 왔습니다.\n\n선두에 선 인원은 무기를 들었지만, 뒤쪽에는 적치용 장비를 끌고 온 자들이 섞여 있습니다. 전투를 하러 온 것이 아니라 물건을 실어 가려고 온 편성입니다.\n\n이들에게 이곳의 기체는 싸울 상대가 아니라 목록에 적힌 품목입니다.</MaidnoidAdventures_HostileFirstRaid_Text>
+  <MaidnoidAdventures_HostileFirstRaid_Text>{0}(이)가 통보한 '회수'를 실제로 집행하러 왔습니다.\n\n선두에 선 인원은 무기를 들었지만, 뒤쪽에는 적치용 장비를 끌고 온 자들이 섞여 있습니다. 전투를 하러 온 것이 아니라 물건을 실어 가려고 온 편성입니다.\n\n이들에게 이곳의 기체는 싸울 상대가 아니라 목록에 적힌 품목입니다.</MaidnoidAdventures_HostileFirstRaid_Text>
 </LanguageData>

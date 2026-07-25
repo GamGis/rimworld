@@ -50,6 +50,16 @@ namespace MechLovers
                 yield break;
             }
 
+            // 인격이 부여되지 않은 기체는 관계를 시작할 수 없다. 옵션을 숨기지 않고 사유를 보여줘서
+            // 인격 주입기가 필요하다는 것을 알 수 있게 한다.
+            if (!Comp_MechPersonality.AllowsRelationship(clickedPawn))
+            {
+                yield return new FloatMenuOption(
+                    "MechLovers_Menu_ProposeNoPersonality".Translate(clickedPawn.LabelShort),
+                    null, MenuOptionPriority.Low, null, clickedPawn);
+                yield break;
+            }
+
             var comp = Current.Game?.GetComponent<MechLovers_GameComponent>();
             if (comp != null && comp.IsOnCooldown(worker, clickedPawn, out int remain))
             {
