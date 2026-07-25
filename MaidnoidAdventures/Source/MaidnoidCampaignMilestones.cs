@@ -26,7 +26,10 @@ namespace MaidnoidAdventures
         SortieBusterUnlocked = 120,
 
         AzurDivisionComplete = 210,
-        DaggerRavenUnlocked = 220
+        DaggerRavenUnlocked = 220,
+
+        GraceRidgeUnlocked = 310,
+        CinderChariotUnlocked = 320
     }
 
     internal static class MaidnoidCampaignUtility
