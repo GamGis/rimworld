@@ -159,10 +159,13 @@
           <PirateBoss>4</PirateBoss>
           <!-- 카피 메이드노이드 — 셴롱 계열: 항로를 덮치는 비행체와 노획 전투 기체 위주.
                유니카(해양·노동)와 로스터가 겹치지 않게 분리했다. U(커스텀) 사양·넘버링·서사 기체는 제외. -->
+          <!-- 레이드레이븐은 제외한다: HE/소이/EMP 폭격 3종을 가진 광역 폭격기인데 원작 combatPower가 96뿐이라
+               습격 포인트가 심하게 과소평가된다(여러 대가 동시에 뜰 수 있음). 원작 def의 수치를 우리가 고치면
+               다른 모드 밸런스를 건드리므로, 적 로스터에서 빼는 쪽을 택했다.
+               슈라이크(채굴)·허니윙(비행)은 비전투 능력이라 잡졸로 적정, 페닉시아는 cp 270의 정상 전투 비행체. -->
           <Mech_Shurike MayRequire="silversol.Azur">5</Mech_Shurike>
           <Mech_Honeywing MayRequire="silversol.Azur">4</Mech_Honeywing>
-          <Mech_Raidraven MayRequire="silversol.Azur">4</Mech_Raidraven>
-          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>
+          <Mech_Phoenixia MayRequire="silversol.Azur">3</Mech_Phoenixia>
           <Mech_LionSpawn MayRequire="silversol.sortie">4</Mech_LionSpawn>
           <Mech_Lionetta MayRequire="silversol.sortie">3</Mech_Lionetta>
           <Mech_Thirtyfox MayRequire="silversol.sortie">2</Mech_Thirtyfox>

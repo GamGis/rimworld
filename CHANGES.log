@@ -859,3 +859,15 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 인게임 확인 필요: 두 세력 습격 시 각자 로스터대로 스폰되는지(유니카=해양·노동형, 셴롱=비행·전투형).
 
 [2026-07-25] Codex - Completed the Phase 1 original-arrival hold for SortieLion and Azurtrail. SortieLion's shared grant/consume gate and Azurtrail's pre-state-change scan/mechlink entry points are blocked only in Scenario mode, preserving each original Granted state for later campaign unlock ownership. Moved the Scenario briefing request to GameComponent StartedNewGame/LoadedGame and record acknowledgement only after the player actually closes the window; the former prematurely written shown flag is intentionally migrated to a new save key.
+
+[2026-07-25] Claude — MA-004 레이드레이븐 적 로스터 제외 (사용자 지적: 폭격기라 한 기만 있어도 습격 방어급)
+- 원작 def 확인: Mech_Raidraven은 RaidravenO1/O2/O3 = HE 폭격·소이 폭격·EMP 탄막 3종을 가진 광역 폭격기인데
+  combatPower가 96뿐. 습격 포인트 계산이 심하게 과소평가되어 여러 대가 동시 스폰될 수 있어 정착지가 갈릴 위험.
+  원작 combatPower를 PatchOperation으로 고치면 타 모드 밸런스(원작 파견/호출 경로)를 건드리므로 로스터 제외를 택함.
+  빈 가중치는 페닉시아 2→3(cp 270, OP:Assault + Flight = 정상 가격 전투 비행체)으로 흡수.
+- 같은 함정 일괄 점검 결과 다른 이상치 없음:
+  · 아주르 계열 — 슈라이크(채굴 Target:Plasteel/Uranium)·허니윙(HoneyFlight)은 비전투 능력이라 cp 30/15로 적정.
+  · 유니카 계열 — 프리메라(버스트)·르누아르(버프 2종)·스트릭스(점프)·트라이세라(부스트, cp480)·
+    세이렌(보급/하역, 인양 선단 컨셉과 부합)·마린크루·포터라인·하베스터(능력 없음) 전부 cp와 실제 위력이 상응.
+- 제외 기준에 항목 추가: ④ combatPower가 실제 위력을 크게 밑도는 기체(광역 폭격 등)는 습격 포인트를 왜곡하므로 제외.
+- XML 파싱 정상, 배포 완료.
