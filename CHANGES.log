@@ -1104,3 +1104,5 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - VEF의 체인 공용 아이콘은 유지하되 1장 퀘스트 행과 우측 상세 화면에만 원본 SortieLion의
   `Subcorelion` 아이콘을 덮어쓰는 선택적 확장을 추가했다. 0장 비비안 계열 퀘스트와 캠페인 체인
   표시는 기존 아이콘을 유지한다.
+- ST-01 지휘 기록 전달 Job에 운반 수량 1개를 명시했다. 기본 수량 `-1`을 림월드가 집는 순간
+  강제로 보정하며 남기던 `Invalid count` 오류를 제거했다.

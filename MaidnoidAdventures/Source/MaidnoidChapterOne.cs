@@ -208,6 +208,7 @@ namespace MaidnoidAdventures
                         jobDef,
                         archive,
                         endpoint);
+                    job.count = 1;
                     worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
                 },
                 MenuOptionPriority.High,
