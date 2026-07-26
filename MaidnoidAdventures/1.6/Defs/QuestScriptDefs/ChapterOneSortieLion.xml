@@ -62,6 +62,9 @@
         <requiredMilestone>VivianFinalPrimerCompleted</requiredMilestone>
         <blockedByMilestone>SortieCorpsUnlocked</blockedByMilestone>
       </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
     </modExtensions>
   </QuestScriptDef>
 </Defs>

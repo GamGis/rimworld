@@ -21,6 +21,7 @@ namespace MaidnoidAdventures
             MaidnoidScenarioQuestGate.TryInstall(harmony);
             MaidnoidScenarioArrivalAdapters.TryInstall(harmony);
             MaidnoidProductionGate.TryInstall(harmony);
+            MaidnoidQuestIconOverride.TryInstall(harmony);
         }
     }
 }
