@@ -64,6 +64,7 @@
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutComplex</shaderType>
       <drawSize>(5,4)</drawSize>
+      <color>(0.82,0.94,1)</color>
     </graphicData>
     <size>(3,2)</size>
     <stuffCategories>

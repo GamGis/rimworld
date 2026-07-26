@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase" MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ST01CommandArchive</defName>
+    <label>ST-01 지휘 기록 장치</label>
+    <description>폐쇄된 실버테크 전선 중계소에서 회수한 지휘 기록 장치입니다. 암호화된 명령 기록과 라이언하트 부대의 생체 정보가 남아 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/MechanitorComplexMap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.55,0.82,1)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MarketValue>200</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+</Defs>

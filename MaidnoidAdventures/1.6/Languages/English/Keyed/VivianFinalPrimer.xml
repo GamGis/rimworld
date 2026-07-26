@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FinalPrimer_Progress>Recover the ST-01 command archive.</MaidnoidAdventures_FinalPrimer_Progress>
+  <MaidnoidAdventures_FinalPrimer_Complete>ST-01 command archive recovered.</MaidnoidAdventures_FinalPrimer_Complete>
+  <MaidnoidAdventures_FinalPrimer_DebugIssued>Final introductory quest scheduling requested.</MaidnoidAdventures_FinalPrimer_DebugIssued>
+  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>The final introductory quest could not be issued. Check Scenario mode and frontline reconstruction completion.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
+  <MaidnoidAdventures_FinalPrimer_DebugCompleted>Final introductory quest completed immediately.</MaidnoidAdventures_FinalPrimer_DebugCompleted>
+  <MaidnoidAdventures_FinalPrimer_DebugNoQuest>No final introductory quest is currently active.</MaidnoidAdventures_FinalPrimer_DebugNoQuest>
+</LanguageData>

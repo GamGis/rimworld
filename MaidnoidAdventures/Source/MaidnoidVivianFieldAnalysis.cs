@@ -27,6 +27,7 @@ namespace MaidnoidAdventures
         private const int VivianFieldAnalysisPreparationTicks = 120000;
 
         private int vivianFieldAnalysisReadyTick;
+        private bool vivianFieldAnalysisReadyNotified;
 
         internal bool ShouldShowVivianFieldAnalysisRequest =>
             IsScenario
@@ -60,6 +61,10 @@ namespace MaidnoidAdventures
                 ref vivianFieldAnalysisReadyTick,
                 "maidnoidVivianFieldAnalysisReadyTick",
                 0);
+            Scribe_Values.Look(
+                ref vivianFieldAnalysisReadyNotified,
+                "maidnoidVivianFieldAnalysisReadyNotified",
+                false);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit
                 && ShouldShowVivianFieldAnalysisRequest
@@ -80,6 +85,7 @@ namespace MaidnoidAdventures
             int currentTick = Find.TickManager?.TicksGame ?? 0;
             vivianFieldAnalysisReadyTick =
                 currentTick + VivianFieldAnalysisPreparationTicks;
+            vivianFieldAnalysisReadyNotified = false;
         }
 
         internal bool TryRequestVivianFieldAnalysis()
@@ -105,7 +111,29 @@ namespace MaidnoidAdventures
             {
                 vivianFieldAnalysisReadyTick =
                     Find.TickManager?.TicksGame ?? 0;
+                vivianFieldAnalysisReadyNotified = false;
             }
+        }
+
+        public override void WorldComponentTick()
+        {
+            base.WorldComponentTick();
+
+            if (vivianFieldAnalysisReadyNotified
+                || !ShouldShowVivianFieldAnalysisRequest
+                || VivianFieldAnalysisTicksRemaining > 0
+                || Find.TickManager.TicksGame % 250 != 0)
+            {
+                return;
+            }
+
+            vivianFieldAnalysisReadyNotified = true;
+            Find.LetterStack.ReceiveLetter(
+                "MaidnoidAdventures_FieldAnalysis_ReadyLetterLabel"
+                    .Translate(),
+                "MaidnoidAdventures_FieldAnalysis_ReadyLetterText"
+                    .Translate(),
+                LetterDefOf.NeutralEvent);
         }
     }
 

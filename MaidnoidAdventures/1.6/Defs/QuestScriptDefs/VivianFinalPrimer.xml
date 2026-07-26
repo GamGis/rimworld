@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_VivianFinalPrimer</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>400</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->0장 마지막: 남겨진 라이언하트 신호</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->회수한 전선 기록에서 오래된 실버테크 중계소의 좌표가 발견되었습니다. 스틸비비안은 그곳에 ST-01의 지휘 기록 원본이 남아 있을 가능성이 높다고 판단했습니다.\n\n중계소는 폐쇄된 지 오래지만 자동 방어용 메카노이드가 아직 잠들어 있습니다. 원정대를 보내 ST-01 지휘 기록 장치를 회수하십시오. 장치를 정착민이나 플레이어 소속 운반 기체가 확보하면 회수로 인정됩니다.\n\n이것은 비비안이 맡기는 마지막 초심자 임무입니다. 기록의 주인을 직접 부르기 전에, 정착지가 전장 자료를 스스로 확보할 수 있는지 확인하려는 시험입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~7</value>
+        </li>
+
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_ST01ArchiveCache</li>
+            <li>SleepingMechanoids</li>
+          </sitePartDefs>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_ST01ArchiveCache</li>
+            <li>SleepingMechanoids</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label>ST-01 중계소 신호 소실</label>
+                <text>폐쇄된 중계소의 미약한 전력이 끊어졌습니다. ST-01 지휘 기록 장치의 위치를 더는 추적할 수 없습니다.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+
+        <li Class="QuestNode_AddItemsReward">
+          <items>$generatedItemStashThings</items>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <generateQuestParts>false</generateQuestParts>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidVivianFinalPrimer">
+          <outSignalComplete>ArchiveRecovered</outSignalComplete>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>ArchiveRecovered</inSignalSuccess>
+          <milestone>VivianFinalPrimerCompleted</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>ArchiveRecovered</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>비비안 초심자 과정 완료</label>
+          <text>회수한 장치에는 ST-01 배터리의 지휘 서명과 라이언하트 부대의 오래된 배치 기록이 온전히 남아 있었습니다. 대량의 라이언하트 서브코어가 처분된 시점도 비비안과의 교신 직후로 확인됩니다.\n\n스틸비비안은 장치의 인증값을 확인하고 짧게 답했습니다.\n\n“충분해요. 이 정도면 초심자 과정은 끝이에요. 다음부터는 자료가 아니라 당사자에게 직접 물어보죠. 빛을 잃어버린 서브코어까지 내팽개친 사자 열 마리 말이에요.”\n\n비비안 임무선의 초심자 과정이 끝났습니다. 다음 장에서는 ST-01 배터리와 라이언하트 부대의 이야기가 시작됩니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>ArchiveRecovered</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_VivianFieldAnalysis</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>VivianFieldAnalysisCompleted</requiredMilestone>
+        <blockedByMilestone>VivianFinalPrimerCompleted</blockedByMilestone>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>
