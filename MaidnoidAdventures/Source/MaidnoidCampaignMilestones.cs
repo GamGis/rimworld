@@ -41,7 +41,8 @@ namespace MaidnoidAdventures
         VivianDossierTrialCompleted = 390,
         VivianFieldAnalysisRequested = 400,
         VivianFieldAnalysisCompleted = 410,
-        VivianFinalPrimerCompleted = 420
+        VivianFinalPrimerCompleted = 420,
+        SortieFieldDeploymentCompleted = 430
     }
 
     internal static class MaidnoidCampaignUtility

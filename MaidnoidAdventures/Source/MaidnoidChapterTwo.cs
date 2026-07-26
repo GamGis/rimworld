@@ -29,7 +29,7 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (progress?.IsScenario != true
                 || !progress.HasMilestone(
-                    MaidnoidMilestone.SortieProductionUnlocked)
+                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
                 || progress.HasMilestone(
                     MaidnoidMilestone.AzurCorpsUnlocked))
             {
@@ -333,7 +333,7 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             return progress?.IsScenario == true
                 && progress.HasMilestone(
-                    MaidnoidMilestone.SortieProductionUnlocked)
+                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
                 && !progress.HasMilestone(
                     MaidnoidMilestone.AzurCorpsUnlocked)
                 && Find.AnyPlayerHomeMap != null;
@@ -475,7 +475,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "2장 1편: 전선 단결 임무 발행",
+            "1장 4편: 전선 단결 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {

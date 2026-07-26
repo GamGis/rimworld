@@ -21,6 +21,6 @@
   <MaidnoidAdventures_ChapterTwo_ContactContinue>Approve Azurtrail's joining</MaidnoidAdventures_ChapterTwo_ContactContinue>
   <MaidnoidAdventures_ChapterTwo_JoinRetry>No safe drop point could be secured for Azurtrail. Reopening the channel.</MaidnoidAdventures_ChapterTwo_JoinRetry>
 
-  <MaidnoidAdventures_ChapterTwo_DebugIssued>Requested the Chapter 2 Frontline Unity quest.</MaidnoidAdventures_ChapterTwo_DebugIssued>
-  <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>The Chapter 2 Frontline Unity quest could not be issued.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterTwo_DebugIssued>Requested Chapter 1, Act 4: Frontline Unity.</MaidnoidAdventures_ChapterTwo_DebugIssued>
+  <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>Chapter 1, Act 4: Frontline Unity could not be issued.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>
 </LanguageData>

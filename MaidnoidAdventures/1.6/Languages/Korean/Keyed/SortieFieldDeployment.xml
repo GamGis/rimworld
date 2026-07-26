@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SortieField_Awaiting>플레이어 소속 솔티라이언과 전투 가능한 댄디라이언 2기를 같은 정착지 지도에 배치하십시오.</MaidnoidAdventures_SortieField_Awaiting>
+  <MaidnoidAdventures_SortieField_RaidPending>첫 현지 편제가 확인되었습니다. 생산 인증 신호를 추적한 유니카 회수대의 접근에 대비하십시오.</MaidnoidAdventures_SortieField_RaidPending>
+  <MaidnoidAdventures_SortieField_RaidActive>유니카 재건 선단의 현지 생산선 회수대를 격퇴하십시오.</MaidnoidAdventures_SortieField_RaidActive>
+  <MaidnoidAdventures_SortieField_Complete>첫 현지 편제의 실전 검증을 마쳤고 라이오네타 생산 권한을 확보했습니다.</MaidnoidAdventures_SortieField_Complete>
+
+  <MaidnoidAdventures_SortieField_BriefingLabel>라이언하트 첫 현지 전선</MaidnoidAdventures_SortieField_BriefingLabel>
+  <MaidnoidAdventures_SortieField_BriefingText>솔티라이언이 댄디라이언 두 기의 통제 대역을 하나로 묶고, 정착지 방어선에 첫 현지 배치표를 올렸습니다.\n\n“좋아, 비싼 부품은 하나도 없지만 문짝 날리는 데는 충분하지! 마침 생산 인증 신호를 따라오던 유니카 회수대가 있어. 우리 애들이 종이 위의 숫자가 아니라는 걸 보여 주자.”\n\n잠시 후 유니카 재건 선단의 회수대가 접근합니다.</MaidnoidAdventures_SortieField_BriefingText>
+  <MaidnoidAdventures_SortieField_RaidLabel>현지 생산선 회수대 접근</MaidnoidAdventures_SortieField_RaidLabel>
+  <MaidnoidAdventures_SortieField_RaidText>{0} 소속 회수대가 라이언하트 현지 생산 인증 신호를 추적해 정착지로 진입하고 있습니다. 이들은 새로 배양된 기체와 생산 기록을 압류 자산으로 지정했습니다.\n\n솔티라이언과 댄디라이언의 첫 현지 편제로 이들을 격퇴하십시오.</MaidnoidAdventures_SortieField_RaidText>
+
+  <MaidnoidAdventures_SortieField_DebugIssued>1장 3편 첫 현지 전선 임무를 요청했습니다.</MaidnoidAdventures_SortieField_DebugIssued>
+  <MaidnoidAdventures_SortieField_DebugIssueFailed>1장 3편 첫 현지 전선 임무를 발행할 수 없습니다.</MaidnoidAdventures_SortieField_DebugIssueFailed>
+</LanguageData>

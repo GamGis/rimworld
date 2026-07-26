@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieFieldDeployment</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->첫 현지 전선</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 3편 - 첫 현지 전선\n\n현지 생산선의 배치표는 완성됐지만, 종이 위의 편제는 아직 부대가 아닙니다. 솔티라이언은 가장 값싸고 단순한 라이언하트 기체부터 실제 지휘망에 넣어 보자고 제안했습니다.\n\n플레이어 소속 솔티라이언과 댄디라이언 2기를 같은 정착지 지도에 배치하십시오. 전투 가능한 편제가 확인되면, 생산 인증 신호를 뒤쫓던 유니카 재건 선단의 회수대가 접근합니다. 새로 꾸린 라이언하트 분대로 이들을 격퇴하십시오.\n\n회수대를 물리치면 적의 감정품 속에서 라이언하트 서브코어 하나를 되찾고, 실전 자료를 바탕으로 대형 배양기를 사용하는 라이오네타의 현지 생산 권한을 엽니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidSortieFieldDeployment">
+          <outSignalComplete>FieldDeploymentComplete</outSignalComplete>
+          <raidPointsFactor>0.75</raidPointsFactor>
+          <raidMinPoints>300</raidMinPoints>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>FieldDeploymentComplete</inSignalSuccess>
+          <milestone>SortieFieldDeploymentCompleted</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>FieldDeploymentComplete</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>첫 현지 편제 실전 검증 완료</label>
+          <text>유니카 회수대의 감정품에서 빛을 잃은 라이언하트 서브코어 하나가 발견되었습니다. 솔티라이언은 그것을 집어 들고 한동안 말없이 닦다가, 다시 평소처럼 밝게 웃었습니다.\n\n“이제 문짝 정도는 제대로 날릴 수 있겠네! 댄디들이 전선을 붙잡는 동안 라이오네타가 빈틈을 찌르는 배치표도 검증됐어. 대형 배양기가 준비되면 현지 생산을 허가할게.”\n\n라이언하트 서브코어 1개를 회수했습니다. 라이오네타의 생산 권한이 열렸으며, 원래 배양기·연구·재료 조건은 그대로 적용됩니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>FieldDeploymentComplete</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieProductionLine</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieProductionUnlocked</requiredMilestone>
+        <blockedByMilestone>SortieFieldDeploymentCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-3</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

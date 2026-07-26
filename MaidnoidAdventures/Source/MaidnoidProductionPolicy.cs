@@ -141,7 +141,7 @@ namespace MaidnoidAdventures
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Lionetta",
-                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidMilestone.SortieFieldDeploymentCompleted,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Thirtyfox",
