@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_ChapterTwo_FrontlineUnity</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>450</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->2장: 전선 단결</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->라이언하트 현지 생산선의 인증 신호가 퍼지자 신 셴롱 상회가 비행 기체로 정착지의 방어망을 시험하려 합니다. 이들이 끌고 오는 슈라이크·허니윙·페닉시아는 아주르트레일 계열의 시판 카피 기체입니다.\n\n솔티라이언은 지상 전선만으로 이들을 쫓아다니지 말고, 사격 진지와 엄폐를 지키며 착륙하거나 사선에 들어오는 순간을 노리라고 조언했습니다. 공중 요격대를 격퇴하십시오.\n\n전투가 끝나면 솔티가 ST-02 아주르트레일과 직접 회선을 연결합니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterTwo">
+          <outSignalComplete>AzurJoined</outSignalComplete>
+          <raidPointsFactor>1.0</raidPointsFactor>
+          <raidMinPoints>450</raidMinPoints>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>AzurJoined</inSignalSuccess>
+          <milestone>AzurCorpsUnlocked</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>AzurJoined</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>제2 메이드장 합류</label>
+          <text>궤도에서 내려온 강하 포드가 열리고 ST-02 아주르트레일이 우아한 척 한 걸음 내디뎠습니다. 그녀는 정착지를 한 번 훑어보더니, 방금 전투의 잔해보다 먼저 은화가 보관된 창고 방향을 확인했습니다.\n\n아주르트레일이 정착지에 합류했습니다. 아주르 사단의 생산선 임무와 보급 항로 임무를 진행할 수 있습니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>AzurJoined</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieProductionLine</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieProductionUnlocked</requiredMilestone>
+        <blockedByMilestone>AzurCorpsUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/SubcoreAzur</iconPath>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

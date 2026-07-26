@@ -396,9 +396,32 @@ namespace MaidnoidAdventures
     {
         private const string ArrivalComponentTypeName =
             "Azur.WorldComp_AzurOnce";
+        private const string ScenarioGrantMethodName =
+            "GrantMechOnMap";
+
+        private static MethodInfo getComponentMethod;
+        private static MethodInfo scenarioGrantMethod;
+        private static FieldInfo grantedField;
 
         public static void TryInstall(Harmony harmony)
         {
+            Type arrivalComponentType =
+                AccessTools.TypeByName(ArrivalComponentTypeName);
+            if (arrivalComponentType == null)
+            {
+                return;
+            }
+
+            getComponentMethod = AccessTools.Method(
+                arrivalComponentType,
+                "Get");
+            scenarioGrantMethod = AccessTools.Method(
+                arrivalComponentType,
+                ScenarioGrantMethodName);
+            grantedField = AccessTools.Field(
+                arrivalComponentType,
+                "Granted");
+
             MaidnoidScenarioArrivalAdapters.TryPatchGate(
                 harmony,
                 ArrivalComponentTypeName,
@@ -418,6 +441,71 @@ namespace MaidnoidAdventures
         public static bool ArrivalPrefix()
         {
             return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+
+        public static bool TryGrantScenarioAzur(Map map)
+        {
+            if (map == null || !map.IsPlayerHome)
+            {
+                return false;
+            }
+
+            if (PlayerAlreadyHasAzur())
+            {
+                MarkOriginalGrantResolved();
+                return true;
+            }
+
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                if (component == null || scenarioGrantMethod == null)
+                {
+                    return false;
+                }
+
+                scenarioGrantMethod.Invoke(component, new object[] { map });
+                grantedField?.SetValue(component, true);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Azurtrail could not join after "
+                    + "chapter two: "
+                    + exception.GetBaseException().Message);
+                return false;
+            }
+        }
+
+        private static bool PlayerAlreadyHasAzur()
+        {
+            IEnumerable<Pawn> pawns =
+                PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == "Mech_Azurtrail")
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void MarkOriginalGrantResolved()
+        {
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                grantedField?.SetValue(component, true);
+            }
+            catch
+            {
+                // The source component is optional; an already-owned Azurtrail
+                // must never be duplicated or revoked because mirroring failed.
+            }
         }
     }
 }

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieProductionLine</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->1장 후속: 라이언하트 현지 편제</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->솔티라이언은 궤도 본체가 보관하던 라이언하트 양산 설계를 현지 메크링크에 맞춰 다시 편제하려 합니다. 기체를 만들 수 있다는 사실과, 정착지의 지휘망 안에서 안전하게 운용할 수 있다는 사실은 다르다는 이유입니다.\n\n전원이 공급되는 소형 메카노이드 배양기와 메크링크를 가진 정착민, 그리고 현지 솔티라이언을 같은 지도에 두십시오. 솔티가 총 6시간 동안 배치표와 통제 대역을 검증합니다. 조건이 끊겨도 이미 끝낸 검증은 보존됩니다.\n\n완료하면 진짜 양산형인 댄디라이언·라이오네타·서티폭스의 배양 권한이 열립니다. 솔티버스터와 특수 파견 메이드는 별도의 임무를 요구합니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidSortieProductionLine">
+          <outSignalComplete>SortieProductionReady</outSignalComplete>
+          <requiredTicks>15000</requiredTicks>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>SortieProductionReady</inSignalSuccess>
+          <milestone>SortieProductionUnlocked</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>SortieProductionReady</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>라이언하트 현지 편제 승인</label>
+          <text>솔티라이언이 마지막 통제 대역을 고정하고 현지 배치표에 서명했습니다.\n\n“좋아, 이 정도면 애들을 여기서 깨워도 서로 발을 밟진 않겠네. 댄디라이언, 라이오네타, 서티폭스 생산선을 열어 둘게. 나머지 문제아들은 준비가 더 필요하고!”\n\n라이언하트 양산형 3종의 생산 권한이 열렸습니다. 원래 연구와 재료 조건은 그대로 적용됩니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>SortieProductionReady</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_ChapterOne_SortieLion</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieCorpsUnlocked</requiredMilestone>
+        <blockedByMilestone>SortieProductionUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

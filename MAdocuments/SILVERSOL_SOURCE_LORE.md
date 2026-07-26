@@ -109,6 +109,8 @@ Maidnoid Adventures에서 설정·대사·퀘스트를 만들 때 참조하는 �
   (`ThingDef: Mech_Sortie.description`)
 - 원래 코드네임은 **거북이**였으며 본인의 강한 요청으로 사자로 바뀌었다.
   전용 총에는 아직 “서지 터틀”이 새겨져 있다. (`ThingDef: Gun_SortieCustom.description`)
+- 솔티의 머리 옆 별 장식은 사자 귀나 머리핀이 아니라, **사이드 포니테일을 묶은 끈에 달린 장식**이다.
+  원작자 Silversol이 2026-07-26 직접 답변했다.
 - **댄디라이언**: 값싼 부품, 샷건을 쏠 최소 인지, 솔티가 차를 마실 의자·테이블을 만들 건설 능력만 넣은 물량형 모델.
   가치 있는 부품은 없지만 대규모로 몰려와 해적의 문을 날리므로 숙련된 해적은 솔티를 자극하지 않는다.
   (`ThingDef: Mech_LionSpawn.description`)

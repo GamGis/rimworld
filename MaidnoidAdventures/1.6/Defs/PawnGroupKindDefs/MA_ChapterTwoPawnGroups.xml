@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 2장 전용 공중 요격 편성. 레이드레이븐은 원작 combatPower가 실제 폭격 성능을
+       크게 과소평가하므로 이 첫 대공전에서는 제외하고, 별도 상한을 가진 후속전에만 쓴다. -->
+  <PawnGroupKindDef>
+    <defName>MaidnoidAdventures_AirInterception</defName>
+    <workerClass>PawnGroupKindWorker_Normal</workerClass>
+  </PawnGroupKindDef>
+</Defs>

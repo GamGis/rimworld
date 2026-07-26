@@ -13,6 +13,7 @@ namespace MaidnoidAdventures
     {
         Ready,
         NeedMechanitor,
+        NeedCommander,
         NeedComms,
         NeedGestator,
         NeedSameMap
@@ -23,69 +24,11 @@ namespace MaidnoidAdventures
         public const string QuestDefName =
             "MaidnoidAdventures_VivianProductionCalibration";
 
-        private const string CommsConsoleDefName = "CommsConsole";
-        private const string MechGestatorDefName = "MechGestator";
-
-        private static ThingDef commsConsoleDef;
-        private static ThingDef mechGestatorDef;
-
         public static MaidnoidProductionCalibrationState CurrentState()
         {
-            List<Map> maps = Find.Maps;
-            if (maps == null)
-            {
-                return MaidnoidProductionCalibrationState.NeedMechanitor;
-            }
-
-            bool hasMechanitor = false;
-            bool hasComms = false;
-            bool hasGestator = false;
-
-            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
-            {
-                Map map = maps[mapIndex];
-                if (map == null || !map.IsPlayerHome)
-                {
-                    continue;
-                }
-
-                bool mapHasMechanitor = HasMechanitor(map);
-                bool mapHasComms = HasPoweredBuilding(
-                    map,
-                    CommsConsoleDef);
-                bool mapHasGestator = HasPoweredBuilding(
-                    map,
-                    MechGestatorDef);
-
-                if (mapHasMechanitor
-                    && mapHasComms
-                    && mapHasGestator)
-                {
-                    return MaidnoidProductionCalibrationState.Ready;
-                }
-
-                hasMechanitor |= mapHasMechanitor;
-                hasComms |= mapHasComms;
-                hasGestator |= mapHasGestator;
-            }
-
-            if (!hasMechanitor)
-            {
-                return MaidnoidProductionCalibrationState.NeedMechanitor;
-            }
-
-            if (!hasComms)
-            {
-                return MaidnoidProductionCalibrationState.NeedComms;
-            }
-
-            if (!hasGestator)
-            {
-                return MaidnoidProductionCalibrationState.NeedGestator;
-            }
-
-            // 세 조건이 서로 다른 지도에 흩어져 있으면 한 공정을 검증할 수 없다.
-            return MaidnoidProductionCalibrationState.NeedSameMap;
+            return MaidnoidProductionEnvironment.Evaluate(
+                null,
+                requireComms: true);
         }
 
         public static bool TryScheduleIfReady()
@@ -136,60 +79,6 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        private static ThingDef CommsConsoleDef =>
-            commsConsoleDef ??=
-                DefDatabase<ThingDef>.GetNamedSilentFail(
-                    CommsConsoleDefName);
-
-        private static ThingDef MechGestatorDef =>
-            mechGestatorDef ??=
-                DefDatabase<ThingDef>.GetNamedSilentFail(
-                    MechGestatorDefName);
-
-        private static bool HasMechanitor(Map map)
-        {
-            List<Pawn> colonists = map?.mapPawns?.FreeColonistsSpawned;
-            if (colonists == null)
-            {
-                return false;
-            }
-
-            for (int index = 0; index < colonists.Count; index++)
-            {
-                Pawn pawn = colonists[index];
-                if (pawn?.health?.hediffSet?.HasHediff(
-                    HediffDefOf.MechlinkImplant) == true)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        private static bool HasPoweredBuilding(
-            Map map,
-            ThingDef buildingDef)
-        {
-            if (map?.listerThings == null || buildingDef == null)
-            {
-                return false;
-            }
-
-            List<Thing> buildings =
-                map.listerThings.ThingsOfDef(buildingDef);
-            for (int index = 0; index < buildings.Count; index++)
-            {
-                CompPowerTrader power =
-                    buildings[index]?.TryGetComp<CompPowerTrader>();
-                if (power?.PowerOn == true)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
     }
 
     public sealed class QuestPart_MaidnoidProductionCalibration

@@ -122,7 +122,31 @@ namespace MaidnoidAdventures
                 "Gestate_Mech_CChariot",
                 MaidnoidMilestone.CinderChariotUnlocked,
                 MaidnoidProductionTier.UniqueIdentity,
-                "Mech_CChariot")
+                "Mech_CChariot"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Sortie",
+                MaidnoidMilestone.SortieCorpsUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Sortie",
+                "Mech_SortieBuster"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_SortieBuster",
+                MaidnoidMilestone.SortieBusterUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Sortie",
+                "Mech_SortieBuster"),
+            new MaidnoidProductionRule(
+                "gestate_Mech_LionSpawn",
+                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Lionetta",
+                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Thirtyfox",
+                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidProductionTier.MassProduced)
         };
 
         public bool Allows(
