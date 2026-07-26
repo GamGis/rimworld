@@ -266,11 +266,6 @@ namespace MaidnoidAdventures
             "GrantOrConsumeBySetting";
         private const string ScenarioGrantMethodName =
             "GrantSortieOnMap";
-        private const string SendLetterMethodName =
-            "SendLetter";
-
-        [ThreadStatic]
-        private static bool grantingScenarioSortie;
 
         private static MethodInfo getComponentMethod;
         private static MethodInfo scenarioGrantMethod;
@@ -288,9 +283,6 @@ namespace MaidnoidAdventures
             MethodInfo originalGrant = AccessTools.Method(
                 arrivalComponentType,
                 GrantMethodName);
-            MethodInfo sendLetter = AccessTools.Method(
-                arrivalComponentType,
-                SendLetterMethodName);
             getComponentMethod = AccessTools.Method(
                 arrivalComponentType,
                 "Get");
@@ -302,7 +294,6 @@ namespace MaidnoidAdventures
                 "Granted");
 
             if (originalGrant == null
-                || sendLetter == null
                 || getComponentMethod == null
                 || scenarioGrantMethod == null
                 || grantedField == null)
@@ -320,11 +311,6 @@ namespace MaidnoidAdventures
                     prefix: new HarmonyMethod(
                         typeof(SortieLionArrivalAdapter),
                         nameof(GrantPrefix)));
-                harmony.Patch(
-                    sendLetter,
-                    prefix: new HarmonyMethod(
-                        typeof(SortieLionArrivalAdapter),
-                        nameof(SendLetterPrefix)));
             }
             catch (Exception exception)
             {
@@ -338,11 +324,6 @@ namespace MaidnoidAdventures
         public static bool GrantPrefix()
         {
             return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
-        }
-
-        public static bool SendLetterPrefix()
-        {
-            return !grantingScenarioSortie;
         }
 
         public static bool TryGrantScenarioSortie(Map map)
@@ -366,7 +347,6 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
-                grantingScenarioSortie = true;
                 scenarioGrantMethod.Invoke(component, new object[] { map });
                 grantedField?.SetValue(component, true);
                 return true;
@@ -378,10 +358,6 @@ namespace MaidnoidAdventures
                     + "chapter one: "
                     + exception.GetBaseException().Message);
                 return false;
-            }
-            finally
-            {
-                grantingScenarioSortie = false;
             }
         }
 
