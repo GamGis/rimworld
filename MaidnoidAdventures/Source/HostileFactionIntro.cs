@@ -71,11 +71,40 @@ namespace MaidnoidAdventures
             }
         }
 
+        // 시나리오 모드에서는 1장이 두 후계 세력의 첫 통보와 회수대를
+        // 직접 소유한다. 기존 시간제 이벤트를 완료 처리해 같은 사건이
+        // 약 20일 뒤 다시 시작되는 시간선 충돌을 막는다.
+        public void NotifyScenarioChapterOneStarted(bool sendDeclaration)
+        {
+            if (MaidnoidCampaignUtility.Progress?.IsScenario != true)
+            {
+                return;
+            }
+
+            cooperationStartTick = -1;
+            firstRaidTick = -1;
+            firstRaidDone = true;
+
+            if (!declarationSent && sendDeclaration)
+            {
+                TrySendDeclaration();
+            }
+
+            // 세력이 빠진 구세이브에서도 나중에 시간제 통보가 되살아나지
+            // 않도록 1장이 사건을 인계한 사실 자체는 확정한다.
+            declarationSent = true;
+        }
+
         public override void WorldComponentTick()
         {
             base.WorldComponentTick();
 
             if (Find.TickManager == null || Find.TickManager.TicksGame % CheckIntervalTicks != 0)
+            {
+                return;
+            }
+
+            if (MaidnoidCampaignUtility.Progress?.IsScenario == true)
             {
                 return;
             }

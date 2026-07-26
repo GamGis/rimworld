@@ -237,16 +237,18 @@ namespace MaidnoidAdventures
         private const int BetweenRaidsDelayTicks = 2500;
         private const int RaidRetryTicks = 2500;
 
-        public float firstRaidPointsFactor = 1f;
-        public float firstRaidMinPoints = 400f;
-        public float secondRaidPointsFactor = 0.4f;
-        public float secondRaidMinPoints = 250f;
+        public float firstRaidPointsFactor = 0.75f;
+        public float firstRaidMinPoints = 300f;
+        public float secondRaidPointsFactor = 0.25f;
+        public float secondRaidMinPoints = 150f;
 
         private MaidnoidChapterOneStage stage;
         private Map targetMap;
         private int nextActionTick = -1;
         private List<Pawn> trackedRaiders = new List<Pawn>();
         private bool contactWindowQueued;
+        private bool hostileIntroIntegrated;
+        private int balanceRevision = 1;
 
         public bool CanAcceptArchive =>
             stage == MaidnoidChapterOneStage.AwaitingArchive;
@@ -325,6 +327,8 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            IntegrateHostileIntroduction();
+
             switch (stage)
             {
                 case MaidnoidChapterOneStage.AwaitingContact:
@@ -370,6 +374,27 @@ namespace MaidnoidAdventures
                     }
                     break;
             }
+        }
+
+        private void IntegrateHostileIntroduction()
+        {
+            if (hostileIntroIntegrated)
+            {
+                return;
+            }
+
+            MaidnoidHostileIntroWorldComponent hostileIntro =
+                Find.World?.GetComponent<MaidnoidHostileIntroWorldComponent>();
+            if (hostileIntro == null)
+            {
+                return;
+            }
+
+            bool storyHasNotReachedRaid =
+                stage <= MaidnoidChapterOneStage.FirstRaidPending;
+            hostileIntro.NotifyScenarioChapterOneStarted(
+                storyHasNotReachedRaid);
+            hostileIntroIntegrated = true;
         }
 
         private void QueueContactWindow()
@@ -529,24 +554,50 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref firstRaidPointsFactor,
                 "firstRaidPointsFactor",
-                1f);
+                0.75f);
             Scribe_Values.Look(
                 ref firstRaidMinPoints,
                 "firstRaidMinPoints",
-                400f);
+                300f);
             Scribe_Values.Look(
                 ref secondRaidPointsFactor,
                 "secondRaidPointsFactor",
-                0.4f);
+                0.25f);
             Scribe_Values.Look(
                 ref secondRaidMinPoints,
                 "secondRaidMinPoints",
-                250f);
+                150f);
+            Scribe_Values.Look(
+                ref hostileIntroIntegrated,
+                "hostileIntroIntegrated",
+                false);
+            Scribe_Values.Look(
+                ref balanceRevision,
+                "balanceRevision",
+                0);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 trackedRaiders ??= new List<Pawn>();
                 contactWindowQueued = false;
+                if (balanceRevision < 1)
+                {
+                    if (stage
+                        <= MaidnoidChapterOneStage.FirstRaidPending)
+                    {
+                        firstRaidPointsFactor = 0.75f;
+                        firstRaidMinPoints = 300f;
+                    }
+
+                    if (stage
+                        <= MaidnoidChapterOneStage.SecondRaidPending)
+                    {
+                        secondRaidPointsFactor = 0.25f;
+                        secondRaidMinPoints = 150f;
+                    }
+                }
+
+                balanceRevision = 1;
             }
         }
     }
@@ -554,10 +605,10 @@ namespace MaidnoidAdventures
     public sealed class QuestNode_MaidnoidChapterOne : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public float firstRaidPointsFactor = 1f;
-        public float firstRaidMinPoints = 400f;
-        public float secondRaidPointsFactor = 0.4f;
-        public float secondRaidMinPoints = 250f;
+        public float firstRaidPointsFactor = 0.75f;
+        public float firstRaidMinPoints = 300f;
+        public float secondRaidPointsFactor = 0.25f;
+        public float secondRaidMinPoints = 150f;
 
         protected override bool TestRunInt(Slate slate)
         {

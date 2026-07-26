@@ -23,10 +23,10 @@
       <nodes>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterOne">
           <outSignalComplete>SortieDefenseComplete</outSignalComplete>
-          <firstRaidPointsFactor>1</firstRaidPointsFactor>
-          <firstRaidMinPoints>400</firstRaidMinPoints>
-          <secondRaidPointsFactor>0.4</secondRaidPointsFactor>
-          <secondRaidMinPoints>250</secondRaidMinPoints>
+          <firstRaidPointsFactor>0.75</firstRaidPointsFactor>
+          <firstRaidMinPoints>300</firstRaidMinPoints>
+          <secondRaidPointsFactor>0.25</secondRaidPointsFactor>
+          <secondRaidMinPoints>150</secondRaidMinPoints>
         </li>
 
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
