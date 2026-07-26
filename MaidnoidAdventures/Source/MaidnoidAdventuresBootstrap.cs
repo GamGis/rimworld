@@ -24,6 +24,7 @@ namespace MaidnoidAdventures
             MaidnoidQuestIconOverride.TryInstall(harmony);
             MaidnoidQuestDisplayName.TryInstall(harmony);
             MaidnoidSortieAbilityPatches.TryInstall(harmony);
+            MaidnoidCampaignThreatPatches.TryInstall(harmony);
         }
     }
 }

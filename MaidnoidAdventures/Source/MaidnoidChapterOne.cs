@@ -328,6 +328,7 @@ namespace MaidnoidAdventures
             }
 
             IntegrateHostileIntroduction();
+            MaintainThreatReservation();
 
             switch (stage)
             {
@@ -345,6 +346,9 @@ namespace MaidnoidAdventures
                     if (WaveDefeated())
                     {
                         trackedRaiders.Clear();
+                        MaidnoidCampaignThreatUtility.NotifyWaveEnded(
+                            targetMap,
+                            quest.id);
                         stage = MaidnoidChapterOneStage.SecondRaidPending;
                         nextActionTick =
                             Find.TickManager.TicksGame
@@ -434,6 +438,15 @@ namespace MaidnoidAdventures
             if (targetMap == null || !targetMap.IsPlayerHome)
             {
                 targetMap = Find.AnyPlayerHomeMap;
+            }
+
+            if (targetMap == null
+                || !MaidnoidCampaignThreatUtility.CanLaunch(
+                    targetMap,
+                    quest.id))
+            {
+                nextActionTick = now + RaidRetryTicks;
+                return;
             }
 
             Faction faction =
@@ -535,7 +548,32 @@ namespace MaidnoidAdventures
 
             trackedRaiders.Clear();
             stage = MaidnoidChapterOneStage.Completed;
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
             Complete();
+        }
+
+        private void MaintainThreatReservation()
+        {
+            switch (stage)
+            {
+                case MaidnoidChapterOneStage.FirstRaidPending:
+                case MaidnoidChapterOneStage.FirstRaidActive:
+                case MaidnoidChapterOneStage.SecondRaidPending:
+                case MaidnoidChapterOneStage.SecondRaidActive:
+                    if (targetMap != null)
+                    {
+                        MaidnoidCampaignThreatUtility.Reserve(
+                            targetMap,
+                            quest.id);
+                    }
+                    break;
+            }
+        }
+
+        public override void Cleanup()
+        {
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+            base.Cleanup();
         }
 
         public override void ExposeData()

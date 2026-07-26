@@ -148,6 +148,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            MaintainThreatReservation();
             switch (stage)
             {
                 case MaidnoidSortieFieldDeploymentStage.AwaitingFormation:
@@ -176,6 +177,7 @@ namespace MaidnoidAdventures
             stage = MaidnoidSortieFieldDeploymentStage.RaidPending;
             nextActionTick =
                 Find.TickManager.TicksGame + BriefingToRaidDelayTicks;
+            MaidnoidCampaignThreatUtility.Reserve(targetMap, quest.id);
             if (!briefingSent)
             {
                 briefingSent = true;
@@ -199,9 +201,20 @@ namespace MaidnoidAdventures
 
             if (targetMap == null || !targetMap.IsPlayerHome)
             {
+                MaidnoidCampaignThreatUtility.Release(
+                    targetMap,
+                    quest.id);
                 stage =
                     MaidnoidSortieFieldDeploymentStage.AwaitingFormation;
                 nextActionTick = -1;
+                return;
+            }
+
+            if (!MaidnoidCampaignThreatUtility.CanLaunch(
+                targetMap,
+                quest.id))
+            {
+                nextActionTick = now + RaidRetryTicks;
                 return;
             }
 
@@ -300,7 +313,28 @@ namespace MaidnoidAdventures
 
             stage = MaidnoidSortieFieldDeploymentStage.Completed;
             trackedRaiders.Clear();
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
             Complete();
+        }
+
+        private void MaintainThreatReservation()
+        {
+            if ((stage
+                    == MaidnoidSortieFieldDeploymentStage.RaidPending
+                 || stage
+                    == MaidnoidSortieFieldDeploymentStage.RaidActive)
+                && targetMap != null)
+            {
+                MaidnoidCampaignThreatUtility.Reserve(
+                    targetMap,
+                    quest.id);
+            }
+        }
+
+        public override void Cleanup()
+        {
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+            base.Cleanup();
         }
 
         private bool TryDeliverRecoveredCore()

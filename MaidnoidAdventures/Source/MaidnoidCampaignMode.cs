@@ -393,6 +393,7 @@ namespace MaidnoidAdventures
             ExposeMilestones();
             ExposeChapterZero();
             ExposeVivianFieldAnalysis();
+            ExposeCampaignThreatCoordinator();
         }
 
         public override void FinalizeInit(bool fromLoad)
