@@ -37,7 +37,7 @@ namespace MaidnoidAdventures
                     return (MaidCorpsProtocolUtility.Progress
                         ?.AzurProtocolTier ?? 0) > 0;
                 case CompanyDropDefName:
-                    // 4A/4B 중 어느 전초기지에서든 첫 정보를 회수하면 해금.
+                    // 4장 1/2편 중 어느 전초기지에서든 첫 정보를 회수하면 해금.
                     return campaign.HasMilestone(
                             MaidnoidMilestone.UnicaIntelRecovered)
                         || campaign.HasMilestone(

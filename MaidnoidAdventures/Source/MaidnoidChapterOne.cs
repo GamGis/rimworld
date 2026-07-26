@@ -931,7 +931,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "1장 솔티라이언 임무 발행",
+            "1장 1편: 솔티라이언 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {

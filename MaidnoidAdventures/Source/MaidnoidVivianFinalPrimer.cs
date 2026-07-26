@@ -231,7 +231,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 마지막: 지휘 기록 회수 임무 발행",
+            "0장 5편: 지휘 기록 회수 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {
@@ -249,7 +249,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 마지막: 지휘 기록 회수 즉시 완료",
+            "0장 5편: 지휘 기록 회수 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteQuest()
         {

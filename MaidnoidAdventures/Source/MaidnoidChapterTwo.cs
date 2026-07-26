@@ -475,7 +475,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "2장 전선 단결 임무 발행",
+            "2장 1편: 전선 단결 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {

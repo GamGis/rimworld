@@ -615,7 +615,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 연구 협력 시험 발행",
+            "0장 3편: 연구 협력 시험 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {
@@ -635,7 +635,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 연구 협력 시험 즉시 완료",
+            "0장 3편: 연구 협력 시험 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteQuest()
         {

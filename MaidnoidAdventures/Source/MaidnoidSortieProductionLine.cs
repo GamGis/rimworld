@@ -202,7 +202,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "1장 후속: 라이언하트 생산선 발행",
+            "1장 2편: 라이언하트 생산선 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {
@@ -222,7 +222,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "1장 후속: 라이언하트 생산선 즉시 완료",
+            "1장 2편: 라이언하트 생산선 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteQuest()
         {

@@ -220,7 +220,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 생산 인증 발행",
+            "0장 2편: 생산 인증 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {
@@ -240,7 +240,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 생산 검증 즉시 완료",
+            "0장 2편: 생산 검증 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteQuest()
         {

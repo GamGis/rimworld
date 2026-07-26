@@ -429,7 +429,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "0장: 실버테크 회선 발행",
+            "0장 1편: 실버테크 회선 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueChapterZero()
         {
@@ -449,7 +449,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "0장: 회선 동기화 즉시 완료",
+            "0장 1편: 회선 동기화 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteAlignment()
         {

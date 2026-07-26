@@ -579,7 +579,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 현장 분석 발행",
+            "0장 4편: 현장 분석 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {
@@ -602,7 +602,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "0장 후속: 현장 분석 즉시 완료",
+            "0장 4편: 현장 분석 즉시 완료",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void CompleteQuest()
         {
