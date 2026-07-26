@@ -23,4 +23,12 @@
     <casualInterruptible>false</casualInterruptible>
     <playerInterruptible>true</playerInterruptible>
   </JobDef>
+
+  <JobDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_PresentST01Archive</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_PresentST01Archive</driverClass>
+    <reportString>ST-01 지휘 기록을 전달하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
 </Defs>

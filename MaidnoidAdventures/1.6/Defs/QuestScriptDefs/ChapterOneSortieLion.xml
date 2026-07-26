@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_ChapterOne_SortieLion</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>400</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->1장: 내기의 패자</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->회수한 ST-01 지휘 기록에는 라이언하트 부대의 오래된 배치표와 솔티라이언의 개인 인증키가 남아 있습니다. 비비안은 기록의 주인에게 직접 판단을 맡기겠다며, 현지 스틸비비안에게 장치를 보여 주거나 전원이 공급되는 통신기에서 ST-00 회선으로 전송하라고 지시했습니다.\n\n하지만 기록을 노리는 유니카 재건 선단과 신 셴롱 상회도 정착지의 위치를 알아냈습니다. 제1 메이드장과 접촉하고, 뒤이어 들이닥칠 두 회수대를 격퇴하십시오. 전투가 끝날 때까지 기록의 주인이 정착지에 합류하지는 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterOne">
+          <outSignalComplete>SortieDefenseComplete</outSignalComplete>
+          <firstRaidPointsFactor>1</firstRaidPointsFactor>
+          <firstRaidMinPoints>400</firstRaidMinPoints>
+          <secondRaidPointsFactor>0.4</secondRaidPointsFactor>
+          <secondRaidMinPoints>250</secondRaidMinPoints>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>SortieDefenseComplete</inSignalSuccess>
+          <milestone>SortieCorpsUnlocked</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>SortieDefenseComplete</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>제1 메이드장 합류</label>
+          <text>마지막 신 셴롱 기체가 물러나자 궤도에서 강하 포드 하나가 정착지로 내려왔습니다. ST-01 솔티라이언은 회수된 기록을 품에 안고도 무거운 표정을 오래 유지하지 못했습니다.\n\n“자, 어려운 얘기는 여기까지! 이제부터는 내가 전선을 맡을게. 다들 다치지 않게, 같이 잘해 보자!”\n\n솔티라이언이 정착지에 합류했습니다. 라이언하트 부대의 후속 임무와 정식 생산선 해금을 진행할 수 있습니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>SortieDefenseComplete</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_VivianFinalPrimer</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>VivianFinalPrimerCompleted</requiredMilestone>
+        <blockedByMilestone>SortieCorpsUnlocked</blockedByMilestone>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -262,21 +264,155 @@ namespace MaidnoidAdventures
             "Sortie.WorldComp_SortieOnce";
         private const string GrantMethodName =
             "GrantOrConsumeBySetting";
+        private const string ScenarioGrantMethodName =
+            "GrantSortieOnMap";
+        private const string SendLetterMethodName =
+            "SendLetter";
+
+        [ThreadStatic]
+        private static bool grantingScenarioSortie;
+
+        private static MethodInfo getComponentMethod;
+        private static MethodInfo scenarioGrantMethod;
+        private static FieldInfo grantedField;
 
         public static void TryInstall(Harmony harmony)
         {
-            MaidnoidScenarioArrivalAdapters.TryPatchGate(
-                harmony,
-                ArrivalComponentTypeName,
-                GrantMethodName,
-                typeof(SortieLionArrivalAdapter),
-                nameof(GrantPrefix),
-                "SortieLion");
+            Type arrivalComponentType =
+                AccessTools.TypeByName(ArrivalComponentTypeName);
+            if (arrivalComponentType == null)
+            {
+                return;
+            }
+
+            MethodInfo originalGrant = AccessTools.Method(
+                arrivalComponentType,
+                GrantMethodName);
+            MethodInfo sendLetter = AccessTools.Method(
+                arrivalComponentType,
+                SendLetterMethodName);
+            getComponentMethod = AccessTools.Method(
+                arrivalComponentType,
+                "Get");
+            scenarioGrantMethod = AccessTools.Method(
+                arrivalComponentType,
+                ScenarioGrantMethodName);
+            grantedField = AccessTools.Field(
+                arrivalComponentType,
+                "Granted");
+
+            if (originalGrant == null
+                || sendLetter == null
+                || getComponentMethod == null
+                || scenarioGrantMethod == null
+                || grantedField == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SortieLion scenario grant "
+                    + "contract was not found; that scenario route is inactive.");
+                return;
+            }
+
+            try
+            {
+                harmony.Patch(
+                    originalGrant,
+                    prefix: new HarmonyMethod(
+                        typeof(SortieLionArrivalAdapter),
+                        nameof(GrantPrefix)));
+                harmony.Patch(
+                    sendLetter,
+                    prefix: new HarmonyMethod(
+                        typeof(SortieLionArrivalAdapter),
+                        nameof(SendLetterPrefix)));
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SortieLion scenario arrival "
+                    + "adapter could not be installed: "
+                    + exception.Message);
+            }
         }
 
         public static bool GrantPrefix()
         {
             return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+
+        public static bool SendLetterPrefix()
+        {
+            return !grantingScenarioSortie;
+        }
+
+        public static bool TryGrantScenarioSortie(Map map)
+        {
+            if (map == null || !map.IsPlayerHome)
+            {
+                return false;
+            }
+
+            if (PlayerAlreadyHasSortie())
+            {
+                MarkOriginalGrantResolved();
+                return true;
+            }
+
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                if (component == null || scenarioGrantMethod == null)
+                {
+                    return false;
+                }
+
+                grantingScenarioSortie = true;
+                scenarioGrantMethod.Invoke(component, new object[] { map });
+                grantedField?.SetValue(component, true);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SortieLion could not join after "
+                    + "chapter one: "
+                    + exception.GetBaseException().Message);
+                return false;
+            }
+            finally
+            {
+                grantingScenarioSortie = false;
+            }
+        }
+
+        private static bool PlayerAlreadyHasSortie()
+        {
+            IEnumerable<Pawn> pawns =
+                PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == "Mech_Sortie")
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void MarkOriginalGrantResolved()
+        {
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                grantedField?.SetValue(component, true);
+            }
+            catch
+            {
+                // The player already owns Sortie; failure to mirror the optional
+                // source component must not duplicate or revoke that pawn.
+            }
         }
     }
 

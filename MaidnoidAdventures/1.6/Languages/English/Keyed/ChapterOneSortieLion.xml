@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterOne_AwaitingArchive>Present the recovered ST-01 command archive to a local SteelVivian, or transmit it over the ST-00 link from a powered comms console.</MaidnoidAdventures_ChapterOne_AwaitingArchive>
+  <MaidnoidAdventures_ChapterOne_ContactPending>An encrypted channel to ST-01 SortieLion is opening.</MaidnoidAdventures_ChapterOne_ContactPending>
+  <MaidnoidAdventures_ChapterOne_FirstRaidPending>Prepare for the approaching Unica Reclamation fleet as SortieLion warned.</MaidnoidAdventures_ChapterOne_FirstRaidPending>
+  <MaidnoidAdventures_ChapterOne_FirstRaidActive>Defeat the Unica Reclamation recovery force.</MaidnoidAdventures_ChapterOne_FirstRaidActive>
+  <MaidnoidAdventures_ChapterOne_SecondRaidPending>A follow-up signal has been detected. Prepare for the Neo-Shenlong attack.</MaidnoidAdventures_ChapterOne_SecondRaidPending>
+  <MaidnoidAdventures_ChapterOne_SecondRaidActive>Defeat the Neo-Shenlong follow-up force.</MaidnoidAdventures_ChapterOne_SecondRaidActive>
+  <MaidnoidAdventures_ChapterOne_Complete>Both recovery forces were defeated and ST-01 SortieLion joined the colony.</MaidnoidAdventures_ChapterOne_Complete>
+
+  <MaidnoidAdventures_ChapterOne_NoPower>no power</MaidnoidAdventures_ChapterOne_NoPower>
+  <MaidnoidAdventures_ChapterOne_NoArchive>no reachable ST-01 command archive</MaidnoidAdventures_ChapterOne_NoArchive>
+  <MaidnoidAdventures_ChapterOne_TransmitArchive>Transmit the ST-01 command archive over the ST-00 link</MaidnoidAdventures_ChapterOne_TransmitArchive>
+  <MaidnoidAdventures_ChapterOne_PresentArchive>Present the ST-01 command archive to {0}</MaidnoidAdventures_ChapterOne_PresentArchive>
+  <MaidnoidAdventures_ChapterOne_ArchiveTransmitted>{0} transmitted the ST-01 command archive over the ST-00 link.</MaidnoidAdventures_ChapterOne_ArchiveTransmitted>
+  <MaidnoidAdventures_ChapterOne_ArchivePresented>{0} presented the ST-01 command archive to {1}.</MaidnoidAdventures_ChapterOne_ArchivePresented>
+
+  <MaidnoidAdventures_ChapterOne_ContactTitle>Transmission from ST-01 SortieLion</MaidnoidAdventures_ChapterOne_ContactTitle>
+  <MaidnoidAdventures_ChapterOne_ContactIntro>After several flickers, a maidnoid wearing lion-ear ornaments leans abruptly into view.\n\n“Oh, you really found this record? Thank you! I'm ST-01 SortieLion, First Maid Captain. You can just call me Sortie.”\n\nShe smiles brightly while paging through the archive. The moment she finds the attackers' identification codes, her eyes sharpen.\n\n“The Unica Reclamation fleet is coming first. A Neo-Shenlong signal is following behind. They won't admit they're allies, but they certainly want the same thing.”</MaidnoidAdventures_ChapterOne_ContactIntro>
+  <MaidnoidAdventures_ChapterOne_ContactChoice1>“I called to return your records first.”</MaidnoidAdventures_ChapterOne_ContactChoice1>
+  <MaidnoidAdventures_ChapterOne_ContactChoice2>“The archive also mentioned your bet with Vivian.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
+  <MaidnoidAdventures_ChapterOne_ContactChoice3>“Talk later. Let's stop both recovery forces first.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
+  <MaidnoidAdventures_ChapterOne_ContactReply1>“Aren't you sweet? Do you know how long I've been looking for this?”\n\nSortie mimes hugging the archive, then straightens.\n\n“Then I owe you. Unica is first. They have numbers but sloppy command, so don't let them mass together. Break them apart and I'll keep reading the field for you.”</MaidnoidAdventures_ChapterOne_ContactReply1>
+  <MaidnoidAdventures_ChapterOne_ContactReply2>“W-wait! That page isn't an operational record. Why would Vivian put that in there?”\n\nSortie hurriedly pushes the record out of view and clears her throat.\n\n“We'll discuss the cans after the battle. Unica is approaching now. They're a scattered patchwork fleet, so don't fear the headcount. Take them apart one group at a time!”</MaidnoidAdventures_ChapterOne_ContactReply2>
+  <MaidnoidAdventures_ChapterOne_ContactReply3>“Good. Fast judgment.”\n\nHer scatterbrained expression vanishes and Sortie's voice becomes clipped and precise.\n\n“Unica leads. Neo-Shenlong follows. Do not break formation after the first fight. The second force will be smaller but much tougher. Hold until I can join you.”</MaidnoidAdventures_ChapterOne_ContactReply3>
+  <MaidnoidAdventures_ChapterOne_ContactContinue>Keep the channel open</MaidnoidAdventures_ChapterOne_ContactContinue>
+  <MaidnoidAdventures_ChapterOne_ContactAccepted>SortieLion has begun directing the defense.</MaidnoidAdventures_ChapterOne_ContactAccepted>
+
+  <MaidnoidAdventures_ChapterOne_FirstRaidLabel>Unica recovery force approaching</MaidnoidAdventures_ChapterOne_FirstRaidLabel>
+  <MaidnoidAdventures_ChapterOne_FirstRaidText>A recovery force from {0} is advancing on the colony. They have designated the ST-01 command archive and all Silvertech units as repossessed assets.\n\nSortieLion assesses them as numerous but poorly coordinated. Defeat them in detail.</MaidnoidAdventures_ChapterOne_FirstRaidText>
+  <MaidnoidAdventures_ChapterOne_SecondWarningLabel>Heavy-armored signal approaching</MaidnoidAdventures_ChapterOne_SecondWarningLabel>
+  <MaidnoidAdventures_ChapterOne_SecondWarningText>As the Unica force collapses, a distant signal accelerates. Neo-Shenlong watched the first battle before committing its own force.\n\nKeep formation as SortieLion warned.</MaidnoidAdventures_ChapterOne_SecondWarningText>
+  <MaidnoidAdventures_ChapterOne_SecondRaidLabel>Neo-Shenlong follow-up force approaching</MaidnoidAdventures_ChapterOne_SecondRaidLabel>
+  <MaidnoidAdventures_ChapterOne_SecondRaidText>A follow-up force from {0} is attacking the colony. It is smaller than the first wave, but built around heavier and tougher units.\n\nDefeat them so SortieLion can descend safely.</MaidnoidAdventures_ChapterOne_SecondRaidText>
+
+  <MaidnoidAdventures_ChapterOne_DebugIssued>Chapter 1 SortieLion quest scheduling requested.</MaidnoidAdventures_ChapterOne_DebugIssued>
+  <MaidnoidAdventures_ChapterOne_DebugIssueFailed>Chapter 1 could not be issued. Check Scenario mode, Chapter 0 completion, and whether the same quest is already active.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
+</LanguageData>
