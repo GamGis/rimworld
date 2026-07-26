@@ -37,6 +37,25 @@
           <def>Util_AdjustPointsForDistantFight</def>
         </li>
 
+        <!-- 중장갑·포격 구성이라 4A 보다 한 단계 더 가파르게(1.75배). 하한선 대신 포인트를 키우는 이유는
+             4A 주석·SitePartDef 주석 참고. -->
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>   35,    61</li>
+              <li>  175,   306</li>
+              <li>  300,   525</li>
+              <li>  600,  1050</li>
+              <li> 1000,  1750</li>
+              <li> 1400,  2450</li>
+              <li> 2000,  3500</li>
+              <li> 2500,  4375</li>
+            </points>
+          </curve>
+        </li>
+
         <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
           <storeAs>sitePartDefs</storeAs>
           <storeFactionAs>siteFaction</storeFactionAs>
