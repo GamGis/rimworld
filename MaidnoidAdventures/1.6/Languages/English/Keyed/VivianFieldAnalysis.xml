@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_FieldAnalysis_Request>Request the next field analysis over ST-00</MaidnoidAdventures_FieldAnalysis_Request>
+  <MaidnoidAdventures_FieldAnalysis_RequestVivian>Request the next field analysis from {0}</MaidnoidAdventures_FieldAnalysis_RequestVivian>
   <MaidnoidAdventures_FieldAnalysis_NoPower>the comms console has no power</MaidnoidAdventures_FieldAnalysis_NoPower>
   <MaidnoidAdventures_FieldAnalysis_Preparing>field data preparation: {0} remaining</MaidnoidAdventures_FieldAnalysis_Preparing>
   <MaidnoidAdventures_FieldAnalysis_ReadyLetterLabel>ST-00 field data ready</MaidnoidAdventures_FieldAnalysis_ReadyLetterLabel>
-  <MaidnoidAdventures_FieldAnalysis_ReadyLetterText>SteelVivian has finished preparing the next field dataset. Select a colonist and right-click a powered comms console to request the next field analysis.</MaidnoidAdventures_FieldAnalysis_ReadyLetterText>
+  <MaidnoidAdventures_FieldAnalysis_ReadyLetterText>SteelVivian has finished preparing the next field dataset. Select a colonist and right-click either a powered comms console or a local SteelVivian to request the next field analysis.</MaidnoidAdventures_FieldAnalysis_ReadyLetterText>
   <MaidnoidAdventures_FieldAnalysis_Requested>{0} requested the next field analysis over the ST-00 link.</MaidnoidAdventures_FieldAnalysis_Requested>
+  <MaidnoidAdventures_FieldAnalysis_RequestedVivian>{0} requested the next field analysis from {1}.</MaidnoidAdventures_FieldAnalysis_RequestedVivian>
   <MaidnoidAdventures_FieldAnalysis_Progress>Frontline record reconstruction: {0}/{1} research dossiers submitted</MaidnoidAdventures_FieldAnalysis_Progress>
   <MaidnoidAdventures_FieldAnalysis_Submitted>Frontline reconstruction data submitted. ({0}/{1})</MaidnoidAdventures_FieldAnalysis_Submitted>
   <MaidnoidAdventures_FieldAnalysis_Complete>Frontline record reconstructed. ST-01's command signature has been identified.</MaidnoidAdventures_FieldAnalysis_Complete>

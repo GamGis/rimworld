@@ -575,17 +575,36 @@ namespace MaidnoidAdventures
 
                 Thing consumed = dossier.SplitOff(1);
                 consumed.Destroy(DestroyMode.Vanish);
-                MaidnoidResearchSubmissionRouter.NotifyDossierSubmitted();
-                FleckMaker.ThrowMetaIcon(
-                    CommsConsole.Position,
-                    CommsConsole.Map,
-                    FleckDefOf.Heart);
+                bool credited =
+                    VivianResearchUtility.TrySubmitOrbitalDossier(
+                        CommsConsole.Map,
+                        out Pawn creditedVivian,
+                        out Comp_VivianResearchProgress creditedProgress);
                 Messages.Message(
-                    "MaidnoidAdventures_DossierTrial_Transmitted"
-                        .Translate(pawn.LabelShort),
-                    new LookTargets(pawn, CommsConsole),
+                    credited
+                        ? "MaidnoidAdventures_DossierTrial_TransmittedCredited"
+                            .Translate(
+                                pawn.LabelShort,
+                                creditedVivian.LabelShort,
+                                creditedProgress.SubmittedDossiers,
+                                Comp_VivianResearchProgress
+                                    .MaxSubmittedDossiers)
+                        : "MaidnoidAdventures_DossierTrial_Transmitted"
+                            .Translate(pawn.LabelShort),
+                    credited
+                        ? new LookTargets(
+                            pawn,
+                            CommsConsole,
+                            creditedVivian)
+                        : new LookTargets(pawn, CommsConsole),
                     MessageTypeDefOf.PositiveEvent,
                     false);
+                if (credited)
+                {
+                    VivianResearchUtility.NotifySubmissionMilestone(
+                        creditedVivian,
+                        creditedProgress);
+                }
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;

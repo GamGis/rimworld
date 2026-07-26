@@ -12,6 +12,7 @@
   <MaidnoidAdventures_DossierTrial_NoTradeBeacon>no powered orbital trade beacon</MaidnoidAdventures_DossierTrial_NoTradeBeacon>
   <MaidnoidAdventures_DossierTrial_NoBeaconDossier>no research dossier inside beacon coverage</MaidnoidAdventures_DossierTrial_NoBeaconDossier>
   <MaidnoidAdventures_DossierTrial_Transmitted>{0} transmitted a research dossier over the ST-00 link.</MaidnoidAdventures_DossierTrial_Transmitted>
+  <MaidnoidAdventures_DossierTrial_TransmittedCredited>{0} transmitted a research dossier over the ST-00 link. {1} research collaboration: {2}/{3}</MaidnoidAdventures_DossierTrial_TransmittedCredited>
   <MaidnoidAdventures_DossierTrial_DebugIssued>Research collaboration trial quest scheduling requested.</MaidnoidAdventures_DossierTrial_DebugIssued>
   <MaidnoidAdventures_DossierTrial_DebugIssueFailed>The research collaboration trial could not be issued. Check Scenario mode and local production authorization.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
   <MaidnoidAdventures_DossierTrial_DebugCompleted>Research collaboration trial completed instantly.</MaidnoidAdventures_DossierTrial_DebugCompleted>

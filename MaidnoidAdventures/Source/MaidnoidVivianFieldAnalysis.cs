@@ -154,6 +154,88 @@ namespace MaidnoidAdventures
                 DefDatabase<JobDef>.GetNamedSilentFail(
                     RequestJobDefName);
 
+        public static bool IsVivianRequestEndpoint(Thing endpoint)
+        {
+            Pawn vivian = endpoint as Pawn;
+            return vivian?.Faction == Faction.OfPlayer
+                && VivianResearchUtility.IsSupportedVivian(vivian)
+                && vivian.Spawned
+                && !vivian.Dead
+                && !vivian.Downed;
+        }
+
+        public static bool IsUsableRequestEndpoint(Thing endpoint)
+        {
+            return MaidnoidDossierTrialUtility.IsPoweredComms(endpoint)
+                || IsVivianRequestEndpoint(endpoint);
+        }
+
+        public static FloatMenuOption CreateRequestOption(
+            Pawn worker,
+            Thing endpoint,
+            string label)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (endpoint?.def?.defName == "CommsConsole"
+                && !MaidnoidDossierTrialUtility.IsPoweredComms(endpoint))
+            {
+                return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "MaidnoidAdventures_FieldAnalysis_NoPower"
+                            .Translate()
+                        + ")",
+                    null);
+            }
+
+            int remaining = progress?.VivianFieldAnalysisTicksRemaining ?? 0;
+            if (remaining > 0)
+            {
+                return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "MaidnoidAdventures_FieldAnalysis_Preparing"
+                            .Translate(
+                                GenDate.ToStringTicksToPeriodVerbose(
+                                    remaining))
+                        + ")",
+                    null);
+            }
+
+            if (!worker.CanReserveAndReach(
+                    endpoint,
+                    PathEndMode.Touch,
+                    Danger.Deadly))
+            {
+                return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "CannotReach".Translate()
+                        + ")",
+                    null);
+            }
+
+            return new FloatMenuOption(
+                label,
+                delegate
+                {
+                    JobDef jobDef = RequestJobDef;
+                    if (jobDef == null
+                        || progress?.CanRequestVivianFieldAnalysis != true
+                        || !IsUsableRequestEndpoint(endpoint))
+                    {
+                        return;
+                    }
+
+                    Job job = JobMaker.MakeJob(jobDef, endpoint);
+                    worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                },
+                MenuOptionPriority.High,
+                null,
+                endpoint);
+        }
+
         public static bool TrySchedule()
         {
             MaidnoidCampaignWorldComponent progress =
@@ -358,51 +440,46 @@ namespace MaidnoidAdventures
 
             string label =
                 "MaidnoidAdventures_FieldAnalysis_Request".Translate();
-            if (!MaidnoidDossierTrialUtility.IsPoweredComms(clickedThing))
+            yield return MaidnoidFieldAnalysisUtility.CreateRequestOption(
+                worker,
+                clickedThing,
+                label);
+        }
+    }
+
+    public sealed class
+        FloatMenuOptionProvider_RequestVivianFieldAnalysisFromVivian
+        : FloatMenuOptionProvider
+    {
+        protected override bool Drafted => false;
+        protected override bool Undrafted => true;
+        protected override bool Multiselect => false;
+        protected override bool RequiresManipulation => true;
+
+        public override IEnumerable<FloatMenuOption> GetOptionsFor(
+            Pawn clickedPawn,
+            FloatMenuContext context)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            Pawn worker = context.FirstSelectedPawn;
+            if (progress?.ShouldShowVivianFieldAnalysisRequest != true
+                || !MaidnoidFieldAnalysisUtility
+                    .IsVivianRequestEndpoint(clickedPawn)
+                || worker?.Faction != Faction.OfPlayer
+                || worker.RaceProps?.Humanlike != true
+                || worker.RaceProps.IsMechanoid)
             {
-                yield return new FloatMenuOption(
-                    label
-                        + " ("
-                        + "MaidnoidAdventures_FieldAnalysis_NoPower"
-                            .Translate()
-                        + ")",
-                    null);
                 yield break;
             }
 
-            int remaining = progress.VivianFieldAnalysisTicksRemaining;
-            if (remaining > 0)
-            {
-                yield return new FloatMenuOption(
-                    label
-                        + " ("
-                        + "MaidnoidAdventures_FieldAnalysis_Preparing"
-                            .Translate(
-                                GenDate.ToStringTicksToPeriodVerbose(
-                                    remaining))
-                        + ")",
-                    null);
-                yield break;
-            }
-
-            yield return new FloatMenuOption(
-                label,
-                delegate
-                {
-                    JobDef jobDef =
-                        MaidnoidFieldAnalysisUtility.RequestJobDef;
-                    if (jobDef == null
-                        || !progress.CanRequestVivianFieldAnalysis)
-                    {
-                        return;
-                    }
-
-                    Job job = JobMaker.MakeJob(jobDef, clickedThing);
-                    worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                },
-                MenuOptionPriority.High,
-                null,
-                clickedThing);
+            string label =
+                "MaidnoidAdventures_FieldAnalysis_RequestVivian"
+                    .Translate(clickedPawn.LabelShort);
+            yield return MaidnoidFieldAnalysisUtility.CreateRequestOption(
+                worker,
+                clickedPawn,
+                label);
         }
     }
 
@@ -410,14 +487,17 @@ namespace MaidnoidAdventures
     {
         private const int RequestTicks = 180;
 
-        private Thing CommsConsole =>
+        private Thing RequestEndpoint =>
             job.GetTarget(TargetIndex.A).Thing;
+
+        private Pawn VivianEndpoint =>
+            RequestEndpoint as Pawn;
 
         public override bool TryMakePreToilReservations(
             bool errorOnFailed)
         {
             return pawn.Reserve(
-                CommsConsole,
+                RequestEndpoint,
                 job,
                 1,
                 -1,
@@ -429,14 +509,21 @@ namespace MaidnoidAdventures
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(
-                () => !MaidnoidDossierTrialUtility.IsPoweredComms(
-                        CommsConsole)
+                () => !MaidnoidFieldAnalysisUtility
+                        .IsUsableRequestEndpoint(RequestEndpoint)
                     || MaidnoidCampaignUtility.Progress
                         ?.CanRequestVivianFieldAnalysis != true);
 
             yield return Toils_Goto.GotoThing(
                 TargetIndex.A,
                 PathEndMode.Touch);
+
+            if (VivianEndpoint != null)
+            {
+                yield return MaidnoidDeliveryUtility.HoldRecipientToil(
+                    pawn,
+                    () => VivianEndpoint);
+            }
 
             Toil request = Toils_General.Wait(
                 RequestTicks,
@@ -445,11 +532,19 @@ namespace MaidnoidAdventures
             request.handlingFacing = true;
             request.tickAction = delegate
             {
-                if (CommsConsole != null)
+                if (RequestEndpoint != null)
                 {
-                    pawn.rotationTracker.FaceTarget(CommsConsole);
+                    pawn.rotationTracker.FaceTarget(RequestEndpoint);
+                    VivianEndpoint?.rotationTracker.FaceTarget(pawn);
                 }
             };
+            if (VivianEndpoint != null)
+            {
+                MaidnoidDeliveryUtility.AttachRelease(
+                    request,
+                    pawn,
+                    () => VivianEndpoint);
+            }
             yield return request;
 
             Toil finish = new Toil();
@@ -462,10 +557,16 @@ namespace MaidnoidAdventures
                     return;
                 }
 
+                Pawn vivian = VivianEndpoint;
                 Messages.Message(
-                    "MaidnoidAdventures_FieldAnalysis_Requested"
-                        .Translate(pawn.LabelShort),
-                    new LookTargets(pawn, CommsConsole),
+                    vivian != null
+                        ? "MaidnoidAdventures_FieldAnalysis_RequestedVivian"
+                            .Translate(
+                                pawn.LabelShort,
+                                vivian.LabelShort)
+                        : "MaidnoidAdventures_FieldAnalysis_Requested"
+                            .Translate(pawn.LabelShort),
+                    new LookTargets(pawn, RequestEndpoint),
                     MessageTypeDefOf.PositiveEvent,
                     false);
             };

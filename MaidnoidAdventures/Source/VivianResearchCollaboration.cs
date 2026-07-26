@@ -244,6 +244,95 @@ namespace MaidnoidAdventures
         }
 
         public static JobDef GiveDossierJob => giveDossierJob ?? (giveDossierJob = DefDatabase<JobDef>.GetNamedSilentFail(JobDefName));
+
+        public static bool TrySubmitOrbitalDossier(
+            Map preferredMap,
+            out Pawn creditedVivian,
+            out Comp_VivianResearchProgress creditedProgress)
+        {
+            creditedVivian = FindOrbitalSubmissionRecipient(preferredMap);
+            creditedProgress = GetProgress(creditedVivian);
+            if (creditedProgress?.TrySubmitDossier() == true)
+            {
+                return true;
+            }
+
+            creditedVivian = null;
+            creditedProgress = null;
+            MaidnoidResearchSubmissionRouter.NotifyDossierSubmitted();
+            return false;
+        }
+
+        public static void NotifySubmissionMilestone(
+            Pawn vivian,
+            Comp_VivianResearchProgress progress)
+        {
+            if (vivian == null || progress == null)
+            {
+                return;
+            }
+
+            if (progress.FullyCollaborating)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_VivianResearch_FullyCollaborating"
+                        .Translate(vivian.LabelShort),
+                    vivian,
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+            }
+            else if (progress.SubmittedDossiers
+                % Comp_VivianResearchProgress.MilestoneInterval == 0)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_VivianResearch_Milestone".Translate(
+                        vivian.LabelShort,
+                        progress.SubmittedDossiers),
+                    vivian,
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+            }
+        }
+
+        private static Pawn FindOrbitalSubmissionRecipient(Map preferredMap)
+        {
+            IReadOnlyList<Pawn> localPawns =
+                preferredMap?.mapPawns?.AllPawnsSpawned;
+            if (localPawns != null)
+            {
+                for (int index = 0; index < localPawns.Count; index++)
+                {
+                    Pawn candidate = localPawns[index];
+                    if (CanReceiveOrbitalSubmission(candidate))
+                    {
+                        return candidate;
+                    }
+                }
+            }
+
+            foreach (Pawn candidate in PawnsFinder
+                .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+            {
+                if (candidate?.Map == preferredMap)
+                {
+                    continue;
+                }
+
+                if (CanReceiveOrbitalSubmission(candidate))
+                {
+                    return candidate;
+                }
+            }
+
+            return null;
+        }
+
+        private static bool CanReceiveOrbitalSubmission(Pawn candidate)
+        {
+            return candidate?.Faction == Faction.OfPlayer
+                && !candidate.Dead
+                && GetProgress(candidate)?.FullyCollaborating == false;
+        }
     }
 
     public class FloatMenuOptionProvider_GiveVivianResearchDossier : FloatMenuOptionProvider
@@ -357,24 +446,9 @@ namespace MaidnoidAdventures
                     MessageTypeDefOf.PositiveEvent,
                     false);
 
-                if (progress.FullyCollaborating)
-                {
-                    Messages.Message(
-                        "MaidnoidAdventures_VivianResearch_FullyCollaborating".Translate(Vivian.LabelShort),
-                        Vivian,
-                        MessageTypeDefOf.PositiveEvent,
-                        false);
-                }
-                else if (progress.SubmittedDossiers % Comp_VivianResearchProgress.MilestoneInterval == 0)
-                {
-                    Messages.Message(
-                        "MaidnoidAdventures_VivianResearch_Milestone".Translate(
-                            Vivian.LabelShort,
-                            progress.SubmittedDossiers),
-                        Vivian,
-                        MessageTypeDefOf.PositiveEvent,
-                        false);
-                }
+                VivianResearchUtility.NotifySubmissionMilestone(
+                    Vivian,
+                    progress);
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;

@@ -12,6 +12,7 @@
   <MaidnoidAdventures_DossierTrial_NoTradeBeacon>전원이 공급되는 궤도 무역 송신기가 없음</MaidnoidAdventures_DossierTrial_NoTradeBeacon>
   <MaidnoidAdventures_DossierTrial_NoBeaconDossier>송신기 범위에 연구 협력 기록이 없음</MaidnoidAdventures_DossierTrial_NoBeaconDossier>
   <MaidnoidAdventures_DossierTrial_Transmitted>{0}(이)가 연구 협력 기록을 ST-00 회선으로 전송했습니다.</MaidnoidAdventures_DossierTrial_Transmitted>
+  <MaidnoidAdventures_DossierTrial_TransmittedCredited>{0}(이)가 연구 협력 기록을 ST-00 회선으로 전송했습니다. {1} 연구 협력: {2}/{3}</MaidnoidAdventures_DossierTrial_TransmittedCredited>
   <MaidnoidAdventures_DossierTrial_DebugIssued>연구 협력 시험 임무 발행을 요청했습니다.</MaidnoidAdventures_DossierTrial_DebugIssued>
   <MaidnoidAdventures_DossierTrial_DebugIssueFailed>연구 협력 시험 임무를 발행할 수 없습니다. 시나리오 모드와 현지 생산 인증 완료 상태를 확인하십시오.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
   <MaidnoidAdventures_DossierTrial_DebugCompleted>연구 협력 시험을 즉시 완료했습니다.</MaidnoidAdventures_DossierTrial_DebugCompleted>
