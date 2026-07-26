@@ -145,7 +145,7 @@ namespace MaidnoidAdventures
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Thirtyfox",
-                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidMilestone.AzurCorpsUnlocked,
                 MaidnoidProductionTier.MassProduced)
         };
 
