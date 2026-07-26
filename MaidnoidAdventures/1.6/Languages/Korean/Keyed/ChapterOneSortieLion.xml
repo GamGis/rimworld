@@ -16,7 +16,7 @@
   <MaidnoidAdventures_ChapterOne_ArchivePresented>{0}(이)가 {1}에게 ST-01 지휘 기록을 전달했습니다.</MaidnoidAdventures_ChapterOne_ArchivePresented>
 
   <MaidnoidAdventures_ChapterOne_ContactTitle>ST-01 솔티라이언으로부터의 교신</MaidnoidAdventures_ChapterOne_ContactTitle>
-  <MaidnoidAdventures_ChapterOne_ContactIntro>화면이 몇 번 깜빡인 뒤, 별 장식이 달린 머리끈으로 사이드 포니테일을 묶은 메이드노이드가 불쑥 얼굴을 내밉니다.\n\n“어머, 이 기록을 진짜 찾아 준 거야? 고마워! 난 ST-01 솔티라이언. 제1 메이드장이고, 앞으로는 편하게 솔티라고 불러도 돼.”\n\n그녀는 밝게 웃으며 기록을 넘겨보다가, 공격 함대의 식별표를 발견한 순간 눈빛을 바꿉니다.\n\n“유니카 재건 선단이 먼저 오고 있어. 뒤에는 신 셴롱 상회 신호도 붙었네. 둘이 한편인 척은 안 하면서, 노리는 건 똑같은가 봐.”</MaidnoidAdventures_ChapterOne_ContactIntro>
+  <MaidnoidAdventures_ChapterOne_ContactIntro>화면이 몇 번 깜빡인 뒤, 별 장식이 달린 머리끈을 한 메이드노이드가 불쑥 얼굴을 내밉니다.\n\n“어머, 이 기록을 진짜 찾아 준 거야? 고마워! 난 ST-01 솔티라이언. 제1 메이드장이고, 앞으로는 편하게 솔티라고 불러도 돼.”\n\n그녀는 밝게 웃으며 기록을 넘겨보다가, 공격 함대의 식별표를 발견한 순간 눈빛을 바꿉니다.\n\n“유니카 재건 선단이 먼저 오고 있어. 뒤에는 신 셴롱 상회 신호도 붙었네. 둘이 한편인 척은 안 하면서, 노리는 건 똑같은가 봐.”</MaidnoidAdventures_ChapterOne_ContactIntro>
   <MaidnoidAdventures_ChapterOne_ContactChoice1>“네 기록부터 돌려주려고 연락했어.”</MaidnoidAdventures_ChapterOne_ContactChoice1>
   <MaidnoidAdventures_ChapterOne_ContactChoice2>“비비안에게 진 내기 얘기도 들어 있었어.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
   <MaidnoidAdventures_ChapterOne_ContactChoice3>“잡담은 나중에. 두 회수대부터 막자.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
@@ -35,4 +35,9 @@
 
   <MaidnoidAdventures_ChapterOne_DebugIssued>1장 솔티라이언 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterOne_DebugIssued>
   <MaidnoidAdventures_ChapterOne_DebugIssueFailed>1장 임무를 발행할 수 없습니다. 시나리오 모드, 0장 완료 상태, 진행 중인 동일 임무를 확인하십시오.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
+
+  <MaidnoidAdventures_SortieAbility_ShieldLocked>3장 개척 항로에서 첫 거점을 소탕해야 방패 분대 호출 권한이 열립니다.</MaidnoidAdventures_SortieAbility_ShieldLocked>
+  <MaidnoidAdventures_SortieAbility_CompanyLocked>4장 전초기지에서 적의 배치 자료를 회수해야 중대 강하 권한이 열립니다.</MaidnoidAdventures_SortieAbility_CompanyLocked>
+  <MaidnoidAdventures_SortieAbility_ShieldUnlocked>새 항로가 ST-01 지휘망에 연결되었습니다. 솔티라이언의 방패 분대 호출 권한이 해금되었습니다.</MaidnoidAdventures_SortieAbility_ShieldUnlocked>
+  <MaidnoidAdventures_SortieAbility_CompanyUnlocked>회수한 적 배치 자료가 ST-01 지휘망에 반영되었습니다. 솔티라이언의 중대 강하 권한이 해금되었습니다.</MaidnoidAdventures_SortieAbility_CompanyUnlocked>
 </LanguageData>

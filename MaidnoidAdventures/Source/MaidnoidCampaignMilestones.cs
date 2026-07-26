@@ -74,6 +74,8 @@ namespace MaidnoidAdventures
             }
 
             completedMilestones.Add(milestone);
+            MaidnoidSortieAbilityProgression.NotifyMilestoneCompleted(
+                milestone);
             if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
             {
                 BeginVivianFieldAnalysisPreparation();
