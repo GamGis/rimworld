@@ -34,13 +34,16 @@ namespace MaidnoidAdventures
     {
         public static void TryInstall(Harmony harmony)
         {
-            MethodInfo target = AccessTools.Method(
+            MethodInfo rowTarget = AccessTools.Method(
                 typeof(MainTabWindow_Quests),
                 "DoRow");
-            if (target == null)
+            MethodInfo detailsTarget = AccessTools.Method(
+                typeof(MainTabWindow_Quests),
+                "DoCharityIcon");
+            if (rowTarget == null || detailsTarget == null)
             {
                 Log.Warning(
-                    "[MaidnoidAdventures] Quest row icon entry point "
+                    "[MaidnoidAdventures] Quest icon entry points "
                     + "was not found; per-chapter icons are inactive.");
                 return;
             }
@@ -49,11 +52,18 @@ namespace MaidnoidAdventures
             {
                 var postfix = new HarmonyMethod(
                     typeof(MaidnoidQuestIconOverride),
-                    nameof(DrawQuestIconPostfix))
+                        nameof(DrawQuestIconPostfix))
                 {
                     priority = Priority.Last
                 };
-                harmony.Patch(target, postfix: postfix);
+                var detailsPostfix = new HarmonyMethod(
+                    typeof(MaidnoidQuestIconOverride),
+                    nameof(DrawSelectedQuestIconPostfix))
+                {
+                    priority = Priority.Last
+                };
+                harmony.Patch(rowTarget, postfix: postfix);
+                harmony.Patch(detailsTarget, postfix: detailsPostfix);
             }
             catch (Exception exception)
             {
@@ -94,6 +104,34 @@ namespace MaidnoidAdventures
                 rect.y + rect.height / 2f - 7f,
                 15f,
                 15f);
+            GUI.DrawTexture(iconRect, icon);
+        }
+
+        public static void DrawSelectedQuestIconPostfix(
+            Rect innerRect,
+            Quest ___selected)
+        {
+            MaidnoidQuestIconExtension extension =
+                ___selected?.root
+                    ?.GetModExtension<MaidnoidQuestIconExtension>();
+            Texture2D icon = extension?.Icon;
+            if (icon == null)
+            {
+                return;
+            }
+
+            bool charity =
+                ___selected.charity && ModsConfig.IdeologyActive;
+            Rect iconRect = new Rect(
+                innerRect.xMax - 32f - 26f - 32f - 4f,
+                innerRect.y,
+                32f,
+                32f);
+            if (charity)
+            {
+                iconRect.x -= 36f;
+            }
+
             GUI.DrawTexture(iconRect, icon);
         }
     }
