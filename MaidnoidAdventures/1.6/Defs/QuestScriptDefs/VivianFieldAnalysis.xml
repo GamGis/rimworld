@@ -9,7 +9,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[0-4] 끊어진 전선 기록</li>
+        <li>questName->끊어진 전선 기록</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -57,6 +57,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>VivianFieldAnalysisRequested</requiredMilestone>
         <blockedByMilestone>VivianFieldAnalysisCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-4</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

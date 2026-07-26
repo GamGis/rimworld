@@ -9,7 +9,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[1-2] 라이언하트 현지 편제</li>
+        <li>questName->라이언하트 현지 편제</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -60,6 +60,9 @@
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
         <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-2</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

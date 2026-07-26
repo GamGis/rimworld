@@ -16,7 +16,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[0-1] 실버테크 회선</li>
+        <li>questName->실버테크 회선</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -71,6 +71,9 @@
       <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
         <requiresMechlink>true</requiresMechlink>
         <blockedByMilestone>VivianCorpsUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-1</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

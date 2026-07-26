@@ -1189,3 +1189,10 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 [2026-07-26] Codex — 연구 협력 기록 텍스처 교체
 - 사용자가 제공한 512×512 투명 PNG를 `ResearchDossier`의 정본 텍스처로 반영.
 - 검은 외곽선과 흰 서류 면을 강화해 바닥·저장구역 및 작업 메뉴에서 일반 연구 작업대와 더 쉽게 구분되도록 정리.
+
+[2026-07-26] Codex — 퀘스트 장·편 대괄호 Grammar 오류 수정
+- RimWorld Grammar가 `questName->[1-2] ...`의 대괄호를 `1-2` 규칙 호출로 해석해 `ERR:` 제목을 만들던 원인을 엔진 코드에서 확인.
+- 11개 퀘스트의 한·영 `questNameRules`에는 안전한 순수 제목만 남기고, 각 QuestScriptDef의 `MaidnoidQuestDisplayNameExtension.number`가 장·편 번호를 소유하도록 분리.
+- 이름 문법 해석이 끝난 뒤 MA 퀘스트에만 ASCII `[장-편]`을 붙이는 중앙 Harmony 계층을 추가. 3장처럼 동적 문법 심볼을 쓰는 제목도 먼저 정상 해석한 뒤 번호를 붙인다.
+- 로드 시 기존 `ERR: [장-편] 제목`도 같은 번호 계약으로 자동 복구하여 진행 중 퀘스트와 누적 진행률을 보존.
+- Release 빌드 성공, 전체 1.6 XML 102개 파싱, 번호 확장 11개·중복 0·위험한 한·영 직접 접두사 0 확인. DLL과 대표 XML의 작업공간·배포본 SHA256 일치.

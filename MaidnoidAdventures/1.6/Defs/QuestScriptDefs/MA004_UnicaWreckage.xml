@@ -13,7 +13,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[4-1] 유니카의 잔해</li>
+        <li>questName->유니카의 잔해</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -125,6 +125,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>AzurCorpsUnlocked</requiredMilestone>
         <blockedByMilestone>UnicaIntelRecovered</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>4-1</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- Chapter 4 - Act 2. Node path: root.nodes.9 is the AllEnemiesDefeated signal, .node.nodes.0 its letter. -->
-  <MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>questName->[4-2] Shenlong's Jump Route</MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>questName->Shenlong's Jump Route</MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>
   <MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>questDescription->Chapter 4 - Act 2 - Shenlong's Jump Route\n\nWreckage alone brings nothing back. You also need the coordinates of that thousand-year-old battlefield and the procedure for reaching a sealed core.\n\nAzurtrail worked back through the route ledgers and found where that material went: a Neo-Shenlong Trading Company transit depot. It is filed as cargo with its origin scrubbed off, bundled together with Shenlong Heavy Industries' jump-technology documents, and it is due to be passed on.\n\n[allSitePartsDescriptions].\n\nTake the transit depot and recover the ledgers and access procedures. Once the next load ships out, the material scatters.</MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>
 
   <MaidnoidAdventures_ShenlongJumpRoute.root.nodes.9.node.nodes.0.label>Shenlong intel recovered</MaidnoidAdventures_ShenlongJumpRoute.root.nodes.9.node.nodes.0.label>

@@ -16,7 +16,7 @@
     <autoAccept>true</autoAccept>
     <questNameRules>
       <rulesStrings>
-        <li>questName->[3-1] 개척 항로: [problemCauserLabel]</li>
+        <li>questName->개척 항로: [problemCauserLabel]</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -87,5 +87,11 @@
         </li>
       </nodes>
     </root>
+
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>3-1</number>
+      </li>
+    </modExtensions>
   </QuestScriptDef>
 </Defs>

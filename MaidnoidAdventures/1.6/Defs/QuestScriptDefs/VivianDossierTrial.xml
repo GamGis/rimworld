@@ -9,7 +9,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[0-3] 검증 가능한 기록</li>
+        <li>questName->검증 가능한 기록</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -56,6 +56,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>VivianProductionUnlocked</requiredMilestone>
         <blockedByMilestone>VivianDossierTrialCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-3</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

@@ -10,7 +10,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[1-1] 내기의 패자</li>
+        <li>questName->내기의 패자</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -64,6 +64,9 @@
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
         <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-1</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

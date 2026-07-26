@@ -9,7 +9,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[0-2] 현지 생산 인증</li>
+        <li>questName->현지 생산 인증</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -62,6 +62,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>VivianCorpsUnlocked</requiredMilestone>
         <blockedByMilestone>VivianProductionUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-2</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

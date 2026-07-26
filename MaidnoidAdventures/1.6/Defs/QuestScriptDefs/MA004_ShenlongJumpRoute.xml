@@ -13,7 +13,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[4-2] 셴롱의 도약로</li>
+        <li>questName->셴롱의 도약로</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -121,6 +121,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>AzurCorpsUnlocked</requiredMilestone>
         <blockedByMilestone>ShenlongIntelRecovered</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>4-2</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

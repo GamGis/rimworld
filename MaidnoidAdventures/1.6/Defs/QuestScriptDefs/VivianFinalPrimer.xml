@@ -10,7 +10,7 @@
 
     <questNameRules>
       <rulesStrings>
-        <li>questName->[0-5] 남겨진 라이언하트 신호</li>
+        <li>questName->남겨진 라이언하트 신호</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
@@ -124,6 +124,9 @@
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>VivianFieldAnalysisCompleted</requiredMilestone>
         <blockedByMilestone>VivianFinalPrimerCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-5</number>
       </li>
     </modExtensions>
   </QuestScriptDef>
