@@ -188,15 +188,6 @@
           <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>         <!-- Heavy/High + 강화 총열 2 -->
         </options>
       </li>
-      <li>
-        <kindDef>MaidnoidAdventures_AirInterception</kindDef>
-        <commonality>100</commonality>
-        <options>
-          <Mech_Shurike MayRequire="silversol.Azur">6</Mech_Shurike>
-          <Mech_Honeywing MayRequire="silversol.Azur">5</Mech_Honeywing>
-          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>
-        </options>
-      </li>
     </pawnGroupMakers>
   </FactionDef>
 </Defs>

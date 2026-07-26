@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_ChapterTwo_RaidPending>Prepare for the approach of the Neo-Shenlong air interception wing warned of by SortieLion.</MaidnoidAdventures_ChapterTwo_RaidPending>
-  <MaidnoidAdventures_ChapterTwo_RaidActive>Defeat the Neo-Shenlong Trading Company's air interception wing.</MaidnoidAdventures_ChapterTwo_RaidActive>
+  <MaidnoidAdventures_ChapterTwo_RaidPending>Prepare for the Neo-Shenlong flight squadron arriving in two days, as warned by SortieLion.</MaidnoidAdventures_ChapterTwo_RaidPending>
+  <MaidnoidAdventures_ChapterTwo_RaidActive>Defeat the Neo-Shenlong Trading Company's flight squadron.</MaidnoidAdventures_ChapterTwo_RaidActive>
   <MaidnoidAdventures_ChapterTwo_ContactPending>SortieLion is opening a channel to ST-02 Azurtrail.</MaidnoidAdventures_ChapterTwo_ContactPending>
-  <MaidnoidAdventures_ChapterTwo_Complete>The air interception wing was defeated and ST-02 Azurtrail joined the colony.</MaidnoidAdventures_ChapterTwo_Complete>
+  <MaidnoidAdventures_ChapterTwo_Complete>The flight squadron was defeated and ST-02 Azurtrail joined the colony.</MaidnoidAdventures_ChapterTwo_Complete>
 
-  <MaidnoidAdventures_ChapterTwo_BriefingLabel>Air interception signal</MaidnoidAdventures_ChapterTwo_BriefingLabel>
-  <MaidnoidAdventures_ChapterTwo_BriefingText>The Neo-Shenlong Trading Company traced the Lionheart production certification signal and dispatched a flight wing.\n\n“Now, chasing flying girls around on foot is exactly what they want. Hold your cover and cut them down when they descend. I also have someone to introduce once this is over.”\n\nSortieLion begins checking the colony's firing positions.</MaidnoidAdventures_ChapterTwo_BriefingText>
-  <MaidnoidAdventures_ChapterTwo_RaidLabel>Neo-Shenlong air interception wing</MaidnoidAdventures_ChapterTwo_RaidLabel>
-  <MaidnoidAdventures_ChapterTwo_RaidText>An air interception wing belonging to {0} is entering the colony. It consists of copied Shurike, Honeywing, and Phoenixia flight units.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
+  <MaidnoidAdventures_ChapterTwo_BriefingLabel>Flight squadron approach signal</MaidnoidAdventures_ChapterTwo_BriefingLabel>
+  <MaidnoidAdventures_ChapterTwo_BriefingText>The Neo-Shenlong Trading Company traced the Lionheart production certification signal and dispatched a small flight squadron.\n\n“Now, chasing flying girls around on foot is exactly what they want. Hold your cover and cut them down when they descend. I also have someone to introduce once this is over.”\n\nThe squadron will arrive in two days. SortieLion begins checking the colony's firing positions.</MaidnoidAdventures_ChapterTwo_BriefingText>
+  <MaidnoidAdventures_ChapterTwo_RaidLabel>Neo-Shenlong flight squadron</MaidnoidAdventures_ChapterTwo_RaidLabel>
+  <MaidnoidAdventures_ChapterTwo_RaidText>A flight squadron belonging to {0} is entering the colony. It is a copied formation of three Shurikes and three Honeywings.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
 
   <MaidnoidAdventures_ChapterTwo_ContactTitle>First transmission with ST-02 Azurtrail</MaidnoidAdventures_ChapterTwo_ContactTitle>
   <MaidnoidAdventures_ChapterTwo_ContactIntro>At one edge of the screen, Sortie pushes someone else into the channel.\n\n“Azur, we cleaned up the girls flying around under your name, so take some responsibility. If the sky stays empty, they'll come back the same way.”\n\nThe golden-eyed maidnoid narrows her eyes and offers an exceedingly graceful smile.\n\n“My, sister, charging me for brand management is terribly unfair. Still, this route and this colony appear to have more investment value than expected. I am ST-02 Azurtrail. Supply and reconnaissance flights are my specialty.”</MaidnoidAdventures_ChapterTwo_ContactIntro>

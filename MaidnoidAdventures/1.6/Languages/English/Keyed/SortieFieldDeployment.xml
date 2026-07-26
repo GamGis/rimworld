@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieField_Awaiting>Deploy a player-owned SortieLion and two combat-ready Dandylions on the same colony map.</MaidnoidAdventures_SortieField_Awaiting>
-  <MaidnoidAdventures_SortieField_RaidPending>The first local formation is ready. Prepare for the Unica recovery team following the production certification signal.</MaidnoidAdventures_SortieField_RaidPending>
+  <MaidnoidAdventures_SortieField_RaidPending>The first local formation is ready. Prepare for a Unica recovery team arriving in one day.</MaidnoidAdventures_SortieField_RaidPending>
   <MaidnoidAdventures_SortieField_RaidActive>Defeat the Unica Reclamation Fleet team sent to seize the local production line.</MaidnoidAdventures_SortieField_RaidActive>
   <MaidnoidAdventures_SortieField_Complete>The first local formation passed its field trial and Lionetta production was authorized.</MaidnoidAdventures_SortieField_Complete>
 
   <MaidnoidAdventures_SortieField_BriefingLabel>Lionheart's first local front</MaidnoidAdventures_SortieField_BriefingLabel>
-  <MaidnoidAdventures_SortieField_BriefingText>SortieLion binds the control bands of two Dandylions together and adds the first local formation to the colony's defensive line.\n\n“Good. They haven't a single expensive part between them, but they're perfectly good at blowing doors off! There's a Unica recovery team following our certification signal. Let's show them my girls aren't just numbers on paper.”\n\nA Unica Reclamation Fleet recovery team will approach shortly.</MaidnoidAdventures_SortieField_BriefingText>
+  <MaidnoidAdventures_SortieField_BriefingText>SortieLion binds the control bands of two Dandylions together and adds the first local formation to the colony's defensive line.\n\n“Good. They haven't a single expensive part between them, but they're perfectly good at blowing doors off! There's a Unica recovery team following our certification signal. Let's show them my girls aren't just numbers on paper.”\n\nA Unica Reclamation Fleet recovery team will reach the colony in one day.</MaidnoidAdventures_SortieField_BriefingText>
   <MaidnoidAdventures_SortieField_RaidLabel>Local production recovery team</MaidnoidAdventures_SortieField_RaidLabel>
   <MaidnoidAdventures_SortieField_RaidText>A recovery team belonging to {0} is entering the colony after tracing the Lionheart production certification signal. They have designated the newly gestated units and their production records as assets for seizure.\n\nDefeat them with SortieLion and the Dandylions' first local formation.</MaidnoidAdventures_SortieField_RaidText>
 

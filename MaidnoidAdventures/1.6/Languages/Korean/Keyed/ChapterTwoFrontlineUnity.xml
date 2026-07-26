@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_ChapterTwo_RaidPending>솔티라이언의 경고에 따라 신 셴롱 공중 요격대의 접근에 대비하십시오.</MaidnoidAdventures_ChapterTwo_RaidPending>
-  <MaidnoidAdventures_ChapterTwo_RaidActive>신 셴롱 상회의 공중 요격대를 격퇴하십시오.</MaidnoidAdventures_ChapterTwo_RaidActive>
+  <MaidnoidAdventures_ChapterTwo_RaidPending>솔티라이언의 경고에 따라 이틀 뒤 도착할 신 셴롱 비행 편대에 대비하십시오.</MaidnoidAdventures_ChapterTwo_RaidPending>
+  <MaidnoidAdventures_ChapterTwo_RaidActive>신 셴롱 상회의 비행 편대를 격퇴하십시오.</MaidnoidAdventures_ChapterTwo_RaidActive>
   <MaidnoidAdventures_ChapterTwo_ContactPending>솔티라이언이 ST-02 아주르트레일과의 회선을 연결하고 있습니다.</MaidnoidAdventures_ChapterTwo_ContactPending>
-  <MaidnoidAdventures_ChapterTwo_Complete>공중 요격대를 격퇴했고 ST-02 아주르트레일이 합류했습니다.</MaidnoidAdventures_ChapterTwo_Complete>
+  <MaidnoidAdventures_ChapterTwo_Complete>비행 편대를 격퇴했고 ST-02 아주르트레일이 합류했습니다.</MaidnoidAdventures_ChapterTwo_Complete>
 
-  <MaidnoidAdventures_ChapterTwo_BriefingLabel>공중 요격 신호</MaidnoidAdventures_ChapterTwo_BriefingLabel>
-  <MaidnoidAdventures_ChapterTwo_BriefingText>라이언하트 생산 인증 신호를 추적하던 신 셴롱 상회가 비행 편대를 보냈습니다.\n\n“자, 지상에서 날아다니는 애들을 쫓아다니면 저쪽 뜻대로 되는 거야. 엄폐 지키고, 내려오는 순간만 끊어 내자. 이 전투가 끝나면 소개해 줄 사람도 있고.”\n\n솔티라이언이 정착지의 사격 진지를 점검하기 시작했습니다.</MaidnoidAdventures_ChapterTwo_BriefingText>
-  <MaidnoidAdventures_ChapterTwo_RaidLabel>신 셴롱 공중 요격대</MaidnoidAdventures_ChapterTwo_RaidLabel>
-  <MaidnoidAdventures_ChapterTwo_RaidText>{0} 소속 공중 요격대가 정착지로 진입합니다. 슈라이크·허니윙·페닉시아로 이루어진 카피 비행 편대입니다.\n\n엄폐와 집중 사격으로 각 기체가 착륙하거나 사선에 들어오는 순간을 노리십시오.</MaidnoidAdventures_ChapterTwo_RaidText>
+  <MaidnoidAdventures_ChapterTwo_BriefingLabel>비행 편대 접근 신호</MaidnoidAdventures_ChapterTwo_BriefingLabel>
+  <MaidnoidAdventures_ChapterTwo_BriefingText>라이언하트 생산 인증 신호를 추적하던 신 셴롱 상회가 소규모 비행 편대를 보냈습니다.\n\n“자, 지상에서 날아다니는 애들을 쫓아다니면 저쪽 뜻대로 되는 거야. 엄폐 지키고, 내려오는 순간만 끊어 내자. 이 전투가 끝나면 소개해 줄 사람도 있고.”\n\n편대는 이틀 뒤 도착합니다. 솔티라이언이 정착지의 사격 진지를 점검하기 시작했습니다.</MaidnoidAdventures_ChapterTwo_BriefingText>
+  <MaidnoidAdventures_ChapterTwo_RaidLabel>신 셴롱 비행 편대</MaidnoidAdventures_ChapterTwo_RaidLabel>
+  <MaidnoidAdventures_ChapterTwo_RaidText>{0} 소속 비행 편대가 정착지로 진입합니다. 슈라이크 3기와 허니윙 3기로 이루어진 카피 편대입니다.\n\n엄폐와 집중 사격으로 각 기체가 착륙하거나 사선에 들어오는 순간을 노리십시오.</MaidnoidAdventures_ChapterTwo_RaidText>
 
   <MaidnoidAdventures_ChapterTwo_ContactTitle>ST-02 아주르트레일과의 첫 교신</MaidnoidAdventures_ChapterTwo_ContactTitle>
   <MaidnoidAdventures_ChapterTwo_ContactIntro>화면 한쪽에서 솔티가 누군가를 회선 안으로 밀어 넣습니다.\n\n“아주르, 네 이름 팔아서 날아온 애들까지 우리가 정리했으니 책임 좀 져. 공중이 비어 있으면 다음에도 저런 식으로 올 거야.”\n\n금빛 눈을 가늘게 뜬 메이드노이드는 아주 우아한 미소를 지어 보입니다.\n\n“어머, 언니도 참. 브랜드 관리 비용을 제게 청구하다니 너무하시네요. 하지만 이 항로와 정착지는... 생각보다 투자 가치가 있어 보이는군요. ST-02 아주르트레일입니다. 보급과 정찰 비행은 제 전문이지요.”</MaidnoidAdventures_ChapterTwo_ContactIntro>

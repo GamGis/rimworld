@@ -103,7 +103,7 @@ namespace MaidnoidAdventures
         private const string UnicaFactionDefName =
             "MaidnoidAdventures_UnicaReclamation";
         private const string LionheartCoreDefName = "Subcorelion";
-        private const int BriefingToRaidDelayTicks = 1200;
+        private const int BriefingToRaidDelayTicks = 60000;
         private const int RaidRetryTicks = 2500;
 
         public float raidPointsFactor = 0.75f;

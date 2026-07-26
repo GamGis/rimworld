@@ -15,7 +15,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 4편 - 전선 단결\n\n라이언하트의 첫 현지 전선이 유니카 회수대를 물리치자, 신 셴롱 상회가 아주르트레일 계열의 시판 카피 기체를 끌고 정착지 방어망을 시험하려 합니다. 슈라이크·허니윙·페닉시아로 구성된 공중 요격대입니다.\n\n솔티라이언은 지상 전선만으로 이들을 쫓아다니지 말고, 사격 진지와 엄폐를 지키며 착륙하거나 사선에 들어오는 순간을 노리라고 조언했습니다. 공중 요격대를 격퇴하십시오.\n\n전투가 끝나면 솔티가 ST-02 아주르트레일과 직접 회선을 연결합니다. 이것이 라이언하트가 단독으로 치르는 1장의 마지막 전투입니다.</li>
+        <li>questDescription->1장 4편 - 전선 단결\n\n라이언하트의 첫 현지 전선이 유니카 회수대를 물리치자, 신 셴롱 상회가 아주르트레일 계열의 시판 카피 기체를 끌고 정착지 방어망을 시험하려 합니다. 슈라이크와 허니윙으로 구성된 소규모 비행 편대입니다.\n\n솔티라이언은 지상 전선만으로 이들을 쫓아다니지 말고, 사격 진지와 엄폐를 지키며 착륙하거나 사선에 들어오는 순간을 노리라고 조언했습니다. 비행 편대를 격퇴하십시오.\n\n전투가 끝나면 솔티가 ST-02 아주르트레일과 직접 회선을 연결합니다. 이것이 라이언하트가 단독으로 치르는 1장의 마지막 전투입니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -23,8 +23,6 @@
       <nodes>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterTwo">
           <outSignalComplete>AzurJoined</outSignalComplete>
-          <raidPointsFactor>1.0</raidPointsFactor>
-          <raidMinPoints>450</raidMinPoints>
         </li>
 
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">

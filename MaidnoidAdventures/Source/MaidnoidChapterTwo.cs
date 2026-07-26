@@ -52,13 +52,10 @@ namespace MaidnoidAdventures
     {
         private const string ShenlongFactionDefName =
             "MaidnoidAdventures_NeoShenlong";
-        private const string AirWingGroupDefName =
-            "MaidnoidAdventures_AirInterception";
-        private const int BriefingToRaidDelayTicks = 1200;
+        private const string ShurikeKindDefName = "Mech_Shurike";
+        private const string HoneywingKindDefName = "Mech_Honeywing";
+        private const int BriefingToRaidDelayTicks = 120000;
         private const int RaidRetryTicks = 2500;
-
-        public float raidPointsFactor = 1f;
-        public float raidMinPoints = 450f;
 
         private MaidnoidChapterTwoStage stage;
         private Map targetMap;
@@ -156,60 +153,44 @@ namespace MaidnoidAdventures
             Faction faction =
                 MaidnoidChapterOneUtility.FindLivingFaction(
                     ShenlongFactionDefName);
-            PawnGroupKindDef groupKind =
-                DefDatabase<PawnGroupKindDef>.GetNamedSilentFail(
-                    AirWingGroupDefName);
-            if (targetMap == null || faction == null || groupKind == null)
+            PawnKindDef shurike =
+                DefDatabase<PawnKindDef>.GetNamedSilentFail(
+                    ShurikeKindDefName);
+            PawnKindDef honeywing =
+                DefDatabase<PawnKindDef>.GetNamedSilentFail(
+                    HoneywingKindDefName);
+            if (targetMap == null
+                || faction == null
+                || shurike == null
+                || honeywing == null)
             {
                 nextActionTick = now + RaidRetryTicks;
                 return;
             }
 
-            var existingPawnIds = new HashSet<int>();
-            IReadOnlyList<Pawn> before =
-                targetMap.mapPawns.AllPawnsSpawned;
-            for (int index = 0; index < before.Count; index++)
+            var roster = new List<PawnKindDef>
             {
-                existingPawnIds.Add(before[index].thingIDNumber);
-            }
-
-            IncidentParms parms =
-                StorytellerUtility.DefaultParmsNow(
-                    IncidentCategoryDefOf.ThreatBig,
-                    targetMap);
-            parms.faction = faction;
-            parms.forced = true;
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
-            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
-            parms.pawnGroupKind = groupKind;
-            parms.points = Mathf.Max(
-                raidMinPoints,
-                parms.points * raidPointsFactor);
-            parms.customLetterLabel =
-                "MaidnoidAdventures_ChapterTwo_RaidLabel".Translate();
-            parms.customLetterText =
+                shurike,
+                shurike,
+                shurike,
+                honeywing,
+                honeywing,
+                honeywing
+            };
+            if (!MaidnoidFixedRaidUtility.TrySpawnEdgeAssault(
+                targetMap,
+                faction,
+                roster,
+                "MaidnoidAdventures_ChapterTwo_RaidLabel".Translate(),
                 "MaidnoidAdventures_ChapterTwo_RaidText"
-                    .Translate(faction.Name);
-
-            if (!RimWorld.IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
+                    .Translate(faction.Name),
+                out List<Pawn> spawnedPawns))
             {
                 nextActionTick = now + RaidRetryTicks;
                 return;
             }
 
-            trackedRaiders.Clear();
-            IReadOnlyList<Pawn> after =
-                targetMap.mapPawns.AllPawnsSpawned;
-            for (int index = 0; index < after.Count; index++)
-            {
-                Pawn pawn = after[index];
-                if (pawn?.Faction == faction
-                    && !existingPawnIds.Contains(pawn.thingIDNumber))
-                {
-                    trackedRaiders.Add(pawn);
-                }
-            }
-
+            trackedRaiders = spawnedPawns;
             stage = MaidnoidChapterTwoStage.RaidActive;
             nextActionTick = -1;
         }
@@ -304,15 +285,6 @@ namespace MaidnoidAdventures
                 "trackedRaiders",
                 LookMode.Reference);
             Scribe_Values.Look(ref briefingSent, "briefingSent", false);
-            Scribe_Values.Look(
-                ref raidPointsFactor,
-                "raidPointsFactor",
-                1f);
-            Scribe_Values.Look(
-                ref raidMinPoints,
-                "raidMinPoints",
-                450f);
-
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 trackedRaiders ??= new List<Pawn>();
@@ -324,8 +296,6 @@ namespace MaidnoidAdventures
     public sealed class QuestNode_MaidnoidChapterTwo : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public float raidPointsFactor = 1f;
-        public float raidMinPoints = 450f;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -345,9 +315,7 @@ namespace MaidnoidAdventures
             var part = new QuestPart_MaidnoidChapterTwo
             {
                 inSignalEnable =
-                    RimWorld.QuestGen.QuestGen.quest.InitiateSignal,
-                raidPointsFactor = raidPointsFactor,
-                raidMinPoints = raidMinPoints
+                    RimWorld.QuestGen.QuestGen.quest.InitiateSignal
             };
             part.outSignalsCompleted.Add(
                 QuestGenUtility.HardcodedSignalWithQuestID(
