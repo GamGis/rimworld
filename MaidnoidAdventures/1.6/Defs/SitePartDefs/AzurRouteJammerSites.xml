@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef Name="MaidnoidAdventures_RouteJammerSiteBase"
+               Abstract="True"
+               MayRequire="silversol.Azur">
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidRouteJammer</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <wantsThreatPoints>false</wantsThreatPoints>
+    <badEvenIfNoMap>true</badEvenIfNoMap>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>QuestActiveThreat</li>
+    </tags>
+  </SitePartDef>
+
+  <SitePartDef ParentName="MaidnoidAdventures_RouteJammerSiteBase">
+    <defName>MaidnoidAdventures_FallbackEMIJammer</defName>
+    <label>광역 EMI 교란기</label>
+    <description>전력망과 항로 통신을 차단하는 적의 광역 교란기입니다.</description>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_FallbackEMIJammer</defName>
+    <linkWithSite>MaidnoidAdventures_FallbackEMIJammer</linkWithSite>
+    <order>490</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRouteJammer">
+      <causerDef>MaidnoidAdventures_FallbackEMIJammer</causerDef>
+    </genStep>
+  </GenStepDef>
+
+  <SitePartDef ParentName="MaidnoidAdventures_RouteJammerSiteBase">
+    <defName>MaidnoidAdventures_FallbackToxicJammer</defName>
+    <label>광역 독성 살포기</label>
+    <description>항로 주변에 유독성 낙진을 뿌리는 적의 광역 살포기입니다.</description>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_FallbackToxicJammer</defName>
+    <linkWithSite>MaidnoidAdventures_FallbackToxicJammer</linkWithSite>
+    <order>490</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRouteJammer">
+      <causerDef>MaidnoidAdventures_FallbackToxicJammer</causerDef>
+    </genStep>
+  </GenStepDef>
+</Defs>

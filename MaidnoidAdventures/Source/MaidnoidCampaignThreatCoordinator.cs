@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.QuestGen;
+using UnityEngine;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -260,6 +262,25 @@ namespace MaidnoidAdventures
 
     internal static class MaidnoidCampaignThreatUtility
     {
+        // currentPoints에는 이미 현재 이야기꾼 난이도의 threatScale이 반영되어 있다.
+        // 최저·상한만 같은 배율로 한 번 조정해 이중 배율을 피한다.
+        public static float ApplyChapterBudget(
+            float currentPoints,
+            float factor,
+            float standardMinimum,
+            float standardCap)
+        {
+            float difficultyScale =
+                Find.Storyteller?.difficulty?.threatScale ?? 1f;
+            difficultyScale = Mathf.Clamp(difficultyScale, 0.1f, 5f);
+            float minimum = Mathf.Max(35f,
+                standardMinimum * difficultyScale);
+            float cap = Mathf.Max(minimum,
+                standardCap * difficultyScale);
+            cap = Mathf.Min(cap, 10000f);
+            return Mathf.Clamp(currentPoints * factor, minimum, cap);
+        }
+
         public static bool Reserve(Map map, int ownerQuestId)
         {
             return MaidnoidCampaignUtility.Progress
@@ -282,6 +303,36 @@ namespace MaidnoidAdventures
         {
             MaidnoidCampaignUtility.Progress
                 ?.ReleaseCampaignThreat(map, ownerQuestId);
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidApplyThreatBudget
+        : QuestNode
+    {
+        public SlateRef<float> points;
+        public float factor = 1f;
+        public float standardMinimum = 300f;
+        public float standardCap = 1000f;
+        public string storeAs = "points";
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return !storeAs.NullOrEmpty()
+                && factor > 0f
+                && standardMinimum >= 0f
+                && standardCap >= standardMinimum;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            slate.Set(
+                storeAs,
+                MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                    points.GetValue(slate),
+                    factor,
+                    standardMinimum,
+                    standardCap));
         }
     }
 }

@@ -77,8 +77,8 @@ namespace MaidnoidAdventures
             return def != null ? def.LabelCap.ToString() : FacilitySitePartDefNames[facility];
         }
 
-        // 임무 기준 홈맵 선택. 지표 정착지 우선(사이트 거리·유발기 영향권이 의미 있음),
-        // 없으면 우주(중력부양선) 홈맵도 허용 — 스크립트의 GetMap(canBeSpace) 및 [map_definite] 텍스트가 이를 쓴다.
+        // 임무 기준 지도 선택. 지표 정착지 우선(사이트 거리·유발기 영향권이 의미 있음),
+        // 없으면 우주(중력부양선) 지도도 허용 — 스크립트의 GetMap(canBeSpace) 및 [map_definite] 텍스트가 이를 쓴다.
         private static Map PickHomeMap()
         {
             Map surface = null;
@@ -156,6 +156,16 @@ namespace MaidnoidAdventures
             if (progress == null)
             {
                 return "MaidnoidAdventures_AzurMission_Disabled_NoWorld".Translate();
+            }
+
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            if (campaign?.IsScenario == true
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.AzurToxicRouteCleared))
+            {
+                return "MaidnoidAdventures_AzurMission_Disabled_Story"
+                    .Translate();
             }
 
             if (progress.HasActiveAzurMission)
@@ -243,7 +253,12 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            float points = Mathf.Max(StorytellerUtility.DefaultThreatPointsNow(Find.World), 400f);
+            float points =
+                MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                    StorytellerUtility.DefaultThreatPointsNow(Find.World),
+                    1f,
+                    400f,
+                    1400f);
 
             Slate slate = new Slate();
             slate.Set("points", points);

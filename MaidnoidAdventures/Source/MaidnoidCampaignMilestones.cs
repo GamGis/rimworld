@@ -42,7 +42,40 @@ namespace MaidnoidAdventures
         VivianFieldAnalysisRequested = 400,
         VivianFieldAnalysisCompleted = 410,
         VivianFinalPrimerCompleted = 420,
-        SortieFieldDeploymentCompleted = 430
+        SortieDandylionProductionUnlocked = 421,
+        SortiePatrolCompleted = 422,
+        SortieSupplyRelayCompleted = 423,
+        SortieLocalFrontDeclared = 424,
+        SortieRecoveryTeamDefeated = 425,
+        SortieForemanCaptured = 426,
+        SortieAftermathAnalyzed = 427,
+        SortieFrontReportReady = 428,
+        AzurContactUnlocked = 429,
+        SortieFieldDeploymentCompleted = 430,
+
+        AzurLinkEstablished = 431,
+        AzurEmiRouteCleared = 432,
+        AzurShepherdiTraceDecoded = 433,
+        AzurToxicRouteCleared = 434,
+        AzurNavigationLedgerDecoded = 435,
+        AzurAirspaceReportReady = 436,
+        AzurChapterTwoCompleted = 437,
+        AzurShurikeProductionUnlocked = 438,
+
+        // 3장 전선 임무의 명시적 보상. 아주르 병참 단계와 분리한다.
+        SortieShieldSquadUnlocked = 510,
+
+        // 병렬 P장: 중력부양선 코어 교섭과 두 자매의 재집결.
+        MarinaCoreContacted = 600,
+        MarinaStormRecruited = 601,
+        MarinaPhantomsailRecruited = 602,
+        MarinaBothRecruited = 603,
+        MarinaStormRecoveryMissionUnlocked = 604,
+        MarinaPhantomsailRecoveryMissionUnlocked = 605,
+        MarinaStormRecoverySiteCleared = 606,
+        MarinaPhantomsailRecoverySiteCleared = 607,
+        MarinaChapterPCompleted = 608,
+        MarinaSeirenUnlocked = 609
     }
 
     internal static class MaidnoidCampaignUtility

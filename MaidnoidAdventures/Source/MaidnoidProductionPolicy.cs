@@ -137,16 +137,70 @@ namespace MaidnoidAdventures
                 "Mech_SortieBuster"),
             new MaidnoidProductionRule(
                 "gestate_Mech_LionSpawn",
-                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidMilestone.SortieDandylionProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Lionetta",
-                MaidnoidMilestone.SortieFieldDeploymentCompleted,
+                MaidnoidMilestone.SortieDivisionComplete,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
-                "Gestate_Mech_Thirtyfox",
+                "Gestate_Mech_Azurtrail",
                 MaidnoidMilestone.AzurCorpsUnlocked,
-                MaidnoidProductionTier.MassProduced)
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Azurtrail"),
+            new MaidnoidProductionRule(
+                "Honeywing",
+                MaidnoidMilestone.AzurProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Shurike",
+                MaidnoidMilestone.AzurShurikeProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Raidraven",
+                MaidnoidMilestone.AzurDivisionComplete,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Phoenixia",
+                MaidnoidMilestone.AzurDivisionComplete,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Shepherdi",
+                MaidnoidMilestone.ShepherdiRecovered,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Shepherdi"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Magellan",
+                MaidnoidMilestone.AzurDivisionComplete,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_DARaven",
+                MaidnoidMilestone.DaggerRavenUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_DARaven"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Thirtyfox",
+                MaidnoidMilestone.AzurDivisionComplete,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Marinecrew",
+                MaidnoidMilestone.MarinaProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Marina",
+                MaidnoidMilestone.MarinaStormRecruited,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Marina"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Phanti",
+                MaidnoidMilestone.MarinaPhantomsailRecruited,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Phantomsail"),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Seiren",
+                MaidnoidMilestone.MarinaSeirenUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Seiren")
         };
 
         public bool Allows(
@@ -232,6 +286,7 @@ namespace MaidnoidAdventures
             {
                 case MaidnoidMilestone.CoreProductionUnlocked:
                 case MaidnoidMilestone.VivianProductionUnlocked:
+                case MaidnoidMilestone.SortieDandylionProductionUnlocked:
                 case MaidnoidMilestone.SortieProductionUnlocked:
                 case MaidnoidMilestone.MarinaProductionUnlocked:
                 case MaidnoidMilestone.AzurProductionUnlocked:

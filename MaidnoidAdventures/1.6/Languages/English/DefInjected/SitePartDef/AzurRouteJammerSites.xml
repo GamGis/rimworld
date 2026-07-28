@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FallbackEMIJammer.label>wide-area EMI jammer</MaidnoidAdventures_FallbackEMIJammer.label>
+  <MaidnoidAdventures_FallbackEMIJammer.description>An enemy wide-area jammer cutting electrical grids and route communications.</MaidnoidAdventures_FallbackEMIJammer.description>
+  <MaidnoidAdventures_FallbackToxicJammer.label>wide-area toxic spewer</MaidnoidAdventures_FallbackToxicJammer.label>
+  <MaidnoidAdventures_FallbackToxicJammer.description>An enemy toxic spewer blanketing the regional route in toxic fallout.</MaidnoidAdventures_FallbackToxicJammer.description>
+</LanguageData>

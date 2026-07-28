@@ -6,4 +6,91 @@
   <MaidnoidAdventures_Marina_BothOption>Persuade SteelVivian</MaidnoidAdventures_Marina_BothOption>
   <MaidnoidAdventures_Marina_VivianResponse>SteelVivian: "You want both? Greedy. But I do like that kind of ambition~"</MaidnoidAdventures_Marina_VivianResponse>
   <MaidnoidAdventures_Marina_BothSucceeded>Stormmarina and Phantomsail have joined the colony.</MaidnoidAdventures_Marina_BothSucceeded>
+
+  <MaidnoidAdventures_Dialogue_Continue>Continue the transmission</MaidnoidAdventures_Dialogue_Continue>
+  <MaidnoidAdventures_ChapterP_NoNegotiator>No negotiator available</MaidnoidAdventures_ChapterP_NoNegotiator>
+  <MaidnoidAdventures_ChapterP_GrantFailed>The gravship link is stable, but the unit could not be transmitted. The system will try again shortly.</MaidnoidAdventures_ChapterP_GrantFailed>
+
+  <MaidnoidAdventures_ChapterP_CoreTitle>The gravship core responds</MaidnoidAdventures_ChapterP_CoreTitle>
+  <MaidnoidAdventures_ChapterP_CoreIntro>The stored Stormmarine subcore begins to hum. Two route identifiers align on the colony: ST-05 Stormmarina and ST-04 Phantomsail.\n\nSteelVivian splits the channel. "Both are alive. The question is whose approach corridor we stabilize first."\n\nOne signal answers with rigid navigation pings. The other deliberately skips a beat. Both can hear you.</MaidnoidAdventures_ChapterP_CoreIntro>
+  <MaidnoidAdventures_ChapterP_CoreChoice1>"If we can hear both, we make a road home for both."</MaidnoidAdventures_ChapterP_CoreChoice1>
+  <MaidnoidAdventures_ChapterP_CoreReply1>Vivian smiles for the briefest moment. "Easy to say. Harder to make two captains accept equal priority. Still, I will remember that answer."\n\nThe two signals draw slightly closer in phase.</MaidnoidAdventures_ChapterP_CoreReply1>
+  <MaidnoidAdventures_ChapterP_CoreChoice2>"Check which one can approach safely first."</MaidnoidAdventures_ChapterP_CoreChoice2>
+  <MaidnoidAdventures_ChapterP_CoreReply2>"Practical. Good."\n\nVivian compares remaining fuel and blockade strength. The proposal becomes simple: bring one ship in, then use its strength to open the other's route.</MaidnoidAdventures_ChapterP_CoreReply2>
+  <MaidnoidAdventures_ChapterP_CoreChoice3>"They are sisters. They are not fighting over who arrives first, are they?"</MaidnoidAdventures_ChapterP_CoreChoice3>
+  <MaidnoidAdventures_ChapterP_CoreReply3>A laugh-like burst crosses one channel; the navigation ping on the other comes a beat late.\n\n"Not fighting," Vivian says. "Phantom is teasing Marina. Business as usual."</MaidnoidAdventures_ChapterP_CoreReply3>
+
+  <MaidnoidAdventures_ChapterP_NegotiationTitle>Two captains, one priority channel</MaidnoidAdventures_ChapterP_NegotiationTitle>
+  <MaidnoidAdventures_ChapterP_NegotiationIntroBoth>{0} takes the negotiation seat. Social {1}, above the {2} needed to hold both channels.\n\nStormmarina demands a firm fleet command structure. Phantomsail needs to escape a narrowing survey corridor. Both claims are valid.\n\nA skilled negotiator can turn the subcore from a prize into joint approach clearance.</MaidnoidAdventures_ChapterP_NegotiationIntroBoth>
+  <MaidnoidAdventures_ChapterP_NegotiationIntroSingle>{0} takes the negotiation seat. The colony's best Social skill is {1}; holding both channels requires {2}.\n\nOne approach must be stabilized first. Once that unit proves her operational role, she can trace the sister left behind. This chooses rescue order, not permanent abandonment.</MaidnoidAdventures_ChapterP_NegotiationIntroSingle>
+  <MaidnoidAdventures_ChapterP_NegotiationStormChoice>Open Stormmarina's command channel first</MaidnoidAdventures_ChapterP_NegotiationStormChoice>
+  <MaidnoidAdventures_ChapterP_NegotiationStormReply>Stormmarina's navigation tone locks steady. "A rational decision. I will establish gravship doctrine first, then trace Phantom's signal."\n\nThe last sentence sounds less like an order than a promise.</MaidnoidAdventures_ChapterP_NegotiationStormReply>
+  <MaidnoidAdventures_ChapterP_NegotiationBothChoice>"Neither waits. Approve both channels."</MaidnoidAdventures_ChapterP_NegotiationBothChoice>
+  <MaidnoidAdventures_ChapterP_NegotiationBothReply>{0} binds the two demands into one plan: fleet command for Stormmarina, independent survey authority for Phantomsail, and no hierarchy based on connection order.\n\nPhantomsail laughs first. Stormmarina gives a clipped approval. "Under those terms, both ships can move."</MaidnoidAdventures_ChapterP_NegotiationBothReply>
+  <MaidnoidAdventures_ChapterP_NegotiationPhantomChoice>Open Phantomsail's survey channel first</MaidnoidAdventures_ChapterP_NegotiationPhantomChoice>
+  <MaidnoidAdventures_ChapterP_NegotiationPhantomReply>Phantomsail's signal cuts through the noise. "Smart choice. Breaking out of blocked corridors is my specialty. I will find a road wide enough for Mari's heavy ship, too."</MaidnoidAdventures_ChapterP_NegotiationPhantomReply>
+
+  <MaidnoidAdventures_ChapterP_StormArrivalTitle>ST-05 Stormmarina makes landfall</MaidnoidAdventures_ChapterP_StormArrivalTitle>
+  <MaidnoidAdventures_ChapterP_StormArrivalIntro>A gravity field pushes the dust outward. Stormmarina checks every approach angle before looking toward you.\n\n"ST-05. Captain Marina. Omit the first part of my name."\n\nShe glances toward Phantomsail's lost signal. "We would hit the same blockade if we pursued now. Operate a gravship from this colony first. The first launch restores copilot specifications. Three launches and one recognized route mission complete captain certification, letting me trace Phantom."</MaidnoidAdventures_ChapterP_StormArrivalIntro>
+  <MaidnoidAdventures_ChapterP_StormArrivalChoice1>"Marina, thank you for making it here."</MaidnoidAdventures_ChapterP_StormArrivalChoice1>
+  <MaidnoidAdventures_ChapterP_StormArrivalReply1>Her gaze softens a fraction. "Marina is enough. Save the thanks until Phantom is here. For now, prepare a pilot and a copilot station."</MaidnoidAdventures_ChapterP_StormArrivalReply1>
+  <MaidnoidAdventures_ChapterP_StormArrivalChoice2>"We begin with the first launch and captain certification."</MaidnoidAdventures_ChapterP_StormArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_StormArrivalReply2>"Good. Clear words open routes quickly."\n\nShe uploads separate checklists for the pilot and copilot stations.</MaidnoidAdventures_ChapterP_StormArrivalReply2>
+  <MaidnoidAdventures_ChapterP_StormArrivalChoice3>"You really want 'Storm' omitted, right?"</MaidnoidAdventures_ChapterP_StormArrivalChoice3>
+  <MaidnoidAdventures_ChapterP_StormArrivalReply3>"That is a captain's order, not a recommendation."\n\nThe word scratched off her weapon suggests there is no room to negotiate.</MaidnoidAdventures_ChapterP_StormArrivalReply3>
+
+  <MaidnoidAdventures_ChapterP_PhantomArrivalTitle>ST-04 Phantomsail returns</MaidnoidAdventures_ChapterP_PhantomArrivalTitle>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalIntro>Phantomsail appears between buildings well outside the official landing mark, shotgun over one shoulder.\n\n"ST-04 Phantomsail. Survey, close combat, and cooking without ruining the kitchen."\n\nShe looks toward Marina's lost channel. "Mari's ship is large, rigid, and very easy to catch in a blockade. Give me enough field data and I can get back inside. Thirty hostile human targets should map the pattern."</MaidnoidAdventures_ChapterP_PhantomArrivalIntro>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalChoice1>"Welcome home. We will bring Marina back too."</MaidnoidAdventures_ChapterP_PhantomArrivalChoice1>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalReply1>"I like that answer."\n\nHer playful expression fades. "Coming first was a choice. Staying alone is not. I will call as soon as the field record is complete."</MaidnoidAdventures_ChapterP_PhantomArrivalReply1>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>"We will secure the combat records you need."</MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalReply2>"Good. Commanders with clear targets are easy to work with."\n\nShe links her kill log to the colony network.</MaidnoidAdventures_ChapterP_PhantomArrivalReply2>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalChoice3>"Can we verify the cooking claim first?"</MaidnoidAdventures_ChapterP_PhantomArrivalChoice3>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalReply3>"Sure. I catch the fish and choose the menu."\n\nShe twirls the shotgun like a utensil, then lowers it under Vivian's stare.</MaidnoidAdventures_ChapterP_PhantomArrivalReply3>
+
+  <MaidnoidAdventures_ChapterP_JointArrivalTitle>Joint approach of two pioneer ships</MaidnoidAdventures_ChapterP_JointArrivalTitle>
+  <MaidnoidAdventures_ChapterP_JointArrivalIntro>Two gravity fields unfold in opposite phase. Stormmarina sets the approach angle; Phantomsail cuts diagonally through her corridor.\n\n"ST-05 Marina. Assuming fleet command."\n\n"ST-04 Phantomsail. Do not forget independent survey authority. We both came because neither is the other's attachment."\n\nThe negotiation recognized both roles. No rescue mission is needed. Each can pursue her own certification, and Marinecrew production is now available.</MaidnoidAdventures_ChapterP_JointArrivalIntro>
+  <MaidnoidAdventures_ChapterP_JointArrivalChoice1>"I am glad you both made it. Let us pioneer this place together."</MaidnoidAdventures_ChapterP_JointArrivalChoice1>
+  <MaidnoidAdventures_ChapterP_JointArrivalReply1>Phantomsail waves; Marina gives a small nod. "We will justify your joint clearance." "Translation: Mari is happy too."</MaidnoidAdventures_ChapterP_JointArrivalReply1>
+  <MaidnoidAdventures_ChapterP_JointArrivalChoice2>"Command and survey authority confirmed. File your reports."</MaidnoidAdventures_ChapterP_JointArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_JointArrivalReply2>"Clear and efficient."\n\nMarina opens the fleet ledger while Phantomsail marks survey sectors. Both use this colony as their origin.</MaidnoidAdventures_ChapterP_JointArrivalReply2>
+  <MaidnoidAdventures_ChapterP_JointArrivalChoice3>"Who won the landing race?"</MaidnoidAdventures_ChapterP_JointArrivalChoice3>
+  <MaidnoidAdventures_ChapterP_JointArrivalReply3>"My positional error was smaller." "I reached the door first."\n\nThey answer together. This dispute may last a while.</MaidnoidAdventures_ChapterP_JointArrivalReply3>
+
+  <MaidnoidAdventures_ChapterP_MissingStormTitle>The captain beyond the route</MaidnoidAdventures_ChapterP_MissingStormTitle>
+  <MaidnoidAdventures_ChapterP_MissingStormIntro>When Phantomsail's field record exposes the blockade, Stormmarina's channel reopens.\n\n"Phantom arrived first. Within expectations. Neo-Shenlong seized my navigation beacon and is dismantling the approach coordinates."\n\n"Mari, you can admit you got lost."\n\n"The route is exact. Hostiles are standing on it."\n\nClear the ground guard and Stormmarina can fly the corridor herself.</MaidnoidAdventures_ChapterP_MissingStormIntro>
+  <MaidnoidAdventures_ChapterP_MissingStormChoice1>"Wait for us. This time we open your road."</MaidnoidAdventures_ChapterP_MissingStormChoice1>
+  <MaidnoidAdventures_ChapterP_MissingStormReply1>"I will log that as a rescue request. And... thank you. Beacons can endure. Waiting does not become easier."</MaidnoidAdventures_ChapterP_MissingStormReply1>
+  <MaidnoidAdventures_ChapterP_MissingStormChoice2>"Transmit the beacon coordinates and ground strength."</MaidnoidAdventures_ChapterP_MissingStormChoice2>
+  <MaidnoidAdventures_ChapterP_MissingStormReply2>"Already transmitting."\n\nCoordinates, gravity interference, and expected threat points arrive in order. A captain even while awaiting rescue.</MaidnoidAdventures_ChapterP_MissingStormReply2>
+  <MaidnoidAdventures_ChapterP_MissingStormChoice3>"If the road is exact, why are you still there?"</MaidnoidAdventures_ChapterP_MissingStormChoice3>
+  <MaidnoidAdventures_ChapterP_MissingStormReply3>Phantomsail laughs first. Marina pauses. "I see I must also oversee communications etiquette. Clear the beacon."</MaidnoidAdventures_ChapterP_MissingStormReply3>
+
+  <MaidnoidAdventures_ChapterP_MissingPhantomTitle>The exit left by a shadow</MaidnoidAdventures_ChapterP_MissingPhantomTitle>
+  <MaidnoidAdventures_ChapterP_MissingPhantomIntro>Once Stormmarina completes captain certification, Phantomsail's trace resolves into coordinates. Unica has turned an abandoned dock into a privateer post and pinned every exit with ground fire.\n\n"Inside work is done," Phantom says, checking her shotgun. "Every door just has too many guests."\n\nMarina overlays a plan. "Break the outer guard and she can extract herself. Do not enter the interior."</MaidnoidAdventures_ChapterP_MissingPhantomIntro>
+  <MaidnoidAdventures_ChapterP_MissingPhantomChoice1>"We will open the exit. Come back."</MaidnoidAdventures_ChapterP_MissingPhantomChoice1>
+  <MaidnoidAdventures_ChapterP_MissingPhantomReply1>"I will. This time I have somewhere to return to."\n\nHer exit coordinate locks onto the colony's operation map.</MaidnoidAdventures_ChapterP_MissingPhantomReply1>
+  <MaidnoidAdventures_ChapterP_MissingPhantomChoice2>"Outer guard only. No interior assault."</MaidnoidAdventures_ChapterP_MissingPhantomChoice2>
+  <MaidnoidAdventures_ChapterP_MissingPhantomReply2>"Exactly. The inside is my battlefield."\n\nMarina approves the same scope. The mission does not grow beyond its purpose.</MaidnoidAdventures_ChapterP_MissingPhantomReply2>
+  <MaidnoidAdventures_ChapterP_MissingPhantomChoice3>"That sounds like a lavish welcome party."</MaidnoidAdventures_ChapterP_MissingPhantomChoice3>
+  <MaidnoidAdventures_ChapterP_MissingPhantomReply3>"It does. Buckshot should be enough for gifts."\n\nMarina emits something like a sigh, but the coordinates remain steady.</MaidnoidAdventures_ChapterP_MissingPhantomReply3>
+
+  <MaidnoidAdventures_ChapterP_ReunionTitle>Two shadows regroup</MaidnoidAdventures_ChapterP_ReunionTitle>
+  <MaidnoidAdventures_ChapterP_ReunionIntro>The last gravship signal clears the blockade and overlaps the colony. Phantomsail immediately scribbles on Marina's command report. Marina erases it without disconnecting her.\n\n"ST-04 return confirmed."\n\n"And ST-05 did not get too serious alone."\n\nThe first recruit proved her role; the colony used that strength to open her sister's road home. The initial choice was rescue order, never permanent loss.\n\nBoth production identities are limited to one. They can be rebuilt after true loss, but never duplicated.</MaidnoidAdventures_ChapterP_ReunionIntro>
+  <MaidnoidAdventures_ChapterP_ReunionChoice1>"Seeing you together again is a relief."</MaidnoidAdventures_ChapterP_ReunionChoice1>
+  <MaidnoidAdventures_ChapterP_ReunionReply1>Phantom leans against Marina's shoulder. Marina does not push her away. "The colony kept its promise." "That will remain in the fleet record."</MaidnoidAdventures_ChapterP_ReunionReply1>
+  <MaidnoidAdventures_ChapterP_ReunionChoice2>"Confirm the joint fleet formation."</MaidnoidAdventures_ChapterP_ReunionChoice2>
+  <MaidnoidAdventures_ChapterP_ReunionReply2>Marina anchors command; Phantomsail anchors survey operations. Neither is registered as the other's equipment.</MaidnoidAdventures_ChapterP_ReunionReply2>
+  <MaidnoidAdventures_ChapterP_ReunionChoice3>"Shall we keep who arrived first a secret?"</MaidnoidAdventures_ChapterP_ReunionChoice3>
+  <MaidnoidAdventures_ChapterP_ReunionReply3>"Records must be exact." "The exact record says Mari was late."\n\nTheir first post-reunion dispute is settled.</MaidnoidAdventures_ChapterP_ReunionReply3>
+
+  <MaidnoidAdventures_ChapterP_SeirenTitle>Copilot specification restored</MaidnoidAdventures_ChapterP_SeirenTitle>
+  <MaidnoidAdventures_ChapterP_SeirenIntro>After Stormmarina's first gravship launch, an old copilot specification is restored from the flight log.\n\nSeiren was built as a domestic childcare maid and later reassigned as a gravship copilot. The first Seiren receives bandwidth support from an active grav-drive.\n\nMarina signs the recipe. "A copilot is not a mass-produced seat filler. Maintain one identity. Rebuild her after loss, but never gestate two at once."\n\nSeiren does not join for free. The colony may now gestate one, and her original circuit's named-unit bandwidth effect rewards that rarity.</MaidnoidAdventures_ChapterP_SeirenIntro>
+  <MaidnoidAdventures_ChapterP_SeirenChoice1>"If there is one seat, we should guard its occupant."</MaidnoidAdventures_ChapterP_SeirenChoice1>
+  <MaidnoidAdventures_ChapterP_SeirenReply1>Marina quietly approves. "Correct. We make a place to return to, not a replaceable part."</MaidnoidAdventures_ChapterP_SeirenReply1>
+  <MaidnoidAdventures_ChapterP_SeirenChoice2>"Register one identity and unlock the gestation specification."</MaidnoidAdventures_ChapterP_SeirenChoice2>
+  <MaidnoidAdventures_ChapterP_SeirenReply2>"Processed."\n\nThe recipe gains duplicate-identity protection. A living unit or recoverable corpse blocks a second gestation.</MaidnoidAdventures_ChapterP_SeirenReply2>
+  <MaidnoidAdventures_ChapterP_SeirenChoice3>"Does the misspelled axe name get restored too?"</MaidnoidAdventures_ChapterP_SeirenChoice3>
+  <MaidnoidAdventures_ChapterP_SeirenReply3>Marina checks the record. "SEIREN, not SEIRAN. She has carried that name too long. Changing it now would be the error."</MaidnoidAdventures_ChapterP_SeirenReply3>
+  <MaidnoidAdventures_ChapterP_SeirenUnlocked>Unique Seiren gestation has been unlocked.</MaidnoidAdventures_ChapterP_SeirenUnlocked>
 </LanguageData>

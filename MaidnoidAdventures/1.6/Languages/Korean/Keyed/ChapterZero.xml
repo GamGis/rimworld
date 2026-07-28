@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_ChapterZero_NeedMechlink>회선 상태: 홈맵에 메크링크를 보유한 정착민이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedMechlink>
-  <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신 콘솔이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
+  <MaidnoidAdventures_ChapterZero_NeedMechlink>회선 상태: 지도에 메크링크를 보유한 정착민이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedMechlink>
+  <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
   <MaidnoidAdventures_ChapterZero_Progress>ST-00 회선 동기화: {0}%</MaidnoidAdventures_ChapterZero_Progress>
   <MaidnoidAdventures_ChapterZero_AwaitingResponse>회선 상태: 연결 완료. 스틸비비안의 협력 제안에 응답하십시오.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
   <MaidnoidAdventures_ChapterZero_DebugIssued>0장 퀘스트 발행을 요청했습니다.</MaidnoidAdventures_ChapterZero_DebugIssued>
   <MaidnoidAdventures_ChapterZero_DebugIssueFailed>0장을 발행할 수 없습니다. 시나리오 모드, 메크링크, 활성 퀘스트 상태를 확인하십시오.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
   <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 회선 동기화를 즉시 완료했습니다.</MaidnoidAdventures_ChapterZero_DebugCompleted>
   <MaidnoidAdventures_ChapterZero_DebugNoQuest>진행 중인 0장 퀘스트가 없습니다.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
+  <MaidnoidAdventures_ChapterZero_NoNegotiator>교섭 담당자 없음</MaidnoidAdventures_ChapterZero_NoNegotiator>
+  <MaidnoidAdventures_ChapterZero_SocialLocked>사교 {0} 필요. 현재 정착지 최고 사교: {1}</MaidnoidAdventures_ChapterZero_SocialLocked>
+  <MaidnoidAdventures_ChapterZero_PostponeLocked>이미 한 번 답변을 미뤘습니다.</MaidnoidAdventures_ChapterZero_PostponeLocked>
+  <MaidnoidAdventures_ChapterZero_VivianTitle>ST-00 스틸비비안으로부터의 교신</MaidnoidAdventures_ChapterZero_VivianTitle>
+  <MaidnoidAdventures_ChapterZero_VivianIntro>화면의 잡음이 걷히자 흰 머리의 메이드노이드가 소파에 기대앉은 모습이 나타납니다. 말투는 부드럽지만, 이미 정착지의 전력 사용량과 메크링크 규격까지 검토한 사람의 눈입니다.\n\n“ST-00 스틸비비안. 실버테크의 기술개발고문이자, 당신들이 앞으로 상대할 개척선단의 실무 책임자라고 해둘게요. 이 변방에 쓸 만한 지휘 회선이 생겼다기에 직접 확인하러 왔답니다.”\n\n그녀는 협력이라는 단어를 입에 올리면서도, 마치 정착지가 먼저 자격을 증명해야 한다는 듯 기다립니다.\n\n교섭에는 {0}(이)가 나섭니다. 현재 사교 기술은 {1}입니다. 설득력에 따라 비비안과 직접 연결된 현지 기체가 합류할 수도, 그녀의 통신 단말인 비비안스폰만 먼저 올 수도 있습니다.</MaidnoidAdventures_ChapterZero_VivianIntro>
+  <MaidnoidAdventures_ChapterZero_VivianChoice1>[사교 12] “얼굴도 모르는 상대를 믿을 순 없어. 네가 직접 연결된 기체를 보내.”</MaidnoidAdventures_ChapterZero_VivianChoice1>
+  <MaidnoidAdventures_ChapterZero_VivianReply1>{0}(은)는 협력의 위험을 정착지에만 떠넘길 생각이라면 거래 자체가 성립하지 않는다고 지적합니다. 궤도에서 명령만 내릴 것이 아니라, 비비안도 자신의 인격과 직접 연결된 기체를 보내 계약을 증명해야 한다는 주장입니다.\n\n비비안의 미소가 잠깐 굳습니다.\n\n“처음 보는 인간에게 출자 책임까지 지적받을 줄은 몰랐네. 좋아요. 혼자 두어도 제 몫을 벌 수 있는 상대라면, 화면 너머에서 시간을 낭비할 이유도 없겠죠.”\n\n비비안과 직접 연결된 현지 기체 하나와 비비안스폰 하나가 같은 수송 포드에 탑승합니다.</MaidnoidAdventures_ChapterZero_VivianReply1>
+  <MaidnoidAdventures_ChapterZero_VivianChoice2>[사교 5] “협력을 원한다면 먼저 성의를 보여줘.”</MaidnoidAdventures_ChapterZero_VivianChoice2>
+  <MaidnoidAdventures_ChapterZero_VivianReply2>{0}(은)는 정착지의 메크링크와 생산 기반을 공개하기 전에, 실버테크 쪽이 먼저 검증 가능한 담보를 내놓아야 한다고 요구합니다.\n\n비비안은 손끝으로 화면 밖의 무언가를 두드리다가 작게 웃습니다.\n\n“그래요. 해적들도 군침을 흘릴 만한 성의를 보여드리죠. 그걸 제대로 운용할 수 있는지는 별개의 문제지만.”\n\n비비안이 실시간으로 접속할 수 있는 비비안스폰 하나와 빛나는 비비안 서브코어가 같은 수송 포드에 실립니다. 비비안은 거대한 ST-00에서 원격 접속을 유지합니다.</MaidnoidAdventures_ChapterZero_VivianReply2>
+  <MaidnoidAdventures_ChapterZero_VivianChoice3>“우선 통신 단말부터 보내줘. 협력은 그다음에 판단할게.”</MaidnoidAdventures_ChapterZero_VivianChoice3>
+  <MaidnoidAdventures_ChapterZero_VivianReply3>비비안은 기대한 만큼 날카로운 교섭이 돌아오지 않자 어깨를 으쓱합니다.\n\n“별것 아니에요. 그럼 가장 간단한 선물부터 받으세요. 작은 아이가 보고 듣는 건 전부 제게 실시간으로 올라오니, 저를 속일 생각은 하지 마시고.”\n\n비비안과 직접 연결된 현지 기체 대신 원격 통신 단말이자 작업 기체인 비비안스폰 하나가 정착지로 향합니다.</MaidnoidAdventures_ChapterZero_VivianReply3>
+  <MaidnoidAdventures_ChapterZero_VivianChoice4>“중요한 계약이야. 생각할 시간을 줘.”</MaidnoidAdventures_ChapterZero_VivianChoice4>
+  <MaidnoidAdventures_ChapterZero_VivianReply4>비비안은 불쾌한 기색을 숨기지도 않은 채 회선 시간을 확인합니다.\n\n“한 번뿐이에요. 사흘 뒤에도 같은 대답이면, 그때는 제가 가장 값싼 방식으로 판단하죠.”\n\nST-00 회선은 닫히지 않은 채 대기 상태로 전환됩니다. 사흘 뒤 선택지가 다시 열립니다.</MaidnoidAdventures_ChapterZero_VivianReply4>
+  <MaidnoidAdventures_ChapterZero_VivianConfirm>대답을 확정한다</MaidnoidAdventures_ChapterZero_VivianConfirm>
+  <MaidnoidAdventures_ChapterZero_GrantFailed>ST-00 회선은 유지되었지만 합류 수송을 시작하지 못했습니다. 잠시 뒤 다시 교신합니다.</MaidnoidAdventures_ChapterZero_GrantFailed>
+  <MaidnoidAdventures_ChapterZero_Postponed>스틸비비안과의 교섭을 한 번 미뤘습니다. 사흘 뒤 ST-00 회선이 다시 열립니다.</MaidnoidAdventures_ChapterZero_Postponed>
 </LanguageData>

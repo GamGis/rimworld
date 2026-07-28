@@ -56,6 +56,16 @@
           </curve>
         </li>
 
+        <!-- 0~5장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
+             current points에 난이도 배율을 다시 곱하지 않고 상한만 환산한다. -->
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>1</factor>
+          <standardMinimum>0</standardMinimum>
+          <standardCap>3000</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+
         <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
           <storeAs>sitePartDefs</storeAs>
           <storeFactionAs>siteFaction</storeFactionAs>
@@ -119,7 +129,7 @@
       </li>
       <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
         <requiresMechlink>true</requiresMechlink>
-        <requiredMilestone>AzurCorpsUnlocked</requiredMilestone>
+        <requiredMilestone>AzurChapterTwoCompleted</requiredMilestone>
         <blockedByMilestone>ShenlongIntelRecovered</blockedByMilestone>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">

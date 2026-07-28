@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieFirstPatrol</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->첫 순찰</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 3편 - 첫 순찰\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 대규모 부대가 아니라 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions].\n\n솔티와 댄디라이언을 포함한 원정대를 보내 정찰 캠프를 무력화하십시오. 캠프의 통신 기록은 뒤따르는 회수대의 보급 경로를 찾는 단서가 됩니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~8</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>35,35</li>
+              <li>175,95</li>
+              <li>300,165</li>
+              <li>600,330</li>
+              <li>1000,550</li>
+              <li>2000,1100</li>
+              <li>2500,1375</li>
+            </points>
+          </curve>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName>
+          <storeAs>siteFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_UnicaScoutCamp</li>
+          </sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_UnicaScoutCamp</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>첫 순찰 완료</label>
+                <text>정찰 캠프가 무력화되었습니다. 솔티라이언은 회수한 통신 기록에서 유니카 보급대가 잠시 머무는 중계 좌표를 찾아냈습니다.\n\n“좋아, 우리 애들이 남의 명령표를 따라 움직이는 부품이 아니라는 건 보여 줬네. 이제 저쪽이 큰 회수대를 꾸리기 전에 보급선부터 끊자.”</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>SortiePatrolCompleted</milestone>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieProductionLine</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieProductionUnlocked</requiredMilestone>
+        <blockedByMilestone>SortiePatrolCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-3</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieSupplyRelay</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->보급 차단</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 4편 - 보급 차단\n\n정찰 기록에는 유니카 회수대가 정착지로 오기 전에 탄약과 감정 장비를 넘겨받는 임시 보급 중계 거점이 표시되어 있습니다. 이곳을 치면 회수대를 없앨 수는 없지만, 이동 시점과 압류 목록을 먼저 확인할 수 있습니다.\n\n[allSitePartsDescriptions].\n\n중계 거점을 공략해 보급을 끊고 하역표를 회수하십시오. 라이언하트 현지 분대가 처음으로 스스로 선택한 전장을 만드는 작전입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>3~10</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>points</storeAs>
+          <curve>
+            <points>
+              <li>35,35</li>
+              <li>175,130</li>
+              <li>300,225</li>
+              <li>600,450</li>
+              <li>1000,750</li>
+              <li>2000,1500</li>
+              <li>2500,1875</li>
+            </points>
+          </curve>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName>
+          <storeAs>siteFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_UnicaSupplyRelay</li>
+          </sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_UnicaSupplyRelay</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>유니카 보급선 차단</label>
+                <text>보급 중계 거점이 정리되었습니다. 하역표에는 현지 생산 기록, 배양 기체, ST-01 접속 자산을 한꺼번에 압류하라는 지시가 적혀 있습니다.\n\n보급품 일부는 이미 빠져나갔지만 회수대의 이동 시점과 지휘 신호가 드러났습니다. 솔티가 분대를 정착지로 복귀시키고 첫 현지 전선 보고를 준비합니다.</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>SortieSupplyRelayCompleted</milestone>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieFirstPatrol</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortiePatrolCompleted</requiredMilestone>
+        <blockedByMilestone>SortieSupplyRelayCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-4</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieLocalFront</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->첫 현지 전선</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 5편 - 첫 현지 전선\n\n두 번의 원정을 마친 솔티라이언이 정비표와 전투 기록을 하나의 현지 편제표로 정리합니다. 분대는 잠시 정착지에서 재충전하고, 플레이어는 손상된 장비와 방어선을 고칠 시간을 갖습니다.\n\n솔티가 전선 보고를 마칠 때까지 기다리십시오. 보급선을 잃은 유니카 회수대가 작전을 포기하지 않았다는 경고가 뒤따를 것입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidTimedInterlude">
+          <outSignalComplete>LocalFrontDeclared</outSignalComplete>
+          <durationTicks>30000</durationTicks>
+          <activeDescriptionKey>MaidnoidAdventures_SortieLocalFront_Progress</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_SortieLocalFront_Complete</completedDescriptionKey>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>LocalFrontDeclared</inSignalSuccess>
+          <milestone>SortieLocalFrontDeclared</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>LocalFrontDeclared</inSignal>
+          <letterDef>ThreatSmall</letterDef>
+          <label>라이언하트 첫 현지 전선</label>
+          <text>솔티라이언이 두 댄디라이언의 정비·교대·엄호 기록을 현지 편제표로 묶었습니다.\n\n“이제 내 부대라고 부를 만하네. 그런데 보급을 끊겼는데도 유니카 쪽 지휘 신호가 사라지지 않았어. 회수대 반장이 직접 남은 인원을 끌고 오는 모양이야. 며칠은 있으니, 애들 충전하고 방어선부터 고치자.”\n\n유니카 회수대가 정착지로 향하고 있습니다. 다음 임무가 발행되면 준비 시간을 가진 뒤 공격이 시작됩니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>LocalFrontDeclared</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieSupplyRelay</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieSupplyRelayCompleted</requiredMilestone>
+        <blockedByMilestone>SortieLocalFrontDeclared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-5</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieAftermath</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->심문과 잔해 분석</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 7편 - 심문과 잔해 분석\n\n유니카 회수대의 통신 장비와 반장이 휴대하던 라이언하트 서브코어를 분석하고 있습니다. 반장을 생포했다면 솔티가 지휘 인증값과 편대 정보를 심문으로 대조합니다. 생포하지 못했다면 잔해와 통신 기록을 복원합니다.\n\n어느 경로든 본편 진행은 막히지 않습니다. 심문은 조금 더 구체적인 적 지휘 정보를 남기지만, 서브코어와 다음 작전 정보는 동일하게 확보됩니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidSortieAftermath">
+          <outSignalComplete>AftermathAnalyzed</outSignalComplete>
+          <analysisTicks>60000</analysisTicks>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>AftermathAnalyzed</inSignalSuccess>
+          <milestone>SortieAftermathAnalyzed</milestone>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>AftermathAnalyzed</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieFieldDeployment</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieRecoveryTeamDefeated</requiredMilestone>
+        <blockedByMilestone>SortieAftermathAnalyzed</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-7</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SortieFrontReport</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->현지 전선 보고</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 8편 - 현지 전선 보고\n\n솔티라이언은 회수대의 기록에서 신 셴롱 비행 편대의 접근 가능성을 확인했지만, 정착지의 준비가 끝나기 전에는 회신하지 않겠다고 결정했습니다.\n\n준비가 끝났을 때 플레이어 소속 솔티라이언을 우클릭해 현지 전선 보고를 받거나, 메크링크를 가진 정착민을 우클릭해 준비 완료 신호를 전송하십시오. 이 선택을 하기 전에는 다음 비행 편대 경고와 전투가 시작되지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidSortieFrontReport">
+          <outSignalComplete>FrontReportReady</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>FrontReportReady</inSignalSuccess>
+          <milestone>SortieFrontReportReady</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>FrontReportReady</inSignal>
+          <letterDef>NeutralEvent</letterDef>
+          <label>전선 보고 승인</label>
+          <text>플레이어가 현지 전선의 준비 완료를 승인했습니다. 솔티라이언은 그제야 신 셴롱 상회의 비행 신호를 지휘망 전체에 공개하고, 접근 경로를 추적하기 시작했습니다.\n\n다음 경고부터는 시간이 흐릅니다. 비행 편대는 경고 뒤 며칠 이내 정착지에 도착합니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>FrontReportReady</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_SortieAftermath</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieAftermathAnalyzed</requiredMilestone>
+        <blockedByMilestone>SortieFrontReportReady</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-8</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

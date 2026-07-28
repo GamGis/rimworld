@@ -33,9 +33,9 @@ namespace MaidnoidAdventures
             switch (ability.def?.defName)
             {
                 case ShieldSquadDefName:
-                    // 3장 개척 항로에서 첫 유발기 거점을 소탕하면 해금.
-                    return (MaidCorpsProtocolUtility.Progress
-                        ?.AzurProtocolTier ?? 0) > 0;
+                    // 3장 전선 임무의 명시적 보상. 2장 병참망과 결합하지 않는다.
+                    return campaign.HasMilestone(
+                        MaidnoidMilestone.SortieShieldSquadUnlocked);
                 case CompanyDropDefName:
                     // 4장 1/2편 중 어느 전초기지에서든 첫 정보를 회수하면 해금.
                     return campaign.HasMilestone(
@@ -54,21 +54,6 @@ namespace MaidnoidAdventures
                 : "MaidnoidAdventures_SortieAbility_CompanyLocked".Translate();
         }
 
-        public static void NotifyAzurProgressChanged(
-            int previousTier,
-            int currentTier)
-        {
-            if (previousTier == 0
-                && currentTier > 0
-                && MaidnoidCampaignUtility.Progress?.IsScenario == true)
-            {
-                Messages.Message(
-                    "MaidnoidAdventures_SortieAbility_ShieldUnlocked"
-                        .Translate(),
-                    MessageTypeDefOf.PositiveEvent);
-            }
-        }
-
         public static void NotifyMilestoneCompleted(
             MaidnoidMilestone milestone)
         {
@@ -77,6 +62,15 @@ namespace MaidnoidAdventures
             if (campaign == null || !campaign.IsScenario)
             {
                 return;
+            }
+
+            if (milestone
+                == MaidnoidMilestone.SortieShieldSquadUnlocked)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_SortieAbility_ShieldUnlocked"
+                        .Translate(),
+                    MessageTypeDefOf.PositiveEvent);
             }
 
             bool firstChapterFourRecovery =

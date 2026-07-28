@@ -526,9 +526,6 @@ namespace MaidnoidAdventures
             SetAzurProtocolTier(cleared);
             if (azurProtocolTier > before)
             {
-                MaidnoidSortieAbilityProgression.NotifyAzurProgressChanged(
-                    before,
-                    azurProtocolTier);
                 Messages.Message(
                     "MaidnoidAdventures_AzurProtocol_TierUp".Translate(azurProtocolTier, azurProtocolTier * 5),
                     MessageTypeDefOf.PositiveEvent);

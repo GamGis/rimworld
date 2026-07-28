@@ -29,9 +29,9 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (progress?.IsScenario != true
                 || !progress.HasMilestone(
-                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
+                    MaidnoidMilestone.SortieFrontReportReady)
                 || progress.HasMilestone(
-                    MaidnoidMilestone.AzurCorpsUnlocked))
+                    MaidnoidMilestone.SortieFieldDeploymentCompleted))
             {
                 return false;
             }
@@ -270,22 +270,8 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (targetMap == null || !targetMap.IsPlayerHome)
-            {
-                targetMap = Find.AnyPlayerHomeMap;
-            }
-
-            if (!AzurtrailArrivalAdapter.TryGrantScenarioAzur(targetMap))
-            {
-                contactWindowQueued = false;
-                Messages.Message(
-                    "MaidnoidAdventures_ChapterTwo_JoinRetry"
-                        .Translate(),
-                    MessageTypeDefOf.RejectInput,
-                    false);
-                return;
-            }
-
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.AzurContactUnlocked);
             stage = MaidnoidChapterTwoStage.Completed;
             contactWindowQueued = false;
             Complete();
@@ -341,9 +327,9 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             return progress?.IsScenario == true
                 && progress.HasMilestone(
-                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
+                    MaidnoidMilestone.SortieFrontReportReady)
                 && !progress.HasMilestone(
-                    MaidnoidMilestone.AzurCorpsUnlocked)
+                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
                 && Find.AnyPlayerHomeMap != null;
         }
 
@@ -362,118 +348,46 @@ namespace MaidnoidAdventures
         }
     }
 
-    internal sealed class Dialog_MaidnoidAzurFirstContact : Window
+    internal sealed class Dialog_MaidnoidAzurFirstContact
+        : Dialog_MaidnoidChoiceDialogue
     {
-        private const float PortraitWidth = 230f;
-        private readonly Action<int> onAccepted;
-        private int selectedResponse = -1;
-        private static Texture2D portrait;
-
-        public override Vector2 InitialSize => new Vector2(820f, 620f);
-
         public Dialog_MaidnoidAzurFirstContact(Action<int> onAccepted)
-        {
-            this.onAccepted = onAccepted;
-            forcePause = true;
-            absorbInputAroundWindow = true;
-            onlyOneOfTypeAllowed = true;
-            closeOnAccept = false;
-            closeOnCancel = false;
-            closeOnClickedOutside = false;
-            doCloseX = false;
-        }
-
-        public override void DoWindowContents(Rect inRect)
-        {
-            Text.Font = GameFont.Medium;
-            Widgets.Label(
-                new Rect(inRect.x, inRect.y, inRect.width, 34f),
-                "MaidnoidAdventures_ChapterTwo_ContactTitle".Translate());
-
-            Rect portraitRect = new Rect(
-                inRect.x,
-                inRect.y + 48f,
-                PortraitWidth,
-                inRect.height - 52f);
-            Widgets.DrawMenuSection(portraitRect);
-            Texture2D texture = portrait ??=
-                ContentFinder<Texture2D>.Get(
-                    "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south",
-                    false);
-            if (texture != null)
-            {
-                GUI.DrawTexture(
-                    portraitRect.ContractedBy(18f),
-                    texture,
-                    ScaleMode.ScaleToFit,
-                    true);
-            }
-
-            Rect contentRect = new Rect(
-                portraitRect.xMax + 18f,
-                portraitRect.y,
-                inRect.xMax - portraitRect.xMax - 18f,
-                portraitRect.height);
-            Widgets.DrawMenuSection(contentRect);
-            Rect inner = contentRect.ContractedBy(18f);
-
-            Text.Font = GameFont.Small;
-            string body = selectedResponse < 0
-                ? "MaidnoidAdventures_ChapterTwo_ContactIntro".Translate()
-                : ("MaidnoidAdventures_ChapterTwo_ContactReply"
-                    + (selectedResponse + 1)).Translate();
-            float bodyHeight = Text.CalcHeight(body, inner.width);
-            Widgets.Label(
-                new Rect(inner.x, inner.y, inner.width, bodyHeight),
-                body);
-
-            if (selectedResponse < 0)
-            {
-                DrawResponseButtons(
-                    new Rect(
-                        inner.x,
-                        Mathf.Max(
-                            inner.y + bodyHeight + 20f,
-                            inner.yMax - 174f),
-                        inner.width,
-                        154f));
-                return;
-            }
-
-            Rect acceptRect = new Rect(
-                inner.xMax - 210f,
-                inner.yMax - 46f,
-                210f,
-                42f);
-            if (Widgets.ButtonText(
-                acceptRect,
+            : base(
+                "chapter2.azur.first_contact",
+                "Mech_Azurtrail",
+                "MaidnoidAdventures_ChapterTwo_ContactTitle"
+                    .Translate(),
+                "MaidnoidAdventures_ChapterTwo_ContactIntro"
+                    .Translate(),
+                "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south",
+                BuildChoices(),
+                onAccepted,
                 "MaidnoidAdventures_ChapterTwo_ContactContinue"
-                    .Translate()))
-            {
-                int response = selectedResponse;
-                Close(false);
-                onAccepted?.Invoke(response);
-            }
+                    .Translate())
+        {
         }
 
-        private void DrawResponseButtons(Rect rect)
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices()
         {
-            const float height = 44f;
-            for (int index = 0; index < 3; index++)
+            var tones = new[]
             {
-                Rect buttonRect = new Rect(
-                    rect.x,
-                    rect.y + index * (height + 8f),
-                    rect.width,
-                    height);
-                if (Widgets.ButtonText(
-                    buttonRect,
-                    ("MaidnoidAdventures_ChapterTwo_ContactChoice"
-                        + (index + 1)).Translate()))
-                {
-                    selectedResponse = index;
-                }
+                MaidnoidDialogueTone.Direct,
+                MaidnoidDialogueTone.Warm,
+                MaidnoidDialogueTone.Playful
+            };
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < tones.Length; index++)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        ("MaidnoidAdventures_ChapterTwo_ContactChoice"
+                            + (index + 1)).Translate(),
+                        ("MaidnoidAdventures_ChapterTwo_ContactReply"
+                            + (index + 1)).Translate(),
+                        tones[index]));
             }
+
+            return choices;
         }
     }
 
@@ -481,7 +395,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "1장 4편: 전선 단결 임무 발행",
+            "1장 9편: 전선 단결 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {

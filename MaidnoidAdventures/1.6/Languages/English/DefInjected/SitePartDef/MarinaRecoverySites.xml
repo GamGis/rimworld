@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MarinaStormRecoverySite.label>seized navigation beacon</MaidnoidAdventures_MarinaStormRecoverySite.label>
+  <MaidnoidAdventures_MarinaStormRecoverySite.description>A gravship navigation beacon seized by Neo-Shenlong. Heavy equipment is dismantling its markers while a ground guard blocks Stormmarina's approach coordinates.</MaidnoidAdventures_MarinaStormRecoverySite.description>
+  <MaidnoidAdventures_MarinaStormRecoverySite.approachOrderString>Attack {0}</MaidnoidAdventures_MarinaStormRecoverySite.approachOrderString>
+  <MaidnoidAdventures_MarinaStormRecoverySite.approachingReportString>Attacking {0}.</MaidnoidAdventures_MarinaStormRecoverySite.approachingReportString>
+  <MaidnoidAdventures_MarinaStormRecoverySite.arrivedLetter>You have reached the seized navigation beacon. Defeat the ground guard so Stormmarina can make a safe approach.</MaidnoidAdventures_MarinaStormRecoverySite.arrivedLetter>
+
+  <MaidnoidAdventures_MarinaPhantomRecoverySite.label>blockaded privateer post</MaidnoidAdventures_MarinaPhantomRecoverySite.label>
+  <MaidnoidAdventures_MarinaPhantomRecoverySite.description>The Unica Reclamation Fleet turned an abandoned docking area into a privateer post. It has caught Phantomsail's survey signal and concentrated ground fire along every narrow exit.</MaidnoidAdventures_MarinaPhantomRecoverySite.description>
+  <MaidnoidAdventures_MarinaPhantomRecoverySite.approachOrderString>Attack {0}</MaidnoidAdventures_MarinaPhantomRecoverySite.approachOrderString>
+  <MaidnoidAdventures_MarinaPhantomRecoverySite.approachingReportString>Attacking {0}.</MaidnoidAdventures_MarinaPhantomRecoverySite.approachingReportString>
+  <MaidnoidAdventures_MarinaPhantomRecoverySite.arrivedLetter>You have reached the blockaded privateer post. Defeat the guard so Phantomsail can escape the inner corridors.</MaidnoidAdventures_MarinaPhantomRecoverySite.arrivedLetter>
+</LanguageData>

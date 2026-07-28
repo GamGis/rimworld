@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using Verse;
 
@@ -11,20 +12,66 @@ namespace MaidnoidAdventures
         static MaidnoidAdventuresBootstrap()
         {
             var harmony = new Harmony(HarmonyId);
-            MarinaChoiceIntegration.TryInstall(harmony);
-            MarinaFleetProgressIntegration.TryInstall(harmony);
-            MechSkillPatches.TryInstall(harmony);
-            VivianThirdTuneSlotPatches.TryInstall(harmony);
-            SSMerchantFlavor.TryInstall(harmony);
-            DossierBillRestriction.TryInstall(harmony);
-            AzurDispatchBoostUtil.TryInstall(harmony);
-            MaidnoidScenarioQuestGate.TryInstall(harmony);
-            MaidnoidScenarioArrivalAdapters.TryInstall(harmony);
-            MaidnoidProductionGate.TryInstall(harmony);
-            MaidnoidQuestIconOverride.TryInstall(harmony);
-            MaidnoidQuestDisplayName.TryInstall(harmony);
-            MaidnoidSortieAbilityPatches.TryInstall(harmony);
-            MaidnoidCampaignThreatPatches.TryInstall(harmony);
+            TryInstall(
+                "Marina choice integration",
+                () => MarinaChoiceIntegration.TryInstall(harmony));
+            TryInstall(
+                "Marina fleet progression",
+                () => MarinaFleetProgressIntegration.TryInstall(harmony));
+            TryInstall(
+                "mech skill integration",
+                () => MechSkillPatches.TryInstall(harmony));
+            TryInstall(
+                "Vivian third tune slot",
+                () => VivianThirdTuneSlotPatches.TryInstall(harmony));
+            TryInstall(
+                "SS merchant flavor",
+                () => SSMerchantFlavor.TryInstall(harmony));
+            TryInstall(
+                "dossier bill restriction",
+                () => DossierBillRestriction.TryInstall(harmony));
+            TryInstall(
+                "Azur dispatch boost",
+                () => AzurDispatchBoostUtil.TryInstall(harmony));
+            TryInstall(
+                "scenario quest gate",
+                () => MaidnoidScenarioQuestGate.TryInstall(harmony));
+            TryInstall(
+                "scenario arrival adapters",
+                () => MaidnoidScenarioArrivalAdapters.TryInstall(harmony));
+            TryInstall(
+                "production gate",
+                () => MaidnoidProductionGate.TryInstall(harmony));
+            TryInstall(
+                "quest icon override",
+                () => MaidnoidQuestIconOverride.TryInstall(harmony));
+            TryInstall(
+                "quest display names",
+                () => MaidnoidQuestDisplayName.TryInstall(harmony));
+            TryInstall(
+                "Sortie ability progression",
+                () => MaidnoidSortieAbilityPatches.TryInstall(harmony));
+            TryInstall(
+                "campaign threat coordination",
+                () => MaidnoidCampaignThreatPatches.TryInstall(harmony));
+        }
+
+        private static void TryInstall(
+            string featureName,
+            Action installer)
+        {
+            try
+            {
+                installer();
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] "
+                    + featureName
+                    + " could not be initialized and was skipped: "
+                    + exception.GetBaseException().Message);
+            }
         }
     }
 }

@@ -9,6 +9,13 @@ using Verse.Grammar;
 
 namespace MaidnoidAdventures
 {
+    internal enum MaidnoidVivianArrivalChoice
+    {
+        SteelVivianAndSpawn = 1,
+        SpawnAndSubcore = 2,
+        SpawnOnly = 3
+    }
+
     internal static class MaidnoidChapterZeroUtility
     {
         public const string QuestDefName =
@@ -188,6 +195,8 @@ namespace MaidnoidAdventures
     {
         private bool chapterZeroNegotiationPending;
         private bool chapterZeroNegotiationQueued;
+        private bool chapterZeroPostponeUsed;
+        private int chapterZeroNegotiationResumeTick = -1;
 
         private void ExposeChapterZero()
         {
@@ -195,6 +204,14 @@ namespace MaidnoidAdventures
                 ref chapterZeroNegotiationPending,
                 "maidnoidChapterZeroNegotiationPending",
                 false);
+            Scribe_Values.Look(
+                ref chapterZeroPostponeUsed,
+                "maidnoidChapterZeroPostponeUsed",
+                false);
+            Scribe_Values.Look(
+                ref chapterZeroNegotiationResumeTick,
+                "maidnoidChapterZeroNegotiationResumeTick",
+                -1);
         }
 
         internal void BeginChapterZeroNegotiation()
@@ -206,6 +223,7 @@ namespace MaidnoidAdventures
             }
 
             chapterZeroNegotiationPending = true;
+            chapterZeroNegotiationResumeTick = -1;
             TryResumeChapterZeroNegotiation();
         }
 
@@ -213,7 +231,12 @@ namespace MaidnoidAdventures
         {
             if (!IsScenario
                 || !chapterZeroNegotiationPending
-                || chapterZeroNegotiationQueued)
+                || chapterZeroNegotiationQueued
+                || (chapterZeroNegotiationResumeTick >= 0
+                    && (Find.TickManager?.TicksGame ?? 0)
+                        < chapterZeroNegotiationResumeTick)
+                || Find.WindowStack
+                    ?.IsOpen<Dialog_MaidnoidChoiceDialogue>() == true)
             {
                 return;
             }
@@ -221,19 +244,143 @@ namespace MaidnoidAdventures
             chapterZeroNegotiationQueued = true;
             LongEventHandler.ExecuteWhenFinished(delegate
             {
-                chapterZeroNegotiationQueued = false;
-
                 if (!chapterZeroNegotiationPending
                     || !ReferenceEquals(
                         MaidnoidCampaignUtility.Progress,
                         this))
                 {
+                    chapterZeroNegotiationQueued = false;
                     return;
                 }
 
-                SteelVivianArrivalAdapter
-                    .TryOpenScenarioNegotiation();
+                if (!SteelVivianArrivalAdapter
+                    .TryOpenScenarioNegotiation())
+                {
+                    chapterZeroNegotiationQueued = false;
+                }
             });
+        }
+
+        internal bool TryOpenChapterZeroVivianDialogue()
+        {
+            Map homeMap = FirstPlayerHomeMap();
+            if (!IsScenario
+                || !chapterZeroNegotiationPending
+                || homeMap == null
+                || Find.WindowStack == null)
+            {
+                return false;
+            }
+
+            Pawn negotiator = FindBestNegotiator(
+                homeMap,
+                out int socialLevel);
+            string negotiatorName = negotiator?.LabelShortCap
+                ?? "MaidnoidAdventures_ChapterZero_NoNegotiator"
+                    .Translate();
+            var choices = new List<MaidnoidDialogueChoice>
+            {
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterZero_VivianChoice1"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterZero_VivianReply1"
+                        .Translate(negotiatorName),
+                    MaidnoidDialogueTone.Direct,
+                    socialLevel >= 12,
+                    "MaidnoidAdventures_ChapterZero_SocialLocked"
+                        .Translate(12, socialLevel)),
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterZero_VivianChoice2"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterZero_VivianReply2"
+                        .Translate(negotiatorName),
+                    MaidnoidDialogueTone.Playful,
+                    socialLevel >= 5,
+                    "MaidnoidAdventures_ChapterZero_SocialLocked"
+                        .Translate(5, socialLevel)),
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterZero_VivianChoice3"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterZero_VivianReply3"
+                        .Translate(),
+                    MaidnoidDialogueTone.Warm),
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterZero_VivianChoice4"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterZero_VivianReply4"
+                        .Translate(),
+                    MaidnoidDialogueTone.Neutral,
+                    !chapterZeroPostponeUsed,
+                    "MaidnoidAdventures_ChapterZero_PostponeLocked"
+                        .Translate())
+            };
+
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    chapterZeroPostponeUsed
+                        ? "chapter0.vivian.negotiation.return"
+                        : "chapter0.vivian.negotiation.initial",
+                    "Mech_Steelvivian",
+                    "MaidnoidAdventures_ChapterZero_VivianTitle"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterZero_VivianIntro"
+                        .Translate(negotiatorName, socialLevel),
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    choices,
+                    selected =>
+                    {
+                        if (selected == 3)
+                        {
+                            PostponeChapterZeroNegotiation();
+                            return;
+                        }
+
+                        bool resolved = SteelVivianArrivalAdapter
+                            .TryResolveScenarioChoice(
+                                (MaidnoidVivianArrivalChoice)
+                                    (selected + 1));
+                        if (!resolved)
+                        {
+                            chapterZeroNegotiationQueued = false;
+                            chapterZeroNegotiationResumeTick =
+                                (Find.TickManager?.TicksGame ?? 0)
+                                + 2500;
+                            Messages.Message(
+                                "MaidnoidAdventures_ChapterZero_GrantFailed"
+                                    .Translate(),
+                                MessageTypeDefOf.RejectInput,
+                                false);
+                        }
+                    },
+                    "MaidnoidAdventures_ChapterZero_VivianConfirm"
+                        .Translate()));
+            return true;
+        }
+
+        private void TickChapterZeroNegotiation()
+        {
+            if (!IsScenario
+                || !chapterZeroNegotiationPending
+                || chapterZeroNegotiationQueued
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 250 != 0)
+            {
+                return;
+            }
+
+            TryResumeChapterZeroNegotiation();
+        }
+
+        private void PostponeChapterZeroNegotiation()
+        {
+            chapterZeroPostponeUsed = true;
+            chapterZeroNegotiationQueued = false;
+            chapterZeroNegotiationResumeTick =
+                (Find.TickManager?.TicksGame ?? 0) + 180000;
+            Messages.Message(
+                "MaidnoidAdventures_ChapterZero_Postponed".Translate(),
+                MessageTypeDefOf.NeutralEvent,
+                false);
         }
 
         internal void ResolveChapterZeroNegotiation()
@@ -245,8 +392,54 @@ namespace MaidnoidAdventures
 
             chapterZeroNegotiationPending = false;
             chapterZeroNegotiationQueued = false;
+            chapterZeroNegotiationResumeTick = -1;
             MaidnoidChapterZeroUtility
                 .NotifyVivianNegotiationResolved();
+        }
+
+        private static Map FirstPlayerHomeMap()
+        {
+            List<Map> maps = Find.Maps;
+            for (int index = 0; index < maps.Count; index++)
+            {
+                if (maps[index]?.IsPlayerHome == true)
+                {
+                    return maps[index];
+                }
+            }
+
+            return null;
+        }
+
+        private static Pawn FindBestNegotiator(
+            Map map,
+            out int socialLevel)
+        {
+            Pawn bestPawn = null;
+            socialLevel = 0;
+            List<Pawn> colonists = map?.mapPawns?.FreeColonistsSpawned;
+            if (colonists == null)
+            {
+                return null;
+            }
+
+            for (int index = 0; index < colonists.Count; index++)
+            {
+                Pawn pawn = colonists[index];
+                SkillRecord social =
+                    pawn?.skills?.GetSkill(SkillDefOf.Social);
+                if (social == null
+                    || (bestPawn != null
+                        && social.Level <= socialLevel))
+                {
+                    continue;
+                }
+
+                bestPawn = pawn;
+                socialLevel = social.Level;
+            }
+
+            return bestPawn;
         }
     }
 

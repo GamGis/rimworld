@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_AzurLink_Complete>Azurtrail's link calibration and arrival are complete.</MaidnoidAdventures_AzurLink_Complete>
+  <MaidnoidAdventures_AzurLink_NeedMechlink>A colonist with a mechlink is required.</MaidnoidAdventures_AzurLink_NeedMechlink>
+  <MaidnoidAdventures_AzurLink_NeedResearch>Basic mechtech research must be completed.</MaidnoidAdventures_AzurLink_NeedResearch>
+  <MaidnoidAdventures_AzurLink_NeedConsole>A powered comms console is required. Calibration pauses during a power outage.</MaidnoidAdventures_AzurLink_NeedConsole>
+  <MaidnoidAdventures_AzurLink_Progress>Calibrating long-range link: {0}</MaidnoidAdventures_AzurLink_Progress>
+  <MaidnoidAdventures_AzurLink_ArrivalRetry>Azurtrail could not secure an arrival point. The link will retry automatically when a valid home map is available.</MaidnoidAdventures_AzurLink_ArrivalRetry>
+  <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 Azurtrail joins</MaidnoidAdventures_AzurLink_ArrivalLabel>
+  <MaidnoidAdventures_AzurLink_ArrivalText>The long-range link stabilizes and Azurtrail arrives at the colony using the recovered navigation coordinates.\n\n“I checked the contract and the supply ledger. Now let us open the skies beyond this settlement, Master.”\n\nAzurtrail and Honeywing production are now available.</MaidnoidAdventures_AzurLink_ArrivalText>
+
+  <MaidnoidAdventures_AzurRoute_Complete>The route causer has been destroyed and its regional effect has ended.</MaidnoidAdventures_AzurRoute_Complete>
+  <MaidnoidAdventures_AzurRoute_EmiActive>A wide-area EMI jammer is active. Destroying the device, not eliminating every defender, is the objective.</MaidnoidAdventures_AzurRoute_EmiActive>
+  <MaidnoidAdventures_AzurRoute_ToxicActive>A toxic spewer is active. You may destroy the device and extract immediately.</MaidnoidAdventures_AzurRoute_ToxicActive>
+  <MaidnoidAdventures_AzurTrace_Progress>Azurtrail is reconstructing the 002 Company's trail from recovered navigation records.</MaidnoidAdventures_AzurTrace_Progress>
+  <MaidnoidAdventures_AzurTrace_Complete>Part of the 002 Company's route identifier and evacuation coordinates has been recovered.</MaidnoidAdventures_AzurTrace_Complete>
+  <MaidnoidAdventures_AzurLedger_Progress>Azurtrail is restoring the transfer log from a burned navigation ledger.</MaidnoidAdventures_AzurLedger_Progress>
+  <MaidnoidAdventures_AzurLedger_Complete>The log shows that Unica and Neo Shenlong each took a different half of the records.</MaidnoidAdventures_AzurLedger_Complete>
+
+  <MaidnoidAdventures_AzurReport_Awaiting>Select a human colonist, then right-click Azurtrail or a mechlink bearer to report route readiness.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Complete>The wide-area route readiness report is complete.</MaidnoidAdventures_AzurReport_Complete>
+  <MaidnoidAdventures_AzurReport_Ready>Azurtrail has accepted the readiness report. Enemy retaliation movement has been detected.</MaidnoidAdventures_AzurReport_Ready>
+  <MaidnoidAdventures_AzurReport_ToAzur>Report wide-area route readiness to Azurtrail</MaidnoidAdventures_AzurReport_ToAzur>
+  <MaidnoidAdventures_AzurReport_ViaMechlink>Transmit wide-area route readiness via mechlink</MaidnoidAdventures_AzurReport_ViaMechlink>
+
+  <MaidnoidAdventures_AzurRetaliation_Warning>A Unica ground recovery team is moving in and will arrive in about two days.</MaidnoidAdventures_AzurRetaliation_Warning>
+  <MaidnoidAdventures_AzurRetaliation_Active>Defeat the Unica ground recovery team.</MaidnoidAdventures_AzurRetaliation_Active>
+  <MaidnoidAdventures_AzurRetaliation_Complete>The retaliation force has been defeated and the wide-area routes are secure.</MaidnoidAdventures_AzurRetaliation_Complete>
+  <MaidnoidAdventures_AzurRetaliation_BriefingLabel>Unica ground force approaching</MaidnoidAdventures_AzurRetaliation_BriefingLabel>
+  <MaidnoidAdventures_AzurRetaliation_BriefingText>After losing both routes, the Unica Reconstruction Fleet has dispatched a ground recovery team to destroy the colony's navigation beacons and logistics relays.\n\nPrepare the defenses while Azurtrail monitors the routes. The force will arrive in about two days.</MaidnoidAdventures_AzurRetaliation_BriefingText>
+  <MaidnoidAdventures_AzurMission_Disabled_Story>Complete Chapter 2-4, “Toxic Corridor,” to unlock optional route-clearing missions.</MaidnoidAdventures_AzurMission_Disabled_Story>
+</LanguageData>

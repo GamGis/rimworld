@@ -14,10 +14,36 @@ namespace MaidnoidAdventures
     {
         public static void TryInstall(Harmony harmony)
         {
-            SteelVivianArrivalAdapter.TryInstall(harmony);
-            StormmarinaArrivalAdapter.TryInstall(harmony);
-            SortieLionArrivalAdapter.TryInstall(harmony);
-            AzurtrailArrivalAdapter.TryInstall(harmony);
+            TryInstallAdapter(
+                "SteelVivian",
+                () => SteelVivianArrivalAdapter.TryInstall(harmony));
+            TryInstallAdapter(
+                "Stormmarina",
+                () => StormmarinaArrivalAdapter.TryInstall(harmony));
+            TryInstallAdapter(
+                "SortieLion",
+                () => SortieLionArrivalAdapter.TryInstall(harmony));
+            TryInstallAdapter(
+                "Azurtrail",
+                () => AzurtrailArrivalAdapter.TryInstall(harmony));
+        }
+
+        private static void TryInstallAdapter(
+            string displayName,
+            Action installer)
+        {
+            try
+            {
+                installer();
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] "
+                    + displayName
+                    + " scenario arrival adapter was skipped: "
+                    + exception.GetBaseException().Message);
+            }
         }
 
         public static bool AllowOriginalArrival()
@@ -76,13 +102,19 @@ namespace MaidnoidAdventures
             "OnMechlinkDetected";
         private const string MarkResolvedMethodName =
             "MarkResolved";
-        private const string OpenDialogMethodName =
-            "OpenDialogFromLetter";
+        private const string GrantVivianAndSpawnMethodName =
+            "DoOption1_GrantSteelVivianAndSpawn";
+        private const string GrantSpawnAndSubcoreMethodName =
+            "DoOption2_GrantSpawnAndSubcoreSamePod";
+        private const string GrantSpawnOnlyMethodName =
+            "DoOption3_GrantSpawnOnly";
 
         private static MethodInfo getComponentMethod;
-        private static MethodInfo openDialogMethod;
+        private static MethodInfo markResolvedMethod;
+        private static MethodInfo grantVivianAndSpawnMethod;
+        private static MethodInfo grantSpawnAndSubcoreMethod;
+        private static MethodInfo grantSpawnOnlyMethod;
         private static FieldInfo promptResolvedField;
-        private static FieldInfo nextIssueTickField;
 
         public static void TryInstall(Harmony harmony)
         {
@@ -99,21 +131,27 @@ namespace MaidnoidAdventures
             MethodInfo markResolved = AccessTools.Method(
                 promptComponentType,
                 MarkResolvedMethodName);
+            markResolvedMethod = markResolved;
             getComponentMethod = AccessTools.Method(promptComponentType, "Get");
-            openDialogMethod = AccessTools.Method(
+            grantVivianAndSpawnMethod = AccessTools.Method(
                 promptComponentType,
-                OpenDialogMethodName);
+                GrantVivianAndSpawnMethodName);
+            grantSpawnAndSubcoreMethod = AccessTools.Method(
+                promptComponentType,
+                GrantSpawnAndSubcoreMethodName);
+            grantSpawnOnlyMethod = AccessTools.Method(
+                promptComponentType,
+                GrantSpawnOnlyMethodName);
             promptResolvedField = AccessTools.Field(
                 promptComponentType,
                 "promptResolved");
-            nextIssueTickField = AccessTools.Field(
-                promptComponentType,
-                "nextIssueTick");
 
             if (mechlinkDetected == null
                 || markResolved == null
                 || getComponentMethod == null
-                || openDialogMethod == null)
+                || grantVivianAndSpawnMethod == null
+                || grantSpawnAndSubcoreMethod == null
+                || grantSpawnOnlyMethod == null)
             {
                 Log.Warning(
                     "[MaidnoidAdventures] SteelVivian mechlink arrival "
@@ -185,15 +223,9 @@ namespace MaidnoidAdventures
                     return true;
                 }
 
-                int currentTick = Find.TickManager?.TicksGame ?? 0;
-                if (nextIssueTickField?.GetValue(component) is int nextTick
-                    && nextTick > currentTick)
-                {
-                    return false;
-                }
-
-                openDialogMethod?.Invoke(component, new object[] { null });
-                return true;
+                MaidnoidCampaignWorldComponent progress =
+                    MaidnoidCampaignUtility.Progress;
+                return progress?.TryOpenChapterZeroVivianDialogue() == true;
             }
             catch (Exception exception)
             {
@@ -201,6 +233,48 @@ namespace MaidnoidAdventures
                     "[MaidnoidAdventures] SteelVivian scenario negotiation "
                     + "could not be opened: "
                     + exception.Message);
+                return false;
+            }
+        }
+
+        public static bool TryResolveScenarioChoice(
+            MaidnoidVivianArrivalChoice choice)
+        {
+            if (MaidnoidCampaignUtility.Progress?.IsScenario != true)
+            {
+                return false;
+            }
+
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                MethodInfo grantMethod = choice switch
+                {
+                    MaidnoidVivianArrivalChoice.SteelVivianAndSpawn =>
+                        grantVivianAndSpawnMethod,
+                    MaidnoidVivianArrivalChoice.SpawnAndSubcore =>
+                        grantSpawnAndSubcoreMethod,
+                    MaidnoidVivianArrivalChoice.SpawnOnly =>
+                        grantSpawnOnlyMethod,
+                    _ => null
+                };
+                if (component == null
+                    || grantMethod == null
+                    || markResolvedMethod == null)
+                {
+                    return false;
+                }
+
+                grantMethod.Invoke(component, null);
+                markResolvedMethod.Invoke(component, null);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] SteelVivian scenario choice "
+                    + "could not be resolved: "
+                    + exception.GetBaseException().Message);
                 return false;
             }
         }
@@ -212,6 +286,12 @@ namespace MaidnoidAdventures
             "Marina.WorldComp_MarinaOnce";
         private const string ShowChoiceMethodName =
             "ShowGrantChoiceDialog";
+        private const string ScenarioGrantMethodName =
+            "GrantMarinaOnMap";
+
+        private static MethodInfo getComponentMethod;
+        private static MethodInfo scenarioGrantMethod;
+        private static FieldInfo grantedField;
 
         public static void TryInstall(Harmony harmony)
         {
@@ -224,12 +304,27 @@ namespace MaidnoidAdventures
 
             MethodInfo showChoice = AccessTools.Method(
                 arrivalComponentType,
-                ShowChoiceMethodName);
-            if (showChoice == null)
+                ShowChoiceMethodName,
+                new[] { typeof(Map) });
+            getComponentMethod = AccessTools.Method(
+                arrivalComponentType,
+                "Get",
+                Type.EmptyTypes);
+            scenarioGrantMethod = AccessTools.Method(
+                arrivalComponentType,
+                ScenarioGrantMethodName,
+                new[] { typeof(Map), typeof(string) });
+            grantedField = AccessTools.Field(
+                arrivalComponentType,
+                "Granted");
+            if (showChoice == null
+                || getComponentMethod == null
+                || scenarioGrantMethod == null
+                || grantedField == null)
             {
                 Log.Warning(
                     "[MaidnoidAdventures] Stormmarina arrival choice "
-                    + "entry point was not found; scenario arrival hold is inactive.");
+                    + "contract was not found; scenario arrival route is inactive.");
                 return;
             }
 
@@ -255,6 +350,83 @@ namespace MaidnoidAdventures
         public static bool ShowChoicePrefix()
         {
             return MaidnoidScenarioArrivalAdapters.AllowOriginalArrival();
+        }
+
+        public static bool TryGrantScenarioPawn(
+            Map map,
+            string mechDefName)
+        {
+            if (map == null
+                || !map.IsPlayerHome
+                || mechDefName.NullOrEmpty()
+                || MaidnoidCampaignUtility.Progress?.IsScenario != true)
+            {
+                return false;
+            }
+
+            if (PlayerAlreadyHas(mechDefName))
+            {
+                MarkOriginalGrantResolved();
+                return true;
+            }
+
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                if (component == null || scenarioGrantMethod == null)
+                {
+                    return false;
+                }
+
+                scenarioGrantMethod.Invoke(
+                    component,
+                    new object[] { map, mechDefName });
+                grantedField?.SetValue(component, true);
+                MarinaFleetProgressUtility.ReconcileFleetConnections();
+                MarinaFleetProgressUtility
+                    .ScheduleFleetConnectionReconcile();
+                return true;
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Stormmarina route could not "
+                    + "grant "
+                    + mechDefName
+                    + ": "
+                    + exception.GetBaseException().Message);
+                return false;
+            }
+        }
+
+        public static void MarkOriginalGrantResolved()
+        {
+            try
+            {
+                object component = getComponentMethod?.Invoke(null, null);
+                grantedField?.SetValue(component, true);
+            }
+            catch
+            {
+                // The MA campaign owns this route. Failing to mirror the
+                // optional source component must not revoke an existing pawn.
+            }
+        }
+
+        private static bool PlayerAlreadyHas(string mechDefName)
+        {
+            IEnumerable<Pawn> pawns =
+                PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == mechDefName)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 

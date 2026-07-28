@@ -9,6 +9,13 @@ using Verse.Grammar;
 
 namespace MaidnoidAdventures
 {
+    internal enum MaidnoidSortieProductionStage
+    {
+        Calibrating,
+        AwaitingFormation,
+        Completed
+    }
+
     internal static class MaidnoidSortieProductionLineUtility
     {
         public const string QuestDefName =
@@ -69,6 +76,56 @@ namespace MaidnoidAdventures
 
             return null;
         }
+
+        public static Map FindFormationMap()
+        {
+            List<Map> maps = Find.Maps;
+            if (maps == null)
+            {
+                return null;
+            }
+
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.IsPlayerHome != true)
+                {
+                    continue;
+                }
+
+                bool hasSortie = false;
+                int dandylionCount = 0;
+                IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+                for (int pawnIndex = 0;
+                    pawnIndex < pawns.Count;
+                    pawnIndex++)
+                {
+                    Pawn pawn = pawns[pawnIndex];
+                    if (pawn?.Faction != Faction.OfPlayer
+                        || pawn.Dead
+                        || pawn.Downed)
+                    {
+                        continue;
+                    }
+
+                    if (SortieCoreUtility.IsSupportedSortie(pawn))
+                    {
+                        hasSortie = true;
+                    }
+                    else if (pawn.def?.defName == "Mech_LionSpawn")
+                    {
+                        dandylionCount++;
+                    }
+                }
+
+                if (hasSortie && dandylionCount >= 2)
+                {
+                    return map;
+                }
+            }
+
+            return null;
+        }
     }
 
     public sealed class QuestPart_MaidnoidSortieProductionLine
@@ -78,6 +135,7 @@ namespace MaidnoidAdventures
 
         private int validatedTicks;
         private bool completed;
+        private MaidnoidSortieProductionStage stage;
 
         public override string DescriptionPart
         {
@@ -86,6 +144,12 @@ namespace MaidnoidAdventures
                 if (completed)
                 {
                     return "MaidnoidAdventures_SortieProduction_Complete"
+                        .Translate();
+                }
+
+                if (stage == MaidnoidSortieProductionStage.AwaitingFormation)
+                {
+                    return "MaidnoidAdventures_SortieProduction_AwaitingFormation"
                         .Translate();
                 }
 
@@ -123,30 +187,76 @@ namespace MaidnoidAdventures
 
             if (completed
                 || Find.TickManager == null
-                || Find.TickManager.TicksGame % 60 != quest.id % 60
-                || MaidnoidSortieProductionLineUtility.CurrentState()
-                    != MaidnoidProductionCalibrationState.Ready)
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
             {
                 return;
             }
 
-            validatedTicks += 60;
-            if (validatedTicks >= requiredTicks)
+            if (stage == MaidnoidSortieProductionStage.AwaitingFormation)
             {
-                CompleteValidation();
+                if (MaidnoidSortieProductionLineUtility.FindFormationMap()
+                    != null)
+                {
+                    CompleteFormation();
+                }
+                return;
+            }
+
+            if (MaidnoidSortieProductionLineUtility.CurrentState()
+                == MaidnoidProductionCalibrationState.Ready)
+            {
+                validatedTicks += 60;
+                if (validatedTicks >= requiredTicks)
+                {
+                    CompleteValidation();
+                }
             }
         }
 
         public void CompleteValidation()
+        {
+            if (completed
+                || stage != MaidnoidSortieProductionStage.Calibrating)
+            {
+                return;
+            }
+
+            validatedTicks = requiredTicks;
+            stage = MaidnoidSortieProductionStage.AwaitingFormation;
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.SortieDandylionProductionUnlocked);
+            Find.LetterStack?.ReceiveLetter(
+                "MaidnoidAdventures_SortieProduction_DandylionLabel"
+                    .Translate(),
+                "MaidnoidAdventures_SortieProduction_DandylionText"
+                    .Translate(),
+                LetterDefOf.PositiveEvent);
+        }
+
+        private void CompleteFormation()
         {
             if (completed)
             {
                 return;
             }
 
-            validatedTicks = requiredTicks;
+            stage = MaidnoidSortieProductionStage.Completed;
             completed = true;
             Complete();
+        }
+
+        public void CompleteQuestDebug()
+        {
+            if (completed)
+            {
+                return;
+            }
+
+            if (stage == MaidnoidSortieProductionStage.Calibrating)
+            {
+                CompleteValidation();
+            }
+            CompleteFormation();
         }
 
         public override void ExposeData()
@@ -155,6 +265,15 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref requiredTicks, "requiredTicks", 15000);
             Scribe_Values.Look(ref validatedTicks, "validatedTicks", 0);
             Scribe_Values.Look(ref completed, "completed", false);
+            Scribe_Values.Look(
+                ref stage,
+                "stage",
+                MaidnoidSortieProductionStage.Calibrating);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && completed)
+            {
+                stage = MaidnoidSortieProductionStage.Completed;
+            }
         }
 
         public override void AssignDebugData()
@@ -237,7 +356,7 @@ namespace MaidnoidAdventures
                     if (parts[index]
                         is QuestPart_MaidnoidSortieProductionLine part)
                     {
-                        part.CompleteValidation();
+                        part.CompleteQuestDebug();
                         return;
                     }
                 }

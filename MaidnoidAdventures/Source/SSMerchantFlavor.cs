@@ -77,7 +77,7 @@ namespace MaidnoidAdventures
 
             bool removedVanillaLetter = TryRemoveVanillaArrivalLetter(tradeShip);
 
-            // 바닐라와 같은 조건 유지: 전원 들어온 통신 콘솔이 있어야 알림을 보낸다.
+            // 바닐라와 같은 조건 유지: 전원 들어온 통신기가 있어야 알림을 보낸다.
             Map map = __instance.map;
             bool hasPoweredConsole = map != null && map.listerBuildings.allBuildingsColonist.Any(
                 b => b.def.IsCommsConsole

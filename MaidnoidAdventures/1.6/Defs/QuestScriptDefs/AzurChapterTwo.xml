@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurLink</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->끊어진 위성 회선</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 1편 - 끊어진 위성 회선\n\n솔티라이언이 열어 둔 ST-02 전용 회선은 아직 불안정합니다. 메크링크와 전력이 공급되는 통신기를 유지하고, 기본 기계공학 연구를 마쳐 아주르트레일의 장거리 항법 자료를 받아내십시오.\n\n필요 조건이 모두 유지되는 동안 6시간의 회선 보정이 진행됩니다. 정전되거나 조건이 부족하면 진행은 일시 정지되지만 초기화되지는 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidAzurLink">
+          <calibrationTicks>15000</calibrationTicks>
+          <outSignalComplete>LinkEstablished</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>LinkEstablished</inSignalSuccess>
+          <milestone>AzurCorpsUnlocked</milestone>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>LinkEstablished</inSignalSuccess>
+          <milestone>AzurProductionUnlocked</milestone>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>LinkEstablished</inSignalSuccess>
+          <milestone>AzurLinkEstablished</milestone>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>LinkEstablished</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_ChapterTwo_FrontlineUnity</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurContactUnlocked</requiredMilestone>
+        <blockedByMilestone>AzurLinkEstablished</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-1</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurEmiRoute</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->침묵한 항로</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 2편 - 침묵한 항로\n\n신 셴롱 상회가 [map_definite] 외곽에 [problemCauserLabel](을)를 설치했습니다. 장치가 살아 있는 동안 전력망과 대역폭 설비가 멎어, 정착지의 통상적인 지휘 체계가 크게 흔들립니다.\n\n적을 모두 전멸시킬 필요는 없습니다. 거점의 [problemCauserLabel]만 파괴하고 철수하면 첫 광역 항로가 열립니다. 이 임무가 시작된 뒤에는 전력이 필요한 통신기로 다시 수락할 필요가 없습니다.\n\n[allSitePartsDescriptions]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~8</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>false</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>0.7</factor>
+          <standardMinimum>350</standardMinimum>
+          <standardCap>1000</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidPrepareAzurRoute">
+          <routeKind>Emi</routeKind>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidAzurRoute">
+          <site>$site</site>
+          <targetThingDefName>$routeTargetDefName</targetThingDefName>
+          <routeKind>Emi</routeKind>
+          <outSignalComplete>RouteDestroyed</outSignalComplete>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>RouteDestroyed</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>RouteDestroyed</inSignalSuccess>
+                <milestone>AzurEmiRouteCleared</milestone>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>RouteDestroyed</inSignalSuccess>
+                <milestone>AzurShurikeProductionUnlocked</milestone>
+              </li>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>첫 항로 개방</label>
+                <text>광역 교란기가 침묵했습니다. 아주르트레일은 되살아난 항법 표지들을 병참망에 연결했고, 슈라이크 생산 규격도 정착지 배양기에 넘겼습니다.\n\n아주르 병참 프로토콜이 첫 단계로 확장됩니다. 단, 셰퍼디의 본체나 인격 데이터는 발견되지 않았습니다.</text>
+              </li>
+              <li Class="QuestNode_Notify_PlayerRaidedSomeone">
+                <getRaidersFromMapParent>$site</getRaidersFromMapParent>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurLink</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurLinkEstablished</requiredMilestone>
+        <blockedByMilestone>AzurEmiRouteCleared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-2</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurShepherdiTrace</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->002의 항적</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 3편 - 002의 항적\n\n파괴한 교란기에서 회수한 항법 기록을 아주르트레일이 대조하고 있습니다. 분석에는 하루가 필요합니다.\n\n이번에 찾는 것은 셰퍼디의 인격 데이터가 아니라, 002 중대가 사용했던 항로 식별값과 피난선 좌표입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidTimedInterlude">
+          <durationTicks>60000</durationTicks>
+          <activeDescriptionKey>MaidnoidAdventures_AzurTrace_Progress</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_AzurTrace_Complete</completedDescriptionKey>
+          <outSignalComplete>TraceDecoded</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>TraceDecoded</inSignalSuccess>
+          <milestone>AzurShepherdiTraceDecoded</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>TraceDecoded</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>002의 항적</label>
+          <text>기록 속에서 002 중대의 오래된 항로 식별값과 피난선 좌표 일부가 복원되었습니다. 셰퍼디가 이 항로를 지나갔다는 흔적은 분명하지만, 본체나 인격 자료는 없습니다.\n\n같은 항적의 후반부는 독성으로 봉쇄된 다른 회랑에서 끊겨 있습니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>TraceDecoded</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurEmiRoute</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurEmiRouteCleared</requiredMilestone>
+        <blockedByMilestone>AzurShepherdiTraceDecoded</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-3</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurToxicRoute</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>350</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->독성 회랑</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 4편 - 독성 회랑\n\n유니카 재건 선단이 [map_definite] 인근의 피난 항로를 [problemCauserLabel](으)로 봉쇄했습니다. 인간 원정대는 노출 시간이 길어질수록 위험하지만, 메카노이드는 독성 축적에 영향을 받지 않습니다.\n\n거점을 점령하거나 적을 전멸시킬 필요는 없습니다. [problemCauserLabel]만 파괴하고 빠르게 이탈하십시오.\n\n[allSitePartsDescriptions]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>1~3</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>false</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>0.8</factor>
+          <standardMinimum>450</standardMinimum>
+          <standardCap>1200</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidPrepareAzurRoute">
+          <routeKind>Toxic</routeKind>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidAzurRoute">
+          <site>$site</site>
+          <targetThingDefName>$routeTargetDefName</targetThingDefName>
+          <routeKind>Toxic</routeKind>
+          <outSignalComplete>RouteDestroyed</outSignalComplete>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>RouteDestroyed</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>RouteDestroyed</inSignalSuccess>
+                <milestone>AzurToxicRouteCleared</milestone>
+              </li>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>독성 회랑 개방</label>
+                <text>살포기가 무너지며 독성 구름이 걷히기 시작했습니다. 아주르트레일은 두 번째 항로를 병참망에 연결했습니다.\n\n이제 아주르트레일의 명령창에서 남은 태양 차단기와 기후 조정기 소탕을 선택 임무로 발주할 수 있습니다.</text>
+              </li>
+              <li Class="QuestNode_Notify_PlayerRaidedSomeone">
+                <getRaidersFromMapParent>$site</getRaidersFromMapParent>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurShepherdiTrace</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurShepherdiTraceDecoded</requiredMilestone>
+        <blockedByMilestone>AzurToxicRouteCleared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-4</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurNavigationLedger</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->불탄 항법표</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 5편 - 불탄 항법표\n\n두 번째 거점에서 회수한 항법표를 아주르트레일이 복원하고 있습니다. 분석에는 하루가 필요합니다.\n\n여기서도 셰퍼디 자체를 복구하지는 않습니다. 대신 누가 어떤 자료를 가져갔는지를 가려냅니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidTimedInterlude">
+          <durationTicks>60000</durationTicks>
+          <activeDescriptionKey>MaidnoidAdventures_AzurLedger_Progress</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_AzurLedger_Complete</completedDescriptionKey>
+          <outSignalComplete>LedgerDecoded</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>LedgerDecoded</inSignalSuccess>
+          <milestone>AzurNavigationLedgerDecoded</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>LedgerDecoded</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>반으로 갈린 기록</label>
+          <text>항법표의 인수 기록이 복원되었습니다. 유니카 재건 선단은 셰퍼디의 구조·배양 관련 자료를, 신 셴롱 상회는 항공 식별값과 전투 기록을 각각 가져갔습니다.\n\n둘 중 어느 한쪽만 쫓아서는 셰퍼디를 되찾을 수 없습니다. 실제 잔해와 인격 자료의 회수는 더 깊은 전선에서 다뤄야 합니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>LedgerDecoded</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurToxicRoute</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurToxicRouteCleared</requiredMilestone>
+        <blockedByMilestone>AzurNavigationLedgerDecoded</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-5</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurAirspaceReport</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->전선 보고</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 6편 - 전선 보고\n\n두 항로의 개척과 항법 자료 분석이 끝났습니다. 마지막 보복전에 들어갈 시점은 플레이어가 정합니다.\n\n정착지에서 인간 정착민을 선택한 뒤 아주르트레일 또는 메크링크 보유자를 우클릭하고 ‘광역 항로 준비 완료’를 선택하십시오.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidAzurAirspaceReport">
+          <outSignalComplete>ReportReady</outSignalComplete>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>ReportReady</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurNavigationLedger</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurNavigationLedgerDecoded</requiredMilestone>
+        <blockedByMilestone>AzurAirspaceReportReady</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-6</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurAirspaceDefense</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>450</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->제해권 사수</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 7편 - 제해권 사수\n\n항로를 잃은 유니카 재건 선단이 정착지를 향해 지상 회수대를 보냈습니다. 아직 상급 대공 메이드노이드를 양산할 단계가 아니므로, 아주르트레일은 확보한 항로를 유지하는 데 집중합니다.\n\n경고 뒤 약 이틀 후 도착하는 지상군을 격퇴하십시오. 습격 규모는 현재 이야기꾼 난이도를 반영하되, 표준 난이도 기준 1,400점을 넘지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidAzurRetaliation">
+          <outSignalComplete>RetaliationDefeated</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>RetaliationDefeated</inSignalSuccess>
+          <milestone>AzurChapterTwoCompleted</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>RetaliationDefeated</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>광역 항로 확보</label>
+          <text>유니카의 지상 회수대가 무너졌습니다. 아주르트레일은 두 개의 개척 항로와 정착지 병참망을 하나의 지휘표에 묶었습니다.\n\n2장이 완료되었습니다. 아주르 본체와 기본 생산선, 병참 프로토콜이 확보되었습니다. 방패 분대는 3장 전선 임무에서, 중대 강하는 4장의 첫 정보 회수에서 해금됩니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>RetaliationDefeated</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_AzurAirspaceReport</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>AzurAirspaceReportReady</requiredMilestone>
+        <blockedByMilestone>AzurChapterTwoCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcoreazur</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-7</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

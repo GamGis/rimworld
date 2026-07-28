@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_AzurLink_Complete>아주르트레일 회선 보정과 본체 합류가 완료되었습니다.</MaidnoidAdventures_AzurLink_Complete>
+  <MaidnoidAdventures_AzurLink_NeedMechlink>메크링크 보유자가 필요합니다.</MaidnoidAdventures_AzurLink_NeedMechlink>
+  <MaidnoidAdventures_AzurLink_NeedResearch>기본 기계공학 연구를 완료해야 합니다.</MaidnoidAdventures_AzurLink_NeedResearch>
+  <MaidnoidAdventures_AzurLink_NeedConsole>전력이 공급되는 통신기가 필요합니다. 정전 중에는 보정이 일시 정지됩니다.</MaidnoidAdventures_AzurLink_NeedConsole>
+  <MaidnoidAdventures_AzurLink_Progress>장거리 회선 보정 중: {0}</MaidnoidAdventures_AzurLink_Progress>
+  <MaidnoidAdventures_AzurLink_ArrivalRetry>아주르트레일의 도착 지점을 확보하지 못했습니다. 유효한 정착지 지도가 생기면 자동으로 다시 시도합니다.</MaidnoidAdventures_AzurLink_ArrivalRetry>
+  <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 아주르트레일 합류</MaidnoidAdventures_AzurLink_ArrivalLabel>
+  <MaidnoidAdventures_AzurLink_ArrivalText>장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 주인님.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.</MaidnoidAdventures_AzurLink_ArrivalText>
+
+  <MaidnoidAdventures_AzurRoute_Complete>항로 유발기가 파괴되어 광역 방해 효과가 끝났습니다.</MaidnoidAdventures_AzurRoute_Complete>
+  <MaidnoidAdventures_AzurRoute_EmiActive>광역 EMI 교란기가 작동 중입니다. 적 전멸이 아니라 장치 파괴가 목표입니다.</MaidnoidAdventures_AzurRoute_EmiActive>
+  <MaidnoidAdventures_AzurRoute_ToxicActive>독성 물질 살포기가 작동 중입니다. 장치를 파괴한 뒤 빠르게 이탈할 수 있습니다.</MaidnoidAdventures_AzurRoute_ToxicActive>
+
+  <MaidnoidAdventures_AzurTrace_Progress>아주르트레일이 회수한 항법 기록에서 002 중대의 항적을 복원하고 있습니다.</MaidnoidAdventures_AzurTrace_Progress>
+  <MaidnoidAdventures_AzurTrace_Complete>002 중대의 항로 식별값과 피난선 좌표 일부를 복원했습니다.</MaidnoidAdventures_AzurTrace_Complete>
+  <MaidnoidAdventures_AzurLedger_Progress>아주르트레일이 불탄 항법표의 인수 기록을 복원하고 있습니다.</MaidnoidAdventures_AzurLedger_Progress>
+  <MaidnoidAdventures_AzurLedger_Complete>유니카와 신 셴롱이 서로 다른 절반의 자료를 가져갔다는 정황을 확인했습니다.</MaidnoidAdventures_AzurLedger_Complete>
+
+  <MaidnoidAdventures_AzurReport_Awaiting>인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하고 광역 항로 준비 완료를 보고하십시오.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Complete>광역 항로 준비 완료 보고를 마쳤습니다.</MaidnoidAdventures_AzurReport_Complete>
+  <MaidnoidAdventures_AzurReport_Ready>아주르트레일이 준비 완료 보고를 접수했습니다. 적의 보복 이동이 감지됩니다.</MaidnoidAdventures_AzurReport_Ready>
+  <MaidnoidAdventures_AzurReport_ToAzur>아주르트레일에게 광역 항로 준비 완료 보고</MaidnoidAdventures_AzurReport_ToAzur>
+  <MaidnoidAdventures_AzurReport_ViaMechlink>메크링크로 광역 항로 준비 완료 전송</MaidnoidAdventures_AzurReport_ViaMechlink>
+
+  <MaidnoidAdventures_AzurRetaliation_Warning>유니카의 지상 회수대가 이동 중입니다. 약 이틀 안에 도착합니다.</MaidnoidAdventures_AzurRetaliation_Warning>
+  <MaidnoidAdventures_AzurRetaliation_Active>유니카의 지상 회수대를 격퇴하십시오.</MaidnoidAdventures_AzurRetaliation_Active>
+  <MaidnoidAdventures_AzurRetaliation_Complete>유니카의 보복 회수대를 격퇴하고 광역 항로를 지켜냈습니다.</MaidnoidAdventures_AzurRetaliation_Complete>
+  <MaidnoidAdventures_AzurRetaliation_BriefingLabel>유니카 지상 회수대 접근</MaidnoidAdventures_AzurRetaliation_BriefingLabel>
+  <MaidnoidAdventures_AzurRetaliation_BriefingText>두 항로를 잃은 유니카 재건 선단이 정착지로 지상 회수대를 보냈습니다. 목적은 항법 표지와 병참 중계기를 파괴하는 것입니다.\n\n아주르트레일이 항로 감시에 집중하는 동안 정착지 방어선을 준비하십시오. 회수대는 약 이틀 안에 도착합니다.</MaidnoidAdventures_AzurRetaliation_BriefingText>
+
+  <MaidnoidAdventures_AzurMission_Disabled_Story>2장 4편 ‘독성 회랑’을 완료하면 선택 항로 소탕 임무가 개방됩니다.</MaidnoidAdventures_AzurMission_Disabled_Story>
+</LanguageData>

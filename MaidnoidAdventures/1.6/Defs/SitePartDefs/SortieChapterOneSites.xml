@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1장 전용 소형 유니카 거점. 바닐라 Outpost 생성기를 재사용하되
+       독립 태그와 Def를 써서 4장 해체장이나 일반 사이트와 섞이지 않게 한다. -->
+  <SitePartDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCamp</defName>
+    <label>유니카 정찰 캠프</label>
+    <description>유니카 재건 선단이 현지 메크 신호와 이동로를 기록하는 소형 정찰 캠프입니다. 임시 안테나와 얕은 방어선만 갖춘 전초 지점입니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>임시 안테나 주변에 유니카 재건 선단의 정찰 인원이 흩어져 있습니다. 아직 대규모 증원 신호는 없습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_SortieScoutCamp</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCamp</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCampPower</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <SitePartDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelay</defName>
+    <label>유니카 보급 중계 거점</label>
+    <description>회수대가 정착지로 향하기 전 탄약과 감정 장비를 넘겨받는 임시 보급 거점입니다. 하역표에는 라이언하트 생산선을 겨냥한 압류 물자 목록이 남아 있습니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>유니카 보급대가 임시 적치대와 통신기를 지키고 있습니다. 이곳을 끊으면 뒤따르는 회수대의 이동 계획이 드러날 것입니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_SortieSupplyRelay</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelay</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelayPower</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+</Defs>

@@ -118,6 +118,7 @@ namespace MaidnoidAdventures
         public override void WorldComponentTick()
         {
             base.WorldComponentTick();
+            TickChapterZeroNegotiation();
 
             if (vivianFieldAnalysisReadyNotified
                 || !ShouldShowVivianFieldAnalysisRequest

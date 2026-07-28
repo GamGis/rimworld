@@ -6,7 +6,7 @@
   <MaidnoidAdventures_ChapterOne_FirstRaidActive>유니카 재건 선단의 회수대를 격퇴하십시오.</MaidnoidAdventures_ChapterOne_FirstRaidActive>
   <MaidnoidAdventures_ChapterOne_SecondRaidPending>후속 신호가 포착되었습니다. 신 셴롱 상회의 공격에 대비하십시오.</MaidnoidAdventures_ChapterOne_SecondRaidPending>
   <MaidnoidAdventures_ChapterOne_SecondRaidActive>신 셴롱 상회의 후속대를 격퇴하십시오.</MaidnoidAdventures_ChapterOne_SecondRaidActive>
-  <MaidnoidAdventures_ChapterOne_Complete>두 회수대를 격퇴했고 ST-01 솔티라이언이 합류했습니다.</MaidnoidAdventures_ChapterOne_Complete>
+  <MaidnoidAdventures_ChapterOne_Complete>ST-01 지휘 기록을 돌려주고 솔티라이언이 현지 지휘관으로 합류했습니다.</MaidnoidAdventures_ChapterOne_Complete>
 
   <MaidnoidAdventures_ChapterOne_NoPower>전력 없음</MaidnoidAdventures_ChapterOne_NoPower>
   <MaidnoidAdventures_ChapterOne_NoArchive>운반 가능한 ST-01 지휘 기록 없음</MaidnoidAdventures_ChapterOne_NoArchive>
@@ -16,15 +16,16 @@
   <MaidnoidAdventures_ChapterOne_ArchivePresented>{0}(이)가 {1}에게 ST-01 지휘 기록을 전달했습니다.</MaidnoidAdventures_ChapterOne_ArchivePresented>
 
   <MaidnoidAdventures_ChapterOne_ContactTitle>ST-01 솔티라이언으로부터의 교신</MaidnoidAdventures_ChapterOne_ContactTitle>
-  <MaidnoidAdventures_ChapterOne_ContactIntro>화면이 몇 번 깜빡인 뒤, 별 장식이 달린 머리끈을 한 메이드노이드가 불쑥 얼굴을 내밉니다.\n\n“어머, 이 기록을 진짜 찾아 준 거야? 고마워! 난 ST-01 솔티라이언. 제1 메이드장이고, 앞으로는 편하게 솔티라고 불러도 돼.”\n\n그녀는 밝게 웃으며 기록을 넘겨보다가, 공격 함대의 식별표를 발견한 순간 눈빛을 바꿉니다.\n\n“유니카 재건 선단이 먼저 오고 있어. 뒤에는 신 셴롱 상회 신호도 붙었네. 둘이 한편인 척은 안 하면서, 노리는 건 똑같은가 봐.”</MaidnoidAdventures_ChapterOne_ContactIntro>
+  <MaidnoidAdventures_ChapterOne_ContactIntro>화면이 몇 번 깜빡인 뒤, 별 장식이 달린 머리끈을 한 메이드노이드가 불쑥 얼굴을 내밉니다.\n\n“어머, 이 기록을 진짜 찾아 준 거야? 고마워! 난 ST-01 솔티라이언. 제1 메이드장이고, 앞으로는 편하게 솔티라고 불러도 돼.”\n\n그녀는 밝게 웃으며 기록을 넘겨보다가, 유니카와 신 셴롱의 자산 조회 흔적을 발견한 순간 눈빛을 바꿉니다.\n\n“둘 다 내 옛 부대 기록을 뒤지고 있네. 큰 편대를 바로 부르면 네 메크링크부터 버티지 못해. 내가 먼저 내려가서 현지 부대를 만들자.”</MaidnoidAdventures_ChapterOne_ContactIntro>
   <MaidnoidAdventures_ChapterOne_ContactChoice1>“네 기록부터 돌려주려고 연락했어.”</MaidnoidAdventures_ChapterOne_ContactChoice1>
   <MaidnoidAdventures_ChapterOne_ContactChoice2>“비비안에게 진 내기 얘기도 들어 있었어.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
-  <MaidnoidAdventures_ChapterOne_ContactChoice3>“잡담은 나중에. 두 회수대부터 막자.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
-  <MaidnoidAdventures_ChapterOne_ContactReply1>“착하기도 해라. 이걸 찾아다니느라 얼마나 애먹었는데!”\n\n솔티는 기록 장치를 소중히 끌어안는 시늉을 하더니 곧 자세를 바로잡습니다.\n\n“그럼 보답해야지. 첫 회수대는 유니카 쪽이야. 수는 많아도 지휘가 엉성하니까 한 덩어리로 뭉치지 못하게 끊어 내자. 내가 계속 전황을 읽어 줄게.”</MaidnoidAdventures_ChapterOne_ContactReply1>
-  <MaidnoidAdventures_ChapterOne_ContactReply2>“자, 잠깐! 그 페이지는 작전 기록이 아니잖아? 비비안도 참, 그런 걸 왜 같이 넣어 둔 거야!”\n\n황급히 화면 밖으로 기록을 치운 솔티는 헛기침을 한 번 합니다.\n\n“깡통 얘기는 전투 끝나고 하자. 지금 오는 건 유니카 회수대야. 흩어진 잡탕 부대라 숫자만 보고 겁먹을 필요는 없어. 하나씩 끊어 내자!”</MaidnoidAdventures_ChapterOne_ContactReply2>
-  <MaidnoidAdventures_ChapterOne_ContactReply3>“응, 좋아. 판단 빠르네.”\n\n방금 전까지의 덜렁대던 표정이 사라지고, 솔티의 목소리가 짧고 또렷해집니다.\n\n“선두는 유니카 재건 선단. 그다음은 신 셴롱 상회야. 첫 전투가 끝나도 진형을 풀지 마. 두 번째가 더 적지만 훨씬 단단할 거야. 내가 합류할 때까지 버텨 줘.”</MaidnoidAdventures_ChapterOne_ContactReply3>
-  <MaidnoidAdventures_ChapterOne_ContactContinue>교신을 유지한다</MaidnoidAdventures_ChapterOne_ContactContinue>
-  <MaidnoidAdventures_ChapterOne_ContactAccepted>솔티라이언이 방어 지휘를 시작했습니다.</MaidnoidAdventures_ChapterOne_ContactAccepted>
+  <MaidnoidAdventures_ChapterOne_ContactChoice3>“그럼 현지 지휘부터 맡아 줘.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
+  <MaidnoidAdventures_ChapterOne_ContactReply1>“착하기도 해라. 이걸 찾아다니느라 얼마나 애먹었는데!”\n\n솔티는 기록 장치를 소중히 끌어안는 시늉을 하더니 곧 자세를 바로잡습니다.\n\n“그럼 보답해야지. 내가 먼저 내려가서 네 메크링크가 감당할 수 있는 편제부터 다시 짤게. 비싼 애들보다 값싸고 오래 굴릴 수 있는 애들이 먼저야.”</MaidnoidAdventures_ChapterOne_ContactReply1>
+  <MaidnoidAdventures_ChapterOne_ContactReply2>“자, 잠깐! 그 페이지는 작전 기록이 아니잖아? 비비안도 참, 그런 걸 왜 같이 넣어 둔 거야!”\n\n황급히 화면 밖으로 기록을 치운 솔티는 헛기침을 한 번 합니다.\n\n“깡통 얘기는 나중에 하자. 대신 그때 팔아 버린 서브코어가 어디로 흘러갔는지는 같이 찾아 줘. 우선 내가 내려가서 현지 생산선을 열게.”</MaidnoidAdventures_ChapterOne_ContactReply2>
+  <MaidnoidAdventures_ChapterOne_ContactReply3>“응, 좋아. 판단 빠르네.”\n\n방금 전까지의 덜렁대던 표정이 사라지고, 솔티의 목소리가 짧고 또렷해집니다.\n\n“현지 지휘망부터 확인하고, 소형 배양기에 맞는 편제를 짠다. 부대가 서면 그때 적의 정찰선과 보급선을 역으로 추적하자. 순서대로 가면 돼.”</MaidnoidAdventures_ChapterOne_ContactReply3>
+  <MaidnoidAdventures_ChapterOne_ContactContinue>솔티라이언의 현지 합류를 승인한다</MaidnoidAdventures_ChapterOne_ContactContinue>
+  <MaidnoidAdventures_ChapterOne_ContactAccepted>솔티라이언이 현지 지휘를 위해 강하했습니다.</MaidnoidAdventures_ChapterOne_ContactAccepted>
+  <MaidnoidAdventures_ChapterOne_JoinRetry>솔티라이언의 강하 지점을 확보하지 못했습니다. 교신을 다시 연결합니다.</MaidnoidAdventures_ChapterOne_JoinRetry>
 
   <MaidnoidAdventures_ChapterOne_FirstRaidLabel>유니카 회수대 접근</MaidnoidAdventures_ChapterOne_FirstRaidLabel>
   <MaidnoidAdventures_ChapterOne_FirstRaidText>{0} 소속 회수대가 정착지를 향해 진입하고 있습니다. 이들은 ST-01 지휘 기록과 실버테크 기체를 압류 자산으로 지정했습니다.\n\n솔티라이언은 수가 많지만 지휘가 엉성한 편성이라고 분석했습니다. 각개격파하십시오.</MaidnoidAdventures_ChapterOne_FirstRaidText>

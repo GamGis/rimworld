@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_SortieField_Awaiting>Deploy a player-owned SortieLion and two combat-ready Dandylions on the same colony map.</MaidnoidAdventures_SortieField_Awaiting>
-  <MaidnoidAdventures_SortieField_RaidPending>The first local formation is ready. Prepare for a Unica recovery team expected within the next few days.</MaidnoidAdventures_SortieField_RaidPending>
-  <MaidnoidAdventures_SortieField_RaidActive>Defeat the Unica Reclamation Fleet team sent to seize the local production line.</MaidnoidAdventures_SortieField_RaidActive>
-  <MaidnoidAdventures_SortieField_Complete>The first local formation passed its field trial and Lionetta production was authorized.</MaidnoidAdventures_SortieField_Complete>
+  <MaidnoidAdventures_SortieField_Awaiting>Prepare for the approaching Unica recovery team.</MaidnoidAdventures_SortieField_Awaiting>
+  <MaidnoidAdventures_SortieField_RaidPending>Prepare for the Unica recovery team expected within the next few days.</MaidnoidAdventures_SortieField_RaidPending>
+  <MaidnoidAdventures_SortieField_RaidActive>Defeat the Unica recovery team and its foreman.</MaidnoidAdventures_SortieField_RaidActive>
+  <MaidnoidAdventures_SortieField_AwaitingCapture>Capture the recovery foreman as a prisoner within one day for direct intelligence. The quest continues if they are not captured.</MaidnoidAdventures_SortieField_AwaitingCapture>
+  <MaidnoidAdventures_SortieField_Complete>The recovery team was defeated and the foreman's Lionheart subcore was secured.</MaidnoidAdventures_SortieField_Complete>
 
-  <MaidnoidAdventures_SortieField_BriefingLabel>Lionheart's first local front</MaidnoidAdventures_SortieField_BriefingLabel>
-  <MaidnoidAdventures_SortieField_BriefingText>SortieLion binds the control bands of two Dandylions together and adds the first local formation to the colony's defensive line.\n\n“Good. They haven't a single expensive part between them, but they're perfectly good at blowing doors off! There's a Unica recovery team following our certification signal. Let's show them my girls aren't just numbers on paper.”\n\nA Unica Reclamation Fleet recovery team is expected to reach the colony within the next few days.</MaidnoidAdventures_SortieField_BriefingText>
-  <MaidnoidAdventures_SortieField_RaidLabel>Local production recovery team</MaidnoidAdventures_SortieField_RaidLabel>
-  <MaidnoidAdventures_SortieField_RaidText>A recovery team belonging to {0} is entering the colony after tracing the Lionheart production certification signal. They have designated the newly gestated units and their production records as assets for seizure.\n\nDefeat them with SortieLion and the Dandylions' first local formation.</MaidnoidAdventures_SortieField_RaidText>
+  <MaidnoidAdventures_SortieField_BriefingLabel>Unica recovery team warning</MaidnoidAdventures_SortieField_BriefingLabel>
+  <MaidnoidAdventures_SortieField_BriefingText>After losing its supply line, the Unica recovery team has gathered its remaining equipment and turned toward the colony.\n\n“The foreman is coming personally. I'm reading a Lionheart subcore in their gear. It could be a key into our production records, so this time we recover it.”\n\nThe team will reach the colony within the next few days.</MaidnoidAdventures_SortieField_BriefingText>
+  <MaidnoidAdventures_SortieField_RaidLabel>Unica recovery team and foreman</MaidnoidAdventures_SortieField_RaidLabel>
+  <MaidnoidAdventures_SortieField_RaidText>A recovery team belonging to {0} is entering the colony to seize its production records and gestated units. Its human foreman carries one Lionheart subcore.\n\nDefeat the team. Capturing the downed foreman changes the follow-up intelligence.</MaidnoidAdventures_SortieField_RaidText>
+  <MaidnoidAdventures_SortieField_AftermathLabel>Chance to capture the recovery foreman</MaidnoidAdventures_SortieField_AftermathLabel>
+  <MaidnoidAdventures_SortieField_AftermathText>Organized resistance has ended. A Lionheart subcore was found in the foreman's equipment and moved into colony storage.\n\nIf the foreman survived, take them prisoner within one day. Failure to capture them does not block the story; wreckage analysis provides the alternate route.</MaidnoidAdventures_SortieField_AftermathText>
+  <MaidnoidAdventures_SortieField_ForemanName>Unica recovery foreman</MaidnoidAdventures_SortieField_ForemanName>
+  <MaidnoidAdventures_SortieField_ForemanIdentified>The recovery foreman carrying the Lionheart subcore signal has been identified.</MaidnoidAdventures_SortieField_ForemanIdentified>
 
-  <MaidnoidAdventures_SortieField_DebugIssued>Requested Chapter 1, Act 3: First Local Front.</MaidnoidAdventures_SortieField_DebugIssued>
-  <MaidnoidAdventures_SortieField_DebugIssueFailed>Chapter 1, Act 3: First Local Front could not be issued.</MaidnoidAdventures_SortieField_DebugIssueFailed>
+  <MaidnoidAdventures_SortieField_DebugIssued>Requested Chapter 1, Act 6: Defeat the Recovery Team.</MaidnoidAdventures_SortieField_DebugIssued>
+  <MaidnoidAdventures_SortieField_DebugIssueFailed>Chapter 1, Act 6: Defeat the Recovery Team could not be issued.</MaidnoidAdventures_SortieField_DebugIssueFailed>
 </LanguageData>

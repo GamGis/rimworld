@@ -1,0 +1,757 @@
+using System;
+using System.Collections.Generic;
+using LudeonTK;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace MaidnoidAdventures
+{
+    internal enum MaidnoidChapterPState
+    {
+        Dormant = 0,
+        AwaitingNegotiation = 1,
+        AwaitingInitialArrival = 2,
+        AwaitingCertification = 3,
+        AwaitingRecoveryContact = 4,
+        RecoveryMissionIssued = 5,
+        AwaitingRecoveredArrival = 6,
+        Completed = 7
+    }
+
+    internal enum MaidnoidMarinaSelection
+    {
+        None = 0,
+        Stormmarina = 1,
+        Phantomsail = 2,
+        Both = 3
+    }
+
+    public sealed class MaidnoidChapterPWorldComponent : WorldComponent
+    {
+        private const string StormDefName = "Mech_Marina";
+        private const string PhantomDefName = "Mech_Phantomsail";
+        private const string SeirenDefName = "Mech_Seiren";
+        private const string MarinaCoreDefName = "SubcoreMarina";
+        private const int DialogueIntervalTicks = 250;
+        private const int NegotiationDelayTicks = 15000;
+        private const int RecoveryContactDelayTicks = 120000;
+        private const int ArrivalRetryDelayTicks = 2500;
+        private const int RequiredSocialLevel = 12;
+
+        private MaidnoidChapterPState state;
+        private MaidnoidMarinaSelection selection;
+        private int nextActionTick = -1;
+        private bool dialogueQueued;
+        private bool initialArrivalDialogueShown;
+        private bool reunionDialogueShown;
+        private bool seirenDialogueQueued;
+
+        public MaidnoidChapterPWorldComponent(World world) : base(world)
+        {
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(
+                ref state,
+                "maidnoidChapterPState",
+                MaidnoidChapterPState.Dormant);
+            Scribe_Values.Look(
+                ref selection,
+                "maidnoidChapterPSelection",
+                MaidnoidMarinaSelection.None);
+            Scribe_Values.Look(
+                ref nextActionTick,
+                "maidnoidChapterPNextActionTick",
+                -1);
+            Scribe_Values.Look(
+                ref initialArrivalDialogueShown,
+                "maidnoidChapterPInitialArrivalDialogueShown",
+                false);
+            Scribe_Values.Look(
+                ref reunionDialogueShown,
+                "maidnoidChapterPReunionDialogueShown",
+                false);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                dialogueQueued = false;
+                seirenDialogueQueued = false;
+            }
+        }
+
+        public override void FinalizeInit(bool fromLoad)
+        {
+            base.FinalizeInit(fromLoad);
+            LongEventHandler.ExecuteWhenFinished(ReconcileOwnedMaidnoids);
+        }
+
+        public override void WorldComponentTick()
+        {
+            base.WorldComponentTick();
+            if (Find.TickManager == null
+                || Find.TickManager.TicksGame % DialogueIntervalTicks != 0
+                || MaidnoidCampaignUtility.Progress?.IsScenario != true
+                || !MarinaFleetProgressUtility.ModuleAvailable)
+            {
+                return;
+            }
+
+            ReconcileOwnedMaidnoids();
+            TryAdvanceChapterP();
+            TryUnlockSeiren();
+        }
+
+        private void TryAdvanceChapterP()
+        {
+            Map homeMap = Find.AnyPlayerHomeMap;
+            if (homeMap == null
+                || dialogueQueued
+                || seirenDialogueQueued
+                || MaidnoidDialogueWindowOpen())
+            {
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            switch (state)
+            {
+                case MaidnoidChapterPState.Dormant:
+                    if (MaidnoidChapterZeroUtility.HasPlayerMechlink()
+                        && PlayerHasMarinaCore())
+                    {
+                        QueueCoreContact();
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.AwaitingNegotiation:
+                    if (now >= nextActionTick)
+                    {
+                        QueueNegotiation(homeMap);
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.AwaitingInitialArrival:
+                    if (InitialSelectionHasArrived())
+                    {
+                        CompleteInitialArrival();
+                    }
+                    else if (now >= nextActionTick)
+                    {
+                        RetryInitialGrant(homeMap);
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.AwaitingCertification:
+                    if (SelectedMaidnoidCertified())
+                    {
+                        state =
+                            MaidnoidChapterPState.AwaitingRecoveryContact;
+                        nextActionTick = now + RecoveryContactDelayTicks;
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.AwaitingRecoveryContact:
+                    if (now >= nextActionTick)
+                    {
+                        QueueRecoveryContact();
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.RecoveryMissionIssued:
+                    if (RecoverySiteCleared())
+                    {
+                        TryGrantMissingMaidnoid(homeMap);
+                    }
+
+                    break;
+
+                case MaidnoidChapterPState.AwaitingRecoveredArrival:
+                    if (PlayerHas(StormDefName)
+                        && PlayerHas(PhantomDefName))
+                    {
+                        CompleteReunion();
+                    }
+                    else if (now >= nextActionTick)
+                    {
+                        TryGrantMissingMaidnoid(homeMap);
+                    }
+
+                    break;
+            }
+        }
+
+        private void QueueCoreContact()
+        {
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "chapterP.core_contact",
+                    "Mech_Steelvivian",
+                    "MaidnoidAdventures_ChapterP_CoreTitle".Translate(),
+                    "MaidnoidAdventures_ChapterP_CoreIntro".Translate(),
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    BuildChoices(
+                        "MaidnoidAdventures_ChapterP_Core",
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Playful),
+                    delegate
+                    {
+                        dialogueQueued = false;
+                        MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                            MaidnoidMilestone.MarinaCoreContacted);
+                        state =
+                            MaidnoidChapterPState.AwaitingNegotiation;
+                        nextActionTick =
+                            Find.TickManager.TicksGame
+                            + NegotiationDelayTicks;
+                    }));
+        }
+
+        private void QueueNegotiation(Map homeMap)
+        {
+            Pawn negotiator = FindBestNegotiator(out int socialLevel);
+            bool canRecruitBoth = negotiator != null
+                && socialLevel >= RequiredSocialLevel;
+            string intro = canRecruitBoth
+                ? "MaidnoidAdventures_ChapterP_NegotiationIntroBoth"
+                    .Translate(
+                        negotiator.LabelShortCap,
+                        socialLevel,
+                        RequiredSocialLevel)
+                : "MaidnoidAdventures_ChapterP_NegotiationIntroSingle"
+                    .Translate(
+                        negotiator?.LabelShortCap
+                            ?? "MaidnoidAdventures_ChapterP_NoNegotiator"
+                                .Translate(),
+                        Math.Max(0, socialLevel),
+                        RequiredSocialLevel);
+
+            var choices = new List<MaidnoidDialogueChoice>
+            {
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterP_NegotiationStormChoice"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterP_NegotiationStormReply"
+                        .Translate(),
+                    MaidnoidDialogueTone.Direct)
+            };
+            if (canRecruitBoth)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        "MaidnoidAdventures_ChapterP_NegotiationBothChoice"
+                            .Translate(),
+                        "MaidnoidAdventures_ChapterP_NegotiationBothReply"
+                            .Translate(negotiator.LabelShortCap),
+                        MaidnoidDialogueTone.Warm));
+            }
+
+            choices.Add(
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterP_NegotiationPhantomChoice"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterP_NegotiationPhantomReply"
+                        .Translate(),
+                    MaidnoidDialogueTone.Playful));
+
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "chapterP.negotiation",
+                    "Mech_Marina",
+                    "MaidnoidAdventures_ChapterP_NegotiationTitle"
+                        .Translate(),
+                    intro,
+                    "Things/Pawn/Mechanoid/Marina/Marina_south",
+                    choices,
+                    selected =>
+                    {
+                        dialogueQueued = false;
+                        MaidnoidMarinaSelection requested =
+                            canRecruitBoth && selected == 1
+                                ? MaidnoidMarinaSelection.Both
+                                : selected == choices.Count - 1
+                                    ? MaidnoidMarinaSelection.Phantomsail
+                                    : MaidnoidMarinaSelection.Stormmarina;
+                        BeginInitialGrant(homeMap, requested);
+                    }));
+        }
+
+        private void BeginInitialGrant(
+            Map homeMap,
+            MaidnoidMarinaSelection requested)
+        {
+            selection = requested;
+            StormmarinaArrivalAdapter.MarkOriginalGrantResolved();
+
+            bool granted = requested switch
+            {
+                MaidnoidMarinaSelection.Stormmarina =>
+                    StormmarinaArrivalAdapter.TryGrantScenarioPawn(
+                        homeMap,
+                        StormDefName),
+                MaidnoidMarinaSelection.Phantomsail =>
+                    StormmarinaArrivalAdapter.TryGrantScenarioPawn(
+                        homeMap,
+                        PhantomDefName),
+                MaidnoidMarinaSelection.Both =>
+                    StormmarinaArrivalAdapter.TryGrantScenarioPawn(
+                        homeMap,
+                        StormDefName)
+                    & StormmarinaArrivalAdapter.TryGrantScenarioPawn(
+                        homeMap,
+                        PhantomDefName),
+                _ => false
+            };
+
+            if (!granted)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_ChapterP_GrantFailed".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+            }
+
+            state = MaidnoidChapterPState.AwaitingInitialArrival;
+            nextActionTick =
+                Find.TickManager.TicksGame + ArrivalRetryDelayTicks;
+        }
+
+        private void RetryInitialGrant(Map homeMap)
+        {
+            BeginInitialGrant(homeMap, selection);
+        }
+
+        private bool InitialSelectionHasArrived()
+        {
+            return selection switch
+            {
+                MaidnoidMarinaSelection.Stormmarina =>
+                    PlayerHas(StormDefName),
+                MaidnoidMarinaSelection.Phantomsail =>
+                    PlayerHas(PhantomDefName),
+                MaidnoidMarinaSelection.Both =>
+                    PlayerHas(StormDefName) && PlayerHas(PhantomDefName),
+                _ => false
+            };
+        }
+
+        private void CompleteInitialArrival()
+        {
+            ReconcileOwnedMaidnoids();
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.GravshipCommandChoiceUnlocked);
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MarinaProductionUnlocked);
+
+            if (selection == MaidnoidMarinaSelection.Both)
+            {
+                CompleteChapterP();
+                if (!initialArrivalDialogueShown)
+                {
+                    initialArrivalDialogueShown = true;
+                    QueueJointArrival();
+                }
+
+                return;
+            }
+
+            state = MaidnoidChapterPState.AwaitingCertification;
+            nextActionTick = -1;
+            if (!initialArrivalDialogueShown)
+            {
+                initialArrivalDialogueShown = true;
+                QueueSingleArrival();
+            }
+        }
+
+        private bool SelectedMaidnoidCertified()
+        {
+            MarinaFleetProgressWorldComponent progress =
+                MarinaFleetProgressUtility.Progress;
+            return selection switch
+            {
+                MaidnoidMarinaSelection.Stormmarina =>
+                    progress?.StormRewardUnlocked == true,
+                MaidnoidMarinaSelection.Phantomsail =>
+                    progress?.PhantomsailRewardUnlocked == true,
+                _ => false
+            };
+        }
+
+        private void QueueRecoveryContact()
+        {
+            bool missingStorm =
+                selection == MaidnoidMarinaSelection.Phantomsail;
+            string prefix = missingStorm
+                ? "MaidnoidAdventures_ChapterP_MissingStorm"
+                : "MaidnoidAdventures_ChapterP_MissingPhantom";
+            string portraitPath = missingStorm
+                ? "Things/Pawn/Mechanoid/Marina/Marina_south"
+                : "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south";
+            string speakerDefName = missingStorm
+                ? StormDefName
+                : PhantomDefName;
+
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    missingStorm
+                        ? "chapterP.missing_storm_contact"
+                        : "chapterP.missing_phantom_contact",
+                    speakerDefName,
+                    (prefix + "Title").Translate(),
+                    (prefix + "Intro").Translate(),
+                    portraitPath,
+                    BuildChoices(
+                        prefix,
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Playful),
+                    delegate
+                    {
+                        dialogueQueued = false;
+                        MaidnoidCampaignUtility.Progress
+                            ?.TryCompleteMilestone(
+                                missingStorm
+                                    ? MaidnoidMilestone
+                                        .MarinaStormRecoveryMissionUnlocked
+                                    : MaidnoidMilestone
+                                        .MarinaPhantomsailRecoveryMissionUnlocked);
+                        state =
+                            MaidnoidChapterPState.RecoveryMissionIssued;
+                    }));
+        }
+
+        private bool RecoverySiteCleared()
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            return selection switch
+            {
+                MaidnoidMarinaSelection.Stormmarina =>
+                    progress?.HasMilestone(
+                        MaidnoidMilestone
+                            .MarinaPhantomsailRecoverySiteCleared)
+                    == true,
+                MaidnoidMarinaSelection.Phantomsail =>
+                    progress?.HasMilestone(
+                        MaidnoidMilestone
+                            .MarinaStormRecoverySiteCleared)
+                    == true,
+                _ => false
+            };
+        }
+
+        private void TryGrantMissingMaidnoid(Map homeMap)
+        {
+            string missingDefName =
+                selection == MaidnoidMarinaSelection.Stormmarina
+                    ? PhantomDefName
+                    : StormDefName;
+            StormmarinaArrivalAdapter.TryGrantScenarioPawn(
+                homeMap,
+                missingDefName);
+            state = MaidnoidChapterPState.AwaitingRecoveredArrival;
+            nextActionTick =
+                Find.TickManager.TicksGame + ArrivalRetryDelayTicks;
+        }
+
+        private void CompleteReunion()
+        {
+            ReconcileOwnedMaidnoids();
+            CompleteChapterP();
+            if (!reunionDialogueShown)
+            {
+                reunionDialogueShown = true;
+                QueueReunion();
+            }
+        }
+
+        private void CompleteChapterP()
+        {
+            state = MaidnoidChapterPState.Completed;
+            nextActionTick = -1;
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MarinaBothRecruited);
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MarinaChapterPCompleted);
+            MarinaFleetProgressUtility.ReconcileFleetConnections();
+            MarinaFleetProgressUtility.ScheduleFleetConnectionReconcile();
+        }
+
+        private void QueueSingleArrival()
+        {
+            bool storm = selection == MaidnoidMarinaSelection.Stormmarina;
+            string prefix = storm
+                ? "MaidnoidAdventures_ChapterP_StormArrival"
+                : "MaidnoidAdventures_ChapterP_PhantomArrival";
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    storm
+                        ? "chapterP.storm_arrival"
+                        : "chapterP.phantom_arrival",
+                    storm ? StormDefName : PhantomDefName,
+                    (prefix + "Title").Translate(),
+                    (prefix + "Intro").Translate(),
+                    storm
+                        ? "Things/Pawn/Mechanoid/Marina/Marina_south"
+                        : "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south",
+                    BuildChoices(
+                        prefix,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Playful),
+                    delegate { dialogueQueued = false; }));
+        }
+
+        private void QueueJointArrival()
+        {
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "chapterP.joint_arrival",
+                    StormDefName,
+                    "MaidnoidAdventures_ChapterP_JointArrivalTitle"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterP_JointArrivalIntro"
+                        .Translate(),
+                    "Things/Pawn/Mechanoid/Marina/Marina_south",
+                    BuildChoices(
+                        "MaidnoidAdventures_ChapterP_JointArrival",
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Playful),
+                    delegate { dialogueQueued = false; }));
+        }
+
+        private void QueueReunion()
+        {
+            dialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "chapterP.reunion",
+                    PhantomDefName,
+                    "MaidnoidAdventures_ChapterP_ReunionTitle".Translate(),
+                    "MaidnoidAdventures_ChapterP_ReunionIntro".Translate(),
+                    "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south",
+                    BuildChoices(
+                        "MaidnoidAdventures_ChapterP_Reunion",
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Playful),
+                    delegate { dialogueQueued = false; }));
+        }
+
+        private void TryUnlockSeiren()
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            MarinaFleetProgressWorldComponent fleet =
+                MarinaFleetProgressUtility.Progress;
+            if (dialogueQueued
+                || seirenDialogueQueued
+                || MaidnoidDialogueWindowOpen()
+                || campaign?.HasMilestone(
+                    MaidnoidMilestone.MarinaSeirenUnlocked) == true
+                || !PlayerHas(StormDefName)
+                || fleet?.GravshipLaunches < 1)
+            {
+                return;
+            }
+
+            seirenDialogueQueued = true;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "chapterP.seiren_protocol",
+                    SeirenDefName,
+                    "MaidnoidAdventures_ChapterP_SeirenTitle".Translate(),
+                    "MaidnoidAdventures_ChapterP_SeirenIntro".Translate(),
+                    "Things/Pawn/Mechanoid/Seiren/Seiren_south",
+                    BuildChoices(
+                        "MaidnoidAdventures_ChapterP_Seiren",
+                        MaidnoidDialogueTone.Warm,
+                        MaidnoidDialogueTone.Direct,
+                        MaidnoidDialogueTone.Playful),
+                    delegate
+                    {
+                        seirenDialogueQueued = false;
+                        campaign.TryCompleteMilestone(
+                            MaidnoidMilestone.MarinaSeirenUnlocked);
+                        Messages.Message(
+                            "MaidnoidAdventures_ChapterP_SeirenUnlocked"
+                                .Translate(),
+                            MessageTypeDefOf.PositiveEvent,
+                            false);
+                    }));
+        }
+
+        private void ReconcileOwnedMaidnoids()
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            if (campaign?.IsScenario != true)
+            {
+                return;
+            }
+
+            bool hasStorm = PlayerHas(StormDefName);
+            bool hasPhantom = PlayerHas(PhantomDefName);
+            if (hasStorm)
+            {
+                campaign.TryCompleteMilestone(
+                    MaidnoidMilestone.MarinaStormRecruited);
+            }
+
+            if (hasPhantom)
+            {
+                campaign.TryCompleteMilestone(
+                    MaidnoidMilestone.MarinaPhantomsailRecruited);
+            }
+
+            if (hasStorm || hasPhantom)
+            {
+                StormmarinaArrivalAdapter.MarkOriginalGrantResolved();
+            }
+
+            if (hasStorm && hasPhantom)
+            {
+                campaign.TryCompleteMilestone(
+                    MaidnoidMilestone.MarinaBothRecruited);
+            }
+        }
+
+        private static bool PlayerHas(string defName)
+        {
+            foreach (Pawn pawn
+                in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == defName)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool PlayerHasMarinaCore()
+        {
+            ThingDef coreDef =
+                DefDatabase<ThingDef>.GetNamedSilentFail(
+                    MarinaCoreDefName);
+            if (coreDef == null)
+            {
+                return false;
+            }
+
+            var found = new List<Thing>();
+            List<Map> maps = Find.Maps;
+            for (int index = 0; index < maps.Count; index++)
+            {
+                Map map = maps[index];
+                if (!map.IsPlayerHome)
+                {
+                    continue;
+                }
+
+                found.Clear();
+                ThingOwnerUtility.GetAllThingsRecursively(
+                    map,
+                    ThingRequest.ForDef(coreDef),
+                    found,
+                    false,
+                    null,
+                    true);
+                if (found.Count > 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static Pawn FindBestNegotiator(out int socialLevel)
+        {
+            Pawn bestPawn = null;
+            socialLevel = -1;
+            List<Map> maps = Find.Maps;
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                IReadOnlyList<Pawn> colonists =
+                    maps[mapIndex].mapPawns.FreeColonistsSpawned;
+                for (int pawnIndex = 0;
+                    pawnIndex < colonists.Count;
+                    pawnIndex++)
+                {
+                    Pawn pawn = colonists[pawnIndex];
+                    SkillRecord social =
+                        pawn?.skills?.GetSkill(SkillDefOf.Social);
+                    if (social == null || social.Level <= socialLevel)
+                    {
+                        continue;
+                    }
+
+                    bestPawn = pawn;
+                    socialLevel = social.Level;
+                }
+            }
+
+            return bestPawn;
+        }
+
+        private static bool MaidnoidDialogueWindowOpen()
+        {
+            return Find.WindowStack
+                ?.IsOpen<Dialog_MaidnoidChoiceDialogue>() == true;
+        }
+
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices(
+            string prefix,
+            params MaidnoidDialogueTone[] tones)
+        {
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < tones.Length; index++)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        (prefix + "Choice" + (index + 1)).Translate(),
+                        (prefix + "Reply" + (index + 1)).Translate(),
+                        tones[index]));
+            }
+
+            return choices;
+        }
+
+        [DebugAction(
+            "Maidnoid Adventures",
+            "P장: 현재 상태 보고",
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugReportState()
+        {
+            MaidnoidChapterPWorldComponent component =
+                Find.World?.GetComponent<MaidnoidChapterPWorldComponent>();
+            Messages.Message(
+                component == null
+                    ? "Chapter P component unavailable."
+                    : "Chapter P: "
+                        + component.state
+                        + " / "
+                        + component.selection,
+                MessageTypeDefOf.NeutralEvent,
+                false);
+        }
+    }
+}

@@ -11,9 +11,9 @@ namespace MaidnoidAdventures
 {
     internal enum MaidnoidSortieFieldDeploymentStage
     {
-        AwaitingFormation,
         RaidPending,
         RaidActive,
+        AwaitingCapture,
         Completed
     }
 
@@ -28,9 +28,9 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (progress?.IsScenario != true
                 || !progress.HasMilestone(
-                    MaidnoidMilestone.SortieProductionUnlocked)
+                    MaidnoidMilestone.SortieLocalFrontDeclared)
                 || progress.HasMilestone(
-                    MaidnoidMilestone.SortieFieldDeploymentCompleted))
+                    MaidnoidMilestone.SortieRecoveryTeamDefeated))
             {
                 return false;
             }
@@ -103,7 +103,8 @@ namespace MaidnoidAdventures
         private const string UnicaFactionDefName =
             "MaidnoidAdventures_UnicaReclamation";
         private const string LionheartCoreDefName = "Subcorelion";
-        private const int BriefingToRaidDelayTicks = 60000;
+        private const int BriefingToRaidDelayTicks = 120000;
+        private const int CaptureWindowTicks = 60000;
         private const int RaidRetryTicks = 2500;
 
         public float raidPointsFactor = 0.75f;
@@ -113,8 +114,11 @@ namespace MaidnoidAdventures
         private Map targetMap;
         private int nextActionTick = -1;
         private List<Pawn> trackedRaiders = new List<Pawn>();
+        private Pawn recoveryForeman;
+        private Thing recoveredCore;
         private bool briefingSent;
         private bool rewardDelivered;
+        private int captureDeadlineTick = -1;
 
         public override string DescriptionPart
         {
@@ -128,11 +132,14 @@ namespace MaidnoidAdventures
                     case MaidnoidSortieFieldDeploymentStage.RaidActive:
                         return "MaidnoidAdventures_SortieField_RaidActive"
                             .Translate();
+                    case MaidnoidSortieFieldDeploymentStage.AwaitingCapture:
+                        return "MaidnoidAdventures_SortieField_AwaitingCapture"
+                            .Translate();
                     case MaidnoidSortieFieldDeploymentStage.Completed:
                         return "MaidnoidAdventures_SortieField_Complete"
                             .Translate();
                     default:
-                        return "MaidnoidAdventures_SortieField_Awaiting"
+                        return "MaidnoidAdventures_SortieField_RaidPending"
                             .Translate();
                 }
             }
@@ -151,36 +158,43 @@ namespace MaidnoidAdventures
             MaintainThreatReservation();
             switch (stage)
             {
-                case MaidnoidSortieFieldDeploymentStage.AwaitingFormation:
-                    TryConfirmFormation();
-                    break;
                 case MaidnoidSortieFieldDeploymentStage.RaidPending:
-                    TryStartRaid();
+                    PrepareAndStartRaid();
                     break;
                 case MaidnoidSortieFieldDeploymentStage.RaidActive:
                     if (WaveDefeated())
                     {
-                        FinishDeployment();
+                        BeginAftermath();
                     }
+                    break;
+                case MaidnoidSortieFieldDeploymentStage.AwaitingCapture:
+                    CheckCaptureOutcome();
                     break;
             }
         }
 
-        private void TryConfirmFormation()
+        private void PrepareAndStartRaid()
         {
-            targetMap = MaidnoidSortieFieldDeploymentUtility.FindReadyMap();
-            if (targetMap == null)
+            int now = Find.TickManager.TicksGame;
+            if (targetMap == null || !targetMap.IsPlayerHome)
             {
+                targetMap = Find.AnyPlayerHomeMap;
+            }
+
+            if (targetMap != null)
+            {
+                MaidnoidCampaignThreatUtility.Reserve(targetMap, quest.id);
+            }
+            else
+            {
+                nextActionTick = now + RaidRetryTicks;
                 return;
             }
 
-            stage = MaidnoidSortieFieldDeploymentStage.RaidPending;
-            nextActionTick =
-                Find.TickManager.TicksGame + BriefingToRaidDelayTicks;
-            MaidnoidCampaignThreatUtility.Reserve(targetMap, quest.id);
             if (!briefingSent)
             {
                 briefingSent = true;
+                nextActionTick = now + BriefingToRaidDelayTicks;
                 Find.LetterStack?.ReceiveLetter(
                     "MaidnoidAdventures_SortieField_BriefingLabel"
                         .Translate(),
@@ -189,6 +203,13 @@ namespace MaidnoidAdventures
                     LetterDefOf.ThreatSmall,
                     new TargetInfo(targetMap.Center, targetMap));
             }
+
+            if (nextActionTick >= 0 && now < nextActionTick)
+            {
+                return;
+            }
+
+            TryStartRaid();
         }
 
         private void TryStartRaid()
@@ -204,8 +225,7 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignThreatUtility.Release(
                     targetMap,
                     quest.id);
-                stage =
-                    MaidnoidSortieFieldDeploymentStage.AwaitingFormation;
+                targetMap = Find.AnyPlayerHomeMap;
                 nextActionTick = -1;
                 return;
             }
@@ -259,6 +279,7 @@ namespace MaidnoidAdventures
             }
 
             trackedRaiders.Clear();
+            recoveryForeman = null;
             IReadOnlyList<Pawn> after =
                 targetMap.mapPawns.AllPawnsSpawned;
             for (int index = 0; index < after.Count; index++)
@@ -268,11 +289,58 @@ namespace MaidnoidAdventures
                     && !existingPawnIds.Contains(pawn.thingIDNumber))
                 {
                     trackedRaiders.Add(pawn);
+                    if (pawn.RaceProps?.Humanlike == true
+                        && (recoveryForeman == null
+                            || pawn.kindDef?.defName == "PirateBoss"))
+                    {
+                        recoveryForeman = pawn;
+                    }
                 }
             }
 
+            if (recoveryForeman != null)
+            {
+                recoveryForeman.Name = new NameSingle(
+                    "MaidnoidAdventures_SortieField_ForemanName"
+                        .Translate()
+                        .ToString());
+                Messages.Message(
+                    "MaidnoidAdventures_SortieField_ForemanIdentified"
+                        .Translate(),
+                    recoveryForeman,
+                    MessageTypeDefOf.CautionInput,
+                    false);
+            }
+
+            TryGiveCoreToForeman();
             stage = MaidnoidSortieFieldDeploymentStage.RaidActive;
             nextActionTick = -1;
+        }
+
+        private void TryGiveCoreToForeman()
+        {
+            if (recoveryForeman?.inventory?.innerContainer == null)
+            {
+                return;
+            }
+
+            ThingDef coreDef =
+                DefDatabase<ThingDef>.GetNamedSilentFail(
+                    LionheartCoreDefName);
+            if (coreDef == null)
+            {
+                return;
+            }
+
+            Thing core = ThingMaker.MakeThing(coreDef);
+            if (recoveryForeman.inventory.innerContainer.TryAdd(core))
+            {
+                recoveredCore = core;
+            }
+            else
+            {
+                core.Destroy(DestroyMode.Vanish);
+            }
         }
 
         private bool WaveDefeated()
@@ -300,7 +368,7 @@ namespace MaidnoidAdventures
             return trackedRaiders.Count == 0;
         }
 
-        private void FinishDeployment()
+        private void BeginAftermath()
         {
             if (!rewardDelivered)
             {
@@ -311,9 +379,39 @@ namespace MaidnoidAdventures
                 }
             }
 
-            stage = MaidnoidSortieFieldDeploymentStage.Completed;
             trackedRaiders.Clear();
             MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+            stage = MaidnoidSortieFieldDeploymentStage.AwaitingCapture;
+            captureDeadlineTick =
+                Find.TickManager.TicksGame + CaptureWindowTicks;
+            Find.LetterStack?.ReceiveLetter(
+                "MaidnoidAdventures_SortieField_AftermathLabel"
+                    .Translate(),
+                "MaidnoidAdventures_SortieField_AftermathText"
+                    .Translate(),
+                LetterDefOf.NeutralEvent,
+                targetMap == null
+                    ? null
+                    : new TargetInfo(targetMap.Center, targetMap));
+        }
+
+        private void CheckCaptureOutcome()
+        {
+            bool captured =
+                recoveryForeman?.IsPrisonerOfColony == true;
+            if (!captured
+                && Find.TickManager.TicksGame < captureDeadlineTick)
+            {
+                return;
+            }
+
+            if (captured)
+            {
+                MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                    MaidnoidMilestone.SortieForemanCaptured);
+            }
+
+            stage = MaidnoidSortieFieldDeploymentStage.Completed;
             Complete();
         }
 
@@ -352,7 +450,22 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            Thing core = ThingMaker.MakeThing(coreDef);
+            Thing core = recoveredCore;
+            if (core != null && !core.Destroyed)
+            {
+                if (core.Spawned && core.Map == targetMap)
+                {
+                    return true;
+                }
+
+                core.holdingOwner?.Remove(core);
+            }
+            else
+            {
+                core = ThingMaker.MakeThing(coreDef);
+                recoveredCore = core;
+            }
+
             if (!GenPlace.TryPlaceThing(
                 core,
                 targetMap.Center,
@@ -372,15 +485,23 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref stage,
                 "stage",
-                MaidnoidSortieFieldDeploymentStage.AwaitingFormation);
+                MaidnoidSortieFieldDeploymentStage.RaidPending);
             Scribe_References.Look(ref targetMap, "targetMap");
             Scribe_Values.Look(ref nextActionTick, "nextActionTick", -1);
             Scribe_Collections.Look(
                 ref trackedRaiders,
                 "trackedRaiders",
                 LookMode.Reference);
+            Scribe_References.Look(
+                ref recoveryForeman,
+                "recoveryForeman");
+            Scribe_References.Look(ref recoveredCore, "recoveredCore");
             Scribe_Values.Look(ref briefingSent, "briefingSent", false);
             Scribe_Values.Look(ref rewardDelivered, "rewardDelivered", false);
+            Scribe_Values.Look(
+                ref captureDeadlineTick,
+                "captureDeadlineTick",
+                -1);
             Scribe_Values.Look(
                 ref raidPointsFactor,
                 "raidPointsFactor",
@@ -410,9 +531,9 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             return progress?.IsScenario == true
                 && progress.HasMilestone(
-                    MaidnoidMilestone.SortieProductionUnlocked)
+                    MaidnoidMilestone.SortieLocalFrontDeclared)
                 && !progress.HasMilestone(
-                    MaidnoidMilestone.SortieFieldDeploymentCompleted)
+                    MaidnoidMilestone.SortieRecoveryTeamDefeated)
                 && Find.AnyPlayerHomeMap != null;
         }
 
@@ -437,7 +558,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "1장 3편: 첫 현지 전선 임무 발행",
+            "1장 6편: 회수대 격퇴 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueQuest()
         {

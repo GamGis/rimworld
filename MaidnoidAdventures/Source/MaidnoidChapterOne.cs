@@ -304,10 +304,26 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            stage = MaidnoidChapterOneStage.FirstRaidPending;
-            nextActionTick =
-                (Find.TickManager?.TicksGame ?? 0)
-                + ContactToRaidDelayTicks;
+            if (targetMap == null || !targetMap.IsPlayerHome)
+            {
+                targetMap = Find.AnyPlayerHomeMap;
+            }
+
+            if (!SortieLionArrivalAdapter.TryGrantScenarioSortie(targetMap))
+            {
+                contactWindowQueued = false;
+                Messages.Message(
+                    "MaidnoidAdventures_ChapterOne_JoinRetry".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
+            }
+
+            // 새 1장은 솔티가 먼저 현지 지휘관으로 합류한 뒤 정착지에서
+            // 라이언하트 분대를 만드는 흐름이다. 아래의 레이드 단계는 이미
+            // 전투 중이던 구세이브만 마무리할 수 있도록 보존한다.
+            stage = MaidnoidChapterOneStage.Completed;
+            nextActionTick = -1;
             contactWindowQueued = false;
 
             Messages.Message(
@@ -315,6 +331,7 @@ namespace MaidnoidAdventures
                     .Translate(),
                 MessageTypeDefOf.PositiveEvent,
                 false);
+            Complete();
         }
 
         public override void QuestPartTick()
@@ -851,117 +868,46 @@ namespace MaidnoidAdventures
         }
     }
 
-    internal sealed class Dialog_MaidnoidSortieFirstContact : Window
+    internal sealed class Dialog_MaidnoidSortieFirstContact
+        : Dialog_MaidnoidChoiceDialogue
     {
-        private const float PortraitWidth = 230f;
-        private readonly Action<int> onAccepted;
-        private int selectedResponse = -1;
-        private static Texture2D portrait;
-
-        public override Vector2 InitialSize => new Vector2(820f, 620f);
-
         public Dialog_MaidnoidSortieFirstContact(Action<int> onAccepted)
-        {
-            this.onAccepted = onAccepted;
-            forcePause = true;
-            absorbInputAroundWindow = true;
-            onlyOneOfTypeAllowed = true;
-            closeOnAccept = false;
-            closeOnCancel = false;
-            closeOnClickedOutside = false;
-            doCloseX = false;
-        }
-
-        public override void DoWindowContents(Rect inRect)
-        {
-            Text.Font = GameFont.Medium;
-            Widgets.Label(
-                new Rect(inRect.x, inRect.y, inRect.width, 34f),
-                "MaidnoidAdventures_ChapterOne_ContactTitle".Translate());
-
-            Rect portraitRect = new Rect(
-                inRect.x,
-                inRect.y + 48f,
-                PortraitWidth,
-                inRect.height - 52f);
-            Widgets.DrawMenuSection(portraitRect);
-            Texture2D texture = portrait ??=
-                ContentFinder<Texture2D>.Get(
-                    "Things/Pawn/Mechanoid/Sortie/Sortie_south",
-                    false);
-            if (texture != null)
-            {
-                Rect imageRect = portraitRect.ContractedBy(18f);
-                GUI.DrawTexture(
-                    imageRect,
-                    texture,
-                    ScaleMode.ScaleToFit,
-                    true);
-            }
-
-            Rect contentRect = new Rect(
-                portraitRect.xMax + 18f,
-                portraitRect.y,
-                inRect.xMax - portraitRect.xMax - 18f,
-                portraitRect.height);
-            Widgets.DrawMenuSection(contentRect);
-            Rect inner = contentRect.ContractedBy(18f);
-
-            Text.Font = GameFont.Small;
-            string body = selectedResponse < 0
-                ? "MaidnoidAdventures_ChapterOne_ContactIntro".Translate()
-                : ("MaidnoidAdventures_ChapterOne_ContactReply"
-                    + (selectedResponse + 1)).Translate();
-            float bodyHeight = Text.CalcHeight(body, inner.width);
-            Widgets.Label(
-                new Rect(inner.x, inner.y, inner.width, bodyHeight),
-                body);
-
-            if (selectedResponse < 0)
-            {
-                DrawResponseButtons(
-                    new Rect(
-                        inner.x,
-                        Mathf.Max(inner.y + bodyHeight + 20f, inner.yMax - 174f),
-                        inner.width,
-                        154f));
-                return;
-            }
-
-            Rect acceptRect = new Rect(
-                inner.xMax - 210f,
-                inner.yMax - 46f,
-                210f,
-                42f);
-            if (Widgets.ButtonText(
-                acceptRect,
+            : base(
+                "chapter1.sortie.first_contact",
+                "Mech_Sortie",
+                "MaidnoidAdventures_ChapterOne_ContactTitle"
+                    .Translate(),
+                "MaidnoidAdventures_ChapterOne_ContactIntro"
+                    .Translate(),
+                "Things/Pawn/Mechanoid/Sortie/Sortie_south",
+                BuildChoices(),
+                onAccepted,
                 "MaidnoidAdventures_ChapterOne_ContactContinue"
-                    .Translate()))
-            {
-                int response = selectedResponse;
-                Close(false);
-                onAccepted?.Invoke(response);
-            }
+                    .Translate())
+        {
         }
 
-        private void DrawResponseButtons(Rect rect)
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices()
         {
-            float height = 44f;
-            for (int index = 0; index < 3; index++)
+            var tones = new[]
             {
-                Rect buttonRect = new Rect(
-                    rect.x,
-                    rect.y + index * (height + 8f),
-                    rect.width,
-                    height);
-                if (Widgets.ButtonText(
-                    buttonRect,
-                    ("MaidnoidAdventures_ChapterOne_ContactChoice"
-                        + (index + 1)).Translate()))
-                {
-                    selectedResponse = index;
-                }
+                MaidnoidDialogueTone.Warm,
+                MaidnoidDialogueTone.Playful,
+                MaidnoidDialogueTone.Direct
+            };
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < tones.Length; index++)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        ("MaidnoidAdventures_ChapterOne_ContactChoice"
+                            + (index + 1)).Translate(),
+                        ("MaidnoidAdventures_ChapterOne_ContactReply"
+                            + (index + 1)).Translate(),
+                        tones[index]));
             }
+
+            return choices;
         }
     }
 

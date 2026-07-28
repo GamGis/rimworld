@@ -2,11 +2,11 @@
 <LanguageData>
   <MaidnoidAdventures_ChapterTwo_RaidPending>솔티라이언의 경고에 따라 며칠 이내 도착할 신 셴롱 비행 편대에 대비하십시오.</MaidnoidAdventures_ChapterTwo_RaidPending>
   <MaidnoidAdventures_ChapterTwo_RaidActive>신 셴롱 상회의 비행 편대를 격퇴하십시오.</MaidnoidAdventures_ChapterTwo_RaidActive>
-  <MaidnoidAdventures_ChapterTwo_ContactPending>솔티라이언이 ST-02 아주르트레일과의 회선을 연결하고 있습니다.</MaidnoidAdventures_ChapterTwo_ContactPending>
-  <MaidnoidAdventures_ChapterTwo_Complete>비행 편대를 격퇴했고 ST-02 아주르트레일이 합류했습니다.</MaidnoidAdventures_ChapterTwo_Complete>
+  <MaidnoidAdventures_ChapterTwo_ContactPending>솔티라이언이 ST-02 아주르트레일 전용 회선을 연결하고 있습니다.</MaidnoidAdventures_ChapterTwo_ContactPending>
+  <MaidnoidAdventures_ChapterTwo_Complete>비행 편대를 격퇴했고 ST-02 아주르트레일 회선이 열렸습니다.</MaidnoidAdventures_ChapterTwo_Complete>
 
   <MaidnoidAdventures_ChapterTwo_BriefingLabel>비행 편대 접근 신호</MaidnoidAdventures_ChapterTwo_BriefingLabel>
-  <MaidnoidAdventures_ChapterTwo_BriefingText>라이언하트 생산 인증 신호를 추적하던 신 셴롱 상회가 소규모 비행 편대를 보냈습니다.\n\n“자, 지상에서 날아다니는 애들을 쫓아다니면 저쪽 뜻대로 되는 거야. 엄폐 지키고, 내려오는 순간만 끊어 내자. 이 전투가 끝나면 소개해 줄 사람도 있고.”\n\n편대는 며칠 이내 도착할 것으로 보입니다. 솔티라이언이 정착지의 사격 진지를 점검하기 시작했습니다.</MaidnoidAdventures_ChapterTwo_BriefingText>
+  <MaidnoidAdventures_ChapterTwo_BriefingText>현지 전선 준비 완료 신호에 응답해 신 셴롱 상회의 소규모 비행 편대가 방향을 틀었습니다.\n\n“자, 지상에서 날아다니는 애들을 쫓아다니면 저쪽 뜻대로 되는 거야. 엄폐 지키고, 내려오는 순간만 끊어 내자. 이 전투가 끝나면 다음 회선도 열 수 있어.”\n\n편대는 며칠 이내 도착할 것으로 보입니다. 솔티라이언이 정착지의 사격 진지를 점검하기 시작했습니다.</MaidnoidAdventures_ChapterTwo_BriefingText>
   <MaidnoidAdventures_ChapterTwo_RaidLabel>신 셴롱 비행 편대</MaidnoidAdventures_ChapterTwo_RaidLabel>
   <MaidnoidAdventures_ChapterTwo_RaidText>{0} 소속 비행 편대가 정착지로 진입합니다. 슈라이크 3기와 허니윙 3기로 이루어진 카피 편대입니다.\n\n엄폐와 집중 사격으로 각 기체가 착륙하거나 사선에 들어오는 순간을 노리십시오.</MaidnoidAdventures_ChapterTwo_RaidText>
 
@@ -18,9 +18,9 @@
   <MaidnoidAdventures_ChapterTwo_ContactReply1>“현명한 판단이세요. 제가 하늘과 항로를 맡으면, 적어도 저런 조잡한 편대가 주인 행세를 하진 못할 겁니다.”\n\n아주르는 한 손을 내밀며 덧붙입니다.\n\n“물론 보급망이 넓어질수록 제 몫도 조금은... 농담이에요. 반쯤은.”</MaidnoidAdventures_ChapterTwo_ContactReply1>
   <MaidnoidAdventures_ChapterTwo_ContactReply2>“오호, 이야기가 빠른 분은 좋아합니다.”\n\n아주르의 미소가 처음으로 꾸밈없이 밝아집니다.\n\n“새 항로에서 건지는 물자는 정착지로, 은화는 안전한 곳으로. 제가 가장 안전한 곳을 잘 알고 있답니다.”</MaidnoidAdventures_ChapterTwo_ContactReply2>
   <MaidnoidAdventures_ChapterTwo_ContactReply3>“그 조건이라면 당장 계약하죠.”\n\n화면 밖에서 솔티가 “잠깐, 왜 내 일이 늘어나는 건데?”라고 항의하지만, 아주르는 못 들은 척 우아하게 고개를 끄덕입니다.\n\n“역시 지휘관은 적재적소에 사람을 쓸 줄 알아야 해요.”</MaidnoidAdventures_ChapterTwo_ContactReply3>
-  <MaidnoidAdventures_ChapterTwo_ContactContinue>아주르트레일의 합류를 승인한다</MaidnoidAdventures_ChapterTwo_ContactContinue>
+  <MaidnoidAdventures_ChapterTwo_ContactContinue>아주르트레일과 다음 교섭을 약속한다</MaidnoidAdventures_ChapterTwo_ContactContinue>
   <MaidnoidAdventures_ChapterTwo_JoinRetry>아주르트레일의 강하 지점을 확보하지 못했습니다. 회선을 다시 연결합니다.</MaidnoidAdventures_ChapterTwo_JoinRetry>
 
-  <MaidnoidAdventures_ChapterTwo_DebugIssued>1장 4편 전선 단결 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterTwo_DebugIssued>
-  <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>1장 4편 전선 단결 임무를 발행할 수 없습니다.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterTwo_DebugIssued>1장 9편 전선 단결 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterTwo_DebugIssued>
+  <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>1장 9편 전선 단결 임무를 발행할 수 없습니다.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>
 </LanguageData>
