@@ -82,6 +82,8 @@
           <Mercenary_Heavy>4</Mercenary_Heavy>
           <Grenadier_Destructive>1</Grenadier_Destructive>
           <PirateBoss>4</PirateBoss>
+          <!-- 이름 있는 지휘 인원. 드물게 섞여 습격에 얼굴을 준다. -->
+          <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
           <!-- 카피 메이드노이드 — 유니카 계열: 인양·하역·노동 기체를 개조해 소모품처럼 투입한다.
                수적으로 밀고 오는 잡졸 위주 + 드물게 중장비. 넘버링·서사 기체와 U(커스텀) 사양은 제외
                (열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
@@ -170,13 +172,15 @@
           <Mercenary_Slasher>5</Mercenary_Slasher>
           <Grenadier_Destructive>2</Grenadier_Destructive>
           <PirateBoss>4</PirateBoss>
+          <!-- 이름 있는 지휘 인원. -->
+          <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
           <!-- 카피 메이드노이드 — 셴롱 계열: 항로를 덮치는 비행체와 노획 전투 기체 위주.
                유니카(해양·노동)와 로스터가 겹치지 않게 분리했다. U(커스텀) 사양·넘버링·서사 기체는 제외. -->
           <!-- 레이드레이븐은 제외한다: HE/소이/EMP 폭격 3종을 가진 광역 폭격기인데 원작 combatPower가 96뿐이라
                습격 포인트가 심하게 과소평가된다(여러 대가 동시에 뜰 수 있음). 원작 def의 수치를 우리가 고치면
                다른 모드 밸런스를 건드리므로, 적 로스터에서 빼는 쪽을 택했다.
                슈라이크(채굴)·허니윙(비행)은 비전투 능력이라 잡졸로 적정, 페닉시아는 cp 270의 정상 전투 비행체. -->
-          <!-- 위 세력과 같은 기준(배양 재료 반비례). 마그나 공개 후 중장갑·포격 계열로 교체 예정. -->
+          <!-- 위 세력과 같은 기준(배양 재료 반비례). 고유 ST-06 마그나의 복제 적은 사용하지 않는다. -->
           <Mech_Honeywing MayRequire="silversol.Azur">6</Mech_Honeywing>       <!-- Light/Basic -->
           <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>     <!-- Light/Basic -->
           <Mech_Shurike MayRequire="silversol.Azur">4</Mech_Shurike>           <!-- Medium/Regular -->

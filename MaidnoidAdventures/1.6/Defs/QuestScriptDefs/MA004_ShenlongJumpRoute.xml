@@ -99,15 +99,14 @@
           <worldObjects>$site</worldObjects>
         </li>
 
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidMagnaDebrief">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+        </li>
+
         <li Class="QuestNode_Signal">
           <inSignal>site.AllEnemiesDefeated</inSignal>
           <node Class="QuestNode_Sequence">
             <nodes>
-              <li Class="QuestNode_Letter">
-                <letterDef>PositiveEvent</letterDef>
-                <label>셴롱 측 자료 회수</label>
-                <text>중계항이 정리되었습니다. 하역대의 장부에서 천 년 전 격전지의 좌표와, 봉인된 코어의 접근 절차가 회수되었습니다.\n\n장부 뒤편에는 유니카 재건 선단에서 넘어온 감정 목록의 사본도 끼워져 있었습니다. 협력 관계라던 두 세력이 서로의 자료를 몰래 베껴 두고 있었던 것입니다.\n\n스틸비비안은 이제 잔해와 절차가 모두 모였다고 통보했습니다. 남은 것은 두 세력이 함께 쓰는 거점입니다.</text>
-              </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
                 <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
                 <milestone>ShenlongIntelRecovered</milestone>

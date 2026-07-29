@@ -7,7 +7,7 @@
   <MaidnoidAdventures_AzurLink_Progress>Calibrating long-range link: {0}</MaidnoidAdventures_AzurLink_Progress>
   <MaidnoidAdventures_AzurLink_ArrivalRetry>Azurtrail could not secure an arrival point. The link will retry automatically when a valid home map is available.</MaidnoidAdventures_AzurLink_ArrivalRetry>
   <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 Azurtrail joins</MaidnoidAdventures_AzurLink_ArrivalLabel>
-  <MaidnoidAdventures_AzurLink_ArrivalText>The long-range link stabilizes and Azurtrail arrives at the colony using the recovered navigation coordinates.\n\n“I checked the contract and the supply ledger. Now let us open the skies beyond this settlement, Master.”\n\nAzurtrail and Honeywing production are now available.</MaidnoidAdventures_AzurLink_ArrivalText>
+  <MaidnoidAdventures_AzurLink_ArrivalText>The long-range link stabilizes and Azurtrail arrives at the colony using the recovered navigation coordinates.\n\n“I checked the contract and the supply ledger. Now let us open the skies beyond this settlement, Controller.”\n\nAzurtrail and Honeywing production are now available.</MaidnoidAdventures_AzurLink_ArrivalText>
 
   <MaidnoidAdventures_AzurRoute_Complete>The route causer has been destroyed and its regional effect has ended.</MaidnoidAdventures_AzurRoute_Complete>
   <MaidnoidAdventures_AzurRoute_EmiActive>A wide-area EMI jammer is active. Destroying the device, not eliminating every defender, is the objective.</MaidnoidAdventures_AzurRoute_EmiActive>

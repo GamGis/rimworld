@@ -266,6 +266,8 @@ namespace MaidnoidAdventures
                 }
 
                 grantMethod.Invoke(component, null);
+                MaidnoidCampaignUtility.Progress
+                    ?.RecordVivianArrivalChoice(choice);
                 markResolvedMethod.Invoke(component, null);
                 return true;
             }

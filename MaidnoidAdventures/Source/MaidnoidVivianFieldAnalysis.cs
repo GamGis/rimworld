@@ -13,12 +13,15 @@ namespace MaidnoidAdventures
     {
         public static bool IsSubmissionQuestActive =>
             MaidnoidDossierTrialUtility.IsActive
-            || MaidnoidFieldAnalysisUtility.IsActive;
+            || MaidnoidFieldAnalysisUtility.IsActive
+            || MaidnoidVivianDirectLinkReviewUtility.IsActive;
 
         public static void NotifyDossierSubmitted()
         {
             MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
             MaidnoidFieldAnalysisUtility.NotifyDossierSubmitted();
+            MaidnoidVivianDirectLinkReviewUtility
+                .NotifyDossierSubmitted();
         }
     }
 
@@ -119,6 +122,7 @@ namespace MaidnoidAdventures
         {
             base.WorldComponentTick();
             TickChapterZeroNegotiation();
+            TickVivianDirectLinkReview();
 
             if (vivianFieldAnalysisReadyNotified
                 || !ShouldShowVivianFieldAnalysisRequest

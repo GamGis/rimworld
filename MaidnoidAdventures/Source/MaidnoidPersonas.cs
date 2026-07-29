@@ -250,6 +250,9 @@ namespace MaidnoidAdventures
             { "Mech_Sortie", "MaidnoidAdventures_Persona_Sortie" },
             { "Mech_SortieBuster", "MaidnoidAdventures_Persona_SortieBuster" },
             { "Mech_Azurtrail", "MaidnoidAdventures_Persona_Azurtrail" },
+            { "Mech_Grace", "MaidnoidAdventures_Persona_Grace" },
+            { "Mech_CChariot", "MaidnoidAdventures_Persona_CinderChariot" },
+            { "Mech_TechRegina", "MaidnoidAdventures_Persona_TechRegina" },
         };
 
         // 과거 버전에서 배포했던 페르소나 텍스트. 텍스트를 개정할 때 여기에 옮겨 두면

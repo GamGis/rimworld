@@ -68,6 +68,8 @@ namespace MaidnoidAdventures
     internal sealed class MaidnoidScenarioProductionPolicy
         : IMaidnoidProductionPolicy
     {
+        private const int UniqueStateCacheIntervalTicks = 60;
+
         private static readonly HashSet<string> ManagedPackageIds =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
@@ -203,6 +205,29 @@ namespace MaidnoidAdventures
                 "Mech_Seiren")
         };
 
+        private sealed class UniqueIdentityState
+        {
+            public bool HasRecoverableIdentity;
+            private readonly WeakReference firstPendingBill =
+                new WeakReference(null);
+
+            public Bill GetFirstPendingBill()
+            {
+                return firstPendingBill.Target as Bill;
+            }
+
+            public void SetFirstPendingBill(Bill bill)
+            {
+                firstPendingBill.Target = bill;
+            }
+        }
+
+        private readonly Dictionary<MaidnoidProductionRule, UniqueIdentityState>
+            uniqueIdentityStates =
+                new Dictionary<MaidnoidProductionRule, UniqueIdentityState>();
+
+        private int uniqueStateCacheTick = int.MinValue;
+
         public bool Allows(
             RecipeDef recipe,
             Bill currentBill,
@@ -237,8 +262,13 @@ namespace MaidnoidAdventures
                 return true;
             }
 
-            if (PlayerHasRecoverableIdentity(rule)
-                || !IsFirstPendingIdentityBill(rule, currentBill))
+            UniqueIdentityState uniqueState = GetUniqueIdentityState(rule);
+            Bill firstPendingBill = uniqueState.GetFirstPendingBill();
+            if (uniqueState.HasRecoverableIdentity
+                || (currentBill != null
+                    ? firstPendingBill != null
+                        && !ReferenceEquals(firstPendingBill, currentBill)
+                    : firstPendingBill != null))
             {
                 rejectionReason =
                     "MaidnoidAdventures_Production_DuplicateIdentity"
@@ -248,6 +278,31 @@ namespace MaidnoidAdventures
             }
 
             return true;
+        }
+
+        internal void InvalidateUniqueStateCache()
+        {
+            uniqueStateCacheTick = int.MinValue;
+        }
+
+        internal bool IsUniqueIdentityThing(ThingDef thingDef)
+        {
+            if (thingDef == null)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < Rules.Length; index++)
+            {
+                MaidnoidProductionRule rule = Rules[index];
+                if (rule.Tier == MaidnoidProductionTier.UniqueIdentity
+                    && rule.IsIdentityThing(thingDef))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static bool IsManagedRecipe(RecipeDef recipe)
@@ -306,112 +361,172 @@ namespace MaidnoidAdventures
                 ?? "Unknown".Translate();
         }
 
-        private static bool PlayerHasRecoverableIdentity(
+        private UniqueIdentityState GetUniqueIdentityState(
             MaidnoidProductionRule rule)
         {
-            List<Pawn> pawns = PawnsFinder.All_AliveOrDead;
-            if (pawns == null)
+            RefreshUniqueIdentityStatesIfNeeded();
+            if (!uniqueIdentityStates.TryGetValue(
+                    rule,
+                    out UniqueIdentityState state))
             {
-                return false;
+                state = new UniqueIdentityState();
+                uniqueIdentityStates.Add(rule, state);
             }
 
-            var seen = new HashSet<Pawn>();
-            for (int index = 0; index < pawns.Count; index++)
+            return state;
+        }
+
+        private void RefreshUniqueIdentityStatesIfNeeded()
+        {
+            int currentTick = Find.TickManager?.TicksGame ?? -1;
+            if (uniqueStateCacheTick != int.MinValue
+                && currentTick >= uniqueStateCacheTick
+                && currentTick - uniqueStateCacheTick
+                    < UniqueStateCacheIntervalTicks)
             {
-                Pawn pawn = pawns[index];
-                if (pawn == null
-                    || !seen.Add(pawn)
-                    || pawn.Faction != Faction.OfPlayer
-                    || !rule.IsIdentityThing(pawn.def))
+                return;
+            }
+
+            uniqueStateCacheTick = currentTick;
+            ResetUniqueIdentityStates();
+            ScanRecoverableIdentities();
+            ScanPendingIdentityBills();
+        }
+
+        private void ResetUniqueIdentityStates()
+        {
+            for (int index = 0; index < Rules.Length; index++)
+            {
+                MaidnoidProductionRule rule = Rules[index];
+                if (rule.Tier != MaidnoidProductionTier.UniqueIdentity)
                 {
                     continue;
                 }
 
-                if (!pawn.Dead)
+                if (!uniqueIdentityStates.TryGetValue(
+                        rule,
+                        out UniqueIdentityState state))
                 {
-                    return true;
+                    state = new UniqueIdentityState();
+                    uniqueIdentityStates.Add(rule, state);
                 }
 
-                Corpse corpse = pawn.Corpse;
-                if (corpse != null && !corpse.Destroyed)
-                {
-                    return true;
-                }
+                state.HasRecoverableIdentity = false;
+                state.SetFirstPendingBill(null);
             }
-
-            return false;
         }
 
-        // 메뉴에서 새 작업을 만들 때는 기존 예약 하나만 있어도 차단한다.
-        // 이미 저장된 작업을 검사할 때는 맵/건물/작업 순서상 첫 작업만 계속
-        // 진행시켜, 구버전 저장에 중복 예약이 있어도 서로를 영구 교착시키지 않는다.
-        private static bool IsFirstPendingIdentityBill(
-            MaidnoidProductionRule rule,
-            Bill currentBill)
+        private void ScanRecoverableIdentities()
         {
-            Bill firstPending = null;
-            List<Map> maps = Find.Maps;
-            if (maps != null)
+            List<Pawn> pawns = PawnsFinder.All_AliveOrDead;
+            if (pawns == null)
             {
-                for (int mapIndex = 0;
-                    mapIndex < maps.Count;
-                    mapIndex++)
+                return;
+            }
+
+            for (int pawnIndex = 0;
+                pawnIndex < pawns.Count;
+                pawnIndex++)
+            {
+                Pawn pawn = pawns[pawnIndex];
+                if (pawn == null || pawn.Faction != Faction.OfPlayer)
                 {
-                    Map map = maps[mapIndex];
-                    if (map?.listerBuildings == null)
+                    continue;
+                }
+
+                bool recoverable = !pawn.Dead
+                    || (pawn.Corpse != null
+                        && !pawn.Corpse.Destroyed);
+                if (!recoverable)
+                {
+                    continue;
+                }
+
+                for (int ruleIndex = 0;
+                    ruleIndex < Rules.Length;
+                    ruleIndex++)
+                {
+                    MaidnoidProductionRule rule = Rules[ruleIndex];
+                    if (rule.Tier == MaidnoidProductionTier.UniqueIdentity
+                        && rule.IsIdentityThing(pawn.def))
+                    {
+                        uniqueIdentityStates[rule]
+                            .HasRecoverableIdentity = true;
+                    }
+                }
+            }
+        }
+
+        private void ScanPendingIdentityBills()
+        {
+            List<Map> maps = Find.Maps;
+            if (maps == null)
+            {
+                return;
+            }
+
+            for (int mapIndex = 0;
+                mapIndex < maps.Count;
+                mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.listerBuildings == null)
+                {
+                    continue;
+                }
+
+                foreach (Building_MechGestator gestator
+                    in map.listerBuildings
+                        .AllBuildingsColonistOfClass<
+                            Building_MechGestator>())
+                {
+                    List<Bill> bills = gestator?.billStack?.Bills;
+                    if (bills == null)
                     {
                         continue;
                     }
 
-                    foreach (Building_MechGestator gestator
-                        in map.listerBuildings
-                            .AllBuildingsColonistOfClass<
-                                Building_MechGestator>())
+                    for (int billIndex = 0;
+                        billIndex < bills.Count;
+                        billIndex++)
                     {
-                        List<Bill> bills =
-                            gestator?.billStack?.Bills;
-                        if (bills == null)
+                        Bill bill = bills[billIndex];
+                        if (!(bill is Bill_ProductionMech))
                         {
                             continue;
                         }
 
-                        for (int billIndex = 0;
-                            billIndex < bills.Count;
-                            billIndex++)
+                        ThingDef producedThing =
+                            bill.recipe?.ProducedThingDef;
+                        for (int ruleIndex = 0;
+                            ruleIndex < Rules.Length;
+                            ruleIndex++)
                         {
-                            Bill bill = bills[billIndex];
-                            if (bill is Bill_ProductionMech
-                                && rule.IsIdentityThing(
-                                    bill.recipe?.ProducedThingDef))
+                            MaidnoidProductionRule rule =
+                                Rules[ruleIndex];
+                            if (rule.Tier
+                                != MaidnoidProductionTier.UniqueIdentity)
                             {
-                                firstPending = bill;
-                                break;
+                                continue;
+                            }
+
+                            UniqueIdentityState state =
+                                uniqueIdentityStates[rule];
+                            if (state.GetFirstPendingBill() == null
+                                && rule.IsIdentityThing(producedThing))
+                            {
+                                state.SetFirstPendingBill(bill);
                             }
                         }
-
-                        if (firstPending != null)
-                        {
-                            break;
-                        }
-                    }
-
-                    if (firstPending != null)
-                    {
-                        break;
                     }
                 }
             }
-
-            return currentBill != null
-                ? firstPending == null
-                    || ReferenceEquals(firstPending, currentBill)
-                : firstPending == null;
         }
     }
 
     internal static class MaidnoidProductionPolicy
     {
-        private static readonly IMaidnoidProductionPolicy ScenarioPolicy =
+        private static readonly MaidnoidScenarioProductionPolicy ScenarioPolicy =
             new MaidnoidScenarioProductionPolicy();
 
         public static bool Allows(
@@ -423,6 +538,16 @@ namespace MaidnoidAdventures
                 recipe,
                 currentBill,
                 out rejectionReason);
+        }
+
+        public static void InvalidateUniqueStateCache()
+        {
+            ScenarioPolicy.InvalidateUniqueStateCache();
+        }
+
+        public static bool IsUniqueIdentityThing(ThingDef thingDef)
+        {
+            return ScenarioPolicy.IsUniqueIdentityThing(thingDef);
         }
     }
 
@@ -458,8 +583,52 @@ namespace MaidnoidAdventures
                 harmony,
                 AccessTools.Method(
                     typeof(BillStack),
-                    nameof(BillStack.AddBill)),
-                prefix: nameof(AddBillPrefix));
+                    nameof(BillStack.AddBill),
+                    new[] { typeof(Bill) }),
+                prefix: nameof(AddBillPrefix),
+                postfix: nameof(BillStackChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(BillStack),
+                    nameof(BillStack.Delete),
+                    new[] { typeof(Bill) }),
+                postfix: nameof(BillStackChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(BillStack),
+                    nameof(BillStack.Clear),
+                    Type.EmptyTypes),
+                postfix: nameof(BillStackChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(Pawn),
+                    nameof(Pawn.SpawnSetup),
+                    new[] { typeof(Map), typeof(bool) }),
+                postfix: nameof(PawnIdentityStateChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(Pawn),
+                    nameof(Pawn.SetFaction),
+                    new[] { typeof(Faction), typeof(Pawn) }),
+                postfix: nameof(PawnIdentityStateChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(Pawn),
+                    nameof(Pawn.Destroy),
+                    new[] { typeof(DestroyMode) }),
+                postfix: nameof(PawnIdentityStateChangedPostfix));
+            TryPatch(
+                harmony,
+                AccessTools.Method(
+                    typeof(Corpse),
+                    nameof(Corpse.Destroy),
+                    new[] { typeof(DestroyMode) }),
+                postfix: nameof(CorpseIdentityStateChangedPostfix));
         }
 
         private static void TryPatch(
@@ -572,6 +741,30 @@ namespace MaidnoidAdventures
             }
 
             return false;
+        }
+
+        private static void BillStackChangedPostfix()
+        {
+            MaidnoidProductionPolicy.InvalidateUniqueStateCache();
+        }
+
+        private static void PawnIdentityStateChangedPostfix(Pawn __instance)
+        {
+            if (MaidnoidProductionPolicy.IsUniqueIdentityThing(
+                    __instance?.def))
+            {
+                MaidnoidProductionPolicy.InvalidateUniqueStateCache();
+            }
+        }
+
+        private static void CorpseIdentityStateChangedPostfix(
+            Corpse __instance)
+        {
+            if (MaidnoidProductionPolicy.IsUniqueIdentityThing(
+                    __instance?.InnerPawn?.def))
+            {
+                MaidnoidProductionPolicy.InvalidateUniqueStateCache();
+            }
         }
     }
 }

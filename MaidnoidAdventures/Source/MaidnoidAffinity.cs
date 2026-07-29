@@ -60,6 +60,20 @@ namespace MaidnoidAdventures
                         "Things/Pawn/Mechanoid/Chariot/Chariot_south")
                 },
                 {
+                    "Mech_TechRegina",
+                    new MaidnoidAffinityProfile(
+                        "TechRegina",
+                        "TechRegina",
+                        "Things/Pawn/Mechanoid/TechRegina/TechRegina_south")
+                },
+                {
+                    "Mech_Magna",
+                    new MaidnoidAffinityProfile(
+                        "MagnaFortress",
+                        "Magna",
+                        "Things/Pawn/Mechanoid/Magna/Magna_south")
+                },
+                {
                     "Mech_Sortie",
                     new MaidnoidAffinityProfile(
                         "SortieLion",

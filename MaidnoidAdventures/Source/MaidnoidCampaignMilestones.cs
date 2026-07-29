@@ -75,7 +75,13 @@ namespace MaidnoidAdventures
         MarinaStormRecoverySiteCleared = 606,
         MarinaPhantomsailRecoverySiteCleared = 607,
         MarinaChapterPCompleted = 608,
-        MarinaSeirenUnlocked = 609
+        MarinaSeirenUnlocked = 609,
+
+        // 0장 외전: 낮은 사교 교섭으로 서브코어를 받지 못한 정착지의
+        // 단발성 직접 연결 재심사. 선택 기록으로 중복 보상을 차단한다.
+        VivianDirectLinkReviewAvailable = 700,
+        VivianDirectLinkReviewRequested = 701,
+        VivianDirectLinkReviewCompleted = 702
     }
 
     internal static class MaidnoidCampaignUtility

@@ -18,10 +18,10 @@
 
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Low>"I will accept a proper greeting. People with manners tend to lose less in negotiations." Vivian smiles while studying your expression.</MaidnoidAdventures_Affinity_Vivian_Greeting_Low>
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>"Here before I even called for you. That is becoming a rather good habit." Vivian taps the seat beside her.</MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Vivian_Greeting_High>"I was waiting, dear. Would it be too honest to say I wanted to see your face before another report?"</MaidnoidAdventures_Affinity_Vivian_Greeting_High>
+  <MaidnoidAdventures_Affinity_Vivian_Greeting_High>"I was waiting. Would it be too honest to say I wanted to see your face before another report?"</MaidnoidAdventures_Affinity_Vivian_Greeting_High>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>"Small talk is another form of intelligence exchange. Tell me something about this settlement I have not audited yet."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>"Nothing about output or research progress? How novel. Perhaps a little unprofitable time is not so bad."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>Vivian switches off a screen. "Your story is more interesting than the other agenda items. Go on, dear."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>Vivian switches off a screen. "Your story is more interesting than the other agenda items. Please, continue."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Vivian_Work_Low>"I was recalculating power reserves and traffic flow. Far too much of this colony still runs on instinct."</MaidnoidAdventures_Affinity_Vivian_Work_Low>
   <MaidnoidAdventures_Affinity_Vivian_Work_Mid>"I will review your plan. Refining a worthwhile idea is much more enjoyable than merely finding errors."</MaidnoidAdventures_Affinity_Vivian_Work_Mid>
   <MaidnoidAdventures_Affinity_Vivian_Work_High>"I cleared part of my schedule. Watching what you get up to from close by is easier on my nerves."</MaidnoidAdventures_Affinity_Vivian_Work_High>
@@ -50,10 +50,36 @@
   <MaidnoidAdventures_Affinity_CinderChariot_SmallTalk_High>"May waiting for these conversations be counted as guard duty?" Chariot asks with complete seriousness.</MaidnoidAdventures_Affinity_CinderChariot_SmallTalk_High>
   <MaidnoidAdventures_Affinity_CinderChariot_Work_Low>"Patrols, repairs, and hacking preparations are nominal. I await further orders."</MaidnoidAdventures_Affinity_CinderChariot_Work_Low>
   <MaidnoidAdventures_Affinity_CinderChariot_Work_Mid>"Firepower alone rarely protects a place. Enduring, repairing, and closing gaps are my duties."</MaidnoidAdventures_Affinity_CinderChariot_Work_Mid>
-  <MaidnoidAdventures_Affinity_CinderChariot_Work_High>"I will hold your work area to the end. That is my judgment, not an order."</MaidnoidAdventures_Affinity_CinderChariot_Work_High>
+  <MaidnoidAdventures_Affinity_CinderChariot_Work_High>"I will remain responsible for every assigned duty. Our working arrangement is a duty in its own right, Controller."</MaidnoidAdventures_Affinity_CinderChariot_Work_High>
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_Low>"Most records about me are duty logs. I believe that is sufficient."</MaidnoidAdventures_Affinity_CinderChariot_Personal_Low>
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>"I am not ashamed of being the first Vivianspawn. Even simple work must be carried through by someone."</MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>
-  <MaidnoidAdventures_Affinity_CinderChariot_Personal_High>"Loyalty does not come from an order. The reason I wish to protect you is now clear within me."</MaidnoidAdventures_Affinity_CinderChariot_Personal_High>
+  <MaidnoidAdventures_Affinity_CinderChariot_Personal_High>Chariot lowers her voice. "I know Lady Vivian hears all of this. Even so, when the paperwork reaches this height, the aggrieved party ought to do it herself."</MaidnoidAdventures_Affinity_CinderChariot_Personal_High>
+
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>Regina looks down at you without expression. "Approach confirmed. State your purpose and estimated time requirement."</MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>"Punctual arrival confirmed. Your adherence to procedure is worthy of recognition." Regina gives the smallest nod.</MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_High>"I was waiting for you. The reason field will remain blank. It is an unnecessary record."</MaidnoidAdventures_Affinity_TechRegina_Greeting_High>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>"Small talk has no duty classification. It is not prohibited either. Begin."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>"Modern units rarely read the regulations to the end." Regina pauses. "You are listening, so I will continue."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>"Non-duty conversation with you has been registered as a recurring rest procedure. Objections to the classification name will not be accepted."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_Low>"Awaiting work-order input. Instructions that conflict with safety regulations will be rejected."</MaidnoidAdventures_Affinity_TechRegina_Work_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_Mid>"Field regulations do not exist to obstruct workers. They exist so those workers remain alive for the next assignment."</MaidnoidAdventures_Affinity_TechRegina_Work_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_High>"Your instructions have been assigned priority review. This is not favoritism. It is trust established by repeated verification."</MaidnoidAdventures_Affinity_TechRegina_Work_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Low>"Personal-emotion queries have incomplete support in my legacy module. Another question is recommended."</MaidnoidAdventures_Affinity_TechRegina_Personal_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>"You consider me taciturn? Legacy emotion modules prioritize accurate output over decorative output."</MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_High>"Expression procedures remain difficult. Even so, my state values stabilize when you are near. I consent to calling this affinity."</MaidnoidAdventures_Affinity_TechRegina_Personal_High>
+
+  <MaidnoidAdventures_Affinity_Magna_Greeting_Low>"Yeah. You're here, Controller." Magna greets you with a tilt of her chin and returns to checking her weapon.</MaidnoidAdventures_Affinity_Magna_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Magna_Greeting_Mid>"You look intact. Good. I wasn't waiting to check that, so don't get the wrong idea."</MaidnoidAdventures_Affinity_Magna_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Magna_Greeting_High>"What took you so long? You're making the person waiting look awkward." Magna grumbles, though she has kept the seat beside her open.</MaidnoidAdventures_Affinity_Magna_Greeting_High>
+  <MaidnoidAdventures_Affinity_Magna_SmallTalk_Low>"Small talk? Fine, if there's nothing else. I'll cut you off if it's boring."</MaidnoidAdventures_Affinity_Magna_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Magna_SmallTalk_Mid>At the mention of sundae-gukbap, Magna sits up. "You know your stuff. Keep talking."</MaidnoidAdventures_Affinity_Magna_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Magna_SmallTalk_High>"I don't get tired of your stories. I mean they're better than artillery noise. Don't read anything weird into it."</MaidnoidAdventures_Affinity_Magna_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Magna_Work_Low>"Mark the target and the no-fire zones clearly. Those are the only two things artillery needs."</MaidnoidAdventures_Affinity_Magna_Work_Low>
+  <MaidnoidAdventures_Affinity_Magna_Work_Mid>"That plan isn't a total mess. I can make it useful with a few changes." Magna is already recalculating the firing coordinates.</MaidnoidAdventures_Affinity_Magna_Work_Mid>
+  <MaidnoidAdventures_Affinity_Magna_Work_High>"I can't fire wherever I please when you're out front. So stay in my sight. That's an order."</MaidnoidAdventures_Affinity_Magna_Work_High>
+  <MaidnoidAdventures_Affinity_Magna_Personal_Low>"Forget the old story. I was a fortress, I lost, and now I'm here. Need anything else?"</MaidnoidAdventures_Affinity_Magna_Personal_Low>
+  <MaidnoidAdventures_Affinity_Magna_Personal_Mid>"Learning everything again in this little body isn't so bad. Don't you dare tell the runt I said that."</MaidnoidAdventures_Affinity_Magna_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Magna_Personal_High>Magna avoids your gaze for a long moment before muttering, "Thanks for trusting someone like me again. Don't make me say it twice."</MaidnoidAdventures_Affinity_Magna_Personal_High>
 
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Low>"Hi! Have you eaten?" Sortie checks your face before waiting for an answer.</MaidnoidAdventures_Affinity_Sortie_Greeting_Low>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>"There you are! Want to take another picture together?" She has already saved you a place.</MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>

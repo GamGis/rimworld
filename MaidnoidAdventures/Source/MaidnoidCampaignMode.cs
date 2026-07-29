@@ -340,7 +340,10 @@ namespace MaidnoidAdventures
                 "Silversol's SortieLion"),
             new KeyValuePair<string, string>(
                 "silversol.azur",
-                "Silversol's Azurtrail")
+                "Silversol's Azurtrail"),
+            new KeyValuePair<string, string>(
+                "silversol.magna",
+                "Silversol's Magna Fortress")
         };
 
         public static bool TryGetMissingDisplayNames(out string missingDisplayNames)
@@ -392,6 +395,7 @@ namespace MaidnoidAdventures
                 false);
             ExposeMilestones();
             ExposeChapterZero();
+            ExposeVivianDirectLinkReview();
             ExposeVivianFieldAnalysis();
             ExposeCampaignThreatCoordinator();
         }

@@ -1408,3 +1408,133 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   · 호감도 시스템(MaidnoidAffinity 711줄) + 대사 시스템(MaidnoidDialogue) + AffinityDialogue Keyed
   · 캠페인 위협 조율(MaidnoidCampaignThreatCoordinator), 생산 정책, 솔티 능력 진행 등 다수 수정
 - 문서: MA_SCENARIO_BEATS.md 신설분과 MA_SCENARIO_DESIGN/MA_COMBAT_DESIGN 갱신 포함.
+
+## 2026-07-28 GiverFarewellnReunion: 사상 생성 차단 경고 수정
+- 증상: 사상 생성 화면에서 "새로운 인연에는 다음 건물 중 하나 필요: 기버 제단" 경고로 다음 버튼이 막힘.
+- 원인: WB_GiverAltar는 사상 건물(Precept_Building)이 아닌 일반 Misc 건물인데, WB_GiverNewBond/WB_GiverReunion 패턴이 RitualObligationTargetWorker_ConsumableBuilding으로 이 건물을 지정. 두 PreceptDef가 visible=false/classic=true라 생성되는 모든 사상에 자동 포함되어, 바닐라의 FirstConsumableBuildingMissingRitual 검사가 Page_ConfigureIdeo에서 차단(MessageBuildingMissingRitual).
+- 수정: 두 RitualPatternDef에 <ignoreConsumableBuildingRequirement>true</ignoreConsumableBuildingRequirement> 추가. 바닐라 CelebrationTree(크리스마스 트리 파티)가 동일 목적으로 쓰는 필드이며, Assembly-CSharp.dll에 필드 존재 확인함.
+- 파일: 1.6/Defs/RitualDefs/Ritual_GiverNewBond.xml, Ritual_GiverReunion.xml
+- 검증: 두 XML 파싱 통과, 필드가 RitualPatternDef 하위에 위치함을 확인. Mods/GiverFarewellnReunion에 배포, SHA256 일치. RimWorld 미실행 상태에서 복사.
+- 미검증: 실제 게임 내 사상 생성 통과 여부와 제단 의식 정상 작동은 사용자 확인 필요. C# 변경 없어 재빌드 불필요.
+
+[2026-07-28] Codex — 0장 외전 `비비안의 재심사` 구현
+- 시나리오 첫 협상의 실제 보상 선택을 저장하게 했다. `비비안스폰만` 선택한 정착지만 0장 완료와
+  첨단 기계공학 뒤 `[0-S1] 비비안의 재심사`를 열 수 있어, 사교 5 보상 코어를 소비한 저장이
+  재심사를 중복 보상원으로 쓰지 못한다. 새 선택 필드가 없던 직전 버전 저장은 아이템 보유 상태를
+  추측하지 않고 기존 초상화 대화의 정확한 선택 기록에서만 결과를 복원한다.
+- 자유 정착민이 비비안스폰 또는 전력 통신기를 우클릭해 초상화 대화로 재심사를 요청한다.
+  퀘스트는 연구 협력 기록 3권 제출과 같은 지도의 메크링크 보유자·전력 통신기·전력 대형 배양기
+  직접 연결 회선 12시간을 병렬로 추적하며, 중단 전 진행도를 저장한다.
+- 완료 시 비비안 서브코어 정확히 1개만 지도에 인도한다. 완료 전에 스틸비비안이나 서브코어를
+  다른 경로로 확보했다면 직접 연결 자격만 승인하고 중복 코어를 지급하지 않는다. 원본
+  `HighMechtech`, 대형 배양기, 재료, 6회 배양 주기는 그대로 유지한다.
+- 현지 스틸비비안이 없는 분기에서도 통신기로 전송한 연구 기록이 기존 0장 연구 임무와 새
+  재심사에 정상 반영되도록 제출 라우터의 무수령자 폴백을 수정했다.
+- 시작·완료 초상화 대사, 한국어/영어 32개 Keyed, 영문 Quest/Job DefInjected와 설계·비트 문서를
+  동기화했다. Release 빌드 경고 0 / 오류 0, 모드 XML 130개 파싱 성공, 새 한/영 Keyed 키 대칭 확인.
+- RimWorld 종료 상태에서 배포했다. 작업공간·배포본 DLL SHA256
+  `2594804DEDD4ED9790C6375D19DFD551E945DEB0CCBD496F517C449197845DB1` 일치,
+  신규 Quest/Keyed/DefInjected 4개 파일 해시 일치, 배포본 `Source` 폴더 없음 확인.
+
+[2026-07-28] Codex — 플레이어 공통 호칭을 `통제관님`으로 정정
+- 원작자 최신 직접 답변에 따라 메이드노이드가 림월드 플레이어를 단순 구매자가 아닌 특별한 동업자로
+  대하며 `통제관님`이라고 부르는 것을 공식 설정 색인에 기록했다. 영어 역할 호칭은 `Controller`로 통일했다.
+- 아주르트레일 2장 합류 문구와 선택 유발기 임무의 발주·성공 문구에 남아 있던 플레이어 호칭
+  `주인님`/`Master` 3쌍을 `통제관님`/`Controller`로 수정했다. 적 세력 직책이나 일반 명사 `master`는
+  플레이어 호칭이 아니므로 건드리지 않았다.
+- 모드 XML 130개 파싱 성공, MA 대사 내 남은 `주인님`/플레이어 호칭 `Master` 없음 확인.
+  C# 변경은 없으며 Release 빌드 경고 0 / 오류 0. RimWorld 종료 상태에서 콘텐츠 4개를 배포했고
+  작업공간·배포본 파일 해시와 DLL SHA256
+  `2594804DEDD4ED9790C6375D19DFD551E945DEB0CCBD496F517C449197845DB1` 일치.
+
+[2026-07-28] Codex — Giver 사상 생성 차단의 실제 원인 수정
+- 이전 `ignoreConsumableBuildingRequirement` 수정 뒤에도 사상 생성 화면에서
+  “새로운 인연에는 다음 건물 중 하나 필요: 기버 제단”이 다음 버튼을 막는 것을 사용자 스크린샷으로 확인했다.
+- `Assembly-CSharp.dll`을 역컴파일해 `Page_ConfigureIdeo.CanDoNext`, `Ideo.FirstRitualMissingTarget`,
+  `RitualObligationTargetWorker_ConsumableBuilding.MissingTargetBuilding`을 확인했다. 해당 경고는
+  `FirstConsumableBuildingMissingRitual`이 아니라 `FirstRitualMissingTarget` 경로였으며, 이전에 추가한
+  `RitualPatternDef.ignoreConsumableBuildingRequirement`는 이 검사에 사용되지 않았다.
+- `RitualObligationTargetWorker_ConsumableBuilding`은 부모 `RitualObligationTargetWorker_ThingDef`의
+  일반 대상 탐색에 “대상 ThingDef가 사상 건물 Precept로 등록됐는가” 검사만 추가한다. 영구적인 일반 건물인
+  기버 제단에는 부적합하므로 두 의식 필터를 부모 `RitualObligationTargetWorker_ThingDef`로 교체하고,
+  효과가 없던 ignore 필드를 제거했다. 제단 검색·선택·의식 타겟 동작은 같은 부모 구현을 그대로 사용한다.
+- 두 XML 파싱 및 workerClass 확인, Release 빌드 경고 0 / 오류 0. RimWorld 종료 상태에서 배포했고
+  작업공간·배포본 XML 해시 일치, DLL SHA256
+  `ECB2410AD277F4929FE0736C4E7ED1C4C6C315790C9B2A81665F5CFD69712D65` 일치,
+  배포본 `Source` 폴더 없음 확인.
+
+[2026-07-28] Codex — MaidnoidAdventures 네임드 배양·스톰 조율 틱 비용 최적화
+- 네임드 인격 배양 정책이 `Bill_Mech.BillTick` 경로에서 매번 모든 생존·사망 폰과 모든 지도의 배양 작업을 다시 훑던 구조를 60틱 공유 스냅샷으로 교체했다. 한 번의 갱신으로 모든 네임드 규칙의 현존 기체·회수 가능한 시체·첫 예약 작업을 함께 계산하며, 예약 작업 참조는 재사용 가능한 `WeakReference`로 보관해 캐시 자체가 구세대 세이브 객체를 붙들거나 주기적으로 할당하지 않게 했다.
+- 폰 스폰·세력 변경·파괴, 네임드 시체 파괴, 배양 작업 추가·삭제·전체 삭제에는 Harmony 후처리로 스냅샷을 즉시 무효화한다. 60틱 만료 검사는 다른 모드가 우회 경로로 상태를 바꾼 경우를 복구하는 저주기 안전망으로 남겼다. 기존의 플레이어 소유 기체/회수 가능한 시체 판정과 첫 예약만 진행시키는 중복 방지 규칙은 유지했다.
+- 스톰마리나 조율 보상은 월드 컴포넌트가 60틱마다 `AllMapsWorldAndTemporary_Alive` 전체를 순회하던 방식을 제거했다. 기존 `Comp_MarinaFleetProgress`의 분산 해시 틱에서 해당 스톰마리나 한 기와 현재 작업 대상 중력 엔진만 검사하도록 옮겨, 보상 동작과 감소량은 유지하면서 전역 폰 탐색을 없앴다.
+- Release 빌드 성공. 최종 배포와 인게임 회귀 검사는 다음 단계에서 수행.
+
+[2026-07-29] Codex — 그레이스·신더 채리엇·테크 레기나 페르소나와 호감도 대화 확장
+- 원작자의 최신 직접 답변을 설정 색인에 반영했다. 솔티는 나긋나긋하지만 진심을 내면 누구에게도
+  밀리지 않는 강자, 마그나는 험상궂지만 속은 츤데레인 불량녀로 서로 대비된다. 그레이스는
+  “아무것도 하고 싶지 않다”가 기본 상태이며, 신더 채리엇은 비비안에게 충성하고 통제관과는
+  비즈니스로 시작해 가까워지면 비비안이 듣는 앞에서도 상사 뒷담을 하는 고참 중간 관리자로 정리했다.
+  테크 레기나는 규칙에 엄격한 무뚝뚝한 메이드와 노골적인 로봇 말투를 기준으로 삼았다.
+- RimTalk 자동 페르소나 연결을 그레이스, 신더 채리엇, 테크 레기나에 추가하고 한·영 페르소나를
+  동기화했다. 원작 모드에 아직 실제 ThingDef가 없는 마그나 포트리스는 가짜 Def를 만들지 않고
+  확정 설정만 기록했다.
+- 테크 레기나를 호감도 대화 대상에 등록하고 인사·잡담·작업·개인사 각 3단계, 한·영 12개씩의
+  대사를 추가했다. 비비안 한국어 호감도 대사는 `제/저`, `당신`, 존댓말을 일관되게 사용하도록
+  다듬었고, 신더 채리엇의 고호감 대사는 통제관에게 충성을 옮기는 대신 업무적 신뢰와 비비안
+  뒷담으로 수정했다.
+- 변경 XML과 전체 모드 XML 130개 파싱 성공, 한·영 호감도·페르소나 키 대칭 및 중복 없음 확인.
+  Release 빌드 경고 0 / 오류 0. RimWorld 종료 상태에서 배포했고 작업공간·배포본 DLL SHA256
+  `120DBED213B3B64EC3DBF91E86B5DBAA53C819F37FE24D39A9F71D9CF2B483C5` 및 번역 파일 해시 일치,
+  배포본 `Source` 폴더 없음 확인.
+
+[2026-07-29] Codex — 마그나 포트리스 원작 공개본 소프트 연동
+- Workshop 3773804692 공개본의 `silversol.magna`, `Mech_Magna`, 한국어 설정과 원작 DLL 동작을
+  정본 색인에 반영했다. 마그나는 셴롱 중공에서 건조된 고유 ST-06이자 현재 실버테크 ST-01 소속이며,
+  원작이 최초 합류·모르건 스코어 7단계 훈련·콜 포트리스·12시간 본체 운용을 전담하도록 경계를 확정했다.
+- 기존 문서의 “마그나 계열 적 로스터로 교체”와 MA 임무 완료 점수 지급안을 폐기했다. 원작 DLL이 적대
+  메카노이드 처치를 전역 감지해 점수를 주므로 MA 전투도 이미 성장에 기여하며, 완료 점수를 더하면 같은
+  전투의 이중 보상이 된다. 신 셴롱 전력은 풀미나·이스코르카 포격 로스터를 유지하고 고유 인격의 복제 적을
+  만들지 않는다.
+- 실제 `Mech_Magna`를 호감도 대상에 등록했다. 인사·잡담·작업·개인사 각 3단계의 한·영 대사 12개씩을
+  추가해 거친 업무 관계에서 시작해 챙겨 주면서도 인정하지 못하는 츤데레 성격으로 가까워지도록 했다.
+  `About.xml`에는 `silversol.magna`를 선택적 `loadAfter`로만 추가해 하드 의존성은 만들지 않았다.
+- 4장 2편 셴롱 중계항 완료 보고를 런타임 조건부 퀘스트 파트로 교체했다. 완료 신호 때 한 번만 플레이어
+  소속 생존 마그나를 확인하며, 있으면 마그나가 셴롱 점프 엔진 서명과 포격 교리를 식별하는 보고를 표시하고
+  없으면 기존 보고를 그대로 표시한다. 주기 틱·전역 캐시·점수 조작은 추가하지 않았다.
+- 전체 MA XML 133개 파싱 성공, 한·영 Keyed 579개 대칭·중복 없음, Release 빌드 경고 0 / 오류 0.
+  RimWorld 종료 상태에서 배포했으며 작업공간·배포본 DLL SHA256
+  `5663C9C5D8E8103B84B77FDD38E477F0B6F56644CEDBB1F756E0964D309ABF67` 및 변경 콘텐츠 해시 일치,
+  배포본 `Source` 폴더 없음 확인.
+
+[2026-07-29] Codex — 마그나 포트리스를 시나리오 모드 필수 조건에 추가
+- 중앙 `MaidnoidScenarioAvailability`의 필수 캐릭터 애드온 목록에 `silversol.magna`를 추가했다.
+  마그나 포트리스가 비활성화된 상태에서는 시나리오 모드 선택이 거부되며, 남아 있던 선택값으로 새 지구를
+  시작하려 해도 누락 모드명을 표시하고 일반 모드로 안전하게 전환한다. 이미 모드가 고정된 기존 저장은 바꾸지 않는다.
+- 설계 문서의 시나리오 요구 조건을 네 캐릭터 애드온에서 다섯 캐릭터 애드온으로 갱신했다.
+- 전체 MA XML 133개 파싱 성공, Release 빌드 경고 0 / 오류 0. RimWorld 종료 상태에서 배포했고
+  작업공간·배포본 DLL SHA256
+  `6E5804425C526DB525CC4B3A8C4945D4D00F040FD2ED626A41D0FF4A65AA5204` 일치,
+  배포본 `Source` 폴더 없음 확인.
+
+[2026-07-29] Claude — 마그나 공개본 확인 + MA-004 이름 있는 적(회수대 반장/항로 감독) 신설
+- 마그나 포트리스 공개본(silversol.magna, 3773804692) 확인. 수록 기체: Zerosix(마그나 포트리스, cp1500),
+  Magna(200), Morgan(PA-00 스틸모르건, 300), VivianX(비비안 엑스트라, 100), Chaser(600), Linfei(500),
+  Nilokesis(750), Katya(110), RedKnight(210), 드론 2종(Magdrone 레이저/MagdroneB 실드).
+  · 배양 레시피 없음(획득은 원작 스코어 경로) → 우리 "배양 재료 척도"는 이 계열에 적용 불가.
+  · 드론 2종은 combatPower 미정의 → PawnGroupMaker 에 넣으면 습격 포인트 계산이 깨진다.
+  · 나머지 기체는 대부분 실버테크 소속이고 마그나·제로식스는 고유 ST-06.
+  → 종전에 예정했던 "셴롱 로스터를 마그나 쫄 기체로 교체"는 실행하지 않는다.
+    Codex 가 문서화한 결론(SILVERSOL_SOURCE_LORE "MA 연동 경계": 마그나 복제 적 미배치, 점프 엔진·포격 교리·
+    전투 기록만 서사로 연결)과 독립적으로 같은 결론에 도달했으므로 그대로 따른다.
+- 신규 Defs/PawnKindDefs/MA004_NamedEnemies.xml — 두 세력의 이름 있는 지휘 인원:
+  · MaidnoidAdventures_UnicaRecoveryForeman (회수대 반장, cp190)
+  · MaidnoidAdventures_ShenlongRouteOverseer (항로 감독, cp200, 방어구 비중 상향)
+  바닐라 MercenaryEliteTierBase(cp130) 상속 + itemQuality Good·장비 예산 상향·사퍼 가능·포로 저항 상향.
+  Core 장비 태그만 쓰므로 캐릭터 모드 없이도 동작. 각 세력 PawnGroupMaker 에 가중치 2로 편입.
+- MaidnoidSortieFieldDeployment 의 반장 선정 로직을 가산적으로 보강: 전용 종류가 습격에 섞여 있으면 우선 선택,
+  없으면 종전대로 PirateBoss → 아무 인간형 순. 종전에는 일반 사병을 이름만 바꿔 붙여 "반장인데 장비가 같다"는
+  문제가 있었다.
+- 영어 DefInjected(PawnKindDef) 작성. 빌드 0/0, XML 134개 파싱 정상, 한/영 Keyed 대칭 0건.
+- 함께 커밋되는 Codex 작업: 마그나 공개본 문서화(SILVERSOL_SOURCE_LORE §6~8, MA_COMBAT_DESIGN §6),
+  시나리오 문서 갱신, 비비안 연구 JobDef·아주르 퀘스트·호감도 대사 조정, GiverFnR 리츄얼 수정.
+- MA + GiverFnR 배포 완료(SHA256 3곳 일치).

@@ -24,6 +24,14 @@
     <playerInterruptible>true</playerInterruptible>
   </JobDef>
 
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RequestVivianDirectLinkReview</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RequestVivianDirectLinkReview</driverClass>
+    <reportString>ST-00 직접 연결 재심사를 요청하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
   <JobDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_PresentST01Archive</defName>
     <driverClass>MaidnoidAdventures.JobDriver_PresentST01Archive</driverClass>

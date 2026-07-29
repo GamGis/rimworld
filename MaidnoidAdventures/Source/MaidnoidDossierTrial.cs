@@ -605,6 +605,15 @@ namespace MaidnoidAdventures
                         creditedVivian,
                         creditedProgress);
                 }
+                else
+                {
+                    // 현지 스틸비비안이 없는 0장 분기도 ST-00 궤도 회선에
+                    // 기록을 제출할 수 있어야 한다. 현지 수령자가 있으면
+                    // Comp가 이미 라우터에 알리므로 여기서는 실패 시에만
+                    // 퀘스트 제출로 계산해 중복 증가를 막는다.
+                    MaidnoidResearchSubmissionRouter
+                        .NotifyDossierSubmitted();
+                }
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;

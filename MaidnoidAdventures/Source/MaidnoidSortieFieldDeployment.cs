@@ -103,6 +103,11 @@ namespace MaidnoidAdventures
         private const string UnicaFactionDefName =
             "MaidnoidAdventures_UnicaReclamation";
         private const string LionheartCoreDefName = "Subcorelion";
+
+        // 유니카 전용 이름 있는 지휘 인원. 습격 편성에 낮은 가중치로 들어가며,
+        // 섞여 있으면 이 개체를 회수대 반장으로 삼는다(없으면 종전 동작 유지).
+        private const string ForemanKindDefName =
+            "MaidnoidAdventures_UnicaRecoveryForeman";
         private const int BriefingToRaidDelayTicks = 120000;
         private const int CaptureWindowTicks = 60000;
         private const int RaidRetryTicks = 2500;
@@ -289,9 +294,13 @@ namespace MaidnoidAdventures
                     && !existingPawnIds.Contains(pawn.thingIDNumber))
                 {
                     trackedRaiders.Add(pawn);
+                    // 전용 종류(회수대 반장)가 섞여 있으면 그쪽을 우선한다. 없으면 종전처럼
+                    // PirateBoss → 아무 인간형 순으로 고른다.
                     if (pawn.RaceProps?.Humanlike == true
                         && (recoveryForeman == null
-                            || pawn.kindDef?.defName == "PirateBoss"))
+                            || pawn.kindDef?.defName == ForemanKindDefName
+                            || (pawn.kindDef?.defName == "PirateBoss"
+                                && recoveryForeman.kindDef?.defName != ForemanKindDefName)))
                     {
                         recoveryForeman = pawn;
                     }

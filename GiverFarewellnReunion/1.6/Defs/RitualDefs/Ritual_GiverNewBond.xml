@@ -4,7 +4,9 @@
   <!-- ============ 1) 타겟: 제단에서 진행 ============ -->
   <RitualObligationTargetFilterDef>
     <defName>WB_GiverNewBondTarget</defName>
-    <workerClass>RitualObligationTargetWorker_ConsumableBuilding</workerClass>
+    <!-- 제단은 영구적인 일반 건물이다. ThingDef 대상 필터를 사용하면
+         의식 대상 선택은 유지하면서 사상 건물 등록을 요구하지 않는다. -->
+    <workerClass>RitualObligationTargetWorker_ThingDef</workerClass>
     <thingDefs>
       <li>WB_GiverAltar</li>
     </thingDefs>

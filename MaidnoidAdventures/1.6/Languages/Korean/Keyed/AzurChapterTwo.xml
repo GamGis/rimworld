@@ -7,7 +7,7 @@
   <MaidnoidAdventures_AzurLink_Progress>장거리 회선 보정 중: {0}</MaidnoidAdventures_AzurLink_Progress>
   <MaidnoidAdventures_AzurLink_ArrivalRetry>아주르트레일의 도착 지점을 확보하지 못했습니다. 유효한 정착지 지도가 생기면 자동으로 다시 시도합니다.</MaidnoidAdventures_AzurLink_ArrivalRetry>
   <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 아주르트레일 합류</MaidnoidAdventures_AzurLink_ArrivalLabel>
-  <MaidnoidAdventures_AzurLink_ArrivalText>장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 주인님.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.</MaidnoidAdventures_AzurLink_ArrivalText>
+  <MaidnoidAdventures_AzurLink_ArrivalText>장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 통제관님.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.</MaidnoidAdventures_AzurLink_ArrivalText>
 
   <MaidnoidAdventures_AzurRoute_Complete>항로 유발기가 파괴되어 광역 방해 효과가 끝났습니다.</MaidnoidAdventures_AzurRoute_Complete>
   <MaidnoidAdventures_AzurRoute_EmiActive>광역 EMI 교란기가 작동 중입니다. 적 전멸이 아니라 장치 파괴가 목표입니다.</MaidnoidAdventures_AzurRoute_EmiActive>

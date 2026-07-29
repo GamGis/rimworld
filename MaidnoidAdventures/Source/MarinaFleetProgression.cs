@@ -523,6 +523,8 @@ namespace MaidnoidAdventures
                 && pawn.IsHashIntervalTick(SisterCareCheckIntervalTicks))
             {
                 MarinaFleetProgressUtility.UpdateSisterCareHediff(pawn);
+                MarinaFleetProgressUtility.Progress
+                    ?.ApplyStormTuneBonus(pawn);
             }
 
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
@@ -589,7 +591,6 @@ namespace MaidnoidAdventures
     public class MarinaFleetProgressWorldComponent : WorldComponent
     {
         private const int RewardReconcileIntervalTicks = 600;
-        private const int TuneCheckIntervalTicks = 60;
 
         private int gravshipLaunches;
         private int phantomsailHostileHumanlikeKills;
@@ -662,11 +663,6 @@ namespace MaidnoidAdventures
             {
                 scheduledFleetConnectionReconcileTick = -1;
                 MarinaFleetProgressUtility.ReconcileFleetConnections();
-            }
-
-            if (tick % TuneCheckIntervalTicks == 0)
-            {
-                ApplyStormTuneBonus();
             }
 
             if (tick % RewardReconcileIntervalTicks == 0)
@@ -843,9 +839,14 @@ namespace MaidnoidAdventures
                 (stormRewardUnlocked ? 1 : 0) + (phantomsailRewardUnlocked ? 1 : 0));
         }
 
-        private void ApplyStormTuneBonus()
+        internal void ApplyStormTuneBonus(Pawn storm)
         {
-            if (!stormRewardUnlocked)
+            if (!stormRewardUnlocked
+                || !MarinaFleetProgressUtility.IsPlayerFleetPawn(
+                    storm,
+                    MarinaFleetProgressUtility.StormDefName)
+                || storm.CurJobDef?.defName
+                    != MarinaFleetProgressUtility.StormTuneJobDefName)
             {
                 return;
             }
@@ -856,29 +857,19 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            // 함대 전체 보상: 조율 작업 중인 모든 스톰마리나가 보너스를 낸다.
             int currentTick = Find.TickManager.TicksGame;
-            foreach (Pawn storm in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+            Building_GravEngine engine =
+                storm.CurJob.GetTarget(TargetIndex.B).Thing
+                    as Building_GravEngine;
+            if (engine == null || engine.Destroyed
+                || engine.cooldownCompleteTick <= currentTick)
             {
-                if (!MarinaFleetProgressUtility.IsPlayerFleetPawn(
-                        storm, MarinaFleetProgressUtility.StormDefName)
-                    || storm.CurJobDef?.defName != MarinaFleetProgressUtility.StormTuneJobDefName)
-                {
-                    continue;
-                }
-
-                Building_GravEngine engine =
-                    storm.CurJob.GetTarget(TargetIndex.B).Thing as Building_GravEngine;
-                if (engine == null || engine.Destroyed
-                    || engine.cooldownCompleteTick <= currentTick)
-                {
-                    continue;
-                }
-
-                engine.cooldownCompleteTick = Math.Max(
-                    currentTick,
-                    engine.cooldownCompleteTick - config.stormTuneBonusTicks);
+                return;
             }
+
+            engine.cooldownCompleteTick = Math.Max(
+                currentTick,
+                engine.cooldownCompleteTick - config.stormTuneBonusTicks);
         }
     }
 }

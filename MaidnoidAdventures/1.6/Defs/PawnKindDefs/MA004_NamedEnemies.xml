@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004 적대 세력의 이름 있는 적.
+       종전에는 습격 인원 중 하나(PirateBoss 우선)를 골라 이름만 바꿔 붙였기 때문에
+       "반장"이라는데 다른 사병과 장비가 같아 보이는 문제가 있었다. 전용 PawnKindDef 로 장비와 전투력을 분리한다.
+
+       바닐라 MercenaryEliteTierBase(combatPower 130)를 부모로 삼되, 이름 있는 적답게 한 단계 위로 잡는다.
+       Pirate 계열 장비 태그를 그대로 쓰므로 원작 캐릭터 모드가 없어도 항상 동작한다(순수 Core 의존). -->
+
+  <!-- ===== 유니카 재건 선단: 회수대 반장 ===== -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_UnicaRecoveryForeman</defName>
+    <label>회수대 반장</label>
+    <labelPlural>회수대 반장들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>190</combatPower>
+    <!-- 감정·회수 실무자라 사병보다 좋은 장비를 지급받는다. -->
+    <itemQuality>Good</itemQuality>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>3200~4200</apparelMoney>
+    <weaponMoney>900~1800</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.5</techHediffsChance>
+    <biocodeWeaponChance>0.5</biocodeWeaponChance>
+    <!-- 습격 지휘 인원이므로 참호 우회(사퍼)와 포로 저항이 일반 사병보다 높다. -->
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- ===== 신 셴롱 상회: 항로 감독 ===== -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_ShenlongRouteOverseer</defName>
+    <label>항로 감독</label>
+    <labelPlural>항로 감독들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>200</combatPower>
+    <!-- 셴롱은 중장갑 취향이라 방어구에 더 쓰고 무기는 화력 위주로 고른다. -->
+    <itemQuality>Good</itemQuality>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>3800~4800</apparelMoney>
+    <weaponMoney>1000~2000</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.5</techHediffsChance>
+    <biocodeWeaponChance>0.5</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+</Defs>

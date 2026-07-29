@@ -3,5 +3,6 @@
   <MaidnoidAdventures_GiveVivianResearchDossier.reportString>delivering a research dossier.</MaidnoidAdventures_GiveVivianResearchDossier.reportString>
   <MaidnoidAdventures_TransmitVivianResearchDossier.reportString>transmitting a research dossier to orbit.</MaidnoidAdventures_TransmitVivianResearchDossier.reportString>
   <MaidnoidAdventures_RequestVivianFieldAnalysis.reportString>requesting the next field analysis.</MaidnoidAdventures_RequestVivianFieldAnalysis.reportString>
+  <MaidnoidAdventures_RequestVivianDirectLinkReview.reportString>requesting an ST-00 direct-link review.</MaidnoidAdventures_RequestVivianDirectLinkReview.reportString>
   <MaidnoidAdventures_PresentST01Archive.reportString>presenting the ST-01 command archive.</MaidnoidAdventures_PresentST01Archive.reportString>
 </LanguageData>
