@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Affinity_FloatMenu>Talk with {0}</MaidnoidAdventures_Affinity_FloatMenu>
+  <MaidnoidAdventures_Affinity_ControllerOnly>only the currently assigned Controller can talk with her</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>Conversation with {0}</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>Affinity toward {0}: {1} / 100</MaidnoidAdventures_Affinity_Toward>
   <MaidnoidAdventures_Affinity_Intro>{0} starts a conversation with {1}. Choose a topic.</MaidnoidAdventures_Affinity_Intro>
@@ -15,6 +16,19 @@
   <MaidnoidAdventures_Affinity_NoGain>Affinity does not change again today.</MaidnoidAdventures_Affinity_NoGain>
   <MaidnoidAdventures_Affinity_More>Choose another topic</MaidnoidAdventures_Affinity_More>
   <MaidnoidAdventures_Affinity_Close>End the conversation</MaidnoidAdventures_Affinity_Close>
+  <MaidnoidAdventures_Affinity_Name_Vivian>Steelvivian</MaidnoidAdventures_Affinity_Name_Vivian>
+  <MaidnoidAdventures_Affinity_Name_Grace>Grace</MaidnoidAdventures_Affinity_Name_Grace>
+  <MaidnoidAdventures_Affinity_Name_CinderChariot>Cinder Chariot</MaidnoidAdventures_Affinity_Name_CinderChariot>
+  <MaidnoidAdventures_Affinity_Name_TechRegina>Tech Regina</MaidnoidAdventures_Affinity_Name_TechRegina>
+  <MaidnoidAdventures_Affinity_Name_Magna>Magna</MaidnoidAdventures_Affinity_Name_Magna>
+  <MaidnoidAdventures_Affinity_Name_Sortie>Sortielion</MaidnoidAdventures_Affinity_Name_Sortie>
+  <MaidnoidAdventures_Affinity_Name_SortieBuster>SortieBuster</MaidnoidAdventures_Affinity_Name_SortieBuster>
+  <MaidnoidAdventures_Affinity_Name_Azur>Azurtrail</MaidnoidAdventures_Affinity_Name_Azur>
+  <MaidnoidAdventures_Affinity_Name_Shepherdi>Shepherdi</MaidnoidAdventures_Affinity_Name_Shepherdi>
+  <MaidnoidAdventures_Affinity_Name_DaggerRaven>Dagger Raven</MaidnoidAdventures_Affinity_Name_DaggerRaven>
+  <MaidnoidAdventures_Affinity_Name_Marina>Marina</MaidnoidAdventures_Affinity_Name_Marina>
+  <MaidnoidAdventures_Affinity_Name_Phantom>Phantomsail</MaidnoidAdventures_Affinity_Name_Phantom>
+  <MaidnoidAdventures_Affinity_Name_Seiren>Seiren</MaidnoidAdventures_Affinity_Name_Seiren>
 
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Low>"I will accept a proper greeting. People with manners tend to lose less in negotiations." Vivian smiles while studying your expression.</MaidnoidAdventures_Affinity_Vivian_Greeting_Low>
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>"Here before I even called for you. That is becoming a rather good habit." Vivian taps the seat beside her.</MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>
@@ -174,7 +188,7 @@
 
   <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>"Hello. Seiren, co-pilot." She straightens your collar with far too much familiarity.</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
   <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>"Safely pretty again today, I see." Seiren delivers the easily misunderstood compliment without concern.</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>"I was waiting, darling—I mean, colonist." Her correction does not sound sincere in the slightest.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>"I was waiting, darling—I mean, {0}." Her correction does not sound sincere in the slightest.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>"Childcare and piloting are similar. Look away and there is an accident. Adults can be like that too."</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>Seiren gently summarizes colony gossip, though she is suspiciously thorough about who likes whom.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>"When we talk, I watch your face longer than the instruments. Does that disqualify me as a co-pilot?"</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>

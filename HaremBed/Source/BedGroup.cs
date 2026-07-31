@@ -11,21 +11,15 @@ namespace HaremBed
     {
         public readonly List<Building_Bed> beds = new List<Building_Bed>();
 
-        // 멤버 캐시 (HashSet O(1) lookup)
-        private HashSet<Pawn> cachedMemberSet;
-        private int cachedOwnerHash;
-        private int cachedTick = -1;
-
         /// <summary>
-        /// pawn이 이 그룹의 멤버인지 (O(1)).
-        /// 그룹에 owner 없으면 누구나 true.
+        /// 실제로 이 침대에 배정된 폰인지.
         /// </summary>
         public bool IsMember(Pawn pawn)
         {
             if (pawn == null) return false;
-            if (!HasAnyOwner()) return true;
-            EnsureCache();
-            return cachedMemberSet.Contains(pawn);
+            for (int i = 0; i < beds.Count; i++)
+                if (beds[i].IsOwner(pawn)) return true;
+            return false;
         }
 
         /// <summary>
@@ -69,19 +63,14 @@ namespace HaremBed
         /// </summary>
         public Building_Bed FindAvailableBed(Pawn pawn)
         {
-            Building_Bed unowned = null;
             for (int i = 0; i < beds.Count; i++)
             {
                 var bed = beds[i];
                 if (bed.Destroyed || !bed.Spawned || bed.Medical) continue;
-
-                var owners = bed.OwnersForReading;
-                if (owners != null && owners.Contains(pawn) && HasFreeSlot(bed, pawn))
+                if (bed.IsOwner(pawn) && HasFreeSlot(bed, pawn))
                     return bed;
-                if (unowned == null && (owners == null || owners.Count == 0) && HasFreeSlot(bed, pawn))
-                    unowned = bed;
             }
-            return unowned;
+            return null;
         }
 
         public bool HasAnyOwner()
@@ -96,65 +85,9 @@ namespace HaremBed
 
         private bool HasFreeSlot(Building_Bed bed, Pawn forPawn)
         {
-            int occupied = 0;
-            foreach (var p in bed.CurOccupants)
-            {
-                if (p == forPawn) return true;
-                occupied++;
-            }
-            return occupied < bed.SleepingSlotsCount;
-        }
-
-        private void EnsureCache()
-        {
-            int tick = Find.TickManager?.TicksGame ?? -1;
-            if (tick == cachedTick && cachedMemberSet != null) return;
-            cachedTick = tick;
-
-            int hash = ComputeOwnerHash();
-            if (cachedMemberSet != null && hash == cachedOwnerHash) return;
-            cachedOwnerHash = hash;
-            RebuildMemberCache();
-        }
-
-        private int ComputeOwnerHash()
-        {
-            int hash = 0;
-            for (int i = 0; i < beds.Count; i++)
-            {
-                var owners = beds[i].OwnersForReading;
-                if (owners == null) continue;
-                for (int j = 0; j < owners.Count; j++)
-                    if (owners[j] != null) hash ^= owners[j].thingIDNumber * 397;
-            }
-            return hash;
-        }
-
-        private void RebuildMemberCache()
-        {
-            if (cachedMemberSet == null) cachedMemberSet = new HashSet<Pawn>();
-            else cachedMemberSet.Clear();
-
-            for (int i = 0; i < beds.Count; i++)
-            {
-                var owners = beds[i].OwnersForReading;
-                if (owners == null) continue;
-                for (int j = 0; j < owners.Count; j++)
-                    if (owners[j] != null) cachedMemberSet.Add(owners[j]);
-            }
-
-            var snapshot = new List<Pawn>(cachedMemberSet);
-            for (int i = 0; i < snapshot.Count; i++)
-            {
-                var rels = snapshot[i].relations?.DirectRelations;
-                if (rels == null) continue;
-                for (int j = 0; j < rels.Count; j++)
-                {
-                    var other = rels[j].otherPawn;
-                    if (other != null && LovePartnerRelationUtility.LovePartnerRelationExists(snapshot[i], other))
-                        cachedMemberSet.Add(other);
-                }
-            }
+            if (bed.IsOwner(forPawn) && forPawn.GetPosture().InBed()
+                && bed.OccupiedRect().Contains(forPawn.Position)) return true;
+            return HaremBedUtil.CountPileOccupants(bed) < HaremBedUtil.HaremBedCapacity;
         }
     }
 }

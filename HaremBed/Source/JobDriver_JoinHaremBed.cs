@@ -25,6 +25,9 @@ namespace HaremBed
             this.FailOn(() => !Comp_HaremBed.IsHaremBed(Bed));   // 도중에 지정 해제되면 종료
             this.KeepLyingDown(BedInd);
 
+            // 미배정 첫 소유자가 빈 하렘 침대를 골랐을 때 실제 소유권을 확정한다.
+            yield return Toils_Bed.ClaimBedIfNonMedical(BedInd);
+
             // 분배된 침대 셀로 이동
             Toil goCell = ToilMaker.MakeToil("HaremGotoCell");
             goCell.initAction = delegate

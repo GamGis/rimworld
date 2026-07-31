@@ -10,6 +10,10 @@ namespace MaidnoidAdventures
     {
         public static HediffDef MaidnoidAdventures_SortieCoreResonance;
         public static JobDef MaidnoidAdventures_GiveSortieCore;
+        public static JobDef MaidnoidAdventures_SpendTimeWithMaidnoid;
+        public static JobDef MaidnoidAdventures_JoinMaidnoidLeisure;
+        public static JobDef MaidnoidAdventures_TalkToMaidnoid;
+        public static ThoughtDef MaidnoidAdventures_NamedMaidnoidLeisure;
 
         static MaidnoidAdventuresDefOf()
         {

@@ -104,8 +104,9 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_UnicaReclamation";
         private const string LionheartCoreDefName = "Subcorelion";
 
-        // 유니카 전용 이름 있는 지휘 인원. 습격 편성에 낮은 가중치로 들어가며,
-        // 섞여 있으면 이 개체를 회수대 반장으로 삼는다(없으면 종전 동작 유지).
+        // 1장 회수대는 일반 로스터 추첨에 맡기지 않고 총 습격 포인트 안에서
+        // 이 종류 한 명을 먼저 예약한다. Def가 사라진 비정상 환경에서는
+        // 일반 인간형을 지휘관으로 고르는 구세이브용 예비 경로만 사용한다.
         private const string ForemanKindDefName =
             "MaidnoidAdventures_UnicaRecoveryForeman";
         private const int BriefingToRaidDelayTicks = 120000;
@@ -252,57 +253,46 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            var existingPawnIds = new HashSet<int>();
-            IReadOnlyList<Pawn> before =
-                targetMap.mapPawns.AllPawnsSpawned;
-            for (int index = 0; index < before.Count; index++)
-            {
-                existingPawnIds.Add(before[index].thingIDNumber);
-            }
-
             IncidentParms parms =
                 StorytellerUtility.DefaultParmsNow(
                     IncidentCategoryDefOf.ThreatBig,
                     targetMap);
-            parms.faction = faction;
-            parms.forced = true;
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
-            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
-            parms.points = Mathf.Max(
+            float totalPoints = Mathf.Max(
                 raidMinPoints,
                 parms.points * raidPointsFactor);
-            parms.customLetterLabel =
-                "MaidnoidAdventures_SortieField_RaidLabel".Translate();
-            parms.customLetterText =
-                "MaidnoidAdventures_SortieField_RaidText"
-                    .Translate(faction.Name);
-
-            if (!RimWorld.IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
+            PawnKindDef foremanKind =
+                DefDatabase<PawnKindDef>.GetNamedSilentFail(
+                    ForemanKindDefName);
+            if (!MaidnoidFixedRaidUtility.TrySpawnBudgetedEdgeAssault(
+                    targetMap,
+                    faction,
+                    foremanKind,
+                    totalPoints,
+                    "MaidnoidAdventures_SortieField_RaidLabel"
+                        .Translate(),
+                    "MaidnoidAdventures_SortieField_RaidText"
+                        .Translate(faction.Name),
+                    out List<Pawn> spawnedRaiders,
+                    out Pawn spawnedForeman))
             {
                 nextActionTick = now + RaidRetryTicks;
                 return;
             }
 
             trackedRaiders.Clear();
-            recoveryForeman = null;
-            IReadOnlyList<Pawn> after =
-                targetMap.mapPawns.AllPawnsSpawned;
-            for (int index = 0; index < after.Count; index++)
+            trackedRaiders.AddRange(spawnedRaiders);
+            recoveryForeman = spawnedForeman;
+            if (recoveryForeman == null)
             {
-                Pawn pawn = after[index];
-                if (pawn?.Faction == faction
-                    && !existingPawnIds.Contains(pawn.thingIDNumber))
+                for (int index = 0;
+                     index < trackedRaiders.Count;
+                     index++)
                 {
-                    trackedRaiders.Add(pawn);
-                    // 전용 종류(회수대 반장)가 섞여 있으면 그쪽을 우선한다. 없으면 종전처럼
-                    // PirateBoss → 아무 인간형 순으로 고른다.
-                    if (pawn.RaceProps?.Humanlike == true
-                        && (recoveryForeman == null
-                            || pawn.kindDef?.defName == ForemanKindDefName
-                            || (pawn.kindDef?.defName == "PirateBoss"
-                                && recoveryForeman.kindDef?.defName != ForemanKindDefName)))
+                    Pawn pawn = trackedRaiders[index];
+                    if (pawn?.RaceProps?.Humanlike == true)
                     {
                         recoveryForeman = pawn;
+                        break;
                     }
                 }
             }

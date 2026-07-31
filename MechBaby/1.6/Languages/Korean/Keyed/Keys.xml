@@ -12,7 +12,7 @@
   <MechBaby_SpermInjected>{0}의 인공 자궁에 정자를 주입하여 임신이 시작됐습니다.</MechBaby_SpermInjected>
   <MechBaby_WombInstalledMessage>{0}에게 인공 자궁을 이식했습니다.</MechBaby_WombInstalledMessage>
   <MechBaby_NoCompatibleMech>호환되는 메카노이드가 없습니다.</MechBaby_NoCompatibleMech>
-  <MechBaby_NotOvulating>이 메카노이드는 현재 배란 중이 아닙니다.</MechBaby_NotOvulating>
+  <MechBaby_NotOvulating>메카노이드가 배란 중이어야 합니다</MechBaby_NotOvulating>
   <MechBaby_NoWomb>이 메카노이드에는 인공 자궁이 이식되어 있지 않습니다.</MechBaby_NoWomb>
   <MechBaby_AlreadyPregnant>이 메카노이드는 이미 임신 중입니다.</MechBaby_AlreadyPregnant>
 

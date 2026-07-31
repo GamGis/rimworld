@@ -20,10 +20,6 @@ namespace HaremBed.Patches
                 yield break;
             }
 
-            HashSet<Pawn> seen = new HashSet<Pawn>();
-            foreach (Pawn p in __result)
-                if (p != null && seen.Add(p)) yield return p;
-
             Map map = __instance.Map;
             foreach (IntVec3 cell in __instance.OccupiedRect())
             {
@@ -32,7 +28,7 @@ namespace HaremBed.Patches
                 {
                     Pawn pawn = things[i] as Pawn;
                     if (pawn != null && pawn.CurJob != null
-                        && pawn.GetPosture().InBed() && seen.Add(pawn))
+                        && pawn.GetPosture().InBed())
                         yield return pawn;
                 }
             }

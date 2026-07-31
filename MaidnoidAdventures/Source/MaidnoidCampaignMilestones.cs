@@ -64,6 +64,8 @@ namespace MaidnoidAdventures
 
         // 3장 전선 임무의 명시적 보상. 아주르 병참 단계와 분리한다.
         SortieShieldSquadUnlocked = 510,
+        // 3장 종료 및 4장 진입 때 원본 마그나 자동 합류를 다시 허용한다.
+        MagnaArrivalUnlocked = 511,
 
         // 병렬 P장: 중력부양선 코어 교섭과 두 자매의 재집결.
         MarinaCoreContacted = 600,

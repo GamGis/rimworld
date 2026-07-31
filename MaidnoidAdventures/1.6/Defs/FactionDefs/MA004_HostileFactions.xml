@@ -22,6 +22,10 @@
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>선단장</leaderTitle>
+    <!-- fixedLeaderKinds는 세력 지도자 생성에만 쓰이며 일반 습격 옵션에는 들어가지 않는다. -->
+    <fixedLeaderKinds>
+      <li>MaidnoidAdventures_UnicaFleetDirector</li>
+    </fixedLeaderKinds>
     <!-- permanentEnemy(true)는 플레이어뿐 아니라 "모든" 세력에 -100을 주므로 두 후계 세력이 서로도 적대가 된다
          (Faction.GetInitialGoodwill 확인). 겉으로는 협력하는 잠정 동맹이어야 하므로, 상대 세력만 예외로 둔
          permanentEnemyToEveryoneExcept 를 쓴다. 목록에 없는 플레이어에게는 여전히 -100 영구 적대이고
@@ -74,15 +78,12 @@
         <kindDef>Combat</kindDef>
         <commonality>100</commonality>
         <options>
-          <!-- 인간 사병/메카나이터 (Core, 항상 사용 가능) -->
-          <Scavenger>10</Scavenger>
-          <Mercenary_Gunner>10</Mercenary_Gunner>
-          <Mercenary_Sniper>6</Mercenary_Sniper>
-          <Mercenary_Slasher>4</Mercenary_Slasher>
-          <Mercenary_Heavy>4</Mercenary_Heavy>
+          <!-- 전용 인간 편제. 수가 많은 회수 인력 + 드문 현장 간부.
+               수석 감정관과 선단장은 퀘스트/지도자 전용이므로 이 목록에 넣지 않는다. -->
+          <MaidnoidAdventures_UnicaSalvageGunner>20</MaidnoidAdventures_UnicaSalvageGunner>
+          <MaidnoidAdventures_UnicaSeizureEnforcer>5</MaidnoidAdventures_UnicaSeizureEnforcer>
+          <MaidnoidAdventures_UnicaFleetMarksman>3</MaidnoidAdventures_UnicaFleetMarksman>
           <Grenadier_Destructive>1</Grenadier_Destructive>
-          <PirateBoss>4</PirateBoss>
-          <!-- 이름 있는 지휘 인원. 드물게 섞여 습격에 얼굴을 준다. -->
           <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
           <!-- 카피 메이드노이드 — 유니카 계열: 인양·하역·노동 기체를 개조해 소모품처럼 투입한다.
                수적으로 밀고 오는 잡졸 위주 + 드물게 중장비. 넘버링·서사 기체와 U(커스텀) 사양은 제외
@@ -97,6 +98,28 @@
           <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>         <!-- Medium/High -->
           <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>   <!-- Heavy/High + 기본코어 6 -->
           <Mech_TriSera MayRequire="silversol.consti">1</Mech_TriSera>         <!-- SuperHeavy/High x2 + 나노구조 칩 -->
+        </options>
+      </li>
+      <!-- GenStep_Outpost와 실제 세력 정착지는 Combat이 아니라 Settlement 편성을 요청한다.
+           일반 습격과 같은 전투 정체성을 유지한다. 관리직은 이 무작위 목록에서도 제외하고,
+           4장 전용 해체장의 GenStep이 수석 감정관 한 명을 포인트 안에서 확정 배치한다. -->
+      <li>
+        <kindDef>Settlement</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MaidnoidAdventures_UnicaSalvageGunner>20</MaidnoidAdventures_UnicaSalvageGunner>
+          <MaidnoidAdventures_UnicaSeizureEnforcer>5</MaidnoidAdventures_UnicaSeizureEnforcer>
+          <MaidnoidAdventures_UnicaFleetMarksman>3</MaidnoidAdventures_UnicaFleetMarksman>
+          <Grenadier_Destructive>1</Grenadier_Destructive>
+          <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
+          <Mech_Marinecrew MayRequire="silversol.marina">6</Mech_Marinecrew>
+          <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>
+          <Mech_Strix MayRequire="silversol.consti">4</Mech_Strix>
+          <Mech_Harvester MayRequire="silversol.consti">3</Mech_Harvester>
+          <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>
+          <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>
+          <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>
+          <Mech_TriSera MayRequire="silversol.consti">1</Mech_TriSera>
         </options>
       </li>
     </pawnGroupMakers>
@@ -118,6 +141,10 @@
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>회주</leaderTitle>
+    <!-- 회주는 실제 세계 세력 지도자 한 명으로 생성하며 일반 습격에서는 뽑지 않는다. -->
+    <fixedLeaderKinds>
+      <li>MaidnoidAdventures_ShenlongGuildmaster</li>
+    </fixedLeaderKinds>
     <!-- 위 세력 주석 참고. 유니카 재건 선단만 예외로 두어 서로는 중립(잠정 동맹), 플레이어에게는 영구 적대. -->
     <permanentEnemyToEveryoneExcept>
       <li>MaidnoidAdventures_UnicaReclamation</li>
@@ -166,13 +193,12 @@
         <kindDef>Combat</kindDef>
         <commonality>100</commonality>
         <options>
-          <Thrasher>4</Thrasher>
-          <Mercenary_Gunner>10</Mercenary_Gunner>
-          <Mercenary_Heavy>6</Mercenary_Heavy>
-          <Mercenary_Slasher>5</Mercenary_Slasher>
+          <!-- 전용 인간 편제. 유니카보다 적지만 기본 방어구와 화력이 무겁다.
+               무장 상무와 회주는 거점/지도자 전용이므로 일반 습격에서 제외한다. -->
+          <MaidnoidAdventures_ShenlongRouteGuard>8</MaidnoidAdventures_ShenlongRouteGuard>
+          <MaidnoidAdventures_ShenlongDeckBoarder>8</MaidnoidAdventures_ShenlongDeckBoarder>
+          <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
           <Grenadier_Destructive>2</Grenadier_Destructive>
-          <PirateBoss>4</PirateBoss>
-          <!-- 이름 있는 지휘 인원. -->
           <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
           <!-- 카피 메이드노이드 — 셴롱 계열: 항로를 덮치는 비행체와 노획 전투 기체 위주.
                유니카(해양·노동)와 로스터가 겹치지 않게 분리했다. U(커스텀) 사양·넘버링·서사 기체는 제외. -->
@@ -190,6 +216,28 @@
           <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>       <!-- Heavy/High -->
           <Mech_Thirtyfox MayRequire="silversol.sortie">1</Mech_Thirtyfox>     <!-- Heavy/High -->
           <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>         <!-- Heavy/High + 강화 총열 2 -->
+        </options>
+      </li>
+      <!-- 위와 같은 Settlement 보강. 관리직은 무작위 정착지 편성에서도 제외하고,
+           4장 중계항의 GenStep이 무장 상무 한 명을 포인트 안에서 확정 배치한다. -->
+      <li>
+        <kindDef>Settlement</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MaidnoidAdventures_ShenlongRouteGuard>8</MaidnoidAdventures_ShenlongRouteGuard>
+          <MaidnoidAdventures_ShenlongDeckBoarder>8</MaidnoidAdventures_ShenlongDeckBoarder>
+          <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
+          <Grenadier_Destructive>2</Grenadier_Destructive>
+          <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
+          <Mech_Honeywing MayRequire="silversol.Azur">6</Mech_Honeywing>
+          <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>
+          <Mech_Shurike MayRequire="silversol.Azur">4</Mech_Shurike>
+          <Mech_Sisti MayRequire="silversol.consti">4</Mech_Sisti>
+          <Mech_Lionetta MayRequire="silversol.sortie">2</Mech_Lionetta>
+          <Mech_Iskorka MayRequire="silversol.consti">2</Mech_Iskorka>
+          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>
+          <Mech_Thirtyfox MayRequire="silversol.sortie">1</Mech_Thirtyfox>
+          <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>
         </options>
       </li>
     </pawnGroupMakers>

@@ -12,7 +12,7 @@
   <MechBaby_SpermInjected>Sperm was injected into {0}'s artificial womb. Pregnancy has begun.</MechBaby_SpermInjected>
   <MechBaby_WombInstalledMessage>An artificial womb was installed in {0}.</MechBaby_WombInstalledMessage>
   <MechBaby_NoCompatibleMech>No compatible mechanoid available.</MechBaby_NoCompatibleMech>
-  <MechBaby_NotOvulating>This mechanoid is not currently ovulating.</MechBaby_NotOvulating>
+  <MechBaby_NotOvulating>The mechanoid must be ovulating</MechBaby_NotOvulating>
   <MechBaby_NoWomb>This mechanoid has no artificial womb installed.</MechBaby_NoWomb>
   <MechBaby_AlreadyPregnant>This mechanoid is already pregnant.</MechBaby_AlreadyPregnant>
 

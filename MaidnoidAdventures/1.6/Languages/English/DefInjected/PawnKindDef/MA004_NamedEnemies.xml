@@ -1,8 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <MaidnoidAdventures_UnicaSalvageGunner.label>salvage gunner</MaidnoidAdventures_UnicaSalvageGunner.label>
+  <MaidnoidAdventures_UnicaSalvageGunner.labelPlural>salvage gunners</MaidnoidAdventures_UnicaSalvageGunner.labelPlural>
+  <MaidnoidAdventures_UnicaSeizureEnforcer.label>seizure enforcer</MaidnoidAdventures_UnicaSeizureEnforcer.label>
+  <MaidnoidAdventures_UnicaSeizureEnforcer.labelPlural>seizure enforcers</MaidnoidAdventures_UnicaSeizureEnforcer.labelPlural>
+  <MaidnoidAdventures_UnicaFleetMarksman.label>fleet marksman</MaidnoidAdventures_UnicaFleetMarksman.label>
+  <MaidnoidAdventures_UnicaFleetMarksman.labelPlural>fleet marksmen</MaidnoidAdventures_UnicaFleetMarksman.labelPlural>
   <MaidnoidAdventures_UnicaRecoveryForeman.label>recovery foreman</MaidnoidAdventures_UnicaRecoveryForeman.label>
   <MaidnoidAdventures_UnicaRecoveryForeman.labelPlural>recovery foremen</MaidnoidAdventures_UnicaRecoveryForeman.labelPlural>
+  <MaidnoidAdventures_UnicaSeniorAppraiser.label>senior appraiser</MaidnoidAdventures_UnicaSeniorAppraiser.label>
+  <MaidnoidAdventures_UnicaSeniorAppraiser.labelPlural>senior appraisers</MaidnoidAdventures_UnicaSeniorAppraiser.labelPlural>
+  <MaidnoidAdventures_UnicaFleetDirector.label>reclamation fleet director</MaidnoidAdventures_UnicaFleetDirector.label>
+  <MaidnoidAdventures_UnicaFleetDirector.labelPlural>reclamation fleet directors</MaidnoidAdventures_UnicaFleetDirector.labelPlural>
 
+  <MaidnoidAdventures_ShenlongRouteGuard.label>route guard</MaidnoidAdventures_ShenlongRouteGuard.label>
+  <MaidnoidAdventures_ShenlongRouteGuard.labelPlural>route guards</MaidnoidAdventures_ShenlongRouteGuard.labelPlural>
+  <MaidnoidAdventures_ShenlongDeckBoarder.label>deck boarder</MaidnoidAdventures_ShenlongDeckBoarder.label>
+  <MaidnoidAdventures_ShenlongDeckBoarder.labelPlural>deck boarders</MaidnoidAdventures_ShenlongDeckBoarder.labelPlural>
+  <MaidnoidAdventures_ShenlongHeavyGunner.label>guild heavy gunner</MaidnoidAdventures_ShenlongHeavyGunner.label>
+  <MaidnoidAdventures_ShenlongHeavyGunner.labelPlural>guild heavy gunners</MaidnoidAdventures_ShenlongHeavyGunner.labelPlural>
   <MaidnoidAdventures_ShenlongRouteOverseer.label>route overseer</MaidnoidAdventures_ShenlongRouteOverseer.label>
   <MaidnoidAdventures_ShenlongRouteOverseer.labelPlural>route overseers</MaidnoidAdventures_ShenlongRouteOverseer.labelPlural>
+  <MaidnoidAdventures_ShenlongArmedExecutive.label>armed executive</MaidnoidAdventures_ShenlongArmedExecutive.label>
+  <MaidnoidAdventures_ShenlongArmedExecutive.labelPlural>armed executives</MaidnoidAdventures_ShenlongArmedExecutive.labelPlural>
+  <MaidnoidAdventures_ShenlongGuildmaster.label>Neo-Shenlong guildmaster</MaidnoidAdventures_ShenlongGuildmaster.label>
+  <MaidnoidAdventures_ShenlongGuildmaster.labelPlural>Neo-Shenlong guildmasters</MaidnoidAdventures_ShenlongGuildmaster.labelPlural>
 </LanguageData>

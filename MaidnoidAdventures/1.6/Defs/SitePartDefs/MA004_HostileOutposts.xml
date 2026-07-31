@@ -46,7 +46,10 @@
     <defName>MaidnoidAdventures_UnicaBreakingYard</defName>
     <linkWithSite>MaidnoidAdventures_UnicaBreakingYard</linkWithSite>
     <order>400</order>
-    <genStep Class="GenStep_Outpost" />
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_UnicaSeniorAppraiser</requiredKind>
+      <minRetinuePoints>60</minRetinuePoints>
+    </genStep>
   </GenStepDef>
 
   <GenStepDef>
@@ -94,7 +97,10 @@
     <defName>MaidnoidAdventures_ShenlongTransitDepot</defName>
     <linkWithSite>MaidnoidAdventures_ShenlongTransitDepot</linkWithSite>
     <order>400</order>
-    <genStep Class="GenStep_Outpost" />
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_ShenlongArmedExecutive</requiredKind>
+      <minRetinuePoints>60</minRetinuePoints>
+    </genStep>
   </GenStepDef>
 
   <GenStepDef>

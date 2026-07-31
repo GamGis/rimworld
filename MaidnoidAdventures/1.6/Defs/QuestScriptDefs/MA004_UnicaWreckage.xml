@@ -63,7 +63,9 @@
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
           <factor>1</factor>
-          <standardMinimum>0</standardMinimum>
+          <!-- 수석 감정관 290 CP와 최소 호위대를 같은 예산 안에 배치한다.
+               전투 설계 정본의 4장 1편 하한 500과 일치. -->
+          <standardMinimum>500</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
         </li>

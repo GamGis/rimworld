@@ -61,7 +61,9 @@
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
           <factor>1</factor>
-          <standardMinimum>0</standardMinimum>
+          <!-- 무장 상무 290 CP와 중장갑 호위대를 같은 예산 안에 배치한다.
+               전투 설계 정본의 4장 2편 하한 550과 일치. -->
+          <standardMinimum>550</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
         </li>

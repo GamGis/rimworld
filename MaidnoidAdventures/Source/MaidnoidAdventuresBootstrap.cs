@@ -37,6 +37,12 @@ namespace MaidnoidAdventures
                 "scenario quest gate",
                 () => MaidnoidScenarioQuestGate.TryInstall(harmony));
             TryInstall(
+                "scenario quest pacing",
+                MaidnoidScenarioQuestTiming.Apply);
+            TryInstall(
+                "enemy hierarchy validation",
+                MaidnoidEnemyHierarchyValidator.Validate);
+            TryInstall(
                 "scenario arrival adapters",
                 () => MaidnoidScenarioArrivalAdapters.TryInstall(harmony));
             TryInstall(

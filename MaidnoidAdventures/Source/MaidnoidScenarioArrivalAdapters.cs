@@ -26,6 +26,9 @@ namespace MaidnoidAdventures
             TryInstallAdapter(
                 "Azurtrail",
                 () => AzurtrailArrivalAdapter.TryInstall(harmony));
+            TryInstallAdapter(
+                "Magna Fortress",
+                () => MagnaFortressArrivalAdapter.TryInstall(harmony));
         }
 
         private static void TryInstallAdapter(
@@ -679,6 +682,135 @@ namespace MaidnoidAdventures
             {
                 // The source component is optional; an already-owned Azurtrail
                 // must never be duplicated or revoked because mirroring failed.
+            }
+        }
+    }
+
+    internal static class MagnaFortressArrivalAdapter
+    {
+        private const string ArrivalComponentTypeName =
+            "proj.morgan.MorganTickComponent";
+        private const string ScoreComponentTypeName =
+            "proj.morgan.MorganGameComponent";
+        private const string GrantMethodName = "TryGrantMagna";
+        private static FieldInfo magnaGrantedField;
+        private static FieldInfo morganScoreField;
+        private static Type scoreComponentType;
+
+        public static void TryInstall(Harmony harmony)
+        {
+            MaidnoidScenarioArrivalAdapters.TryPatchGate(
+                harmony,
+                ArrivalComponentTypeName,
+                GrantMethodName,
+                typeof(MagnaFortressArrivalAdapter),
+                nameof(GrantPrefix),
+                "Magna Fortress");
+
+            Type componentType =
+                AccessTools.TypeByName(ArrivalComponentTypeName);
+            MethodInfo target = componentType == null
+                ? null
+                : AccessTools.Method(
+                    componentType,
+                    GrantMethodName,
+                    Type.EmptyTypes);
+            if (target == null)
+            {
+                return;
+            }
+
+            magnaGrantedField =
+                AccessTools.Field(componentType, "magnaGranted");
+            scoreComponentType =
+                AccessTools.TypeByName(ScoreComponentTypeName);
+            morganScoreField = scoreComponentType == null
+                ? null
+                : AccessTools.Field(scoreComponentType, "MorganScore");
+
+            harmony.Patch(
+                target,
+                postfix: new HarmonyMethod(
+                    typeof(MagnaFortressArrivalAdapter),
+                    nameof(GrantPostfix)));
+        }
+
+        // 원본 모드는 메크링크를 찾는 즉시 마그나를 지급한다. 일반 모드에서는
+        // 그대로 통과시키고, 시나리오에서는 3장 종료의 4장 진입 승인까지 보류한다.
+        public static bool GrantPrefix(
+            object __instance,
+            out bool __state)
+        {
+            __state = WasAlreadyGranted(__instance);
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            if (campaign?.IsScenario != true)
+            {
+                return true;
+            }
+
+            return campaign.HasMilestone(
+                MaidnoidMilestone.MagnaArrivalUnlocked);
+        }
+
+        public static void GrantPostfix(
+            object __instance,
+            bool __state)
+        {
+            if (MaidnoidCampaignUtility.Progress?.IsScenario != true
+                || __state
+                || !WasAlreadyGranted(__instance))
+            {
+                return;
+            }
+
+            if (!TryReadMorganScore(out int score))
+            {
+                return;
+            }
+
+            Messages.Message(
+                "MaidnoidAdventures_MagnaArrivalStoredScore"
+                    .Translate(score),
+                MessageTypeDefOf.PositiveEvent,
+                false);
+        }
+
+        private static bool WasAlreadyGranted(object instance)
+        {
+            try
+            {
+                return magnaGrantedField?.GetValue(instance)
+                    is bool granted
+                    && granted;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool TryReadMorganScore(out int score)
+        {
+            score = 0;
+            try
+            {
+                Game game = Current.Game;
+                GameComponent component =
+                    game?.GetComponent(scoreComponentType);
+                if (component == null
+                    || morganScoreField?.GetValue(component)
+                        is not int storedScore)
+                {
+                    return false;
+                }
+
+                score = Math.Max(0, storedScore);
+                return true;
+            }
+            catch
+            {
+                return false;
             }
         }
     }

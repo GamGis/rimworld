@@ -326,6 +326,17 @@ namespace MechBaby
                     null);
             }
 
+            // 임신 시도는 배란 중에만 성립한다.
+            // 판정부(JobDriver_LovinWithMech.ApplyResults)가 배란을 요구하는데 옵션은 자궁 유무만 봤기 때문에,
+            // 배란 전에 아무리 시도해도 100% 실패하면서 플레이어는 이유를 알 수 없었다.
+            // 여기서 이유를 붙여 비활성화하면 배란 주기를 기다려야 한다는 사실이 메뉴에서 바로 드러난다.
+            if (tryForBaby && !MechBabyValidator.IsOvulating(mech))
+            {
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NotOvulating".Translate() + ")",
+                    null);
+            }
+
             return new FloatMenuOption(label, delegate
             {
                 Find.Targeter.BeginTargeting(

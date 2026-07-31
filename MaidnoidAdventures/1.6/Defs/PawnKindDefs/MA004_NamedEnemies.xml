@@ -1,42 +1,210 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-  <!-- MA-004 적대 세력의 이름 있는 적.
-       종전에는 습격 인원 중 하나(PirateBoss 우선)를 골라 이름만 바꿔 붙였기 때문에
-       "반장"이라는데 다른 사병과 장비가 같아 보이는 문제가 있었다. 전용 PawnKindDef 로 장비와 전투력을 분리한다.
+  <!-- MA-004 적대 세력의 인간 전투원 계층.
 
-       바닐라 MercenaryEliteTierBase(combatPower 130)를 부모로 삼되, 이름 있는 적답게 한 단계 위로 잡는다.
-       Pirate 계열 장비 태그를 그대로 쓰므로 원작 캐릭터 모드가 없어도 항상 동작한다(순수 Core 의존). -->
+       일반 습격에는 잡졸 세 종류와 현장 간부만 들어간다.
+       관리직은 3~4장 거점·특수 임무가 PawnKindDef를 직접 지정할 때 사용하고,
+       최상위 지도자는 FactionDef.fixedLeaderKinds만 소유한다. 따라서 관리직이나 선단장·회주가
+       일반 습격에 여러 명 섞이는 일이 없다.
 
-  <!-- ===== 유니카 재건 선단: 회수대 반장 ===== -->
+       모두 Core 해적/용병 추상 PawnKind를 상속하므로 캐릭터 모드가 없어도 생성된다.
+       combatPower는 장비 예산과 역할을 반영한 실제 습격 비용이며, 계급 보상용으로 낮추지 않는다. -->
+
+  <!-- ==================== 유니카 재건 선단 ====================
+       값싼 회수 인원을 많이 투입하고, 위로 갈수록 감정·압류 실무와 좋은 장비를 독점한다. -->
+
+  <!-- 잡졸: 잔해 지대와 회수 현장을 지키는 값싼 사수. -->
+  <PawnKindDef ParentName="ScavengerBase">
+    <defName>MaidnoidAdventures_UnicaSalvageGunner</defName>
+    <label>회수 사수</label>
+    <labelPlural>회수 사수들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>60</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <apparelColor>(0.20, 0.42, 0.40)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.55~1</gearHealthRange>
+    <apparelMoney>350~650</apparelMoney>
+    <weaponMoney>220~380</weaponMoney>
+    <initialResistanceRange>10~18</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 잡졸: 회수를 거부하는 현장에 먼저 들어가 벽과 사람을 함께 치운다. -->
+  <PawnKindDef ParentName="MercenarySlasherBase">
+    <defName>MaidnoidAdventures_UnicaSeizureEnforcer</defName>
+    <label>압류 집행원</label>
+    <labelPlural>압류 집행원들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>140</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <apparelColor>(0.20, 0.42, 0.40)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.85~1</gearHealthRange>
+    <apparelMoney>1200~2000</apparelMoney>
+    <weaponMoney>250~550</weaponMoney>
+    <initialResistanceRange>18~28</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 숙련 잡졸: 값나가는 표적과 도망치는 채무자를 멀리서 골라낸다. -->
+  <PawnKindDef ParentName="MercenarySniperBase">
+    <defName>MaidnoidAdventures_UnicaFleetMarksman</defName>
+    <label>선단 저격수</label>
+    <labelPlural>선단 저격수들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>160</combatPower>
+    <itemQuality>Good</itemQuality>
+    <apparelColor>(0.20, 0.42, 0.40)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.9~1</gearHealthRange>
+    <apparelMoney>2200~3400</apparelMoney>
+    <weaponMoney>700~1200</weaponMoney>
+    <techHediffsChance>0.25</techHediffsChance>
+    <biocodeWeaponChance>0.3</biocodeWeaponChance>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 중간직: 현장 회수대를 지휘하고 서브코어를 직접 운반하는 반장. -->
   <PawnKindDef ParentName="MercenaryEliteTierBase">
     <defName>MaidnoidAdventures_UnicaRecoveryForeman</defName>
     <label>회수대 반장</label>
     <labelPlural>회수대 반장들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
-    <combatPower>190</combatPower>
-    <!-- 감정·회수 실무자라 사병보다 좋은 장비를 지급받는다. -->
+    <combatPower>200</combatPower>
+    <maxPerGroup>1</maxPerGroup>
     <itemQuality>Good</itemQuality>
+    <apparelColor>(0.35, 0.62, 0.58)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
     <gearHealthRange>1~1</gearHealthRange>
     <apparelMoney>3200~4200</apparelMoney>
     <weaponMoney>900~1800</weaponMoney>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <techHediffsChance>0.5</techHediffsChance>
     <biocodeWeaponChance>0.5</biocodeWeaponChance>
-    <!-- 습격 지휘 인원이므로 참호 우회(사퍼)와 포로 저항이 일반 사병보다 높다. -->
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>20~30</initialResistanceRange>
     <maxGenerationAge>55</maxGenerationAge>
   </PawnKindDef>
 
-  <!-- ===== 신 셴롱 상회: 항로 감독 ===== -->
+  <!-- 관리직: 회수물의 가치와 소유권을 판정하는 실무 책임자. 퀘스트 직접 지정 전용. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_UnicaSeniorAppraiser</defName>
+    <label>수석 감정관</label>
+    <labelPlural>수석 감정관들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>290</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Good</itemQuality>
+    <apparelColor>(0.55, 0.76, 0.72)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>4500~6500</apparelMoney>
+    <weaponMoney>1200~2200</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.65</techHediffsChance>
+    <biocodeWeaponChance>0.6</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>28~40</initialResistanceRange>
+    <maxGenerationAge>60</maxGenerationAge>
+    <skills>
+      <li><skill>Shooting</skill><range>10~17</range></li>
+      <li><skill>Social</skill><range>9~16</range></li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- 최상위: 세계의 유니카 세력에 한 명만 존재하는 지도자 종류. 일반 습격에는 넣지 않는다. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_UnicaFleetDirector</defName>
+    <label>재건 선단장</label>
+    <labelPlural>재건 선단장들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <factionLeader>true</factionLeader>
+    <combatPower>420</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Excellent</itemQuality>
+    <apparelColor>(0.78, 0.90, 0.86)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>7000~10000</apparelMoney>
+    <weaponMoney>1800~3000</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.8</techHediffsChance>
+    <biocodeWeaponChance>0.8</biocodeWeaponChance>
+    <initialResistanceRange>35~50</initialResistanceRange>
+    <maxGenerationAge>65</maxGenerationAge>
+    <skills>
+      <li><skill>Shooting</skill><range>12~18</range></li>
+      <li><skill>Social</skill><range>12~18</range></li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ==================== 신 셴롱 상회 ====================
+       잡졸부터 방어구와 화력에 더 투자하며, 적은 수로 항로를 봉쇄하는 중장갑 편제다. -->
+
+  <!-- 잡졸: 통행료 징수선과 중계 거점을 지키는 기본 사수. -->
+  <PawnKindDef ParentName="ScavengerBase">
+    <defName>MaidnoidAdventures_ShenlongRouteGuard</defName>
+    <label>항로 경비원</label>
+    <labelPlural>항로 경비원들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>60</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <apparelColor>(0.52, 0.14, 0.10)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.85~1</gearHealthRange>
+    <apparelMoney>700~1100</apparelMoney>
+    <weaponMoney>300~500</weaponMoney>
+    <initialResistanceRange>12~20</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 잡졸: 방패를 앞세워 함선 갑판과 좁은 통로를 밀어붙이는 돌격 인원. -->
+  <PawnKindDef ParentName="MercenarySlasherBase">
+    <defName>MaidnoidAdventures_ShenlongDeckBoarder</defName>
+    <label>갑판 돌격원</label>
+    <labelPlural>갑판 돌격원들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>140</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <apparelColor>(0.52, 0.14, 0.10)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.9~1</gearHealthRange>
+    <apparelMoney>1800~2800</apparelMoney>
+    <weaponMoney>300~650</weaponMoney>
+    <initialResistanceRange>18~28</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 숙련 잡졸: 옛 셴롱의 화력주의를 흉내 낸 이동 중화기 운용자. -->
+  <PawnKindDef ParentName="MercenaryHeavyBase">
+    <defName>MaidnoidAdventures_ShenlongHeavyGunner</defName>
+    <label>상회 중화기병</label>
+    <labelPlural>상회 중화기병들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>160</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <apparelColor>(0.52, 0.14, 0.10)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>0.9~1</gearHealthRange>
+    <apparelMoney>2200~3400</apparelMoney>
+    <weaponMoney>1200~1800</weaponMoney>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 중간직: 항로 한 구획의 병력·물자·통행료를 책임지는 현장 감독. -->
   <PawnKindDef ParentName="MercenaryEliteTierBase">
     <defName>MaidnoidAdventures_ShenlongRouteOverseer</defName>
     <label>항로 감독</label>
     <labelPlural>항로 감독들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
     <combatPower>200</combatPower>
-    <!-- 셴롱은 중장갑 취향이라 방어구에 더 쓰고 무기는 화력 위주로 고른다. -->
+    <maxPerGroup>1</maxPerGroup>
     <itemQuality>Good</itemQuality>
+    <apparelColor>(0.70, 0.24, 0.14)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
     <gearHealthRange>1~1</gearHealthRange>
     <apparelMoney>3800~4800</apparelMoney>
     <weaponMoney>1000~2000</weaponMoney>
@@ -46,5 +214,57 @@
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>20~30</initialResistanceRange>
     <maxGenerationAge>55</maxGenerationAge>
+  </PawnKindDef>
+
+  <!-- 관리직: 무장 상선단과 중형 거점 하나를 통째로 지휘하는 상무. 퀘스트 직접 지정 전용. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_ShenlongArmedExecutive</defName>
+    <label>무장 상무</label>
+    <labelPlural>무장 상무들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>290</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Good</itemQuality>
+    <apparelColor>(0.84, 0.40, 0.18)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>6500~9000</apparelMoney>
+    <weaponMoney>1800~3200</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.7</techHediffsChance>
+    <biocodeWeaponChance>0.7</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>30~45</initialResistanceRange>
+    <maxGenerationAge>60</maxGenerationAge>
+    <skills>
+      <li><skill>Shooting</skill><range>11~18</range></li>
+      <li><skill>Social</skill><range>8~15</range></li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- 최상위: 세계의 신 셴롱 세력에 한 명만 존재하는 지도자 종류. 일반 습격에는 넣지 않는다. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_ShenlongGuildmaster</defName>
+    <label>신 셴롱 회주</label>
+    <labelPlural>신 셴롱 회주들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <factionLeader>true</factionLeader>
+    <combatPower>420</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Excellent</itemQuality>
+    <apparelColor>(0.92, 0.62, 0.24)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>10000~14000</apparelMoney>
+    <weaponMoney>2500~4000</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>1</techHediffsChance>
+    <biocodeWeaponChance>0.9</biocodeWeaponChance>
+    <initialResistanceRange>40~55</initialResistanceRange>
+    <maxGenerationAge>65</maxGenerationAge>
+    <skills>
+      <li><skill>Shooting</skill><range>13~19</range></li>
+      <li><skill>Social</skill><range>12~18</range></li>
+    </skills>
   </PawnKindDef>
 </Defs>

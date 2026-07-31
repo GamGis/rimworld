@@ -5,14 +5,14 @@ using Verse.AI;
 
 namespace HaremBed.Patches
 {
-    // 1) 하렘침대는 항상 "빈 슬롯 있음"으로 보고 → 입실 게이트 통과.
-    //    (연인 공유 판정 IsAnyOwnerLovePartnerOf는 그대로라, 결국 owner의 연인만 들어옴)
+    // 1) 물리 슬롯 대신 하렘 용량으로 빈자리 여부를 계산한다.
     [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.AnyUnoccupiedSleepingSlot), MethodType.Getter)]
     public static class Patch_AnyUnoccupiedSlot
     {
         public static void Postfix(Building_Bed __instance, ref bool __result)
         {
-            if (!__result && Comp_HaremBed.IsHaremBed(__instance)) __result = true;
+            if (Comp_HaremBed.IsHaremBed(__instance))
+                __result = HaremBedUtil.CountPileOccupants(__instance) < HaremBedUtil.HaremBedCapacity;
         }
     }
 
@@ -21,7 +21,8 @@ namespace HaremBed.Patches
     {
         public static void Postfix(Building_Bed __instance, ref bool __result)
         {
-            if (!__result && Comp_HaremBed.IsHaremBed(__instance)) __result = true;
+            if (Comp_HaremBed.IsHaremBed(__instance))
+                __result = __instance.OwnersForReading.Count < HaremBedUtil.HaremBedCapacity;
         }
     }
 
@@ -37,6 +38,7 @@ namespace HaremBed.Patches
             if (__result) return;
             Building_Bed bed = bedThing as Building_Bed;
             if (bed == null || !Comp_HaremBed.IsHaremBed(bed)) return;
+            if (bed.OwnersForReading.Count > 0 && !bed.IsOwner(sleeper)) return;
 
             if (!RestUtility.CanUseBedNow(bedThing, sleeper, checkSocialProperness,
                     allowMedBedEvenIfSetToNoCare, guestStatus)) return;
@@ -64,7 +66,24 @@ namespace HaremBed.Patches
             if (__result == null || __result.def != JobDefOf.LayDown) return;
             Building_Bed bed = __result.targetA.Thing as Building_Bed;
             if (bed == null || !Comp_HaremBed.IsHaremBed(bed)) return;
-            __result = JobMaker.MakeJob(HaremBedDefOf.HaremBed_JoinPile, bed);
+            Job redirected = __result.Clone();
+            redirected.def = HaremBedDefOf.HaremBed_JoinPile;
+            redirected.targetA = bed;
+            __result = redirected;
+        }
+    }
+
+    // 배정되지 않은 연인이 자동으로 끼어들지 않게 한다.
+    [HarmonyPatch(typeof(RestUtility), nameof(RestUtility.CanUseBedNow))]
+    public static class Patch_CanUseBedNow_AssignedOnly
+    {
+        public static void Postfix(ref bool __result, Thing bedThing, Pawn sleeper)
+        {
+            if (!__result) return;
+            Building_Bed bed = bedThing as Building_Bed;
+            if (bed == null || !Comp_HaremBed.IsHaremBed(bed)) return;
+            if (bed.OwnersForReading.Count > 0 && !bed.IsOwner(sleeper))
+                __result = false;
         }
     }
 }

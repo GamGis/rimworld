@@ -22,6 +22,40 @@ namespace MaidnoidAdventures
         public readonly string DialogueKey;
         public readonly string PortraitPath;
 
+        public string DisplayName =>
+            ("MaidnoidAdventures_Affinity_Name_"
+                + DialogueKey).Translate();
+
+        public string ConversationName
+        {
+            get
+            {
+                string name = DisplayName;
+                if (LanguageDatabase.activeLanguage?.folderName
+                        != "Korean")
+                {
+                    return name;
+                }
+
+                for (int index = name.Length - 1; index >= 0; index--)
+                {
+                    char character = name[index];
+                    if (character < '\uAC00'
+                        || character > '\uD7A3')
+                    {
+                        continue;
+                    }
+
+                    bool hasFinalConsonant =
+                        (character - '\uAC00') % 28 != 0;
+                    return name
+                        + (hasFinalConsonant ? "과" : "와");
+                }
+
+                return name;
+            }
+        }
+
         public MaidnoidAffinityProfile(
             string identityKey,
             string dialogueKey,
@@ -149,7 +183,9 @@ namespace MaidnoidAdventures
         public string ColonistLabel;
         public int Affinity;
         public int LastAffinityGainTick = -GenDate.TicksPerDay;
+        public int LastLeisureTick = -GenDate.TicksPerDay;
         public int ConversationCount;
+        public int LeisureCount;
 
         public void ExposeData()
         {
@@ -162,8 +198,16 @@ namespace MaidnoidAdventures
                 "lastAffinityGainTick",
                 -GenDate.TicksPerDay);
             Scribe_Values.Look(
+                ref LastLeisureTick,
+                "lastLeisureTick",
+                -GenDate.TicksPerDay);
+            Scribe_Values.Look(
                 ref ConversationCount,
                 "conversationCount",
+                0);
+            Scribe_Values.Look(
+                ref LeisureCount,
+                "leisureCount",
                 0);
         }
     }
@@ -233,6 +277,13 @@ namespace MaidnoidAdventures
             Pawn colonist,
             MaidnoidConversationTopic topic)
         {
+            if (!MaidnoidAffinityUtility.IsControllerOf(
+                    colonist,
+                    namedMaidnoid))
+            {
+                return null;
+            }
+
             MaidnoidAffinityRecord record = GetOrCreate(
                 profile,
                 colonist);
@@ -280,6 +331,51 @@ namespace MaidnoidAdventures
                 record.Affinity,
                 gain,
                 response);
+        }
+
+        internal bool CanSpendTimeToday(
+            MaidnoidAffinityProfile profile,
+            Pawn colonist)
+        {
+            MaidnoidAffinityRecord record = FindRecord(
+                profile?.IdentityKey,
+                colonist?.thingIDNumber ?? -1);
+            if (record == null)
+            {
+                return true;
+            }
+
+            int currentTick = Find.TickManager?.TicksGame ?? 0;
+            return currentTick - record.LastLeisureTick
+                >= GenDate.TicksPerDay;
+        }
+
+        internal int CompleteLeisure(
+            MaidnoidAffinityProfile profile,
+            Pawn colonist)
+        {
+            if (profile == null || colonist == null)
+            {
+                return 0;
+            }
+
+            MaidnoidAffinityRecord record = GetOrCreate(
+                profile,
+                colonist);
+            int currentTick = Find.TickManager?.TicksGame ?? 0;
+            int gain = 0;
+            if (record.Affinity < 100
+                && currentTick - record.LastLeisureTick
+                    >= GenDate.TicksPerDay)
+            {
+                gain = Math.Min(4, 100 - record.Affinity);
+                record.Affinity += gain;
+                record.LastLeisureTick = currentTick;
+            }
+
+            record.LeisureCount++;
+            record.ColonistLabel = colonist.LabelShortCap;
+            return gain;
         }
 
         private MaidnoidAffinityRecord GetOrCreate(
@@ -361,6 +457,9 @@ namespace MaidnoidAdventures
                 record.ConversationCount = Math.Max(
                     0,
                     record.ConversationCount);
+                record.LeisureCount = Math.Max(
+                    0,
+                    record.LeisureCount);
             }
         }
     }
@@ -369,6 +468,16 @@ namespace MaidnoidAdventures
     {
         public static MaidnoidAffinityWorldComponent Progress =>
             Find.World?.GetComponent<MaidnoidAffinityWorldComponent>();
+
+        public static bool IsControllerOf(
+            Pawn colonist,
+            Pawn namedMaidnoid)
+        {
+            return colonist != null
+                && namedMaidnoid != null
+                && MechanitorUtility.GetOverseer(namedMaidnoid)
+                    == colonist;
+        }
     }
 
     internal sealed class Dialog_MaidnoidAffinity : Window
@@ -417,7 +526,7 @@ namespace MaidnoidAdventures
             Widgets.Label(
                 new Rect(inRect.x, inRect.y, inRect.width, 36f),
                 "MaidnoidAdventures_Affinity_Title".Translate(
-                    namedMaidnoid.LabelShortCap));
+                    profile.ConversationName));
 
             Rect portraitRect = new Rect(
                 inRect.x,
@@ -515,7 +624,7 @@ namespace MaidnoidAdventures
             string intro =
                 "MaidnoidAdventures_Affinity_Intro".Translate(
                     colonist.LabelShortCap,
-                    namedMaidnoid.LabelShortCap);
+                    profile.DisplayName);
             Text.Font = GameFont.Small;
             float introHeight = Text.CalcHeight(intro, rect.width);
             Widgets.Label(
@@ -548,6 +657,23 @@ namespace MaidnoidAdventures
                 ref y,
                 MaidnoidConversationTopic.Personal,
                 affinity >= PersonalAffinityRequired);
+
+            y += 6f;
+            Rect leisureRect = new Rect(
+                rect.x,
+                y,
+                rect.width,
+                TopicHeight);
+            if (Widgets.ButtonText(
+                leisureRect,
+                "MaidnoidAdventures_Leisure_Open".Translate()))
+            {
+                MaidnoidLeisureCoordinator.OpenActivityMenu(
+                    colonist,
+                    namedMaidnoid,
+                    profile);
+                Close(false);
+            }
         }
 
         private void DrawTopicButton(
@@ -684,7 +810,21 @@ namespace MaidnoidAdventures
 
             string label =
                 "MaidnoidAdventures_Affinity_FloatMenu".Translate(
-                    clickedPawn.LabelShortCap);
+                    profile.ConversationName);
+            if (!MaidnoidAffinityUtility.IsControllerOf(
+                    colonist,
+                    clickedPawn))
+            {
+                yield return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "MaidnoidAdventures_Affinity_ControllerOnly"
+                            .Translate()
+                        + ")",
+                    null);
+                yield break;
+            }
+
             if (!colonist.CanReach(
                     clickedPawn,
                     PathEndMode.Touch,
@@ -703,23 +843,86 @@ namespace MaidnoidAdventures
                 label,
                 delegate
                 {
-                    if (Find.WindowStack == null
-                        || !colonist.Spawned
+                    if (!colonist.Spawned
                         || !clickedPawn.Spawned
                         || colonist.Map != clickedPawn.Map)
                     {
                         return;
                     }
 
-                    Find.WindowStack.Add(
-                        new Dialog_MaidnoidAffinity(
-                            colonist,
-                            clickedPawn,
-                            profile));
+                    Job talkJob = JobMaker.MakeJob(
+                        MaidnoidAdventuresDefOf
+                            .MaidnoidAdventures_TalkToMaidnoid,
+                        clickedPawn);
+                    talkJob.playerForced = true;
+                    colonist.jobs.TryTakeOrderedJob(
+                        talkJob,
+                        JobTag.Misc);
                 },
                 MenuOptionPriority.High,
                 null,
                 clickedPawn);
+        }
+    }
+
+    public sealed class JobDriver_TalkToMaidnoid : JobDriver
+    {
+        private Pawn NamedMaidnoid =>
+            job.GetTarget(TargetIndex.A).Pawn;
+
+        public override bool TryMakePreToilReservations(
+            bool errorOnFailed)
+        {
+            return true;
+        }
+
+        protected override IEnumerable<Toil> MakeNewToils()
+        {
+            this.FailOnDespawnedOrNull(TargetIndex.A);
+            this.FailOn(
+                () => NamedMaidnoid == null
+                    || !MaidnoidAffinityUtility.IsControllerOf(
+                        pawn,
+                        NamedMaidnoid)
+                    || NamedMaidnoid.Downed
+                    || NamedMaidnoid.InMentalState);
+
+            yield return Toils_Goto.GotoThing(
+                TargetIndex.A,
+                PathEndMode.Touch);
+
+            Toil faceAndGreet = Toils_General.Wait(
+                60,
+                TargetIndex.A);
+            faceAndGreet.handlingFacing = true;
+            yield return faceAndGreet;
+
+            yield return new Toil
+            {
+                defaultCompleteMode = ToilCompleteMode.Instant,
+                initAction = delegate
+                {
+                    if (Find.WindowStack == null
+                        || !pawn.Spawned
+                        || NamedMaidnoid?.Spawned != true
+                        || pawn.Map != NamedMaidnoid.Map
+                        || !MaidnoidAffinityUtility.IsControllerOf(
+                            pawn,
+                            NamedMaidnoid)
+                        || !MaidnoidAffinityProfiles.TryGet(
+                            NamedMaidnoid,
+                            out MaidnoidAffinityProfile profile))
+                    {
+                        return;
+                    }
+
+                    Find.WindowStack.Add(
+                        new Dialog_MaidnoidAffinity(
+                            pawn,
+                            NamedMaidnoid,
+                            profile));
+                }
+            };
         }
     }
 }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -32,6 +34,7 @@ namespace MaidnoidAdventures
             parms.forced = true;
             parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+            parms.points = roster.Sum(kind => kind?.combatPower ?? 0f);
 
             if (!parms.raidArrivalMode.Worker
                 .TryResolveRaidSpawnCenter(parms))
@@ -77,6 +80,159 @@ namespace MaidnoidAdventures
                     "[Maidnoid Adventures] Fixed raid spawn failed: "
                     + exception);
                 return false;
+            }
+        }
+
+        public static bool TrySpawnBudgetedEdgeAssault(
+            Map map,
+            Faction faction,
+            PawnKindDef requiredKind,
+            float totalPoints,
+            TaggedString letterLabel,
+            TaggedString letterText,
+            out List<Pawn> spawnedPawns,
+            out Pawn requiredPawn)
+        {
+            spawnedPawns = new List<Pawn>();
+            requiredPawn = null;
+            if (map == null || faction == null || totalPoints <= 0f)
+            {
+                return false;
+            }
+
+            IncidentParms parms =
+                StorytellerUtility.DefaultParmsNow(
+                    IncidentCategoryDefOf.ThreatBig,
+                    map);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.points = Mathf.Max(
+                totalPoints,
+                requiredKind?.combatPower ?? 0f);
+            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+
+            if (!parms.raidArrivalMode.Worker
+                .TryResolveRaidSpawnCenter(parms))
+            {
+                return false;
+            }
+
+            try
+            {
+                if (requiredKind != null)
+                {
+                    requiredPawn =
+                        PawnGenerator.GeneratePawn(
+                            requiredKind,
+                            faction);
+                    spawnedPawns.Add(requiredPawn);
+                }
+
+                float remainingPoints = Mathf.Max(
+                    0f,
+                    totalPoints
+                        - (requiredKind?.combatPower ?? 0f));
+                AddBudgetedRetinue(
+                    faction,
+                    parms,
+                    requiredKind,
+                    remainingPoints,
+                    spawnedPawns);
+
+                if (spawnedPawns.Count == 0)
+                {
+                    return false;
+                }
+
+                parms.raidArrivalMode.Worker.Arrive(
+                    spawnedPawns,
+                    parms);
+                parms.raidStrategy.Worker.MakeLords(
+                    parms,
+                    spawnedPawns);
+
+                Find.LetterStack?.ReceiveLetter(
+                    letterLabel,
+                    letterText,
+                    LetterDefOf.ThreatBig,
+                    new TargetInfo(parms.spawnCenter, map));
+                return true;
+            }
+            catch (Exception exception)
+            {
+                CleanupGeneratedPawns(spawnedPawns);
+                spawnedPawns.Clear();
+                requiredPawn = null;
+                Log.Error(
+                    "[Maidnoid Adventures] Budgeted raid spawn failed: "
+                    + exception);
+                return false;
+            }
+        }
+
+        private static void AddBudgetedRetinue(
+            Faction faction,
+            IncidentParms incidentParms,
+            PawnKindDef excludedKind,
+            float points,
+            List<Pawn> pawns)
+        {
+            if (points <= 0f)
+            {
+                return;
+            }
+
+            var groupParms = new PawnGroupMakerParms
+            {
+                groupKind = PawnGroupKindDefOf.Combat,
+                tile = incidentParms.target.Tile,
+                faction = faction,
+                // 종류별 최대 비용은 남은 예산이 아니라 원래 습격 규모로
+                // 판정해야 한다. 실제 선택 예산은 아래 Choose 호출의 첫
+                // 인자로 따로 전달한다.
+                points = incidentParms.points,
+                inhabitants = false,
+                generateFightersOnly = true,
+                dontUseSingleUseRocketLaunchers = false,
+                raidStrategy = incidentParms.raidStrategy
+            };
+
+            if (!PawnGroupMakerUtility.TryGetRandomPawnGroupMaker(
+                    groupParms,
+                    out PawnGroupMaker sourceMaker,
+                    true))
+            {
+                return;
+            }
+
+            List<PawnGenOption> filteredOptions =
+                sourceMaker.options?
+                    .Where(option =>
+                        option?.kind != null
+                        && option.kind != excludedKind
+                        && !option.kind.factionLeader)
+                    .ToList();
+            if (filteredOptions.NullOrEmpty())
+            {
+                return;
+            }
+
+            foreach (PawnGenOptionWithXenotype option
+                     in PawnGroupMakerUtility
+                         .ChoosePawnGenOptionsByPoints(
+                             points,
+                             filteredOptions,
+                             groupParms))
+            {
+                Pawn pawn =
+                    PawnGenerator.GeneratePawn(
+                        option.Option.kind,
+                        faction);
+                if (pawn != null)
+                {
+                    pawns.Add(pawn);
+                }
             }
         }
 

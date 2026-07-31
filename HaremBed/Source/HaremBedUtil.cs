@@ -27,7 +27,7 @@ namespace HaremBed
         }
 
         /// <summary>
-        /// 침대가 인접 그룹에 속해있는지 (= 하렘 침대인지).
+        /// 침대가 활성화된 하렘 침대인지.
         /// </summary>
         public static bool IsGroupBed(Building_Bed bed)
         {
@@ -35,11 +35,7 @@ namespace HaremBed
         }
 
         /// <summary>
-        /// pawn이 해당 침대를 사용할 자격이 있는지 (그룹 기반).
-        /// - 그룹 아님: 바닐라 판정에 맡김 (true 반환하여 개입 안 함)
-        /// - 그룹인데 owner 없음: 누구나 가능
-        /// - 그룹 멤버(owner 또는 owner의 연인): 가능
-        /// - 그 외: 차단
+        /// pawn이 실제 배정된 하렘 침대 소유자인지.
         /// </summary>
         public static bool IsAllowedInGroup(Building_Bed bed, Pawn pawn)
         {
@@ -52,13 +48,41 @@ namespace HaremBed
         // 하렘침대 한 개에 들어갈 수 있는 최대 인원 (예약 캡으로 사용)
         public const int HaremBedCapacity = 8;
 
-        // 더미 합류 시 누울 셀 — 실제 침대 셀에 분배(겹침). thingID로 결정적 배분.
+        public static int GetAssignmentCapacity(Building_Bed bed)
+        {
+            return Comp_HaremBed.IsHaremBed(bed) ? HaremBedCapacity : bed.SleepingSlotsCount;
+        }
+
+        public static int NormalizePhysicalSlot(Building_Bed bed, int index)
+        {
+            int slots = bed?.SleepingSlotsCount ?? 0;
+            if (slots < 1) return 0;
+            int normalized = index % slots;
+            return normalized < 0 ? normalized + slots : normalized;
+        }
+
+        public static int CountPileOccupants(Building_Bed bed)
+        {
+            if (bed == null || !bed.Spawned) return 0;
+            int count = 0;
+            foreach (IntVec3 cell in bed.OccupiedRect())
+            {
+                var things = bed.Map.thingGrid.ThingsListAt(cell);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Pawn pawn = things[i] as Pawn;
+                    if (pawn != null && pawn.CurJob != null && pawn.GetPosture().InBed())
+                        count++;
+                }
+            }
+            return count;
+        }
+
+        // 배정 순서가 바뀌어도 잠자리가 흔들리지 않도록 pawn ID로 물리 슬롯을 고른다.
         public static IntVec3 GetPileCellFor(Building_Bed bed, Pawn pawn)
         {
-            int slots = bed.SleepingSlotsCount;
-            if (slots < 1) return bed.Position;
-            int idx = (pawn.thingIDNumber % slots + slots) % slots;
-            return bed.GetSleepingSlotPos(idx);
+            if (bed == null) return IntVec3.Invalid;
+            return bed.GetSleepingSlotPos(NormalizePhysicalSlot(bed, pawn.thingIDNumber));
         }
-}
+    }
 }

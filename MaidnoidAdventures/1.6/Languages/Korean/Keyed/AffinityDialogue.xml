@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_Affinity_FloatMenu>{0}(와)과 대화</MaidnoidAdventures_Affinity_FloatMenu>
-  <MaidnoidAdventures_Affinity_Title>{0}(와)과의 대화</MaidnoidAdventures_Affinity_Title>
+  <MaidnoidAdventures_Affinity_FloatMenu>{0} 대화</MaidnoidAdventures_Affinity_FloatMenu>
+  <MaidnoidAdventures_Affinity_ControllerOnly>현재 감독자로 연결된 통제관만 대화할 수 있음</MaidnoidAdventures_Affinity_ControllerOnly>
+  <MaidnoidAdventures_Affinity_Title>{0}의 대화</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>{0}에 대한 호감도: {1} / 100</MaidnoidAdventures_Affinity_Toward>
   <MaidnoidAdventures_Affinity_Intro>{0}(이)가 {1}에게 말을 겁니다. 어떤 이야기를 나눌지 고르십시오.</MaidnoidAdventures_Affinity_Intro>
   <MaidnoidAdventures_Affinity_DailyAvailable>오늘 처음 나누는 대화는 두 사람을 조금 더 가깝게 합니다.</MaidnoidAdventures_Affinity_DailyAvailable>
@@ -15,6 +16,19 @@
   <MaidnoidAdventures_Affinity_NoGain>오늘의 호감도 변화는 없습니다.</MaidnoidAdventures_Affinity_NoGain>
   <MaidnoidAdventures_Affinity_More>다른 이야기를 한다</MaidnoidAdventures_Affinity_More>
   <MaidnoidAdventures_Affinity_Close>대화를 마친다</MaidnoidAdventures_Affinity_Close>
+  <MaidnoidAdventures_Affinity_Name_Vivian>스틸비비안</MaidnoidAdventures_Affinity_Name_Vivian>
+  <MaidnoidAdventures_Affinity_Name_Grace>그레이스</MaidnoidAdventures_Affinity_Name_Grace>
+  <MaidnoidAdventures_Affinity_Name_CinderChariot>신더 채리엇</MaidnoidAdventures_Affinity_Name_CinderChariot>
+  <MaidnoidAdventures_Affinity_Name_TechRegina>테크 레기나</MaidnoidAdventures_Affinity_Name_TechRegina>
+  <MaidnoidAdventures_Affinity_Name_Magna>마그나</MaidnoidAdventures_Affinity_Name_Magna>
+  <MaidnoidAdventures_Affinity_Name_Sortie>솔티라이언</MaidnoidAdventures_Affinity_Name_Sortie>
+  <MaidnoidAdventures_Affinity_Name_SortieBuster>솔티버스터</MaidnoidAdventures_Affinity_Name_SortieBuster>
+  <MaidnoidAdventures_Affinity_Name_Azur>아주르트레일</MaidnoidAdventures_Affinity_Name_Azur>
+  <MaidnoidAdventures_Affinity_Name_Shepherdi>셰퍼디</MaidnoidAdventures_Affinity_Name_Shepherdi>
+  <MaidnoidAdventures_Affinity_Name_DaggerRaven>대거 레이븐</MaidnoidAdventures_Affinity_Name_DaggerRaven>
+  <MaidnoidAdventures_Affinity_Name_Marina>마리나</MaidnoidAdventures_Affinity_Name_Marina>
+  <MaidnoidAdventures_Affinity_Name_Phantom>팬텀세일</MaidnoidAdventures_Affinity_Name_Phantom>
+  <MaidnoidAdventures_Affinity_Name_Seiren>세이렌</MaidnoidAdventures_Affinity_Name_Seiren>
 
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Low>“안부 인사라면 받겠어요. 먼저 예의를 갖추는 사람은 거래에서도 대개 손해를 덜 보니까.” 비비안은 미소를 지으며 당신의 표정을 살핍니다.</MaidnoidAdventures_Affinity_Vivian_Greeting_Low>
   <MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>“제가 부르기도 전에 오셨네요. 제법 좋은 습관이에요.” 비비안이 옆자리를 손끝으로 가볍게 두드립니다.</MaidnoidAdventures_Affinity_Vivian_Greeting_Mid>
@@ -104,7 +118,7 @@
   <MaidnoidAdventures_Affinity_SortieBuster_Work_Mid>“네 판단은 합리적이다. 전장에서도 같은 속도로 결정해. 망설임은 내가 대신 짊어진다.”</MaidnoidAdventures_Affinity_SortieBuster_Work_Mid>
   <MaidnoidAdventures_Affinity_SortieBuster_Work_High>“네 명령이라면 끝까지 수행한다. 하지만 생환을 포기하는 명령만은 거부하겠다.”</MaidnoidAdventures_Affinity_SortieBuster_Work_High>
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_Low>“과거 전투 기록은 열람 제한이다. 호기심으로 볼 내용이 아니다.”</MaidnoidAdventures_Affinity_SortieBuster_Personal_Low>
-  <MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>“나는 솔티가 버린 모습이 아니라, 다시는 잃지 않기 위해 보존한 칼날이다.”</MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>
+  <MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>“나는 솔티라이언이 버린 모습이 아니라, 다시는 잃지 않기 위해 보존한 칼날이다.”</MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_High>“이 모습이어도 네가 솔티라고 불러 주면 좋겠어.” 익숙한 온기가 한순간 목소리에 돌아옵니다.</MaidnoidAdventures_Affinity_SortieBuster_Personal_High>
 
   <MaidnoidAdventures_Affinity_Azur_Greeting_Low>“안녕하세요! 오늘 하늘은 길 찾기 딱 좋은 색이에요.” 아주르는 벌써 지평선을 살피고 있습니다.</MaidnoidAdventures_Affinity_Azur_Greeting_Low>
@@ -157,24 +171,24 @@
   <MaidnoidAdventures_Affinity_Marina_Work_High>“어떤 폭풍에서도 당신이 탄 배는 제가 데려와요. 함장으로서… 아니, 제가 그러고 싶으니까.”</MaidnoidAdventures_Affinity_Marina_Work_High>
   <MaidnoidAdventures_Affinity_Marina_Personal_Low>“풀네임이 왜 싫으냐고요? 촌스러운 건 촌스러운 거예요. 설명까지 필요해요?”</MaidnoidAdventures_Affinity_Marina_Personal_Low>
   <MaidnoidAdventures_Affinity_Marina_Personal_Mid>“팬텀을 싫어하진 않아요. 그 치녀가 제 얼굴로 사고를 치고 다니는 게 못마땅할 뿐이죠.”</MaidnoidAdventures_Affinity_Marina_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Marina_Personal_High>“당신이 부르는 마리나는 이상하게 듣기 좋아요. 다른 누구에게도 그렇게 부르라고 한 적 없는데.”</MaidnoidAdventures_Affinity_Marina_Personal_High>
+  <MaidnoidAdventures_Affinity_Marina_Personal_High>“당신이 부르는 마리라는 이름은 이상하게 듣기 좋아요. 다른 누구에게도 그렇게 부르라고 한 적 없는데.”</MaidnoidAdventures_Affinity_Marina_Personal_High>
 
   <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>“어서 와. 마리한테 혼나고 도망온 건 아니지?” 팬텀세일이 느긋하게 손을 흔듭니다.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>“딱 좋은 때 왔네. 낚싯줄도 던졌고, 옆자리도 비었고.”</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_High>“왔구나.” 팬텀은 평소보다 조용히 웃습니다. “네가 올 것 같아서 오늘은 멀리 안 갔어.”</MaidnoidAdventures_Affinity_Phantom_Greeting_High>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>“급할 것 없잖아. 이야기는 천천히 해. 좋은 사격도 좋은 잡담도 호흡이 중요하거든.”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>팬텀은 조리하다 남긴 간식을 건네며, 마리나를 놀릴 새 별명을 진지하게 상의합니다.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>“네 이야기 듣는 동안은 낚시도 잊네. 이거 꽤 대단한 기록인 거 알아?”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>“네 이야기 듣는 동안은 낚시도 잊어버리네. 이거 꽤 대단한 기록인 거 알아?”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Phantom_Work_Low>“좁은 곳을 열어야 하면 불러. 먼저 들어가서 출구까지 만들어 둘게.”</MaidnoidAdventures_Affinity_Phantom_Work_Low>
   <MaidnoidAdventures_Affinity_Phantom_Work_Mid>“네 계획은 재밌어. 정면이 막히면 옆문을 만들고, 옆문도 막히면 벽을 없애면 되지.”</MaidnoidAdventures_Affinity_Phantom_Work_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Work_High>“가장 위험한 자리는 내가 맡을게. 네가 뒤에서 기다린다는 걸 알면 조준이 더 빨라지거든.”</MaidnoidAdventures_Affinity_Phantom_Work_High>
   <MaidnoidAdventures_Affinity_Phantom_Personal_Low>“내 이야기는 길어. 개척선장이 될 뻔했다가 전쟁터로 먼저 굴러간 이야기부터 들을래?”</MaidnoidAdventures_Affinity_Phantom_Personal_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>“마리는 내 동생 같은 애야. 놀리는 건 나만 할 수 있고, 울리는 놈은 내가 쏴.”</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>“마리는 내 동생 같은 애야. 놀리는 건 나만 할 수 있고, 울리는 녀석은 내가 쏴.”</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Personal_High>“머물 곳을 정하는 건 늘 어려웠는데, 요즘은 네가 있는 쪽으로 방향을 잡으면 되더라.”</MaidnoidAdventures_Affinity_Phantom_Personal_High>
 
   <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>“안녕하세요. 부조종사 세이렌이에요.” 세이렌은 지나치게 자연스럽게 당신의 옷깃을 정리해 줍니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
   <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>“오늘도 예쁘게 무사하시네요.” 세이렌은 오해할 만한 말을 아무렇지도 않게 건넵니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>“기다렸어요, 자기… 아, 정착민님.” 세이렌의 정정은 조금도 진심으로 들리지 않습니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>“기다렸어요, 자기… 아, {0}님.” 세이렌의 정정은 조금도 진심으로 들리지 않습니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>“아이 돌보기와 조종은 비슷해요. 눈을 떼면 사고가 난다는 점에서요. 어른도 가끔 그렇고.”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>세이렌은 정착지 소문을 부드럽게 정리해 들려주지만, 누가 누구를 좋아하는지는 유난히 자세합니다.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>“당신과 이야기할 때는 계기판보다 표정을 더 오래 보게 되네요. 부조종사 실격일까요?”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>
