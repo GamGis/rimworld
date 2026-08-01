@@ -2192,3 +2192,12 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 검증: Release 빌드 3종 경고 0·오류 0, XML 158개 파싱 성공, DefInjected 402개 경로 정합,
   한영 Keyed 대칭(MA 817/817, HaremBed 8/8, MechanoidMilk 12/12). RimWorld 종료 상태에서 배포·해시 일치.
 - 미검증: 0-5 착륙 원정의 기상·전투·회수 순서, RimHUD 연동 표시, HaremBed 예약 변경의 인게임 동작.
+
+[2026-08-02] Claude — MA 0-5 인게임 검증 완료
+- 사용자 확인: 0-5가 설계대로 작동한다. 도착 → 기록 회수 시도 → 경비 메카노이드 기상 → 전투 →
+  회수 완료 순서가 정상이며, 도착 즉시 완료되던 증상은 재현되지 않는다.
+- 이로써 앞선 두 원인(중력함 착륙 맵의 `IsPlayerHome` 오판, Lord 수면 경비를 comp 휴면으로만
+  판별하던 문제)의 수정이 실동작으로 확인됐다.
+- 아직 미검증으로 남은 항목: MechBaby 5건(배란 게이트, 자궁 연구 안내, Intimacy 억제 토글,
+  로렌 임신 시도·정자 추출), ProductionAdjuster 2건(GiverSpeedPrefix 프로파일러 수치, 스포너 1.5배),
+  설정 목록 한국어 이름 3종, RimHUD 연동 표시, HaremBed 예약 변경.
