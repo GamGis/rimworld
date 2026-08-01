@@ -6,8 +6,11 @@ namespace MaidnoidAdventures
 {
     internal static class MaidnoidScenarioQuestTiming
     {
-        public const int MinimumArrivalDelayTicks = 600;
-        public const int MaximumArrivalDelayTicks = 1800;
+        // 인게임 6~12시간(2,500틱 = 1시간). 종전 값은 600~1,800틱, 즉 15~42분이었는데
+        // 1배속 실시간으로 10~30초에 불과해 완료 레터와 새 임무 레터가 사실상 동시에 도착했다.
+        // 앞 임무를 정리하고 한숨 돌린 뒤 다음 임무가 오도록 하루 안쪽에서 확실히 벌린다.
+        public const int MinimumArrivalDelayTicks = 15000;
+        public const int MaximumArrivalDelayTicks = 30000;
         private const int VefFutureQuestPollIntervalTicks = 60;
 
         private static bool applied;

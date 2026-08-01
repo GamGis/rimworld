@@ -2201,3 +2201,23 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 아직 미검증으로 남은 항목: MechBaby 5건(배란 게이트, 자궁 연구 안내, Intimacy 억제 토글,
   로렌 임신 시도·정자 추출), ProductionAdjuster 2건(GiverSpeedPrefix 프로파일러 수치, 스포너 1.5배),
   설정 목록 한국어 이름 3종, RimHUD 연동 표시, HaremBed 예약 변경.
+
+[2026-08-02] Claude — 시나리오 임무 도착 간격 확대, 통보 시점 오해 정정
+- 사용자 제보: 0-5 완료 레터, 1-1 발행, 두 후계자의 통보가 한꺼번에 도착한다.
+- 확인 결과 간격 시스템 자체는 정상이었다. 1-1은 `conditionSucceedQuests`를 가지므로 VEF
+  `TryScheduleQuest`가 `ScheduleQuestInTicks(quest, ticksSinceSucceed.RandomInRange)` 경로를 타며
+  (VEF 디컴파일로 확인), `MaidnoidScenarioQuestTiming.Apply`가 그 범위를 주입하고 있었다.
+  문제는 값이었다. 600~1,800틱은 인게임 15~42분, 1배속 실시간 10~30초에 불과해 사실상 동시 도착이다.
+- 사용자 결정에 따라 15,000~30,000틱(인게임 6~12시간)으로 올렸다. 하루 안쪽을 유지해 서사 흐름은
+  끊지 않으면서 완료 레터를 정리할 여유를 준다. 상수 두 개만 바꿨으므로 전 장에 일괄 적용된다.
+- 통보 시점에 대한 앞선 설명을 정정한다. 15일 타이머라고 답했으나 실제로는
+  `MaidnoidHostileIntroWorldComponent.WorldComponentTick`이 `IsScenario`면 즉시 반환하므로
+  시나리오 모드에서 시간제 경로는 아예 돌지 않는다. 통보는 1장이 소유하며
+  `MaidnoidChapterOne.IntegrateHostileIntroduction`이 1장 시작 시
+  `NotifyScenarioChapterOneStarted(sendDeclaration: true)`로 직접 발송한다. 따라서 1-1과 같은 시점에
+  도착한 것은 우연이 아니라 설계이며, 협력 시점(0-1)과는 무관하다.
+- 0장 각 편의 날짜 간격이 불규칙한 것도 정상이다. 시간이 아니라 연구·메크링크·마일스톤 등 플레이어
+  행동으로 열리기 때문이다.
+- Release 빌드 성공. RimWorld 실행 중이라 게임 폴더 배포는 보류했고 작업공간 DLL만 갱신했다.
+- 미검증: 새 간격에서 완료 레터와 다음 임무가 실제로 벌어져 도착하는지. 통보는 여전히 1장 개시와
+  같은 순간에 오므로, 그것까지 벌리려면 별도 지연이 필요하다(현재는 미적용).
