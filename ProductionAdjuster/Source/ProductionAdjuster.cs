@@ -13,21 +13,30 @@ namespace ProductionAdjuster
     {
         public Dictionary<string, float> multiDict = new Dictionary<string, float>();
 
+        // 설정이 바뀔 때마다 올라가는 카운터.
+        // 매 틱 도는 패치가 배율을 def 단위로 캐시하는데, 그 캐시를 언제 버려야 하는지 판단하는 기준이다.
+        // GetVal 자체가 호출마다 "defName_type" 문자열을 새로 만들기 때문에 틱 단위로 부르면 GC 압력이 된다.
+        public static int Version { get; private set; }
+
+        public static void BumpVersion() => Version++;
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Collections.Look(ref multiDict, "multiDict", LookMode.Value, LookMode.Value);
             if (multiDict == null) multiDict = new Dictionary<string, float>();
+            // 불러오기로 값이 통째로 갈리므로 캐시를 무효화한다.
+            BumpVersion();
         }
 
         public float GetVal(string defName, string type)
         {
-            string key = $"{defName}_{type}";
-            return multiDict.ContainsKey(key) ? multiDict[key] : 1.0f;
+            return multiDict.TryGetValue($"{defName}_{type}", out float v) ? v : 1.0f;
         }
 
         public void SetVal(string defName, string type, float val)
         {
+            BumpVersion();
             multiDict[$"{defName}_{type}"] = val;
         }
 
@@ -44,6 +53,7 @@ namespace ProductionAdjuster
 
         public void SetBiomeOn(string animalDef, string biomeDef, bool on)
         {
+            BumpVersion();
             multiDict[$"{animalDef}_biomeOn_{biomeDef}"] = on ? 1f : 0f;
         }
     }
@@ -674,37 +684,68 @@ namespace ProductionAdjuster
         // 기버 허브티 속도 조절용 필드 캐시
         public static FieldInfo giverPickedHerbsField;
 
-        // Prefix: CompTick 실행 전 pickedHerbs 값을 저장
-        [ThreadStatic] private static float _giverHerbsBefore;
-
-        public static void GiverSpeedPrefix(ThingComp __instance)
+        // 매 틱 도는 패치 전용 배율 캐시.
+        // GetVal은 호출마다 "defName_type" 문자열을 새로 만들어 딕셔너리를 찾는다. 틱 단위로 부르면
+        // 그 문자열이 그대로 GC 압력이 되므로, ThingDef를 키로 배율만 들고 있다가 설정이 바뀌면 버린다.
+        private sealed class DefMultiplierCache
         {
-            if (giverPickedHerbsField != null)
+            private readonly Dictionary<ThingDef, float> map = new Dictionary<ThingDef, float>();
+            private readonly string suffix;
+            private int version = -1;
+
+            public DefMultiplierCache(string suffix) { this.suffix = suffix; }
+
+            public float Get(ThingDef def)
             {
-                _giverHerbsBefore = (float)giverPickedHerbsField.GetValue(__instance);
+                if (version != ProductionSettings.Version)
+                {
+                    map.Clear();
+                    version = ProductionSettings.Version;
+                }
+                if (!map.TryGetValue(def, out float v))
+                {
+                    v = ProductionMod.settings.GetVal(def.defName, suffix);
+                    map[def] = v;
+                }
+                return v;
             }
         }
 
-        // Postfix: CompTick 실행 후 delta를 계산하여 배율 적용
-        public static void GiverSpeedPostfix(ThingComp __instance)
+        private static readonly DefMultiplierCache giverSpeedCache =
+            new DefMultiplierCache("GiverTeaSpeed");
+
+        // Prefix: 배율을 실제로 적용할 틱에서만 pickedHerbs 값을 읽어 둔다.
+        //   종전에는 조건 검사가 전부 Postfix에 있어서, 배율이 기본값 1.0이라 아무 일도 하지 않을 때조차
+        //   매 틱 리플렉션으로 필드를 읽고 float을 박싱했다. 검사를 앞으로 올리면 그 비용이 사라진다.
+        //   저장은 [ThreadStatic] 대신 Harmony의 __state를 쓴다. 호출 단위로 분리되므로 재진입에도 안전하다.
+        //   pickedHerbs는 0~1 범위라 음수를 "이번 틱은 건너뜀" 표시로 쓸 수 있다.
+        public static void GiverSpeedPrefix(ThingComp __instance, out float __state)
         {
+            __state = -1f;
             if (giverPickedHerbsField == null) return;
 
             Pawn p = __instance.parent as Pawn;
             if (!IsValid(p)) return;
 
-            float mul = ProductionMod.settings.GetVal(p.def.defName, "GiverTeaSpeed");
-            if (Mathf.Abs(mul - 1.0f) < 0.01f) return;
+            if (Mathf.Abs(giverSpeedCache.Get(p.def) - 1.0f) < 0.01f) return;
+
+            __state = (float)giverPickedHerbsField.GetValue(__instance);
+        }
+
+        // Postfix: CompTick 실행 후 delta를 계산하여 배율 적용
+        public static void GiverSpeedPostfix(ThingComp __instance, float __state)
+        {
+            if (__state < 0f) return;
 
             float after = (float)giverPickedHerbsField.GetValue(__instance);
-            float delta = after - _giverHerbsBefore;
+            float delta = after - __state;
 
             // delta가 양수일 때만 (허브가 실제로 축적된 틱에서만) 배율 적용
-            if (delta > 0f)
-            {
-                float boosted = after + delta * (mul - 1f);
-                giverPickedHerbsField.SetValue(__instance, Mathf.Min(boosted, 1f));
-            }
+            if (delta <= 0f) return;
+
+            float mul = giverSpeedCache.Get(((Pawn)__instance.parent).def);
+            float boosted = after + delta * (mul - 1f);
+            giverPickedHerbsField.SetValue(__instance, Mathf.Min(boosted, 1f));
         }
 
         private static void ApplySpeedLogic(ThingComp __instance, string defName, string key, float intervalDays)
@@ -788,20 +829,29 @@ namespace ProductionAdjuster
         public static void SpawnerSpeedPostfix(CompSpawner __instance)
         {
             if (spawnerTicksField == null) return;
+
+            // 알·우유 속도 패치와 같은 주기로 맞춘다.
+            //   종전에는 매 틱 돌면서 GetSpawnerIndex로 AllComps를 훑고 "Spawner{idx}Speed"와
+            //   GetVal 내부 키까지 문자열 두 개를 새로 만들었다. 이 검사를 맨 앞에 두면 대부분의 틱에서
+            //   해시 비교 한 번으로 끝난다.
+            if (!__instance.parent.IsHashIntervalTick(CheckInterval)) return;
+
             Pawn p = __instance.parent as Pawn;
             if (!IsValid(p)) return;
 
             int idx = GetSpawnerIndex(__instance);
             float mul = ProductionMod.settings.GetVal(p.def.defName, $"Spawner{idx}Speed");
-            if (Mathf.Abs(mul - 1.0f) < 0.01f) return;
+            if (mul <= 1.0f + 0.01f) return;
 
-            // 매 틱마다 추가로 (mul-1)틱만큼 더 감소시킴
+            // 주기 한 번당 CheckInterval * (mul-1) 틱을 앞당긴다. 매 틱 (mul-1)틱씩 당기던 것과 총량이 같다.
+            //   종전 코드는 Mathf.RoundToInt(mul - 1f)를 매 틱 적용했는데, 이 값은 배율이 2.0 미만이면
+            //   항상 0으로 반올림된다(1.5배는 RoundToInt(0.5)가 0). 그래서 2배 미만 설정이 아무 효과도
+            //   없었다. 주기로 모아서 계산하면 소수 배율이 의도대로 반영된다.
+            int extraTicks = Mathf.RoundToInt(CheckInterval * (mul - 1f));
+            if (extraTicks <= 0) return;
+
             int current = (int)spawnerTicksField.GetValue(__instance);
-            int extraTicks = Mathf.RoundToInt(mul - 1f);
-            if (extraTicks > 0)
-            {
-                spawnerTicksField.SetValue(__instance, Mathf.Max(0, current - extraTicks));
-            }
+            spawnerTicksField.SetValue(__instance, Mathf.Max(0, current - extraTicks));
         }
 
         // ============================================================
