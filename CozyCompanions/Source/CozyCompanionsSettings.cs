@@ -116,7 +116,8 @@ namespace CozyCompanions
 
         public override string SettingsCategory()
         {
-            return "Cozy Companions";
+            // 하드코딩하면 한국어 게임에서도 영어로 나오므로 번역 키를 쓴다.
+            return "Cozy_ModName".Translate();
         }
 
         public override void DoSettingsWindowContents(Rect inRect)

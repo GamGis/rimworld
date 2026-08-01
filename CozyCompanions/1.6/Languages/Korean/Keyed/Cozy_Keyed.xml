@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Cozy_ModName>코지 컴패니언</Cozy_ModName>
+
   <Cozy_Name_Dororong>도로롱</Cozy_Name_Dororong>
   <Cozy_Name_Speaki>스피키</Cozy_Name_Speaki>
   <Cozy_Name_Giengi>지에엥</Cozy_Name_Giengi>
@@ -59,7 +61,6 @@
 
   <!-- ===== 도주 시스템 ===== -->
   <Cozy_Escape_Label>빛의 속도로 도망쳤습니다!</Cozy_Escape_Label>
-  <Cozy_Escape_Msg>{0}(이)가 위험을 감지하고 빛의 속도로 도망쳤습니다! 언젠가 다시 돌아올지도...</Cozy_Escape_Msg>
 
   <!-- ===== 무드 접미사 ===== -->
   <Cozy_AuraSuffix>의 기운</Cozy_AuraSuffix>

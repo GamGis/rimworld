@@ -31,7 +31,8 @@ namespace MechBaby
         public static bool SuppressIFnLMechPathsOn =>
             Settings == null || Settings.suppressIFnLMechPaths;
 
-        public override string SettingsCategory() => "Mechanoid Baby";
+        // 설정 목록에 뜨는 이름. 하드코딩하면 한국어 게임에서도 영어로 나오므로 번역 키를 쓴다.
+        public override string SettingsCategory() => "MechBaby_ModName".Translate();
 
         public override void DoSettingsWindowContents(Rect inRect)
         {

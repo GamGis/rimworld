@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <MechLovers_ModName>메카노이드 러버즈</MechLovers_ModName>
+
   <MechLovers_Menu_ProposeNoPersonality>{0}(은)는 아직 인격이 없어 마음을 나눌 수 없다 (인격 주입기 필요)</MechLovers_Menu_ProposeNoPersonality>
   <MechLovers_Menu_Propose>{0}에게 마음을 고백하기</MechLovers_Menu_Propose>
   <MechLovers_Menu_Breakup>{0}와의 관계 정리하기</MechLovers_Menu_Breakup>

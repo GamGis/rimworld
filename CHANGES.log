@@ -2098,6 +2098,18 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 한국어·영어 Keyed와 About XML 파싱 성공. HaremBed Release 빌드 성공.
 - RimWorld 실행 중이어서 워크스페이스 DLL만 갱신했고 게임 폴더 배포는 보류했다.
 
+## 2026-08-02 - 0-5 플레이어 저장망 회수 판정
+
+- ST-01 기록이 정착민의 손이나 개인 인벤토리에서 중력부양선 `긴 함선 상자` 같은 내부 화물 컨테이너로
+  옮겨지면 기존 판정에서 빠져 임무가 끝나지 않던 문제를 확인했다.
+- 완료 조건을 특정 폰·운반 기체 종류가 아니라 림월드의 실제 저장 목적지 기준으로 바꿨다. 정착지 창고,
+  선반, 플레이어 함선 상자와 수송·화물 컨테이너 등 플레이어가 관리하는 유효 저장공간이면 회수로 인정한다.
+- 진행 중인 구버전 임무의 장치 참조가 사이트 생성 전 보관함 인스턴스에 남아 있어도, 모든 지도 자식
+  컨테이너를 재귀적으로 한 번 검색해 실제 저장된 ST-01 기록으로 다시 연결한다. 연결 뒤에는 기존 60틱
+  임무 검사만 사용하며 새 전역 틱 루프를 추가하지 않았다.
+- 한국어·영어 임무 설명과 진행 문구를 새 저장망 기준에 맞췄다. 관련 XML 파싱 및 MA Release 빌드 성공.
+- 게임 폴더 배포 완료, 워크스페이스·배포 DLL SHA256 `7B01F5015C6C0E65` 일치 확인.
+
 [2026-08-02] Claude — MechBaby: 종족 생식 설정을 읽어 여성 수정 가능 종족 지원
 - 사용자 제보: 로렌(Roren, 워크샵 3630682283, `Po210.RorenRaceModOfficial`) 종족으로 메카노이드를
   임신시킬 수 없다. 확인 결과 로렌은 `maleGenderProbability` 0.0000001로 사실상 전원 여성이고,
@@ -2117,3 +2129,17 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Release 빌드 성공, RimWorld 종료 상태에서 배포·해시 일치(`D4327BB5C7071F26`).
 - 미검증: 로렌 정착민에게 실제로 임신 시도 메뉴와 정자 추출이 뜨는지, 임신이 성립하는지 인게임에서
   확인하지 않았다. 아이의 친부 기록이 여성 폰으로 남을 때 사회 탭 표시가 어색하지 않은지도 미확인이다.
+
+[2026-08-02] Claude — 설정 목록 이름이 한국어로 나오지 않던 세 모드 수정
+- 사용자 제보: 설정 목록에서 `메카노이드 우유`만 한국어로 뜨고 `Mechanoid Baby`, `MechLovers`는 영어로
+  나온다. 원인은 `Mod.SettingsCategory()`가 반환하는 문자열이다. 우유 모드만 `"MechMilk_ModName".Translate()`
+  를 쓰고 나머지는 문자열을 하드코딩하고 있었다.
+- MechBaby: 번역 키 `MechBaby_ModName`("메카노이드 베이비")이 한영 양쪽에 이미 있었는데 쓰지 않고
+  `"Mechanoid Baby"`를 직접 반환하고 있었다. 키를 쓰도록 바꿨다.
+- MechLovers: 이름 키 자체가 없어 `MechLovers_ModName`을 한영에 신설했다(한국어 "메카노이드 러버즈").
+- CozyCompanions: 같은 문제가 있어 `Cozy_ModName`을 한영에 신설하고 `"Cozy Companions"` 하드코딩을 교체했다.
+  HaremBed와 ProductionAdjuster는 종전부터 번역 키를 쓰고 있어 손대지 않았다.
+- 점검 중 CozyCompanions 한국어에만 있던 `Cozy_Escape_Msg`가 코드 어디에서도 쓰이지 않는 죽은 키임을
+  확인하고 제거했다. 한영 키 76/76 대칭이 됐다.
+- Release 빌드 3종 성공, RimWorld 종료 상태에서 배포·해시 일치.
+- 미검증: 한국어 게임의 설정 목록에서 세 모드가 실제로 한국어 이름으로 뜨는지 확인하지 않았다.

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <Cozy_ModName>Cozy Companions</Cozy_ModName>
+
 
   <!-- ===== Mascot display names ===== -->
   <Cozy_Name_Dororong>Dororong</Cozy_Name_Dororong>
