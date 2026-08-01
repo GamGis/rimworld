@@ -74,7 +74,7 @@
   <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>진행 중인 현장 분석 임무가 없습니다.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
 
   <!-- 0장 5편: 남겨진 라이언하트 신호 -->
-  <MaidnoidAdventures_FinalPrimer_Progress>ST-01 지휘 기록 장치를 회수하십시오.</MaidnoidAdventures_FinalPrimer_Progress>
+  <MaidnoidAdventures_FinalPrimer_Progress>ST-01 지휘 기록 장치를 플레이어 저장공간에 확보해야 합니다.</MaidnoidAdventures_FinalPrimer_Progress>
   <MaidnoidAdventures_FinalPrimer_Complete>ST-01 지휘 기록 장치 회수 완료.</MaidnoidAdventures_FinalPrimer_Complete>
   <MaidnoidAdventures_FinalPrimer_DebugIssued>마지막 초심자 임무 발행을 요청했습니다.</MaidnoidAdventures_FinalPrimer_DebugIssued>
   <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>마지막 초심자 임무를 발행할 수 없습니다. 시나리오 모드와 전선 기록 회수 완료 상태를 확인하십시오.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>

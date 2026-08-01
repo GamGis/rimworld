@@ -1,6 +1,4 @@
-using System.Text;
 using HarmonyLib;
-using RimWorld;
 using Verse;
 
 namespace MechanoidMilk
@@ -26,52 +24,13 @@ namespace MechanoidMilk
         [HarmonyPostfix]
         public static void Postfix(Pawn __instance, ref string __result)
         {
-            if (__instance == null || __instance.Dead)
-                return;
-
-            if (!__instance.RaceProps.IsMechanoid)
-                return;
-
-            if (!MilkRegistry.IsMilkable(__instance.def))
-                return;
-
-            // Only show for player faction mechs
-            if (__instance.Faction == null || !__instance.Faction.IsPlayer)
-                return;
-
-            // === 메카노이드 아기 모드 호환: 임신/출산 경험 없으면 정보 숨김 ===
-            if (MechBabyCompat.IsMechBabyLoaded
-                && MechanoidMilkSettings.requireMotherhood
-                && !MechBabyCompat.HasMotherhood(__instance))
+            string status = MilkingStatusUtility.GetStatus(__instance);
+            if (status.NullOrEmpty())
             {
                 return;
             }
 
-            MilkTracker tracker = MilkTracker.Get;
-            if (tracker == null)
-                return;
-
-            MilkEntry entry = MilkRegistry.GetEntry(__instance.def);
-            if (entry == null)
-                return;
-
-            StringBuilder sb = new StringBuilder(__result);
-
-            if (tracker.CanBeMilked(__instance))
-            {
-                sb.AppendLine();
-                sb.Append("MechMilk_ReadyToMilk".Translate());
-            }
-            else
-            {
-                float progress = tracker.GetMilkProgress(__instance);
-                float daysRemaining = (1f - progress) * ((float)entry.EffectiveIntervalTicks / 60000f);
-
-                sb.AppendLine();
-                sb.Append("MechMilk_NextMilking".Translate(daysRemaining.ToString("F1")));
-            }
-
-            __result = sb.ToString();
+            __result = __result.NullOrEmpty() ? status : __result + "\n" + status;
         }
     }
 }

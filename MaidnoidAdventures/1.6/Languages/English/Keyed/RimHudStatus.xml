@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RimHUD_VivianResearch>research dossiers: {0}/{1}</MaidnoidAdventures_RimHUD_VivianResearch>
+  <MaidnoidAdventures_RimHUD_SortieCore>core recovery: {0}/{1}</MaidnoidAdventures_RimHUD_SortieCore>
+  <MaidnoidAdventures_RimHUD_AzurRoute>route clearing: {0}/{1} · dispatch +{2}%</MaidnoidAdventures_RimHUD_AzurRoute>
+  <MaidnoidAdventures_RimHUD_AzurRoute_Active>route clearing: {0}/{1} · mission active · dispatch +{2}%</MaidnoidAdventures_RimHUD_AzurRoute_Active>
+  <MaidnoidAdventures_RimHUD_MagnaScore>available score: {0}</MaidnoidAdventures_RimHUD_MagnaScore>
+</LanguageData>

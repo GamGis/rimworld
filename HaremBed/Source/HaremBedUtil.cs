@@ -45,12 +45,33 @@ namespace HaremBed
         }
     
         // ===== v2: 한 침대 더미 =====
-        // 하렘침대 한 개에 들어갈 수 있는 최대 인원 (예약 캡으로 사용)
-        public const int HaremBedCapacity = 8;
+        // 설정이 아직 생성되지 않은 로딩 초반에는 기존 기본값 8명을 사용한다.
+        public static int ConfiguredCapacity =>
+            HaremBedSettingsMod.Settings?.Capacity ?? HaremBedSettings.DefaultCapacity;
 
         public static int GetAssignmentCapacity(Building_Bed bed)
         {
-            return Comp_HaremBed.IsHaremBed(bed) ? HaremBedCapacity : bed.SleepingSlotsCount;
+            return Comp_HaremBed.IsHaremBed(bed) ? ConfiguredCapacity : bed.SleepingSlotsCount;
+        }
+
+        /// <summary>
+        /// 같은 예약 대상은 모든 예약이 동일한 maxPawns 값을 써야 한다.
+        /// 설정을 플레이 중 바꿨다면 현재 예약이 끝날 때까지만 기존 값을 유지한다.
+        /// </summary>
+        public static int GetReservationCapacity(Building_Bed bed)
+        {
+            if (bed?.Map != null)
+            {
+                var reservations = bed.Map.reservationManager.ReservationsReadOnly;
+                for (int i = 0; i < reservations.Count; i++)
+                {
+                    var reservation = reservations[i];
+                    if (reservation.Target.Thing == bed)
+                        return reservation.MaxPawns;
+                }
+            }
+
+            return ConfiguredCapacity;
         }
 
         public static int NormalizePhysicalSlot(Building_Bed bed, int index)
@@ -83,6 +104,27 @@ namespace HaremBed
         {
             if (bed == null) return IntVec3.Invalid;
             return bed.GetSleepingSlotPos(NormalizePhysicalSlot(bed, pawn.thingIDNumber));
+        }
+
+        /// <summary>
+        /// 다인 점유를 위해 GetCurOccupantAt을 비운 하렘침대에서도 현재 침대를 찾는다.
+        /// 실제 소유자이면서 침대 위에 누운 폰만 인정한다.
+        /// </summary>
+        public static Building_Bed GetCurrentHaremBed(Pawn pawn)
+        {
+            if (pawn == null || !pawn.Spawned || pawn.CurJob == null
+                || !pawn.GetPosture().InBed())
+                return null;
+
+            var things = pawn.Position.GetThingList(pawn.Map);
+            for (int i = 0; i < things.Count; i++)
+            {
+                var bed = things[i] as Building_Bed;
+                if (Comp_HaremBed.IsHaremBed(bed) && bed.IsOwner(pawn))
+                    return bed;
+            }
+
+            return null;
         }
     }
 }

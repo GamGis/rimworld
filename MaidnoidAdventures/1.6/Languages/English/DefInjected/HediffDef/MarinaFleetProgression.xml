@@ -13,4 +13,14 @@
   <MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>connection: ST-05 tactical auxiliary channel</MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>
   <MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>ST-05's orbital main body has opened an auxiliary channel derived from ST-04 Phantomsail's combat data. Stormmarina retains the primary link that covers bandwidth, while Phantomsail receives faster close-quarters firing solutions through this channel.\n\n"I'm quite happy with this channel~"</MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>
   <MaidnoidAdventures_PhantomsailAuxiliaryConnection.stages.0.label>synchronized</MaidnoidAdventures_PhantomsailAuxiliaryConnection.stages.0.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.label>bridge synchronization: captain</MaidnoidAdventures_StormBridgeSynchronization.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.description>ST-05 Stormmarina and her dedicated copilot Seiren divide piloting calculations while serving on the same bridge. As their navigation certifications and fleet-operation records accumulate, Marina's command decisions and maneuver predictions become increasingly precise.</MaidnoidAdventures_StormBridgeSynchronization.description>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.0.label>basic bridge link</MaidnoidAdventures_StormBridgeSynchronization.stages.0.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.1.label>operational record link</MaidnoidAdventures_StormBridgeSynchronization.stages.1.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.2.label>pioneer fleet link</MaidnoidAdventures_StormBridgeSynchronization.stages.2.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.label>bridge synchronization: copilot</MaidnoidAdventures_SeirenBridgeSynchronization.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.description>As ST-05 Stormmarina's dedicated copilot, Seiren receives the captain's route calculations and maneuver predictions in real time. With each fleet mission completed together, she advances from auxiliary duties toward making independent piloting decisions.</MaidnoidAdventures_SeirenBridgeSynchronization.description>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>basic bridge link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>operational record link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>pioneer fleet link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>
 </LanguageData>

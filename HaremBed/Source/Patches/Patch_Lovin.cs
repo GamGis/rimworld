@@ -9,6 +9,32 @@ using Verse.AI;
 namespace HaremBed.Patches
 {
     /// <summary>
+    /// 하렘침대는 같은 물리 슬롯을 여러 폰이 공유하도록 GetCurOccupantAt을 비운다.
+    /// 바닐라 CurrentBed도 그 조회를 사용하므로, 실제 소유자가 침대 위에 누워 있으면
+    /// 현재 침대 결과만 복구한다. 전역 탐색 없이 폰이 서 있는 한 칸만 확인한다.
+    /// </summary>
+    [HarmonyPatch]
+    public static class Patch_CurrentBed_HaremPile
+    {
+        public static MethodBase TargetMethod()
+        {
+            return AccessTools.Method(typeof(RestUtility), nameof(RestUtility.CurrentBed),
+                new[] { typeof(Pawn), typeof(int?).MakeByRefType() });
+        }
+
+        public static void Postfix(Pawn p, ref int? sleepingSlot, ref Building_Bed __result)
+        {
+            if (__result != null) return;
+
+            Building_Bed bed = HaremBedUtil.GetCurrentHaremBed(p);
+            if (bed == null) return;
+
+            sleepingSlot = HaremBedUtil.NormalizePhysicalSlot(bed, p.thingIDNumber);
+            __result = bed;
+        }
+    }
+
+    /// <summary>
     /// 핵심 패치: LovePartnerRelationUtility.GetPartnerInMyBed
     /// 
     /// 바닐라 lovin' 흐름:
@@ -19,7 +45,7 @@ namespace HaremBed.Patches
     /// 3. JobDriver_Lovin → 파트너가 같은 침대로 와서 lovin'
     /// 
     /// 우리가 하는 것:
-    /// GetPartnerInMyBed가 null 반환 시 → 인접 침대 그룹에서 파트너 찾아 반환.
+    /// GetPartnerInMyBed가 null 반환 시 → 같은 하렘침대 그룹에서 파트너 찾아 반환.
     /// → 바닐라 흐름 전체가 자연스럽게 작동.
     /// → 파트너가 initiator 침대로 걸어와서 바닐라 lovin'.
     /// → 다른 모드(VE Highmates, RotR 등) 완전 호환.
@@ -39,11 +65,11 @@ namespace HaremBed.Patches
             var group = HaremBedUtil.GetGroup(bed);
             if (group == null) return;
 
-            // 인접 침대에 누운 연인 중 유효한 첫 번째 반환
+            // 하렘 그룹에 누운 연인 중 유효한 첫 번째 반환.
+            // 현재 구조에서는 침대 하나가 그룹 하나이므로 같은 침대도 반드시 검사한다.
             for (int i = 0; i < group.beds.Count; i++)
             {
                 var otherBed = group.beds[i];
-                if (otherBed == bed) continue; // 내 침대는 스킵 (바닐라가 이미 체크함)
 
                 foreach (var occupant in otherBed.CurOccupants)
                 {

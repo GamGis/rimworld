@@ -82,7 +82,7 @@ namespace MaidnoidAdventures
         }
     }
 
-    public class Comp_VivianResearchProgress : ThingComp
+    public class Comp_VivianResearchProgress : ThingComp, IMaidnoidPersonalMissionStatus
     {
         public const int MaxSubmittedDossiers = 50;
 
@@ -139,9 +139,21 @@ namespace MaidnoidAdventures
 
         public override string CompInspectStringExtra()
         {
+            return GetPersonalMissionStatus();
+        }
+
+        public string GetPersonalMissionStatus()
+        {
             return submittedDossiers > 0
                 ? "MaidnoidAdventures_VivianResearch_Inspect".Translate(submittedDossiers, MaxSubmittedDossiers)
                 : null;
+        }
+
+        public string GetCompactPersonalMissionStatus()
+        {
+            return "MaidnoidAdventures_RimHUD_VivianResearch".Translate(
+                submittedDossiers,
+                MaxSubmittedDossiers);
         }
 
         private void EnsureCollaborationHediff()

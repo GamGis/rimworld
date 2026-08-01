@@ -83,7 +83,7 @@
   <ThingDef ParentName="MechMilkBase">
     <defName>MechMilk_SteelVivian</defName>
     <label>스틸비비안의 분석 우유</label>
-    <description>"흐응~ 그런 취향이었구나?"\n스틸비비안에게서 추출한 은빛으로 빛나는 우유입니다. 자율형 과학연구선 'ST-00 스틸 비비안 호'의 방대한 연산 능력에서 파생된 미세 연산 나노 입자가 함유되어 있습니다. 마신 자는 일시적으로 항성 규모의 신경망에 접속한 듯한 인지 능력과 연구 효율의 급상승을 경험합니다.</description>
+    <description>"흐응... 그런 취향이었나요?"\n스틸비비안에게서 추출한 은빛으로 빛나는 우유입니다. 자율형 과학연구선 'ST-00 스틸 비비안 호'의 방대한 연산 능력에서 파생된 미세 연산 나노 입자가 함유되어 있습니다. 마신 자는 일시적으로 항성 규모의 신경망에 접속한 듯한 인지 능력과 연구 효율의 급상승을 경험합니다.</description>
     <graphicData>
       <texPath>Things/Item/VivianMilk</texPath>
       <graphicClass>Graphic_Single</graphicClass>

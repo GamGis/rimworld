@@ -246,7 +246,9 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_ChapterP_NegotiationStormReply"
                         .Translate(),
-                    MaidnoidDialogueTone.Direct)
+                    MaidnoidDialogueTone.Direct,
+                    replyPortraitPath:
+                        "Things/Pawn/Mechanoid/Marina/Marina_south")
             };
             if (canRecruitBoth)
             {
@@ -256,7 +258,11 @@ namespace MaidnoidAdventures
                             .Translate(),
                         "MaidnoidAdventures_ChapterP_NegotiationBothReply"
                             .Translate(negotiator.LabelShortCap),
-                        MaidnoidDialogueTone.Warm));
+                        MaidnoidDialogueTone.Warm,
+                        replyPortraitPath:
+                            "Things/Pawn/Mechanoid/Marina/Marina_south",
+                        replySecondaryPortraitPath:
+                            "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south"));
             }
 
             choices.Add(
@@ -265,7 +271,9 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_ChapterP_NegotiationPhantomReply"
                         .Translate(),
-                    MaidnoidDialogueTone.Playful));
+                    MaidnoidDialogueTone.Playful,
+                    replyPortraitPath:
+                        "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south"));
 
             dialogueQueued = true;
             Find.WindowStack.Add(
@@ -289,7 +297,9 @@ namespace MaidnoidAdventures
                         BeginInitialGrant(homeMap, requested);
                     },
                     replyPortraitPath:
-                        "Things/Pawn/Mechanoid/Marina/Marina_south"));
+                        "Things/Pawn/Mechanoid/Marina/Marina_south",
+                    secondaryPortraitPath:
+                        "UI/MaidnoidAdventures/Portraits/Phantomsail_Silhouette"));
         }
 
         private void BeginInitialGrant(

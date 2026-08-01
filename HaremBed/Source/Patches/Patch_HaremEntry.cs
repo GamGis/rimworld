@@ -12,7 +12,7 @@ namespace HaremBed.Patches
         public static void Postfix(Building_Bed __instance, ref bool __result)
         {
             if (Comp_HaremBed.IsHaremBed(__instance))
-                __result = HaremBedUtil.CountPileOccupants(__instance) < HaremBedUtil.HaremBedCapacity;
+                __result = HaremBedUtil.CountPileOccupants(__instance) < HaremBedUtil.ConfiguredCapacity;
         }
     }
 
@@ -22,7 +22,7 @@ namespace HaremBed.Patches
         public static void Postfix(Building_Bed __instance, ref bool __result)
         {
             if (Comp_HaremBed.IsHaremBed(__instance))
-                __result = __instance.OwnersForReading.Count < HaremBedUtil.HaremBedCapacity;
+                __result = __instance.OwnersForReading.Count < HaremBedUtil.ConfiguredCapacity;
         }
     }
 
@@ -44,7 +44,8 @@ namespace HaremBed.Patches
                     allowMedBedEvenIfSetToNoCare, guestStatus)) return;
             if (!traveler.CanReach(bed, PathEndMode.OnCell, Danger.Some, false, false, TraverseMode.ByPawn)) return;
             if (!sleeper.HasReserved(bed, null)
-                && !traveler.CanReserve(bed, HaremBedUtil.HaremBedCapacity, 0, null, ignoreOtherReservations)) return;
+                && !traveler.CanReserve(bed, HaremBedUtil.GetReservationCapacity(bed),
+                    0, null, ignoreOtherReservations)) return;
             if (bed.IsForbidden(traveler)) return;
 
             bool isPrisoner = guestStatus.HasValue && guestStatus.Value == GuestStatus.Prisoner;

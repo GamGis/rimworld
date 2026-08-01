@@ -14,7 +14,7 @@ namespace HaremBed
         {
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(Assembly.GetExecutingAssembly());
-            Log.Message("[HaremBed] v4 Loaded — assigned-owner pile system.");
+            Log.Message("[HaremBed] v5 Loaded — lovin recovery and configurable capacity.");
         }
     }
 

@@ -22,7 +22,7 @@ namespace HaremBed.Patches
         {
             Building_Bed bed = HaremAssignmentUtility.BedFor(__instance);
             if (Comp_HaremBed.IsHaremBed(bed))
-                __result = HaremBedUtil.HaremBedCapacity;
+                __result = HaremBedUtil.ConfiguredCapacity;
         }
     }
 
@@ -33,7 +33,7 @@ namespace HaremBed.Patches
         {
             Building_Bed bed = HaremAssignmentUtility.BedFor(__instance);
             if (Comp_HaremBed.IsHaremBed(bed))
-                __result = HaremBedUtil.HaremBedCapacity;
+                __result = HaremBedUtil.ConfiguredCapacity;
         }
     }
 
@@ -44,7 +44,7 @@ namespace HaremBed.Patches
         {
             Building_Bed bed = HaremAssignmentUtility.BedFor(__instance);
             if (Comp_HaremBed.IsHaremBed(bed))
-                __result = __instance.AssignedPawnsForReading.Count < HaremBedUtil.HaremBedCapacity;
+                __result = __instance.AssignedPawnsForReading.Count < HaremBedUtil.ConfiguredCapacity;
         }
     }
 

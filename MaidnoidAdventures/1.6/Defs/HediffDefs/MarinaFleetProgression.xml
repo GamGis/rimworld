@@ -87,4 +87,58 @@
       </li>
     </stages>
   </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_StormBridgeSynchronization</defName>
+    <label>함교 동기화: 함장</label>
+    <description>ST-05 스톰마리나와 전속 부조종사 세이렌이 같은 함교에서 조종 계산을 분담합니다. 두 기체가 함께 축적한 항로 인증과 함대 운용 기록이 동기화될수록 마리나의 지휘 판단과 기동 예측이 정교해집니다.</description>
+    <defaultLabelColor>(0.45, 0.75, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>기본 함교 연동</label>
+        <statOffsets><PilotingAbility>0.25</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>실전 기록 연동</label>
+        <statOffsets><PilotingAbility>0.50</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>개척 함대 연동</label>
+        <statOffsets><PilotingAbility>0.80</PilotingAbility></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_SeirenBridgeSynchronization</defName>
+    <label>함교 동기화: 부조종사</label>
+    <description>세이렌이 ST-05 스톰마리나의 전속 부조종사로서 함장의 항로 계산과 기동 예측을 실시간으로 나누어 받습니다. 함께 완수한 함대 임무가 늘어날수록 보조 업무를 넘어 독자적인 조종 판단까지 담당할 수 있습니다.</description>
+    <defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>기본 함교 연동</label>
+        <statOffsets><PilotingAbility>0.35</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>실전 기록 연동</label>
+        <statOffsets><PilotingAbility>0.65</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>개척 함대 연동</label>
+        <statOffsets><PilotingAbility>1.00</PilotingAbility></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

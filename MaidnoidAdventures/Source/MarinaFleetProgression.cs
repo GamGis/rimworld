@@ -99,6 +99,7 @@ namespace MaidnoidAdventures
     {
         public const string StormDefName = "Mech_Marina";
         public const string PhantomsailDefName = "Mech_Phantomsail";
+        public const string SeirenDefName = "Mech_Seiren";
         public const string StormTuneJobDefName = "Stormmarina_ReduceGravCooldownAtEngine";
         public const string TransportPodAbilityDefName = "CallMarinaPod";
 
@@ -110,6 +111,10 @@ namespace MaidnoidAdventures
         private const string ComposureHediffDefName = "MaidnoidAdventures_PhantomsailSisterComposure";
         private const string PhantomsailAuxiliaryConnectionHediffDefName =
             "MaidnoidAdventures_PhantomsailAuxiliaryConnection";
+        private const string StormBridgeSynchronizationHediffDefName =
+            "MaidnoidAdventures_StormBridgeSynchronization";
+        private const string SeirenBridgeSynchronizationHediffDefName =
+            "MaidnoidAdventures_SeirenBridgeSynchronization";
         private const string PrimaryConnectionHediffDefName = "ST05connect";
 
         private static MarinaFleetProgressionDef progressionDef;
@@ -119,6 +124,8 @@ namespace MaidnoidAdventures
         private static HediffDef sisterCareHediff;
         private static HediffDef composureHediff;
         private static HediffDef phantomsailAuxiliaryConnectionHediff;
+        private static HediffDef stormBridgeSynchronizationHediff;
+        private static HediffDef seirenBridgeSynchronizationHediff;
         private static HediffDef primaryConnectionHediff;
         private static ThingDef phantomsailDef;
         private static ThingDef stormDef;
@@ -145,6 +152,16 @@ namespace MaidnoidAdventures
             phantomsailAuxiliaryConnectionHediff
             ?? (phantomsailAuxiliaryConnectionHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
                 PhantomsailAuxiliaryConnectionHediffDefName));
+
+        public static HediffDef StormBridgeSynchronizationHediff =>
+            stormBridgeSynchronizationHediff
+            ?? (stormBridgeSynchronizationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
+                StormBridgeSynchronizationHediffDefName));
+
+        public static HediffDef SeirenBridgeSynchronizationHediff =>
+            seirenBridgeSynchronizationHediff
+            ?? (seirenBridgeSynchronizationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
+                SeirenBridgeSynchronizationHediffDefName));
 
         private static HediffDef PrimaryConnectionHediff => primaryConnectionHediff
             ?? (primaryConnectionHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
@@ -426,29 +443,78 @@ namespace MaidnoidAdventures
 
         public static void ReconcileFleetConnections()
         {
-            Pawn storm = FindRepresentative(StormDefName);
-            Pawn phantomsail = FindRepresentative(PhantomsailDefName);
-            bool linked = storm != null && phantomsail != null;
-            Pawn primaryRecipient = storm ?? phantomsail;
-
+            Pawn storm = null;
+            Pawn phantomsail = null;
+            Pawn seiren = null;
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
                 if (IsPlayerFleetPawn(pawn, StormDefName)
-                    || IsPlayerFleetPawn(pawn, PhantomsailDefName))
+                    && (storm == null || pawn.thingIDNumber < storm.thingIDNumber))
+                {
+                    storm = pawn;
+                }
+                else if (IsPlayerFleetPawn(pawn, PhantomsailDefName)
+                    && (phantomsail == null || pawn.thingIDNumber < phantomsail.thingIDNumber))
+                {
+                    phantomsail = pawn;
+                }
+                else if (IsPlayerFleetPawn(pawn, SeirenDefName)
+                    && (seiren == null || pawn.thingIDNumber < seiren.thingIDNumber))
+                {
+                    seiren = pawn;
+                }
+            }
+
+            bool sistersLinked = storm != null && phantomsail != null;
+            Pawn primaryRecipient = storm ?? phantomsail;
+            bool bridgeLinked = storm != null
+                && seiren != null
+                && storm.Spawned
+                && seiren.Spawned
+                && storm.Map == seiren.Map
+                && !storm.Downed
+                && !seiren.Downed;
+
+            int protocolTier = MaidCorpsProtocolUtility.Progress?.StormProtocolTier ?? 0;
+            float synchronizationStage = 1f + Mathf.Clamp(protocolTier, 0, 2);
+
+            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+            {
+                if (IsPlayerFleetPawn(pawn, StormDefName))
                 {
                     EnsureHediff(
                         pawn,
                         PrimaryConnectionHediff,
                         pawn == primaryRecipient,
                         0.9f);
+                    EnsureHediff(
+                        pawn,
+                        StormBridgeSynchronizationHediff,
+                        bridgeLinked && pawn == storm,
+                        synchronizationStage);
+                }
+                else if (IsPlayerFleetPawn(pawn, PhantomsailDefName))
+                {
+                    EnsureHediff(
+                        pawn,
+                        PrimaryConnectionHediff,
+                        pawn == primaryRecipient,
+                        0.9f);
+                    EnsureHediff(
+                        pawn,
+                        PhantomsailAuxiliaryConnectionHediff,
+                        sistersLinked && pawn == phantomsail,
+                        1f);
+                }
+                else if (IsPlayerFleetPawn(pawn, SeirenDefName))
+                {
+                    EnsureHediff(
+                        pawn,
+                        SeirenBridgeSynchronizationHediff,
+                        bridgeLinked && pawn == seiren,
+                        synchronizationStage);
                 }
             }
-
-            ReconcileRepresentativeHediff(
-                PhantomsailDefName,
-                PhantomsailAuxiliaryConnectionHediff,
-                linked,
-                1f);
         }
     }
 
@@ -494,7 +560,7 @@ namespace MaidnoidAdventures
         }
     }
 
-    public class Comp_MarinaFleetProgress : ThingComp
+    public class Comp_MarinaFleetProgress : ThingComp, IMaidnoidPersonalMissionStatus
     {
         private Pawn Pawn => parent as Pawn;
 
@@ -546,6 +612,11 @@ namespace MaidnoidAdventures
 
         public override string CompInspectStringExtra()
         {
+            return GetPersonalMissionStatus();
+        }
+
+        public string GetPersonalMissionStatus()
+        {
             Pawn pawn = Pawn;
             MarinaFleetProgressWorldComponent progress = MarinaFleetProgressUtility.Progress;
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
@@ -581,6 +652,44 @@ namespace MaidnoidAdventures
                 return "MaidnoidAdventures_PhantomsailProgress_Inspect".Translate(
                     progress.PhantomsailHostileHumanlikeKills,
                     config.requiredHostileHumanlikeKills);
+            }
+
+            return null;
+        }
+
+        public string GetCompactPersonalMissionStatus()
+        {
+            Pawn pawn = Pawn;
+            MarinaFleetProgressWorldComponent progress = MarinaFleetProgressUtility.Progress;
+            MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
+            if (pawn == null || progress == null || config == null)
+            {
+                return null;
+            }
+
+            if (pawn.def.defName == MarinaFleetProgressUtility.StormDefName)
+            {
+                if (progress.StormRewardUnlocked)
+                {
+                    return "MaidnoidAdventures_StormProgress_RimHUD_Complete".Translate();
+                }
+
+                string questStatus = progress.GravshipQuestCompleted
+                    ? "MaidnoidAdventures_FleetProgress_Complete".Translate()
+                    : "MaidnoidAdventures_FleetProgress_Incomplete".Translate();
+                return "MaidnoidAdventures_StormProgress_RimHUD".Translate(
+                    progress.GravshipLaunches,
+                    config.requiredGravshipLaunches,
+                    questStatus);
+            }
+
+            if (pawn.def.defName == MarinaFleetProgressUtility.PhantomsailDefName)
+            {
+                return progress.PhantomsailRewardUnlocked
+                    ? "MaidnoidAdventures_PhantomsailProgress_RimHUD_Complete".Translate()
+                    : "MaidnoidAdventures_PhantomsailProgress_RimHUD".Translate(
+                        progress.PhantomsailHostileHumanlikeKills,
+                        config.requiredHostileHumanlikeKills);
             }
 
             return null;

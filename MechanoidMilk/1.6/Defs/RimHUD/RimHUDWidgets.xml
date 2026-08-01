@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RimHUD.CustomWidgetDef MayRequire="Jaxe.RimHUD">
+    <defName>MechanoidMilk_RimHUD_MilkingStatus</defName>
+    <label>착유 상태</label>
+    <defClass>MechanoidMilk.RimHudMilkingStatusWidget</defClass>
+    <apiVersion>1</apiVersion>
+  </RimHUD.CustomWidgetDef>
+</Defs>

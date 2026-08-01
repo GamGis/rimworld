@@ -317,7 +317,7 @@ namespace MaidnoidAdventures
         }
     }
 
-    public class Comp_AzurMissionCommand : ThingComp
+    public class Comp_AzurMissionCommand : ThingComp, IMaidnoidPersonalMissionStatus
     {
         private static Texture2D _icon;
 
@@ -340,6 +340,28 @@ namespace MaidnoidAdventures
             base.PostSpawnSetup(respawningAfterLoad);
             // 아주르 병참 프로토콜 정보용 헤디프를 즉시 반영(다음 주기 폴링을 기다리지 않도록).
             MaidCorpsProtocolUtility.ReconcilePawn(parent as Pawn);
+        }
+
+        public string GetPersonalMissionStatus()
+        {
+            return GetCompactPersonalMissionStatus();
+        }
+
+        public string GetCompactPersonalMissionStatus()
+        {
+            MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
+            if (progress == null)
+            {
+                return null;
+            }
+
+            string key = progress.HasActiveAzurMission
+                ? "MaidnoidAdventures_RimHUD_AzurRoute_Active"
+                : "MaidnoidAdventures_RimHUD_AzurRoute";
+            return key.Translate(
+                progress.AzurProtocolTier,
+                MaidCorpsProtocolWorldComponent.MaxAzurProtocolTier,
+                progress.AzurProtocolTier * 5);
         }
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()

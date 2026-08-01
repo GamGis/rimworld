@@ -47,7 +47,7 @@ namespace HaremBed
             yield return new Command_Toggle
             {
                 defaultLabel = "HaremBed_ToggleLabel".Translate(),
-                defaultDesc = "HaremBed_ToggleDesc".Translate(),
+                defaultDesc = "HaremBed_ToggleDesc".Translate(HaremBedUtil.ConfiguredCapacity),
                 icon = ContentFinder<Texture2D>.Get("UI/Commands/HaremBed", true),
                 isActive = () => isHaremBed,
                 toggleAction = delegate
@@ -66,8 +66,8 @@ namespace HaremBed
                 return AcceptanceReport.WasAccepted;
             if (bed.IsOwner(pawn))
                 return AcceptanceReport.WasAccepted;
-            if (bed.OwnersForReading.Count >= HaremBedUtil.HaremBedCapacity)
-                return "HaremBed_AssignmentFull".Translate(HaremBedUtil.HaremBedCapacity);
+            if (bed.OwnersForReading.Count >= HaremBedUtil.ConfiguredCapacity)
+                return "HaremBed_AssignmentFull".Translate(HaremBedUtil.ConfiguredCapacity);
 
             Pawn anchor = PrimaryOwner;
             if (anchor == null)

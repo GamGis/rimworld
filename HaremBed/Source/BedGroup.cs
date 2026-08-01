@@ -87,7 +87,7 @@ namespace HaremBed
         {
             if (bed.IsOwner(forPawn) && forPawn.GetPosture().InBed()
                 && bed.OccupiedRect().Contains(forPawn.Position)) return true;
-            return HaremBedUtil.CountPileOccupants(bed) < HaremBedUtil.HaremBedCapacity;
+            return HaremBedUtil.CountPileOccupants(bed) < HaremBedUtil.ConfiguredCapacity;
         }
     }
 }

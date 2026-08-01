@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <HaremBed_ToggleLabel>하렘침대</HaremBed_ToggleLabel>
-  <HaremBed_ToggleDesc>이 침대를 최대 8명이 실제 소유자로 배정되는 하렘침대로 지정합니다. 첫 소유자의 연인만 추가로 배정할 수 있으며, 물리적인 자리가 모자라면 침대 위에 포개져 잡니다.</HaremBed_ToggleDesc>
+  <HaremBed_ToggleDesc>이 침대를 최대 {0}명이 실제 소유자로 배정되는 하렘침대로 지정합니다. 첫 소유자의 연인만 추가로 배정할 수 있으며, 물리적인 자리가 모자라면 침대 위에 포개져 잡니다.</HaremBed_ToggleDesc>
   <HaremBed_AssignmentFull>하렘침대의 배정 인원 한도({0}명)에 도달했습니다.</HaremBed_AssignmentFull>
   <HaremBed_AssignmentNotLover>{PRIMARY_labelShort}의 연인이 아닙니다.</HaremBed_AssignmentNotLover>
   <HaremBed_PrimaryRemoved>첫 소유자가 배정에서 빠져 나머지 하렘침대 배정도 해제되었습니다.</HaremBed_PrimaryRemoved>
+  <HaremBed_SettingsCategory>하렘 침대</HaremBed_SettingsCategory>
+  <HaremBed_CapacityLabel>침대당 점유 인원: {0}명</HaremBed_CapacityLabel>
+  <HaremBed_CapacityDesc>하렘침대 하나에 배정하고 동시에 눕힐 수 있는 최대 인원입니다. 이미 사용 중인 침대는 예약 충돌을 막기 위해 모두 일어난 뒤 새 값이 완전히 적용됩니다.</HaremBed_CapacityDesc>
 </LanguageData>

@@ -71,7 +71,7 @@ namespace MaidnoidAdventures
         }
     }
 
-    public class Comp_SortieCoreProgress : ThingComp
+    public class Comp_SortieCoreProgress : ThingComp, IMaidnoidPersonalMissionStatus
     {
         public const int MaxRecoveredCores = 10;
 
@@ -116,9 +116,21 @@ namespace MaidnoidAdventures
 
         public override string CompInspectStringExtra()
         {
+            return GetPersonalMissionStatus();
+        }
+
+        public string GetPersonalMissionStatus()
+        {
             return recoveredCores > 0
                 ? "MaidnoidAdventures_SortieCore_Inspect".Translate(recoveredCores, MaxRecoveredCores)
                 : null;
+        }
+
+        public string GetCompactPersonalMissionStatus()
+        {
+            return "MaidnoidAdventures_RimHUD_SortieCore".Translate(
+                recoveredCores,
+                MaxRecoveredCores);
         }
 
         private void EnsureResonanceHediff()

@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <HaremBed_ToggleLabel>Harem bed</HaremBed_ToggleLabel>
-  <HaremBed_ToggleDesc>Designate this as a harem bed with up to eight actual owners. Only lovers of the first owner may be assigned; occupants pile together when physical sleeping slots run out.</HaremBed_ToggleDesc>
+  <HaremBed_ToggleDesc>Designate this as a harem bed with up to {0} actual owners. Only lovers of the first owner may be assigned; occupants pile together when physical sleeping slots run out.</HaremBed_ToggleDesc>
   <HaremBed_AssignmentFull>This harem bed has reached its assignment limit ({0} pawns).</HaremBed_AssignmentFull>
   <HaremBed_AssignmentNotLover>Not a lover of {PRIMARY_labelShort}.</HaremBed_AssignmentNotLover>
   <HaremBed_PrimaryRemoved>The first owner was unassigned, so the remaining harem bed assignments were cleared.</HaremBed_PrimaryRemoved>
+  <HaremBed_SettingsCategory>Harem Bed</HaremBed_SettingsCategory>
+  <HaremBed_CapacityLabel>Occupants per bed: {0}</HaremBed_CapacityLabel>
+  <HaremBed_CapacityDesc>The maximum number of pawns that can be assigned to and sleep in one harem bed. To avoid reservation conflicts, a bed already in use fully adopts a changed value after its current sleepers get up.</HaremBed_CapacityDesc>
 </LanguageData>

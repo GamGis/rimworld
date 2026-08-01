@@ -151,6 +151,7 @@ namespace MaidnoidAdventures
         public readonly bool Enabled;
         public readonly string DisabledReason;
         public readonly string ReplyPortraitPath;
+        public readonly string ReplySecondaryPortraitPath;
 
         public MaidnoidDialogueChoice(
             string label,
@@ -158,7 +159,8 @@ namespace MaidnoidAdventures
             MaidnoidDialogueTone tone,
             bool enabled = true,
             string disabledReason = null,
-            string replyPortraitPath = null)
+            string replyPortraitPath = null,
+            string replySecondaryPortraitPath = null)
         {
             Label = label ?? string.Empty;
             Reply = reply ?? string.Empty;
@@ -166,6 +168,7 @@ namespace MaidnoidAdventures
             Enabled = enabled;
             DisabledReason = disabledReason ?? string.Empty;
             ReplyPortraitPath = replyPortraitPath;
+            ReplySecondaryPortraitPath = replySecondaryPortraitPath;
         }
     }
 
@@ -180,7 +183,9 @@ namespace MaidnoidAdventures
         private readonly string title;
         private readonly string intro;
         private readonly string portraitPath;
+        private readonly string secondaryPortraitPath;
         private readonly string replyPortraitPath;
+        private readonly string replySecondaryPortraitPath;
         private readonly IReadOnlyList<MaidnoidDialogueChoice> choices;
         private readonly Action<int> onAccepted;
         private readonly string continueLabel;
@@ -188,7 +193,9 @@ namespace MaidnoidAdventures
         private int selectedResponse = -1;
         private Vector2 scrollPosition;
         private Texture2D portrait;
+        private Texture2D secondaryPortrait;
         private string loadedPortraitPath;
+        private string loadedSecondaryPortraitPath;
 
         public override Vector2 InitialSize => new Vector2(900f, 680f);
 
@@ -201,14 +208,18 @@ namespace MaidnoidAdventures
             IReadOnlyList<MaidnoidDialogueChoice> choices,
             Action<int> onAccepted,
             string continueLabel = null,
-            string replyPortraitPath = null)
+            string replyPortraitPath = null,
+            string secondaryPortraitPath = null,
+            string replySecondaryPortraitPath = null)
         {
             this.sceneId = sceneId;
             this.speakerDefName = speakerDefName;
             this.title = title ?? string.Empty;
             this.intro = intro ?? string.Empty;
             this.portraitPath = portraitPath;
+            this.secondaryPortraitPath = secondaryPortraitPath;
             this.replyPortraitPath = replyPortraitPath;
+            this.replySecondaryPortraitPath = replySecondaryPortraitPath;
             this.choices = choices
                 ?? Array.Empty<MaidnoidDialogueChoice>();
             this.onAccepted = onAccepted;
@@ -240,6 +251,12 @@ namespace MaidnoidAdventures
             string choicePortraitPath = selectedResponse >= 0
                 ? choices[selectedResponse].ReplyPortraitPath
                 : null;
+            string choiceSecondaryPortraitPath = selectedResponse >= 0
+                ? choices[selectedResponse].ReplySecondaryPortraitPath
+                : null;
+            bool choiceOverridesPortrait = selectedResponse >= 0
+                && (!choicePortraitPath.NullOrEmpty()
+                    || !choiceSecondaryPortraitPath.NullOrEmpty());
             string activePortraitPath = selectedResponse < 0
                 ? portraitPath
                 : !choicePortraitPath.NullOrEmpty()
@@ -247,6 +264,15 @@ namespace MaidnoidAdventures
                     : !replyPortraitPath.NullOrEmpty()
                         ? replyPortraitPath
                         : portraitPath;
+            string activeSecondaryPortraitPath = selectedResponse < 0
+                ? secondaryPortraitPath
+                : choiceOverridesPortrait
+                    ? choiceSecondaryPortraitPath
+                    : !replySecondaryPortraitPath.NullOrEmpty()
+                        ? replySecondaryPortraitPath
+                        : !replyPortraitPath.NullOrEmpty()
+                            ? null
+                            : secondaryPortraitPath;
             if (loadedPortraitPath != activePortraitPath)
             {
                 loadedPortraitPath = activePortraitPath;
@@ -257,11 +283,55 @@ namespace MaidnoidAdventures
                         false);
             }
 
-            if (portrait != null)
+            if (loadedSecondaryPortraitPath
+                != activeSecondaryPortraitPath)
+            {
+                loadedSecondaryPortraitPath =
+                    activeSecondaryPortraitPath;
+                secondaryPortrait = activeSecondaryPortraitPath.NullOrEmpty()
+                    ? null
+                    : ContentFinder<Texture2D>.Get(
+                        activeSecondaryPortraitPath,
+                        false);
+            }
+
+            Rect portraitArea = portraitRect.ContractedBy(18f);
+            if (portrait != null && secondaryPortrait != null)
+            {
+                const float portraitGap = 4f;
+                float width = (portraitArea.width - portraitGap) * 0.5f;
+                GUI.DrawTexture(
+                    new Rect(
+                        portraitArea.x,
+                        portraitArea.y,
+                        width,
+                        portraitArea.height),
+                    portrait,
+                    ScaleMode.ScaleToFit,
+                    true);
+                GUI.DrawTexture(
+                    new Rect(
+                        portraitArea.x + width + portraitGap,
+                        portraitArea.y,
+                        width,
+                        portraitArea.height),
+                    secondaryPortrait,
+                    ScaleMode.ScaleToFit,
+                    true);
+            }
+            else if (portrait != null)
             {
                 GUI.DrawTexture(
-                    portraitRect.ContractedBy(18f),
+                    portraitArea,
                     portrait,
+                    ScaleMode.ScaleToFit,
+                    true);
+            }
+            else if (secondaryPortrait != null)
+            {
+                GUI.DrawTexture(
+                    portraitArea,
+                    secondaryPortrait,
                     ScaleMode.ScaleToFit,
                     true);
             }

@@ -16,7 +16,8 @@ namespace HaremBed
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            return pawn.Reserve(Bed, job, HaremBedUtil.HaremBedCapacity, 0, null, errorOnFailed);
+            return pawn.Reserve(Bed, job, HaremBedUtil.GetReservationCapacity(Bed),
+                0, null, errorOnFailed);
         }
 
         protected override IEnumerable<Toil> MakeNewToils()

@@ -74,7 +74,7 @@
   <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>No field analysis mission is currently active.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
 
   <!-- Chapter 0-5: The signal that connects to Chapter 1 -->
-  <MaidnoidAdventures_FinalPrimer_Progress>Recover the ST-01 command archive.</MaidnoidAdventures_FinalPrimer_Progress>
+  <MaidnoidAdventures_FinalPrimer_Progress>Secure the ST-01 command archive in player-managed storage.</MaidnoidAdventures_FinalPrimer_Progress>
   <MaidnoidAdventures_FinalPrimer_Complete>ST-01 command archive recovered.</MaidnoidAdventures_FinalPrimer_Complete>
   <MaidnoidAdventures_FinalPrimer_DebugIssued>Final introductory mission scheduling requested.</MaidnoidAdventures_FinalPrimer_DebugIssued>
   <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>The final introductory mission could not be issued. Check Scenario mode and frontline reconstruction completion.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
