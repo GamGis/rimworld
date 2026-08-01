@@ -2143,3 +2143,8 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   확인하고 제거했다. 한영 키 76/76 대칭이 됐다.
 - Release 빌드 3종 성공, RimWorld 종료 상태에서 배포·해시 일치.
 - 미검증: 한국어 게임의 설정 목록에서 세 모드가 실제로 한국어 이름으로 뜨는지 확인하지 않았다.
+
+[2026-08-02] Claude — 설정 목록 한국어 이름 확정
+- 사용자 지정에 따라 한국어 이름을 정했다. MechLovers "메카노이드 연인", CozyCompanions "포근한 친구들".
+  HaremBed는 종전부터 `HaremBed_SettingsCategory`가 "하렘 침대"였으므로 변경하지 않았다.
+- 영어 이름은 종전 그대로 두었다. 배포본에서 세 값 모두 반영을 확인했다.
