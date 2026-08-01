@@ -16,6 +16,8 @@ namespace MaidnoidAdventures
         public string intro;
         public string portraitPath;
         public string replyPortraitPath;
+        public MaidnoidPortraitPresentation portraitPresentation;
+        public MaidnoidPortraitPresentation replyPortraitPresentation;
         public string continueLabel;
         public List<string> choiceLabels = new List<string>();
         public List<string> choiceReplies = new List<string>();
@@ -55,6 +57,8 @@ namespace MaidnoidAdventures
                     return;
                 }
 
+                MaidnoidCodexUtility.Discover(speakerDefName);
+
                 var choices = new List<MaidnoidDialogueChoice>();
                 int count = Math.Min(choiceLabels.Count, choiceReplies.Count);
                 for (int index = 0; index < count; index++)
@@ -90,7 +94,10 @@ namespace MaidnoidAdventures
                         choices,
                         _ => Resolve(),
                         continueLabel,
-                        replyPortraitPath));
+                        replyPortraitPath,
+                        portraitPresentation: portraitPresentation,
+                        replyPortraitPresentation:
+                            replyPortraitPresentation));
             });
         }
 
@@ -117,6 +124,14 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref replyPortraitPath,
                 "replyPortraitPath");
+            Scribe_Values.Look(
+                ref portraitPresentation,
+                "portraitPresentation",
+                MaidnoidPortraitPresentation.Normal);
+            Scribe_Values.Look(
+                ref replyPortraitPresentation,
+                "replyPortraitPresentation",
+                MaidnoidPortraitPresentation.Normal);
             Scribe_Values.Look(ref continueLabel, "continueLabel");
             Scribe_Collections.Look(
                 ref choiceLabels,
@@ -151,6 +166,8 @@ namespace MaidnoidAdventures
         public string introKey;
         public string portraitPath;
         public string replyPortraitPath;
+        public MaidnoidPortraitPresentation portraitPresentation;
+        public MaidnoidPortraitPresentation replyPortraitPresentation;
         public string continueKey;
         public bool introWithMorganScore;
         public List<string> choiceLabelKeys;
@@ -195,6 +212,8 @@ namespace MaidnoidAdventures
                 intro = translatedIntro,
                 portraitPath = portraitPath,
                 replyPortraitPath = replyPortraitPath,
+                portraitPresentation = portraitPresentation,
+                replyPortraitPresentation = replyPortraitPresentation,
                 continueLabel = continueKey.NullOrEmpty()
                     ? "MaidnoidAdventures_Dialogue_Continue".Translate()
                     : continueKey.Translate(),

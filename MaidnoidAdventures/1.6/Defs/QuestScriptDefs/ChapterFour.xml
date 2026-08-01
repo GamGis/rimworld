@@ -15,7 +15,8 @@
         <speakerDefName>Mech_Grace</speakerDefName>
         <titleKey>MaidnoidAdventures_Chapter4_GraceSignal_Title</titleKey>
         <introKey>MaidnoidAdventures_Chapter4_GraceSignal_Intro</introKey>
-        <portraitPath>UI/MaidnoidAdventures/Portraits/Grace_Silhouette</portraitPath>
+        <portraitPath>Things/Pawn/Mechanoid/Grace/Grace_south</portraitPath>
+        <portraitPresentation>Silhouette</portraitPresentation>
         <replyPortraitPath>Things/Pawn/Mechanoid/Grace/Grace_south</replyPortraitPath>
         <choiceLabelKeys>
           <li>MaidnoidAdventures_Chapter4_GraceSignal_Choice1</li>
@@ -122,7 +123,7 @@
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidCharacterDialogue">
         <outSignalComplete>CinderLocated</outSignalComplete><sceneId>chapter4.cinder.signal</sceneId><speakerDefName>Mech_CChariot</speakerDefName>
         <titleKey>MaidnoidAdventures_Chapter4_CinderSignal_Title</titleKey><introKey>MaidnoidAdventures_Chapter4_CinderSignal_Intro</introKey>
-        <portraitPath>UI/MaidnoidAdventures/Portraits/Chariot_Silhouette</portraitPath><replyPortraitPath>Things/Pawn/Mechanoid/Chariot/Chariot_south</replyPortraitPath>
+        <portraitPath>Things/Pawn/Mechanoid/Chariot/Chariot_south</portraitPath><portraitPresentation>Silhouette</portraitPresentation><replyPortraitPath>Things/Pawn/Mechanoid/Chariot/Chariot_south</replyPortraitPath>
         <choiceLabelKeys><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice1</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice2</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice3</li></choiceLabelKeys>
         <choiceReplyKeys><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply1</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply2</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply3</li></choiceReplyKeys><choiceTones><li>Direct</li><li>Warm</li><li>Playful</li></choiceTones>
       </li>

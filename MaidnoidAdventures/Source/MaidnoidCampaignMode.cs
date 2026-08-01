@@ -398,11 +398,13 @@ namespace MaidnoidAdventures
             ExposeVivianDirectLinkReview();
             ExposeVivianFieldAnalysis();
             ExposeCampaignThreatCoordinator();
+            ExposeMaidnoidCodex();
         }
 
         public override void FinalizeInit(bool fromLoad)
         {
             base.FinalizeInit(fromLoad);
+            FinalizeMaidnoidCodex();
 
             if (mode != MaidnoidCampaignMode.Unset)
             {

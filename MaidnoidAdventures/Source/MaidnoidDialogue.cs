@@ -14,6 +14,13 @@ namespace MaidnoidAdventures
         Playful = 3
     }
 
+    public enum MaidnoidPortraitPresentation
+    {
+        Normal = 0,
+        Encountered = 1,
+        Silhouette = 2
+    }
+
     public sealed class MaidnoidDialogueMemory : IExposable
     {
         public string SceneId;
@@ -152,6 +159,10 @@ namespace MaidnoidAdventures
         public readonly string DisabledReason;
         public readonly string ReplyPortraitPath;
         public readonly string ReplySecondaryPortraitPath;
+        public readonly MaidnoidPortraitPresentation
+            ReplyPortraitPresentation;
+        public readonly MaidnoidPortraitPresentation
+            ReplySecondaryPortraitPresentation;
 
         public MaidnoidDialogueChoice(
             string label,
@@ -160,7 +171,11 @@ namespace MaidnoidAdventures
             bool enabled = true,
             string disabledReason = null,
             string replyPortraitPath = null,
-            string replySecondaryPortraitPath = null)
+            string replySecondaryPortraitPath = null,
+            MaidnoidPortraitPresentation replyPortraitPresentation =
+                MaidnoidPortraitPresentation.Normal,
+            MaidnoidPortraitPresentation replySecondaryPortraitPresentation =
+                MaidnoidPortraitPresentation.Normal)
         {
             Label = label ?? string.Empty;
             Reply = reply ?? string.Empty;
@@ -169,6 +184,9 @@ namespace MaidnoidAdventures
             DisabledReason = disabledReason ?? string.Empty;
             ReplyPortraitPath = replyPortraitPath;
             ReplySecondaryPortraitPath = replySecondaryPortraitPath;
+            ReplyPortraitPresentation = replyPortraitPresentation;
+            ReplySecondaryPortraitPresentation =
+                replySecondaryPortraitPresentation;
         }
     }
 
@@ -186,6 +204,13 @@ namespace MaidnoidAdventures
         private readonly string secondaryPortraitPath;
         private readonly string replyPortraitPath;
         private readonly string replySecondaryPortraitPath;
+        private readonly MaidnoidPortraitPresentation portraitPresentation;
+        private readonly MaidnoidPortraitPresentation
+            secondaryPortraitPresentation;
+        private readonly MaidnoidPortraitPresentation
+            replyPortraitPresentation;
+        private readonly MaidnoidPortraitPresentation
+            replySecondaryPortraitPresentation;
         private readonly IReadOnlyList<MaidnoidDialogueChoice> choices;
         private readonly Action<int> onAccepted;
         private readonly string continueLabel;
@@ -199,6 +224,12 @@ namespace MaidnoidAdventures
 
         public override Vector2 InitialSize => new Vector2(900f, 680f);
 
+        public override void PreOpen()
+        {
+            base.PreOpen();
+            MaidnoidCodexUtility.Discover(speakerDefName);
+        }
+
         public Dialog_MaidnoidChoiceDialogue(
             string sceneId,
             string speakerDefName,
@@ -210,7 +241,15 @@ namespace MaidnoidAdventures
             string continueLabel = null,
             string replyPortraitPath = null,
             string secondaryPortraitPath = null,
-            string replySecondaryPortraitPath = null)
+            string replySecondaryPortraitPath = null,
+            MaidnoidPortraitPresentation portraitPresentation =
+                MaidnoidPortraitPresentation.Normal,
+            MaidnoidPortraitPresentation secondaryPortraitPresentation =
+                MaidnoidPortraitPresentation.Normal,
+            MaidnoidPortraitPresentation replyPortraitPresentation =
+                MaidnoidPortraitPresentation.Normal,
+            MaidnoidPortraitPresentation replySecondaryPortraitPresentation =
+                MaidnoidPortraitPresentation.Normal)
         {
             this.sceneId = sceneId;
             this.speakerDefName = speakerDefName;
@@ -220,6 +259,12 @@ namespace MaidnoidAdventures
             this.secondaryPortraitPath = secondaryPortraitPath;
             this.replyPortraitPath = replyPortraitPath;
             this.replySecondaryPortraitPath = replySecondaryPortraitPath;
+            this.portraitPresentation = portraitPresentation;
+            this.secondaryPortraitPresentation =
+                secondaryPortraitPresentation;
+            this.replyPortraitPresentation = replyPortraitPresentation;
+            this.replySecondaryPortraitPresentation =
+                replySecondaryPortraitPresentation;
             this.choices = choices
                 ?? Array.Empty<MaidnoidDialogueChoice>();
             this.onAccepted = onAccepted;
@@ -273,6 +318,26 @@ namespace MaidnoidAdventures
                         : !replyPortraitPath.NullOrEmpty()
                             ? null
                             : secondaryPortraitPath;
+            MaidnoidPortraitPresentation activePortraitPresentation =
+                selectedResponse < 0
+                    ? portraitPresentation
+                    : !choicePortraitPath.NullOrEmpty()
+                        ? choices[selectedResponse]
+                            .ReplyPortraitPresentation
+                        : !replyPortraitPath.NullOrEmpty()
+                            ? replyPortraitPresentation
+                            : portraitPresentation;
+            MaidnoidPortraitPresentation
+                activeSecondaryPortraitPresentation = selectedResponse < 0
+                    ? secondaryPortraitPresentation
+                    : choiceOverridesPortrait
+                        ? choices[selectedResponse]
+                            .ReplySecondaryPortraitPresentation
+                        : !replySecondaryPortraitPath.NullOrEmpty()
+                            ? replySecondaryPortraitPresentation
+                            : !replyPortraitPath.NullOrEmpty()
+                                ? MaidnoidPortraitPresentation.Normal
+                                : secondaryPortraitPresentation;
             if (loadedPortraitPath != activePortraitPath)
             {
                 loadedPortraitPath = activePortraitPath;
@@ -300,40 +365,36 @@ namespace MaidnoidAdventures
             {
                 const float portraitGap = 4f;
                 float width = (portraitArea.width - portraitGap) * 0.5f;
-                GUI.DrawTexture(
+                DrawPortrait(
                     new Rect(
                         portraitArea.x,
                         portraitArea.y,
                         width,
                         portraitArea.height),
                     portrait,
-                    ScaleMode.ScaleToFit,
-                    true);
-                GUI.DrawTexture(
+                    activePortraitPresentation);
+                DrawPortrait(
                     new Rect(
                         portraitArea.x + width + portraitGap,
                         portraitArea.y,
                         width,
                         portraitArea.height),
                     secondaryPortrait,
-                    ScaleMode.ScaleToFit,
-                    true);
+                    activeSecondaryPortraitPresentation);
             }
             else if (portrait != null)
             {
-                GUI.DrawTexture(
+                DrawPortrait(
                     portraitArea,
                     portrait,
-                    ScaleMode.ScaleToFit,
-                    true);
+                    activePortraitPresentation);
             }
             else if (secondaryPortrait != null)
             {
-                GUI.DrawTexture(
+                DrawPortrait(
                     portraitArea,
                     secondaryPortrait,
-                    ScaleMode.ScaleToFit,
-                    true);
+                    activeSecondaryPortraitPresentation);
             }
 
             Rect contentRect = new Rect(
@@ -368,6 +429,33 @@ namespace MaidnoidAdventures
             {
                 DrawContinueButton(footerRect);
             }
+        }
+
+        internal static void DrawPortrait(
+            Rect rect,
+            Texture texture,
+            MaidnoidPortraitPresentation presentation)
+        {
+            Color previous = GUI.color;
+            switch (presentation)
+            {
+                case MaidnoidPortraitPresentation.Silhouette:
+                    GUI.color = new Color(0.04f, 0.04f, 0.04f, 1f);
+                    break;
+                case MaidnoidPortraitPresentation.Encountered:
+                    GUI.color = new Color(0.36f, 0.36f, 0.36f, 1f);
+                    break;
+                default:
+                    GUI.color = Color.white;
+                    break;
+            }
+
+            GUI.DrawTexture(
+                rect,
+                texture,
+                ScaleMode.ScaleToFit,
+                true);
+            GUI.color = previous;
         }
 
         private void DrawScrollableBody(Rect rect)

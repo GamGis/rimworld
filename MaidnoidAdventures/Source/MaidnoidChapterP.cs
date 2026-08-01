@@ -283,7 +283,7 @@ namespace MaidnoidAdventures
                     "MaidnoidAdventures_ChapterP_NegotiationTitle"
                         .Translate(),
                     intro,
-                    "UI/MaidnoidAdventures/Portraits/Marina_Silhouette",
+                    "Things/Pawn/Mechanoid/Marina/Marina_south",
                     choices,
                     selected =>
                     {
@@ -299,7 +299,11 @@ namespace MaidnoidAdventures
                     replyPortraitPath:
                         "Things/Pawn/Mechanoid/Marina/Marina_south",
                     secondaryPortraitPath:
-                        "UI/MaidnoidAdventures/Portraits/Phantomsail_Silhouette"));
+                        "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south",
+                    portraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette,
+                    secondaryPortraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette));
         }
 
         private void BeginInitialGrant(
@@ -412,8 +416,8 @@ namespace MaidnoidAdventures
                 ? "MaidnoidAdventures_ChapterP_MissingStorm"
                 : "MaidnoidAdventures_ChapterP_MissingPhantom";
             string portraitPath = missingStorm
-                ? "UI/MaidnoidAdventures/Portraits/Marina_Silhouette"
-                : "UI/MaidnoidAdventures/Portraits/Phantomsail_Silhouette";
+                ? "Things/Pawn/Mechanoid/Marina/Marina_south"
+                : "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south";
             string revealedPortraitPath = missingStorm
                 ? "Things/Pawn/Mechanoid/Marina/Marina_south"
                 : "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south";
@@ -449,7 +453,9 @@ namespace MaidnoidAdventures
                         state =
                             MaidnoidChapterPState.RecoveryMissionIssued;
                     },
-                    replyPortraitPath: revealedPortraitPath));
+                    replyPortraitPath: revealedPortraitPath,
+                    portraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette));
         }
 
         private bool RecoverySiteCleared()
@@ -597,7 +603,7 @@ namespace MaidnoidAdventures
                     SeirenDefName,
                     "MaidnoidAdventures_ChapterP_SeirenTitle".Translate(),
                     "MaidnoidAdventures_ChapterP_SeirenIntro".Translate(),
-                    "UI/MaidnoidAdventures/Portraits/Seiren_Silhouette",
+                    "Things/Pawn/Mechanoid/Seiren/Seiren_south",
                     BuildChoices(
                         "MaidnoidAdventures_ChapterP_Seiren",
                         MaidnoidDialogueTone.Warm,
@@ -613,7 +619,9 @@ namespace MaidnoidAdventures
                                 .Translate(),
                             MessageTypeDefOf.PositiveEvent,
                             false);
-                    }));
+                    },
+                    portraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette));
         }
 
         private void ReconcileOwnedMaidnoids()

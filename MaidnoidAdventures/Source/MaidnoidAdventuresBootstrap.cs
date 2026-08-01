@@ -60,6 +60,9 @@ namespace MaidnoidAdventures
             TryInstall(
                 "campaign threat coordination",
                 () => MaidnoidCampaignThreatPatches.TryInstall(harmony));
+            TryInstall(
+                "maidnoid codex gizmo",
+                () => MaidnoidCodexGizmoPatches.TryInstall(harmony));
         }
 
         private static void TryInstall(

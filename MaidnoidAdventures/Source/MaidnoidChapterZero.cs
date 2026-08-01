@@ -305,7 +305,9 @@ namespace MaidnoidAdventures
                         .Translate(),
                     MaidnoidDialogueTone.Warm,
                     replyPortraitPath:
-                        "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette"),
+                        "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    replyPortraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette),
                 new MaidnoidDialogueChoice(
                     "MaidnoidAdventures_ChapterZero_VivianChoice4"
                         .Translate(),
@@ -315,7 +317,9 @@ namespace MaidnoidAdventures
                     !chapterZeroPostponeUsed,
                     "MaidnoidAdventures_ChapterZero_PostponeLocked"
                         .Translate(),
-                    "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette")
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    replyPortraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette)
             };
 
             Find.WindowStack.Add(
@@ -328,7 +332,7 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_ChapterZero_VivianIntro"
                         .Translate(negotiatorName, socialLevel),
-                    "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette",
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
                     choices,
                     selected =>
                     {
@@ -357,7 +361,9 @@ namespace MaidnoidAdventures
                     },
                     "MaidnoidAdventures_ChapterZero_VivianConfirm"
                         .Translate(),
-                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south"));
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    portraitPresentation:
+                        MaidnoidPortraitPresentation.Silhouette));
             return true;
         }
 

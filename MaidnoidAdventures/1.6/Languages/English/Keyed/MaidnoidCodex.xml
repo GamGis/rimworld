@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Codex_Title>Maidnoid Codex</MaidnoidAdventures_Codex_Title>
+  <MaidnoidAdventures_Codex_Refresh>Refresh records</MaidnoidAdventures_Codex_Refresh>
+  <MaidnoidAdventures_Codex_Open>Open codex</MaidnoidAdventures_Codex_Open>
+  <MaidnoidAdventures_Codex_OpenDesc>Review records for encountered Maidnoids, unlocked production lines, and unique personality units.</MaidnoidAdventures_Codex_OpenDesc>
+  <MaidnoidAdventures_Codex_Information>Open unit information</MaidnoidAdventures_Codex_Information>
+  <MaidnoidAdventures_Codex_Progress>Identified {0}/{1} · Owned {2}</MaidnoidAdventures_Codex_Progress>
+  <MaidnoidAdventures_Codex_MassProduced>Mass-produced and support units</MaidnoidAdventures_Codex_MassProduced>
+  <MaidnoidAdventures_Codex_Named>Unique personality units</MaidnoidAdventures_Codex_Named>
+  <MaidnoidAdventures_Codex_SelectEntry>Select a unit to review the records you have recovered.</MaidnoidAdventures_Codex_SelectEntry>
+  <MaidnoidAdventures_Codex_UnknownDescription>This unit has not been identified. Encounter it or unlock its production line to reveal its records.</MaidnoidAdventures_Codex_UnknownDescription>
+  <MaidnoidAdventures_Codex_StateUnknown>Status: unidentified</MaidnoidAdventures_Codex_StateUnknown>
+  <MaidnoidAdventures_Codex_StateEncountered>Status: encounter recorded</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateProduction>Status: production line unlocked</MaidnoidAdventures_Codex_StateProduction>
+  <MaidnoidAdventures_Codex_StateOwned>Status: colony owns {0}</MaidnoidAdventures_Codex_StateOwned>
+  <MaidnoidAdventures_Codex_NoProductionRecipe>Production: cannot be gestated directly</MaidnoidAdventures_Codex_NoProductionRecipe>
+  <MaidnoidAdventures_Codex_UniqueNoProduction>Production: unique personality units cannot be gestated directly</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_ProductionReady>Production: available ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionLocked>Production: line or research locked ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_Division_Common>SilverTech</MaidnoidAdventures_Codex_Division_Common>
+  <MaidnoidAdventures_Codex_Division_Vivian>SteelVivian</MaidnoidAdventures_Codex_Division_Vivian>
+  <MaidnoidAdventures_Codex_Division_Lionheart>SortieLion</MaidnoidAdventures_Codex_Division_Lionheart>
+  <MaidnoidAdventures_Codex_Division_Stormmarine>StormMarina</MaidnoidAdventures_Codex_Division_Stormmarine>
+  <MaidnoidAdventures_Codex_Division_Azur>Azurtrail</MaidnoidAdventures_Codex_Division_Azur>
+  <MaidnoidAdventures_Codex_Division_Magna>Magna Fortress</MaidnoidAdventures_Codex_Division_Magna>
+</LanguageData>

@@ -188,11 +188,13 @@ namespace MaidnoidAdventures
                 "MaidnoidAdventures_MagnaContact_Title".Translate(),
                 "MaidnoidAdventures_MagnaContact_Intro"
                     .Translate(Mathf.Max(0, score)),
-                "UI/MaidnoidAdventures/Portraits/Morgan_Silhouette",
+                "Things/Pawn/Mechanoid/Morgan/Morgan_south",
                 BuildChoices(),
                 onAccepted,
                 "MaidnoidAdventures_MagnaContact_Continue".Translate(),
-                "Things/Pawn/Mechanoid/Morgan/Morgan_south")
+                "Things/Pawn/Mechanoid/Morgan/Morgan_south",
+                portraitPresentation:
+                    MaidnoidPortraitPresentation.Silhouette)
         {
         }
 
@@ -377,11 +379,13 @@ namespace MaidnoidAdventures
                 "Mech_Magna",
                 "MaidnoidAdventures_MagnaArrival_Title".Translate(),
                 "MaidnoidAdventures_MagnaArrival_Intro".Translate(),
-                "UI/MaidnoidAdventures/Portraits/Magna_Silhouette",
+                "Things/Pawn/Mechanoid/Magna/Magna_south",
                 BuildChoices(),
                 onAccepted,
                 "MaidnoidAdventures_MagnaArrival_Continue".Translate(),
-                "Things/Pawn/Mechanoid/Magna/Magna_south")
+                "Things/Pawn/Mechanoid/Magna/Magna_south",
+                portraitPresentation:
+                    MaidnoidPortraitPresentation.Silhouette)
         {
         }
 

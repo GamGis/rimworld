@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Codex_Title>메이드노이드 도감</MaidnoidAdventures_Codex_Title>
+  <MaidnoidAdventures_Codex_Refresh>기록 갱신</MaidnoidAdventures_Codex_Refresh>
+  <MaidnoidAdventures_Codex_Open>도감 열기</MaidnoidAdventures_Codex_Open>
+  <MaidnoidAdventures_Codex_OpenDesc>조우하거나 생산선을 확인한 메이드노이드와 고유 인격 기체의 기록을 확인합니다.</MaidnoidAdventures_Codex_OpenDesc>
+  <MaidnoidAdventures_Codex_Information>기체 정보 열기</MaidnoidAdventures_Codex_Information>
+  <MaidnoidAdventures_Codex_Progress>식별 {0}/{1} · 보유 {2}</MaidnoidAdventures_Codex_Progress>
+  <MaidnoidAdventures_Codex_MassProduced>양산형·지원 기체</MaidnoidAdventures_Codex_MassProduced>
+  <MaidnoidAdventures_Codex_Named>고유 인격 기체</MaidnoidAdventures_Codex_Named>
+  <MaidnoidAdventures_Codex_SelectEntry>기체를 선택하면 확보한 정보와 기록을 확인할 수 있습니다.</MaidnoidAdventures_Codex_SelectEntry>
+  <MaidnoidAdventures_Codex_UnknownDescription>아직 식별하지 못한 기체입니다. 직접 조우하거나 생산선을 확인하면 기록이 드러납니다.</MaidnoidAdventures_Codex_UnknownDescription>
+  <MaidnoidAdventures_Codex_StateUnknown>상태: 미식별</MaidnoidAdventures_Codex_StateUnknown>
+  <MaidnoidAdventures_Codex_StateEncountered>상태: 조우 기록 확보</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateProduction>상태: 생산 회선 해금</MaidnoidAdventures_Codex_StateProduction>
+  <MaidnoidAdventures_Codex_StateOwned>상태: 정착지 보유 ({0}기)</MaidnoidAdventures_Codex_StateOwned>
+  <MaidnoidAdventures_Codex_NoProductionRecipe>생산: 직접 배양할 수 없는 기체</MaidnoidAdventures_Codex_NoProductionRecipe>
+  <MaidnoidAdventures_Codex_UniqueNoProduction>생산: 고유 인격 기체는 직접 배양할 수 없음</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_ProductionReady>생산: 가능 ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionLocked>생산: 회선 또는 연구 미확보 ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_Division_Common>실버테크</MaidnoidAdventures_Codex_Division_Common>
+  <MaidnoidAdventures_Codex_Division_Vivian>스틸비비안</MaidnoidAdventures_Codex_Division_Vivian>
+  <MaidnoidAdventures_Codex_Division_Lionheart>솔티라이언</MaidnoidAdventures_Codex_Division_Lionheart>
+  <MaidnoidAdventures_Codex_Division_Stormmarine>스톰마리나</MaidnoidAdventures_Codex_Division_Stormmarine>
+  <MaidnoidAdventures_Codex_Division_Azur>아주르트레일</MaidnoidAdventures_Codex_Division_Azur>
+  <MaidnoidAdventures_Codex_Division_Magna>마그나 포트리스</MaidnoidAdventures_Codex_Division_Magna>
+</LanguageData>

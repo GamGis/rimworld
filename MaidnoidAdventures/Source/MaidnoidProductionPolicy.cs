@@ -311,6 +311,42 @@ namespace MaidnoidAdventures
             return false;
         }
 
+        internal bool TryGetRequiredMilestone(
+            ThingDef thingDef,
+            out MaidnoidMilestone milestone)
+        {
+            milestone = MaidnoidMilestone.None;
+            if (thingDef == null)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < Rules.Length; index++)
+            {
+                MaidnoidProductionRule rule = Rules[index];
+                if (rule.IsIdentityThing(thingDef))
+                {
+                    milestone = rule.RequiredMilestone;
+                    return true;
+                }
+
+                RecipeDef recipe = DefDatabase<RecipeDef>
+                    .GetNamedSilentFail(rule.RecipeDefName);
+                if (recipe?.ProducedThingDef == thingDef)
+                {
+                    milestone = rule.RequiredMilestone;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        internal bool ManagesRecipe(RecipeDef recipe)
+        {
+            return IsManagedRecipe(recipe);
+        }
+
         private static bool IsManagedRecipe(RecipeDef recipe)
         {
             string packageId = recipe?.modContentPack?.PackageId;
@@ -555,6 +591,20 @@ namespace MaidnoidAdventures
         {
             return ScenarioPolicy.IsUniqueIdentityThing(thingDef);
         }
+
+        public static bool TryGetRequiredMilestone(
+            ThingDef thingDef,
+            out MaidnoidMilestone milestone)
+        {
+            return ScenarioPolicy.TryGetRequiredMilestone(
+                thingDef,
+                out milestone);
+        }
+
+        public static bool ManagesRecipe(RecipeDef recipe)
+        {
+            return ScenarioPolicy.ManagesRecipe(recipe);
+        }
     }
 
     internal static class MaidnoidProductionGate
@@ -756,6 +806,7 @@ namespace MaidnoidAdventures
 
         private static void PawnIdentityStateChangedPostfix(Pawn __instance)
         {
+            MaidnoidCodexUtility.Discover(__instance?.def?.defName);
             if (MaidnoidProductionPolicy.IsUniqueIdentityThing(
                     __instance?.def))
             {
