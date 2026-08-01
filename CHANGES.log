@@ -2221,3 +2221,39 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - Release 빌드 성공. RimWorld 실행 중이라 게임 폴더 배포는 보류했고 작업공간 DLL만 갱신했다.
 - 미검증: 새 간격에서 완료 레터와 다음 임무가 실제로 벌어져 도착하는지. 통보는 여전히 1장 개시와
   같은 순간에 오므로, 그것까지 벌리려면 별도 지연이 필요하다(현재는 미적용).
+
+[2026-08-02] Codex — 0-5 잠든 메카노이드 방어망 난이도 상향
+- 사용자 인게임 결과에서 거리 보정 뒤 약 501점이 잠든 메카노이드 3기로 생성돼, 기본 기계공학 이후의
+  마지막 초심자 원정치고 위협이 낮았음을 확인했다.
+- `Util_AdjustPointsForDistantFight` 뒤 기존 `QuestNode_MaidnoidApplyThreatBudget`을 적용해 0-5를
+  `×1.6`, 표준 난이도 850~1,300점으로 조정했다. 이야기꾼 `threatScale`은 기존 공용 유틸리티가
+  하한·상한에도 같은 비율로 한 번만 적용하므로 난이도 배율을 이중 계산하지 않는다.
+- 고정 개체 수나 특정 메카노이드를 강제하지 않아 바닐라 `SleepingMechanoids` 편성 다양성은 유지한다.
+  기존 약 501점 사례에서는 대체로 5기 안팎을 목표로 하되 구성에 따라 개체 수는 달라질 수 있다.
+- 전투 설계 문서의 0-5 표와 상세 설명을 같은 수치로 갱신했다.
+- QuestScriptDef XML 파싱 및 Release 빌드 성공. RimWorld 종료 상태에서 배포·해시 일치
+  (`0B20A2177F74093D`). 이미 생성된 사이트에는 소급 적용되지 않으며 새 0-5 발행부터 적용된다.
+- 미검증: 표준 난이도 새 0-5에서 실제 편성이 5기 안팎인지, 강한 소수 편성이 나왔을 때 초반 원정 난도가
+  지나치게 치솟지 않는지 확인이 필요하다.
+
+[2026-08-02] Claude — MA-004 서사 이벤트를 시나리오 전용으로 좁힘
+- 사용자 결정: 두 세력은 시나리오·일반 양쪽 모두 존재하되(FactionDef의 `requiredCountAtGameStart 1`
+  유지), 두 후계자의 통보나 세력 간 이벤트 같은 서사 장치는 시나리오 모드에서만 일어나야 한다.
+- 종전 `MaidnoidHostileIntroWorldComponent`는 시나리오 모드에서 즉시 반환하고, 일반 모드에서만
+  "플레이어 소유 비비안 계열 기체 등장 + 15일" 시간제 경로로 통보와 첫 회수반(3~6일 뒤, 위협도 0.75배)을
+  발생시켰다. 일반 모드에는 그 사건을 받아 줄 장 진행이 없어 맥락 없는 편지와 습격이 된다.
+- 시간제 경로를 통째로 제거했다. 삭제 대상: `DeclarationDelayTicks`, `CheckIntervalTicks`,
+  `VivianLineDefNames`, `AnyPlayerVivianLineMech`, `FirstRaid*` 상수 5종, `TryFirstRecoveryRaid`,
+  `NotifyCooperationStarted`, 저장 필드 `cooperationStartTick`·`firstRaidTick`·`firstRaidDone`,
+  그리고 `WorldComponentTick` 오버라이드 자체. 컴포넌트는 이제 1장이 호출하는 진입점과
+  `declarationSent` 상태만 들고 있다.
+- 통보는 종전대로 시나리오 1장이 소유한다(`MaidnoidChapterOne.IntegrateHostileIntroduction` →
+  `NotifyScenarioChapterOneStarted`). 회수대는 1장 6편이 각본으로 처리하므로 별도 습격을 만들지 않는다.
+- 일반 모드 영향: 두 세력은 그대로 생성되고 영구 적대이며 통상 습격도 온다. 달라지는 것은 통보 편지와
+  1회성 첫 회수반이 사라진다는 점뿐이다. 이미 통보가 나간 일반 모드 세이브에서는 대기 중이던 첫 회수반이
+  더 이상 오지 않는다.
+- 세력 간 내분은 아직 미구현이라 정리할 코드가 없음을 확인했다(관계 조작 코드 0건).
+- 미사용이 된 Keyed 2쌍(`MaidnoidAdventures_HostileFirstRaid_Label`/`_Text`)은 남겨 두었다. 문구가
+  1장 6편 회수대 연출에 재사용할 만해서이며, 안 쓰기로 하면 그때 제거하면 된다.
+- Release 빌드 성공, RimWorld 종료 상태에서 배포·해시 일치(`550F6BA94409923C`).
+- 미검증: 일반 모드 새 지구에서 두 세력이 생성되되 통보가 오지 않는지 확인하지 않았다.
