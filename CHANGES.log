@@ -2148,3 +2148,38 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 사용자 지정에 따라 한국어 이름을 정했다. MechLovers "메카노이드 연인", CozyCompanions "포근한 친구들".
   HaremBed는 종전부터 `HaremBed_SettingsCategory`가 "하렘 침대"였으므로 변경하지 않았다.
 - 영어 이름은 종전 그대로 두었다. 배포본에서 세 값 모두 반영을 확인했다.
+[2026-08-02] Codex — 0-5 장치 참조 복구 및 휴면 경비 기상 판정 보강
+- 실제 진행 세이브에서 `QuestPart_MaidnoidVivianFinalPrimer`는 활성 상태였지만 `archive`가 생성 시점부터 null로 저장된 사실을 확인했다.
+- 새 임무는 단일 Slate 참조 외에도 `generatedItemStashThings`의 첫 ST-01 기록 장치를 사용하고 대상 Site도 함께 저장하도록 변경했다.
+- 기존 임무는 ST-01 중계소 SitePart로 원래 지도를 복구하고, 홈 지도를 포함한 로드된 모든 지도와 내부 ThingOwner에서 장치를 다시 찾아 참조를 연결한다.
+- 긴 함선 상자 같은 특수 보관함은 장치의 최상위 SpawnedParent 또는 ParentHolder 체인에 있는 플레이어 소유 Thing/ThingComp를 기준으로 플레이어 저장공간으로 인정한다.
+- 잠든 메카노이드에게 12칸 이내로 접근하거나 장치를 운반 대상으로 지정하거나 회수를 마치면 해당 중계소의 휴면 경비 전원을 직접 깨운다.
+- QuestScriptDef XML 파싱 및 MA Release 빌드 성공. 게임 종료 상태에서 배포했고 워크스페이스·배포 DLL 해시가 `4F7B013E278B201E`로 일치했다.
+- 인게임 확인 필요: 기존 0-5 세이브 로드 후 1초 안에 상자 속 장치가 회수로 인정되는지, 접근 시 남은 경비가 기상하는지 확인한다.
+
+[2026-08-02] Claude — MA 0-5: 중력함 착륙 시 즉시 완료·경비 미기상 수정
+- 사용자 인게임 제보: 0-5(남겨진 라이언하트 신호)에서 사이트 도착 직후 임무가 완료되고, 잠든
+  메카노이드에게 다가가도 깨어나지 않는다. 설계는 도착 → 회수 → 경비 기상·전투 → 회수 완료다.
+- 원인 1(바닐라 디컴파일로 확인): 1.6 `Map.IsPlayerHome`은 `wasSpawnedViaGravShipLanding`이면 무조건
+  true고, 아니어도 맵에 플레이어 중력 엔진이 있으면 true다. 사이트가 `gravShipsCanLandOn`이라 중력함
+  착륙 원정에서는 사이트 맵 자체가 IsPlayerHome이 되고, `QuestPart_MaidnoidVivianFinalPrimer`의 경비
+  설정·접근 기상·운반 의도 기상·회수 시 기상 네 함수가 전부 `IsPlayerHome → return` 게이트로 시작해
+  기상 로직 전체가 무력화됐다. 그래서 장치를 집는 순간 전투 없이 그대로 완료됐다.
+- 원인 2(디컴파일로 확인): `SitePartWorker_SleepingMechanoids`의 경비는 comp 휴면이 아니라
+  `LordJob_SleepThenAssaultColony`(LordToil_Sleep, SleepForever 임무)로 잠들며, 스폰 시
+  `CompCanBeDormant.WakeUp()`이 이미 호출돼 `comp.Awake == true`다. 종전 코드는 `Awake == false`인
+  기체만 잠든 것으로 인식했으므로 이 경비들을 깨울 수 없었다. 올바른 기상 경로는
+  `lord.Notify_DormancyWakeup()`이며, 수면→습격 전환 트리거가 이 신호를 받는다.
+- 수정: IsPlayerHome 게이트를 전부 사이트 정체성 판별(`IsQuestSiteMap`: `map.Parent == targetSite`,
+  폴백은 기존 `IsArchiveSiteMap`)로 교체했다. 잠듦 판별을 `GuardIsAsleep`(comp 휴면 또는
+  `CurLordToil is LordToil_Sleep`)로 바꾸고, 기상은 Lord별 1회 `Notify_DormancyWakeup` + 첫 기체
+  `CompWakeUpDormant.Activate`(기상음) + comp 휴면 혼재 대비 `WakeUp()` 폴백으로 구성했다.
+- 안전장치: 중력함 착륙 맵에서는 함선 저장고·비축 구역이 '플레이어 저장공간' 판정을 통과할 수 있어,
+  사이트 맵 위에서는 저장 판정만으로 회수를 인정하지 않고 정착민이 실제로 들었을 때만 완료한다.
+- 사용자의 현재 저장은 이미 완료·마일스톤 기록이 끝나 1-1로 진행 중이므로 소급 수리는 하지 않는다.
+  사이트에 남은 잠든 메카는 바닐라 규칙대로 공격하면 깨어난다.
+- 다른 파일의 `IsPlayerHome` 사용처는 전부 '홈 맵 찾기' 정방향 용도로 문제없음을 확인했다.
+  `SleepingMechanoids`를 쓰는 퀘스트도 0-5뿐이다.
+- Release 빌드 성공, RimWorld 종료 상태에서 배포·해시 일치(`913A4B5C9204474D`).
+- 미검증: 중력함 착륙 원정에서 접근 12칸 기상, 장치 운반 의도 기상, 회수 시 전투 개시와 완료 순서를
+  인게임에서 재확인해야 한다. 도보 캐러밴 원정 경로도 회귀 확인이 필요하다.

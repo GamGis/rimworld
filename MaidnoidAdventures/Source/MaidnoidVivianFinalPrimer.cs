@@ -5,6 +5,8 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using VEF.Storyteller;
 using Verse;
+using Verse.AI;
+using Verse.AI.Group;
 using Verse.Grammar;
 
 namespace MaidnoidAdventures
@@ -15,12 +17,20 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_VivianFinalPrimer";
         public const string ArchiveDefName =
             "MaidnoidAdventures_ST01CommandArchive";
+        public const string ArchiveSitePartDefName =
+            "MaidnoidAdventures_ST01ArchiveCache";
 
         private static ThingDef archiveDef;
+        private static SitePartDef archiveSitePartDef;
 
         public static ThingDef ArchiveDef =>
             archiveDef ??=
                 DefDatabase<ThingDef>.GetNamedSilentFail(ArchiveDefName);
+
+        public static SitePartDef ArchiveSitePartDef =>
+            archiveSitePartDef ??=
+                DefDatabase<SitePartDef>.GetNamedSilentFail(
+                    ArchiveSitePartDefName);
 
         public static bool TrySchedule()
         {
@@ -67,30 +77,22 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        public static bool ArchiveIsHeldByPlayer()
+        public static bool ArchiveIsSecuredByPlayer(
+            Thing archive,
+            out Pawn holder)
         {
-            ThingDef def = ArchiveDef;
-            if (def == null)
+            holder = null;
+            if (archive == null || archive.Destroyed)
             {
                 return false;
-            }
-
-            List<Map> maps = Find.Maps;
-            for (int index = 0; index < maps.Count; index++)
-            {
-                Map map = maps[index];
-                if (map?.IsPlayerHome == true
-                    && map.listerThings.ThingsOfDef(def).Count > 0)
-                {
-                    return true;
-                }
             }
 
             foreach (Pawn pawn in PawnsFinder
                 .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
             {
-                if (pawn?.carryTracker?.CarriedThing?.def == def)
+                if (pawn?.carryTracker?.CarriedThing == archive)
                 {
+                    holder = pawn;
                     return true;
                 }
 
@@ -102,14 +104,99 @@ namespace MaidnoidAdventures
 
                 for (int index = 0; index < inventory.Count; index++)
                 {
-                    if (inventory[index]?.def == def)
+                    if (inventory[index] == archive)
                     {
+                        holder = pawn;
                         return true;
                     }
                 }
             }
 
+            IHaulDestination destination =
+                StoreUtility.CurrentHaulDestinationOf(archive);
+            if (IsPlayerStorage(destination, archive))
+            {
+                return true;
+            }
+
+            Thing spawnedParent = archive.SpawnedParentOrMe;
+            if (spawnedParent != null
+                && spawnedParent != archive
+                && spawnedParent.Faction == Faction.OfPlayer)
+            {
+                return true;
+            }
+
+            for (IThingHolder parent = archive.ParentHolder;
+                parent != null;
+                parent = parent.ParentHolder)
+            {
+                if (parent is Pawn parentPawn
+                    && parentPawn.Faction == Faction.OfPlayer)
+                {
+                    holder = parentPawn;
+                    return true;
+                }
+
+                if (parent is IHaulDestination parentDestination
+                    && IsPlayerStorage(parentDestination, archive))
+                {
+                    return true;
+                }
+
+                if (parent is Thing parentThing
+                    && parentThing.Faction == Faction.OfPlayer)
+                {
+                    return true;
+                }
+
+                if (parent is ThingComp parentComp
+                    && parentComp.parent?.Faction == Faction.OfPlayer)
+                {
+                    return true;
+                }
+
+                if (parent is WorldObject worldObject
+                    && worldObject.Faction == Faction.OfPlayer)
+                {
+                    return true;
+                }
+            }
+
             return false;
+        }
+
+        private static bool IsPlayerStorage(
+            IHaulDestination destination,
+            Thing archive)
+        {
+            if (destination == null
+                || !destination.HaulDestinationEnabled
+                || !destination.Accepts(archive))
+            {
+                return false;
+            }
+
+            if (destination is Building building)
+            {
+                return building.Faction == Faction.OfPlayer;
+            }
+
+            if (destination is Thing thing
+                && thing.Faction != null)
+            {
+                return thing.Faction == Faction.OfPlayer;
+            }
+
+            if (destination is ThingComp comp
+                && comp.parent?.Faction != null)
+            {
+                return comp.parent.Faction == Faction.OfPlayer;
+            }
+
+            // Stockpile zones and factionless storage parents registered in the
+            // player's haul destination manager are player-managed storage.
+            return destination.Map != null;
         }
     }
 
@@ -142,6 +229,7 @@ namespace MaidnoidAdventures
             part.things.TryAdd(archive);
 
             slate.Set("generatedItemStashThings", contents);
+            slate.Set("generatedST01Archive", archive);
             outExtraDescriptionRules.Add(
                 new Rule_String(
                     "itemStashContents",
@@ -156,7 +244,13 @@ namespace MaidnoidAdventures
     public sealed class QuestPart_MaidnoidVivianFinalPrimer
         : QuestPartActivable
     {
+        public Thing archive;
+
         private bool completed;
+        private bool guardsConfigured;
+        private Map guardMap;
+        public WorldObject targetSite;
+        private readonly List<Thing> archiveCandidates = new List<Thing>();
 
         public override string DescriptionPart =>
             completed
@@ -168,13 +262,389 @@ namespace MaidnoidAdventures
             base.QuestPartTick();
 
             if (completed
-                || Find.TickManager.TicksGame % 60 != quest.id % 60
-                || !MaidnoidVivianFinalPrimerUtility.ArchiveIsHeldByPlayer())
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
             {
                 return;
             }
 
+            ResolveGuardMap();
+            ResolveArchiveReferenceForLegacyQuest();
+            ConfigureDormantGuards();
+            WakeGuardsOnApproach();
+            WakeGuardsOnHaulIntent();
+
+            if (!MaidnoidVivianFinalPrimerUtility.ArchiveIsSecuredByPlayer(
+                    archive,
+                    out Pawn holder))
+            {
+                return;
+            }
+
+            // 중력함으로 착륙하면 사이트 맵 자체가 IsPlayerHome으로 잡히고, 함께 내려온 함선
+            // 저장고·비축 구역이 '플레이어 저장공간' 판정을 통과할 수 있다. 사이트 맵 위에서는
+            // 저장 판정만으로 회수를 인정하지 않고, 정착민이 실제로 들었을 때만 회수로 친다.
+            if (holder == null && IsQuestSiteMap(archive?.MapHeld))
+            {
+                return;
+            }
+
+            WakeDormantGuards(holder);
             CompleteRecovery();
+        }
+
+        // 이 맵이 임무 사이트의 맵인지. 종전에는 map.IsPlayerHome으로 '홈 맵이 아님'을 판별했지만,
+        // 1.6에서 중력함 착륙으로 생성된 맵은 wasSpawnedViaGravShipLanding 때문에 IsPlayerHome이
+        // true라(디컴파일 확인) 착륙 원정에서 경비 기상 로직 전체가 꺼졌다. 사이트 정체성으로 판별한다.
+        private bool IsQuestSiteMap(Map map)
+        {
+            if (map == null)
+            {
+                return false;
+            }
+
+            if (targetSite != null)
+            {
+                return map.Parent == targetSite;
+            }
+
+            return IsArchiveSiteMap(map);
+        }
+
+        // SleepingMechanoids 사이트의 경비는 CompCanBeDormant 휴면이 아니라 LordToil_Sleep의
+        // SleepForever 임무로 잠들어 있다. 스폰 시점에 comp.WakeUp()이 이미 호출되어 comp.Awake는
+        // true이므로(디컴파일 확인), comp 상태만 보면 이들은 '깨어 있음'으로 오판된다.
+        private static bool GuardIsAsleep(Pawn guard)
+        {
+            if (guard.TryGetComp<CompCanBeDormant>()?.Awake == false)
+            {
+                return true;
+            }
+
+            return guard.GetLord()?.CurLordToil is LordToil_Sleep;
+        }
+
+        private void ResolveArchiveReferenceForLegacyQuest()
+        {
+            if (archive != null && !archive.Destroyed)
+            {
+                if (archive.Spawned)
+                {
+                    if (IsQuestSiteMap(archive.Map))
+                    {
+                        guardMap = archive.Map;
+                    }
+                    return;
+                }
+
+                if (MaidnoidVivianFinalPrimerUtility.ArchiveIsSecuredByPlayer(
+                        archive,
+                        out Pawn exactHolder))
+                {
+                    if (IsQuestSiteMap(exactHolder?.Map))
+                    {
+                        guardMap = exactHolder.Map;
+                    }
+                    return;
+                }
+            }
+
+            ThingDef def = MaidnoidVivianFinalPrimerUtility.ArchiveDef;
+            if (def == null)
+            {
+                return;
+            }
+
+            List<Map> maps = Find.Maps;
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map == null)
+                {
+                    continue;
+                }
+
+                archiveCandidates.Clear();
+                ThingOwnerUtility.GetAllThingsRecursively(
+                    map,
+                    ThingRequest.ForDef(def),
+                    archiveCandidates,
+                    allowUnreal: true,
+                    passCheck: null,
+                    alsoGetSpawnedThings: true);
+                if (archiveCandidates.Count > 0)
+                {
+                    archive = SelectBestArchiveCandidate(archiveCandidates);
+                    if (IsQuestSiteMap(map))
+                    {
+                        guardMap = map;
+                    }
+                    return;
+                }
+
+                IReadOnlyList<Pawn> playerPawns =
+                    map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+                for (int pawnIndex = 0;
+                    pawnIndex < playerPawns.Count;
+                    pawnIndex++)
+                {
+                    Pawn pawn = playerPawns[pawnIndex];
+                    if (pawn.carryTracker?.CarriedThing?.def == def)
+                    {
+                        archive = pawn.carryTracker.CarriedThing;
+                        if (IsQuestSiteMap(map))
+                        {
+                            guardMap = map;
+                        }
+                        return;
+                    }
+
+                    ThingOwner<Thing> inventory =
+                        pawn.inventory?.innerContainer;
+                    if (inventory == null)
+                    {
+                        continue;
+                    }
+
+                    for (int itemIndex = 0;
+                        itemIndex < inventory.Count;
+                        itemIndex++)
+                    {
+                        if (inventory[itemIndex]?.def == def)
+                        {
+                            archive = inventory[itemIndex];
+                            if (IsQuestSiteMap(map))
+                            {
+                                guardMap = map;
+                            }
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+
+        private static Thing SelectBestArchiveCandidate(
+            List<Thing> candidates)
+        {
+            for (int index = 0; index < candidates.Count; index++)
+            {
+                Thing candidate = candidates[index];
+                if (MaidnoidVivianFinalPrimerUtility
+                    .ArchiveIsSecuredByPlayer(candidate, out _))
+                {
+                    return candidate;
+                }
+            }
+
+            return candidates[0];
+        }
+
+        private void ResolveGuardMap()
+        {
+            if (guardMap != null)
+            {
+                return;
+            }
+
+            if (targetSite is Site target
+                && target.Map != null)
+            {
+                guardMap = target.Map;
+                return;
+            }
+
+            List<Map> maps = Find.Maps;
+            for (int index = 0; index < maps.Count; index++)
+            {
+                Map map = maps[index];
+                if (IsArchiveSiteMap(map))
+                {
+                    guardMap = map;
+                    targetSite = map.Parent;
+                    return;
+                }
+            }
+        }
+
+        private static bool IsArchiveSiteMap(Map map)
+        {
+            if (map?.Parent is not Site site)
+            {
+                return false;
+            }
+
+            SitePartDef archivePartDef =
+                MaidnoidVivianFinalPrimerUtility.ArchiveSitePartDef;
+            if (archivePartDef == null)
+            {
+                return false;
+            }
+
+            List<SitePart> parts = site.parts;
+            for (int index = 0; index < parts.Count; index++)
+            {
+                if (parts[index]?.def == archivePartDef)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void ConfigureDormantGuards()
+        {
+            Map map = guardMap ?? archive?.MapHeld;
+            if (!IsQuestSiteMap(map))
+            {
+                return;
+            }
+
+            guardMap = map;
+            if (guardsConfigured)
+            {
+                return;
+            }
+
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn.Faction == Faction.OfMechanoids)
+                {
+                    CompWakeUpDormant wakeComp =
+                        pawn.TryGetComp<CompWakeUpDormant>();
+                    if (wakeComp != null)
+                    {
+                        wakeComp.wakeUpIfTargetClose = true;
+                    }
+                }
+            }
+
+            guardsConfigured = true;
+        }
+
+        private void WakeGuardsOnHaulIntent()
+        {
+            Map map = guardMap ?? archive?.MapHeld;
+            if (!IsQuestSiteMap(map))
+            {
+                return;
+            }
+
+            List<Pawn> playerPawns =
+                map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+            for (int index = 0; index < playerPawns.Count; index++)
+            {
+                Pawn pawn = playerPawns[index];
+                Job job = pawn.CurJob;
+                if (job == null)
+                {
+                    continue;
+                }
+
+                if (IsArchiveThing(pawn.carryTracker?.CarriedThing)
+                    || IsArchiveThing(job.GetTarget(TargetIndex.A).Thing)
+                    || IsArchiveThing(job.GetTarget(TargetIndex.B).Thing)
+                    || IsArchiveThing(job.GetTarget(TargetIndex.C).Thing))
+                {
+                    WakeDormantGuards(pawn);
+                    return;
+                }
+            }
+        }
+
+        private void WakeGuardsOnApproach()
+        {
+            Map map = guardMap;
+            if (!IsQuestSiteMap(map))
+            {
+                return;
+            }
+
+            IReadOnlyList<Pawn> guards = map.mapPawns.AllPawnsSpawned;
+            List<Pawn> playerPawns =
+                map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+            const int wakeDistanceSquared = 144;
+
+            for (int playerIndex = 0;
+                playerIndex < playerPawns.Count;
+                playerIndex++)
+            {
+                Pawn playerPawn = playerPawns[playerIndex];
+                for (int guardIndex = 0;
+                    guardIndex < guards.Count;
+                    guardIndex++)
+                {
+                    Pawn guard = guards[guardIndex];
+                    if (guard.Faction != Faction.OfMechanoids
+                        || !GuardIsAsleep(guard))
+                    {
+                        continue;
+                    }
+
+                    if (playerPawn.Position.DistanceToSquared(guard.Position)
+                        <= wakeDistanceSquared)
+                    {
+                        WakeDormantGuards(playerPawn);
+                        return;
+                    }
+                }
+            }
+        }
+
+        private bool IsArchiveThing(Thing thing)
+        {
+            return thing != null
+                && (thing == archive
+                    || thing.def == MaidnoidVivianFinalPrimerUtility.ArchiveDef);
+        }
+
+        private void WakeDormantGuards(Pawn waker)
+        {
+            Map map = guardMap ?? waker?.Map ?? archive?.MapHeld;
+            if (!IsQuestSiteMap(map))
+            {
+                return;
+            }
+
+            // SleepingMechanoids 경비의 실제 기상 경로는 Lord 다. LordJob_SleepThenAssaultColony 는
+            // DormancyWakeup 신호를 받아야 수면 상태에서 공격 전환으로 넘어간다(전환이 WakeAll 도
+            // 함께 수행한다). comp 쪽 WakeUp 은 Awake==true 라 조기 반환되므로 여기서는 통하지 않는다.
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            var notifiedLords = new HashSet<Lord>();
+            bool activationSignalSent = false;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn.Faction != Faction.OfMechanoids
+                    || !GuardIsAsleep(pawn))
+                {
+                    continue;
+                }
+
+                Lord lord = pawn.GetLord();
+                if (lord != null && notifiedLords.Add(lord))
+                {
+                    lord.Notify_DormancyWakeup();
+                }
+
+                // 기상음·이펙트는 첫 기체에서 한 번만.
+                if (!activationSignalSent)
+                {
+                    pawn.TryGetComp<CompWakeUpDormant>()
+                        ?.Activate(waker, instant: true);
+                    activationSignalSent = true;
+                }
+
+                // Lord 없이 comp 휴면으로 잠든 경비가 섞여 있어도 함께 깨운다.
+                CompCanBeDormant dormantComp =
+                    pawn.TryGetComp<CompCanBeDormant>();
+                if (dormantComp?.Awake == false)
+                {
+                    dormantComp.WakeUp();
+                }
+            }
         }
 
         public void CompleteRecovery()
@@ -191,12 +661,22 @@ namespace MaidnoidAdventures
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_References.Look(ref archive, "archive");
             Scribe_Values.Look(ref completed, "completed", false);
+            Scribe_Values.Look(
+                ref guardsConfigured,
+                "guardsConfigured",
+                false);
+            Scribe_References.Look(ref guardMap, "guardMap");
+            Scribe_References.Look(ref targetSite, "targetSite");
         }
     }
 
     public sealed class QuestNode_MaidnoidVivianFinalPrimer : QuestNode
     {
+        public SlateRef<Thing> archive;
+        public SlateRef<List<Thing>> archives;
+        public SlateRef<WorldObject> site;
         public SlateRef<string> outSignalComplete;
 
         protected override bool TestRunInt(Slate slate)
@@ -215,8 +695,21 @@ namespace MaidnoidAdventures
         protected override void RunInt()
         {
             Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            Thing resolvedArchive = archive.GetValue(slate);
+            if (resolvedArchive == null)
+            {
+                List<Thing> generatedArchives = archives.GetValue(slate);
+                if (generatedArchives != null
+                    && generatedArchives.Count > 0)
+                {
+                    resolvedArchive = generatedArchives[0];
+                }
+            }
+
             var part = new QuestPart_MaidnoidVivianFinalPrimer
             {
+                archive = resolvedArchive,
+                targetSite = site.GetValue(slate),
                 inSignalEnable =
                     RimWorld.QuestGen.QuestGen.quest.InitiateSignal
             };
