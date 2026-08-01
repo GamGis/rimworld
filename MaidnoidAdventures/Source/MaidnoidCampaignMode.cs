@@ -514,6 +514,7 @@ namespace MaidnoidAdventures
     {
         public bool requiresMechlink;
         public MaidnoidMilestone requiredMilestone;
+        public List<MaidnoidMilestone> requiredMilestones;
         public MaidnoidMilestone blockedByMilestone;
     }
 
@@ -612,6 +613,22 @@ namespace MaidnoidAdventures
                 && !campaign.HasMilestone(extension.requiredMilestone))
             {
                 return false;
+            }
+
+            if (extension.requiredMilestones != null)
+            {
+                for (int index = 0;
+                    index < extension.requiredMilestones.Count;
+                    index++)
+                {
+                    MaidnoidMilestone required =
+                        extension.requiredMilestones[index];
+                    if (required != MaidnoidMilestone.None
+                        && !campaign.HasMilestone(required))
+                    {
+                        return false;
+                    }
+                }
             }
 
             return extension.blockedByMilestone == MaidnoidMilestone.None

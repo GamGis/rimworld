@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaPa00Contact</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->PA-00의 호출</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 1편 - PA-00의 호출\n\n신 셴롱 비행 편대가 남긴 잡음 사이에서 출처를 숨긴 회선 하나가 되살아났습니다. 회선의 주인은 자신을 PA-00 스틸모르건이라고 밝히며, 정착지의 메카노이드 교전 기록을 이미 장부에 적어 두었다고 말합니다.\n\n그녀의 제안을 직접 확인해야 합니다. 대화 선택은 말투와 장면 기억만 남기며 모르건 스코어나 보상을 바꾸지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidMagnaContact">
+          <outSignalComplete>ContactAccepted</outSignalComplete>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>ContactAccepted</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_ChapterTwo_FrontlineUnity</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaSignalDetected</requiredMilestone>
+        <blockedByMilestone>MagnaContactEstablished</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-1</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaSignalRelay</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->거함의 잔향</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 2편 - 거함의 잔향\n\n스틸모르건이 숨겨 둔 단방향 표지기 하나가 신 셴롱 상회의 손에 들어갔습니다. 그들은 표지기를 임시 중계소에 연결해 점프 엔진 서명과 포격 좌표를 역추적하고 있습니다.\n\n[allSitePartsDescriptions].\n\n중계소를 무력화하고 표지기의 항법 기록을 회수해야 합니다. 스코어와 경품은 원본 모르건 회선이 관리하며, 이 임무는 별도 점수를 지급하지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~9</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>0.7</factor>
+          <standardMinimum>350</standardMinimum>
+          <standardCap>1000</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_NeoShenlong</factionDefName>
+          <storeAs>siteFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MagnaSignalRelaySite</li>
+          </sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MagnaSignalRelaySite</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>단방향 표지기 회수</label>
+                <text>신 셴롱의 임시 중계소가 무력화되었습니다. 해체 중이던 표지기에서 거대한 함선의 좌표가 아니라, 함선과 연결된 소형 기체를 호출하기 위한 잘린 항법 기록이 발견되었습니다.\n\n스틸모르건은 이 정도면 회선을 다시 맞출 수 있다며 하루의 분석 시간을 요구합니다.</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>MagnaBeaconRecovered</milestone>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_MagnaPa00Contact</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaContactEstablished</requiredMilestone>
+        <blockedByMilestone>MagnaBeaconRecovered</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-2</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaSignalAnalysis</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->잘린 항법 기록</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 3편 - 잘린 항법 기록\n\n스틸모르건과 스틸비비안이 회수한 표지기의 항법 기록을 교차 분석하고 있습니다. 기록은 함선 본체의 좌표를 숨긴 채, 마그나 포트리스와 연결된 소형 기체가 안전하게 내려올 경로만 한 번 열도록 잘려 있습니다.\n\n분석에는 하루가 걸립니다. 별도의 작업 지시는 필요하지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidTimedInterlude">
+          <outSignalComplete>SignalStabilized</outSignalComplete>
+          <durationTicks>60000</durationTicks>
+          <activeDescriptionKey>MaidnoidAdventures_MagnaAnalysis_Progress</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_MagnaAnalysis_Complete</completedDescriptionKey>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>SignalStabilized</inSignalSuccess>
+          <milestone>MagnaSignalStabilized</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>SignalStabilized</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>마그나 회선 안정화</label>
+          <text>표지기의 항법 기록이 복원되었습니다. 좌표는 거대한 포격 함선 자체가 아니라, 그 함선과 연결된 마그나의 현지 기체가 정착지로 접근할 통로를 가리킵니다.\n\n스틸모르건이 회선 반대편의 마그나를 깨웠습니다. 최종 합류 여부는 통제관이 직접 확인합니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>SignalStabilized</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_MagnaSignalRelay</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaBeaconRecovered</requiredMilestone>
+        <blockedByMilestone>MagnaSignalStabilized</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-3</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaArrival</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->작은 몸의 거함</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 4편 - 작은 몸의 거함\n\n회선 반대편에서 ST-06 마그나 포트리스가 응답했습니다. 그녀의 본체는 차원포격을 수행하는 거대한 함선이며, 정착지로 내려오는 것은 본체와 연결된 현지 운용 기체입니다.\n\n마그나와 직접 이야기한 뒤 합류를 승인해야 합니다. 합류와 감독자 배정, 모르건 튠, 스코어와 무장 강화는 원본 마그나 포트리스 시스템을 그대로 사용합니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidMagnaArrival">
+          <outSignalComplete>MagnaArrived</outSignalComplete>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>MagnaArrived</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_MagnaSignalAnalysis</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaSignalStabilized</requiredMilestone>
+        <blockedByMilestone>MagnaArrivalUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-4</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaFieldTest</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>450</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->첫 포격선</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->2장 5편 - 첫 포격선\n\n표지기를 잃은 신 셴롱 상회가 점프 엔진 기록을 회수하기 위해 지상 타격대를 보냈습니다. 마그나는 이것을 자신의 현지 기체와 통제관의 지휘 체계를 시험할 첫 전투로 삼겠다고 합니다.\n\n하루 뒤 도착하는 타격대를 격퇴해야 합니다. 습격 규모는 이야기꾼 난이도를 따르되 표준 난이도 기준 1,200점을 넘지 않습니다. 완료 점수는 따로 주지 않으며, 처치한 적대 메카노이드의 스코어만 원본 규칙대로 기록됩니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidMagnaFieldTest">
+          <outSignalComplete>FieldTestComplete</outSignalComplete>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>FieldTestComplete</inSignalSuccess>
+          <milestone>MagnaFieldTestCompleted</milestone>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>FieldTestComplete</inSignalSuccess>
+          <milestone>MagnaChapterTwoCompleted</milestone>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>FieldTestComplete</inSignalSuccess>
+          <milestone>AzurContactUnlocked</milestone>
+        </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>FieldTestComplete</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>마그나 전선 정착</label>
+          <text>신 셴롱의 타격대가 무너졌습니다. 마그나는 작은 기체의 관절과 정착지 사격선에 적응했고, 스틸모르건은 그동안 누적된 전과 장부와 이후 스코어를 원본 회선에서 계속 관리합니다.\n\n격퇴한 타격대의 항법 식별값에서 ST-02 아주르트레일이 감시하던 외곽 항로가 확인되었습니다. 마그나가 신 셴롱식 점프 엔진 서명을 읽어 회선을 넘겼고, 아주르가 다음 교섭에 응답했습니다.\n\n2장이 완료되었습니다. 마그나 합류와 모르건 장기 강화선이 열렸으며, 3장 광역 항로 개척이 이어집니다.</text>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>FieldTestComplete</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_MagnaArrival</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaArrivalUnlocked</requiredMilestone>
+        <blockedByMilestone>MagnaChapterTwoCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>2-5</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

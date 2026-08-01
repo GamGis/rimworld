@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 3편 - 첫 순찰\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 대규모 부대가 아니라 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions].\n\n솔티와 댄디라이언을 포함한 원정대를 보내 정찰 캠프를 무력화하십시오. 캠프의 통신 기록은 뒤따르는 회수대의 보급 경로를 찾는 단서가 됩니다.</li>
+        <li>questDescription->1장 3편 - 첫 순찰\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 대규모 부대가 아니라 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions].\n\n솔티와 댄디라이언을 포함한 원정대를 보내 정찰 캠프를 무력화해야 합니다. 캠프의 통신 기록은 뒤따르는 회수대의 보급 경로를 찾는 단서가 됩니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -140,7 +140,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 4편 - 보급 차단\n\n정찰 기록에는 유니카 회수대가 정착지로 오기 전에 탄약과 감정 장비를 넘겨받는 임시 보급 중계 거점이 표시되어 있습니다. 이곳을 치면 회수대를 없앨 수는 없지만, 이동 시점과 압류 목록을 먼저 확인할 수 있습니다.\n\n[allSitePartsDescriptions].\n\n중계 거점을 공략해 보급을 끊고 하역표를 회수하십시오. 라이언하트 현지 분대가 처음으로 스스로 선택한 전장을 만드는 작전입니다.</li>
+        <li>questDescription->1장 4편 - 보급 차단\n\n정찰 기록에는 유니카 회수대가 정착지로 오기 전에 탄약과 감정 장비를 넘겨받는 임시 보급 중계 거점이 표시되어 있습니다. 이곳을 치면 회수대를 없앨 수는 없지만, 이동 시점과 압류 목록을 먼저 확인할 수 있습니다.\n\n[allSitePartsDescriptions].\n\n중계 거점을 공략해 보급을 끊고 하역표를 회수해야 합니다. 라이언하트 현지 분대가 처음으로 스스로 선택한 전장을 만드는 작전입니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -383,7 +383,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 8편 - 현지 전선 보고\n\n솔티라이언은 회수대의 기록에서 신 셴롱 비행 편대의 접근 가능성을 확인했지만, 정착지의 준비가 끝나기 전에는 회신하지 않겠다고 결정했습니다.\n\n준비가 끝났을 때 플레이어 소속 솔티라이언을 우클릭해 현지 전선 보고를 받거나, 메크링크를 가진 정착민을 우클릭해 준비 완료 신호를 전송하십시오. 이 선택을 하기 전에는 다음 비행 편대 경고와 전투가 시작되지 않습니다.</li>
+        <li>questDescription->1장 8편 - 현지 전선 보고\n\n솔티라이언은 회수대의 기록에서 신 셴롱 비행 편대의 접근 가능성을 확인했지만, 정착지의 준비가 끝나기 전에는 회신하지 않겠다고 결정했습니다.\n\n준비가 끝났을 때 플레이어 소속 솔티라이언을 우클릭해 현지 전선 보고를 받거나, 메크링크를 가진 정착민을 우클릭해 준비 완료 신호를 전송해야 합니다. 이 선택을 하기 전에는 다음 비행 편대 경고와 전투가 시작되지 않습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

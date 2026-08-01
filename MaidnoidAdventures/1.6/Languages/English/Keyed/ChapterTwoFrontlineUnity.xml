@@ -2,24 +2,13 @@
 <LanguageData>
   <MaidnoidAdventures_ChapterTwo_RaidPending>Prepare for the Neo-Shenlong flight squadron expected within the next few days, as warned by SortieLion.</MaidnoidAdventures_ChapterTwo_RaidPending>
   <MaidnoidAdventures_ChapterTwo_RaidActive>Defeat the Neo-Shenlong Trading Company's flight squadron.</MaidnoidAdventures_ChapterTwo_RaidActive>
-  <MaidnoidAdventures_ChapterTwo_ContactPending>SortieLion is opening a channel to ST-02 Azurtrail.</MaidnoidAdventures_ChapterTwo_ContactPending>
-  <MaidnoidAdventures_ChapterTwo_Complete>The flight squadron was defeated and the ST-02 Azurtrail channel was opened.</MaidnoidAdventures_ChapterTwo_Complete>
+  <MaidnoidAdventures_ChapterTwo_ContactPending>SortieLion is isolating an unauthorized PA-00 channel from the squadron's static.</MaidnoidAdventures_ChapterTwo_ContactPending>
+  <MaidnoidAdventures_ChapterTwo_Complete>The flight squadron was defeated and an unauthorized PA-00 channel was detected.</MaidnoidAdventures_ChapterTwo_Complete>
 
   <MaidnoidAdventures_ChapterTwo_BriefingLabel>Flight squadron approach signal</MaidnoidAdventures_ChapterTwo_BriefingLabel>
   <MaidnoidAdventures_ChapterTwo_BriefingText>In response to the local frontline readiness signal, a small Neo-Shenlong flight squadron has turned toward the colony.\n\n“Chasing flying girls around on foot is exactly what they want. Hold your cover and cut them down when they descend. Once this is over, we can open the next channel.”\n\nThe squadron is expected within the next few days. SortieLion begins checking the colony's firing positions.</MaidnoidAdventures_ChapterTwo_BriefingText>
   <MaidnoidAdventures_ChapterTwo_RaidLabel>Neo-Shenlong flight squadron</MaidnoidAdventures_ChapterTwo_RaidLabel>
   <MaidnoidAdventures_ChapterTwo_RaidText>A flight squadron belonging to {0} is entering the colony. It is a copied formation of three Shurikes and three Honeywings.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
-
-  <MaidnoidAdventures_ChapterTwo_ContactTitle>First transmission with ST-02 Azurtrail</MaidnoidAdventures_ChapterTwo_ContactTitle>
-  <MaidnoidAdventures_ChapterTwo_ContactIntro>At one edge of the screen, Sortie pushes someone else into the channel.\n\n“Azur, we cleaned up the girls flying around under your name, so take some responsibility. If the sky stays empty, they'll come back the same way.”\n\nThe golden-eyed maidnoid narrows her eyes and offers an exceedingly graceful smile.\n\n“My, sister, charging me for brand management is terribly unfair. Still, this route and this colony appear to have more investment value than expected. I am ST-02 Azurtrail. Supply and reconnaissance flights are my specialty.”</MaidnoidAdventures_ChapterTwo_ContactIntro>
-  <MaidnoidAdventures_ChapterTwo_ContactChoice1>“Take charge of the colony's air power.”</MaidnoidAdventures_ChapterTwo_ContactChoice1>
-  <MaidnoidAdventures_ChapterTwo_ContactChoice2>“If this is an investment, we should settle the profit split first.”</MaidnoidAdventures_ChapterTwo_ContactChoice2>
-  <MaidnoidAdventures_ChapterTwo_ContactChoice3>“You can leave the paperwork to Sortie.”</MaidnoidAdventures_ChapterTwo_ContactChoice3>
-  <MaidnoidAdventures_ChapterTwo_ContactReply1>“A wise decision. Once I hold the sky and the routes, that shabby little wing will no longer pretend to own them.”\n\nAzur extends one hand and adds,\n\n“Naturally, as the supply network expands, my share might grow a little... I jest. Half in jest.”</MaidnoidAdventures_ChapterTwo_ContactReply1>
-  <MaidnoidAdventures_ChapterTwo_ContactReply2>“Oho, I do like someone who gets down to business.”\n\nFor the first time, Azur's smile brightens without affectation.\n\n“Supplies recovered from new routes go to the colony, and silver goes somewhere safe. I happen to know the safest place.”</MaidnoidAdventures_ChapterTwo_ContactReply2>
-  <MaidnoidAdventures_ChapterTwo_ContactReply3>“On those terms, I shall sign immediately.”\n\nOffscreen, Sortie protests, “Wait, why is my workload growing?” Azur pretends not to hear and nods elegantly.\n\n“A proper commander must know how to put the right person in the right place.”</MaidnoidAdventures_ChapterTwo_ContactReply3>
-  <MaidnoidAdventures_ChapterTwo_ContactContinue>Arrange the next negotiation with Azurtrail</MaidnoidAdventures_ChapterTwo_ContactContinue>
-  <MaidnoidAdventures_ChapterTwo_JoinRetry>No safe drop point could be secured for Azurtrail. Reopening the channel.</MaidnoidAdventures_ChapterTwo_JoinRetry>
 
   <MaidnoidAdventures_ChapterTwo_DebugIssued>Requested Chapter 1, Act 9: Frontline Unity.</MaidnoidAdventures_ChapterTwo_DebugIssued>
   <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>Chapter 1, Act 9: Frontline Unity could not be issued.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>

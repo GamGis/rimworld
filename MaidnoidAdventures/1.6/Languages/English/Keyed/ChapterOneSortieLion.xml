@@ -16,7 +16,7 @@
   <MaidnoidAdventures_ChapterOne_ArchivePresented>{0} presented the ST-01 command archive to {1}.</MaidnoidAdventures_ChapterOne_ArchivePresented>
 
   <MaidnoidAdventures_ChapterOne_ContactTitle>Transmission from ST-01 SortieLion</MaidnoidAdventures_ChapterOne_ContactTitle>
-  <MaidnoidAdventures_ChapterOne_ContactIntro>After several flickers, a maidnoid wearing a star-decorated hair tie leans abruptly into view.\n\n“Oh, you really found this record? Thank you! I'm ST-01 SortieLion, First Maid Captain. You can just call me Sortie.”\n\nShe smiles brightly while paging through the archive. The moment she finds asset queries from Unica and Neo-Shenlong, her eyes sharpen.\n\n“They're both digging through my old unit records. Calling a full formation now would overload your mechlink first. I'll descend and build a local unit with you.”</MaidnoidAdventures_ChapterOne_ContactIntro>
+  <MaidnoidAdventures_ChapterOne_ContactIntro>After several flickers, a black silhouette with a star-decorated hair tie and oversized gloves leans into view. The video block remains, but the voice is remarkably bright.\n\n“Oh, you really found this record? Thank you! I'm ST-01 SortieLion, First Maid Captain. You can just call me Sortie.”\n\nHer voice sharpens when she finds asset queries from Unica and Neo-Shenlong.\n\n“They're both digging through my old unit records. Calling a full formation now would overload your mechlink first. I'll descend and build a local unit with you.”</MaidnoidAdventures_ChapterOne_ContactIntro>
   <MaidnoidAdventures_ChapterOne_ContactChoice1>“I called to return your records first.”</MaidnoidAdventures_ChapterOne_ContactChoice1>
   <MaidnoidAdventures_ChapterOne_ContactChoice2>“The archive also mentioned your bet with Vivian.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
   <MaidnoidAdventures_ChapterOne_ContactChoice3>“Then take local command first.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
@@ -37,8 +37,8 @@
   <MaidnoidAdventures_ChapterOne_DebugIssued>Chapter 1 SortieLion quest scheduling requested.</MaidnoidAdventures_ChapterOne_DebugIssued>
   <MaidnoidAdventures_ChapterOne_DebugIssueFailed>Chapter 1 could not be issued. Check Scenario mode, Chapter 0 completion, and whether the same quest is already active.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
 
-  <MaidnoidAdventures_SortieAbility_ShieldLocked>Clear the first Chapter 3 frontier site to authorize Shield Squad support.</MaidnoidAdventures_SortieAbility_ShieldLocked>
-  <MaidnoidAdventures_SortieAbility_CompanyLocked>Recover enemy deployment data from a Chapter 4 outpost to authorize Company Drop.</MaidnoidAdventures_SortieAbility_CompanyLocked>
+  <MaidnoidAdventures_SortieAbility_ShieldLocked>Clear the first Chapter 4 lieutenant-front site to authorize Shield Squad support.</MaidnoidAdventures_SortieAbility_ShieldLocked>
+  <MaidnoidAdventures_SortieAbility_CompanyLocked>Recover enemy deployment data from a Chapter 5 outpost to authorize Company Drop.</MaidnoidAdventures_SortieAbility_CompanyLocked>
   <MaidnoidAdventures_SortieAbility_ShieldUnlocked>A new route has been linked to the ST-01 command net. SortieLion's Shield Squad support is now available.</MaidnoidAdventures_SortieAbility_ShieldUnlocked>
   <MaidnoidAdventures_SortieAbility_CompanyUnlocked>The recovered enemy deployment data has been integrated into the ST-01 command net. SortieLion's Company Drop is now available.</MaidnoidAdventures_SortieAbility_CompanyUnlocked>
 </LanguageData>

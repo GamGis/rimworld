@@ -14,7 +14,7 @@ namespace MaidnoidAdventures
     {
         RaidPending,
         RaidActive,
-        AwaitingAzurContact,
+        AwaitingMagnaSignal,
         Completed
     }
 
@@ -62,7 +62,6 @@ namespace MaidnoidAdventures
         private int nextActionTick = -1;
         private List<Pawn> trackedRaiders = new List<Pawn>();
         private bool briefingSent;
-        private bool contactWindowQueued;
 
         public override string DescriptionPart
         {
@@ -73,7 +72,7 @@ namespace MaidnoidAdventures
                     case MaidnoidChapterTwoStage.RaidActive:
                         return "MaidnoidAdventures_ChapterTwo_RaidActive"
                             .Translate();
-                    case MaidnoidChapterTwoStage.AwaitingAzurContact:
+                    case MaidnoidChapterTwoStage.AwaitingMagnaSignal:
                         return "MaidnoidAdventures_ChapterTwo_ContactPending"
                             .Translate();
                     case MaidnoidChapterTwoStage.Completed:
@@ -110,12 +109,12 @@ namespace MaidnoidAdventures
                             targetMap,
                             quest.id);
                         stage =
-                            MaidnoidChapterTwoStage.AwaitingAzurContact;
-                        QueueAzurContact();
+                            MaidnoidChapterTwoStage.AwaitingMagnaSignal;
+                        CompleteFrontline();
                     }
                     break;
-                case MaidnoidChapterTwoStage.AwaitingAzurContact:
-                    QueueAzurContact();
+                case MaidnoidChapterTwoStage.AwaitingMagnaSignal:
+                    CompleteFrontline();
                     break;
             }
         }
@@ -240,40 +239,16 @@ namespace MaidnoidAdventures
             return trackedRaiders.Count == 0;
         }
 
-        private void QueueAzurContact()
+        private void CompleteFrontline()
         {
-            if (contactWindowQueued)
-            {
-                return;
-            }
-
-            contactWindowQueued = true;
-            LongEventHandler.ExecuteWhenFinished(delegate
-            {
-                if (stage
-                    != MaidnoidChapterTwoStage.AwaitingAzurContact)
-                {
-                    contactWindowQueued = false;
-                    return;
-                }
-
-                Find.WindowStack.Add(
-                    new Dialog_MaidnoidAzurFirstContact(
-                        AcceptAzurContact));
-            });
-        }
-
-        private void AcceptAzurContact(int response)
-        {
-            if (stage != MaidnoidChapterTwoStage.AwaitingAzurContact)
+            if (stage != MaidnoidChapterTwoStage.AwaitingMagnaSignal)
             {
                 return;
             }
 
             MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
-                MaidnoidMilestone.AzurContactUnlocked);
+                MaidnoidMilestone.MagnaSignalDetected);
             stage = MaidnoidChapterTwoStage.Completed;
-            contactWindowQueued = false;
             Complete();
         }
 
@@ -312,7 +287,6 @@ namespace MaidnoidAdventures
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 trackedRaiders ??= new List<Pawn>();
-                contactWindowQueued = false;
             }
         }
     }
@@ -345,49 +319,6 @@ namespace MaidnoidAdventures
                 QuestGenUtility.HardcodedSignalWithQuestID(
                     outSignalComplete.GetValue(slate)));
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
-        }
-    }
-
-    internal sealed class Dialog_MaidnoidAzurFirstContact
-        : Dialog_MaidnoidChoiceDialogue
-    {
-        public Dialog_MaidnoidAzurFirstContact(Action<int> onAccepted)
-            : base(
-                "chapter2.azur.first_contact",
-                "Mech_Azurtrail",
-                "MaidnoidAdventures_ChapterTwo_ContactTitle"
-                    .Translate(),
-                "MaidnoidAdventures_ChapterTwo_ContactIntro"
-                    .Translate(),
-                "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south",
-                BuildChoices(),
-                onAccepted,
-                "MaidnoidAdventures_ChapterTwo_ContactContinue"
-                    .Translate())
-        {
-        }
-
-        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices()
-        {
-            var tones = new[]
-            {
-                MaidnoidDialogueTone.Direct,
-                MaidnoidDialogueTone.Warm,
-                MaidnoidDialogueTone.Playful
-            };
-            var choices = new List<MaidnoidDialogueChoice>();
-            for (int index = 0; index < tones.Length; index++)
-            {
-                choices.Add(
-                    new MaidnoidDialogueChoice(
-                        ("MaidnoidAdventures_ChapterTwo_ContactChoice"
-                            + (index + 1)).Translate(),
-                        ("MaidnoidAdventures_ChapterTwo_ContactReply"
-                            + (index + 1)).Translate(),
-                        tones[index]));
-            }
-
-            return choices;
         }
     }
 

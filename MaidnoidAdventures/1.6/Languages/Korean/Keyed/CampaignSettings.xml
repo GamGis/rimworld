@@ -21,7 +21,7 @@
   <MaidnoidAdventures_Briefing_OverviewTitle>연속 서사로 여는 메이드노이드 부대</MaidnoidAdventures_Briefing_OverviewTitle>
   <MaidnoidAdventures_Briefing_OverviewBody>이 이야기는 시나리오 모드로 고정되었습니다. 원본 애드온의 즉시 합류 대신, 메크링크 통신과 연속 임무를 따라 실버테크의 지휘관과 부대 기체를 차례로 해금합니다.&#10;&#10;개척선단이 단서를 찾고, 정착지가 현장을 탐사·회수하며, 비비안 계열이 분석한 기술을 각 부대가 시험하는 흐름으로 캠페인이 이어집니다.</MaidnoidAdventures_Briefing_OverviewBody>
   <MaidnoidAdventures_Briefing_RulesTitle>해금과 생산 제한</MaidnoidAdventures_Briefing_RulesTitle>
-  <MaidnoidAdventures_Briefing_RulesBody>• 장급·부관급·고위 기체는 각자의 임무를 완료하기 전에는 생산할 수 없습니다.&#10;&#10;• 고유한 인격을 가진 기체는 원칙적으로 한 기만 운용합니다. 양산형 부대도 해당 사단의 생산선 임무를 완료한 뒤 생산할 수 있습니다.&#10;&#10;• 퀘스트 성공으로 얻은 해금은 이 저장에 영구 기록되며, 같은 성공 신호가 반복되어도 보상은 한 번만 적용됩니다.</MaidnoidAdventures_Briefing_RulesBody>
+  <MaidnoidAdventures_Briefing_RulesBody>• 장급·부관급·고위 기체는 각자의 임무를 완료하기 전에는 생산할 수 없습니다.&#10;&#10;• 고유한 인격을 가진 기체는 원칙적으로 한 기만 운용합니다. 양산형 부대도 해당 사단의 생산선 임무를 완료한 뒤 생산할 수 있습니다.&#10;&#10;• 임무 성공으로 얻은 해금은 이 저장에 영구 기록되며, 같은 성공 신호가 반복되어도 보상은 한 번만 적용됩니다.</MaidnoidAdventures_Briefing_RulesBody>
   <MaidnoidAdventures_Briefing_FirstObjectiveTitle>메크링크와 첫 접촉</MaidnoidAdventures_Briefing_FirstObjectiveTitle>
   <MaidnoidAdventures_Briefing_FirstObjectiveBody>첫 목표는 메크링크를 확보하는 것입니다. 시나리오 모드에서는 메크링크 설치 직후 원본 스틸비비안 합류 제안을 바로 띄우지 않습니다.&#10;&#10;그 대신 ST-00 스틸비비안의 궤도 회선과 접촉하는 첫 장을 거쳐 협력 권한과 비비안 계열의 해금을 진행합니다.</MaidnoidAdventures_Briefing_FirstObjectiveBody>
   <MaidnoidAdventures_Briefing_Once>이 안내는 이 저장에서 한 번만 표시됩니다.</MaidnoidAdventures_Briefing_Once>

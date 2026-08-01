@@ -1,0 +1,721 @@
+using System;
+using System.Collections.Generic;
+using LudeonTK;
+using RimWorld;
+using RimWorld.QuestGen;
+using UnityEngine;
+using VEF.Storyteller;
+using Verse;
+using Verse.Grammar;
+
+namespace MaidnoidAdventures
+{
+    internal static class MaidnoidMagnaChapterUtility
+    {
+        public const string ContactQuestDefName =
+            "MaidnoidAdventures_MagnaPa00Contact";
+        public const string ArrivalQuestDefName =
+            "MaidnoidAdventures_MagnaArrival";
+        public const string FieldTestQuestDefName =
+            "MaidnoidAdventures_MagnaFieldTest";
+        public const string ShenlongFactionDefName =
+            "MaidnoidAdventures_NeoShenlong";
+        private const string MagnaDefName = "Mech_Magna";
+
+        public static bool HasPlayerMagna()
+        {
+            IEnumerable<Pawn> pawns =
+                PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            foreach (Pawn pawn in pawns)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == MagnaDefName)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static Pawn FindPlayerMagnaOnHomeMap()
+        {
+            List<Map> maps = Find.Maps;
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.IsPlayerHome != true)
+                {
+                    continue;
+                }
+
+                IReadOnlyList<Pawn> pawns =
+                    map.mapPawns.AllPawnsSpawned;
+                for (int pawnIndex = 0;
+                     pawnIndex < pawns.Count;
+                     pawnIndex++)
+                {
+                    Pawn pawn = pawns[pawnIndex];
+                    if (pawn?.Faction == Faction.OfPlayer
+                        && pawn.def?.defName == MagnaDefName)
+                    {
+                        return pawn;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        public static bool TrySchedule(string questDefName)
+        {
+            QuestScriptDef questDef =
+                DefDatabase<QuestScriptDef>.GetNamedSilentFail(
+                    questDefName);
+            GameComponent_QuestChains chains =
+                Current.Game?.GetComponent<GameComponent_QuestChains>();
+            return questDef != null
+                && chains != null
+                && chains.TryScheduleQuest(questDef);
+        }
+    }
+
+    public sealed class QuestPart_MaidnoidMagnaContact
+        : QuestPartActivable
+    {
+        private bool completed;
+        private bool dialogueQueued;
+
+        public override string DescriptionPart =>
+            completed
+                ? "MaidnoidAdventures_MagnaContact_Complete".Translate()
+                : "MaidnoidAdventures_MagnaContact_Awaiting".Translate();
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (completed
+                || dialogueQueued
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+            {
+                return;
+            }
+
+            dialogueQueued = true;
+            int score =
+                MagnaFortressArrivalAdapter.ReadStoredMorganScore();
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                if (completed)
+                {
+                    dialogueQueued = false;
+                    return;
+                }
+
+                Find.WindowStack.Add(
+                    new Dialog_MaidnoidMorganContact(
+                        score,
+                        AcceptContact));
+            });
+        }
+
+        private void AcceptContact(int response)
+        {
+            if (completed)
+            {
+                return;
+            }
+
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MagnaContactEstablished);
+            completed = true;
+            dialogueQueued = false;
+            Complete();
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref completed, "completed", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                dialogueQueued = false;
+            }
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidMagnaContact : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaSignalDetected)
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaContactEstablished)
+                && MaidnoidChapterZeroUtility.HasPlayerMechlink();
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            var part = new QuestPart_MaidnoidMagnaContact
+            {
+                inSignalEnable =
+                    RimWorld.QuestGen.QuestGen.quest.InitiateSignal
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            RimWorld.QuestGen.QuestGen.quest.AddPart(part);
+        }
+    }
+
+    internal sealed class Dialog_MaidnoidMorganContact
+        : Dialog_MaidnoidChoiceDialogue
+    {
+        public Dialog_MaidnoidMorganContact(
+            int score,
+            Action<int> onAccepted)
+            : base(
+                "chapter2.morgan.pa00_contact",
+                "Mech_Morgan",
+                "MaidnoidAdventures_MagnaContact_Title".Translate(),
+                "MaidnoidAdventures_MagnaContact_Intro"
+                    .Translate(Mathf.Max(0, score)),
+                "UI/MaidnoidAdventures/Portraits/Morgan_Silhouette",
+                BuildChoices(),
+                onAccepted,
+                "MaidnoidAdventures_MagnaContact_Continue".Translate(),
+                "Things/Pawn/Mechanoid/Morgan/Morgan_south")
+        {
+        }
+
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices()
+        {
+            var tones = new[]
+            {
+                MaidnoidDialogueTone.Direct,
+                MaidnoidDialogueTone.Warm,
+                MaidnoidDialogueTone.Playful
+            };
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < tones.Length; index++)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        ("MaidnoidAdventures_MagnaContact_Choice"
+                            + (index + 1)).Translate(),
+                        ("MaidnoidAdventures_MagnaContact_Reply"
+                            + (index + 1)).Translate(),
+                        tones[index]));
+            }
+
+            return choices;
+        }
+    }
+
+    public sealed class QuestPart_MaidnoidMagnaArrival
+        : QuestPartActivable
+    {
+        private const int RetryTicks = 2500;
+
+        private bool dialogueAccepted;
+        private bool completed;
+        private bool dialogueQueued;
+        private int nextGrantTick = -1;
+
+        public override string DescriptionPart
+        {
+            get
+            {
+                if (completed)
+                {
+                    return "MaidnoidAdventures_MagnaArrival_Complete"
+                        .Translate();
+                }
+
+                return dialogueAccepted
+                    ? "MaidnoidAdventures_MagnaArrival_Inbound"
+                        .Translate()
+                    : "MaidnoidAdventures_MagnaArrival_Awaiting"
+                        .Translate();
+            }
+        }
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (completed
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+            {
+                return;
+            }
+
+            if (!dialogueAccepted)
+            {
+                QueueDialogue();
+                return;
+            }
+
+            if (MaidnoidMagnaChapterUtility.HasPlayerMagna())
+            {
+                completed = true;
+                Complete();
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            if (nextGrantTick < 0 || now >= nextGrantTick)
+            {
+                MagnaFortressArrivalAdapter.TryGrantScenarioMagna();
+                nextGrantTick = now + RetryTicks;
+            }
+        }
+
+        private void QueueDialogue()
+        {
+            if (dialogueQueued)
+            {
+                return;
+            }
+
+            dialogueQueued = true;
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                if (dialogueAccepted || completed)
+                {
+                    dialogueQueued = false;
+                    return;
+                }
+
+                Find.WindowStack.Add(
+                    new Dialog_MaidnoidMagnaArrival(
+                        AcceptArrival));
+            });
+        }
+
+        private void AcceptArrival(int response)
+        {
+            if (dialogueAccepted || completed)
+            {
+                return;
+            }
+
+            dialogueAccepted = true;
+            dialogueQueued = false;
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MagnaArrivalUnlocked);
+            MagnaFortressArrivalAdapter.TryGrantScenarioMagna();
+            nextGrantTick =
+                (Find.TickManager?.TicksGame ?? 0) + RetryTicks;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(
+                ref dialogueAccepted,
+                "dialogueAccepted",
+                false);
+            Scribe_Values.Look(ref completed, "completed", false);
+            Scribe_Values.Look(
+                ref nextGrantTick,
+                "nextGrantTick",
+                -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                dialogueQueued = false;
+            }
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidMagnaArrival : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaSignalStabilized)
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaArrivalUnlocked)
+                && MaidnoidChapterZeroUtility.HasPlayerMechlink()
+                && Find.AnyPlayerHomeMap != null;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            var part = new QuestPart_MaidnoidMagnaArrival
+            {
+                inSignalEnable =
+                    RimWorld.QuestGen.QuestGen.quest.InitiateSignal
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            RimWorld.QuestGen.QuestGen.quest.AddPart(part);
+        }
+    }
+
+    internal sealed class Dialog_MaidnoidMagnaArrival
+        : Dialog_MaidnoidChoiceDialogue
+    {
+        public Dialog_MaidnoidMagnaArrival(Action<int> onAccepted)
+            : base(
+                "chapter2.magna.arrival",
+                "Mech_Magna",
+                "MaidnoidAdventures_MagnaArrival_Title".Translate(),
+                "MaidnoidAdventures_MagnaArrival_Intro".Translate(),
+                "UI/MaidnoidAdventures/Portraits/Magna_Silhouette",
+                BuildChoices(),
+                onAccepted,
+                "MaidnoidAdventures_MagnaArrival_Continue".Translate(),
+                "Things/Pawn/Mechanoid/Magna/Magna_south")
+        {
+        }
+
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices()
+        {
+            var tones = new[]
+            {
+                MaidnoidDialogueTone.Direct,
+                MaidnoidDialogueTone.Warm,
+                MaidnoidDialogueTone.Playful
+            };
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < tones.Length; index++)
+            {
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        ("MaidnoidAdventures_MagnaArrival_Choice"
+                            + (index + 1)).Translate(),
+                        ("MaidnoidAdventures_MagnaArrival_Reply"
+                            + (index + 1)).Translate(),
+                        tones[index]));
+            }
+
+            return choices;
+        }
+    }
+
+    internal enum MaidnoidMagnaFieldTestStage
+    {
+        Warning,
+        Active,
+        Completed
+    }
+
+    public sealed class QuestPart_MaidnoidMagnaFieldTest
+        : QuestPartActivable
+    {
+        private const int WarningTicks = 60000;
+        private const int RetryTicks = 2500;
+
+        private MaidnoidMagnaFieldTestStage stage;
+        private Map targetMap;
+        private int raidTick = -1;
+        private bool warningSent;
+        private List<Pawn> trackedRaiders = new List<Pawn>();
+
+        public override string DescriptionPart
+        {
+            get
+            {
+                switch (stage)
+                {
+                    case MaidnoidMagnaFieldTestStage.Active:
+                        return "MaidnoidAdventures_MagnaFieldTest_Active"
+                            .Translate();
+                    case MaidnoidMagnaFieldTestStage.Completed:
+                        return "MaidnoidAdventures_MagnaFieldTest_Complete"
+                            .Translate();
+                    default:
+                        return "MaidnoidAdventures_MagnaFieldTest_Warning"
+                            .Translate();
+                }
+            }
+        }
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+            {
+                return;
+            }
+
+            if (stage == MaidnoidMagnaFieldTestStage.Warning)
+            {
+                PrepareRaid();
+            }
+            else if (stage == MaidnoidMagnaFieldTestStage.Active
+                && WaveDefeated())
+            {
+                stage = MaidnoidMagnaFieldTestStage.Completed;
+                trackedRaiders.Clear();
+                MaidnoidCampaignThreatUtility.Release(
+                    targetMap,
+                    quest.id);
+                Complete();
+            }
+        }
+
+        private void PrepareRaid()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (targetMap?.IsPlayerHome != true)
+            {
+                targetMap = Find.AnyPlayerHomeMap;
+            }
+
+            if (targetMap == null)
+            {
+                raidTick = now + RetryTicks;
+                return;
+            }
+
+            MaidnoidCampaignThreatUtility.Reserve(targetMap, quest.id);
+            if (!warningSent)
+            {
+                warningSent = true;
+                raidTick = now + WarningTicks;
+                Find.LetterStack?.ReceiveLetter(
+                    "MaidnoidAdventures_MagnaFieldTest_BriefingLabel"
+                        .Translate(),
+                    "MaidnoidAdventures_MagnaFieldTest_BriefingText"
+                        .Translate(),
+                    LetterDefOf.ThreatSmall,
+                    new TargetInfo(targetMap.Center, targetMap));
+            }
+
+            if (now < raidTick
+                || !MaidnoidCampaignThreatUtility.CanLaunch(
+                    targetMap,
+                    quest.id))
+            {
+                return;
+            }
+
+            if (!TryStartRaid())
+            {
+                raidTick = now + RetryTicks;
+            }
+        }
+
+        private bool TryStartRaid()
+        {
+            Faction faction =
+                MaidnoidChapterOneUtility.FindLivingFaction(
+                    MaidnoidMagnaChapterUtility.ShenlongFactionDefName);
+            if (faction == null || targetMap == null)
+            {
+                return false;
+            }
+
+            var before = new HashSet<int>();
+            IReadOnlyList<Pawn> mapPawns =
+                targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < mapPawns.Count; index++)
+            {
+                before.Add(mapPawns[index].thingIDNumber);
+            }
+
+            IncidentParms parms =
+                StorytellerUtility.DefaultParmsNow(
+                    IncidentCategoryDefOf.ThreatBig,
+                    targetMap);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+            parms.points =
+                MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                    parms.points,
+                    0.8f,
+                    450f,
+                    1200f);
+
+            if (!RimWorld.IncidentDefOf.RaidEnemy.Worker.TryExecute(
+                    parms))
+            {
+                return false;
+            }
+
+            trackedRaiders.Clear();
+            mapPawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < mapPawns.Count; index++)
+            {
+                Pawn pawn = mapPawns[index];
+                if (!before.Contains(pawn.thingIDNumber)
+                    && pawn.Faction == faction)
+                {
+                    trackedRaiders.Add(pawn);
+                }
+            }
+
+            if (trackedRaiders.Count == 0)
+            {
+                return false;
+            }
+
+            stage = MaidnoidMagnaFieldTestStage.Active;
+            raidTick = -1;
+            return true;
+        }
+
+        private bool WaveDefeated()
+        {
+            if (trackedRaiders == null || trackedRaiders.Count == 0)
+            {
+                return true;
+            }
+
+            for (int index = trackedRaiders.Count - 1;
+                 index >= 0;
+                 index--)
+            {
+                Pawn pawn = trackedRaiders[index];
+                if (pawn == null
+                    || pawn.Destroyed
+                    || pawn.Dead
+                    || pawn.Downed
+                    || !pawn.Spawned
+                    || pawn.Map != targetMap
+                    || pawn.Faction == Faction.OfPlayer)
+                {
+                    trackedRaiders.RemoveAt(index);
+                }
+            }
+
+            return trackedRaiders.Count == 0;
+        }
+
+        public override void Cleanup()
+        {
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+            base.Cleanup();
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(
+                ref stage,
+                "stage",
+                MaidnoidMagnaFieldTestStage.Warning);
+            Scribe_References.Look(ref targetMap, "targetMap");
+            Scribe_Values.Look(ref raidTick, "raidTick", -1);
+            Scribe_Values.Look(ref warningSent, "warningSent", false);
+            Scribe_Collections.Look(
+                ref trackedRaiders,
+                "trackedRaiders",
+                LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                trackedRaiders ??= new List<Pawn>();
+            }
+        }
+
+        public override void AssignDebugData()
+        {
+            base.AssignDebugData();
+            warningSent = true;
+            raidTick = (Find.TickManager?.TicksGame ?? 0) + 60;
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidMagnaFieldTest : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaArrivalUnlocked)
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaFieldTestCompleted)
+                && MaidnoidMagnaChapterUtility
+                    .FindPlayerMagnaOnHomeMap() != null
+                && MaidnoidChapterOneUtility.FindLivingFaction(
+                    MaidnoidMagnaChapterUtility
+                        .ShenlongFactionDefName) != null;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = RimWorld.QuestGen.QuestGen.slate;
+            var part = new QuestPart_MaidnoidMagnaFieldTest
+            {
+                inSignalEnable =
+                    RimWorld.QuestGen.QuestGen.quest.InitiateSignal
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            RimWorld.QuestGen.QuestGen.quest.AddPart(part);
+        }
+    }
+
+    public static class MaidnoidMagnaChapterDebugActions
+    {
+        [DebugAction(
+            "Maidnoid Adventures",
+            "2장 1편: PA-00의 호출 임무 발행",
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void IssueContact()
+        {
+            ShowResult(
+                MaidnoidMagnaChapterUtility.TrySchedule(
+                    MaidnoidMagnaChapterUtility.ContactQuestDefName));
+        }
+
+        [DebugAction(
+            "Maidnoid Adventures",
+            "2장 4편: 작은 몸의 거함 임무 발행",
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void IssueArrival()
+        {
+            ShowResult(
+                MaidnoidMagnaChapterUtility.TrySchedule(
+                    MaidnoidMagnaChapterUtility.ArrivalQuestDefName));
+        }
+
+        [DebugAction(
+            "Maidnoid Adventures",
+            "2장 5편: 첫 포격선 임무 발행",
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void IssueFieldTest()
+        {
+            ShowResult(
+                MaidnoidMagnaChapterUtility.TrySchedule(
+                    MaidnoidMagnaChapterUtility.FieldTestQuestDefName));
+        }
+
+        private static void ShowResult(bool scheduled)
+        {
+            Messages.Message(
+                scheduled
+                    ? "MaidnoidAdventures_MagnaDebug_Issued".Translate()
+                    : "MaidnoidAdventures_MagnaDebug_Failed".Translate(),
+                scheduled
+                    ? MessageTypeDefOf.PositiveEvent
+                    : MessageTypeDefOf.RejectInput,
+                false);
+        }
+    }
+}

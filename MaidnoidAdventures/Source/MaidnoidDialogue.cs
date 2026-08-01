@@ -150,19 +150,22 @@ namespace MaidnoidAdventures
         public readonly MaidnoidDialogueTone Tone;
         public readonly bool Enabled;
         public readonly string DisabledReason;
+        public readonly string ReplyPortraitPath;
 
         public MaidnoidDialogueChoice(
             string label,
             string reply,
             MaidnoidDialogueTone tone,
             bool enabled = true,
-            string disabledReason = null)
+            string disabledReason = null,
+            string replyPortraitPath = null)
         {
             Label = label ?? string.Empty;
             Reply = reply ?? string.Empty;
             Tone = tone;
             Enabled = enabled;
             DisabledReason = disabledReason ?? string.Empty;
+            ReplyPortraitPath = replyPortraitPath;
         }
     }
 
@@ -177,6 +180,7 @@ namespace MaidnoidAdventures
         private readonly string title;
         private readonly string intro;
         private readonly string portraitPath;
+        private readonly string replyPortraitPath;
         private readonly IReadOnlyList<MaidnoidDialogueChoice> choices;
         private readonly Action<int> onAccepted;
         private readonly string continueLabel;
@@ -184,6 +188,7 @@ namespace MaidnoidAdventures
         private int selectedResponse = -1;
         private Vector2 scrollPosition;
         private Texture2D portrait;
+        private string loadedPortraitPath;
 
         public override Vector2 InitialSize => new Vector2(900f, 680f);
 
@@ -195,13 +200,15 @@ namespace MaidnoidAdventures
             string portraitPath,
             IReadOnlyList<MaidnoidDialogueChoice> choices,
             Action<int> onAccepted,
-            string continueLabel = null)
+            string continueLabel = null,
+            string replyPortraitPath = null)
         {
             this.sceneId = sceneId;
             this.speakerDefName = speakerDefName;
             this.title = title ?? string.Empty;
             this.intro = intro ?? string.Empty;
             this.portraitPath = portraitPath;
+            this.replyPortraitPath = replyPortraitPath;
             this.choices = choices
                 ?? Array.Empty<MaidnoidDialogueChoice>();
             this.onAccepted = onAccepted;
@@ -230,11 +237,24 @@ namespace MaidnoidAdventures
                 PortraitWidth,
                 inRect.height - 54f);
             Widgets.DrawMenuSection(portraitRect);
-            if (!portraitPath.NullOrEmpty())
+            string choicePortraitPath = selectedResponse >= 0
+                ? choices[selectedResponse].ReplyPortraitPath
+                : null;
+            string activePortraitPath = selectedResponse < 0
+                ? portraitPath
+                : !choicePortraitPath.NullOrEmpty()
+                    ? choicePortraitPath
+                    : !replyPortraitPath.NullOrEmpty()
+                        ? replyPortraitPath
+                        : portraitPath;
+            if (loadedPortraitPath != activePortraitPath)
             {
-                portrait ??= ContentFinder<Texture2D>.Get(
-                    portraitPath,
-                    false);
+                loadedPortraitPath = activePortraitPath;
+                portrait = activePortraitPath.NullOrEmpty()
+                    ? null
+                    : ContentFinder<Texture2D>.Get(
+                        activePortraitPath,
+                        false);
             }
 
             if (portrait != null)

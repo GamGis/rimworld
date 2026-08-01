@@ -143,7 +143,7 @@ namespace MaidnoidAdventures
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Lionetta",
-                MaidnoidMilestone.SortieDivisionComplete,
+                MaidnoidMilestone.SortieLionettaProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Azurtrail",
@@ -173,8 +173,9 @@ namespace MaidnoidAdventures
                 "Mech_Shepherdi"),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Magellan",
-                MaidnoidMilestone.AzurDivisionComplete,
-                MaidnoidProductionTier.MassProduced),
+                MaidnoidMilestone.MagellanProductionUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_Magellan"),
             new MaidnoidProductionRule(
                 "Gestate_Mech_DARaven",
                 MaidnoidMilestone.DaggerRavenUnlocked,
@@ -182,8 +183,13 @@ namespace MaidnoidAdventures
                 "Mech_DARaven"),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Thirtyfox",
-                MaidnoidMilestone.AzurDivisionComplete,
+                MaidnoidMilestone.SortieThirtyfoxProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_TechRegina",
+                MaidnoidMilestone.TechReginaUnlocked,
+                MaidnoidProductionTier.UniqueIdentity,
+                "Mech_TechRegina"),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Marinecrew",
                 MaidnoidMilestone.MarinaProductionUnlocked,

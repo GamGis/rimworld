@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 4장 1편: 유니카의 잔해.
+  <!-- 5장 1편: 유니카의 잔해.
        유니카 재건 선단의 해체장을 공략해 셰퍼디 잔해와 인격 데이터 일부를 회수한다.
-       4장 2편(셴롱의 도약로)과 병렬이며, 둘 다 성공해야 5장이 열린다(마일스톤 UnicaIntelRecovered / ShenlongIntelRecovered).
+       5장 2편(셴롱의 도약로)과 병렬이며, 둘 다 성공해야 5장 3편의 대조 분석이 열린다.
        사이트는 MA-004 전용 SitePartDef(해체장)와 세력을 강제해 다른 세력·다른 퀘스트와 섞이지 않게 한다. -->
   <QuestScriptDef>
     <defName>MaidnoidAdventures_UnicaWreckage</defName>
@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->4장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions].\n\n해체장을 공략해 잔해를 회수하십시오. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
+        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions].\n\n해체장을 공략해 잔해를 회수해야 합니다. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -37,34 +37,22 @@
           <def>Util_AdjustPointsForDistantFight</def>
         </li>
 
-        <!-- 4장은 네 계열 지휘관을 모두 확보한 뒤이므로 난이도를 가파르게 올린다(사용자 결정).
-             하한선(minThreatPoints)이 아니라 포인트 자체를 1.5배로 키운다 — 하한선은 자격 조건이라
+        <!-- 5장은 네 계열 지휘관을 모두 확보한 뒤이므로 난이도를 가파르게 올린다(사용자 결정).
+             하한선(minThreatPoints)이 아니라 포인트 자체를 1.5배로 키운다. 하한선은 자격 조건이라
              올리면 사이트가 후보에서 빠져 퀘스트가 생성되지 않는다(SitePartDef 주석 참고).
-             거리 보정 뒤에 곱하므로 원거리 완화는 그대로 유지된다. -->
-        <li Class="QuestNode_EvaluateSimpleCurve">
-          <value>$points</value>
-          <storeAs>points</storeAs>
-          <curve>
-            <points>
-              <li>   35,    52</li>
-              <li>  175,   262</li>
-              <li>  300,   450</li>
-              <li>  600,   900</li>
-              <li> 1000,  1500</li>
-              <li> 1400,  2100</li>
-              <li> 2000,  3000</li>
-              <li> 2500,  3750</li>
-            </points>
-          </curve>
-        </li>
+             거리 보정 뒤에 곱하므로 원거리 완화는 그대로 유지된다.
 
-        <!-- 0~5장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
-             현재 points에는 이미 이야기꾼 난이도 배율이 들어 있으므로 상한만 같은 배율로 환산한다. -->
+             종전에는 이 1.5배를 QuestNode_EvaluateSimpleCurve 로 따로 걸고 아래 예산 노드는
+             factor 1 로 하한·상한만 맡았다. 그 커브는 전 구간 기울기가 정확히 1.5인 선형이라
+             배율 노드 하나로 합쳐도 결과가 같고, 5장 배율을 한 곳에서 비교할 수 있다.
+
+             0~6장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
+             현재 points에는 이미 이야기꾼 난이도 배율이 들어 있으므로 하한·상한만 같은 배율로 환산한다. -->
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>1</factor>
+          <factor>1.5</factor>
           <!-- 수석 감정관 290 CP와 최소 호위대를 같은 예산 안에 배치한다.
-               전투 설계 정본의 4장 1편 하한 500과 일치. -->
+               전투 설계 정본의 5장 1편 하한 500과 일치. -->
           <standardMinimum>500</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
@@ -135,11 +123,11 @@
       </li>
       <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
         <requiresMechlink>true</requiresMechlink>
-        <requiredMilestone>AzurChapterTwoCompleted</requiredMilestone>
+        <requiredMilestone>LieutenantChapterCompleted</requiredMilestone>
         <blockedByMilestone>UnicaIntelRecovered</blockedByMilestone>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
-        <number>4-1</number>
+        <number>5-1</number>
       </li>
     </modExtensions>
   </QuestScriptDef>

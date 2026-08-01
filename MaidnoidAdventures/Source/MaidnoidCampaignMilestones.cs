@@ -62,12 +62,23 @@ namespace MaidnoidAdventures
         AzurChapterTwoCompleted = 437,
         AzurShurikeProductionUnlocked = 438,
 
-        // 3장 전선 임무의 명시적 보상. 아주르 병참 단계와 분리한다.
-        SortieShieldSquadUnlocked = 510,
-        // 3장 종료 및 4장 진입 때 원본 마그나 자동 합류를 다시 허용한다.
-        MagnaArrivalUnlocked = 511,
+        // 2장 마그나 포트리스 본선. 기존 아주르 값은 저장 호환을 위해
+        // 그대로 두고 새 값만 뒤에 추가한다.
+        MagnaSignalDetected = 439,
+        MagnaContactEstablished = 440,
+        MagnaBeaconRecovered = 441,
+        MagnaSignalStabilized = 442,
+        MagnaFieldTestCompleted = 443,
+        MagnaChapterTwoCompleted = 444,
 
-        // 병렬 P장: 중력부양선 코어 교섭과 두 자매의 재집결.
+        // 4장 전선 임무의 명시적 보상. 아주르 병참 단계와 분리한다.
+        SortieShieldSquadUnlocked = 510,
+        // 2장 4편에서 원본 마그나 자동 합류와 모르건 회선을 허용한다.
+        MagnaArrivalUnlocked = 511,
+        // 4장 부관급 편제가 끝나기 전에는 5장 핵심 정보 거점이 열리지 않는다.
+        LieutenantChapterCompleted = 512,
+
+        // 병렬 P장: 중력구동기가 포착한 두 자매의 항로와 재집결.
         MarinaCoreContacted = 600,
         MarinaStormRecruited = 601,
         MarinaPhantomsailRecruited = 602,
@@ -83,7 +94,29 @@ namespace MaidnoidAdventures
         // 단발성 직접 연결 재심사. 선택 기록으로 중복 보상을 차단한다.
         VivianDirectLinkReviewAvailable = 700,
         VivianDirectLinkReviewRequested = 701,
-        VivianDirectLinkReviewCompleted = 702
+        VivianDirectLinkReviewCompleted = 702,
+
+        // 4장: 부관급 기체와 중형 편제. 기존 마일스톤의 저장값을
+        // 건드리지 않고 후속 장 전용 상태를 별도 범위에 추가한다.
+        GraceSignalDecoded = 800,
+        GraceWorkshopRecovered = 801,
+        SortieMediumPlanReady = 802,
+        SortieLionettaProductionUnlocked = 803,
+        CinderSignalDetected = 804,
+        CinderGuardPostRecovered = 805,
+        SortieThirtyfoxProductionUnlocked = 806,
+        ChapterFourReportReady = 807,
+        ChapterFourSecurityHeld = 808,
+
+        // 5장: 두 세력의 자료를 합쳐 셰퍼디의 항적을 복원한다.
+        DualIntelCompared = 809,
+        SeniorArchiveRecovered = 810,
+        TechReginaUnlocked = 811,
+        MagellanProductionUnlocked = 812,
+        MagellanReactivated = 813,
+        ShepherdiTrailLocated = 814,
+        ChapterFiveReportReady = 815,
+        ChapterFiveBorderHeld = 816
     }
 
     internal static class MaidnoidCampaignUtility
@@ -117,6 +150,8 @@ namespace MaidnoidAdventures
 
             completedMilestones.Add(milestone);
             MaidnoidSortieAbilityProgression.NotifyMilestoneCompleted(
+                milestone);
+            MagnaFortressArrivalAdapter.NotifyMilestoneCompleted(
                 milestone);
             if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
             {

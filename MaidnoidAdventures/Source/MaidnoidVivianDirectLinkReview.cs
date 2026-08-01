@@ -28,7 +28,6 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_RequestVivianDirectLinkReview";
         private const string HighMechtechDefName = "HighMechtech";
         private const string CommsConsoleDefName = "CommsConsole";
-        private const string LargeGestatorDefName = "LargeMechGestator";
         private const string VivianspawnDefName = "Mech_Vivianspawn";
         private const string SteelVivianDefName = "Mech_Steelvivian";
         private const string VivianSubcoreDefName = "Subcorevivian";
@@ -95,7 +94,8 @@ namespace MaidnoidAdventures
                 bool mapHasComms =
                     HasPoweredBuilding(map, CommsConsoleDefName);
                 bool mapHasLargeGestator =
-                    HasPoweredBuilding(map, LargeGestatorDefName);
+                    MaidnoidGestatorCompatibility
+                        .HasPoweredLargeGestator(map);
                 if (mapHasMechanitor
                     && mapHasComms
                     && mapHasLargeGestator)

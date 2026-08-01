@@ -36,4 +36,20 @@
   <!-- ST-02 Azurtrail - bright and spirited, unabashedly materialistic -->
   <MechLovers_Accept_Mech_Azurtrail>{1} let out a graceful little laugh and traced a slanted line in the air with a fingertip. "I'll fly your wing, then. Echelon, they call it: set back and off to the side of the lead, covering the blind spot." Then she slid a hand out, palm up. "Anniversary gifts in silver, if you please. The more the better."</MechLovers_Accept_Mech_Azurtrail>
   <MechLovers_Reject_Mech_Azurtrail>{1} tilted her head with a polite smile. "Oho, I'm flattered, truly - but I've far too many routes left to profit from just now." Then, more seriously: "Ask again if you come into money. ...I'm joking. Half joking."</MechLovers_Reject_Mech_Azurtrail>
+
+  <!-- ST-07 Grace “Handler” Ridge - languid casual speech, affection expressed by sharing her cushions -->
+  <MechLovers_Accept_Mech_Grace>{1} watched {0} for a long moment with only her eyes showing above the cushions. "Mm... okay. Just don't make a big production of it. I already saved you a spot." She nudged a cushion beside her. For Grace, that was an unusually clear answer.</MechLovers_Accept_Mech_Grace>
+  <MechLovers_Reject_Mech_Grace>{1} burrowed a little deeper into the cushions. "Deciding right now sounds like work. I'm not saying no... just sit here a little longer." Refusing without asking {0} to leave was a contradiction only Grace could make look natural.</MechLovers_Reject_Mech_Grace>
+
+  <!-- ST-09 Cinder Chariot - businesslike formal speech, Vivian's veteran middle manager -->
+  <MechLovers_Accept_Mech_CChariot>{1} closed her eyes for a moment, as if confirming that every word was already being relayed to Vivian. "Lady Vivian is no doubt listening, but this answer is mine to give." Chariot met {0}'s eyes. "I will amend our business relationship to a private partnership. I look forward to working with you."</MechLovers_Accept_Mech_CChariot>
+  <MechLovers_Reject_Mech_CChariot>{1} considered the request, then answered as if filing a report. "I am not yet prepared to place another name on the trust we have built, Controller. Our present partnership will remain in effect." The phrasing was immaculate, but its final clause made it clear she did not want to lose that bond.</MechLovers_Reject_Mech_CChariot>
+
+  <!-- ST-03 Tech Regina - strict machine-formal speech, emotions rendered as status values -->
+  <MechLovers_Accept_Mech_TechRegina>{1} silently scanned {0} for several seconds. "Input acknowledged. Mutual trust threshold satisfied. Registering {0} as highest-priority protection subject." After a pause, she added, "You may interpret this as the standard approval statement for a romantic relationship."</MechLovers_Accept_Mech_TechRegina>
+  <MechLovers_Reject_Mech_TechRegina>{1} answered without relaxing her posture. "Request acknowledged. Current relationship-change threshold not satisfied. Review date undetermined." As {0} began to step away, she added, "This is not an instruction to leave my side. Unauthorized interpretation is prohibited."</MechLovers_Reject_Mech_TechRegina>
+
+  <!-- ST-06 Magna Fortress - rough casual speech, a tender tsundere beneath the hard face -->
+  <MechLovers_Accept_Mech_Magna>{1} glared at {0} for a long moment, then seized {0} by the collar and pulled them close. "Don't make me say this twice. I like you too. Happy now?" She let go and turned away, but the color rising all the way to her ears gave her away.</MechLovers_Accept_Mech_Magna>
+  <MechLovers_Reject_Mech_Magna>{1} kept hold of her weapon and furrowed her brow. "You say things like that now and you'll throw off my aim." Much later, she muttered, "I didn't say I hate the idea. I said I can't answer yet. Don't push me."</MechLovers_Reject_Mech_Magna>
 </LanguageData>

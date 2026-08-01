@@ -33,11 +33,11 @@ namespace MaidnoidAdventures
             switch (ability.def?.defName)
             {
                 case ShieldSquadDefName:
-                    // 3장 전선 임무의 명시적 보상. 2장 병참망과 결합하지 않는다.
+                    // 4장 전선 임무의 명시적 보상. 3장 병참망과 결합하지 않는다.
                     return campaign.HasMilestone(
                         MaidnoidMilestone.SortieShieldSquadUnlocked);
                 case CompanyDropDefName:
-                    // 4장 1/2편 중 어느 전초기지에서든 첫 정보를 회수하면 해금.
+                    // 5장 1/2편 중 어느 전초기지에서든 첫 정보를 회수하면 해금.
                     return campaign.HasMilestone(
                             MaidnoidMilestone.UnicaIntelRecovered)
                         || campaign.HasMilestone(

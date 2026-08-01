@@ -32,7 +32,9 @@ namespace MaidnoidAdventures
         private const string StormDefName = "Mech_Marina";
         private const string PhantomDefName = "Mech_Phantomsail";
         private const string SeirenDefName = "Mech_Seiren";
-        private const string MarinaCoreDefName = "SubcoreMarina";
+        private const string GravEngineDefName = "GravEngine";
+        private const string MinifiedGravEngineDefName =
+            "MinifiedGravEngine";
         private const int DialogueIntervalTicks = 250;
         private const int NegotiationDelayTicks = 15000;
         private const int RecoveryContactDelayTicks = 120000;
@@ -120,7 +122,9 @@ namespace MaidnoidAdventures
             {
                 case MaidnoidChapterPState.Dormant:
                     if (MaidnoidChapterZeroUtility.HasPlayerMechlink()
-                        && PlayerHasMarinaCore())
+                        && MaidnoidCampaignUtility.Progress?.HasMilestone(
+                            MaidnoidMilestone.VivianCorpsUnlocked) == true
+                        && PlayerHasGravEngine())
                     {
                         QueueCoreContact();
                     }
@@ -271,7 +275,7 @@ namespace MaidnoidAdventures
                     "MaidnoidAdventures_ChapterP_NegotiationTitle"
                         .Translate(),
                     intro,
-                    "Things/Pawn/Mechanoid/Marina/Marina_south",
+                    "UI/MaidnoidAdventures/Portraits/Marina_Silhouette",
                     choices,
                     selected =>
                     {
@@ -283,7 +287,9 @@ namespace MaidnoidAdventures
                                     ? MaidnoidMarinaSelection.Phantomsail
                                     : MaidnoidMarinaSelection.Stormmarina;
                         BeginInitialGrant(homeMap, requested);
-                    }));
+                    },
+                    replyPortraitPath:
+                        "Things/Pawn/Mechanoid/Marina/Marina_south"));
         }
 
         private void BeginInitialGrant(
@@ -396,6 +402,9 @@ namespace MaidnoidAdventures
                 ? "MaidnoidAdventures_ChapterP_MissingStorm"
                 : "MaidnoidAdventures_ChapterP_MissingPhantom";
             string portraitPath = missingStorm
+                ? "UI/MaidnoidAdventures/Portraits/Marina_Silhouette"
+                : "UI/MaidnoidAdventures/Portraits/Phantomsail_Silhouette";
+            string revealedPortraitPath = missingStorm
                 ? "Things/Pawn/Mechanoid/Marina/Marina_south"
                 : "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south";
             string speakerDefName = missingStorm
@@ -429,7 +438,8 @@ namespace MaidnoidAdventures
                                         .MarinaPhantomsailRecoveryMissionUnlocked);
                         state =
                             MaidnoidChapterPState.RecoveryMissionIssued;
-                    }));
+                    },
+                    replyPortraitPath: revealedPortraitPath));
         }
 
         private bool RecoverySiteCleared()
@@ -577,7 +587,7 @@ namespace MaidnoidAdventures
                     SeirenDefName,
                     "MaidnoidAdventures_ChapterP_SeirenTitle".Translate(),
                     "MaidnoidAdventures_ChapterP_SeirenIntro".Translate(),
-                    "Things/Pawn/Mechanoid/Seiren/Seiren_south",
+                    "UI/MaidnoidAdventures/Portraits/Seiren_Silhouette",
                     BuildChoices(
                         "MaidnoidAdventures_ChapterP_Seiren",
                         MaidnoidDialogueTone.Warm,
@@ -646,17 +656,18 @@ namespace MaidnoidAdventures
             return false;
         }
 
-        private static bool PlayerHasMarinaCore()
+        private static bool PlayerHasGravEngine()
         {
-            ThingDef coreDef =
+            ThingDef engineDef = DefDatabase<ThingDef>.GetNamedSilentFail(
+                GravEngineDefName);
+            ThingDef minifiedEngineDef =
                 DefDatabase<ThingDef>.GetNamedSilentFail(
-                    MarinaCoreDefName);
-            if (coreDef == null)
+                    MinifiedGravEngineDefName);
+            if (engineDef == null && minifiedEngineDef == null)
             {
                 return false;
             }
 
-            var found = new List<Thing>();
             List<Map> maps = Find.Maps;
             for (int index = 0; index < maps.Count; index++)
             {
@@ -666,15 +677,11 @@ namespace MaidnoidAdventures
                     continue;
                 }
 
-                found.Clear();
-                ThingOwnerUtility.GetAllThingsRecursively(
-                    map,
-                    ThingRequest.ForDef(coreDef),
-                    found,
-                    false,
-                    null,
-                    true);
-                if (found.Count > 0)
+                if ((engineDef != null
+                        && map.listerThings.ThingsOfDef(engineDef).Count > 0)
+                    || (minifiedEngineDef != null
+                        && map.listerThings
+                            .ThingsOfDef(minifiedEngineDef).Count > 0))
                 {
                     return true;
                 }

@@ -9,10 +9,8 @@ namespace MaidnoidAdventures
     internal static class MaidnoidProductionEnvironment
     {
         private const string CommsConsoleDefName = "CommsConsole";
-        private const string MechGestatorDefName = "MechGestator";
 
         private static ThingDef commsConsoleDef;
-        private static ThingDef mechGestatorDef;
 
         public static MaidnoidProductionCalibrationState Evaluate(
             string requiredCommanderDefName,
@@ -41,7 +39,8 @@ namespace MaidnoidAdventures
                 bool mapHasComms =
                     !requireComms || HasPoweredBuilding(map, CommsConsoleDef);
                 bool mapHasGestator =
-                    HasPoweredBuilding(map, MechGestatorDef);
+                    MaidnoidGestatorCompatibility
+                        .HasPoweredSmallGestator(map);
                 bool mapHasCommander =
                     requiredCommanderDefName.NullOrEmpty()
                     || HasCommander(map, requiredCommanderDefName);
@@ -87,11 +86,6 @@ namespace MaidnoidAdventures
             commsConsoleDef ??=
                 DefDatabase<ThingDef>.GetNamedSilentFail(
                     CommsConsoleDefName);
-
-        private static ThingDef MechGestatorDef =>
-            mechGestatorDef ??=
-                DefDatabase<ThingDef>.GetNamedSilentFail(
-                    MechGestatorDefName);
 
         private static bool HasMechanitor(Map map)
         {

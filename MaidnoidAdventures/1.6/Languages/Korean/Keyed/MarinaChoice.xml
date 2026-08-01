@@ -2,75 +2,75 @@
 <LanguageData>
   <MaidnoidAdventures_Marina_Title>개척선단 접근중!</MaidnoidAdventures_Marina_Title>
   <MaidnoidAdventures_Marina_BothRequirement>사교 기술이 {0} 이상인 자유 정착민이 있다면 스톰마리나와 팬텀세일을 모두 설득할 수 있습니다.</MaidnoidAdventures_Marina_BothRequirement>
-  <MaidnoidAdventures_Marina_BothAvailable>{0}(은)는 사교 기술 {1}의 말솜씨로 그녀를 설득할 수 있습니다.</MaidnoidAdventures_Marina_BothAvailable>
+  <MaidnoidAdventures_Marina_BothAvailable>{0}(은)는 사교 기술 {1}의 말솜씨로 스틸비비안을 설득할 수 있습니다.</MaidnoidAdventures_Marina_BothAvailable>
   <MaidnoidAdventures_Marina_BothOption>스틸비비안을 설득한다</MaidnoidAdventures_Marina_BothOption>
-  <MaidnoidAdventures_Marina_VivianResponse>"둘 다 원하다니 욕심쟁이네. 그래도 마음에 들었어~"</MaidnoidAdventures_Marina_VivianResponse>
+  <MaidnoidAdventures_Marina_VivianResponse>"둘 다 원하다니 욕심쟁이네요? 그래도 마음에 드는 대답이었어요~"</MaidnoidAdventures_Marina_VivianResponse>
   <MaidnoidAdventures_Marina_BothSucceeded>스톰마리나와 팬텀세일이 합류했습니다.</MaidnoidAdventures_Marina_BothSucceeded>
 
   <MaidnoidAdventures_Dialogue_Continue>교신을 계속한다</MaidnoidAdventures_Dialogue_Continue>
   <MaidnoidAdventures_ChapterP_NoNegotiator>교섭 담당자 없음</MaidnoidAdventures_ChapterP_NoNegotiator>
   <MaidnoidAdventures_ChapterP_GrantFailed>중력부양선 회선은 잡혔지만 기체를 전송하지 못했습니다. 잠시 뒤 다시 시도합니다.</MaidnoidAdventures_ChapterP_GrantFailed>
 
-  <MaidnoidAdventures_ChapterP_CoreTitle>중력부양선 코어의 반응</MaidnoidAdventures_ChapterP_CoreTitle>
-  <MaidnoidAdventures_ChapterP_CoreIntro>보관 중이던 스톰마린 서브코어가 낮게 떨리기 시작합니다. 균형 감각과 시각 분석을 담은 코어 안쪽에서, 서로 다른 두 항로 식별값이 같은 정착지를 향해 정렬됩니다.\n\n스틸비비안이 통신 대역을 둘로 갈라 잡습니다.\n\n“ST-05 스톰마리나. 그리고 ST-04 팬텀세일. 둘 다 살아 있네. 문제는 이 코어 하나로 어느 쪽의 진입 회선을 먼저 안정시킬지야.”\n\n잡음 너머로 한쪽은 딱딱한 항법 확인음을, 다른 쪽은 일부러 박자를 비튼 짧은 신호를 보냅니다. 두 기체 모두 이쪽을 듣고 있습니다.</MaidnoidAdventures_ChapterP_CoreIntro>
+  <MaidnoidAdventures_ChapterP_CoreTitle>중력구동기가 포착한 항로</MaidnoidAdventures_ChapterP_CoreTitle>
+  <MaidnoidAdventures_ChapterP_CoreIntro>정착지의 중력구동기가 평소와 다른 미세한 중력파를 포착합니다. 주변의 중력부양선 기술을 훑던 탐지 기록이 ST-00에 공유되자, 비비안의 보관고에 있던 스톰마린 서브코어가 낮게 떨리기 시작합니다. 균형 감각과 시각 분석을 담은 코어 안쪽에서 서로 다른 두 항로 식별값을 확인한 비비안이 정착지에 먼저 회선을 엽니다.\n\n“ST-05 스톰마리나. 그리고 ST-04 팬텀세일. 둘 다 신호는 살아 있어요. 문제는 제가 보관 중인 이 서브코어 하나로 어느 쪽의 진입 회선을 먼저 안정시킬지죠.”\n\n비비안이 통신 대역을 둘로 갈라 잡자, 잡음 너머 한쪽에서는 딱딱한 항법 확인음이, 다른 쪽에서는 일부러 박자를 비튼 짧은 신호가 돌아옵니다. 두 기체 모두 이쪽을 듣고 있습니다.</MaidnoidAdventures_ChapterP_CoreIntro>
   <MaidnoidAdventures_ChapterP_CoreChoice1>“둘 다 들린다면, 둘 다 돌아올 길을 만들자.”</MaidnoidAdventures_ChapterP_CoreChoice1>
-  <MaidnoidAdventures_ChapterP_CoreReply1>비비안이 아주 잠깐 웃습니다.\n\n“정답부터 말하는 건 쉬워. 두 함장의 우선권을 동시에 인정시키는 건 어렵고. 그래도 그 태도는 기억해 둘게.”\n\n두 신호의 위상이 조금 가까워집니다. 아직 합류를 확정한 것은 아니지만, 적어도 어느 한쪽을 버리는 대화로 시작하지는 않았습니다.</MaidnoidAdventures_ChapterP_CoreReply1>
-  <MaidnoidAdventures_ChapterP_CoreChoice2>“먼저 안전하게 들어올 수 있는 쪽부터 확인해.”</MaidnoidAdventures_ChapterP_CoreChoice2>
-  <MaidnoidAdventures_ChapterP_CoreReply2>“실무적인 판단이네. 좋아.”\n\n비비안은 감상 대신 두 항로의 잔존 연료와 봉쇄 강도를 대조합니다. 먼저 한 척을 들이고, 그 전력으로 다른 한 척의 길을 여는 방안이 교섭안에 올라갑니다.</MaidnoidAdventures_ChapterP_CoreReply2>
+  <MaidnoidAdventures_ChapterP_CoreReply1>비비안이 아주 잠깐 웃습니다.\n\n“정답부터 말하는 건 쉽죠. 두 함장의 우선권을 동시에 인정시키는 건 어렵고요. 그래도 그 태도는 기억해 두도록 할게요.”\n\n두 신호의 위상이 조금 가까워집니다. 아직 합류를 확정한 것은 아니지만, 적어도 어느 한쪽을 버리는 대화로 시작하지는 않았습니다.</MaidnoidAdventures_ChapterP_CoreReply1>
+  <MaidnoidAdventures_ChapterP_CoreChoice2>“먼저 안전하게 들어올 수 있는 쪽부터 확인하자.”</MaidnoidAdventures_ChapterP_CoreChoice2>
+  <MaidnoidAdventures_ChapterP_CoreReply2>“실무적인 판단이네요. 좋습니다.”\n\n비비안은 감상 대신 두 항로의 잔존 연료와 봉쇄 강도를 대조합니다. 먼저 한 척을 들이고, 그 전력으로 다른 한 척의 길을 여는 방안이 교섭안에 올라갑니다.</MaidnoidAdventures_ChapterP_CoreReply2>
   <MaidnoidAdventures_ChapterP_CoreChoice3>“둘이 자매라면, 먼저 오겠다고 싸우고 있는 건 아니겠지?”</MaidnoidAdventures_ChapterP_CoreChoice3>
-  <MaidnoidAdventures_ChapterP_CoreReply3>잡음 한쪽에서 짧은 웃음 같은 신호가 튀고, 다른 쪽의 항법 확인음이 한 박자 늦어집니다.\n\n비비안이 태연하게 답합니다.\n\n“싸우는 건 아니고, 팬텀이 마리나를 놀리는 중이야. 평소대로라는 뜻이지.”</MaidnoidAdventures_ChapterP_CoreReply3>
+  <MaidnoidAdventures_ChapterP_CoreReply3>잡음 한쪽에서 짧은 웃음 같은 신호가 튀고, 다른 쪽의 항법 확인음이 한 박자 늦어집니다.\n\n비비안이 태연하게 답합니다.\n\n“싸우는 건 아니고, 팬텀이 마리나를 놀리는 중이네요. 평소대로라는 뜻이죠.”</MaidnoidAdventures_ChapterP_CoreReply3>
 
-  <MaidnoidAdventures_ChapterP_NegotiationTitle>두 함장의 우선권</MaidnoidAdventures_ChapterP_NegotiationTitle>
+  <MaidnoidAdventures_ChapterP_NegotiationTitle>선장과 함장</MaidnoidAdventures_ChapterP_NegotiationTitle>
   <MaidnoidAdventures_ChapterP_NegotiationIntroBoth>{0}(이)가 교섭석에 앉습니다. 사교 기술 {1}. 두 회선을 동시에 유지하기 위해 필요한 기준 {2}(을)를 넘습니다.\n\n스톰마리나는 먼저 지상 함대의 지휘 체계를 확정하자고 주장하고, 팬텀세일은 좁아지는 탐사 회랑을 먼저 빠져나가야 한다고 맞섭니다. 둘의 사정은 모두 타당합니다.\n\n하지만 충분히 능숙한 교섭이라면, 서브코어의 권한을 경쟁의 상으로 쓰지 않고 두 기체의 공동 진입 승인으로 바꿀 수 있습니다.</MaidnoidAdventures_ChapterP_NegotiationIntroBoth>
   <MaidnoidAdventures_ChapterP_NegotiationIntroSingle>{0}(이)가 교섭석에 앉습니다. 현재 최고 사교 기술은 {1}, 두 회선을 동시에 붙잡는 데 필요한 기준은 {2}입니다.\n\n코어의 출력은 충분하지만 두 함장의 진입 우선권을 한 번에 조정할 교섭력이 부족합니다. 지금은 한 기체의 회선을 먼저 안정시켜야 합니다.\n\n먼저 합류한 기체가 자신의 운용 능력을 증명하면, 남은 자매의 위치를 추적하는 별도 작전을 열 수 있습니다. 이번 선택은 영구 포기가 아니라 구조 순서의 선택입니다.</MaidnoidAdventures_ChapterP_NegotiationIntroSingle>
   <MaidnoidAdventures_ChapterP_NegotiationStormChoice>스톰마리나의 지휘 회선을 먼저 연다</MaidnoidAdventures_ChapterP_NegotiationStormChoice>
   <MaidnoidAdventures_ChapterP_NegotiationStormReply>스톰마리나의 항법음이 흔들림 없이 고정됩니다.\n\n“합리적인 결정입니다. 지상 함대와 중력부양선 운용 규격부터 정리하겠습니다. 팬텀의 신호는 제가 다시 찾죠.”\n\n마지막 문장만큼은 명령문이 아니라 약속처럼 들립니다.</MaidnoidAdventures_ChapterP_NegotiationStormReply>
-  <MaidnoidAdventures_ChapterP_NegotiationBothChoice>“한쪽을 기다리게 하지 않는다. 두 회선 모두 승인해.”</MaidnoidAdventures_ChapterP_NegotiationBothChoice>
+  <MaidnoidAdventures_ChapterP_NegotiationBothChoice>“한쪽도 기다리게 하지 않을게. 두 회선 모두 승인해 줘.”</MaidnoidAdventures_ChapterP_NegotiationBothChoice>
   <MaidnoidAdventures_ChapterP_NegotiationBothReply>{0}(은)는 서로 다른 두 요구를 하나의 공동 진입 계획으로 묶습니다. 스톰마리나에게는 함대 지휘권을, 팬텀세일에게는 독립 탐사권을 보장하되 서브코어 접속 순서를 경쟁의 근거로 삼지 않는다는 조건입니다.\n\n잠시 침묵이 흐른 뒤 팬텀세일이 먼저 웃고, 스톰마리나가 짧게 승인합니다.\n\n“그 조건이라면 둘 다 움직일 수 있습니다.”</MaidnoidAdventures_ChapterP_NegotiationBothReply>
   <MaidnoidAdventures_ChapterP_NegotiationPhantomChoice>팬텀세일의 탐사 회선을 먼저 연다</MaidnoidAdventures_ChapterP_NegotiationPhantomChoice>
   <MaidnoidAdventures_ChapterP_NegotiationPhantomReply>팬텀세일의 신호가 잡음을 가르며 앞으로 튀어나옵니다.\n\n“현명한 선택이야. 막힌 곳을 뚫고 돌아오는 건 내 전문이거든. 마리의 무거운 배가 들어올 길도 내가 찾아 줄게.”\n\n농담처럼 말하지만, 마지막 항로 좌표는 두 번 확인해 전송합니다.</MaidnoidAdventures_ChapterP_NegotiationPhantomReply>
 
   <MaidnoidAdventures_ChapterP_StormArrivalTitle>ST-05 스톰마리나 착함</MaidnoidAdventures_ChapterP_StormArrivalTitle>
-  <MaidnoidAdventures_ChapterP_StormArrivalIntro>중력장이 정착지 상공의 먼지를 둥글게 밀어냅니다. 그 중심에 내려선 스톰마리나는 주변 시설과 착륙 각도부터 확인한 뒤에야 플레이어 쪽을 봅니다.\n\n“ST-05. 개척 함대 함장 마리나입니다. 앞의 호칭은 생략하십시오.”\n\n그녀는 팬텀세일의 신호가 끊긴 방향을 잠시 바라봅니다.\n\n“지금 당장 추적하면 우리도 같은 봉쇄선에 걸립니다. 먼저 이 정착지에서 중력부양선을 실제로 운용해 보이십시오. 첫 발진으로 부조종사 규격을 복원하고, 세 번의 발진과 정식 항로 임무 한 건으로 함장 인증을 마치면 팬텀의 항로를 역추적하겠습니다.”</MaidnoidAdventures_ChapterP_StormArrivalIntro>
+  <MaidnoidAdventures_ChapterP_StormArrivalIntro>중력장이 정착지 상공의 먼지를 둥글게 밀어냅니다. 그 중심에 내려선 스톰마리나는 주변 시설과 착륙 각도부터 확인한 뒤에야 당신 쪽을 봅니다.\n\n“ST-05. 개척 함대 함장 마리나입니다. 앞의 호칭은 생략하세요.”\n\n마리나는 팬텀세일의 신호가 끊긴 방향을 잠시 바라봅니다.\n\n“지금 당장 추적하면 우리도 같은 봉쇄선에 걸립니다. 먼저 이 정착지에서 중력부양선을 실제로 운용해 보이세요. 첫 발진으로 부조종사 규격을 복원하고, 세 번의 발진과 정식 항로 임무 한 건으로 함장 인증을 마치면 팬텀의 항로를 역추적하겠습니다.”</MaidnoidAdventures_ChapterP_StormArrivalIntro>
   <MaidnoidAdventures_ChapterP_StormArrivalChoice1>“마리나, 무사히 와줘서 고마워.”</MaidnoidAdventures_ChapterP_StormArrivalChoice1>
-  <MaidnoidAdventures_ChapterP_StormArrivalReply1>그녀의 시선이 아주 조금 누그러집니다.\n\n“마리나로 충분합니다. 그리고 감사는 팬텀까지 데려온 뒤에 받죠. 지금은 함대를 굴릴 사람과 부조종사 자리를 준비해 주십시오.”</MaidnoidAdventures_ChapterP_StormArrivalReply1>
-  <MaidnoidAdventures_ChapterP_StormArrivalChoice2>“첫 발진과 함장 인증부터 진행하지.”</MaidnoidAdventures_ChapterP_StormArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_StormArrivalReply1>마리나의 시선이 아주 조금 누그러집니다.\n\n“마리나로 충분합니다. 그리고 감사는 팬텀까지 데려온 뒤에 받죠. 지금은 함대를 굴릴 사람과 부조종사 자리를 준비해 주세요.”</MaidnoidAdventures_ChapterP_StormArrivalReply1>
+  <MaidnoidAdventures_ChapterP_StormArrivalChoice2>“첫 발진과 함장 인증부터 진행하자.”</MaidnoidAdventures_ChapterP_StormArrivalChoice2>
   <MaidnoidAdventures_ChapterP_StormArrivalReply2>“좋습니다. 말이 빠르면 항로도 빨리 열립니다.”\n\n스톰마리나는 곧바로 착함 기록을 정착지 지휘망에 넘기고, 조종석과 부조종석의 점검 항목을 분리합니다.</MaidnoidAdventures_ChapterP_StormArrivalReply2>
   <MaidnoidAdventures_ChapterP_StormArrivalChoice3>“‘스톰’은 정말 생략해도 되는 거지?”</MaidnoidAdventures_ChapterP_StormArrivalChoice3>
   <MaidnoidAdventures_ChapterP_StormArrivalReply3>“권고가 아니라 함장 명령입니다.”\n\n대답은 즉시 돌아옵니다. 뒤편의 거친 스크래치가 난 전용 총을 보면, 이 문제만큼은 협상의 여지가 없어 보입니다.</MaidnoidAdventures_ChapterP_StormArrivalReply3>
 
   <MaidnoidAdventures_ChapterP_PhantomArrivalTitle>ST-04 팬텀세일 귀환</MaidnoidAdventures_ChapterP_PhantomArrivalTitle>
-  <MaidnoidAdventures_ChapterP_PhantomArrivalIntro>팬텀세일은 정식 착륙 좌표보다 한참 옆, 건물 사이의 좁은 공간에 먼저 신호를 띄웁니다. 곧이어 산탄총을 어깨에 걸친 기체가 아무 일도 없었다는 듯 걸어 나옵니다.\n\n“ST-04 팬텀세일. 탐사, 실내전, 그리고 남의 주방을 망치지 않는 조리를 담당해.”\n\n그녀는 마리나의 회선이 사라진 쪽을 힐끗 봅니다.\n\n“마리의 배는 크고 융통성도 없어서, 막힌 항로에 아주 잘 걸리거든. 내가 여기서 실전 데이터를 충분히 쌓으면 그 봉쇄선 안쪽으로 다시 들어갈 수 있어. 적대 인간 서른. 내 방식대로 길을 찾는 데 필요한 표본은 그 정도야.”</MaidnoidAdventures_ChapterP_PhantomArrivalIntro>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalIntro>팬텀세일은 정식 착륙 좌표보다 한참 옆, 건물 사이의 좁은 공간에 먼저 신호를 띄웁니다. 곧이어 산탄총을 어깨에 걸친 기체가 아무 일도 없었다는 듯 걸어 나옵니다.\n\n“ST-04 팬텀세일. 탐사, 실내전, 그리고 남의 주방을 망치지 않는 조리를 담당해.”\n\n팬텀세일은 마리나의 회선이 사라진 쪽을 힐끗 봅니다.\n\n“마리의 배는 크고 융통성도 없어서, 막힌 항로에 아주 잘 걸리거든. 내가 여기서 실전 데이터를 충분히 쌓으면 그 봉쇄선 안쪽으로 다시 들어갈 수 있어. 적대 인간 서른. 내 방식대로 길을 찾는 데 필요한 표본은 그 정도야.”</MaidnoidAdventures_ChapterP_PhantomArrivalIntro>
   <MaidnoidAdventures_ChapterP_PhantomArrivalChoice1>“돌아온 걸 환영해. 마리나도 반드시 데려오자.”</MaidnoidAdventures_ChapterP_PhantomArrivalChoice1>
   <MaidnoidAdventures_ChapterP_PhantomArrivalReply1>“그 말, 마음에 드네.”\n\n팬텀세일은 장난스러운 표정을 잠시 거둡니다.\n\n“혼자 먼저 온 건 선택이었지만, 혼자 남을 생각은 없었어. 실전 기록이 쌓이는 대로 바로 연락할게.”</MaidnoidAdventures_ChapterP_PhantomArrivalReply1>
-  <MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>“필요한 전투 기록을 확보한다.”</MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>“필요한 전투 기록을 확보할게.”</MaidnoidAdventures_ChapterP_PhantomArrivalChoice2>
   <MaidnoidAdventures_ChapterP_PhantomArrivalReply2>“좋아. 목표가 선명한 지휘관은 편하지.”\n\n팬텀세일은 자신의 사격 기록계를 정착지 지휘망에 연결합니다. 적대 인간을 쓰러뜨린 기록이 쌓일 때마다 봉쇄선의 구조도 함께 갱신될 것입니다.</MaidnoidAdventures_ChapterP_PhantomArrivalReply2>
   <MaidnoidAdventures_ChapterP_PhantomArrivalChoice3>“조리 담당이라는 말부터 검증해 봐도 될까?”</MaidnoidAdventures_ChapterP_PhantomArrivalChoice3>
-  <MaidnoidAdventures_ChapterP_PhantomArrivalReply3>“좋지. 단, 생선은 내가 잡고 메뉴도 내가 정해.”\n\n그녀는 산탄총을 주방 도구처럼 빙 돌렸다가, 비비안의 시선을 받고 얌전히 내립니다.</MaidnoidAdventures_ChapterP_PhantomArrivalReply3>
+  <MaidnoidAdventures_ChapterP_PhantomArrivalReply3>“좋지. 단, 생선은 내가 잡고 메뉴도 내가 정해.”\n\n팬텀세일은 산탄총을 주방 도구처럼 빙 돌렸다가, 비비안의 시선을 받고 얌전히 내립니다.</MaidnoidAdventures_ChapterP_PhantomArrivalReply3>
 
   <MaidnoidAdventures_ChapterP_JointArrivalTitle>두 개척선의 공동 진입</MaidnoidAdventures_ChapterP_JointArrivalTitle>
-  <MaidnoidAdventures_ChapterP_JointArrivalIntro>두 중력장이 서로의 가장자리를 밀지 않도록 정확히 반대 위상으로 펼쳐집니다. 스톰마리나가 먼저 착륙 각도를 잡고, 팬텀세일이 그 회랑을 비스듬히 가로질러 정착지 안쪽에 내려섭니다.\n\n“ST-05 마리나. 개척 함대 지휘권을 인수합니다.”\n\n“ST-04 팬텀세일. 독립 탐사권도 잊지 마. 우리가 둘 다 온 건 누가 누구의 부속이라서가 아니니까.”\n\n사교 교섭은 한쪽의 우선권을 빼앗지 않고 두 함장의 역할을 동시에 인정시켰습니다. 별도의 구조 임무는 필요하지 않습니다. 이제 두 기체는 각자의 운용 인증을 진행하며, 마린크루 생산 규격도 정착지에 개방됩니다.</MaidnoidAdventures_ChapterP_JointArrivalIntro>
+  <MaidnoidAdventures_ChapterP_JointArrivalIntro>두 중력장이 서로의 가장자리를 밀지 않도록 정확히 반대 위상으로 펼쳐집니다. 스톰마리나가 먼저 착륙 각도를 잡고, 팬텀세일이 그 회랑을 비스듬히 가로질러 정착지 안쪽에 내려섭니다.\n\n“ST-05 마리나. 개척 함대 지휘권을 인수합니다.”\n\n“ST-04 팬텀세일. 독립 탐사권도 잊지 마. 우리가 둘 다 온 건 누가 누구의 부속이라서가 아니니까.”\n\n사교 교섭은 한쪽의 우선권을 빼앗지 않고 두 대장의 역할을 동시에 인정시켰습니다. 별도의 구조 임무는 필요하지 않습니다. 이제 두 기체는 각자의 운용 인증을 진행하며, 마린크루 생산 규격도 정착지에 개방됩니다.</MaidnoidAdventures_ChapterP_JointArrivalIntro>
   <MaidnoidAdventures_ChapterP_JointArrivalChoice1>“둘 다 와줘서 기뻐. 이곳을 함께 개척하자.”</MaidnoidAdventures_ChapterP_JointArrivalChoice1>
   <MaidnoidAdventures_ChapterP_JointArrivalReply1>팬텀세일이 먼저 손을 흔들고, 마리나는 작게 고개를 끄덕입니다.\n\n“공동 진입 승인을 후회하지 않게 하겠습니다.”\n\n“번역하면, 마리도 기쁘다는 뜻이야.”</MaidnoidAdventures_ChapterP_JointArrivalReply1>
-  <MaidnoidAdventures_ChapterP_JointArrivalChoice2>“지휘권과 탐사권을 확인한다. 각자 운용 보고를 올려.”</MaidnoidAdventures_ChapterP_JointArrivalChoice2>
+  <MaidnoidAdventures_ChapterP_JointArrivalChoice2>“지휘권과 탐사권을 확인할게. 각자 운용 보고를 올려줘.”</MaidnoidAdventures_ChapterP_JointArrivalChoice2>
   <MaidnoidAdventures_ChapterP_JointArrivalReply2>“명확해서 좋습니다.”\n\n마리나가 함대 장부를 열고 팬텀세일이 탐사 구역을 표시합니다. 서로 다른 두 보고서는 같은 정착지 좌표를 기준점으로 삼습니다.</MaidnoidAdventures_ChapterP_JointArrivalReply2>
   <MaidnoidAdventures_ChapterP_JointArrivalChoice3>“착륙 경쟁의 승자는 누구야?”</MaidnoidAdventures_ChapterP_JointArrivalChoice3>
-  <MaidnoidAdventures_ChapterP_JointArrivalReply3>“정위치 오차는 제가 더 작았습니다.”\n\n“하지만 내가 먼저 문 앞에 섰지.”\n\n두 기체가 동시에 답합니다. 이 논쟁은 꽤 오래 갈 것 같습니다.</MaidnoidAdventures_ChapterP_JointArrivalReply3>
+  <MaidnoidAdventures_ChapterP_JointArrivalReply3>“정위치 오차는 제가 더 작았습니다.”\n\n“하지만 내가 먼저 문 앞에 섰잖아~”\n\n두 기체가 동시에 답합니다. 이 논쟁은 꽤 오래 갈 것 같습니다.</MaidnoidAdventures_ChapterP_JointArrivalReply3>
 
   <MaidnoidAdventures_ChapterP_MissingStormTitle>항로 밖의 함장</MaidnoidAdventures_ChapterP_MissingStormTitle>
   <MaidnoidAdventures_ChapterP_MissingStormIntro>팬텀세일의 실전 기록이 봉쇄선의 빈틈을 충분히 드러낸 순간, 스톰마리나의 회선이 다시 열립니다. 영상은 끊기지만 목소리는 놀랄 만큼 침착합니다.\n\n“팬텀이 먼저 도착했군요. 예상 범위입니다. 신 셴롱 상회가 제 항법 표지소를 압류했고, 중력부양선의 진입 좌표를 해체 중입니다.”\n\n팬텀세일이 끼어듭니다.\n\n“마리, 길 잃었다고 솔직히 말해도 돼.”\n\n“길은 정확합니다. 적이 그 위에 서 있을 뿐입니다.”\n\n표지소의 지상 경비대를 걷어 내면 스톰마리나가 직접 착륙 회랑을 탈 수 있습니다.</MaidnoidAdventures_ChapterP_MissingStormIntro>
-  <MaidnoidAdventures_ChapterP_MissingStormChoice1>“기다려. 이번에는 우리가 네 길을 열게.”</MaidnoidAdventures_ChapterP_MissingStormChoice1>
+  <MaidnoidAdventures_ChapterP_MissingStormChoice1>“기다려줘. 이번에는 우리가 네 길을 열게.”</MaidnoidAdventures_ChapterP_MissingStormChoice1>
   <MaidnoidAdventures_ChapterP_MissingStormReply1>몇 초 뒤 마리나가 답합니다.\n\n“구조 요청으로 기록하겠습니다. 그리고… 고맙습니다. 항로 표지는 버텨도, 기다리는 일은 익숙해지지 않으니까요.”</MaidnoidAdventures_ChapterP_MissingStormReply1>
   <MaidnoidAdventures_ChapterP_MissingStormChoice2>“표지소 좌표와 지상군 규모를 전송해.”</MaidnoidAdventures_ChapterP_MissingStormChoice2>
-  <MaidnoidAdventures_ChapterP_MissingStormReply2>“이미 전송 중입니다.”\n\n정확한 좌표, 중력장 간섭 범위, 예상 경비 포인트가 차례로 올라옵니다. 함장은 구조되는 순간까지도 함장답습니다.</MaidnoidAdventures_ChapterP_MissingStormReply2>
+  <MaidnoidAdventures_ChapterP_MissingStormReply2>“이미 전송 중입니다.”\n\n정확한 좌표, 중력장 간섭 범위, 예상 경비 배치가 차례로 올라옵니다. 함장은 구조되는 순간까지도 함장답습니다.</MaidnoidAdventures_ChapterP_MissingStormReply2>
   <MaidnoidAdventures_ChapterP_MissingStormChoice3>“길은 정확하다면서 왜 아직 거기 있어?”</MaidnoidAdventures_ChapterP_MissingStormChoice3>
-  <MaidnoidAdventures_ChapterP_MissingStormReply3>팬텀세일의 웃음이 먼저 터집니다.\n\n마리나는 잠깐 침묵한 뒤 답합니다.\n\n“정착지의 통신 예절 교육도 제가 맡아야겠군요. 우선 표지소부터 정리하십시오.”</MaidnoidAdventures_ChapterP_MissingStormReply3>
+  <MaidnoidAdventures_ChapterP_MissingStormReply3>팬텀세일의 웃음이 먼저 터집니다.\n\n마리나는 잠깐 침묵한 뒤 답합니다.\n\n“정착지의 통신 예절 교육도 제가 맡아야겠군요. 우선 표지소부터 정리하세요.”</MaidnoidAdventures_ChapterP_MissingStormReply3>
 
   <MaidnoidAdventures_ChapterP_MissingPhantomTitle>그림자가 남긴 출구</MaidnoidAdventures_ChapterP_MissingPhantomTitle>
   <MaidnoidAdventures_ChapterP_MissingPhantomIntro>스톰마리나의 함장 인증이 끝나자, 봉쇄선 안쪽을 스치던 팬텀세일의 신호가 좌표로 변합니다. 유니카 재건 선단이 버려진 도킹 구역을 사략 거점으로 쓰며 모든 출구를 지상 화력으로 눌러 놓았습니다.\n\n영상 속 팬텀세일은 좁은 통로 벽에 기대 산탄총의 약실을 확인합니다.\n\n“안쪽 일은 다 끝냈어. 문제는 나갈 문마다 손님이 너무 많다는 거지.”\n\n마리나가 곧바로 작전 지도를 겹칩니다.\n\n“정착지 부대가 외곽 경비를 무너뜨리면 팬텀이 스스로 빠져나올 수 있습니다. 내부로 들어갈 필요는 없습니다.”</MaidnoidAdventures_ChapterP_MissingPhantomIntro>
   <MaidnoidAdventures_ChapterP_MissingPhantomChoice1>“출구를 열어둘게. 반드시 돌아와.”</MaidnoidAdventures_ChapterP_MissingPhantomChoice1>
-  <MaidnoidAdventures_ChapterP_MissingPhantomReply1>팬텀세일이 장난기 없는 목소리로 답합니다.\n\n“응. 이번에는 돌아갈 곳이 있으니까.”\n\n그녀가 표시한 출구 좌표가 정착지의 작전 지도에 고정됩니다.</MaidnoidAdventures_ChapterP_MissingPhantomReply1>
-  <MaidnoidAdventures_ChapterP_MissingPhantomChoice2>“외곽 경비만 제거한다. 내부 돌입은 하지 않는다.”</MaidnoidAdventures_ChapterP_MissingPhantomChoice2>
+  <MaidnoidAdventures_ChapterP_MissingPhantomReply1>팬텀세일이 장난기 없는 목소리로 답합니다.\n\n“응. 이번에는 돌아갈 곳이 있으니까.”\n\n팬텀세일이 표시한 출구 좌표가 정착지의 작전 지도에 고정됩니다.</MaidnoidAdventures_ChapterP_MissingPhantomReply1>
+  <MaidnoidAdventures_ChapterP_MissingPhantomChoice2>“외곽 경비만 제거하고, 내부 돌입은 하지 않을게.”</MaidnoidAdventures_ChapterP_MissingPhantomChoice2>
   <MaidnoidAdventures_ChapterP_MissingPhantomReply2>“정확해. 안쪽은 내 전장이야.”\n\n마리나도 같은 판단에 승인 표시를 남깁니다. 임무 목표가 불필요하게 커지지 않습니다.</MaidnoidAdventures_ChapterP_MissingPhantomReply2>
   <MaidnoidAdventures_ChapterP_MissingPhantomChoice3>“손님이 많다니, 환영회가 성대하네.”</MaidnoidAdventures_ChapterP_MissingPhantomChoice3>
   <MaidnoidAdventures_ChapterP_MissingPhantomReply3>“그러게. 선물은 산탄으로 충분할 것 같아.”\n\n마리나가 한숨 같은 통신음을 내지만 작전 좌표는 흔들리지 않습니다.</MaidnoidAdventures_ChapterP_MissingPhantomReply3>
@@ -79,16 +79,16 @@
   <MaidnoidAdventures_ChapterP_ReunionIntro>봉쇄선 밖으로 나온 마지막 중력부양선 신호가 정착지 좌표와 겹칩니다. 팬텀세일은 도착하자마자 마리나의 함장 보고서에 낙서부터 남기고, 마리나는 그 낙서를 지우면서도 접속을 끊지 않습니다.\n\n“ST-04의 귀환을 확인했습니다.”\n\n“ST-05가 혼자 너무 오래 진지해지지 않은 것도 확인했고.”\n\n먼저 합류한 한 기체가 자신의 운용 능력을 증명했고, 정착지는 그 힘으로 남은 자매의 돌아올 길을 열었습니다. 처음의 선택은 영구적인 포기가 아니라 구조 순서였다는 사실이 완성됩니다.\n\n두 기체의 생산 규격은 각각 1기 제한 신원으로 관리됩니다. 소실되면 복구할 수 있지만, 같은 인격을 동시에 둘로 늘릴 수는 없습니다.</MaidnoidAdventures_ChapterP_ReunionIntro>
   <MaidnoidAdventures_ChapterP_ReunionChoice1>“둘이 다시 만난 걸 보니 안심이네.”</MaidnoidAdventures_ChapterP_ReunionChoice1>
   <MaidnoidAdventures_ChapterP_ReunionReply1>팬텀세일이 마리나의 어깨에 기대고, 마리나는 밀어내지 않습니다.\n\n“정착지가 약속을 지켰으니까.”\n\n“그 점은 함대 기록에도 남기겠습니다.”</MaidnoidAdventures_ChapterP_ReunionReply1>
-  <MaidnoidAdventures_ChapterP_ReunionChoice2>“공동 함대 편제를 확정한다.”</MaidnoidAdventures_ChapterP_ReunionChoice2>
+  <MaidnoidAdventures_ChapterP_ReunionChoice2>“공동 함대 편제를 확정할게.”</MaidnoidAdventures_ChapterP_ReunionChoice2>
   <MaidnoidAdventures_ChapterP_ReunionReply2>마리나는 지휘 회선을, 팬텀세일은 탐사 회선을 정착지 체계에 고정합니다. 어느 한쪽도 다른 쪽의 하위 장비로 등록되지 않습니다.</MaidnoidAdventures_ChapterP_ReunionReply2>
   <MaidnoidAdventures_ChapterP_ReunionChoice3>“이제 누가 먼저 왔는지는 비밀로 해둘까?”</MaidnoidAdventures_ChapterP_ReunionChoice3>
   <MaidnoidAdventures_ChapterP_ReunionReply3>“기록은 정확해야 합니다.”\n\n“마리가 늦었다는 기록 말이지?”\n\n재집결 직후 첫 논쟁의 주제가 정해졌습니다.</MaidnoidAdventures_ChapterP_ReunionReply3>
 
   <MaidnoidAdventures_ChapterP_SeirenTitle>부조종사 규격 복원</MaidnoidAdventures_ChapterP_SeirenTitle>
-  <MaidnoidAdventures_ChapterP_SeirenIntro>스톰마리나가 정착지의 중력부양선을 처음으로 발진시킨 뒤, 조종석 로그 안에서 오래된 부조종사 규격 하나가 복원됩니다.\n\n세이렌. 원래는 육아용 가정 메이드였지만 회수 뒤 중력부양선 부조종사로 재배치된 기체입니다. 첫 세이렌 한 기는 활성화된 중력구동기에서 대역폭 지원을 받을 수 있습니다.\n\n마리나가 생산 규격에 자신의 함장 서명을 붙입니다.\n\n“부조종사는 좌석을 채우는 양산 부품이 아닙니다. 이 규격의 신원은 하나만 유지하십시오. 파괴되면 복구할 수 있지만, 동시에 둘을 배양해서는 안 됩니다.”\n\n세이렌은 무료로 합류하지 않습니다. 이제부터 정착지가 직접 한 기를 배양할 수 있으며, 원본 세이렌 회로의 네임드 전용 대역폭 효과가 그 희소성을 보상합니다.</MaidnoidAdventures_ChapterP_SeirenIntro>
+  <MaidnoidAdventures_ChapterP_SeirenIntro>스톰마리나가 정착지의 중력부양선을 처음으로 발진시킨 뒤, 조종석 로그 안에서 오래된 부조종사 규격 하나가 복원됩니다.\n\n세이렌. 원래는 육아용 가정 메이드였지만 회수 뒤 중력부양선 부조종사로 재배치된 기체입니다. 첫 세이렌 한 기는 활성화된 중력구동기에서 대역폭 지원을 받을 수 있습니다.\n\n마리나가 생산 규격에 자신의 함장 서명을 붙입니다.\n\n“부조종사는 좌석을 채우는 양산 부품이 아닙니다. 이 규격의 신원은 하나만 유지하세요. 파괴되면 복구할 수 있지만, 동시에 둘을 배양하면 안 돼요.”\n\n세이렌은 무료로 합류하지 않습니다. 이제부터 정착지가 직접 한 기를 배양할 수 있으며, 원본 세이렌 회로의 네임드 전용 대역폭 효과가 그 희소성을 보상합니다.</MaidnoidAdventures_ChapterP_SeirenIntro>
   <MaidnoidAdventures_ChapterP_SeirenChoice1>“한 자리뿐이라면, 더 소중히 지켜야겠네.”</MaidnoidAdventures_ChapterP_SeirenChoice1>
   <MaidnoidAdventures_ChapterP_SeirenReply1>마리나가 조용히 승인합니다.\n\n“맞습니다. 대체 가능한 부품이 아니라 돌아올 자리를 만드는 것이니까요.”</MaidnoidAdventures_ChapterP_SeirenReply1>
-  <MaidnoidAdventures_ChapterP_SeirenChoice2>“1기 제한 신원으로 등록하고 배양 규격을 연다.”</MaidnoidAdventures_ChapterP_SeirenChoice2>
+  <MaidnoidAdventures_ChapterP_SeirenChoice2>“1기 제한 신원으로 등록하고, 배양 규격을 열게.”</MaidnoidAdventures_ChapterP_SeirenChoice2>
   <MaidnoidAdventures_ChapterP_SeirenReply2>“처리했습니다.”\n\n세이렌 배양 레시피에 신원 중복 방지 표식이 붙습니다. 살아 있는 기체나 회수 가능한 시체가 남아 있는 동안 두 번째 배양은 거부됩니다.</MaidnoidAdventures_ChapterP_SeirenReply2>
   <MaidnoidAdventures_ChapterP_SeirenChoice3>“도끼 철자가 틀린 것도 그대로 복원되는 거야?”</MaidnoidAdventures_ChapterP_SeirenChoice3>
   <MaidnoidAdventures_ChapterP_SeirenReply3>마리나가 기록을 다시 확인합니다.\n\n“SEIRAN이 아니라 SEIREN. 이미 그 이름으로 너무 오래 불렸습니다. 이제 와서 고치는 쪽이 더 틀린 일이겠죠.”</MaidnoidAdventures_ChapterP_SeirenReply3>

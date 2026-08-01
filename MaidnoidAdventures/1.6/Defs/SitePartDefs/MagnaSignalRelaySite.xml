@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaSignalRelaySite</defName>
+    <label>신 셴롱 표지기 중계소</label>
+    <description>신 셴롱 상회가 노획한 단방향 표지기를 점프 엔진 분석 장비에 연결한 임시 중계소입니다. 무장 인원들이 항법 서명과 포격 좌표를 추출하고 있습니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중</approachingReportString>
+    <arrivedLetter>이 지역에는 노획한 단방향 표지기를 해체 중인 신 셴롱 임시 중계소가 있습니다. 분석 기록을 회수하려면 주둔 병력을 무력화해야 합니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_MagnaSignalRelay</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaSignalRelaySite</defName>
+    <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaSignalRelaySitePower</defName>
+    <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+</Defs>

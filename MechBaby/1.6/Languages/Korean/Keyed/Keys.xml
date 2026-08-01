@@ -2,6 +2,8 @@
 <LanguageData>
   <MechBaby_ModName>메카노이드 베이비</MechBaby_ModName>
   <MechBaby_SettingsTitle>메카노이드 베이비 설정</MechBaby_SettingsTitle>
+  <MechBaby_Setting_SuppressIFnL>Intimacy 모드의 메카노이드 경로 억제</MechBaby_Setting_SuppressIFnL>
+  <MechBaby_Setting_SuppressIFnL_Tip>Intimacy - Friends n' Lovers가 함께 설치돼 있을 때, 그 모드의 자율 메카노이드 관계와 우클릭 메뉴를 끕니다. 메카노이드 상호작용을 이 모드 하나로 통일하려면 켜 두십시오.\n\n끄면 Intimacy 쪽 경로가 되살아납니다. 그쪽은 담당 메카나이터나 2인용 침대를 요구하지 않고 메카노이드끼리도 성립하므로, 이 모드의 사랑 나누기보다 조건이 느슨합니다. 대신 같은 기체에 두 모드의 메뉴가 함께 보일 수 있습니다.\n\n게임을 다시 시작하지 않아도 즉시 적용됩니다.</MechBaby_Setting_SuppressIFnL_Tip>
 
   <MechBaby_GestationProgress>임신 진행도: {0}%</MechBaby_GestationProgress>
   <MechBaby_DaysRemaining>출산까지: {0}일</MechBaby_DaysRemaining>
@@ -37,6 +39,7 @@
   <MechBaby_MenuLovinPlain>{0}와 침대에서 시간 보내기</MechBaby_MenuLovinPlain>
   <MechBaby_NotOverseer>이 메카노이드의 담당 메카나이터만 작업할 수 있습니다</MechBaby_NotOverseer>
   <MechBaby_NeedsCalm>메카노이드가 평온한 상태여야 합니다</MechBaby_NeedsCalm>
+  <MechBaby_NeedsWombResearch>인공 자궁 연구가 필요합니다</MechBaby_NeedsWombResearch>
   <MechBaby_CannotReach>도달할 수 없습니다</MechBaby_CannotReach>
 
   <MechBaby_LovinPregnant>{0}(이)가 사랑을 나누는 동안 임신했습니다.</MechBaby_LovinPregnant>

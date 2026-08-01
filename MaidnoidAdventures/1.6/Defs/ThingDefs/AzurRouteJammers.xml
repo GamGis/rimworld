@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Royalty가 없는 환경에서도 2장 본선이 막히지 않게 하는 MA 소유 대체 장치.
+  <!-- Royalty가 없는 환경에서도 3장 본선이 막히지 않게 하는 MA 소유 대체 장치.
        실제 전역 효과와 해제는 QuestPart_MaidnoidAzurRoute 한 곳에서 관리한다. -->
   <ThingDef Name="MaidnoidAdventures_RouteJammerBase"
             Abstract="True"

@@ -879,11 +879,12 @@ namespace MaidnoidAdventures
                     .Translate(),
                 "MaidnoidAdventures_ChapterOne_ContactIntro"
                     .Translate(),
-                "Things/Pawn/Mechanoid/Sortie/Sortie_south",
+                "UI/MaidnoidAdventures/Portraits/Sortie_Silhouette",
                 BuildChoices(),
                 onAccepted,
                 "MaidnoidAdventures_ChapterOne_ContactContinue"
-                    .Translate())
+                    .Translate(),
+                "Things/Pawn/Mechanoid/Sortie/Sortie_south")
         {
         }
 

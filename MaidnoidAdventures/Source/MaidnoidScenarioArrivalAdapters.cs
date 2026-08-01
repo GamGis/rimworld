@@ -649,7 +649,7 @@ namespace MaidnoidAdventures
             {
                 Log.Warning(
                     "[MaidnoidAdventures] Azurtrail could not join after "
-                    + "chapter two: "
+                    + "chapter three: "
                     + exception.GetBaseException().Message);
                 return false;
             }
@@ -692,13 +692,24 @@ namespace MaidnoidAdventures
             "proj.morgan.MorganTickComponent";
         private const string ScoreComponentTypeName =
             "proj.morgan.MorganGameComponent";
+        private const string MorganHediffCompTypeName =
+            "proj.morgan.HediffComp_Morgan";
         private const string GrantMethodName = "TryGrantMagna";
+        private const string CheckMechanitorsMethodName =
+            "CheckMechanitors";
+        private const string MorganGizmosMethodName =
+            "CompGetGizmos";
         private static FieldInfo magnaGrantedField;
         private static FieldInfo morganScoreField;
         private static Type scoreComponentType;
+        private static MethodInfo checkMechanitorsMethod;
+        private static Type arrivalComponentType;
+        private static MethodInfo grantMethod;
 
         public static void TryInstall(Harmony harmony)
         {
+            TryInstallMorganContentGate(harmony);
+
             MaidnoidScenarioArrivalAdapters.TryPatchGate(
                 harmony,
                 ArrivalComponentTypeName,
@@ -709,12 +720,14 @@ namespace MaidnoidAdventures
 
             Type componentType =
                 AccessTools.TypeByName(ArrivalComponentTypeName);
+            arrivalComponentType = componentType;
             MethodInfo target = componentType == null
                 ? null
                 : AccessTools.Method(
                     componentType,
                     GrantMethodName,
                     Type.EmptyTypes);
+            grantMethod = target;
             if (target == null)
             {
                 return;
@@ -735,8 +748,111 @@ namespace MaidnoidAdventures
                     nameof(GrantPostfix)));
         }
 
+        private static void TryInstallMorganContentGate(
+            Harmony harmony)
+        {
+            Type gameComponentType =
+                AccessTools.TypeByName(ScoreComponentTypeName);
+            MethodInfo checkMechanitors =
+                gameComponentType == null
+                    ? null
+                    : AccessTools.Method(
+                        gameComponentType,
+                        CheckMechanitorsMethodName,
+                        Type.EmptyTypes);
+            checkMechanitorsMethod = checkMechanitors;
+
+            Type hediffCompType =
+                AccessTools.TypeByName(MorganHediffCompTypeName);
+            MethodInfo getGizmos =
+                hediffCompType == null
+                    ? null
+                    : AccessTools.Method(
+                        hediffCompType,
+                        MorganGizmosMethodName,
+                        Type.EmptyTypes);
+
+            if (checkMechanitors == null || getGizmos == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Magna Fortress Morgan tune "
+                    + "gate entry points were not found; the original "
+                    + "tune and PA-00 call gizmo remain unchanged.");
+                return;
+            }
+
+            harmony.Patch(
+                checkMechanitors,
+                prefix: new HarmonyMethod(
+                    typeof(MagnaFortressArrivalAdapter),
+                    nameof(CheckMechanitorsPrefix)));
+            harmony.Patch(
+                getGizmos,
+                prefix: new HarmonyMethod(
+                    typeof(MagnaFortressArrivalAdapter),
+                    nameof(MorganGizmosPrefix)));
+        }
+
+        // 원본은 30,000틱마다 모든 메카링크 보유자에게 모르건 튠을
+        // 다시 부여한다. 시나리오 해금 전에는 재부여 자체를 보류한다.
+        public static bool CheckMechanitorsPrefix()
+        {
+            return !ShouldHoldMorganContent();
+        }
+
+        // PA-00 호출은 능력이 아니라 모르건 튠 HediffComp가 직접 만드는
+        // 기즈모다. 잠금 중에는 빈 열거자를 반환하고 원본 창을 만들지 않는다.
+        public static bool MorganGizmosPrefix(
+            ref IEnumerable<Gizmo> __result)
+        {
+            if (!ShouldHoldMorganContent())
+            {
+                return true;
+            }
+
+            __result = Array.Empty<Gizmo>();
+            return false;
+        }
+
+        private static bool ShouldHoldMorganContent()
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaArrivalUnlocked);
+        }
+
+        public static void NotifyMilestoneCompleted(
+            MaidnoidMilestone milestone)
+        {
+            if (milestone != MaidnoidMilestone.MagnaArrivalUnlocked)
+            {
+                return;
+            }
+
+            if (checkMechanitorsMethod != null)
+            {
+                try
+                {
+                    // 마일스톤은 이미 저장된 뒤 호출된다. Harmony 잠금 Prefix가
+                    // 즉시 통과해 원본이 모르건 튠과 PA-00 호출을 복원한다.
+                    checkMechanitorsMethod.Invoke(null, null);
+                }
+                catch (Exception exception)
+                {
+                    Log.Warning(
+                        "[MaidnoidAdventures] Morgan tune could not be "
+                        + "restored immediately after Magna unlock: "
+                        + exception.GetBaseException().Message);
+                }
+            }
+
+            TryGrantScenarioMagna();
+        }
+
         // 원본 모드는 메크링크를 찾는 즉시 마그나를 지급한다. 일반 모드에서는
-        // 그대로 통과시키고, 시나리오에서는 3장 종료의 4장 진입 승인까지 보류한다.
+        // 그대로 통과시키고, 시나리오에서는 2장 4편의 합류 승인까지 보류한다.
         public static bool GrantPrefix(
             object __instance,
             out bool __state)
@@ -810,6 +926,53 @@ namespace MaidnoidAdventures
             }
             catch
             {
+                return false;
+            }
+        }
+
+        public static int ReadStoredMorganScore()
+        {
+            return TryReadMorganScore(out int score) ? score : 0;
+        }
+
+        public static bool TryGrantScenarioMagna()
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            if (campaign?.IsScenario != true
+                || !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaArrivalUnlocked)
+                || grantMethod == null
+                || arrivalComponentType == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                GameComponent component =
+                    Current.Game?.GetComponent(arrivalComponentType);
+                if (component == null)
+                {
+                    return false;
+                }
+
+                if (MaidnoidMagnaChapterUtility.HasPlayerMagna())
+                {
+                    magnaGrantedField?.SetValue(component, true);
+                    return true;
+                }
+
+                bool wasGranted = WasAlreadyGranted(component);
+                grantMethod.Invoke(component, null);
+                return wasGranted || WasAlreadyGranted(component);
+            }
+            catch (Exception exception)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Magna Fortress scenario "
+                    + "arrival retry failed: "
+                    + exception.GetBaseException().Message);
                 return false;
             }
         }

@@ -1,0 +1,845 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.QuestGen;
+using UnityEngine;
+using Verse;
+
+namespace MaidnoidAdventures
+{
+    public sealed class QuestPart_MaidnoidCharacterDialogue
+        : QuestPartActivable
+    {
+        public string sceneId;
+        public string speakerDefName;
+        public string title;
+        public string intro;
+        public string portraitPath;
+        public string replyPortraitPath;
+        public string continueLabel;
+        public List<string> choiceLabels = new List<string>();
+        public List<string> choiceReplies = new List<string>();
+        public List<MaidnoidDialogueTone> choiceTones =
+            new List<MaidnoidDialogueTone>();
+
+        private bool completed;
+        private bool dialogueQueued;
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (State != QuestPartState.Enabled
+                || completed
+                || dialogueQueued
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+            {
+                return;
+            }
+
+            dialogueQueued = true;
+            LongEventHandler.ExecuteWhenFinished(delegate
+            {
+                if (State != QuestPartState.Enabled
+                    || completed
+                    || Find.WindowStack == null)
+                {
+                    dialogueQueued = false;
+                    return;
+                }
+
+                if (Find.WindowStack
+                    .IsOpen<Dialog_MaidnoidChoiceDialogue>())
+                {
+                    dialogueQueued = false;
+                    return;
+                }
+
+                var choices = new List<MaidnoidDialogueChoice>();
+                int count = Math.Min(choiceLabels.Count, choiceReplies.Count);
+                for (int index = 0; index < count; index++)
+                {
+                    MaidnoidDialogueTone tone = index < choiceTones.Count
+                        ? choiceTones[index]
+                        : MaidnoidDialogueTone.Neutral;
+                    choices.Add(
+                        new MaidnoidDialogueChoice(
+                            choiceLabels[index],
+                            choiceReplies[index],
+                            tone));
+                }
+
+                if (choices.Count == 0)
+                {
+                    Log.Error(
+                        "[MaidnoidAdventures] Character dialogue has no "
+                        + "valid choices: " + sceneId);
+                    completed = true;
+                    dialogueQueued = false;
+                    Complete();
+                    return;
+                }
+
+                Find.WindowStack.Add(
+                    new Dialog_MaidnoidChoiceDialogue(
+                        sceneId,
+                        speakerDefName,
+                        title,
+                        intro,
+                        portraitPath,
+                        choices,
+                        _ => Resolve(),
+                        continueLabel,
+                        replyPortraitPath));
+            });
+        }
+
+        private void Resolve()
+        {
+            if (completed)
+            {
+                return;
+            }
+
+            completed = true;
+            dialogueQueued = false;
+            Complete();
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref sceneId, "sceneId");
+            Scribe_Values.Look(ref speakerDefName, "speakerDefName");
+            Scribe_Values.Look(ref title, "title");
+            Scribe_Values.Look(ref intro, "intro");
+            Scribe_Values.Look(ref portraitPath, "portraitPath");
+            Scribe_Values.Look(
+                ref replyPortraitPath,
+                "replyPortraitPath");
+            Scribe_Values.Look(ref continueLabel, "continueLabel");
+            Scribe_Collections.Look(
+                ref choiceLabels,
+                "choiceLabels",
+                LookMode.Value);
+            Scribe_Collections.Look(
+                ref choiceReplies,
+                "choiceReplies",
+                LookMode.Value);
+            Scribe_Collections.Look(
+                ref choiceTones,
+                "choiceTones",
+                LookMode.Value);
+            Scribe_Values.Look(ref completed, "completed", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                choiceLabels ??= new List<string>();
+                choiceReplies ??= new List<string>();
+                choiceTones ??= new List<MaidnoidDialogueTone>();
+                dialogueQueued = false;
+            }
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidCharacterDialogue : QuestNode
+    {
+        public SlateRef<string> inSignalEnable;
+        public SlateRef<string> outSignalComplete;
+        public string sceneId;
+        public string speakerDefName;
+        public string titleKey;
+        public string introKey;
+        public string portraitPath;
+        public string replyPortraitPath;
+        public string continueKey;
+        public bool introWithMorganScore;
+        public List<string> choiceLabelKeys;
+        public List<string> choiceReplyKeys;
+        public List<MaidnoidDialogueTone> choiceTones;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return MaidnoidCampaignUtility.Progress?.IsScenario == true
+                && !outSignalComplete.GetValue(slate).NullOrEmpty()
+                && !sceneId.NullOrEmpty()
+                && !titleKey.NullOrEmpty()
+                && !introKey.NullOrEmpty()
+                && choiceLabelKeys?.Count > 0
+                && choiceReplyKeys?.Count == choiceLabelKeys.Count;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = QuestGen.slate;
+            string translatedIntro = introWithMorganScore
+                ? introKey.Translate(
+                    MagnaFortressArrivalAdapter.ReadStoredMorganScore())
+                : introKey.Translate();
+            var labels = new List<string>();
+            var replies = new List<string>();
+            for (int index = 0; index < choiceLabelKeys.Count; index++)
+            {
+                labels.Add(choiceLabelKeys[index].Translate());
+                replies.Add(choiceReplyKeys[index].Translate());
+            }
+
+            var part = new QuestPart_MaidnoidCharacterDialogue
+            {
+                inSignalEnable = inSignalEnable.GetValue(slate).NullOrEmpty()
+                    ? QuestGen.quest.InitiateSignal
+                    : QuestGenUtility.HardcodedSignalWithQuestID(
+                        inSignalEnable.GetValue(slate)),
+                sceneId = sceneId,
+                speakerDefName = speakerDefName,
+                title = titleKey.Translate(),
+                intro = translatedIntro,
+                portraitPath = portraitPath,
+                replyPortraitPath = replyPortraitPath,
+                continueLabel = continueKey.NullOrEmpty()
+                    ? "MaidnoidAdventures_Dialogue_Continue".Translate()
+                    : continueKey.Translate(),
+                choiceLabels = labels,
+                choiceReplies = replies,
+                choiceTones = choiceTones != null
+                    ? new List<MaidnoidDialogueTone>(choiceTones)
+                    : new List<MaidnoidDialogueTone>()
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            QuestGen.quest.AddPart(part);
+        }
+    }
+
+    public sealed class QuestPart_MaidnoidOwnedPawnGate
+        : QuestPartActivable
+    {
+        public string thingDefName;
+        public string activeDescriptionKey;
+        public string completedDescriptionKey;
+
+        private bool completed;
+
+        public override string DescriptionPart
+        {
+            get
+            {
+                string key = completed
+                    ? completedDescriptionKey
+                    : activeDescriptionKey;
+                return key.NullOrEmpty() ? null : key.Translate();
+            }
+        }
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (State != QuestPartState.Enabled
+                || completed
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 250 != quest.id % 250)
+            {
+                return;
+            }
+
+            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+            {
+                if (pawn?.Faction == Faction.OfPlayer
+                    && pawn.def?.defName == thingDefName)
+                {
+                    completed = true;
+                    Complete();
+                    return;
+                }
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref thingDefName, "thingDefName");
+            Scribe_Values.Look(
+                ref activeDescriptionKey,
+                "activeDescriptionKey");
+            Scribe_Values.Look(
+                ref completedDescriptionKey,
+                "completedDescriptionKey");
+            Scribe_Values.Look(ref completed, "completed", false);
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidOwnedPawnGate : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+        public string thingDefName;
+        public string activeDescriptionKey;
+        public string completedDescriptionKey;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return MaidnoidCampaignUtility.Progress?.IsScenario == true
+                && !thingDefName.NullOrEmpty()
+                && DefDatabase<ThingDef>.GetNamedSilentFail(thingDefName)
+                    != null;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = QuestGen.slate;
+            var part = new QuestPart_MaidnoidOwnedPawnGate
+            {
+                inSignalEnable = QuestGen.quest.InitiateSignal,
+                thingDefName = thingDefName,
+                activeDescriptionKey = activeDescriptionKey,
+                completedDescriptionKey = completedDescriptionKey
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            QuestGen.quest.AddPart(part);
+        }
+    }
+
+    public sealed class QuestPart_MaidnoidChapterReport
+        : QuestPartActivable
+    {
+        public string optionLabelKey;
+        public string awaitingDescriptionKey;
+        public string completedDescriptionKey;
+        public string requiredResearchDefName;
+        public List<string> endpointThingDefNames = new List<string>();
+        public MaidnoidMilestone completionMilestone;
+
+        private bool completed;
+
+        public override string DescriptionPart =>
+            (completed ? completedDescriptionKey : awaitingDescriptionKey)
+                .NullOrEmpty()
+                ? null
+                : (completed
+                    ? completedDescriptionKey
+                    : awaitingDescriptionKey).Translate();
+
+        public bool AcceptsEndpoint(Pawn pawn)
+        {
+            return State == QuestPartState.Enabled
+                && pawn?.Faction == Faction.OfPlayer
+                && (MaidnoidSortieChapterQuestUtility.HasMechlink(pawn)
+                    || endpointThingDefNames.Contains(
+                        pawn.def?.defName));
+        }
+
+        public bool TryMarkReady(Map map, out TaggedString rejection)
+        {
+            rejection = TaggedString.Empty;
+            if (completed || map?.IsPlayerHome != true)
+            {
+                return false;
+            }
+
+            if (!requiredResearchDefName.NullOrEmpty())
+            {
+                ResearchProjectDef research =
+                    DefDatabase<ResearchProjectDef>.GetNamedSilentFail(
+                        requiredResearchDefName);
+                if (research?.IsFinished != true)
+                {
+                    rejection = "MaidnoidAdventures_ChapterReport_ResearchLocked"
+                        .Translate(research?.LabelCap ?? requiredResearchDefName);
+                    return false;
+                }
+            }
+
+            completed = true;
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                completionMilestone);
+            Complete();
+            return true;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref optionLabelKey, "optionLabelKey");
+            Scribe_Values.Look(
+                ref awaitingDescriptionKey,
+                "awaitingDescriptionKey");
+            Scribe_Values.Look(
+                ref completedDescriptionKey,
+                "completedDescriptionKey");
+            Scribe_Values.Look(
+                ref requiredResearchDefName,
+                "requiredResearchDefName");
+            Scribe_Collections.Look(
+                ref endpointThingDefNames,
+                "endpointThingDefNames",
+                LookMode.Value);
+            Scribe_Values.Look(
+                ref completionMilestone,
+                "completionMilestone",
+                MaidnoidMilestone.None);
+            Scribe_Values.Look(ref completed, "completed", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                endpointThingDefNames ??= new List<string>();
+            }
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidChapterReport : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+        public string optionLabelKey;
+        public string awaitingDescriptionKey;
+        public string completedDescriptionKey;
+        public string requiredResearchDefName;
+        public List<string> endpointThingDefNames;
+        public MaidnoidMilestone completionMilestone;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return MaidnoidCampaignUtility.Progress?.IsScenario == true
+                && completionMilestone != MaidnoidMilestone.None
+                && !outSignalComplete.GetValue(slate).NullOrEmpty();
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = QuestGen.slate;
+            var part = new QuestPart_MaidnoidChapterReport
+            {
+                inSignalEnable = QuestGen.quest.InitiateSignal,
+                optionLabelKey = optionLabelKey,
+                awaitingDescriptionKey = awaitingDescriptionKey,
+                completedDescriptionKey = completedDescriptionKey,
+                requiredResearchDefName = requiredResearchDefName,
+                endpointThingDefNames = endpointThingDefNames != null
+                    ? new List<string>(endpointThingDefNames)
+                    : new List<string>(),
+                completionMilestone = completionMilestone
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            QuestGen.quest.AddPart(part);
+        }
+    }
+
+    public sealed class FloatMenuOptionProvider_MaidnoidChapterReport
+        : FloatMenuOptionProvider
+    {
+        protected override bool Drafted => false;
+        protected override bool Undrafted => true;
+        protected override bool Multiselect => false;
+        protected override bool RequiresManipulation => false;
+
+        public override IEnumerable<FloatMenuOption> GetOptionsFor(
+            Pawn clickedPawn,
+            FloatMenuContext context)
+        {
+            Pawn worker = context.FirstSelectedPawn;
+            if (worker?.Faction != Faction.OfPlayer
+                || worker.RaceProps?.Humanlike != true
+                || worker.RaceProps.IsMechanoid
+                || clickedPawn?.Map?.IsPlayerHome != true)
+            {
+                yield break;
+            }
+
+            QuestPart_MaidnoidChapterReport part =
+                FindActivePart(clickedPawn);
+            if (part == null)
+            {
+                yield break;
+            }
+
+            TaggedString rejection = TaggedString.Empty;
+            bool ready = part.TryMarkReadyPreview(out rejection);
+            yield return new FloatMenuOption(
+                ready
+                    ? part.optionLabelKey.Translate()
+                    : part.optionLabelKey.Translate()
+                        + " (" + rejection + ")",
+                ready
+                    ? delegate
+                    {
+                        if (part.TryMarkReady(
+                            clickedPawn.Map,
+                            out TaggedString reason))
+                        {
+                            Messages.Message(
+                                "MaidnoidAdventures_ChapterReport_Ready"
+                                    .Translate(),
+                                MessageTypeDefOf.PositiveEvent,
+                                false);
+                        }
+                        else if (!reason.NullOrEmpty())
+                        {
+                            Messages.Message(
+                                reason,
+                                MessageTypeDefOf.RejectInput,
+                                false);
+                        }
+                    }
+                    : null);
+        }
+
+        private static QuestPart_MaidnoidChapterReport FindActivePart(
+            Pawn clickedPawn)
+        {
+            List<Quest> quests = Find.QuestManager?.QuestsListForReading;
+            if (quests == null)
+            {
+                return null;
+            }
+
+            for (int questIndex = 0; questIndex < quests.Count; questIndex++)
+            {
+                Quest quest = quests[questIndex];
+                if (quest?.State != QuestState.Ongoing)
+                {
+                    continue;
+                }
+
+                IReadOnlyList<QuestPart> parts = quest.PartsListForReading;
+                for (int partIndex = 0; partIndex < parts.Count; partIndex++)
+                {
+                    if (parts[partIndex]
+                            is QuestPart_MaidnoidChapterReport report
+                        && report.AcceptsEndpoint(clickedPawn))
+                    {
+                        return report;
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
+
+    internal static class MaidnoidChapterReportExtensions
+    {
+        public static bool TryMarkReadyPreview(
+            this QuestPart_MaidnoidChapterReport part,
+            out TaggedString rejection)
+        {
+            rejection = TaggedString.Empty;
+            if (part == null)
+            {
+                return false;
+            }
+
+            if (!part.requiredResearchDefName.NullOrEmpty())
+            {
+                ResearchProjectDef research =
+                    DefDatabase<ResearchProjectDef>.GetNamedSilentFail(
+                        part.requiredResearchDefName);
+                if (research?.IsFinished != true)
+                {
+                    rejection = "MaidnoidAdventures_ChapterReport_ResearchLocked"
+                        .Translate(research?.LabelCap
+                            ?? part.requiredResearchDefName);
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+
+    internal enum MaidnoidJointRaidStage
+    {
+        Warning,
+        Launching,
+        Active,
+        Completed
+    }
+
+    public sealed class QuestPart_MaidnoidJointRaid
+        : QuestPartActivable
+    {
+        private const string UnicaFactionDefName =
+            "MaidnoidAdventures_UnicaReclamation";
+        private const string ShenlongFactionDefName =
+            "MaidnoidAdventures_NeoShenlong";
+        private const int RetryTicks = 2500;
+        private const int BetweenWavesTicks = 600;
+
+        public int warningTicks = 60000;
+        public float firstWaveFactor = 0.65f;
+        public float secondWaveFactor = 0.65f;
+        public float minimumPointsPerWave = 350f;
+        public float maximumPointsPerWave = 1500f;
+        public string warningLabelKey;
+        public string warningTextKey;
+        public string activeDescriptionKey;
+        public string completedDescriptionKey;
+
+        private MaidnoidJointRaidStage stage;
+        private Map targetMap;
+        private int nextActionTick = -1;
+        private int nextWaveIndex;
+        private bool warningSent;
+        private List<Pawn> trackedRaiders = new List<Pawn>();
+
+        public override string DescriptionPart =>
+            (stage == MaidnoidJointRaidStage.Completed
+                ? completedDescriptionKey
+                : activeDescriptionKey).NullOrEmpty()
+                ? null
+                : (stage == MaidnoidJointRaidStage.Completed
+                    ? completedDescriptionKey
+                    : activeDescriptionKey).Translate();
+
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+            if (State != QuestPartState.Enabled
+                || stage == MaidnoidJointRaidStage.Completed
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+            {
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            if (targetMap?.IsPlayerHome != true)
+            {
+                targetMap = MaidnoidAzurChapterTwoUtility
+                    .FindSurfaceHomeMap();
+            }
+
+            if (targetMap == null)
+            {
+                nextActionTick = now + RetryTicks;
+                return;
+            }
+
+            MaidnoidCampaignThreatUtility.Reserve(targetMap, quest.id);
+            if (!warningSent)
+            {
+                warningSent = true;
+                stage = MaidnoidJointRaidStage.Warning;
+                nextActionTick = now + warningTicks;
+                Find.LetterStack?.ReceiveLetter(
+                    warningLabelKey.Translate(),
+                    warningTextKey.Translate(),
+                    LetterDefOf.ThreatSmall,
+                    new TargetInfo(targetMap.Center, targetMap));
+                return;
+            }
+
+            if (now < nextActionTick
+                || (nextWaveIndex == 0
+                    && !MaidnoidCampaignThreatUtility.CanLaunch(
+                        targetMap,
+                        quest.id)))
+            {
+                return;
+            }
+
+            if (nextWaveIndex < 2)
+            {
+                stage = MaidnoidJointRaidStage.Launching;
+                if (!TryLaunchWave(nextWaveIndex))
+                {
+                    nextActionTick = now + RetryTicks;
+                    return;
+                }
+
+                nextWaveIndex++;
+                nextActionTick = now + BetweenWavesTicks;
+                if (nextWaveIndex >= 2)
+                {
+                    stage = MaidnoidJointRaidStage.Active;
+                }
+
+                return;
+            }
+
+            if (WaveDefeated())
+            {
+                stage = MaidnoidJointRaidStage.Completed;
+                trackedRaiders.Clear();
+                MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+                Complete();
+            }
+        }
+
+        private bool TryLaunchWave(int waveIndex)
+        {
+            string factionDefName = waveIndex == 0
+                ? UnicaFactionDefName
+                : ShenlongFactionDefName;
+            Faction faction = MaidnoidChapterOneUtility.FindLivingFaction(
+                factionDefName);
+            if (faction == null)
+            {
+                return true;
+            }
+
+            var before = new HashSet<int>();
+            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                before.Add(pawns[index].thingIDNumber);
+            }
+
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(
+                IncidentCategoryDefOf.ThreatBig,
+                targetMap);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+            parms.points = MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                parms.points,
+                waveIndex == 0 ? firstWaveFactor : secondWaveFactor,
+                minimumPointsPerWave,
+                maximumPointsPerWave);
+
+            if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
+            {
+                return false;
+            }
+
+            pawns = targetMap.mapPawns.AllPawnsSpawned;
+            int added = 0;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (!before.Contains(pawn.thingIDNumber)
+                    && pawn.Faction == faction)
+                {
+                    trackedRaiders.Add(pawn);
+                    added++;
+                }
+            }
+
+            return added > 0;
+        }
+
+        private bool WaveDefeated()
+        {
+            for (int index = trackedRaiders.Count - 1;
+                index >= 0;
+                index--)
+            {
+                Pawn pawn = trackedRaiders[index];
+                if (pawn == null
+                    || pawn.Destroyed
+                    || pawn.Dead
+                    || pawn.Downed
+                    || !pawn.Spawned
+                    || pawn.Map != targetMap
+                    || pawn.Faction == Faction.OfPlayer)
+                {
+                    trackedRaiders.RemoveAt(index);
+                }
+            }
+
+            return trackedRaiders.Count == 0;
+        }
+
+        public override void Cleanup()
+        {
+            MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
+            base.Cleanup();
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref warningTicks, "warningTicks", 60000);
+            Scribe_Values.Look(
+                ref firstWaveFactor,
+                "firstWaveFactor",
+                0.65f);
+            Scribe_Values.Look(
+                ref secondWaveFactor,
+                "secondWaveFactor",
+                0.65f);
+            Scribe_Values.Look(
+                ref minimumPointsPerWave,
+                "minimumPointsPerWave",
+                350f);
+            Scribe_Values.Look(
+                ref maximumPointsPerWave,
+                "maximumPointsPerWave",
+                1500f);
+            Scribe_Values.Look(ref warningLabelKey, "warningLabelKey");
+            Scribe_Values.Look(ref warningTextKey, "warningTextKey");
+            Scribe_Values.Look(
+                ref activeDescriptionKey,
+                "activeDescriptionKey");
+            Scribe_Values.Look(
+                ref completedDescriptionKey,
+                "completedDescriptionKey");
+            Scribe_Values.Look(
+                ref stage,
+                "stage",
+                MaidnoidJointRaidStage.Warning);
+            Scribe_References.Look(ref targetMap, "targetMap");
+            Scribe_Values.Look(ref nextActionTick, "nextActionTick", -1);
+            Scribe_Values.Look(ref nextWaveIndex, "nextWaveIndex", 0);
+            Scribe_Values.Look(ref warningSent, "warningSent", false);
+            Scribe_Collections.Look(
+                ref trackedRaiders,
+                "trackedRaiders",
+                LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                trackedRaiders ??= new List<Pawn>();
+            }
+        }
+
+        public override void AssignDebugData()
+        {
+            base.AssignDebugData();
+            warningSent = true;
+            nextActionTick = (Find.TickManager?.TicksGame ?? 0) + 60;
+        }
+    }
+
+    public sealed class QuestNode_MaidnoidJointRaid : QuestNode
+    {
+        public SlateRef<string> outSignalComplete;
+        public int warningTicks = 60000;
+        public float firstWaveFactor = 0.65f;
+        public float secondWaveFactor = 0.65f;
+        public float minimumPointsPerWave = 350f;
+        public float maximumPointsPerWave = 1500f;
+        public string warningLabelKey;
+        public string warningTextKey;
+        public string activeDescriptionKey;
+        public string completedDescriptionKey;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            return MaidnoidCampaignUtility.Progress?.IsScenario == true
+                && Find.AnyPlayerHomeMap != null;
+        }
+
+        protected override void RunInt()
+        {
+            Slate slate = QuestGen.slate;
+            var part = new QuestPart_MaidnoidJointRaid
+            {
+                inSignalEnable = QuestGen.quest.InitiateSignal,
+                warningTicks = warningTicks,
+                firstWaveFactor = firstWaveFactor,
+                secondWaveFactor = secondWaveFactor,
+                minimumPointsPerWave = minimumPointsPerWave,
+                maximumPointsPerWave = maximumPointsPerWave,
+                warningLabelKey = warningLabelKey,
+                warningTextKey = warningTextKey,
+                activeDescriptionKey = activeDescriptionKey,
+                completedDescriptionKey = completedDescriptionKey
+            };
+            part.outSignalsCompleted.Add(
+                QuestGenUtility.HardcodedSignalWithQuestID(
+                    outSignalComplete.GetValue(slate)));
+            QuestGen.quest.AddPart(part);
+        }
+    }
+}

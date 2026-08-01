@@ -27,7 +27,7 @@
 
   <!-- ST-01 솔티라이언 — 살가운 누나 같은 반말, 덜렁대지만 사실은 연기 -->
   <MechLovers_Accept_Mech_Sortie>{1}(은)는 눈을 동그랗게 뜨더니 {0}의 두 손을 덥석 잡았다. "진짜? 나야? 아 잠깐, 이건 기념으로 남겨야 해!" 그러고는 사진부터 찍자며 {0}(을)를 끌고 갔다. 대답은 이미 한 셈이었다.</MechLovers_Accept_Mech_Sortie>
-  <MechLovers_Reject_Mech_Sortie>{1}(은)는 잠시 말을 잃었다가, 애써 평소처럼 웃어 보였다. "…나, 생각보다 무거운 애야. 너한테 지우고 싶지 않아." 늘 덜렁대던 목소리가 그 순간만 이상하리만치 또렷했다.</MechLovers_Reject_Mech_Sortie>
+  <MechLovers_Reject_Mech_Sortie>{1}(은)는 잠시 말을 잃었다가, 애써 평소처럼 웃어 보였다. "…나, 생각보다 무거운 애야. 그 짐을 너한테 지우고 싶지 않아." 늘 덜렁대던 목소리가 그 순간만 이상하리만치 또렷했다.</MechLovers_Reject_Mech_Sortie>
 
   <!-- 솔티 버스터 — 절도 있는 군인식 존댓말, 감정을 드러내지 않음 -->
   <MechLovers_Accept_Mech_SortieBuster>{1}(은)는 전황 보고를 하듯 짧게 답했다. "그렇게 하겠습니다." 그리고 잠시 침묵한 뒤, 아주 잠깐 평소의 목소리가 새어 나왔다. "…고마워. 이런 나라도 괜찮다면."</MechLovers_Accept_Mech_SortieBuster>
@@ -36,4 +36,20 @@
   <!-- ST-02 아주르트레일 — 밝은 해요체, 물질적 집착 -->
   <MechLovers_Accept_Mech_Azurtrail>{1}(은)는 호호, 하고 점잖게 웃으며 손끝으로 허공에 비스듬한 선을 그었다. "당신의 비행에 어울려 드릴게요. 에셜론이라고 하죠. 앞서는 기체의 비스듬히 뒤에서, 사각을 지켜 주는 자리 말이에요." 그러고는 슬며시 손을 내밀었다. "그럼 기념일 선물은 은화로 부탁드릴게요. 많을수록 좋고요."</MechLovers_Accept_Mech_Azurtrail>
   <MechLovers_Reject_Mech_Azurtrail>{1}(은)는 점잖게 웃으며 고개를 기울였다. "호호, 마음은 감사하지만… 지금은 벌어들일 항로가 너무 많아서요." 그러고는 진지하게 덧붙였다. "돈 많은 분이면 다시 생각해 볼게요. …농담이에요. 반쯤은요."</MechLovers_Reject_Mech_Azurtrail>
+
+  <!-- ST-07 그레이스 “핸들러” 릿지 — 늘어지는 반말, 쿠션 자리를 내주는 애정 표현 -->
+  <MechLovers_Accept_Mech_Grace>{1}(은)는 쿠션 속에서 눈만 내놓은 채 한참 {0}(을)를 바라봤다. "응… 좋아. 대신 거창한 건 하지 마. 네 자리는 이미 비워 뒀으니까." 그러고는 옆의 쿠션 하나를 밀어 주었다. 그레이스에게는 꽤 분명한 대답이었다.</MechLovers_Accept_Mech_Grace>
+  <MechLovers_Reject_Mech_Grace>{1}(은)는 쿠션 속으로 조금 더 파고들었다. "지금 답을 정하는 건 귀찮아. 싫다는 건 아니고… 조금만 더 여기 앉아 있어." 거절하고도 자리를 내주지 않는 모습이 그레이스답게 모순적이었다.</MechLovers_Reject_Mech_Grace>
+
+  <!-- ST-09 신더 채리엇 — 사무적 존댓말, 비비안에게 충성하는 고참 중간 관리자 -->
+  <MechLovers_Accept_Mech_CChariot>{1}(은)는 모든 기록이 비비안에게 전달되고 있다는 사실을 확인하듯 잠시 눈을 감았다. "비비안님께서 이미 듣고 계시겠지만, 제 대답은 제가 하겠습니다." 곧 채리엇이 {0}(을)를 똑바로 바라봤다. "업무 관계를 사적 동반자 관계로 갱신하겠습니다. 잘 부탁드립니다."</MechLovers_Accept_Mech_CChariot>
+  <MechLovers_Reject_Mech_CChariot>{1}(은)는 잠시 생각한 뒤 보고하듯 답했다. "통제관님과 쌓은 신뢰를 다른 이름으로 바꿀 준비는 아직 되지 않았습니다. 현 협력 관계를 유지하겠습니다." 빈틈없는 말투였지만, 마지막 문장에는 관계를 잃고 싶지 않다는 뜻이 분명히 담겨 있었다.</MechLovers_Reject_Mech_CChariot>
+
+  <!-- ST-03 테크 레기나 — 엄격한 기계식 존댓말, 감정을 상태값으로 표현 -->
+  <MechLovers_Accept_Mech_TechRegina>{1}(은)는 몇 초 동안 말없이 {0}(을)를 스캔했다. "입력 확인. 상호 신뢰도 기준 충족. {0}(을)를 최우선 보호 대상으로 등록합니다." 잠시 뒤 테크 레기나가 덧붙였다. "…통상적인 연인 관계의 승인 문구로 해석해도 무방합니다."</MechLovers_Accept_Mech_TechRegina>
+  <MechLovers_Reject_Mech_TechRegina>{1}(은)는 자세를 흐트러뜨리지 않은 채 답했다. "요청 입력 확인. 현재 관계 변경 기준 미충족. 재심사 시점은 미정입니다." {0}(이)가 물러서려 하자 곧 한마디가 더 붙었다. "곁을 떠나라는 뜻은 아닙니다. 임의 해석을 금합니다."</MechLovers_Reject_Mech_TechRegina>
+
+  <!-- ST-06 마그나 포트리스 — 험상궂은 반말, 속은 다정한 츤데레 불량녀 -->
+  <MechLovers_Accept_Mech_Magna>{1}(은)는 험한 얼굴로 한참 {0}(을)를 노려보다가 멱살을 잡아 자기 쪽으로 끌어당겼다. "이런 말 두 번 하게 만들지 마. 나도 좋아해. 됐냐?" 곧 손을 놓고 고개를 돌렸지만, 귓가까지 붉어진 건 숨기지 못했다.</MechLovers_Accept_Mech_Magna>
+  <MechLovers_Reject_Mech_Magna>{1}(은)는 무기를 내려놓지 않은 채 미간을 찌푸렸다. "지금 그런 소리 들으면 조준 흐트러지잖아." 한참 뒤 작은 목소리가 이어졌다. "싫다는 말은 안 했어. 아직 대답 못 한다는 거야. 재촉하지 마."</MechLovers_Reject_Mech_Magna>
 </LanguageData>

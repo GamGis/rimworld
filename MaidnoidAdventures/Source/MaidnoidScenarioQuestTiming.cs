@@ -54,7 +54,8 @@ namespace MaidnoidAdventures
                 // respond immediately when its mechlink gate opens.
                 // Milestone-only missions are later branches, so delay
                 // their first issue through VEF's save-backed queue.
-                if (scenario.requiredMilestone != MaidnoidMilestone.None)
+                if (scenario.requiredMilestone != MaidnoidMilestone.None
+                    || scenario.requiredMilestones?.Count > 0)
                 {
                     chain.delayTicksAfterTriggering = delayRange;
                 }

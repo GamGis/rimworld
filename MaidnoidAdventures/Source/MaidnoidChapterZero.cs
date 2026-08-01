@@ -303,7 +303,9 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_ChapterZero_VivianReply3"
                         .Translate(),
-                    MaidnoidDialogueTone.Warm),
+                    MaidnoidDialogueTone.Warm,
+                    replyPortraitPath:
+                        "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette"),
                 new MaidnoidDialogueChoice(
                     "MaidnoidAdventures_ChapterZero_VivianChoice4"
                         .Translate(),
@@ -312,7 +314,8 @@ namespace MaidnoidAdventures
                     MaidnoidDialogueTone.Neutral,
                     !chapterZeroPostponeUsed,
                     "MaidnoidAdventures_ChapterZero_PostponeLocked"
-                        .Translate())
+                        .Translate(),
+                    "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette")
             };
 
             Find.WindowStack.Add(
@@ -325,7 +328,7 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_ChapterZero_VivianIntro"
                         .Translate(negotiatorName, socialLevel),
-                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south",
+                    "UI/MaidnoidAdventures/Portraits/Steelvivian_Silhouette",
                     choices,
                     selected =>
                     {
@@ -353,7 +356,8 @@ namespace MaidnoidAdventures
                         }
                     },
                     "MaidnoidAdventures_ChapterZero_VivianConfirm"
-                        .Translate()));
+                        .Translate(),
+                    "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south"));
             return true;
         }
 

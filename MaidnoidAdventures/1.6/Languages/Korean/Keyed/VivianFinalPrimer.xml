@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <MaidnoidAdventures_FinalPrimer_Progress>ST-01 지휘 기록 장치를 회수하십시오.</MaidnoidAdventures_FinalPrimer_Progress>
-  <MaidnoidAdventures_FinalPrimer_Complete>ST-01 지휘 기록 장치 회수 완료.</MaidnoidAdventures_FinalPrimer_Complete>
-  <MaidnoidAdventures_FinalPrimer_DebugIssued>마지막 초심자 임무 발행을 요청했습니다.</MaidnoidAdventures_FinalPrimer_DebugIssued>
-  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>마지막 초심자 임무를 발행할 수 없습니다. 시나리오 모드와 전선 기록 회수 완료 상태를 확인하십시오.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
-  <MaidnoidAdventures_FinalPrimer_DebugCompleted>마지막 초심자 임무를 즉시 완료했습니다.</MaidnoidAdventures_FinalPrimer_DebugCompleted>
-  <MaidnoidAdventures_FinalPrimer_DebugNoQuest>진행 중인 마지막 초심자 임무가 없습니다.</MaidnoidAdventures_FinalPrimer_DebugNoQuest>
-</LanguageData>

@@ -2,6 +2,8 @@
 <LanguageData>
   <MechBaby_ModName>Mechanoid Baby</MechBaby_ModName>
   <MechBaby_SettingsTitle>Mechanoid Baby Settings</MechBaby_SettingsTitle>
+  <MechBaby_Setting_SuppressIFnL>Suppress Intimacy's mechanoid routes</MechBaby_Setting_SuppressIFnL>
+  <MechBaby_Setting_SuppressIFnL_Tip>When Intimacy - Friends n' Lovers is installed alongside this mod, turn off that mod's autonomous mechanoid relations and its right-click menu. Leave this on to keep a single system handling mechanoid interaction.\n\nTurn it off to bring Intimacy's routes back. Those do not require you to be the mech's overseer and do not require a double bed, and they work between two mechanoids, so they are looser than this mod's lovin'. The trade-off is that both mods' menus can appear on the same mech.\n\nTakes effect immediately, no restart needed.</MechBaby_Setting_SuppressIFnL_Tip>
 
   <MechBaby_GestationProgress>Gestation progress: {0}%</MechBaby_GestationProgress>
   <MechBaby_DaysRemaining>Until birth: {0} days</MechBaby_DaysRemaining>
@@ -37,6 +39,7 @@
   <MechBaby_MenuLovinPlain>Spend intimate time with {0}</MechBaby_MenuLovinPlain>
   <MechBaby_NotOverseer>Only this mechanoid's overseer can perform this</MechBaby_NotOverseer>
   <MechBaby_NeedsCalm>The mechanoid must be calm</MechBaby_NeedsCalm>
+  <MechBaby_NeedsWombResearch>Requires the artificial womb research</MechBaby_NeedsWombResearch>
   <MechBaby_CannotReach>Cannot reach</MechBaby_CannotReach>
 
   <MechBaby_LovinPregnant>{0} became pregnant during the intimate time.</MechBaby_LovinPregnant>

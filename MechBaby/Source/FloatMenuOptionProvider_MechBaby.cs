@@ -48,11 +48,14 @@ namespace MechBaby
                 yield break;  // 출산 준비 상태에선 다른 옵션 안 보임
             }
 
-            // ===== 자궁 이식 (연구 완료 시에만) =====
-            if (!MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target)
-                && MechBabyValidator.IsWombResearchDone())
+            // ===== 자궁 이식 =====
+            // 연구 완료 여부를 여기서 걸러내지 않는다. 자궁은 상인에게서도 살 수 있어 연구 없이
+            // 손에 들어올 수 있는데, 옵션을 통째로 숨기면 왜 이식이 안 되는지 알 방법이 없었다.
+            // 판단은 BuildInstallWombOption 이 하며, 보여 줄 이유가 없으면 null 을 돌려준다.
+            if (!MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target))
             {
-                yield return BuildInstallWombOption(target, worker, isOverseer);
+                FloatMenuOption installOption = BuildInstallWombOption(target, worker, isOverseer);
+                if (installOption != null) yield return installOption;
             }
 
             // ===== 자궁 적출 =====
@@ -131,6 +134,16 @@ namespace MechBaby
         {
             string label = "MechBaby_MenuInstallWomb".Translate(mech.LabelShort);
 
+            // 연구 미완료: 이식할 자궁을 이미 확보한 플레이어에게만 이유를 붙여 보여 준다.
+            // 자궁이 하나도 없으면 종전처럼 아무것도 표시하지 않아 메뉴를 어지럽히지 않는다.
+            if (!MechBabyValidator.IsWombResearchDone())
+            {
+                if (!AnyWombItemOnMap(worker)) return null;
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NeedsWombResearch".Translate() + ")",
+                    null);
+            }
+
             // 사전 조건 확인
             if (!MechBabyValidator.IsDormant(mech))
             {
@@ -170,6 +183,39 @@ namespace MechBaby
                     },
                     null, null, null, null, null, true, null, null);
             }, MenuOptionPriority.High, null, mech);
+        }
+
+        // 이식 가능한 자궁 아이템 정의 목록. 티어가 늘어나도 자동으로 따라간다.
+        private static List<ThingDef> _wombItemDefs;
+        private static List<ThingDef> WombItemDefs
+        {
+            get
+            {
+                if (_wombItemDefs == null)
+                {
+                    _wombItemDefs = new List<ThingDef>();
+                    foreach (ThingDef td in DefDatabase<ThingDef>.AllDefsListForReading)
+                    {
+                        if (td.HasModExtension<WombTierExtension>()) _wombItemDefs.Add(td);
+                    }
+                }
+                return _wombItemDefs;
+            }
+        }
+
+        // 이 맵에 자궁 아이템이 하나라도 있는지.
+        // 전체 Thing 순회 대신 정의별 조회를 쓰므로 우클릭마다 불러도 부담이 없다.
+        private static bool AnyWombItemOnMap(Pawn worker)
+        {
+            Map map = worker?.Map;
+            if (map == null) return false;
+
+            List<ThingDef> defs = WombItemDefs;
+            for (int i = 0; i < defs.Count; i++)
+            {
+                if (map.listerThings.ThingsOfDef(defs[i]).Count > 0) return true;
+            }
+            return false;
         }
 
         // ============================================================
