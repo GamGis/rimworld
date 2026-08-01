@@ -84,8 +84,9 @@ namespace MechBaby
             {
                 if (MechBabyValidator.HasWomb(target))
                 {
-                    // 자궁 있음: 임신 시도는 남성 메카나이터만, 임신 안 함은 모두 가능
-                    if (worker.gender == Gender.Male)
+                    // 자궁 있음: 임신 시도는 아이의 아버지가 될 수 있는 메카나이터만, 임신 안 함은 모두 가능.
+                    // 남성이 기본이지만, HAR 종족 설정이 여성도 수정 가능하다고 선언하면 그쪽도 허용한다.
+                    if (HarReproductionBridge.CanSire(worker))
                     {
                         yield return BuildLovinOption(target, worker, isOverseer, tryForBaby: true);
                     }

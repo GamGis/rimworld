@@ -12,7 +12,8 @@ namespace MechBaby
         {
             if (!(thing is Pawn pawn)) return false;
             if (!pawn.RaceProps.Humanlike) return false;
-            if (pawn.gender != Gender.Male) return false;
+            // 남성이 기본이지만, HAR 종족 설정이 여성도 수정 가능하다고 선언하면 그쪽도 추출 대상이다.
+            if (!HarReproductionBridge.CanSire(pawn)) return false;
             if (pawn.ageTracker.AgeBiologicalYears < 14) return false;
             if (pawn.Sterile()) return false;
             return base.AvailableOnNow(thing, part);

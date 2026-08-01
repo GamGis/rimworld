@@ -127,10 +127,10 @@ namespace MechBaby
             // IFnL/RotR 켰다면 친밀도·연애 욕구도 해소 (soft 연동, 미설치 시 무동작)
             IntimacyBridge.SatisfyFromMechLovin(pawn);
 
-            // 임신: tryForBaby + 남성 메카나이터 + 자궁 + 배란 + 비임신
+            // 임신: tryForBaby + 아버지가 될 수 있는 메카나이터 + 자궁 + 배란 + 비임신
             bool tryForBaby = (job.count == 1);
             if (tryForBaby
-                && pawn.gender == Gender.Male
+                && HarReproductionBridge.CanSire(pawn)
                 && MechBabyValidator.HasWomb(Mech)
                 && MechBabyValidator.IsOvulating(Mech)
                 && !MechBabyValidator.IsPregnant(Mech))

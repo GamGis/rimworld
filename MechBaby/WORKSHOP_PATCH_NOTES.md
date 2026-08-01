@@ -26,6 +26,14 @@
 [*]설정 변경은 게임을 다시 시작하지 않아도 즉시 적용됩니다.
 [/list]
 
+[h2]종족별 생식 설정 지원[/h2]
+[list]
+[*]임신 시도와 정자 추출이 남성으로 고정되어 있었습니다. HAR(Humanoid Alien Races) 종족 중에는 구성원이 전부 여성이면서 여성끼리도 임신이 성립하도록 설정된 종족이 있는데, 그런 종족은 이 모드를 전혀 쓸 수 없었습니다.
+[*]이제 종족이 선언한 생식 설정을 읽어 판단합니다. 종족이 여성도 수정 가능하다고 선언했다면 그 종족의 정착민도 임신 시도와 정자 추출을 할 수 있습니다.
+[*]로렌(Roren) 종족에서 확인한 문제이지만 종족 이름을 따로 지정하지 않으므로, 같은 방식으로 설정된 다른 종족에도 그대로 적용됩니다.
+[*]바닐라 인간과 HAR 미설치 환경은 종전과 완전히 동일하게 남성만 가능합니다.
+[/list]
+
 [h2]참고[/h2]
 [list]
 [*]이 모드의 사랑 나누기는 해당 메카노이드의 담당 메카나이터만 시작할 수 있고, 2인용 침대가 필요하며, 메카노이드끼리는 성립하지 않습니다. 시작하는 쪽이 정착민이어야 하기 때문입니다.
@@ -63,6 +71,14 @@ now show up with a reason instead of disappearing.
 [*]On: Intimacy - Friends n' Lovers has its autonomous mechanoid relations and right-click menu turned off, leaving this mod as the single system handling mechanoid interaction.
 [*]Off: Intimacy's routes come back. Those do not require you to be the mech's overseer, do not require a double bed, and work between two mechanoids, so pick this if you want the looser rules.
 [*]The setting takes effect immediately, no restart needed.
+[/list]
+
+[h2]Race reproduction settings are now respected[/h2]
+[list]
+[*]Trying for a baby and sperm extraction were hardcoded to male colonists. Some HAR (Humanoid Alien Races) races are entirely female and declare that either gender can fertilize, and those races could not use this mod at all.
+[*]The mod now reads the race's declared reproduction settings. If a race says a female can fertilize, colonists of that race can try for a baby and be used for extraction.
+[*]Found with the Roren race, but nothing is hardcoded to that mod, so any race configured the same way works too.
+[*]Vanilla humans and setups without HAR behave exactly as before: male only.
 [/list]
 
 [h2]Notes[/h2]
