@@ -26,6 +26,15 @@
 [*]설정 변경은 게임을 다시 시작하지 않아도 즉시 적용됩니다.
 [/list]
 
+[h2]대상 선택 단계 안내 개선[/h2]
+[list]
+[*]자궁 이식, 정자 주입, 배아 이식, 침대에서 시간 보내기는 메뉴를 고른 뒤 실제 대상(자궁, 정자, 배아, 2인용 침대)을 한 번 더 클릭하는 방식입니다. 그런데 이 단계에 아무 안내가 없어서, 메뉴를 눌러도 아무 일도 일어나지 않는 것처럼 보였습니다.
+[*]이제 무엇을 선택해야 하는지 안내 문구가 표시됩니다.
+[*]선택 모드의 커서가 근접 공격 아이콘으로 보이던 문제를 고쳤습니다. 전용 아이콘을 지정하지 않아 게임 기본값이 나오고 있었습니다.
+[*]선택할 대상이 하나도 없으면 메뉴가 이유와 함께 비활성으로 표시됩니다. 자궁이 없는데 이식을 누르거나 2인용 침대가 없는데 시간 보내기를 눌러 아무 반응이 없던 상황이 사라집니다.
+[*]선택 모드는 우클릭이나 Esc로 취소할 수 있습니다.
+[/list]
+
 [h2]종족별 생식 설정 지원[/h2]
 [list]
 [*]임신 시도와 정자 추출이 남성으로 고정되어 있었습니다. HAR(Humanoid Alien Races) 종족 중에는 구성원이 전부 여성이면서 여성끼리도 임신이 성립하도록 설정된 종족이 있는데, 그런 종족은 이 모드를 전혀 쓸 수 없었습니다.
@@ -71,6 +80,15 @@ now show up with a reason instead of disappearing.
 [*]On: Intimacy - Friends n' Lovers has its autonomous mechanoid relations and right-click menu turned off, leaving this mod as the single system handling mechanoid interaction.
 [*]Off: Intimacy's routes come back. Those do not require you to be the mech's overseer, do not require a double bed, and work between two mechanoids, so pick this if you want the looser rules.
 [*]The setting takes effect immediately, no restart needed.
+[/list]
+
+[h2]Clearer target-selection step[/h2]
+[list]
+[*]Installing a womb, injecting sperm, implanting an embryo and spending intimate time all ask you to click the actual target afterwards: the womb, the sperm, the embryo, a double bed. Nothing told you that, so picking the menu entry looked like it did nothing at all.
+[*]A prompt now tells you what to select.
+[*]Fixed the selection cursor showing the melee attack icon. No cursor was specified, so the game fell back to its default.
+[*]If there is nothing valid to select, the menu entry is now greyed out with the reason instead of silently going nowhere.
+[*]Right-click or Esc cancels the selection mode.
 [/list]
 
 [h2]Race reproduction settings are now respected[/h2]

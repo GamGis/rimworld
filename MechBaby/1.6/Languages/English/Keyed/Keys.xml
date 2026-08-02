@@ -47,8 +47,8 @@
 
   <MechBaby_NeedsDormant>The mechanoid must be dormant</MechBaby_NeedsDormant>
   <MechBaby_NoOverseer>This mech has no available mechanitor to perform the procedure.</MechBaby_NoOverseer>
-  <MechBaby_NoWombAvailable>No artificial womb available.</MechBaby_NoWombAvailable>
-  <MechBaby_NoSpermAvailable>No sperm available.</MechBaby_NoSpermAvailable>
+  <MechBaby_NoWombAvailable>no artificial womb available</MechBaby_NoWombAvailable>
+  <MechBaby_NoSpermAvailable>no sperm available</MechBaby_NoSpermAvailable>
 
   <MechBaby_WombRemovedMessage>The artificial womb was extracted from {0}.</MechBaby_WombRemovedMessage>
   <MechBaby_WombInstallFailed>Womb installation on {0} failed. Try again.</MechBaby_WombInstallFailed>
@@ -60,4 +60,9 @@
   <MechBaby_EmbryoImplantViaMenu>Use the mech's right-click menu to implant an embryo.</MechBaby_EmbryoImplantViaMenu>
   <MechBaby_UseEmbryoTransferProcedure>Use MechBaby's embryo-transfer procedure for this mechanoid.</MechBaby_UseEmbryoTransferProcedure>
   <MechBaby_CannotReceiveHumanEmbryo>This pawn cannot receive a human embryo.</MechBaby_CannotReceiveHumanEmbryo>
+  <MechBaby_NoDoubleBed>requires a double bed</MechBaby_NoDoubleBed>
+  <MechBaby_SelectWombItem>Select the artificial womb to install.</MechBaby_SelectWombItem>
+  <MechBaby_SelectSpermItem>Select the sperm to inject.</MechBaby_SelectSpermItem>
+  <MechBaby_SelectEmbryoItem>Select the embryo to implant.</MechBaby_SelectEmbryoItem>
+  <MechBaby_SelectDoubleBed>Select a double bed to use.</MechBaby_SelectDoubleBed>
 </LanguageData>

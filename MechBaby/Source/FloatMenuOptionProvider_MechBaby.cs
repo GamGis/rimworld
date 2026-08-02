@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -159,11 +160,21 @@ namespace MechBaby
                     null);
             }
 
+            // 이식할 자궁이 맵에 없으면 대상을 고를 수 없다. 옵션을 눌러도 영원히 아무 일이 없으므로
+            // 이유를 붙여 비활성으로 보여 준다.
+            if (!AnyWombItemOnMap(worker))
+            {
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NoWombAvailable".Translate() + ")",
+                    null);
+            }
+
             return new FloatMenuOption(label, delegate
             {
                 // 자궁 아이템 선택 UI
-                Find.Targeter.BeginTargeting(
+                BeginTargetingWithHint(
                     GetWombItemTargetingParameters(),
+                    "MechBaby_SelectWombItem",
                     delegate (LocalTargetInfo targetInfo)
                     {
                         Thing wombItem = targetInfo.Thing;
@@ -181,8 +192,7 @@ namespace MechBaby
                             wombItem, mech);
                         job.count = 1;
                         worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    },
-                    null, null, null, null, null, true, null, null);
+                    });
             }, MenuOptionPriority.High, null, mech);
         }
 
@@ -217,6 +227,61 @@ namespace MechBaby
                 if (map.listerThings.ThingsOfDef(defs[i]).Count > 0) return true;
             }
             return false;
+        }
+
+        private static bool AnySpermItemOnMap(Pawn worker)
+        {
+            Map map = worker?.Map;
+            return map != null
+                && map.listerThings
+                    .ThingsOfDef(MechBabyDefOf.MechBaby_HumanSperm).Count > 0;
+        }
+
+        // 사랑 나누기에 쓸 수 있는 침대가 있는지. 조건은 대상 선택 판정과 같아야 한다.
+        private static bool AnyUsableDoubleBed(Pawn worker)
+        {
+            Map map = worker?.Map;
+            if (map == null) return false;
+
+            List<Building> beds = map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < beds.Count; i++)
+            {
+                if (beds[i] is Building_Bed bed
+                    && bed.SleepingSlotsCount >= 2
+                    && !bed.Medical)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // 타게팅 진입 공통 처리.
+        //   바닐라 Targeter 는 mouseAttachment 가 null 이면 근접 공격 아이콘을 그린다
+        //   (TargeterOnGUI 의 `mouseAttachment ?? TexCommand.Attack`). 게다가 무엇을 고르라는 안내가
+        //   없어서, 메뉴를 눌렀는데 커서만 공격 모양으로 바뀌고 아무 일도 없는 것처럼 보인다는 제보가 있었다.
+        //   선택 대상 아이콘과 한 줄 안내를 함께 붙여 다음 행동이 무엇인지 드러낸다.
+        private static void BeginTargetingWithHint(
+            TargetingParameters parameters,
+            string hintKey,
+            Action<LocalTargetInfo> onChosen)
+        {
+            Messages.Message(
+                hintKey.Translate(),
+                MessageTypeDefOf.NeutralEvent,
+                false);
+
+            Find.Targeter.BeginTargeting(
+                parameters,
+                onChosen,
+                null,
+                null,
+                null,
+                null,
+                TexCommand.Install,
+                true,
+                null,
+                null);
         }
 
         // ============================================================
@@ -263,8 +328,9 @@ namespace MechBaby
 
             return new FloatMenuOption(label, delegate
             {
-                Find.Targeter.BeginTargeting(
+                BeginTargetingWithHint(
                     GetEmbryoItemTargetingParameters(),
+                    "MechBaby_SelectEmbryoItem",
                     delegate (LocalTargetInfo targetInfo)
                     {
                         Thing embryoItem = targetInfo.Thing;
@@ -282,8 +348,7 @@ namespace MechBaby
                             embryoItem, mech);
                         job.count = 1;
                         worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    },
-                    null, null, null, null, null, true, null, null);
+                    });
             }, MenuOptionPriority.High, null, mech);
         }
         // ============================================================
@@ -300,10 +365,18 @@ namespace MechBaby
                     null);
             }
 
+            if (!AnySpermItemOnMap(worker))
+            {
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NoSpermAvailable".Translate() + ")",
+                    null);
+            }
+
             return new FloatMenuOption(label, delegate
             {
-                Find.Targeter.BeginTargeting(
+                BeginTargetingWithHint(
                     GetSpermItemTargetingParameters(),
+                    "MechBaby_SelectSpermItem",
                     delegate (LocalTargetInfo targetInfo)
                     {
                         Thing spermItem = targetInfo.Thing;
@@ -321,8 +394,7 @@ namespace MechBaby
                             spermItem, mech);
                         job.count = 1;
                         worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    },
-                    null, null, null, null, null, true, null, null);
+                    });
             }, MenuOptionPriority.High, null, mech);
         }
 
@@ -384,10 +456,19 @@ namespace MechBaby
                     null);
             }
 
+            // 고를 침대가 없으면 대상 선택 단계에서 아무것도 클릭할 수 없다.
+            if (!AnyUsableDoubleBed(worker))
+            {
+                return new FloatMenuOption(
+                    label + " (" + "MechBaby_NoDoubleBed".Translate() + ")",
+                    null);
+            }
+
             return new FloatMenuOption(label, delegate
             {
-                Find.Targeter.BeginTargeting(
+                BeginTargetingWithHint(
                     GetDoubleBedTargetingParameters(worker),
+                    "MechBaby_SelectDoubleBed",
                     delegate (LocalTargetInfo targetInfo)
                     {
                         if (!(targetInfo.Thing is Building_Bed bed)) return;
@@ -405,8 +486,7 @@ namespace MechBaby
                         // 임신 시도 여부를 jab.count에 인코딩 (1 = 시도, 0 = 안 함)
                         job.count = tryForBaby ? 1 : 0;
                         worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-                    },
-                    null, null, null, null, null, true, null, null);
+                    });
             }, MenuOptionPriority.High, null, mech);
         }
 

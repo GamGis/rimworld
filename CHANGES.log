@@ -2339,3 +2339,27 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 검증: Release 빌드 성공, 배포·해시 일치(`1E267BF903FC8B99`). 같은 추출·정렬 규칙을 원본 모드
   설명문에 그대로 적용해 계열별 최종 순서를 대조했다.
 - 미검증: 인게임에서 넘버링 표기와 계열별 순서가 위 대조 결과와 같은지, 정보 카드가 기체 종류로 뜨는지.
+
+[2026-08-02] Claude — MechBaby: 대상 선택 단계의 커서·안내·사전 확인 추가
+- 사용자 제보: 메뉴에서 자궁 이식이나 침대에서 시간 보내기를 골라도 아무 일이 없고, 커서만 근접 공격
+  아이콘으로 바뀐 뒤 메카노이드를 다시 눌러도 반응이 없다.
+- 코드 결함이 아니라 안내 부재였다. 이 네 작업(자궁 이식·정자 주입·배아 이식·사랑 나누기)은 메뉴 선택
+  뒤 `Find.Targeter.BeginTargeting`으로 대상을 한 번 더 클릭하게 돼 있는데, 무엇을 고르라는 표시가
+  전혀 없었다. 제보자가 "이후 선택이 안 된다"고 한 것도 타게팅 모드가 켜진 채라 클릭이 그쪽으로
+  소비된 것이다(우클릭·Esc로 취소).
+- 커서 문제는 우리 책임이 맞다. 바닐라 `Targeter.TargeterOnGUI`가
+  `GenUI.DrawMouseAttachment(mouseAttachment ?? TexCommand.Attack)`이므로(디컴파일 확인)
+  `mouseAttachment: null`을 넘기면 근접 공격 아이콘이 그려진다. 네 곳 모두 `TexCommand.Install`을 지정했다.
+- 공통 진입점 `BeginTargetingWithHint`를 만들어 아이콘 지정과 안내 메시지를 한곳에서 처리한다.
+  네 호출 지점이 같은 10인자 오버로드를 반복 나열하던 것도 함께 정리됐다.
+- 선택 대상이 없을 때의 사전 확인을 추가했다. 자궁 아이템, 정자 아이템, 2인용 침대가 맵에 하나도 없으면
+  옵션을 이유와 함께 비활성으로 표시한다(`AnyWombItemOnMap`, `AnySpermItemOnMap`, `AnyUsableDoubleBed`).
+  침대 판정 조건은 타게팅 판정과 동일하게 2인 이상·의료용 제외로 맞췄다. 배아는 호출부에서 이미
+  `HasUsableEmbryo`로 걸러지고 있어 추가하지 않았다.
+- 신규 Keyed 4종(선택 안내)과 기존 고아 키 2종 재활용. `MechBaby_NoWombAvailable`과
+  `MechBaby_NoSpermAvailable`은 코드 참조가 0건이던 문장형 키였으므로 괄호 이유용 절 형식으로 고쳐
+  그대로 썼다. 중복이 될 뻔한 신규 키 `MechBaby_NoWombItemAvailable`은 만들지 않고 제거했다.
+- 검증: Release 빌드 성공, XML 25개 파싱 성공, Keyed 한영 57/57 대칭, 코드가 참조하는 36개 키가 모두
+  정의돼 있음을 확인했다.
+- 배포 보류: RimWorld 실행 중이라 게임 폴더 배포를 건너뛰었다. 작업공간 DLL만 갱신했다.
+- 미검증: 안내 문구와 아이콘이 실제로 뜨는지, 대상이 없을 때 비활성 사유가 맞게 나오는지.

@@ -47,8 +47,8 @@
 
   <MechBaby_NeedsDormant>메카노이드가 휴면 상태여야 합니다</MechBaby_NeedsDormant>
   <MechBaby_NoOverseer>이 메카노이드를 담당하는 메카나이터가 없거나 작업할 수 없는 상태입니다.</MechBaby_NoOverseer>
-  <MechBaby_NoWombAvailable>사용 가능한 인공 자궁이 없습니다.</MechBaby_NoWombAvailable>
-  <MechBaby_NoSpermAvailable>사용 가능한 정자가 없습니다.</MechBaby_NoSpermAvailable>
+  <MechBaby_NoWombAvailable>이식할 인공 자궁이 없습니다</MechBaby_NoWombAvailable>
+  <MechBaby_NoSpermAvailable>주입할 정자가 없습니다</MechBaby_NoSpermAvailable>
 
   <MechBaby_WombRemovedMessage>{0}에게서 인공 자궁을 적출했습니다.</MechBaby_WombRemovedMessage>
   <MechBaby_WombInstallFailed>{0}에 대한 자궁 이식에 실패했습니다. 다시 시도하세요.</MechBaby_WombInstallFailed>
@@ -60,4 +60,9 @@
   <MechBaby_EmbryoImplantViaMenu>배아 이식은 메카 우클릭 메뉴에서 진행하세요.</MechBaby_EmbryoImplantViaMenu>
   <MechBaby_UseEmbryoTransferProcedure>이 메카노이드에는 전용 배아 이식 절차를 사용하세요.</MechBaby_UseEmbryoTransferProcedure>
   <MechBaby_CannotReceiveHumanEmbryo>이 대상에게는 인간 배아를 이식할 수 없습니다.</MechBaby_CannotReceiveHumanEmbryo>
+  <MechBaby_NoDoubleBed>2인용 침대가 필요합니다</MechBaby_NoDoubleBed>
+  <MechBaby_SelectWombItem>이식할 인공 자궁을 선택하십시오.</MechBaby_SelectWombItem>
+  <MechBaby_SelectSpermItem>주입할 정자를 선택하십시오.</MechBaby_SelectSpermItem>
+  <MechBaby_SelectEmbryoItem>이식할 배아를 선택하십시오.</MechBaby_SelectEmbryoItem>
+  <MechBaby_SelectDoubleBed>함께 사용할 2인용 침대를 선택하십시오.</MechBaby_SelectDoubleBed>
 </LanguageData>
