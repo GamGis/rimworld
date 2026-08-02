@@ -19,7 +19,7 @@
 
   <ResearchProjectDef>
     <defName>MechBaby_BionicWombResearch</defName>
-    <label>생체공학 인공 자궁</label>
+    <label>생체공학 자궁</label>
     <description>메카나이트 기술과 생체공학을 융합한 고급 인공 자궁입니다. 더 빠른 임신 주기, 더 건강한 신생아, 그리고 가끔씩 메카나이트 강화 능력을 갖춘 아이를 만들어냅니다.</description>
     <baseCost>4000</baseCost>
     <techLevel>Spacer</techLevel>

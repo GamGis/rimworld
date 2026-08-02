@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechBaby_MechaniteEnhanced.degreeDatas.0.label>mechanite-enhanced</MechBaby_MechaniteEnhanced.degreeDatas.0.label>
-  <MechBaby_MechaniteEnhanced.degreeDatas.0.description>Microscopic mechanite particles flow through [PAWN_nameDef]'s blood vessels. These particles were absorbed during fetal development from [PAWN_possessive] mechanoid mother's artificial womb, strengthening blood circulation, respiration, and sensory organs. [PAWN_pronoun] instinctively knows [PAWN_pronoun] is somehow special.</MechBaby_MechaniteEnhanced.degreeDatas.0.description>
+  <MechBaby_MechaniteEnhanced.degreeDatas.0.description>Microscopic mechanite particles flow through [PAWN_nameDef]'s blood vessels. These particles were absorbed during fetal development from [PAWN_possessive] mechanoid mother's artificial womb, strengthening blood circulation, respiration, and sensory organs while instantly reinforcing damaged tissue. [PAWN_pronoun] instinctively knows [PAWN_pronoun] is somehow special.</MechBaby_MechaniteEnhanced.degreeDatas.0.description>
 </LanguageData>

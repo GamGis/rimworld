@@ -129,7 +129,7 @@
   <HediffDef>
     <defName>MechBaby_MechaniteEnhancement</defName>
     <label>메카나이트 강화</label>
-    <description>혈관과 감각 기관에 미세한 메카나이트 입자가 통합되어 신체 능력이 향상되었습니다. 혈액 여과, 순환, 이동, 청각, 시력이 모두 강화되었습니다.</description>
+    <description>혈관과 감각 기관에 미세한 메카나이트 입자가 통합되어 신체 능력이 향상되었습니다. 혈액 여과, 순환, 이동, 청각, 시력이 모두 강화되며, 조직을 즉시 보강해 받는 피해를 80% 줄입니다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.7, 0.85, 1.0)</defaultLabelColor>
     <scenarioCanAdd>false</scenarioCanAdd>
@@ -161,6 +161,9 @@
             <offset>0.25</offset>
           </li>
         </capMods>
+        <statFactors>
+          <IncomingDamageFactor>0.20</IncomingDamageFactor>
+        </statFactors>
       </li>
     </stages>
   </HediffDef>

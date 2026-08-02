@@ -2491,3 +2491,40 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 배포본 DLL SHA256 `B23C4D109F0559F0...` 일치, XML 146개 파싱 성공.
 - 미검증(인게임): 설정 문구 표시, 요약 세 줄, 기즈모 진입 대상, 열린 창에서 다른 기체로 갈아 끼우기,
   일반 모드에서 고유 인격 기체의 생산 표시.
+
+[2026-08-02] Codex — MB 메카나이트 강화 피해 감소 추가
+- `MechBaby_MechaniteEnhancement`에 `IncomingDamageFactor 0.20`을 추가해 실제 받는 피해를 20%로,
+  즉 피해 감소량을 80%로 설정했다. 기존 혈액여과·혈액순환·이동·청각·시력 +25%는 유지한다.
+- 특성·헤디프·About의 한국어 설명과 영어 DefInjected 설명을 실제 효과에 맞게 갱신했다.
+- 변경 XML 5개 파싱 성공. RimWorld 종료 상태에서 Release 빌드·배포했으며 작업공간·플레이본 DLL
+  SHA256은 `6715AD7E9DECDA2FEAEE66291CAEADBC3685140B0CB4272BBE86465223BDCCA1`로 일치한다.
+- 미검증: 인게임 정보창에서 받는 피해 배율 20%로 표시되는지, 실제 피격 피해가 기본값의 20%인지.
+
+[2026-08-02] Codex — 하렘 침대 점유자 이름표 숨김 설정
+- 설정에 `잠든 점유자의 지도 이름표 숨기기`를 추가했다. 기본값은 켜짐이며 저장 데이터에 직렬화된다.
+- 이름표를 그리는 순간에만 해당 폰이 실제 하렘 침대 소유자로 누워 있는지 확인해 그리기를 생략한다.
+  전역 폰 순회나 틱 갱신은 없고, 다른 침대·정보창·선택 UI의 이름에는 영향을 주지 않는다.
+- 바닐라 이름과 작은 체력 배경은 같은 그리기 단위이므로 설정을 켜면 지도 위 이름표 묶음 전체가 숨겨진다.
+- 한국어·영어 Keyed와 About 안내를 갱신했고 XML 3개 파싱 성공, Release 빌드 성공.
+  작업공간 DLL SHA256은 `868D75CB5EACE4826479F97EE5C475F023E1B4EBCE0F1B128B04A130A23B7589`다.
+- RimWorld 실행 중이라 플레이용 Mods 폴더 배포는 보류했다.
+- 미검증: 하렘 침대에서 겹친 이름표가 숨겨지고 설정을 끄면 즉시 다시 나타나는지.
+
+[2026-08-02] Claude — MechBaby: 생체공학 인공 자궁을 생체공학 자궁으로 개명
+- 사용자 요청. 한국어 표기 3곳(연구 라벨, 아이템 라벨, 파일 주석)을 바꿨다. Hediff 라벨은 이미
+  "생체공학 자궁"이었다. defName 과 영어 표기는 건드리지 않아 기존 세이브에 영향이 없다.
+- Release 빌드 성공. RimWorld 실행 중이라 배포 보류.
+
+[2026-08-02] Claude — 책 기능 사전 조사: 바닐라 소설 풀 주입은 한국어에서 불가
+- 사용자 아이디어(바닐라 생성 소설이 가끔 우리 모드 소재를 다루게 하기)의 실현 가능성을 조사했다.
+- 바닐라 `Novel` 은 `CompProperties_Book` 의 `nameMaker`(`Namer_Novel`)와
+  `descriptionMaker`(`Description_Novel`) 규칙 팩으로 제목·설명을 생성한다. 효과는
+  `BookOutcomeProperties_` 다섯 종(기쁨 계수, 기술 경험치, 연구 진척, 아노말리 연구, 퀘스트, 정신 붕괴)이다.
+- 그러나 `Description_Novel` 에 `PatchOperationAdd` 로 조각을 더하는 방식은 한국어에서 작동하지 않는다.
+  한국어 번역이 `Description_Novel.rulePack.rulesStrings` 를 인덱스별이 아니라 리스트 통째로 교체하며
+  (205개 항목 한 블록, 게임 언어 아카이브에서 확인), 번역은 패치 이후에 적용되므로 추가분이 덮여 사라진다.
+  우회하려면 루데온 번역 205줄을 모드에 복제해야 하므로 채택하지 않는다.
+- 대안 확인: `ThingSetMaker_Books` 가 `DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<CompBook>())` 로
+  후보를 모은다. 즉 자체 책 ThingDef 를 만들면 별도 등록 없이 바닐라 책 생성·거래 풀에 함께 들어간다.
+  자체 규칙 팩을 쓰므로 한영 번역을 우리가 온전히 소유한다.
+- 결론: 자체 책 ThingDef + 자체 규칙 팩 방식으로 진행한다. 구현 전 사용자 확인 대기.
