@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- RulePackDef rulesStrings are translated as a whole list, not per index.
+       Keep these lists complete: anything omitted here falls back to Korean. -->
+
+  <MechBaby_Namer_ClinicalRecord.rulePack.rulesStrings>
+    <li>title->[facility] Clinical Records, Volume [volume]</li>
+    <li>title->[subject]: Progress Report</li>
+    <li>title->[docType] on [subject]</li>
+    <li>title->[docType]: [subject]</li>
+    <li>title(p=0.5)->Case [volume]: [caseTitle]</li>
+
+    <li>facility->Third Obstetric Institute</li>
+    <li>facility->Frontier Medical Wing</li>
+    <li>facility->A Clinic With Its Name Erased</li>
+    <li>facility->Field Surgeon Detachment</li>
+
+    <li>subject->Mechanoid Womb Installation</li>
+    <li>subject->Artificial Womb Extraction</li>
+    <li>subject->Embryo Transfer Procedure</li>
+    <li>subject->Mechanite-Enhanced Newborns</li>
+    <li>subject->Post-Installation Ovulation Cycles</li>
+
+    <li>docType->Surgical Diagrams</li>
+    <li>docType->Observation Notes</li>
+    <li>docType->Clinical Guidance</li>
+    <li>docType->Draft Report</li>
+
+    <li>caseTitle->The Unit That Ran Past Term</li>
+    <li>caseTitle->They Chose the Name First</li>
+    <li>caseTitle->The Third Installation</li>
+    <li>caseTitle->The Case the Recorder Resigned Over</li>
+
+    <li>volume->1</li>
+    <li>volume->2</li>
+    <li>volume->4</li>
+    <li>volume->7</li>
+    <li>volume->12</li>
+  </MechBaby_Namer_ClinicalRecord.rulePack.rulesStrings>
+
+  <MechBaby_Description_ClinicalRecord.rulePack.rulesStrings>
+    <li>desc->A step-by-step diagrammed guide to [procedure]. [clinicalNote] [aside]</li>
+    <li>desc->A record following [count] units through [span] after installation. [clinicalNote] [aside]</li>
+    <li>desc->A bundle of clinical guidance written at the [facility]. [clinicalNote] [aside]</li>
+
+    <li>procedure->mechanoid womb installation</li>
+    <li>procedure->womb extraction and reinstallation</li>
+    <li>procedure->embryo transfer and implantation checks</li>
+    <li>procedure->servicing a unit straight after birth</li>
+
+    <li>facility->Third Obstetric Institute</li>
+    <li>facility->Frontier Medical Wing</li>
+    <li>facility->clinic whose name was erased</li>
+
+    <li>clinicalNote->The diagrams are precise and no figure is left out.</li>
+    <li>clinicalNote->Failed cases are given the same weight as the rest, not hidden.</li>
+    <li>clinicalNote->Equipment lists and timings are tabulated throughout.</li>
+    <li>clinicalNote->Some entries have been blacked out.</li>
+
+    <li>aside->On the last page the recorder has written down the child's name.</li>
+    <li>aside->A margin note reads "this is not maintenance".</li>
+    <li>aside->Partway through, the unit stops being a number and becomes a name.</li>
+    <li>aside->There are no asides, and the sentences are unusually short.</li>
+
+    <li>count->two</li>
+    <li>count->four</li>
+    <li>count->nine</li>
+    <li>count->twelve</li>
+
+    <li>span->a year</li>
+    <li>span->two years</li>
+    <li>span->six months</li>
+  </MechBaby_Description_ClinicalRecord.rulePack.rulesStrings>
+
+</LanguageData>

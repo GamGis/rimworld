@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- RulePackDef rulesStrings are translated as a whole list, not per index.
+       Keep these lists complete: anything omitted here falls back to Korean. -->
+
+  <MaidnoidAdventures_Namer_ServiceManual.rulePack.rulesStrings>
+    <li>title->[series] Service Manual, Edition [edition]</li>
+    <li>title->[series] [docType]</li>
+    <li>title->[docType] for [topic]</li>
+    <li>title->[docType]: [topic]</li>
+    <li>title(p=0.5)->[series] [docType] (Revision [edition])</li>
+
+    <li>series->ST Series</li>
+    <li>series->Maidnoid Common</li>
+    <li>series->Lionheart Corps</li>
+    <li>series->Field Deployment</li>
+    <li>series->Legacy Units</li>
+
+    <li>docType->Handling Instructions</li>
+    <li>docType->Inspection Procedures</li>
+    <li>docType->Parts Specifications</li>
+    <li>docType->Operating Guidance</li>
+    <li>docType->Fault Diagnosis Tables</li>
+
+    <li>topic->Subcore Handling</li>
+    <li>topic->Joint Actuator Service</li>
+    <li>topic->Bandwidth Allocation</li>
+    <li>topic->Long-Term Storage</li>
+    <li>topic->Field Emergency Repair</li>
+
+    <li>edition->2</li>
+    <li>edition->3</li>
+    <li>edition->5</li>
+    <li>edition->11</li>
+  </MaidnoidAdventures_Namer_ServiceManual.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_ServiceManual.rulePack.rulesStrings>
+    <li>desc->An internal Silvertech document breaking [topic] down step by step. [manualNote] [margin]</li>
+    <li>desc->A manual issued to field service crews. [manualNote] [margin]</li>
+    <li>desc->Inspection intervals and parts specifications for [series] units. [manualNote] [margin]</li>
+
+    <li>topic->subcore handling</li>
+    <li>topic->joint actuator service</li>
+    <li>topic->bandwidth allocation</li>
+    <li>topic->long-term storage</li>
+
+    <li>series->ST series</li>
+    <li>series->Lionheart corps</li>
+    <li>series->older mass-produced</li>
+
+    <li>manualNote->Every drawing and tolerance is included.</li>
+    <li>manualNote->Each step lists its duration and how many hands it needs.</li>
+    <li>manualNote->The parts that matter most just say to ask your commanding officer.</li>
+    <li>manualNote->The revision history runs longer than the text.</li>
+
+    <li>margin->The margins are dense with a predecessor's handwriting.</li>
+    <li>margin->One entry has "do it this way and it snaps" written beside it.</li>
+    <li>margin->The last page carries a long list of unit names.</li>
+    <li>margin->It is barely used; only the cover is worn.</li>
+  </MaidnoidAdventures_Description_ServiceManual.rulePack.rulesStrings>
+
+</LanguageData>

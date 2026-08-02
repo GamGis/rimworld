@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- RulePackDef rulesStrings are translated as a whole list, not per index.
+       Keep these lists complete: anything omitted here falls back to Korean. -->
+
+  <MechLovers_Namer_Memoir.rulePack.rulesStrings>
+    <li>title->The [modifier] [subject]</li>
+    <li>title->On [subject]</li>
+    <li>title->[subject]: A Record</li>
+    <li>title->[subject], Afterwards</li>
+    <li>title->A [person]'s [subject]</li>
+    <li>title(p=0.5)->[subject]: [subtitle]</li>
+
+    <li>modifier->Quiet</li>
+    <li>modifier->Clumsy</li>
+    <li>modifier->Long</li>
+    <li>modifier->Small</li>
+    <li>modifier->Unfinished</li>
+    <li>modifier->Unanswered</li>
+
+    <li>subject->Living Together</li>
+    <li>subject->Maintenance Log</li>
+    <li>subject->Loving Machines</li>
+    <li>subject->A Song of Steel</li>
+    <li>subject->Past the Bandwidth</li>
+    <li>subject->The First Charge</li>
+    <li>subject->Two People and One Unit</li>
+    <li>subject->A Name Turned to Scrap</li>
+
+    <li>subtitle->Love or Malfunction</li>
+    <li>subtitle->Twenty-Three Reboots</li>
+    <li>subtitle->Reading a Heart in Service Records</li>
+    <li>subtitle->The Question Nobody Asked</li>
+
+    <li>person->mechanic</li>
+    <li>person->mechanitor</li>
+    <li>person->retired engineer</li>
+    <li>person->wandering trader</li>
+  </MechLovers_Namer_Memoir.rulePack.rulesStrings>
+
+  <MechLovers_Description_Memoir.rulePack.rulesStrings>
+    <li>desc->A plain record of one [person] and the machine in their care over [span]. [plainNote] There is almost no ornament to it, which is why it lingers.</li>
+    <li>desc->Part service log, part diary. [plainNote] The author never once calls it affection.</li>
+
+    <li>desc->[span] of observation notes by a [person] convinced their [machine] was ignoring them. [funnyNote] It reaches no conclusion.</li>
+    <li>desc->A collection of letters a [person] wrote to their [machine]. [funnyNote] Not one reply is included.</li>
+
+    <li>desc->An essay asking what it means to give a name to a machine that has a personality. [seriousNote]</li>
+    <li>desc->A study of how much of the feeling directed at a machine belongs to the person. [seriousNote]</li>
+
+    <li>span->three years</li>
+    <li>span->a year</li>
+    <li>span->seven months</li>
+    <li>span->one long winter</li>
+
+    <li>machine->cleaning unit</li>
+    <li>machine->worn hauler</li>
+    <li>machine->escort unit</li>
+    <li>machine->unnamed mechanoid</li>
+
+    <li>person->mechanic</li>
+    <li>person->mechanitor</li>
+    <li>person->retired engineer</li>
+    <li>person->colony doctor</li>
+
+    <li>plainNote->Breakdowns and repairs, charges and idle hours, entered day by day.</li>
+    <li>plainNote->Little happens; most of it is maintenance and waiting.</li>
+    <li>plainNote->In places the same sentence is written out several times over.</li>
+
+    <li>funnyNote->The evidence offered is mostly subtle changes in a cleaning route.</li>
+    <li>funnyNote->From the middle onward the prose visibly wobbles.</li>
+    <li>funnyNote->Friends' attempts to talk the author down fill the footnotes.</li>
+
+    <li>seriousNote->It offers no answer, but the question stays with you.</li>
+    <li>seriousNote->The prose is dry and the citations are excessive.</li>
+    <li>seriousNote->You find yourself looking at your own units afterwards.</li>
+  </MechLovers_Description_Memoir.rulePack.rulesStrings>
+
+</LanguageData>

@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 기계 애정 수기의 제목·설명 생성 규칙.
+       한국어를 정본으로 두고 영어는 DefInjected 에서 같은 리스트를 통째로 대체한다.
+       변수 뒤에 조사가 붙는 자리는 (이)가 처럼 괄호가 앞서는 형태만 쓴다. -->
+
+  <RulePackDef>
+    <defName>MechLovers_Namer_Memoir</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->[modifier] [subject]</li>
+        <li>title->[subject]에 관하여</li>
+        <li>title->[subject] 관찰 기록</li>
+        <li>title->[subject], 그 이후</li>
+        <li>title->어느 [person]의 [subject]</li>
+        <li>title(p=0.5)->[subject]: [subtitle]</li>
+
+        <li>modifier->조용한</li>
+        <li>modifier->서투른</li>
+        <li>modifier->오래된</li>
+        <li>modifier->사소한</li>
+        <li>modifier->끝나지 않은</li>
+        <li>modifier->돌아오지 않는</li>
+
+        <li>subject->동거</li>
+        <li>subject->정비 일지</li>
+        <li>subject->기계 애정</li>
+        <li>subject->강철 연가</li>
+        <li>subject->대역폭 너머</li>
+        <li>subject->첫 충전</li>
+        <li>subject->두 사람과 한 대</li>
+        <li>subject->고철이 된 이름</li>
+
+        <li>subtitle->사랑인가 고장인가</li>
+        <li>subtitle->스물세 번의 재부팅</li>
+        <li>subtitle->정비 기록으로 읽는 마음</li>
+        <li>subtitle->아무도 묻지 않은 질문</li>
+
+        <li>person->정비공</li>
+        <li>person->통제관</li>
+        <li>person->퇴역 기술자</li>
+        <li>person->떠돌이 상인</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MechLovers_Description_Memoir</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- 담백 -->
+        <li>desc->[person] 한 사람과 그가 맡은 기계의 [span]을 담담하게 적은 기록입니다. [plainNote] 꾸밈이 거의 없어 오히려 오래 남습니다.</li>
+        <li>desc->정비 기록과 일기가 뒤섞인 책입니다. [plainNote] 저자는 끝까지 그것을 애정이라고 부르지 않습니다.</li>
+
+        <!-- 웃김 -->
+        <li>desc->자신의 [machine](이)가 자신을 무시한다고 확신한 [person]의 [span] 관찰 일지입니다. [funnyNote] 결론은 없습니다.</li>
+        <li>desc->[person](이)가 자기 [machine]에게 쓴 편지를 모은 책입니다. [funnyNote] 답장은 한 통도 실려 있지 않습니다.</li>
+
+        <!-- 진지 -->
+        <li>desc->인격을 가진 기계에게 이름을 붙이는 일이 무엇을 뜻하는지 따져 묻는 평론입니다. [seriousNote]</li>
+        <li>desc->기계를 향한 감정이 어디까지 사람의 것인지 묻는 글입니다. [seriousNote]</li>
+
+        <li>span->3년</li>
+        <li>span->한 해</li>
+        <li>span->일곱 달</li>
+        <li>span->긴 겨울</li>
+
+        <li>machine->청소 기계</li>
+        <li>machine->낡은 운반 기체</li>
+        <li>machine->호위 기체</li>
+        <li>machine->이름 없는 메카노이드</li>
+
+        <li>person->정비공</li>
+        <li>person->통제관</li>
+        <li>person->퇴역 기술자</li>
+        <li>person->식민지 의사</li>
+
+        <li>plainNote->고장과 수리, 충전과 대기 시간이 날짜별로 이어집니다.</li>
+        <li>plainNote->특별한 사건은 거의 없고 대부분 정비와 기다림입니다.</li>
+        <li>plainNote->같은 문장이 몇 번이나 반복되는 대목이 있습니다.</li>
+
+        <li>funnyNote->증거로 제시된 것은 대부분 청소 경로의 미묘한 변화입니다.</li>
+        <li>funnyNote->중반부터 저자의 문장이 눈에 띄게 흔들립니다.</li>
+        <li>funnyNote->주변 사람들의 만류가 각주로 잔뜩 달려 있습니다.</li>
+
+        <li>seriousNote->답을 내놓지는 않지만 질문이 오래 남습니다.</li>
+        <li>seriousNote->문장이 건조하고 인용이 지나치게 많습니다.</li>
+        <li>seriousNote->읽고 나면 자기 기체를 한 번 더 보게 됩니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

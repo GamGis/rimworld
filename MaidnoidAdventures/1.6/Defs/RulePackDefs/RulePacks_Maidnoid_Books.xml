@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 실버테크 정비 교본의 제목·설명 생성 규칙.
+       한국어를 정본으로 두고 영어는 DefInjected 에서 같은 리스트를 통째로 대체한다.
+       사내 문서 특유의 딱딱한 말투를 기본으로 두고, 개정 이력과 여백 낙서에서 회사 사정이 새어 나온다. -->
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_ServiceManual</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->[series] 정비 교본 [edition]판</li>
+        <li>title->[series] [docType]</li>
+        <li>title->[topic] [docType]</li>
+        <li>title->[docType]: [topic]</li>
+        <li>title(p=0.5)->[series] [docType] (개정 [edition]차)</li>
+
+        <li>series->ST 계열</li>
+        <li>series->메이드노이드 공통</li>
+        <li>series->라이언하트 부대</li>
+        <li>series->현장 파견용</li>
+        <li>series->구형 기체</li>
+
+        <li>docType->취급 설명서</li>
+        <li>docType->점검 절차서</li>
+        <li>docType->부품 규격집</li>
+        <li>docType->운용 지침</li>
+        <li>docType->고장 진단표</li>
+
+        <li>topic->서브코어 취급</li>
+        <li>topic->관절 구동부 정비</li>
+        <li>topic->대역폭 배분</li>
+        <li>topic->장기 보관 절차</li>
+        <li>topic->현장 응급 수리</li>
+
+        <li>edition->2</li>
+        <li>edition->3</li>
+        <li>edition->5</li>
+        <li>edition->11</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_ServiceManual</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->[topic]을 공정 단위로 쪼개 설명한 실버테크 사내 문서입니다. [manualNote] [margin]</li>
+        <li>desc->현장 정비원에게 배포하던 교본입니다. [manualNote] [margin]</li>
+        <li>desc->[series] 기체의 점검 주기와 부품 규격을 정리한 자료입니다. [manualNote] [margin]</li>
+
+        <li>topic->서브코어 취급</li>
+        <li>topic->관절 구동부 정비</li>
+        <li>topic->대역폭 배분</li>
+        <li>topic->장기 보관 절차</li>
+
+        <li>series->ST 계열</li>
+        <li>series->라이언하트 부대</li>
+        <li>series->구형 양산</li>
+
+        <li>manualNote->도면과 허용 오차가 빠짐없이 실려 있습니다.</li>
+        <li>manualNote->공정마다 소요 시간과 필요 인원이 적혀 있습니다.</li>
+        <li>manualNote->정작 핵심 대목은 담당 지휘관에게 문의하라고만 돼 있습니다.</li>
+        <li>manualNote->개정 이력이 본문보다 깁니다.</li>
+
+        <li>margin->여백에 전임자의 필기가 빼곡합니다.</li>
+        <li>margin->한 항목 옆에 "이대로 하면 부러짐"이라고 적혀 있습니다.</li>
+        <li>margin->마지막 장에 기체 이름들이 줄줄이 적혀 있습니다.</li>
+        <li>margin->사용 흔적이 거의 없고 표지만 낡았습니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

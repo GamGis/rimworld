@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 메카노이드와의 관계를 다룬 수기·평론 모음.
+       바닐라 ThingSetMaker_Books 가 CompBook 을 가진 ThingDef 를 전부 후보로 모으므로
+       (DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp<CompBook>()), 디컴파일 확인)
+       별도 등록 없이 상인 재고와 유적 전리품에 바닐라 책과 함께 섞여 나온다.
+
+       바닐라 소설 풀(Description_Novel)에 조각을 더하는 방식은 쓰지 않았다. 한국어 번역이
+       그 rulesStrings 리스트를 통째로 교체하는 방식이라, 패치로 더한 줄이 번역 적용 시점에
+       사라지기 때문이다. 자체 규칙 팩을 두면 한영 양쪽 문구를 우리가 온전히 소유한다. -->
+
+  <ThingDef ParentName="BookBase">
+    <defName>MechLovers_Memoir</defName>
+    <label>기계 애정 수기</label>
+    <description>메카노이드와 마음을 나눈 사람들이 남긴 기록과 그에 대한 평론을 엮은 책입니다. 진지한 고찰부터 낯 뜨거운 고백까지 뒤섞여 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Novel/Novel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Novel/Novel</uiIconPath>
+    <statBases>
+      <MarketValue>170</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MechLovers_Namer_Memoir</nameMaker>
+        <descriptionMaker>MechLovers_Description_Memoir</descriptionMaker>
+        <ageYearsRange>2~40</ageYearsRange>
+        <!-- 바닐라 소설보다 드물게 나오도록 낮춘다. 세계 전체가 이 주제로 뒤덮이면 곤란하다. -->
+        <pickWeight>0.35</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="BookOutcomeProperties_JoyFactorModifier" />
+          <li Class="BookOutcomeProperties_GainSkillExp">
+            <skills>
+              <Social>1</Social>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

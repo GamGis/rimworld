@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 인공 자궁 임상 기록.
+       CompBook 을 가진 ThingDef 는 바닐라 ThingSetMaker_Books 가 자동으로 후보에 넣으므로
+       상인 재고와 유적 전리품에 섞여 나온다. 별도 등록이 필요 없다.
+
+       효과는 인공 자궁 계열 두 연구로 한정한다. 이 모드의 연구는 순수 연구대 게이트뿐이라
+       책이 대안 경로 하나를 더해 주지만, 다른 연구까지 밀어 주면 범용 도해가 되어 버린다. -->
+
+  <ThingDef ParentName="BookBase">
+    <defName>MechBaby_ClinicalRecord</defName>
+    <label>인공 자궁 임상 기록</label>
+    <description>메카노이드 자궁 이식과 그 이후를 기록한 임상 자료 묶음입니다. 수술 도해와 경과 관찰이 대부분이지만, 기록자가 참지 못하고 적어 넣은 사족이 곳곳에 섞여 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Schematic/Schematic</uiIconPath>
+    <statBases>
+      <MarketValue>180</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MechBaby_Namer_ClinicalRecord</nameMaker>
+        <descriptionMaker>MechBaby_Description_ClinicalRecord</descriptionMaker>
+        <ageYearsRange>1~25</ageYearsRange>
+        <pickWeight>0.3</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="BookOutcomeProperties_GainResearch">
+            <include>
+              <MechBaby_ArtificialWombResearch />
+              <MechBaby_BionicWombResearch />
+            </include>
+          </li>
+          <li Class="BookOutcomeProperties_GainSkillExp">
+            <skills>
+              <Medicine>1</Medicine>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
