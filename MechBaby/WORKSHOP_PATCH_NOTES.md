@@ -43,6 +43,18 @@
 [*]바닐라 인간과 HAR 미설치 환경은 종전과 완전히 동일하게 남성만 가능합니다.
 [/list]
 
+[h2]새 아이템: 인공 자궁 임상 기록[/h2]
+[list]
+[*]메카노이드 자궁 이식과 그 이후를 기록한 임상 자료 묶음입니다. 상인 재고와 유적 전리품에서 다른 책과 함께 나옵니다.
+[*]읽으면 인공 자궁과 생체공학 자궁 두 연구의 진척과 의학 경험치를 얻습니다. 다른 연구는 밀어 주지 않습니다.
+[*]제목과 내용은 책마다 조합되어 생성됩니다. 수술 도해와 경과 관찰이 대부분이지만, 기록자가 참지 못하고 적어 넣은 사족이 곳곳에 섞여 있습니다.
+[/list]
+
+[h2]표기 변경[/h2]
+[list]
+[*]`생체공학 인공 자궁`을 `생체공학 자궁`으로 줄였습니다. 기존 세이브에는 영향이 없습니다.
+[/list]
+
 [h2]참고[/h2]
 [list]
 [*]이 모드의 사랑 나누기는 해당 메카노이드의 담당 메카나이터만 시작할 수 있고, 2인용 침대가 필요하며, 메카노이드끼리는 성립하지 않습니다. 시작하는 쪽이 정착민이어야 하기 때문입니다.
@@ -97,6 +109,18 @@ now show up with a reason instead of disappearing.
 [*]The mod now reads the race's declared reproduction settings. If a race says a female can fertilize, colonists of that race can try for a baby and be used for extraction.
 [*]Found with the Roren race, but nothing is hardcoded to that mod, so any race configured the same way works too.
 [*]Vanilla humans and setups without HAR behave exactly as before: male only.
+[/list]
+
+[h2]New item: artificial womb clinical record[/h2]
+[list]
+[*]A bundle of clinical material on mechanoid womb installation and everything after it. It turns up in trader stock and ruins loot alongside other books.
+[*]Reading it grants progress on the artificial womb and bionic womb researches and some medicine XP. It will not push any other research.
+[*]Each copy has its title and contents generated. Most of it is surgical diagrams and progress notes, with asides the recorder could not help adding scattered through.
+[/list]
+
+[h2]Naming[/h2]
+[list]
+[*]The Korean name for the bionic artificial womb was shortened. English is unchanged and existing saves are unaffected.
 [/list]
 
 [h2]Notes[/h2]
