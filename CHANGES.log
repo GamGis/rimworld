@@ -2551,3 +2551,11 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
 - 배포 보류: RimWorld 실행 중이라 작업공간만 갱신했다.
 - 미검증: 인게임에서 책이 실제로 생성·판매되는지, 생성된 제목과 설명의 조합이 어색하지 않은지,
   조사 표기가 자연스러운지.
+
+[2026-08-03] Claude — 책 3종과 생체공학 자궁 개명 배포
+- RimWorld 종료 후 세 모드를 배포했다. 배포본에서 책 ThingDef 3개, 규칙 팩 3쌍, 영어 DefInjected 3개,
+  그리고 생체공학 자궁 개명 반영을 파일 단위로 확인했다.
+- DLL SHA256 일치: MechLovers `8548ED612CBD1BFD...`, MechBaby `A07036F95DA325BD...`,
+  MaidnoidAdventures `A1C49064A9B1A28E...`.
+- 미검증(인게임): 책이 실제로 생성·판매되는지, 제목과 설명 조합이 어색하지 않은지, 조사 표기,
+  MB 책의 연구 진척이 두 연구에만 들어가는지, SS 상선 재고에 정비 교본이 뜨는지.
