@@ -609,8 +609,17 @@ namespace MaidnoidAdventures
 
         public override Vector2 InitialSize => new Vector2(1320f, 790f);
 
+        // 기즈모로 열었을 때 그 기체를 바로 펼쳐 주기 위한 진입 대상.
+        private readonly string focusDefName;
+
         public Dialog_MaidnoidCodex()
+            : this(null)
         {
+        }
+
+        public Dialog_MaidnoidCodex(string focusDefName)
+        {
+            this.focusDefName = focusDefName;
             doCloseX = true;
             closeOnCancel = true;
             closeOnClickedOutside = false;
@@ -624,6 +633,12 @@ namespace MaidnoidAdventures
             base.PreOpen();
             IReadOnlyList<string> divisions =
                 MaidnoidCodexCatalog.InstalledDivisions;
+
+            if (FocusEntry(focusDefName))
+            {
+                return;
+            }
+
             if (selectedDivision.NullOrEmpty()
                 || !divisions.Contains(selectedDivision))
             {
@@ -631,6 +646,49 @@ namespace MaidnoidAdventures
             }
 
             RefreshSnapshot();
+        }
+
+        // 이미 열려 있는 창을 다른 기체로 갈아 끼울 때 쓴다.
+        // 같은 기체를 다시 눌렀으면 false 를 돌려 호출부가 창을 닫게 한다.
+        public bool TryFocusEntry(string defName)
+        {
+            if (selectedEntry != null && selectedEntry.DefName == defName)
+            {
+                return false;
+            }
+
+            return FocusEntry(defName);
+        }
+
+        // 대상 기체의 계열 탭을 열고 카드를 선택한다.
+        // 미조우 기체는 정체를 감춰야 하므로 계열만 맞추고 선택은 비운다.
+        private bool FocusEntry(string defName)
+        {
+            if (defName.NullOrEmpty())
+            {
+                return false;
+            }
+
+            MaidnoidCodexEntry focus = MaidnoidCodexCatalog.Entries
+                .FirstOrDefault(entry => entry.DefName == defName);
+            if (focus == null
+                || !MaidnoidCodexCatalog.InstalledDivisions
+                    .Contains(focus.DivisionId))
+            {
+                return false;
+            }
+
+            selectedDivision = focus.DivisionId;
+            RefreshSnapshot();
+            selectedEntry = MaidnoidCodexUtility.GetState(
+                    focus,
+                    OwnedCount(focus.DefName)) == MaidnoidCodexState.Unknown
+                ? null
+                : focus;
+            massScroll = Vector2.zero;
+            namedScroll = Vector2.zero;
+            detailScroll = Vector2.zero;
+            return true;
         }
 
         public override void DoWindowContents(Rect inRect)
@@ -1212,6 +1270,13 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
+            // 메이드노이드에서 눌렀으면 그 기체를 펼쳐 준다.
+            // 통제관은 도감 등재 대상이 아니므로 종전대로 첫 계열부터 연다.
+            string focusDefName =
+                MaidnoidCodexCatalog.Contains(__instance.def?.defName)
+                    ? __instance.def.defName
+                    : null;
+
             yield return new Command_Action
             {
                 defaultLabel = "MaidnoidAdventures_Codex_Open".Translate(),
@@ -1220,7 +1285,7 @@ namespace MaidnoidAdventures
                 groupKey = CodexGizmoGroupKey,
                 action = delegate
                 {
-                    MaidnoidCodexWindowUtility.Toggle();
+                    MaidnoidCodexWindowUtility.Toggle(focusDefName);
                 }
             };
         }
@@ -1228,13 +1293,27 @@ namespace MaidnoidAdventures
 
     internal static class MaidnoidCodexWindowUtility
     {
-        public static void Toggle()
+        // focusDefName 을 주면 그 기체의 계열 탭을 열고 카드를 선택한 상태로 뜬다.
+        // 이미 열려 있을 때는 종전대로 닫는다. 다른 기체에서 다시 누른 경우에는 닫지 않고
+        // 그 기체로 갈아 끼워 준다. 같은 창을 두 번 눌러 닫는 조작감은 유지하면서
+        // 기체를 바꿔 누를 때 창이 사라지는 어색함을 피한다.
+        public static void Toggle(string focusDefName = null)
         {
-            if (!Find.WindowStack.TryRemove(
-                    typeof(Dialog_MaidnoidCodex)))
+            var existing = Find.WindowStack
+                ?.WindowOfType<Dialog_MaidnoidCodex>();
+            if (existing != null)
             {
-                Find.WindowStack.Add(new Dialog_MaidnoidCodex());
+                if (!focusDefName.NullOrEmpty()
+                    && existing.TryFocusEntry(focusDefName))
+                {
+                    return;
+                }
+
+                Find.WindowStack.TryRemove(typeof(Dialog_MaidnoidCodex));
+                return;
             }
+
+            Find.WindowStack.Add(new Dialog_MaidnoidCodex(focusDefName));
         }
     }
 
