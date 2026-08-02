@@ -68,7 +68,11 @@ namespace MaidnoidAdventures
         private const float RadioButtonSize = 24f;
         private const float MinimumDescriptionHeight = 132f;
         private const float CodexSectionGap = 26f;
-        private const float CodexPanelHeight = 142f;
+        // 도감 패널은 설명문 길이에 맞춰 높이를 계산한다. 아래 값은 그 계산에 쓰는 조각들이다.
+        private const float CodexHeaderHeight = 28f;
+        private const float CodexHeaderGap = 6f;
+        private const float CodexCheckboxHeight = 26f;
+        private const float CodexDescriptionGap = 4f;
 
         public static void Draw(
             Rect inRect,
@@ -351,25 +355,46 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            // 패널 높이를 상수로 고정해 두면 설명문이 길어질 때 아래가 잘린다.
+            // 바로 위 현재 모드 패널과 같은 방식으로 실제 문구 높이를 재서 잡는다.
+            string description =
+                "MaidnoidAdventures_Settings_CodexMainButtonDesc".Translate();
+            float contentWidth = availableRect.width - PanelPadding * 2f;
+            Text.Font = GameFont.Small;
+            float descriptionHeight = Text.CalcHeight(
+                description,
+                contentWidth);
+
+            float neededHeight = PanelPadding * 2f
+                + CodexHeaderHeight
+                + CodexHeaderGap
+                + CodexCheckboxHeight
+                + CodexDescriptionGap
+                + descriptionHeight;
+
             Rect panelRect = new Rect(
                 availableRect.x,
                 availableRect.y,
                 availableRect.width,
-                Mathf.Min(CodexPanelHeight, availableRect.height));
+                Mathf.Min(neededHeight, availableRect.height));
             Widgets.DrawMenuSection(panelRect);
             Rect contentRect = panelRect.ContractedBy(PanelPadding);
 
             Text.Font = GameFont.Medium;
             Widgets.Label(
-                new Rect(contentRect.x, contentRect.y, contentRect.width, 28f),
+                new Rect(
+                    contentRect.x,
+                    contentRect.y,
+                    contentRect.width,
+                    CodexHeaderHeight),
                 "MaidnoidAdventures_Settings_CodexHeader".Translate());
 
             Text.Font = GameFont.Small;
             Rect checkboxRect = new Rect(
                 contentRect.x,
-                contentRect.y + 34f,
+                contentRect.y + CodexHeaderHeight + CodexHeaderGap,
                 contentRect.width,
-                26f);
+                CodexCheckboxHeight);
             Widgets.CheckboxLabeled(
                 checkboxRect,
                 "MaidnoidAdventures_Settings_CodexMainButton".Translate(),
@@ -380,10 +405,10 @@ namespace MaidnoidAdventures
             Widgets.Label(
                 new Rect(
                     contentRect.x,
-                    checkboxRect.yMax + 4f,
+                    checkboxRect.yMax + CodexDescriptionGap,
                     contentRect.width,
-                    contentRect.yMax - checkboxRect.yMax - 4f),
-                "MaidnoidAdventures_Settings_CodexMainButtonDesc".Translate());
+                    descriptionHeight),
+                description);
             GUI.color = previousColor;
         }
     }
