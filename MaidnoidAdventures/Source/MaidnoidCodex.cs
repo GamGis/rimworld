@@ -47,6 +47,7 @@ namespace MaidnoidAdventures
             Named = named;
             ProductionRecipe = productionRecipe;
             SerialCode = MaidnoidCodexCatalog.ExtractSerialCode(
+                thingDef.defName,
                 thingDef.description);
         }
 
@@ -79,8 +80,24 @@ namespace MaidnoidAdventures
 
     internal static class MaidnoidCodexCatalog
     {
+        // 넘버링은 설명문에서 추출하되, 설명이 남의 번호를 언급하거나 자기 번호를 적지 않는 경우가 있어
+        // 명시 표를 먼저 본다. 값이 null 이면 "이 기체에는 넘버링을 붙이지 않는다"는 뜻이다.
+        private static readonly Dictionary<string, string> SerialCodeOverrides =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                // 설명에 자기 번호가 없다.
+                { "Mech_Azurtrail", "ST-02" },
+                { "Mech_VivianX", "ST-00X" },
+                // 설명이 다른 기체의 번호를 언급해 그쪽이 먼저 잡힌다.
+                { "Mech_SortieBuster", "ST-01X" },
+                // 티키는 넘버링이 없는 기체인데 설명에서 테크레기나(ST-03)를 언급한다.
+                { "Mech_Tiki", null }
+            };
+
+        // PA 계열도 함께 인식한다. 종전에는 ST 만 봐서 모르건(PA-00)이 본문의 ST-00 을 집었고
+        // 마젤란(PA-02)은 아예 추출되지 않았다.
         private static readonly Regex SerialCodePattern = new Regex(
-            @"\bST-\d{2}[A-Z]?\b",
+            @"\b(?:ST|PA)-\d{2}[A-Z]?\b",
             RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
         private static readonly Dictionary<string, string> DivisionsByPackage =
@@ -188,8 +205,17 @@ namespace MaidnoidAdventures
             return "MaidnoidAdventures_Codex_Division_" + divisionId;
         }
 
-        internal static string ExtractSerialCode(string description)
+        internal static string ExtractSerialCode(
+            string defName,
+            string description)
         {
+            // 표에 있으면 그 값을 그대로 쓴다. null 도 유효한 값(넘버링 없음)이다.
+            if (!defName.NullOrEmpty()
+                && SerialCodeOverrides.TryGetValue(defName, out string forced))
+            {
+                return forced;
+            }
+
             if (description.NullOrEmpty())
             {
                 return null;
@@ -280,19 +306,73 @@ namespace MaidnoidAdventures
                 StringComparer.Ordinal);
         }
 
+        // 넘버링 정렬 규칙. 단순 문자열 비교로는 "PA-02"가 "ST-02"보다 앞서고 파생기가 원본 바로 뒤에
+        // 붙어, 아주르 계열이 마젤란 → 아주르트레일 → 대거레이븐 순으로 나왔다.
+        //   1) 큰 묶음 순서: 번호 있는 본체 → 번호 없는 기체 → 파생기(끝에 영문자가 붙은 번호).
+        //      파생기를 넘버링 없는 기체보다도 뒤에 두어야 대거레이븐이 계열의 진짜 마지막이 된다.
+        //   2) 묶음 안에서는 접두어 순서(ST 먼저, PA 나중).
+        //   3) 마지막으로 번호 오름차순.
+        // 결과: 아주르트레일(ST-02) → 마젤란(PA-02) → 셰퍼디(없음) → 대거레이븐(ST-02X).
+        private const int SerialRankBase = 0;
+        private const int SerialRankNone = 1;
+        private const int SerialRankVariant = 2;
+
         private static int CompareSerialCodes(string left, string right)
         {
-            if (left.NullOrEmpty())
+            int leftRank = SerialRank(left);
+            int rightRank = SerialRank(right);
+            if (leftRank != rightRank)
             {
-                return right.NullOrEmpty() ? 0 : 1;
+                return leftRank.CompareTo(rightRank);
             }
 
-            if (right.NullOrEmpty())
+            if (leftRank == SerialRankNone)
             {
-                return -1;
+                // 둘 다 넘버링이 없으면 호출부의 이름 비교로 넘긴다.
+                return 0;
             }
 
-            return string.Compare(left, right, StringComparison.Ordinal);
+            ParseSerialCode(left, out int leftPrefix, out int leftNumber);
+            ParseSerialCode(right, out int rightPrefix, out int rightNumber);
+
+            int prefix = leftPrefix.CompareTo(rightPrefix);
+            if (prefix != 0)
+            {
+                return prefix;
+            }
+
+            int number = leftNumber.CompareTo(rightNumber);
+            return number != 0
+                ? number
+                : string.Compare(left, right, StringComparison.Ordinal);
+        }
+
+        private static int SerialRank(string code)
+        {
+            if (code.NullOrEmpty())
+            {
+                return SerialRankNone;
+            }
+
+            return char.IsLetter(code[code.Length - 1])
+                ? SerialRankVariant
+                : SerialRankBase;
+        }
+
+        private static void ParseSerialCode(
+            string code,
+            out int prefixRank,
+            out int number)
+        {
+            prefixRank = code.StartsWith("PA", StringComparison.Ordinal) ? 1 : 0;
+
+            number = int.MaxValue;
+            Match digits = Regex.Match(code, @"\d+");
+            if (digits.Success
+                && int.TryParse(digits.Value, out int parsed))
+            {
+                number = parsed;
+            }
         }
     }
 
@@ -983,13 +1063,11 @@ namespace MaidnoidAdventures
             GUI.color = previous;
         }
 
+        // 도감은 기체 종류를 설명하는 자료이므로 항상 ThingDef 정보를 연다.
+        // 보유 중인 개체를 넘기면 그 개체의 현재 상태(부상·장비 등)가 떠서 도감의 맥락과 어긋난다.
         private static void OpenInformation(MaidnoidCodexEntry entry)
         {
-            Pawn ownedPawn = MaidnoidCodexUtility.FindOwnedPawn(
-                entry.DefName);
-            Find.WindowStack.Add(ownedPawn != null
-                ? new Dialog_InfoCard(ownedPawn)
-                : new Dialog_InfoCard(entry.ThingDef));
+            Find.WindowStack.Add(new Dialog_InfoCard(entry.ThingDef));
         }
 
         private static string StateLabel(
@@ -1084,6 +1162,19 @@ namespace MaidnoidAdventures
                     Find.WindowStack.Add(new Dialog_MaidnoidCodex());
                 }
             };
+        }
+    }
+
+    public sealed class MainButtonWorker_MaidnoidCodex : MainButtonWorker
+    {
+        public override bool Visible =>
+            base.Visible
+            && MaidnoidAdventuresMod.Settings?.showCodexMainButton == true
+            && MaidnoidCampaignUtility.Progress?.IsScenario == true;
+
+        public override void Activate()
+        {
+            Find.WindowStack.Add(new Dialog_MaidnoidCodex());
         }
     }
 }

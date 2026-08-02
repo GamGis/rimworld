@@ -13,6 +13,10 @@
   <MaidnoidAdventures_Settings_ScenarioFallback>This new world will start in General mode because required add-ons are missing: {0}</MaidnoidAdventures_Settings_ScenarioFallback>
   <MaidnoidAdventures_Settings_CurrentSaveMode>Locked progression mode for the current save: {0}</MaidnoidAdventures_Settings_CurrentSaveMode>
 
+  <MaidnoidAdventures_Settings_CodexHeader>Codex display</MaidnoidAdventures_Settings_CodexHeader>
+  <MaidnoidAdventures_Settings_CodexMainButton>Show the codex on the bottom main bar</MaidnoidAdventures_Settings_CodexMainButton>
+  <MaidnoidAdventures_Settings_CodexMainButtonDesc>The main button is shown only in Scenario mode. The Open Codex command on Controllers and Maidnoids remains available when this setting is disabled.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
+
   <MaidnoidAdventures_Briefing_Title>Maidnoid Adventures</MaidnoidAdventures_Briefing_Title>
   <MaidnoidAdventures_Briefing_Subtitle>Silvertech Expedition Link · Scenario Campaign Initiated</MaidnoidAdventures_Briefing_Subtitle>
   <MaidnoidAdventures_Briefing_OverviewTab>Campaign overview</MaidnoidAdventures_Briefing_OverviewTab>

@@ -19,6 +19,7 @@ namespace MaidnoidAdventures
     public sealed class MaidnoidAdventuresSettings : ModSettings
     {
         public MaidnoidCampaignMode newGameMode = MaidnoidCampaignMode.General;
+        public bool showCodexMainButton;
 
         public override void ExposeData()
         {
@@ -26,6 +27,10 @@ namespace MaidnoidAdventures
                 ref newGameMode,
                 "newGameMode",
                 MaidnoidCampaignMode.General);
+            Scribe_Values.Look(
+                ref showCodexMainButton,
+                "showCodexMainButton",
+                false);
 
             if (newGameMode == MaidnoidCampaignMode.Unset)
             {
@@ -62,6 +67,8 @@ namespace MaidnoidAdventures
         private const float PanelPadding = 14f;
         private const float RadioButtonSize = 24f;
         private const float MinimumDescriptionHeight = 132f;
+        private const float CodexSectionGap = 26f;
+        private const float CodexPanelHeight = 142f;
 
         public static void Draw(
             Rect inRect,
@@ -93,15 +100,25 @@ namespace MaidnoidAdventures
                 scenarioAvailable,
                 missingDisplayNames);
 
-            DrawCurrentSaveMode(
+            float currentSaveTop =
+                descriptionTop + descriptionHeight + SectionGap;
+            float currentSaveHeight = DrawCurrentSaveMode(
                 new Rect(
                     inRect.x,
-                    descriptionTop + descriptionHeight + SectionGap,
+                    currentSaveTop,
                     inRect.width,
-                    inRect.yMax
-                        - descriptionTop
-                        - descriptionHeight
-                        - SectionGap));
+                    inRect.yMax - currentSaveTop));
+
+            float codexTop = currentSaveTop
+                + currentSaveHeight
+                + CodexSectionGap;
+            DrawCodexDisplaySettings(
+                new Rect(
+                    inRect.x,
+                    codexTop,
+                    inRect.width,
+                    Mathf.Max(0f, inRect.yMax - codexTop)),
+                settings);
         }
 
         private static void DrawModeSelector(
@@ -297,7 +314,7 @@ namespace MaidnoidAdventures
             return panelHeight;
         }
 
-        private static void DrawCurrentSaveMode(Rect availableRect)
+        private static float DrawCurrentSaveMode(Rect availableRect)
         {
             MaidnoidCampaignWorldComponent campaign =
                 Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
@@ -305,7 +322,7 @@ namespace MaidnoidAdventures
                 || campaign.Mode == MaidnoidCampaignMode.Unset
                 || availableRect.height <= 0f)
             {
-                return;
+                return 0f;
             }
 
             string currentSaveMode =
@@ -322,6 +339,52 @@ namespace MaidnoidAdventures
                 labelHeight + PanelPadding * 2f);
             Widgets.DrawMenuSection(panelRect);
             Widgets.Label(panelRect.ContractedBy(PanelPadding), currentSaveMode);
+            return panelRect.height;
+        }
+
+        private static void DrawCodexDisplaySettings(
+            Rect availableRect,
+            MaidnoidAdventuresSettings settings)
+        {
+            if (availableRect.height <= 0f)
+            {
+                return;
+            }
+
+            Rect panelRect = new Rect(
+                availableRect.x,
+                availableRect.y,
+                availableRect.width,
+                Mathf.Min(CodexPanelHeight, availableRect.height));
+            Widgets.DrawMenuSection(panelRect);
+            Rect contentRect = panelRect.ContractedBy(PanelPadding);
+
+            Text.Font = GameFont.Medium;
+            Widgets.Label(
+                new Rect(contentRect.x, contentRect.y, contentRect.width, 28f),
+                "MaidnoidAdventures_Settings_CodexHeader".Translate());
+
+            Text.Font = GameFont.Small;
+            Rect checkboxRect = new Rect(
+                contentRect.x,
+                contentRect.y + 34f,
+                contentRect.width,
+                26f);
+            Widgets.CheckboxLabeled(
+                checkboxRect,
+                "MaidnoidAdventures_Settings_CodexMainButton".Translate(),
+                ref settings.showCodexMainButton);
+
+            Color previousColor = GUI.color;
+            GUI.color = Color.gray;
+            Widgets.Label(
+                new Rect(
+                    contentRect.x,
+                    checkboxRect.yMax + 4f,
+                    contentRect.width,
+                    contentRect.yMax - checkboxRect.yMax - 4f),
+                "MaidnoidAdventures_Settings_CodexMainButtonDesc".Translate());
+            GUI.color = previousColor;
         }
     }
 
