@@ -159,10 +159,9 @@ namespace MaidnoidAdventures
                 "Mech_Morgan",
                 "Mech_VivianX",
                 "Mech_Chaser",
-                "Mech_Katya",
-                "Mech_Linfei",
-                "Mech_Nilokesis",
-                "Mech_RedKnight"
+                "Maid_Galatin",
+                "Maid_Failnot",
+                "Maid_Arondight"
             };
 
         private static List<MaidnoidCodexEntry> entries;
@@ -469,14 +468,13 @@ namespace MaidnoidAdventures
                 : MaidnoidCodexState.Unknown;
         }
 
+        // 생산 가능 판정.
+        //   시나리오 모드는 장 진행이 생산을 통제한다. 고유 인격 기체는 서사로 합류하므로 생산 대상이
+        //   아니고(세이렌만 예외), 나머지는 마일스톤이나 생산 정책이 열어 줘야 한다.
+        //   일반 모드에는 장 진행이 없으므로 그 조건을 모두 빼고 연구 완료 여부만 본다.
+        //   즉 원작 모드가 정한 배양 레시피의 연구 선행 조건이 그대로 기준이 된다(사용자 결정 2026-08-02).
         public static bool IsProductionUnlocked(MaidnoidCodexEntry entry)
         {
-            if (entry == null
-                || (entry.Named && entry.DefName != "Mech_Seiren"))
-            {
-                return false;
-            }
-
             RecipeDef recipe = entry?.ProductionRecipe;
             if (recipe == null)
             {
@@ -487,6 +485,11 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (campaign?.IsScenario == true)
             {
+                if (entry.Named && entry.DefName != "Mech_Seiren")
+                {
+                    return false;
+                }
+
                 if (MaidnoidProductionPolicy.TryGetRequiredMilestone(
                         entry.ThingDef,
                         out MaidnoidMilestone milestone))
@@ -586,7 +589,10 @@ namespace MaidnoidAdventures
         private static readonly Color UnknownColor = Color.black;
         private static readonly Color EncounteredColor =
             new Color(0.36f, 0.36f, 0.36f, 1f);
-        private static readonly Color ProductionColor = Color.white;
+        // 배양은 열렸지만 아직 한 기도 보유하지 않은 상태. 보유중과 같은 흰색이면 구분이 되지 않으므로
+        // 절반 밝기로 낮춘다. 조우(0.36)보다는 밝아 미조우 → 조우 → 배양 가능 → 보유 순으로 읽힌다.
+        private static readonly Color ProductionColor =
+            new Color(0.5f, 0.5f, 0.5f, 1f);
         private static readonly Color OwnedColor = Color.white;
         private static readonly Color ProductionBorder =
             new Color(0.25f, 0.62f, 0.95f, 1f);
@@ -1141,10 +1147,10 @@ namespace MaidnoidAdventures
                 }
             }
 
+            // 도감은 일반 모드에서도 쓸 수 있다. 시나리오 여부는 생산 가능 판정에서만 갈린다.
             // 도감 등재 여부는 해시셋 조회 한 번이고 메카나이터 판정은 그보다 무겁다.
             // 폰을 선택할 때마다 도는 경로이므로 싼 검사를 먼저 둔다.
-            if (MaidnoidCampaignUtility.Progress?.IsScenario != true
-                || __instance?.Faction != Faction.OfPlayer
+            if (__instance?.Faction != Faction.OfPlayer
                 || (!MaidnoidCodexCatalog.Contains(__instance.def?.defName)
                     && !MechanitorUtility.IsMechanitor(__instance)))
             {
@@ -1159,22 +1165,34 @@ namespace MaidnoidAdventures
                 groupKey = CodexGizmoGroupKey,
                 action = delegate
                 {
-                    Find.WindowStack.Add(new Dialog_MaidnoidCodex());
+                    MaidnoidCodexWindowUtility.Toggle();
                 }
             };
         }
     }
 
+    internal static class MaidnoidCodexWindowUtility
+    {
+        public static void Toggle()
+        {
+            if (!Find.WindowStack.TryRemove(
+                    typeof(Dialog_MaidnoidCodex)))
+            {
+                Find.WindowStack.Add(new Dialog_MaidnoidCodex());
+            }
+        }
+    }
+
     public sealed class MainButtonWorker_MaidnoidCodex : MainButtonWorker
     {
+        // 일반 모드에서도 표시한다. 표시 여부는 설정 하나로만 정한다.
         public override bool Visible =>
             base.Visible
-            && MaidnoidAdventuresMod.Settings?.showCodexMainButton == true
-            && MaidnoidCampaignUtility.Progress?.IsScenario == true;
+            && MaidnoidAdventuresMod.Settings?.showCodexMainButton == true;
 
         public override void Activate()
         {
-            Find.WindowStack.Add(new Dialog_MaidnoidCodex());
+            MaidnoidCodexWindowUtility.Toggle();
         }
     }
 }

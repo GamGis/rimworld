@@ -15,7 +15,9 @@
 
   <MaidnoidAdventures_Settings_CodexHeader>Codex display</MaidnoidAdventures_Settings_CodexHeader>
   <MaidnoidAdventures_Settings_CodexMainButton>Show the codex on the bottom main bar</MaidnoidAdventures_Settings_CodexMainButton>
-  <MaidnoidAdventures_Settings_CodexMainButtonDesc>The main button is shown only in Scenario mode. The Open Codex command on Controllers and Maidnoids remains available when this setting is disabled.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
+  <MaidnoidAdventures_Settings_CodexMainButtonDesc>Show the codex button in the bottom main tab row. The Open Codex command on Controllers and Maidnoids remains available when this setting is disabled.
+
+The codex works in General mode too. There, production availability comes purely from the gestation recipe's research prerequisites, with no mission progress involved.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
 
   <MaidnoidAdventures_Briefing_Title>Maidnoid Adventures</MaidnoidAdventures_Briefing_Title>
   <MaidnoidAdventures_Briefing_Subtitle>Silvertech Expedition Link · Scenario Campaign Initiated</MaidnoidAdventures_Briefing_Subtitle>
