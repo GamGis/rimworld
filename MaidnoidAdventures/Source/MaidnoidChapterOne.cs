@@ -895,8 +895,8 @@ namespace MaidnoidAdventures
             var tones = new[]
             {
                 MaidnoidDialogueTone.Warm,
-                MaidnoidDialogueTone.Playful,
-                MaidnoidDialogueTone.Direct
+                MaidnoidDialogueTone.Direct,
+                MaidnoidDialogueTone.Playful
             };
             var choices = new List<MaidnoidDialogueChoice>();
             for (int index = 0; index < tones.Length; index++)

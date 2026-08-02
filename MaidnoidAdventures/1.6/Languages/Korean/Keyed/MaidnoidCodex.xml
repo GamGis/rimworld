@@ -24,4 +24,7 @@
   <MaidnoidAdventures_Codex_Division_Stormmarine>스톰마리나</MaidnoidAdventures_Codex_Division_Stormmarine>
   <MaidnoidAdventures_Codex_Division_Azur>아주르트레일</MaidnoidAdventures_Codex_Division_Azur>
   <MaidnoidAdventures_Codex_Division_Magna>마그나 포트리스</MaidnoidAdventures_Codex_Division_Magna>
+  <MaidnoidAdventures_Codex_SummaryWork>작업: {0}</MaidnoidAdventures_Codex_SummaryWork>
+  <MaidnoidAdventures_Codex_SummaryBandwidth>대역폭: {0}</MaidnoidAdventures_Codex_SummaryBandwidth>
+  <MaidnoidAdventures_Codex_SummaryMaterials>배양 재료: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
 </LanguageData>

@@ -34,8 +34,8 @@
       <li Class="QuestNode_End"><inSignal>SignalDecoded</inSignal><outcome>Success</outcome><sendStandardLetter>false</sendStandardLetter></li>
     </nodes></root>
     <modExtensions>
-      <li Class="VEF.Storyteller.QuestChainExtension"><questChainDef>MaidnoidAdventures_MainCampaign</questChainDef><conditionSucceedQuests><li>MaidnoidAdventures_AzurAirspaceDefense</li></conditionSucceedQuests><isRepeatable>false</isRepeatable></li>
-      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension"><requiresMechlink>true</requiresMechlink><requiredMilestone>AzurChapterTwoCompleted</requiredMilestone><blockedByMilestone>GraceSignalDecoded</blockedByMilestone></li>
+      <li Class="VEF.Storyteller.QuestChainExtension"><questChainDef>MaidnoidAdventures_MainCampaign</questChainDef><conditionSucceedQuests><li>MaidnoidAdventures_MagnaFieldTest</li></conditionSucceedQuests><isRepeatable>false</isRepeatable></li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension"><requiresMechlink>true</requiresMechlink><requiredMilestone>MagnaChapterTwoCompleted</requiredMilestone><blockedByMilestone>GraceSignalDecoded</blockedByMilestone></li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension"><number>4-1</number></li>
     </modExtensions>
   </QuestScriptDef>

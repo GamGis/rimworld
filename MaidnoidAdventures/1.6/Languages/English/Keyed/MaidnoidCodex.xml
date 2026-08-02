@@ -24,4 +24,7 @@
   <MaidnoidAdventures_Codex_Division_Stormmarine>StormMarina</MaidnoidAdventures_Codex_Division_Stormmarine>
   <MaidnoidAdventures_Codex_Division_Azur>Azurtrail</MaidnoidAdventures_Codex_Division_Azur>
   <MaidnoidAdventures_Codex_Division_Magna>Magna Fortress</MaidnoidAdventures_Codex_Division_Magna>
+  <MaidnoidAdventures_Codex_SummaryWork>Work: {0}</MaidnoidAdventures_Codex_SummaryWork>
+  <MaidnoidAdventures_Codex_SummaryBandwidth>Bandwidth: {0}</MaidnoidAdventures_Codex_SummaryBandwidth>
+  <MaidnoidAdventures_Codex_SummaryMaterials>Gestation materials: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
 </LanguageData>

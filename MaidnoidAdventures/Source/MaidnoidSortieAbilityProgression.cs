@@ -33,7 +33,7 @@ namespace MaidnoidAdventures
             switch (ability.def?.defName)
             {
                 case ShieldSquadDefName:
-                    // 4장 전선 임무의 명시적 보상. 3장 병참망과 결합하지 않는다.
+                    // 4장 전선 임무의 명시적 보상. 2장 병참망과 결합하지 않는다.
                     return campaign.HasMilestone(
                         MaidnoidMilestone.SortieShieldSquadUnlocked);
                 case CompanyDropDefName:

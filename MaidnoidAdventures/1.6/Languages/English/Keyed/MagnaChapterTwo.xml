@@ -3,7 +3,7 @@
   <MaidnoidAdventures_MagnaContact_Awaiting>Answer PA-00 Steelmorgan's unauthorized channel.</MaidnoidAdventures_MagnaContact_Awaiting>
   <MaidnoidAdventures_MagnaContact_Complete>First contact with Steelmorgan is complete.</MaidnoidAdventures_MagnaContact_Complete>
   <MaidnoidAdventures_MagnaContact_Title>Transmission from PA-00 Steelmorgan</MaidnoidAdventures_MagnaContact_Title>
-  <MaidnoidAdventures_MagnaContact_Intro>A foreign window opens by itself in the static left by the defeated flight squadron. A long-haired silhouette presents a ledger before offering a greeting.\n\n“Your mechlink firewall was rather cute. It took me a little while to open.”\n\nThe caller introduces herself as PA-00 Steelmorgan.\n\n“I have kept every hostile mechanoid you destroyed on the books. Your present balance is {0} score. My late introduction does not erase what you already earned, does it?”\n\nWhat Morgan offers is not a warship's location, but the coordinates of a one-way beacon seized by Neo-Shenlong. Recovering it will wake the local chassis linked to ST-06 Magna Fortress.</MaidnoidAdventures_MagnaContact_Intro>
+  <MaidnoidAdventures_MagnaContact_Intro>When Azurtrail answers the PA-00 jump signature isolated at the edge of the opened routes, a foreign window opens as though it had been waiting. A long-haired silhouette presents a ledger before offering a greeting.\n\n“Your mechlink firewall was rather cute. It took me a little while to open.”\n\nThe caller introduces herself as PA-00 Steelmorgan.\n\n“I have kept every hostile mechanoid you destroyed on the books. Your present balance is {0} score. My late introduction does not erase what you already earned, does it?”\n\nWhat Morgan offers is not a warship's location, but the coordinates of a one-way beacon seized by Neo-Shenlong. Recovering it will wake the local chassis linked to ST-06 Magna Fortress.</MaidnoidAdventures_MagnaContact_Intro>
   <MaidnoidAdventures_MagnaContact_Choice1>“How did you enter my command network?”</MaidnoidAdventures_MagnaContact_Choice1>
   <MaidnoidAdventures_MagnaContact_Choice2>“I appreciate you preserving the earlier record.”</MaidnoidAdventures_MagnaContact_Choice2>
   <MaidnoidAdventures_MagnaContact_Choice3>“This is the first sales pitch that began with a score ledger.”</MaidnoidAdventures_MagnaContact_Choice3>
@@ -34,6 +34,6 @@
   <MaidnoidAdventures_MagnaFieldTest_BriefingLabel>Neo-Shenlong beacon recovery force</MaidnoidAdventures_MagnaFieldTest_BriefingLabel>
   <MaidnoidAdventures_MagnaFieldTest_BriefingText>After losing the seized beacon, the Neo-Shenlong Trading Company has sent a ground strike force. They intend to recover both the colony's communications equipment and Magna's local chassis.\n\n“First day on the job and it's already the old company. Some welcome party.”\n\nMagna complains while inspecting the colony's firing lanes. The force will arrive within one day.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
 
-  <MaidnoidAdventures_MagnaDebug_Issued>Requested a Chapter 2 Magna quest.</MaidnoidAdventures_MagnaDebug_Issued>
-  <MaidnoidAdventures_MagnaDebug_Failed>The Chapter 2 Magna quest cannot be issued under the current conditions.</MaidnoidAdventures_MagnaDebug_Failed>
+  <MaidnoidAdventures_MagnaDebug_Issued>Requested a Chapter 3 Magna quest.</MaidnoidAdventures_MagnaDebug_Issued>
+  <MaidnoidAdventures_MagnaDebug_Failed>The Chapter 3 Magna quest cannot be issued under the current conditions.</MaidnoidAdventures_MagnaDebug_Failed>
 </LanguageData>

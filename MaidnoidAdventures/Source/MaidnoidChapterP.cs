@@ -250,6 +250,22 @@ namespace MaidnoidAdventures
                     replyPortraitPath:
                         "Things/Pawn/Mechanoid/Marina/Marina_south")
             };
+            var choiceSelections = new List<MaidnoidMarinaSelection>
+            {
+                MaidnoidMarinaSelection.Stormmarina
+            };
+
+            choices.Add(
+                new MaidnoidDialogueChoice(
+                    "MaidnoidAdventures_ChapterP_NegotiationPhantomChoice"
+                        .Translate(),
+                    "MaidnoidAdventures_ChapterP_NegotiationPhantomReply"
+                        .Translate(),
+                    MaidnoidDialogueTone.Playful,
+                    replyPortraitPath:
+                        "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south"));
+            choiceSelections.Add(MaidnoidMarinaSelection.Phantomsail);
+
             if (canRecruitBoth)
             {
                 choices.Add(
@@ -263,17 +279,8 @@ namespace MaidnoidAdventures
                             "Things/Pawn/Mechanoid/Marina/Marina_south",
                         replySecondaryPortraitPath:
                             "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south"));
+                choiceSelections.Add(MaidnoidMarinaSelection.Both);
             }
-
-            choices.Add(
-                new MaidnoidDialogueChoice(
-                    "MaidnoidAdventures_ChapterP_NegotiationPhantomChoice"
-                        .Translate(),
-                    "MaidnoidAdventures_ChapterP_NegotiationPhantomReply"
-                        .Translate(),
-                    MaidnoidDialogueTone.Playful,
-                    replyPortraitPath:
-                        "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south"));
 
             dialogueQueued = true;
             Find.WindowStack.Add(
@@ -289,11 +296,7 @@ namespace MaidnoidAdventures
                     {
                         dialogueQueued = false;
                         MaidnoidMarinaSelection requested =
-                            canRecruitBoth && selected == 1
-                                ? MaidnoidMarinaSelection.Both
-                                : selected == choices.Count - 1
-                                    ? MaidnoidMarinaSelection.Phantomsail
-                                    : MaidnoidMarinaSelection.Stormmarina;
+                            choiceSelections[selected];
                         BeginInitialGrant(homeMap, requested);
                     },
                     replyPortraitPath:

@@ -941,7 +941,15 @@ namespace MaidnoidAdventures
             string description = state == MaidnoidCodexState.Unknown
                 ? "MaidnoidAdventures_Codex_UnknownDescription".Translate()
                 : selectedEntry.Description;
-            string body = status + "\n" + production + "\n\n" + description;
+
+            // 미조우 기체는 정체를 감춰야 하므로 요약도 보여 주지 않는다.
+            string summary = state == MaidnoidCodexState.Unknown
+                ? null
+                : SummaryBlock(selectedEntry);
+            string body = summary.NullOrEmpty()
+                ? status + "\n" + production + "\n\n" + description
+                : status + "\n" + production + "\n\n" + summary
+                    + "\n\n" + description;
             const float infoButtonHeight = 34f;
             const float infoButtonGap = 8f;
             float scrollHeight = inner.yMax - textY;
@@ -1099,7 +1107,11 @@ namespace MaidnoidAdventures
 
         private static string ProductionLabel(MaidnoidCodexEntry entry)
         {
-            if (entry.Named && entry.DefName != "Mech_Seiren")
+            // 고유 인격 기체가 생산 대상에서 빠지는 것은 시나리오 규칙이다. 일반 모드에서는 원작 레시피
+            // 그대로 배양할 수 있으므로 IsProductionUnlocked 와 같은 기준으로 표시해야 한다.
+            if (entry.Named
+                && entry.DefName != "Mech_Seiren"
+                && MaidnoidCampaignUtility.Progress?.IsScenario == true)
             {
                 return "MaidnoidAdventures_Codex_UniqueNoProduction"
                     .Translate();
@@ -1116,6 +1128,49 @@ namespace MaidnoidAdventures
                     entry.ProductionRecipe.LabelCap)
                 : "MaidnoidAdventures_Codex_ProductionLocked".Translate(
                     entry.ProductionRecipe.LabelCap);
+        }
+
+        // 한눈에 보는 요약 세 줄. 스탯 전체는 아래 `기체 정보 열기`가 담당하므로 여기서는
+        // 도감에서 실제로 비교하게 되는 값만 남긴다. 값이 없는 줄은 아예 빼서 빈 항목을 만들지 않는다.
+        private static string SummaryBlock(MaidnoidCodexEntry entry)
+        {
+            ThingDef def = entry?.ThingDef;
+            if (def == null)
+            {
+                return null;
+            }
+
+            var lines = new List<string>();
+
+            List<WorkTypeDef> works = def.race?.mechEnabledWorkTypes;
+            if (!works.NullOrEmpty())
+            {
+                lines.Add("MaidnoidAdventures_Codex_SummaryWork".Translate(
+                    works
+                        .Select(work => (work.labelShort.NullOrEmpty()
+                            ? work.label
+                            : work.labelShort).CapitalizeFirst())
+                        .ToCommaList()));
+            }
+
+            float bandwidth = def.GetStatValueAbstract(StatDefOf.BandwidthCost);
+            if (bandwidth > 0f)
+            {
+                lines.Add("MaidnoidAdventures_Codex_SummaryBandwidth".Translate(
+                    bandwidth.ToString("0.##")));
+            }
+
+            List<IngredientCount> ingredients =
+                entry.ProductionRecipe?.ingredients;
+            if (!ingredients.NullOrEmpty())
+            {
+                lines.Add("MaidnoidAdventures_Codex_SummaryMaterials".Translate(
+                    ingredients
+                        .Select(ingredient => ingredient.SummaryFilterFirst)
+                        .ToCommaList()));
+            }
+
+            return lines.Count > 0 ? string.Join("\n", lines) : null;
         }
     }
 

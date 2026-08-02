@@ -18,11 +18,11 @@
   <MaidnoidAdventures_ChapterOne_ContactTitle>ST-01 솔티라이언으로부터의 교신</MaidnoidAdventures_ChapterOne_ContactTitle>
   <MaidnoidAdventures_ChapterOne_ContactIntro>화면이 몇 번 깜빡인 뒤, 별 장식이 달린 머리끈과 커다란 장갑만 알아볼 수 있는 검은 윤곽이 불쑥 몸을 내밉니다. 영상 차단은 아직 풀리지 않았지만 목소리는 유난히 밝습니다.\n\n“어머, 이 기록을 진짜 찾아 준 거야? 고마워! 난 ST-01 솔티라이언. 제1 메이드장이고, 앞으로는 편하게 솔티라고 불러도 돼.”\n\n솔티는 기록을 넘겨보다가 유니카와 신 셴롱의 자산 조회 흔적을 발견한 순간 목소리를 낮춥니다.\n\n“둘 다 내 옛 부대 기록을 뒤지고 있네. 큰 편대를 바로 부르면 네 메크링크부터 버티지 못해. 내가 먼저 내려가서 현지 부대를 만들자.”</MaidnoidAdventures_ChapterOne_ContactIntro>
   <MaidnoidAdventures_ChapterOne_ContactChoice1>“네 기록부터 돌려주려고 연락했어.”</MaidnoidAdventures_ChapterOne_ContactChoice1>
-  <MaidnoidAdventures_ChapterOne_ContactChoice2>“비비안에게 진 내기 얘기도 들어 있었어.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
-  <MaidnoidAdventures_ChapterOne_ContactChoice3>“그럼 현지 지휘부터 맡아 줘.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
+  <MaidnoidAdventures_ChapterOne_ContactChoice2>“그럼 현지 지휘부터 맡아 줘.”</MaidnoidAdventures_ChapterOne_ContactChoice2>
+  <MaidnoidAdventures_ChapterOne_ContactChoice3>“비비안에게 진 내기 얘기도 들어 있었어.”</MaidnoidAdventures_ChapterOne_ContactChoice3>
   <MaidnoidAdventures_ChapterOne_ContactReply1>영상 차단이 풀리자 솔티가 환하게 웃습니다.\n\n“착하기도 해라. 이걸 찾아다니느라 얼마나 애먹었는데!”\n\n솔티는 기록 장치를 소중히 끌어안는 시늉을 하더니 곧 자세를 바로잡습니다.\n\n“그럼 보답해야지. 내가 먼저 내려가서 네 메크링크가 감당할 수 있는 편제부터 다시 짤게. 비싼 애들보다 값싸고 오래 굴릴 수 있는 애들이 먼저야.”</MaidnoidAdventures_ChapterOne_ContactReply1>
-  <MaidnoidAdventures_ChapterOne_ContactReply2>“자, 잠깐! 그 페이지는 작전 기록이 아니잖아? 비비안도 참, 그런 걸 왜 같이 넣어 둔 거야!”\n\n황급히 화면 밖으로 기록을 치운 솔티는 헛기침을 한 번 합니다.\n\n“깡통 얘기는 나중에 하자. 대신 그때 팔아 버린 서브코어가 어디로 흘러갔는지는 같이 찾아 줘. 우선 내가 내려가서 현지 생산선을 열게.”</MaidnoidAdventures_ChapterOne_ContactReply2>
-  <MaidnoidAdventures_ChapterOne_ContactReply3>“응, 좋아. 판단 빠르네.”\n\n방금 전까지의 덜렁대던 표정이 사라지고, 솔티의 목소리가 짧고 또렷해집니다.\n\n“현지 지휘망부터 확인하고, 소형 배양기에 맞는 편제를 짠다. 부대가 서면 그때 적의 정찰선과 보급선을 역으로 추적하자. 순서대로 가면 돼.”</MaidnoidAdventures_ChapterOne_ContactReply3>
+  <MaidnoidAdventures_ChapterOne_ContactReply2>“응, 좋아. 판단 빠르네.”\n\n방금 전까지의 덜렁대던 표정이 사라지고, 솔티의 목소리가 짧고 또렷해집니다.\n\n“현지 지휘망부터 확인하고, 소형 배양기에 맞는 편제를 짠다. 부대가 서면 그때 적의 정찰선과 보급선을 역으로 추적하자. 순서대로 가면 돼.”</MaidnoidAdventures_ChapterOne_ContactReply2>
+  <MaidnoidAdventures_ChapterOne_ContactReply3>“자, 잠깐! 그 페이지는 작전 기록이 아니잖아? 비비안도 참, 그런 걸 왜 같이 넣어 둔 거야!”\n\n황급히 화면 밖으로 기록을 치운 솔티는 헛기침을 한 번 합니다.\n\n“깡통 얘기는 나중에 하자. 대신 그때 팔아 버린 서브코어가 어디로 흘러갔는지는 같이 찾아 줘. 우선 내가 내려가서 현지 생산선을 열게.”</MaidnoidAdventures_ChapterOne_ContactReply3>
   <MaidnoidAdventures_ChapterOne_ContactContinue>솔티라이언의 현지 합류를 승인한다</MaidnoidAdventures_ChapterOne_ContactContinue>
   <MaidnoidAdventures_ChapterOne_ContactAccepted>솔티라이언이 현지 지휘를 위해 강하했습니다.</MaidnoidAdventures_ChapterOne_ContactAccepted>
   <MaidnoidAdventures_ChapterOne_JoinRetry>솔티라이언의 강하 지점을 확보하지 못했습니다. 교신을 다시 연결합니다.</MaidnoidAdventures_ChapterOne_JoinRetry>

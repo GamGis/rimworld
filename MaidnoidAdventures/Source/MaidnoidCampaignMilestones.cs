@@ -62,7 +62,7 @@ namespace MaidnoidAdventures
         AzurChapterTwoCompleted = 437,
         AzurShurikeProductionUnlocked = 438,
 
-        // 2장 마그나 포트리스 본선. 기존 아주르 값은 저장 호환을 위해
+        // 3장 마그나 포트리스 본선. 기존 아주르 값은 저장 호환을 위해
         // 그대로 두고 새 값만 뒤에 추가한다.
         MagnaSignalDetected = 439,
         MagnaContactEstablished = 440,
@@ -73,7 +73,7 @@ namespace MaidnoidAdventures
 
         // 4장 전선 임무의 명시적 보상. 아주르 병참 단계와 분리한다.
         SortieShieldSquadUnlocked = 510,
-        // 2장 4편에서 원본 마그나 자동 합류와 모르건 회선을 허용한다.
+        // 3장 4편에서 원본 마그나 자동 합류와 모르건 회선을 허용한다.
         MagnaArrivalUnlocked = 511,
         // 4장 부관급 편제가 끝나기 전에는 5장 핵심 정보 거점이 열리지 않는다.
         LieutenantChapterCompleted = 512,

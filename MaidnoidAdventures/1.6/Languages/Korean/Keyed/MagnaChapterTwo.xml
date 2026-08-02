@@ -3,7 +3,7 @@
   <MaidnoidAdventures_MagnaContact_Awaiting>PA-00 스틸모르건의 비인가 회선에 응답해야 합니다.</MaidnoidAdventures_MagnaContact_Awaiting>
   <MaidnoidAdventures_MagnaContact_Complete>스틸모르건과 첫 교신을 마쳤습니다.</MaidnoidAdventures_MagnaContact_Complete>
   <MaidnoidAdventures_MagnaContact_Title>PA-00 스틸모르건으로부터의 교신</MaidnoidAdventures_MagnaContact_Title>
-  <MaidnoidAdventures_MagnaContact_Intro>비행 편대의 신호가 끊긴 자리에 낯선 창 하나가 멋대로 열립니다. 영상 차단 뒤의 긴 머리 윤곽은 인사보다 장부를 먼저 펼쳐 보입니다.\n\n“메크링크 방화벽은 꽤 귀엽게 만들어 놨네요. 열어 보는 데 시간이 조금 걸렸어요.”\n\n발신자는 자신을 PA-00 스틸모르건이라고 소개합니다.\n\n“당신이 그동안 쓰러트린 메카노이드 전과도 빠짐없이 적어 뒀어요. 현재 장부에는 {0} 스코어. 내가 늦게 연락했다고 이미 벌어 둔 몫까지 사라지는 건 아니잖아요?”\n\n다만 모르건이 내민 것은 함선 좌표가 아니라, 신 셴롱이 가로챈 단방향 표지기의 위치입니다. 그것을 되찾으면 ST-06 마그나 포트리스와 연결된 현지 기체를 깨울 수 있다고 합니다.</MaidnoidAdventures_MagnaContact_Intro>
+  <MaidnoidAdventures_MagnaContact_Intro>아주르트레일이 개척 항로의 변두리에서 분리한 PA-00 도약 서명에 응답하자, 낯선 창 하나가 기다렸다는 듯 멋대로 열립니다. 영상 차단 뒤의 긴 머리 윤곽은 인사보다 장부를 먼저 펼쳐 보입니다.\n\n“메크링크 방화벽은 꽤 귀엽게 만들어 놨네요. 열어 보는 데 시간이 조금 걸렸어요.”\n\n발신자는 자신을 PA-00 스틸모르건이라고 소개합니다.\n\n“당신이 그동안 쓰러트린 메카노이드 전과도 빠짐없이 적어 뒀어요. 현재 장부에는 {0} 스코어. 내가 늦게 연락했다고 이미 벌어 둔 몫까지 사라지는 건 아니잖아요?”\n\n다만 모르건이 내민 것은 함선 좌표가 아니라, 신 셴롱이 가로챈 단방향 표지기의 위치입니다. 그것을 되찾으면 ST-06 마그나 포트리스와 연결된 현지 기체를 깨울 수 있다고 합니다.</MaidnoidAdventures_MagnaContact_Intro>
   <MaidnoidAdventures_MagnaContact_Choice1>“내 지휘망에 어떻게 들어왔지?”</MaidnoidAdventures_MagnaContact_Choice1>
   <MaidnoidAdventures_MagnaContact_Choice2>“지난 전과까지 기록해 둔 건 고맙네.”</MaidnoidAdventures_MagnaContact_Choice2>
   <MaidnoidAdventures_MagnaContact_Choice3>“점수 장부부터 보여 주는 영업은 처음인데.”</MaidnoidAdventures_MagnaContact_Choice3>
@@ -34,6 +34,6 @@
   <MaidnoidAdventures_MagnaFieldTest_BriefingLabel>신 셴롱 표지기 회수대</MaidnoidAdventures_MagnaFieldTest_BriefingLabel>
   <MaidnoidAdventures_MagnaFieldTest_BriefingText>노획한 표지기를 잃은 신 셴롱 상회가 지상 타격대를 보냈습니다. 그들은 정착지의 통신 설비와 마그나의 현지 기체를 함께 회수하려 합니다.\n\n“첫 출근부터 원래 직장 놈들이냐. 아주 환영식 한번 거창하네.”\n\n마그나는 투덜거리면서도 정착지의 사선을 살피고 있습니다. 타격대는 하루 안에 도착합니다.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
 
-  <MaidnoidAdventures_MagnaDebug_Issued>마그나 2장 임무 발행을 요청했습니다.</MaidnoidAdventures_MagnaDebug_Issued>
-  <MaidnoidAdventures_MagnaDebug_Failed>현재 조건에서는 마그나 2장 임무를 발행할 수 없습니다.</MaidnoidAdventures_MagnaDebug_Failed>
+  <MaidnoidAdventures_MagnaDebug_Issued>마그나 3장 임무 발행을 요청했습니다.</MaidnoidAdventures_MagnaDebug_Issued>
+  <MaidnoidAdventures_MagnaDebug_Failed>현재 조건에서는 마그나 3장 임무를 발행할 수 없습니다.</MaidnoidAdventures_MagnaDebug_Failed>
 </LanguageData>

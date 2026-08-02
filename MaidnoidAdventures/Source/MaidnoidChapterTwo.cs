@@ -247,7 +247,7 @@ namespace MaidnoidAdventures
             }
 
             MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
-                MaidnoidMilestone.MagnaSignalDetected);
+                MaidnoidMilestone.AzurContactUnlocked);
             stage = MaidnoidChapterTwoStage.Completed;
             Complete();
         }

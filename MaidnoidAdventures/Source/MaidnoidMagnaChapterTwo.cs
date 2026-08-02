@@ -679,7 +679,7 @@ namespace MaidnoidAdventures
     {
         [DebugAction(
             "Maidnoid Adventures",
-            "2장 1편: PA-00의 호출 임무 발행",
+            "3장 1편: PA-00의 호출 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueContact()
         {
@@ -690,7 +690,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "2장 4편: 작은 몸의 거함 임무 발행",
+            "3장 4편: 작은 몸의 거함 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueArrival()
         {
@@ -701,7 +701,7 @@ namespace MaidnoidAdventures
 
         [DebugAction(
             "Maidnoid Adventures",
-            "2장 5편: 첫 포격선 임무 발행",
+            "3장 5편: 첫 포격선 임무 발행",
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void IssueFieldTest()
         {

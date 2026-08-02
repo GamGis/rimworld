@@ -852,7 +852,7 @@ namespace MaidnoidAdventures
         }
 
         // 원본 모드는 메크링크를 찾는 즉시 마그나를 지급한다. 일반 모드에서는
-        // 그대로 통과시키고, 시나리오에서는 2장 4편의 합류 승인까지 보류한다.
+        // 그대로 통과시키고, 시나리오에서는 3장 4편의 합류 승인까지 보류한다.
         public static bool GrantPrefix(
             object __instance,
             out bool __state)
