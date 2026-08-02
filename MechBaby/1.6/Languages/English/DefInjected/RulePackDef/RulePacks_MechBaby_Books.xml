@@ -15,28 +15,44 @@
     <li>facility->Frontier Medical Wing</li>
     <li>facility->A Clinic With Its Name Erased</li>
     <li>facility->Field Surgeon Detachment</li>
+    <li>facility->Seventh Circuit Clinic</li>
+    <li>facility->Shuttered Maternity Wing</li>
+    <li>facility->Private Installation Practice</li>
 
     <li>subject->Mechanoid Womb Installation</li>
     <li>subject->Artificial Womb Extraction</li>
     <li>subject->Embryo Transfer Procedure</li>
     <li>subject->Mechanite-Enhanced Newborns</li>
     <li>subject->Post-Installation Ovulation Cycles</li>
+    <li>subject->Outcomes by Womb Tier</li>
+    <li>subject->Servicing a Unit After Birth</li>
+    <li>subject->Rejection Cases</li>
+    <li>subject->Long-Term Follow-Up</li>
 
     <li>docType->Surgical Diagrams</li>
     <li>docType->Observation Notes</li>
     <li>docType->Clinical Guidance</li>
     <li>docType->Draft Report</li>
+    <li>docType->Collected Cases</li>
+    <li>docType->Review Notes</li>
+    <li>docType->Handover Document</li>
 
     <li>caseTitle->The Unit That Ran Past Term</li>
     <li>caseTitle->They Chose the Name First</li>
     <li>caseTitle->The Third Installation</li>
     <li>caseTitle->The Case the Recorder Resigned Over</li>
+    <li>caseTitle->Same Unit, Second Time</li>
+    <li>caseTitle->When There Were Two Guardians</li>
+    <li>caseTitle->The Womb That Was Never Moved</li>
 
     <li>volume->1</li>
     <li>volume->2</li>
     <li>volume->4</li>
     <li>volume->7</li>
     <li>volume->12</li>
+    <li>volume->3</li>
+    <li>volume->6</li>
+    <li>volume->9</li>
   </MechBaby_Namer_ClinicalRecord.rulePack.rulesStrings>
 
   <MechBaby_Description_ClinicalRecord.rulePack.rulesStrings>
@@ -48,6 +64,9 @@
     <li>procedure->womb extraction and reinstallation</li>
     <li>procedure->embryo transfer and implantation checks</li>
     <li>procedure->servicing a unit straight after birth</li>
+    <li>procedure->upgrading to a higher womb tier</li>
+    <li>procedure->handling rejection</li>
+    <li>procedure->pre-installation unit screening</li>
 
     <li>facility->Third Obstetric Institute</li>
     <li>facility->Frontier Medical Wing</li>
@@ -57,20 +76,32 @@
     <li>clinicalNote->Failed cases are given the same weight as the rest, not hidden.</li>
     <li>clinicalNote->Equipment lists and timings are tabulated throughout.</li>
     <li>clinicalNote->Some entries have been blacked out.</li>
+    <li>clinicalNote->The illustrations are hand-drawn and out of scale.</li>
+    <li>clinicalNote->Each entry carries a different recorder's signature.</li>
+    <li>clinicalNote->The figures are exact and the commentary almost absent.</li>
 
     <li>aside->On the last page the recorder has written down the child's name.</li>
     <li>aside->A margin note reads "this is not maintenance".</li>
     <li>aside->Partway through, the unit stops being a number and becomes a name.</li>
     <li>aside->There are no asides, and the sentences are unusually short.</li>
+    <li>aside->One table cell reads only "reported to be doing well".</li>
+    <li>aside->A photograph of the same unit is tucked into every chapter.</li>
+    <li>aside->Only the final entry is written in a shaky hand.</li>
 
     <li>count->two</li>
+    <li>count->three</li>
     <li>count->four</li>
+    <li>count->six</li>
     <li>count->nine</li>
     <li>count->twelve</li>
+    <li>count->seventeen</li>
 
     <li>span->a year</li>
     <li>span->two years</li>
     <li>span->six months</li>
+    <li>span->three years</li>
+    <li>span->five years</li>
+    <li>span->a season</li>
   </MechBaby_Description_ClinicalRecord.rulePack.rulesStrings>
 
 </LanguageData>

@@ -16,23 +16,38 @@
     <li>series->Lionheart Corps</li>
     <li>series->Field Deployment</li>
     <li>series->Legacy Units</li>
+    <li>series->Vivian Division</li>
+    <li>series->Stormmarine Fleet</li>
+    <li>series->Azur Logistics</li>
+    <li>series->Prototype Units</li>
 
     <li>docType->Handling Instructions</li>
     <li>docType->Inspection Procedures</li>
     <li>docType->Parts Specifications</li>
     <li>docType->Operating Guidance</li>
     <li>docType->Fault Diagnosis Tables</li>
+    <li>docType->Acceptance Inspection Forms</li>
+    <li>docType->Decommissioning Procedures</li>
+    <li>docType->Training Material</li>
+    <li>docType->Safety Rules</li>
 
     <li>topic->Subcore Handling</li>
     <li>topic->Joint Actuator Service</li>
     <li>topic->Bandwidth Allocation</li>
     <li>topic->Long-Term Storage</li>
     <li>topic->Field Emergency Repair</li>
+    <li>topic->Shell Replacement</li>
+    <li>topic->Personality Module Handling</li>
+    <li>topic->Powerplant Inspection</li>
+    <li>topic->Transport and Loading</li>
 
     <li>edition->2</li>
     <li>edition->3</li>
     <li>edition->5</li>
     <li>edition->11</li>
+    <li>edition->4</li>
+    <li>edition->7</li>
+    <li>edition->9</li>
   </MaidnoidAdventures_Namer_ServiceManual.rulePack.rulesStrings>
 
   <MaidnoidAdventures_Description_ServiceManual.rulePack.rulesStrings>
@@ -48,16 +63,24 @@
     <li>series->ST series</li>
     <li>series->Lionheart corps</li>
     <li>series->older mass-produced</li>
+    <li>series->Vivian division</li>
+    <li>series->prototype</li>
 
     <li>manualNote->Every drawing and tolerance is included.</li>
     <li>manualNote->Each step lists its duration and how many hands it needs.</li>
     <li>manualNote->The parts that matter most just say to ask your commanding officer.</li>
     <li>manualNote->The revision history runs longer than the text.</li>
+    <li>manualNote->The illustrations are crisp and every part is numbered.</li>
+    <li>manualNote->Warning notices are repeated well past the point of use.</li>
+    <li>manualNote->Discontinued parts are still listed as standard.</li>
 
     <li>margin->The margins are dense with a predecessor's handwriting.</li>
     <li>margin->One entry has "do it this way and it snaps" written beside it.</li>
     <li>margin->The last page carries a long list of unit names.</li>
     <li>margin->It is barely used; only the cover is worn.</li>
+    <li>margin->Several pages have been torn clean out.</li>
+    <li>margin->"IGNORE HEAD OFFICE" is written across one page.</li>
+    <li>margin->A duty roster is taped inside the cover.</li>
   </MaidnoidAdventures_Description_ServiceManual.rulePack.rulesStrings>
 
 </LanguageData>

@@ -22,6 +22,9 @@
         <li>modifier->사소한</li>
         <li>modifier->끝나지 않은</li>
         <li>modifier->돌아오지 않는</li>
+        <li>modifier->한쪽만의</li>
+        <li>modifier->말하지 않은</li>
+        <li>modifier->세 번째</li>
 
         <li>subject->동거</li>
         <li>subject->정비 일지</li>
@@ -31,16 +34,27 @@
         <li>subject->첫 충전</li>
         <li>subject->두 사람과 한 대</li>
         <li>subject->고철이 된 이름</li>
+        <li>subject->정비대 뒷이야기</li>
+        <li>subject->충전기 앞에서</li>
+        <li>subject->같은 자리, 다른 기체</li>
+        <li>subject->대답 없는 대화</li>
+        <li>subject->보증 기간이 끝난 뒤</li>
 
         <li>subtitle->사랑인가 고장인가</li>
         <li>subtitle->스물세 번의 재부팅</li>
         <li>subtitle->정비 기록으로 읽는 마음</li>
         <li>subtitle->아무도 묻지 않은 질문</li>
+        <li>subtitle->정비공의 변명</li>
+        <li>subtitle->고장 목록과 편지</li>
+        <li>subtitle->끝내 부치지 못한</li>
 
         <li>person->정비공</li>
         <li>person->통제관</li>
         <li>person->퇴역 기술자</li>
         <li>person->떠돌이 상인</li>
+        <li>person->화물선 승무원</li>
+        <li>person->전직 군의관</li>
+        <li>person->부품 수집가</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -65,11 +79,17 @@
         <li>span->한 해</li>
         <li>span->일곱 달</li>
         <li>span->긴 겨울</li>
+        <li>span->다섯 해</li>
+        <li>span->두 계절</li>
+        <li>span->짧은 파견 기간</li>
 
         <li>machine->청소 기계</li>
         <li>machine->낡은 운반 기체</li>
         <li>machine->호위 기체</li>
         <li>machine->이름 없는 메카노이드</li>
+        <li>machine->구형 농경 기체</li>
+        <li>machine->반쯤 분해된 기체</li>
+        <li>machine->남이 쓰던 기체</li>
 
         <li>person->정비공</li>
         <li>person->통제관</li>
@@ -79,14 +99,20 @@
         <li>plainNote->고장과 수리, 충전과 대기 시간이 날짜별로 이어집니다.</li>
         <li>plainNote->특별한 사건은 거의 없고 대부분 정비와 기다림입니다.</li>
         <li>plainNote->같은 문장이 몇 번이나 반복되는 대목이 있습니다.</li>
+        <li>plainNote->날짜가 비는 구간이 길게 이어집니다.</li>
+        <li>plainNote->마지막 몇 장은 다른 사람의 필체입니다.</li>
 
         <li>funnyNote->증거로 제시된 것은 대부분 청소 경로의 미묘한 변화입니다.</li>
         <li>funnyNote->중반부터 저자의 문장이 눈에 띄게 흔들립니다.</li>
         <li>funnyNote->주변 사람들의 만류가 각주로 잔뜩 달려 있습니다.</li>
+        <li>funnyNote->반박을 위한 도표가 열두 장이나 실려 있습니다.</li>
+        <li>funnyNote->저자는 끝까지 자신이 정상이라고 주장합니다.</li>
 
         <li>seriousNote->답을 내놓지는 않지만 질문이 오래 남습니다.</li>
         <li>seriousNote->문장이 건조하고 인용이 지나치게 많습니다.</li>
         <li>seriousNote->읽고 나면 자기 기체를 한 번 더 보게 됩니다.</li>
+        <li>seriousNote->결론 대신 남의 기록을 길게 옮겨 놓았습니다.</li>
+        <li>seriousNote->반대 의견을 같은 분량으로 실어 두었습니다.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

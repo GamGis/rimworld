@@ -18,6 +18,9 @@
     <li>modifier->Small</li>
     <li>modifier->Unfinished</li>
     <li>modifier->Unanswered</li>
+    <li>modifier->One-Sided</li>
+    <li>modifier->Unspoken</li>
+    <li>modifier->Third</li>
 
     <li>subject->Living Together</li>
     <li>subject->Maintenance Log</li>
@@ -27,16 +30,27 @@
     <li>subject->The First Charge</li>
     <li>subject->Two People and One Unit</li>
     <li>subject->A Name Turned to Scrap</li>
+    <li>subject->Back of the Service Bay</li>
+    <li>subject->In Front of the Charger</li>
+    <li>subject->Same Spot, Different Unit</li>
+    <li>subject->Conversations Without Replies</li>
+    <li>subject->After the Warranty Ran Out</li>
 
     <li>subtitle->Love or Malfunction</li>
     <li>subtitle->Twenty-Three Reboots</li>
     <li>subtitle->Reading a Heart in Service Records</li>
     <li>subtitle->The Question Nobody Asked</li>
+    <li>subtitle->A Mechanic's Excuses</li>
+    <li>subtitle->Fault Lists and Letters</li>
+    <li>subtitle->Never Sent</li>
 
     <li>person->mechanic</li>
     <li>person->mechanitor</li>
     <li>person->retired engineer</li>
     <li>person->wandering trader</li>
+    <li>person->freighter crewman</li>
+    <li>person->former field surgeon</li>
+    <li>person->parts collector</li>
   </MechLovers_Namer_Memoir.rulePack.rulesStrings>
 
   <MechLovers_Description_Memoir.rulePack.rulesStrings>
@@ -53,11 +67,17 @@
     <li>span->a year</li>
     <li>span->seven months</li>
     <li>span->one long winter</li>
+    <li>span->five years</li>
+    <li>span->two seasons</li>
+    <li>span->a short posting</li>
 
     <li>machine->cleaning unit</li>
     <li>machine->worn hauler</li>
     <li>machine->escort unit</li>
     <li>machine->unnamed mechanoid</li>
+    <li>machine->old agrihand</li>
+    <li>machine->half-stripped unit</li>
+    <li>machine->second-hand unit</li>
 
     <li>person->mechanic</li>
     <li>person->mechanitor</li>
@@ -67,14 +87,20 @@
     <li>plainNote->Breakdowns and repairs, charges and idle hours, entered day by day.</li>
     <li>plainNote->Little happens; most of it is maintenance and waiting.</li>
     <li>plainNote->In places the same sentence is written out several times over.</li>
+    <li>plainNote->Long stretches of dates are simply missing.</li>
+    <li>plainNote->The final pages are in someone else's hand.</li>
 
     <li>funnyNote->The evidence offered is mostly subtle changes in a cleaning route.</li>
     <li>funnyNote->From the middle onward the prose visibly wobbles.</li>
     <li>funnyNote->Friends' attempts to talk the author down fill the footnotes.</li>
+    <li>funnyNote->Twelve charts are included purely to rebut the doubters.</li>
+    <li>funnyNote->The author maintains to the last that they are perfectly normal.</li>
 
     <li>seriousNote->It offers no answer, but the question stays with you.</li>
     <li>seriousNote->The prose is dry and the citations are excessive.</li>
     <li>seriousNote->You find yourself looking at your own units afterwards.</li>
+    <li>seriousNote->In place of a conclusion it transcribes other people's records at length.</li>
+    <li>seriousNote->Opposing views are given equal space.</li>
   </MechLovers_Description_Memoir.rulePack.rulesStrings>
 
 </LanguageData>

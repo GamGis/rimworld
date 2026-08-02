@@ -19,28 +19,44 @@
         <li>facility->변경 의료동</li>
         <li>facility->이름이 지워진 진료소</li>
         <li>facility->군의관 파견대</li>
+        <li>facility->제7 순회 진료대</li>
+        <li>facility->폐쇄된 산부인과동</li>
+        <li>facility->사설 이식 시술소</li>
 
         <li>subject->메카노이드 자궁 이식</li>
         <li>subject->인공 자궁 적출</li>
         <li>subject->배아 이식 절차</li>
         <li>subject->메카나이트 강화 신생아</li>
         <li>subject->이식 후 배란 주기</li>
+        <li>subject->자궁 등급별 예후 비교</li>
+        <li>subject->출산 직후 기체 정비</li>
+        <li>subject->거부 반응 사례</li>
+        <li>subject->장기 이식 기체 추적</li>
 
         <li>docType->수술 도해</li>
         <li>docType->관찰 기록</li>
         <li>docType->임상 지침</li>
         <li>docType->보고 초안</li>
+        <li>docType->증례 모음</li>
+        <li>docType->검토 의견서</li>
+        <li>docType->인수인계 문서</li>
 
         <li>caseTitle->예정일을 넘긴 기체</li>
         <li>caseTitle->이름을 먼저 정한 사람들</li>
         <li>caseTitle->세 번째 이식</li>
         <li>caseTitle->기록자가 사임한 건</li>
+        <li>caseTitle->같은 기체, 두 번째</li>
+        <li>caseTitle->보호자가 둘인 경우</li>
+        <li>caseTitle->끝내 옮기지 못한 자궁</li>
 
         <li>volume->1</li>
         <li>volume->2</li>
         <li>volume->4</li>
         <li>volume->7</li>
         <li>volume->12</li>
+        <li>volume->3</li>
+        <li>volume->6</li>
+        <li>volume->9</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -57,6 +73,9 @@
         <li>procedure->인공 자궁 적출과 재이식</li>
         <li>procedure->배아 이식과 착상 확인</li>
         <li>procedure->출산 직후 기체 정비</li>
+        <li>procedure->자궁 등급 상향 교체</li>
+        <li>procedure->거부 반응 대처</li>
+        <li>procedure->이식 전 기체 검사</li>
 
         <li>facility->제3 산과 연구소</li>
         <li>facility->변경 의료동</li>
@@ -66,20 +85,33 @@
         <li>clinicalNote->실패 사례를 숨기지 않고 같은 비중으로 다룹니다.</li>
         <li>clinicalNote->장비 목록과 소요 시간이 표로 정리돼 있습니다.</li>
         <li>clinicalNote->일부 항목은 검게 지워져 있습니다.</li>
+        <li>clinicalNote->삽화가 손으로 그려져 있고 축척이 맞지 않습니다.</li>
+        <li>clinicalNote->각 항목 끝에 다른 기록자의 서명이 붙어 있습니다.</li>
+        <li>clinicalNote->수치는 정확하지만 설명이 거의 없습니다.</li>
 
         <li>aside->마지막 장에는 기록자가 아이의 이름을 적어 두었습니다.</li>
         <li>aside->여백에 "이건 정비가 아니다"라고 적힌 메모가 남아 있습니다.</li>
         <li>aside->중간부터 기체를 지칭하는 말이 번호에서 이름으로 바뀝니다.</li>
         <li>aside->사족이 없는 대신 문장이 유난히 짧습니다.</li>
+        <li>aside->표 한 칸에 "잘 지낸다고 함"이라고만 적혀 있습니다.</li>
+        <li>aside->같은 기체의 사진이 장마다 한 장씩 끼워져 있습니다.</li>
+        <li>aside->마지막 항목만 필체가 흐트러져 있습니다.</li>
 
-        <li>count->둘</li>
-        <li>count->넷</li>
-        <li>count->아홉</li>
-        <li>count->열둘</li>
+        <!-- 뒤에 "기"가 붙으므로 한글 수사가 아니라 숫자로 둔다. "둘 기"가 아니라 "2기". -->
+        <li>count->2</li>
+        <li>count->3</li>
+        <li>count->4</li>
+        <li>count->6</li>
+        <li>count->9</li>
+        <li>count->12</li>
+        <li>count->17</li>
 
         <li>span->한 해</li>
         <li>span->두 해</li>
         <li>span->여섯 달</li>
+        <li>span->세 해</li>
+        <li>span->다섯 해</li>
+        <li>span->한 계절</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

@@ -8,4 +8,6 @@
   <HaremBed_SettingsCategory>Harem Bed</HaremBed_SettingsCategory>
   <HaremBed_CapacityLabel>Occupants per bed: {0}</HaremBed_CapacityLabel>
   <HaremBed_CapacityDesc>The maximum number of pawns that can be assigned to and sleep in one harem bed. To avoid reservation conflicts, a bed already in use fully adopts a changed value after its current sleepers get up.</HaremBed_CapacityDesc>
+  <HaremBed_HideOccupantLabelsLabel>Hide map labels for sleeping occupants</HaremBed_HideOccupantLabelsLabel>
+  <HaremBed_HideOccupantLabelsDesc>Hides overlapping map labels for pawns sleeping in a harem bed. Names in other beds and information windows are unaffected.</HaremBed_HideOccupantLabelsDesc>
 </LanguageData>

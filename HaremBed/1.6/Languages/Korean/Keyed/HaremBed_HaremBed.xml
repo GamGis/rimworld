@@ -8,4 +8,6 @@
   <HaremBed_SettingsCategory>하렘 침대</HaremBed_SettingsCategory>
   <HaremBed_CapacityLabel>침대당 점유 인원: {0}명</HaremBed_CapacityLabel>
   <HaremBed_CapacityDesc>하렘침대 하나에 배정하고 동시에 눕힐 수 있는 최대 인원입니다. 이미 사용 중인 침대는 예약 충돌을 막기 위해 모두 일어난 뒤 새 값이 완전히 적용됩니다.</HaremBed_CapacityDesc>
+  <HaremBed_HideOccupantLabelsLabel>잠든 점유자의 지도 이름표 숨기기</HaremBed_HideOccupantLabelsLabel>
+  <HaremBed_HideOccupantLabelsDesc>하렘침대에서 자는 폰들의 겹쳐진 이름표를 숨깁니다. 다른 침대와 정보창의 이름에는 영향을 주지 않습니다.</HaremBed_HideOccupantLabelsDesc>
 </LanguageData>
