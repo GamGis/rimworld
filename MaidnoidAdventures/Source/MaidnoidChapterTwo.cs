@@ -122,7 +122,7 @@ namespace MaidnoidAdventures
         private void PrepareAndStartRaid()
         {
             int now = Find.TickManager.TicksGame;
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = Find.AnyPlayerHomeMap;
             }

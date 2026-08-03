@@ -758,7 +758,7 @@ namespace MaidnoidAdventures
         private void PrepareRaid()
         {
             int now = Find.TickManager.TicksGame;
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap =
                     MaidnoidAzurChapterTwoUtility.FindSurfaceHomeMap();

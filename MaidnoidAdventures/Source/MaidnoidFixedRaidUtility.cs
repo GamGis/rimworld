@@ -95,7 +95,12 @@ namespace MaidnoidAdventures
         {
             spawnedPawns = new List<Pawn>();
             requiredPawn = null;
-            if (map == null || faction == null || totalPoints <= 0f)
+
+            // 제거된 맵이 넘어오면 진입 칸을 찾는 단계에서 pathGrid 가 null 이라 NullReferenceException 이 난다.
+            // 호출부가 캐시한 맵을 넘기므로 여기서도 한 번 더 막는다.
+            if (!MaidnoidMapValidity.Exists(map)
+                || faction == null
+                || totalPoints <= 0f)
             {
                 return false;
             }

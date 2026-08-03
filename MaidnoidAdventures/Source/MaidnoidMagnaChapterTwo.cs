@@ -479,7 +479,7 @@ namespace MaidnoidAdventures
         private void PrepareRaid()
         {
             int now = Find.TickManager.TicksGame;
-            if (targetMap?.IsPlayerHome != true)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = Find.AnyPlayerHomeMap;
             }

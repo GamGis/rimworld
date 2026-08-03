@@ -622,7 +622,7 @@ namespace MaidnoidAdventures
             }
 
             int now = Find.TickManager.TicksGame;
-            if (targetMap?.IsPlayerHome != true)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = MaidnoidAzurChapterTwoUtility
                     .FindSurfaceHomeMap();

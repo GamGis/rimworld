@@ -304,7 +304,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = Find.AnyPlayerHomeMap;
             }
@@ -452,7 +452,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = Find.AnyPlayerHomeMap;
             }

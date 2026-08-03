@@ -182,7 +182,7 @@ namespace MaidnoidAdventures
         private void PrepareAndStartRaid()
         {
             int now = Find.TickManager.TicksGame;
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 targetMap = Find.AnyPlayerHomeMap;
             }
@@ -226,7 +226,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (targetMap == null || !targetMap.IsPlayerHome)
+            if (!MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 MaidnoidCampaignThreatUtility.Release(
                     targetMap,
@@ -440,8 +440,7 @@ namespace MaidnoidAdventures
                 DefDatabase<ThingDef>.GetNamedSilentFail(
                     LionheartCoreDefName);
             if (coreDef == null
-                || targetMap == null
-                || !targetMap.IsPlayerHome)
+                || !MaidnoidMapValidity.IsUsableHome(targetMap))
             {
                 Log.Warning(
                     "[MaidnoidAdventures] The recovered Lionheart "
