@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 적대 세력 전용 지휘 키. 메크링크처럼 보이는 지휘 장치지만
+       해당 세력의 생체 서명과 장비 인증에 묶여 있어 추출·재사용할 수 없다. -->
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>MaidnoidAdventures_BioAuthCommandImplant</defName>
+    <label>생체인증 지휘 임플란트</label>
+    <description>유니카 재건 선단과 신 셴롱 상회가 노획 기체를 통제하기 위해 사용하는 폐쇄형 지휘 장치입니다. 사용자의 생체 서명, 세력 장비의 암호키, 배정된 기체의 지휘 대역이 하나로 묶여 있습니다.
+
+지휘자가 무력화되면 연결된 메이드노이드들은 잠시 통제 신호를 잃은 뒤 전장에서 철수합니다. 인증값은 사망과 동시에 소거되므로 장치를 추출하거나 다른 사람이 재사용할 수 없습니다.</description>
+    <descriptionShort>세력 생체 서명에 고정된 회수 불가능한 메이드노이드 지휘 장치입니다.</descriptionShort>
+    <isBad>false</isBad>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+</Defs>

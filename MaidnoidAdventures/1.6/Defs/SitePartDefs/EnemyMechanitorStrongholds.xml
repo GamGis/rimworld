@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 아주르 2장 완료 뒤 드물게 나타나는 실제 메카나이터 거점.
+       일반 간부와 달리 여기의 책임자는 진짜 메크링크를 지니며,
+       사망 뒤 바닐라의 시체 우클릭 명령으로 추출할 수 있다. -->
+
+  <SitePartDef>
+    <defName>MaidnoidAdventures_UnicaMechanitorStronghold</defName>
+    <label>유니카 메카나이터 인가소</label>
+    <description>유니카 재건 선단이 회수한 메카노이드를 재등록하고 현장 지휘권을 발급하는 비밀 인가소입니다. 책임자는 실제 메크링크와 생체인증 지휘 임플란트를 함께 지니고 있습니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>유니카 재건 선단의 메카나이터 인가소에 도착했습니다. 인가 책임자와 연결된 메카노이드들이 시설을 지키고 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_UnicaMechanitorStronghold</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaMechanitorStronghold</linkWithSite>
+    <order>400</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_UnicaLicensedMechanitor</requiredKind>
+      <minRetinuePoints>160</minRetinuePoints>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_UnicaMechanitorStrongholdPower</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaMechanitorStronghold</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+
+  <SitePartDef>
+    <defName>MaidnoidAdventures_ShenlongMechanitorStronghold</defName>
+    <label>셴롱 기계함대 관제소</label>
+    <description>신 셴롱 상회가 무장 메카노이드와 전용 항로를 통제하는 관제 거점입니다. 상회가 정식으로 인가한 메카나이터가 실제 메크링크를 통해 현장 기체들을 지휘합니다.</description>
+    <workerClass>SitePartWorker_Outpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>신 셴롱 상회의 기계함대 관제소에 도착했습니다. 인가 메카나이터와 연결된 메카노이드들이 항로 설비를 지키고 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShenlongMechanitorStronghold</defName>
+    <linkWithSite>MaidnoidAdventures_ShenlongMechanitorStronghold</linkWithSite>
+    <order>400</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_ShenlongLicensedMechanitor</requiredKind>
+      <minRetinuePoints>160</minRetinuePoints>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShenlongMechanitorStrongholdPower</defName>
+    <linkWithSite>MaidnoidAdventures_ShenlongMechanitorStronghold</linkWithSite>
+    <order>401</order>
+    <genStep Class="GenStep_Power" />
+  </GenStepDef>
+</Defs>

@@ -86,6 +86,9 @@
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>20~30</initialResistanceRange>
     <maxGenerationAge>55</maxGenerationAge>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- 관리직: 회수물의 가치와 소유권을 판정하는 실무 책임자. 퀘스트 직접 지정 전용. -->
@@ -112,6 +115,9 @@
       <li><skill>Shooting</skill><range>10~17</range></li>
       <li><skill>Social</skill><range>9~16</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- 최상위: 세계의 유니카 세력에 한 명만 존재하는 지도자 종류. 일반 습격에는 넣지 않는다. -->
@@ -138,6 +144,46 @@
       <li><skill>Shooting</skill><range>12~18</range></li>
       <li><skill>Social</skill><range>12~18</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
+  <!-- 희귀 전용 임무의 진짜 메카나이터. 메크링크는 사망 후 바닐라 방식으로 추출할 수 있다. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_UnicaLicensedMechanitor</defName>
+    <label>유니카 인가 메카나이터</label>
+    <labelPlural>유니카 인가 메카나이터들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <combatPower>260</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Excellent</itemQuality>
+    <apparelColor>(0.68, 0.88, 0.84)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>6500~9000</apparelMoney>
+    <weaponMoney>1600~2800</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelRequired>
+      <li>Apparel_AirwireHeadset</li>
+      <li>Apparel_PackBandwidth</li>
+    </apparelRequired>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>1800~3600</techHediffsMoney>
+    <techHediffsRequired><li>Mechlink</li></techHediffsRequired>
+    <biocodeWeaponChance>1</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>40~55</initialResistanceRange>
+    <maxGenerationAge>65</maxGenerationAge>
+    <requiredWorkTags><li>Intellectual</li></requiredWorkTags>
+    <skills>
+      <li><skill>Shooting</skill><range>11~18</range></li>
+      <li><skill>Crafting</skill><range>10~16</range></li>
+      <li><skill>Intellectual</skill><range>10~17</range></li>
+    </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- ==================== 신 셴롱 상회 ====================
@@ -214,6 +260,9 @@
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>20~30</initialResistanceRange>
     <maxGenerationAge>55</maxGenerationAge>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- 관리직: 무장 상선단과 중형 거점 하나를 통째로 지휘하는 상무. 퀘스트 직접 지정 전용. -->
@@ -240,6 +289,9 @@
       <li><skill>Shooting</skill><range>11~18</range></li>
       <li><skill>Social</skill><range>8~15</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- 최상위: 세계의 신 셴롱 세력에 한 명만 존재하는 지도자 종류. 일반 습격에는 넣지 않는다. -->
@@ -266,5 +318,45 @@
       <li><skill>Shooting</skill><range>13~19</range></li>
       <li><skill>Social</skill><range>12~18</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
+  <!-- 신 셴롱 측의 희귀 진짜 메카나이터. 전용 기지 외 일반 습격 로스터에는 넣지 않는다. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_ShenlongLicensedMechanitor</defName>
+    <label>셴롱 인가 메카나이터</label>
+    <labelPlural>셴롱 인가 메카나이터들</labelPlural>
+    <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
+    <combatPower>260</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Excellent</itemQuality>
+    <apparelColor>(0.92, 0.54, 0.26)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>7000~9500</apparelMoney>
+    <weaponMoney>1800~3000</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <apparelRequired>
+      <li>Apparel_AirwireHeadset</li>
+      <li>Apparel_PackBandwidth</li>
+    </apparelRequired>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>1800~3600</techHediffsMoney>
+    <techHediffsRequired><li>Mechlink</li></techHediffsRequired>
+    <biocodeWeaponChance>1</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>40~55</initialResistanceRange>
+    <maxGenerationAge>65</maxGenerationAge>
+    <requiredWorkTags><li>Intellectual</li></requiredWorkTags>
+    <skills>
+      <li><skill>Shooting</skill><range>12~18</range></li>
+      <li><skill>Crafting</skill><range>9~16</range></li>
+      <li><skill>Intellectual</skill><range>10~17</range></li>
+    </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 </Defs>

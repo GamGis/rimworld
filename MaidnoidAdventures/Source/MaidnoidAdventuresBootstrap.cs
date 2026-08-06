@@ -43,6 +43,9 @@ namespace MaidnoidAdventures
                 "enemy hierarchy validation",
                 MaidnoidEnemyHierarchyValidator.Validate);
             TryInstall(
+                "enemy command network",
+                () => MaidnoidEnemyCommandPatches.TryInstall(harmony));
+            TryInstall(
                 "scenario arrival adapters",
                 () => MaidnoidScenarioArrivalAdapters.TryInstall(harmony));
             TryInstall(

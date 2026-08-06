@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 본편 진행을 막지 않는 희귀 외전. 월드 컴포넌트가 아주르 2장 완료 뒤 한 번만 발행한다. -->
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_EnemyMechanitorStronghold</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->적 메카나이터 인가소</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->아주르트레일의 광역 감시망이 적 세력의 정식 메카나이터 인가 신호를 포착했습니다.
+
+[allSitePartsDescriptions].
+
+일반 간부의 생체인증 임플란트와 달리, 이곳의 책임자는 실제 메크링크를 사용합니다. 책임자가 쓰러지면 연결된 적대 메카노이드들은 잠시 통제력을 잃은 뒤 퇴각합니다.
+
+책임자가 사망했다면 시체를 선택해 메크링크를 추출할 수 있습니다. 생포할 경우 메크링크는 그대로 유지됩니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>4~18</value>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>NegativeEvent</letterDef>
+                <label>메카나이터 인가 신호 소실</label>
+                <text>적 세력이 관제 회선을 옮겼습니다. 인가소의 위치를 더는 추적할 수 없습니다.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>적 지휘 회선 무력화</label>
+                <text>인가소의 지휘 회선이 끊겼습니다. 살아남은 적대 메카노이드들은 통제권을 잃고 전장에서 이탈합니다.
+
+인가 메카나이터가 사망했다면 시체를 선택한 뒤 메크링크 추출 명령을 내릴 수 있습니다. 시설을 떠나기 전에 시체와 전리품을 확인해야 합니다.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

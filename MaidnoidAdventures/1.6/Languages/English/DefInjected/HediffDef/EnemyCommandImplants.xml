@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_BioAuthCommandImplant.label>bio-auth command implant</MaidnoidAdventures_BioAuthCommandImplant.label>
+  <MaidnoidAdventures_BioAuthCommandImplant.description>A faction-bound command implant that authenticates field orders to hostile mechanoids. It is fused to the user's biometric key and yields no reusable mechlink when removed.</MaidnoidAdventures_BioAuthCommandImplant.description>
+</LanguageData>

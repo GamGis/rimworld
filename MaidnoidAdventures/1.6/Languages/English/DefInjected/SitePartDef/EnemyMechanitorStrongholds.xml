@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_UnicaMechanitorStronghold.label>Unica mechanitor licensing station</MaidnoidAdventures_UnicaMechanitorStronghold.label>
+  <MaidnoidAdventures_UnicaMechanitorStronghold.description>A covert station where the Unica Reclamation Fleet re-registers recovered mechanoids and issues field command authority. Its licensed mechanitor carries both a true mechlink and a bio-auth command implant.</MaidnoidAdventures_UnicaMechanitorStronghold.description>
+  <MaidnoidAdventures_UnicaMechanitorStronghold.approachOrderString>Attack {0}</MaidnoidAdventures_UnicaMechanitorStronghold.approachOrderString>
+  <MaidnoidAdventures_UnicaMechanitorStronghold.approachingReportString>Attacking {0}.</MaidnoidAdventures_UnicaMechanitorStronghold.approachingReportString>
+  <MaidnoidAdventures_UnicaMechanitorStronghold.arrivedLetter>You have reached a Unica Reclamation Fleet mechanitor licensing station. The licensed officer and its linked mechanoids are guarding the facility.</MaidnoidAdventures_UnicaMechanitorStronghold.arrivedLetter>
+  <MaidnoidAdventures_ShenlongMechanitorStronghold.label>Shenlong machine fleet control post</MaidnoidAdventures_ShenlongMechanitorStronghold.label>
+  <MaidnoidAdventures_ShenlongMechanitorStronghold.description>A control post from which the Neo-Shenlong Trading Company directs armed mechanoids and private routes. A licensed mechanitor commands the field units through a true mechlink.</MaidnoidAdventures_ShenlongMechanitorStronghold.description>
+  <MaidnoidAdventures_ShenlongMechanitorStronghold.approachOrderString>Attack {0}</MaidnoidAdventures_ShenlongMechanitorStronghold.approachOrderString>
+  <MaidnoidAdventures_ShenlongMechanitorStronghold.approachingReportString>Attacking {0}.</MaidnoidAdventures_ShenlongMechanitorStronghold.approachingReportString>
+  <MaidnoidAdventures_ShenlongMechanitorStronghold.arrivedLetter>You have reached a Neo-Shenlong machine fleet control post. A licensed mechanitor and its linked mechanoids are guarding the route equipment.</MaidnoidAdventures_ShenlongMechanitorStronghold.arrivedLetter>
+</LanguageData>

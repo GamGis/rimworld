@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.questNameRules.rulesStrings.0>questName->Enemy Mechanitor Licensing Station</MaidnoidAdventures_EnemyMechanitorStronghold.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.questDescriptionRules.rulesStrings.0>questDescription->Azurtrail's wide-area surveillance network has detected the formal licensing signal of an enemy mechanitor.
+
+[allSitePartsDescriptions].
+
+Unlike the bio-auth implants carried by ordinary officers, the commander at this site uses a true mechlink. If the commander falls, the linked hostile mechanoids will lose control, seize up briefly, and then retreat.
+
+If the commander dies, you can select the corpse and extract the mechlink. Capturing the mechanitor alive leaves the implant in place.</MaidnoidAdventures_EnemyMechanitorStronghold.questDescriptionRules.rulesStrings.0>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.5.node.nodes.0.label>Mechanitor authorization signal lost</MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.5.node.nodes.0.label>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.5.node.nodes.0.text>The hostile faction has moved its control link. The licensing station can no longer be tracked.</MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.5.node.nodes.0.text>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.6.node.nodes.0.label>Enemy command link neutralized</MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.6.node.nodes.0.label>
+  <MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.6.node.nodes.0.text>The licensing station's command link has been severed. Surviving hostile mechanoids have lost command authority and are leaving the battlefield.
+
+If the licensed mechanitor died, select the corpse and order the mechlink extracted. Check the corpse and the spoils before leaving the site.</MaidnoidAdventures_EnemyMechanitorStronghold.root.nodes.6.node.nodes.0.text>
+</LanguageData>

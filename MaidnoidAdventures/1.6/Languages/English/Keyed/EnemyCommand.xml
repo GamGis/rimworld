@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_EnemyCommand_Unknown>enemy commander</MaidnoidAdventures_EnemyCommand_Unknown>
+  <MaidnoidAdventures_EnemyCommand_SignalLost>When {0} fell, the command link to {1} hostile mechanoid(s) was severed. The machines seize up briefly.</MaidnoidAdventures_EnemyCommand_SignalLost>
+  <MaidnoidAdventures_EnemyCommand_Retreat>{0} hostile mechanoid(s), now without command authority, are retreating from the battlefield.</MaidnoidAdventures_EnemyCommand_Retreat>
+</LanguageData>
