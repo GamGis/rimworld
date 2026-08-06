@@ -1,10 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_ModName>메카노이드 연인</MechLovers_ModName>
 
-  <MechLovers_Menu_ProposeNoPersonality>{0}(은)는 아직 인격이 없어 마음을 나눌 수 없다 (인격 주입기 필요)</MechLovers_Menu_ProposeNoPersonality>
+  <MechLovers_Menu_ProposeNoPersonality>{0}(은)는 아직 성격이 없어 마음을 나눌 수 없다 (성격 주입기 필요)</MechLovers_Menu_ProposeNoPersonality>
   <MechLovers_Menu_Propose>{0}에게 마음을 고백하기</MechLovers_Menu_Propose>
   <MechLovers_Menu_Breakup>{0}와의 관계 정리하기</MechLovers_Menu_Breakup>
   <MechLovers_Propose_Done>{0}(이)가 {1}에게 마음을 고백했습니다.</MechLovers_Propose_Done>
   <MechLovers_Breakup_Done>{0}(이)가 {1}와의 관계를 정리했습니다.</MechLovers_Breakup_Done>
+  <MechLovers_Gizmo_AssignMech>메카 배정</MechLovers_Gizmo_AssignMech>
+  <MechLovers_Gizmo_AssignMech_Desc>이 침대에서 충전할 메카노이드를 지정합니다. 배정된 기체는 충전기 대신 이곳으로 돌아와 정착민 옆에 누워 충전합니다.</MechLovers_Gizmo_AssignMech_Desc>
+  <MechLovers_Gizmo_UnassignMech>{0} 배정 해제</MechLovers_Gizmo_UnassignMech>
+  <MechLovers_Gizmo_UnassignMech_Desc>배정을 해제합니다. 해제하면 기체는 다시 일반 충전기를 씁니다.</MechLovers_Gizmo_UnassignMech_Desc>
+  <MechLovers_Gizmo_SelectMechForBed>이 침대에서 충전할 메카노이드를 선택하세요.</MechLovers_Gizmo_SelectMechForBed>
+  <MechLovers_Gizmo_MechTooHeavy>{0}(은)는 이 침대에 누울 수 없는 체급입니다.</MechLovers_Gizmo_MechTooHeavy>
+  <MechLovers_Inspect_AssignedMech>배정된 기체: {0}</MechLovers_Inspect_AssignedMech>
 </LanguageData>

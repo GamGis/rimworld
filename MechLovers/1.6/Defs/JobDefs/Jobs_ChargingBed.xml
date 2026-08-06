@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>MechLovers_MechChargeInBed</defName>
+    <driverClass>MechLovers.JobDriver_MechChargeInBed</driverClass>
+    <reportString>충전 침대에서 충전하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

@@ -59,6 +59,15 @@ namespace MechLovers
         {
             if (__result) return;                       // 이미 통과면 건드리지 않음
             if (!MechSocialUtil.IsSocialMech(p)) return; // 메카가 아니면 원본 유지
+
+            // 결과가 false 인 이유는 Humanlike 게이트일 수도 있고 다른 조건일 수도 있다.
+            // 이유를 보지 않고 true 로 덮으면 쓰러졌거나 세력이 없는 메카까지 통과한다.
+            // 그래서 Humanlike 를 뺀 바닐라의 나머지 조건을 그대로 다시 검사한다.
+            if (!SocialInteractionUtility.CanInitiateInteraction(p)) return;
+            if (p.Downed || p.InAggroMentalState) return;
+            if (p.IsInteractionBlocked(null, isInitiator: true, isRandom: true)) return;
+            if (p.Faction == null) return;
+
             __result = true;                            // Humanlike 게이트만 풀어준다
         }
     }
@@ -71,6 +80,11 @@ namespace MechLovers
         {
             if (__result) return;
             if (!MechSocialUtil.IsSocialMech(p)) return;
+
+            // 위와 같은 이유로 Humanlike 를 뺀 나머지 조건을 다시 확인한다.
+            if (!SocialInteractionUtility.CanReceiveInteraction(p)) return;
+            if (p.Downed || p.InAggroMentalState) return;
+
             __result = true;
         }
     }

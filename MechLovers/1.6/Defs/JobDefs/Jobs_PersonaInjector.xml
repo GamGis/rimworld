@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <JobDef>
     <defName>MechLovers_UsePersonaInjector</defName>
     <driverClass>MechLovers.JobDriver_UsePersonaInjector</driverClass>
-    <reportString>인격 주입기 사용하러 가는 중.</reportString>
+    <reportString>성격 주입기 사용하러 가는 중.</reportString>
     <casualInterruptible>false</casualInterruptible>
   </JobDef>
 </Defs>

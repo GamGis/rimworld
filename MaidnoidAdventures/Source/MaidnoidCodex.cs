@@ -100,7 +100,9 @@ namespace MaidnoidAdventures
             @"\b(?:ST|PA)-\d{2}[A-Z]?\b",
             RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-        private static readonly Dictionary<string, string> DivisionsByPackage =
+        // 메이드노이드 판정의 단일 기준. 배터리 등 다른 기능도 이 목록을 본다.
+        // 복사본을 만들면 애드온이 늘 때 한쪽만 갱신되어 어긋난다.
+        internal static readonly Dictionary<string, string> DivisionsByPackage =
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 { "silversol.consti", "Common" },

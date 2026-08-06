@@ -44,7 +44,8 @@ namespace MechLovers
 
                 if (alreadySamePersonality)
                 {
-                    yield return new FloatMenuOption(label + " (이미 같은 인격)", null,
+                    yield return new FloatMenuOption(
+                        label + " (" + "MechLovers_Gizmo_AlreadySameShort".Translate() + ")", null,
                         MenuOptionPriority.High, null, clickedPawn);
                     continue;
                 }

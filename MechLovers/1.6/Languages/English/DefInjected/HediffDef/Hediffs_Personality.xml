@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Persona_Elegant.label>elegance</MechLovers_Persona_Elegant.label>
   <MechLovers_Persona_Elegant.description>Every motion is smooth and unwasted.</MechLovers_Persona_Elegant.description>
@@ -6,4 +6,20 @@
   <MechLovers_Persona_Diligent.description>Gets the job done quietly and quickly.</MechLovers_Persona_Diligent.description>
   <MechLovers_Persona_Clumsy.label>clumsiness</MechLovers_Persona_Clumsy.label>
   <MechLovers_Persona_Clumsy.description>Light on its feet, but the hands slip now and then.</MechLovers_Persona_Clumsy.description>
+  <MechLovers_Persona_Loyal.label>loyalty</MechLovers_Persona_Loyal.label>
+  <MechLovers_Persona_Loyal.description>Puts protecting its owner above everything else.
+
+When its lover is attacked, protective fury builds 1.5x as strongly. Slightly more likely to accept a confession.</MechLovers_Persona_Loyal.description>
+  <MechLovers_Persona_Prim.label>primness</MechLovers_Persona_Prim.label>
+  <MechLovers_Persona_Prim.description>Acts distant, but pays attention all the same.
+
+Rarely accepts a confession made empty-handed. In exchange, a wedding ring counts for 1.5x as much.</MechLovers_Persona_Prim.description>
+  <MechLovers_Persona_Clingy.label>clinginess</MechLovers_Persona_Clingy.label>
+  <MechLovers_Persona_Clingy.description>Stays close and wants attention.
+
+Once it becomes a lover, its overseer gains 1 bandwidth. The most likely of all to accept a confession.</MechLovers_Persona_Clingy.description>
+  <MechLovers_Persona_Kind.label>kindness</MechLovers_Persona_Kind.label>
+  <MechLovers_Persona_Kind.description>Notices first and reaches out first.
+
+Fighting beside its lover builds combat synergy 1.5x as strongly. More likely to accept a confession.</MechLovers_Persona_Kind.description>
 </LanguageData>

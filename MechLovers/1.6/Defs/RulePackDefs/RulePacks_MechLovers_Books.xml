@@ -72,7 +72,7 @@
         <li>desc->[person](이)가 자기 [machine]에게 쓴 편지를 모은 책입니다. [funnyNote] 답장은 한 통도 실려 있지 않습니다.</li>
 
         <!-- 진지 -->
-        <li>desc->인격을 가진 기계에게 이름을 붙이는 일이 무엇을 뜻하는지 따져 묻는 평론입니다. [seriousNote]</li>
+        <li>desc->성격을 가진 기계에게 이름을 붙이는 일이 무엇을 뜻하는지 따져 묻는 평론입니다. [seriousNote]</li>
         <li>desc->기계를 향한 감정이 어디까지 사람의 것인지 묻는 글입니다. [seriousNote]</li>
 
         <li>span->3년</li>

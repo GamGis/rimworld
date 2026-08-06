@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <!-- ==================== 추상 베이스 ==================== -->
@@ -6,6 +6,10 @@
     <statBases>
       <Mass>1</Mass>
     </statBases>
+    <!-- 자궁을 직접 선택했을 때 뜨는 '이식' 기즈모. 우클릭 경로와 같은 잡을 만든다. -->
+    <comps>
+      <li Class="MechBaby.CompProperties_WombInstallGizmo" />
+    </comps>
   </ThingDef>
 
   <!-- ==================== T1: 인공 자궁 (산업) ==================== -->
@@ -74,7 +78,7 @@
       <color>(0.4, 0.85, 0.9)</color>
     </graphicData>
     <statBases>
-      <MarketValue>4000</MarketValue>
+      <MarketValue>2500</MarketValue>
       <Mass>1</Mass>
       <WorkToMake>40000</WorkToMake>
     </statBases>
@@ -116,7 +120,7 @@
   <ThingDef ParentName="MechBaby_WombBase">
     <defName>MechBaby_ArchotechWombItem</defName>
     <label>초월공학 메카노이드 자궁</label>
-    <description>초월공학으로 만들어진 신비로운 자궁입니다. 아이가 태어나기에 최적화된 환경을 유지해주며, 어떤 결함도 가지지 않은 강건한 아이를 낳을 수 있게 해줍니다. 또한 남편에게도 엄청난 기쁨을 선사한다고 합니다.</description>
+    <description>초월공학으로 만들어진 신비로운 자궁입니다. 아이가 태어나기에 최적화된 환경을 유지해주며, 어떤 결함도 가지지 않은 강건한 아이를 낳을 수 있게 해줍니다. 또한 상대에게도 엄청난 기쁨을 선사한다고 합니다.</description>
     <techLevel>Archotech</techLevel>
     <thingCategories>
       <li>BodyPartsArchotech</li>

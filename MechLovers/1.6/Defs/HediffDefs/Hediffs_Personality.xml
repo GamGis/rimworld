@@ -57,4 +57,61 @@
     </stages>
   </HediffDef>
 
+  <!--
+    아래 4종은 표시용이다. 능력치는 건드리지 않는다.
+
+    성격 7종 중 이 넷만 passiveHediff 가 없어서 건강 탭에 아무것도 뜨지 않았다.
+    그래서 "성격이 있는 기체와 없는 기체가 섞여 있다"로 보였다(사용자 제보).
+    실제로는 넷 다 효과를 갖고 있고 코드에서만 처리되고 있었다.
+    그 효과가 보이지 않는 채로 고백 확률을 최대 27%p 흔들고 있었으므로,
+    설명에 실제 수치를 적어 플레이어가 읽을 수 있게 한다.
+
+    기존 3종(우아/성실/덜렁)은 능력치 배수를 갖는데 이 넷은 갖지 않는다.
+    비대칭이지만 넷의 효과는 이미 다른 곳에 구현돼 있어 여기서 또 주면 이중이 된다.
+  -->
+
+  <!-- 충성: 연인이 맞으면 격노가 더 크게 붙는다 (furyFactor 1.5) -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Loyal</defName>
+    <label>충성스러움</label>
+    <description>주인을 지키는 것을 무엇보다 앞에 둔다.\n\n연인이 공격받으면 보호 격노가 1.5배로 붙는다. 고백을 받아들일 확률이 조금 높다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- 새침: 고백은 잘 안 받아주지만 반지에 약하다 (confess -0.12, ring x1.5) -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Prim</defName>
+    <label>새침함</label>
+    <description>무뚝뚝하게 굴지만 속으로는 챙긴다.\n\n맨입으로 하는 고백은 잘 받아주지 않는다. 대신 결혼반지의 효과가 1.5배로 커진다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- 응석: 대역폭 +1, 고백 확률 최고 -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Clingy</defName>
+    <label>응석받이</label>
+    <description>곁을 떠나지 않으려 하고 관심을 바란다.\n\n연인이 되면 통제관의 대역폭이 1 늘어난다. 고백을 받아들일 확률이 가장 높다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- 상냥: 협공이 더 크게 붙는다 (synergyFactor 1.5) -->
+  <HediffDef>
+    <defName>MechLovers_Persona_Kind</defName>
+    <label>상냥함</label>
+    <description>먼저 살피고 먼저 다가간다.\n\n연인과 나란히 싸울 때 협공 효과가 1.5배로 붙는다. 고백을 받아들일 확률이 높다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
 </Defs>

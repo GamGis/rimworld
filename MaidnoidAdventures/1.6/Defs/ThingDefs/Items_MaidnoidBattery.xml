@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    메이드노이드 전용 소모품 배터리.
+
+    충전기까지 돌아가지 않고 현장에서 에너지를 채우는 보급품이다.
+    energyFraction 은 최대 에너지 대비 회복 비율이라 기체 체급이 커도 같은 비율로 오른다.
+    고정 수치로 두면 경량기는 과하고 중량기는 의미가 없어진다.
+  -->
+  <ThingDef Name="MaidnoidAdventures_BatteryBase" ParentName="ResourceBase" Abstract="True">
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <stackLimit>25</stackLimit>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Item/Resource/PowerfocusChip</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <comps>
+      <li Class="MaidnoidAdventures.CompProperties_MaidnoidBattery" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MaidnoidAdventures_BatteryBase">
+    <defName>MaidnoidAdventures_MaidBatterySmall</defName>
+    <label>소형 정비 배터리</label>
+    <description>메이드노이드 규격에 맞춘 일회용 급속 충전 팩입니다. 기체에 직접 물리면 최대 에너지의 25%를 채웁니다. 충전기에서 멀리 떨어진 원정에서 쓰라고 만든 물건이라 용량은 크지 않습니다.</description>
+    <statBases>
+      <MarketValue>85</MarketValue>
+      <Mass>0.4</Mass>
+      <WorkToMake>1400</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>BasicMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+      <displayPriority>620</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidBatteryExtension">
+        <energyFraction>0.25</energyFraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MaidnoidAdventures_BatteryBase">
+    <defName>MaidnoidAdventures_MaidBatteryLarge</defName>
+    <label>대형 정비 배터리</label>
+    <description>소형 팩 두 개 분량의 셀을 하나로 묶은 급속 충전 팩입니다. 기체에 직접 물리면 최대 에너지의 50%를 채웁니다. 무게와 단가가 오른 대신 교전 중에 물릴 횟수를 줄여 줍니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/PowerfocusChip</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.55, 0.85, 1.0)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>190</MarketValue>
+      <Mass>0.8</Mass>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <Plasteel>6</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HighMechtech</researchPrerequisite>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <displayPriority>621</displayPriority>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidBatteryExtension">
+        <energyFraction>0.50</energyFraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

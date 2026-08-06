@@ -206,7 +206,11 @@ namespace MechBaby
 
             // 아이 생성 (신생아)
             PawnGenerationRequest request = new PawnGenerationRequest(
-                kind: geneticParent?.kindDef ?? PawnKindDefOf.Colonist,  // biological parent race                faction: mech.Faction,
+                kind: geneticParent?.kindDef ?? PawnKindDefOf.Colonist,  // biological parent race
+                // 세력을 반드시 넘겨야 한다. 빠지면 faction 이 null 로 생성되고,
+                // `Designator_Adopt` 가 `t.Faction != Faction.OfPlayer` 에서 통과해
+                // 자기 아이를 입양해야 하는 상태가 된다(사용자 제보).
+                faction: mech.Faction,
                 context: PawnGenerationContext.NonPlayer,
                 forceGenerateNewPawn: true,
                 allowDowned: true,
@@ -262,6 +266,17 @@ namespace MechBaby
 
             // 출산 위치에 스폰
             GenSpawn.Spawn(baby, mech.Position, mech.Map);
+
+            // 수유. 바닐라는 `PregnancyUtility.ApplyBirthOutcome` 에서 산모에게
+            // Lactating 을 붙이는데 이 경로에는 그 단계가 없어 아기가 이유식만 먹을 수 있었다.
+            // Humanlike 게이트와 식량 소모 문제는 `Patch_MechLactation` 이 처리한다.
+            if (mech.health?.hediffSet?.HasHediff(HediffDefOf.Lactating) != true)
+            {
+                mech.health.AddHediff(HediffDefOf.Lactating);
+            }
+
+            // 아기가 이 기체에게서 자동으로 젖을 찾게 한다. 바닐라도 출산 직후 같은 등록을 한다.
+            baby.mindState?.SetAutofeeder(mech, AutofeedMode.Urgent);
 
             // 친부 무드 (+6)
             if (father?.needs?.mood != null)

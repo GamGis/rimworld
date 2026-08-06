@@ -58,6 +58,36 @@ namespace MechLovers
                 typeof(Patch_DrawHisOpinion_Mech),
                 nameof(Patch_DrawHisOpinion_Mech.Prefix));
 
+            // 게이트 5) 일상 상호작용 — MechSocial 의 패치들은 작성돼 있었으나 등록되지 않아
+            // 한 번도 적용된 적이 없었다. 그래서 메카는 잡담도 대화도 하지 않았고 의견이 0에서 움직이지
+            // 않았다(사용자 제보). 바닐라 CanInitiate/CanReceiveRandomInteraction 의 Humanlike 게이트만
+            // 열어 주면 상대 선택·의견 변동·대화 버블·사회 로그는 바닐라가 전부 처리한다.
+            TryPatch(harmony,
+                AccessTools.Method(typeof(SocialInteractionUtility), "CanInitiateRandomInteraction"),
+                "CanInitiateRandomInteraction",
+                typeof(Patch_CanInitiateRandomInteraction),
+                nameof(Patch_CanInitiateRandomInteraction.Postfix));
+
+            TryPatch(harmony,
+                AccessTools.Method(typeof(SocialInteractionUtility), "CanReceiveRandomInteraction"),
+                "CanReceiveRandomInteraction",
+                typeof(Patch_CanReceiveRandomInteraction),
+                nameof(Patch_CanReceiveRandomInteraction.Postfix));
+
+            // 상호작용을 열면 사회 싸움도 따라오므로 메카가 낀 싸움은 막는다.
+            TryPatch(harmony,
+                AccessTools.Method(typeof(Pawn_InteractionsTracker), "SocialFightPossible"),
+                "SocialFightPossible",
+                typeof(Patch_SocialFightPossible),
+                nameof(Patch_SocialFightPossible.Postfix));
+
+            // 메카는 상대의 외모로 사람을 평가하지 않는다.
+            TryPatch(harmony,
+                AccessTools.Method(typeof(ThoughtWorker_Ugly), "CurrentSocialStateInternal"),
+                "ThoughtWorker_Ugly",
+                typeof(Patch_ThoughtWorker_Ugly),
+                nameof(Patch_ThoughtWorker_Ugly.Postfix));
+
 
 
             // 결혼식) 혼인 감정은 감정이 있는 쪽에만 — 메카는 needs.mood가 없다

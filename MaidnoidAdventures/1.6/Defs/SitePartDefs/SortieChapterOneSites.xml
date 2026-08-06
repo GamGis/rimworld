@@ -85,4 +85,103 @@
     <order>401</order>
     <genStep Class="GenStep_Power" />
   </GenStepDef>
+
+  <!--
+    현장 회수품.
+
+    두 거점 모두 GenStep_Outpost 의 기본 전리품만 있어서, 클리어해도 손에 남는 것이
+    전투 결과뿐이었다. 정비에 바로 쓰이는 물자를 소량 깔아 원정 자체에 값을 붙인다.
+
+    order 는 402 부터다. 400(전초 기지)과 401(전력)이 건물을 다 세운 뒤에 뿌려야
+    통로나 방 안쪽 빈 칸에 자연스럽게 놓인다.
+
+    nearMapCenter 는 GenStep_Outpost 가 map.Center 에 가장 가까운 빈 사각형을 골라
+    거점을 세우기 때문에 붙였다. 이게 없으면 맵 구석에 떨어져 플레이어가 못 찾는다.
+    clusterSize 로 몇 칸에 모아 두어 적치장에서 주워 온 느낌을 낸다.
+  -->
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCampSalvage</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>402</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>SubcoreBasic</thingDef>
+      <count>2</count>
+      <clusterSize>2</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCampSalvageParts</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>403</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>ComponentIndustrial</thingDef>
+      <count>6</count>
+      <clusterSize>3</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelaySalvage</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>402</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>SubcoreBasic</thingDef>
+      <count>3</count>
+      <clusterSize>3</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelaySalvageParts</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>403</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>ComponentIndustrial</thingDef>
+      <count>10</count>
+      <clusterSize>4</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 보급 거점이니 하역 대기 물자도 남아 있다. 정비용 의약품과 판금 소량. -->
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelayStaged</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>404</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>MedicineIndustrial</thingDef>
+      <count>8</count>
+      <clusterSize>4</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelayStagedPlasteel</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>405</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Plasteel</thingDef>
+      <count>40</count>
+      <clusterSize>4</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
 </Defs>

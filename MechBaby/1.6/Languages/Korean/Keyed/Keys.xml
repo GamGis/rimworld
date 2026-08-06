@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MechBaby_ModName>메카노이드 베이비</MechBaby_ModName>
-  <MechBaby_SettingsTitle>메카노이드 베이비 설정</MechBaby_SettingsTitle>
+  <MechBaby_ModName>메카노이드 아기</MechBaby_ModName>
+  <MechBaby_SettingsTitle>메카노이드 아기 설정</MechBaby_SettingsTitle>
   <MechBaby_Setting_SuppressIFnL>Intimacy 모드의 메카노이드 경로 억제</MechBaby_Setting_SuppressIFnL>
   <MechBaby_Setting_SuppressIFnL_Tip>Intimacy - Friends n' Lovers가 함께 설치돼 있을 때, 그 모드의 자율 메카노이드 관계와 우클릭 메뉴를 끕니다. 메카노이드 상호작용을 이 모드 하나로 통일하려면 켜 두세요.\n\n끄면 Intimacy 쪽 경로가 되살아납니다. 그쪽은 담당 메카나이터나 2인용 침대를 요구하지 않고 메카노이드끼리도 성립하므로, 이 모드의 사랑 나누기보다 조건이 느슨합니다. 대신 같은 기체에 두 모드의 메뉴가 함께 보일 수 있습니다.\n\n게임을 다시 시작하지 않아도 즉시 적용됩니다.</MechBaby_Setting_SuppressIFnL_Tip>
 
@@ -34,16 +34,16 @@
   <MechBaby_MenuImplantEmbryo>{0}에게 배아 이식</MechBaby_MenuImplantEmbryo>
   <MechBaby_MenuExtractBaby>{0}에게서 아기 꺼내기</MechBaby_MenuExtractBaby>
   <MechBaby_ReadyToBirthMessage>{0}(이)가 출산 준비를 마쳤습니다. 메카나이터가 아기를 꺼내야 합니다.</MechBaby_ReadyToBirthMessage>
-  <MechBaby_MenuLovin>{0}와 침대에서 시간 보내기 (임신 시도)</MechBaby_MenuLovin>
-  <MechBaby_MenuLovinNoBaby>{0}와 침대에서 시간 보내기</MechBaby_MenuLovinNoBaby>
-  <MechBaby_MenuLovinPlain>{0}와 침대에서 시간 보내기</MechBaby_MenuLovinPlain>
+  <MechBaby_MenuLovin>{0}(와)과 침대에서 시간 보내기 (임신 시도)</MechBaby_MenuLovin>
+  <MechBaby_MenuLovinNoBaby>{0}(와)과 침대에서 시간 보내기</MechBaby_MenuLovinNoBaby>
+  <MechBaby_MenuLovinPlain>{0}(와)과 침대에서 시간 보내기</MechBaby_MenuLovinPlain>
   <MechBaby_NotOverseer>이 메카노이드의 담당 메카나이터만 작업할 수 있습니다</MechBaby_NotOverseer>
   <MechBaby_NeedsCalm>메카노이드가 평온한 상태여야 합니다</MechBaby_NeedsCalm>
   <MechBaby_NeedsWombResearch>인공 자궁 연구가 필요합니다</MechBaby_NeedsWombResearch>
   <MechBaby_CannotReach>도달할 수 없습니다</MechBaby_CannotReach>
 
   <MechBaby_LovinPregnant>{0}(이)가 사랑을 나누는 동안 임신했습니다.</MechBaby_LovinPregnant>
-  <MechBaby_LovinCompleted>{0}와의 친밀한 시간이 끝났습니다.</MechBaby_LovinCompleted>
+  <MechBaby_LovinCompleted>{0}(와)과의 친밀한 시간이 끝났습니다.</MechBaby_LovinCompleted>
 
   <MechBaby_NeedsDormant>메카노이드가 휴면 상태여야 합니다</MechBaby_NeedsDormant>
   <MechBaby_NoOverseer>이 메카노이드를 담당하는 메카나이터가 없거나 작업할 수 없는 상태입니다.</MechBaby_NoOverseer>
@@ -65,4 +65,8 @@
   <MechBaby_SelectSpermItem>주입할 정자를 선택하세요.</MechBaby_SelectSpermItem>
   <MechBaby_SelectEmbryoItem>이식할 배아를 선택하세요.</MechBaby_SelectEmbryoItem>
   <MechBaby_SelectDoubleBed>함께 사용할 2인용 침대를 선택하세요.</MechBaby_SelectDoubleBed>
+  <MechBaby_Gizmo_InstallWomb>이식</MechBaby_Gizmo_InstallWomb>
+  <MechBaby_Gizmo_InstallWomb_Desc>자궁을 이식할 메카노이드를 지정합니다. 해당 기체의 통제관이 자궁을 들고 가서 이식합니다. 기체는 휴면 상태여야 합니다.</MechBaby_Gizmo_InstallWomb_Desc>
+  <MechBaby_Gizmo_SelectMech>자궁을 이식할 메카노이드를 선택하세요.</MechBaby_Gizmo_SelectMech>
+  <MechBaby_Gizmo_WombForbidden>금지된 물건입니다.</MechBaby_Gizmo_WombForbidden>
 </LanguageData>

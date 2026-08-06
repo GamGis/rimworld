@@ -1,10 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MechLovers_Setting_PersonaReroll>인격 재부여/부여 허용</MechLovers_Setting_PersonaReroll>
-  <MechLovers_Setting_PersonaReroll_Tip>인격 재부여기/성격 부여기로 메카의 성격을 바꿀 수 있게 합니다.</MechLovers_Setting_PersonaReroll_Tip>
+  <MechLovers_Setting_PersonaReroll>성격 재부여/부여 허용</MechLovers_Setting_PersonaReroll>
+  <MechLovers_Setting_PersonaReroll_Tip>성격 재부여기와 성격 부여기로 메카의 성격을 바꿀 수 있게 합니다.</MechLovers_Setting_PersonaReroll_Tip>
   <MechLovers_Setting_MechSocial>메카 사회 상호작용 허용</MechLovers_Setting_MechSocial>
   <MechLovers_Setting_MechSocial_Tip>메카노이드끼리, 그리고 정착민과 잡담·대화를 나눌 수 있게 합니다. 끄면 메카가 사회적 상호작용을 하지 않습니다.</MechLovers_Setting_MechSocial_Tip>
-  <MechLovers_Menu_PersonaReroll>{0}의 인격 재부여하기</MechLovers_Menu_PersonaReroll>
+  <MechLovers_Menu_PersonaReroll>{0}의 성격 재부여하기</MechLovers_Menu_PersonaReroll>
   <MechLovers_Menu_PersonaApply>{0}에게 '{1}' 성격 부여하기</MechLovers_Menu_PersonaApply>
-  <MechLovers_PersonaReroll_Done>{0}의 인격이 재구성되었다 — 이제 '{1}'.</MechLovers_PersonaReroll_Done>
+  <MechLovers_PersonaReroll_Done>{0}의 성격이 다시 형성되었다. 이제 '{1}'.</MechLovers_PersonaReroll_Done>
+  <MechLovers_Gizmo_UseInjector>사용</MechLovers_Gizmo_UseInjector>
+  <MechLovers_Gizmo_UseInjector_Desc>성격을 바꿀 메카노이드를 지정합니다. 가장 가까운 정착민이 주입기를 들고 가서 사용합니다.</MechLovers_Gizmo_UseInjector_Desc>
+  <MechLovers_Gizmo_SelectMech>성격을 바꿀 메카노이드를 선택하세요.</MechLovers_Gizmo_SelectMech>
+  <MechLovers_Gizmo_AlreadySamePersonality>{0}(은)는 이미 그 성격입니다.</MechLovers_Gizmo_AlreadySamePersonality>
+  <MechLovers_Gizmo_NoWorker>주입기와 대상 양쪽에 닿을 수 있는 정착민이 없습니다.</MechLovers_Gizmo_NoWorker>
+  <MechLovers_Gizmo_InjectorForbidden>금지된 물건입니다.</MechLovers_Gizmo_InjectorForbidden>
+  <MechLovers_Gizmo_AlreadySameShort>이미 같은 성격</MechLovers_Gizmo_AlreadySameShort>
 </LanguageData>

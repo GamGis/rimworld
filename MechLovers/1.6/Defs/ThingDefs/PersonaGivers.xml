@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <ThingDef Name="MechLovers_PersonaGiverBase" ParentName="ResourceBase" Abstract="True">
@@ -10,7 +10,26 @@
       <Flammability>0.4</Flammability>
     </statBases>
     <thingCategories><li>Manufactured</li></thingCategories>
-    <tradeability>Sellable</tradeability>
+    <!--
+      획득 경로가 아예 없어서 개발자 모드 말고는 얻을 수 없었다(사용자 제보).
+      성격을 지정해 넣는 물건이므로 제작이 아니라 거래로만 구하게 한다.
+      무작위 재부여기(MechLovers_PersonaInjector)는 종전대로 조립 작업대에서 제작한다.
+
+      tradeability 가 Sellable 이면 상인이 팔지 못한다.
+      디컴파일로 확인한 `TradeabilityUtility.TraderCanSell` 이
+      `Buyable` 이나 `All` 일 때만 true 를 반환한다. 그래서 All 로 바꿨다.
+      이 한 줄이 빠지면 태그를 붙여도 상점에 뜨지 않는다.
+
+      ExoticMisc 는 변방 정착지, 변방 상단, 외래품 궤도 상선, 제국 상인이 모두 취급한다
+      (게임 Data 의 TraderKindDef 4개에서 확인). 특정 상인만 오길 기다리지 않아도 된다.
+    -->
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+    <comps>
+      <li Class="MechLovers.CompProperties_PersonaInjectorGizmo" />
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="MechLovers_PersonaGiverBase">

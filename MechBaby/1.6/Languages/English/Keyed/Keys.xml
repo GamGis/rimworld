@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechBaby_ModName>Mechanoid Baby</MechBaby_ModName>
   <MechBaby_SettingsTitle>Mechanoid Baby Settings</MechBaby_SettingsTitle>
@@ -65,4 +65,8 @@
   <MechBaby_SelectSpermItem>Select the sperm to inject.</MechBaby_SelectSpermItem>
   <MechBaby_SelectEmbryoItem>Select the embryo to implant.</MechBaby_SelectEmbryoItem>
   <MechBaby_SelectDoubleBed>Select a double bed to use.</MechBaby_SelectDoubleBed>
+  <MechBaby_Gizmo_InstallWomb>Install</MechBaby_Gizmo_InstallWomb>
+  <MechBaby_Gizmo_InstallWomb_Desc>Pick a mechanoid to receive this womb. Its overseer will carry the womb over and install it. The mech must be dormant.</MechBaby_Gizmo_InstallWomb_Desc>
+  <MechBaby_Gizmo_SelectMech>Select a mechanoid to receive the womb.</MechBaby_Gizmo_SelectMech>
+  <MechBaby_Gizmo_WombForbidden>This item is forbidden.</MechBaby_Gizmo_WombForbidden>
 </LanguageData>

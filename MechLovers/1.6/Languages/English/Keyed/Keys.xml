@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_ModName>MechLovers</MechLovers_ModName>
 
@@ -7,4 +7,11 @@
   <MechLovers_Menu_Breakup>End relationship with {0}</MechLovers_Menu_Breakup>
   <MechLovers_Propose_Done>{0} confessed their feelings to {1}.</MechLovers_Propose_Done>
   <MechLovers_Breakup_Done>{0} ended their relationship with {1}.</MechLovers_Breakup_Done>
+  <MechLovers_Gizmo_AssignMech>Assign mech</MechLovers_Gizmo_AssignMech>
+  <MechLovers_Gizmo_AssignMech_Desc>Pick a mechanoid to charge in this bed. It will return here instead of a recharger and lie down beside the colonist.</MechLovers_Gizmo_AssignMech_Desc>
+  <MechLovers_Gizmo_UnassignMech>Unassign {0}</MechLovers_Gizmo_UnassignMech>
+  <MechLovers_Gizmo_UnassignMech_Desc>Clear the assignment. The mech will go back to using ordinary rechargers.</MechLovers_Gizmo_UnassignMech_Desc>
+  <MechLovers_Gizmo_SelectMechForBed>Select a mechanoid to charge in this bed.</MechLovers_Gizmo_SelectMechForBed>
+  <MechLovers_Gizmo_MechTooHeavy>{0} is too heavy a weight class to lie in this bed.</MechLovers_Gizmo_MechTooHeavy>
+  <MechLovers_Inspect_AssignedMech>Assigned mech: {0}</MechLovers_Inspect_AssignedMech>
 </LanguageData>

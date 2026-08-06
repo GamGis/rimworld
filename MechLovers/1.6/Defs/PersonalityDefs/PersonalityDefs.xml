@@ -1,10 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <MechLovers.PersonalityDef>
     <defName>MechLovers_Personality_Loyal</defName>
     <reactionKey>Loyal</reactionKey>
     <label>충성스러움</label>
     <confessBonus>0.10</confessBonus>
+    <passiveHediff>MechLovers_Persona_Loyal</passiveHediff>
     <furyFactor>1.5</furyFactor>
     <rimTalkPersona>충직한 메카노이드: 주인을 향한 헌신과 보호 본능 - 따뜻하지만 단호하고, 늘 곁을 지키려는 어조.</rimTalkPersona>
   </MechLovers.PersonalityDef>
@@ -13,6 +14,7 @@
     <reactionKey>Prim</reactionKey>
     <label>새침함</label>
     <confessBonus>-0.12</confessBonus>
+    <passiveHediff>MechLovers_Persona_Prim</passiveHediff>
     <ringMultiplier>1.5</ringMultiplier>
     <rimTalkPersona>새침한 메카노이드: 무뚝뚝하고 거리를 두지만 속은 다정 - 툴툴대면서도 챙기고, 칭찬에 약한 어조.</rimTalkPersona>
   </MechLovers.PersonalityDef>
@@ -21,6 +23,7 @@
     <reactionKey>Clingy</reactionKey>
     <label>응석받이</label>
     <confessBonus>0.15</confessBonus>
+    <passiveHediff>MechLovers_Persona_Clingy</passiveHediff>
     <bandwidthBonus>1</bandwidthBonus>
     <rimTalkPersona>응석받이 메카노이드: 주인을 졸졸 따르며 관심을 갈구 - 어리광 섞이고, 외로움을 잘 타는 어조.</rimTalkPersona>
   </MechLovers.PersonalityDef>
@@ -37,6 +40,7 @@
     <reactionKey>Kind</reactionKey>
     <label>상냥함</label>
     <confessBonus>0.12</confessBonus>
+    <passiveHediff>MechLovers_Persona_Kind</passiveHediff>
     <synergyFactor>1.5</synergyFactor>
     <rimTalkPersona>상냥한 메카노이드: 다정하고 배려 깊음 - 부드럽고 따뜻하게 위로하는 어조.</rimTalkPersona>
   </MechLovers.PersonalityDef>

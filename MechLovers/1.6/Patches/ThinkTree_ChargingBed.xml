@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    배정된 충전 침대가 있는 메카는 바닐라 충전기보다 침대를 먼저 고른다.
+
+    Mechanoid 씽크트리에는 JobGiver_GetEnergy_Charger 가 세 군데 있다
+    (충전 유지 분기, 작업 모드, 충전 모드). xpath 가 셋 다 잡고
+    PatchOperationInsert 가 매치 전부를 순회하므로 한 번으로 세 곳에 모두 들어간다.
+
+    배정이 없거나 침대를 쓸 수 없으면 JobGiver_MechChargeInBed 가 null 을 돌려주므로
+    그대로 바닐라 충전기로 흘러간다. 기존 동작을 막지 않는다.
+
+    PatchOperationFindMod 를 쓰지 않았다. 그건 모드 이름으로 찾는데
+    Biotech 의 About.xml 에는 <name> 이 없어 이름 매칭을 믿을 수 없다.
+    packageId 를 보는 MayRequire 로 건다.
+  -->
+  <Operation Class="PatchOperationInsert" MayRequire="Ludeon.RimWorld.Biotech">
+    <xpath>Defs/ThinkTreeDef[defName="Mechanoid"]//li[@Class="JobGiver_GetEnergy_Charger"]</xpath>
+    <order>Prepend</order>
+    <value>
+      <li Class="MechLovers.JobGiver_MechChargeInBed" />
+    </value>
+  </Operation>
+</Patch>

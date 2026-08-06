@@ -37,10 +37,15 @@ namespace MechBaby
             // 1) 메카까지 이동
             yield return Toils_Goto.GotoThing(MechInd, PathEndMode.Touch);
 
-            // 2) 1분 작업 (메카 수리 이펙트)
+            // 2) 1분 작업
+            //
+            // 종전에는 `EffecterDefOf.MechRepairing` 을 썼다. 그 이펙터는 용접 불꽃이라
+            // 출산이 아니라 정비 장면으로 보였다("스파크 튀는거 뭐죠", 사용자 제보).
+            // 바닐라 출산이 쓰는 `EffecterDefOf.Birth` 로 바꿔 장면의 의미를 맞춘다.
+            // 소리는 메카를 다루는 작업이라는 결이 남아야 하므로 그대로 둔다.
             int workTicks = MechBabyJobUtility.CalculateWorkTicks(pawn);
             Toil work = Toils_General.WaitWith(MechInd, workTicks, true, true, false, MechInd)
-                .WithEffect(EffecterDefOf.MechRepairing, MechInd, null)
+                .WithEffect(EffecterDefOf.Birth, MechInd, null)
                 .PlaySustainerOrSound(SoundDefOf.RepairMech_Touch, 1f);
             work.activeSkill = (() => SkillDefOf.Intellectual);
             yield return work;

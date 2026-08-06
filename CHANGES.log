@@ -2658,3 +2658,375 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   이 함수를 지나므로, 호출부가 죽은 맵을 넘겨도 예외 대신 false 로 끝난다.
 - Release 빌드 성공. RimWorld 실행 중이라 배포는 보류했다.
 - 미검증: 중력함으로 이동한 저장에서 예외가 멈추고 퀘스트가 새 홈 맵으로 재조준되어 도착하는지.
+
+## MechLovers - 사회 상호작용 패치가 한 번도 등록되지 않았던 문제
+- 스팀 댓글 제보: 메카에게 성격과 사회 탭은 생겼지만 대화를 전혀 하지 않고 의견이 항상 0에서
+  움직이지 않는다. 고백으로 붙은 관계 수치 외에는 변화가 없다.
+- 확인 결과 제보가 정확하다. `MechSocial.cs`에 상호작용 문을 여는 패치 4개가 작성돼 있었으나
+  Harmony 특성이 없고 `HarmonyPatches.cs`의 등록부에도 없었으며 `PatchAll()` 호출도 없다.
+  즉 `Patch_CanInitiateRandomInteraction`, `Patch_CanReceiveRandomInteraction`,
+  `Patch_SocialFightPossible`, `Patch_ThoughtWorker_Ugly` 전부 죽은 코드였다.
+- 네 개를 `HarmonyPatches.cs`의 기존 `TryPatch` 헬퍼로 등록했다. 대상 시그니처는 디컴파일로 확인했다.
+  `SocialInteractionUtility.CanInitiateRandomInteraction(Pawn)`,
+  `CanReceiveRandomInteraction(Pawn)`,
+  `Pawn_InteractionsTracker.SocialFightPossible(Pawn)`,
+  `ThoughtWorker_Ugly.CurrentSocialStateInternal(Pawn, Pawn)`(protected).
+- 두 postfix 가 결과가 false 인 이유를 보지 않고 true 로 덮고 있었다. 쓰러졌거나 세력이 없는 메카도
+  통과하므로, Humanlike 를 제외한 바닐라의 나머지 조건을 그대로 다시 검사하도록 고쳤다.
+- 디컴파일로 확인한 실제 효과 범위:
+  - 받는 쪽은 완전히 열린다. `CanReceiveInteraction`에는 Humanlike 게이트가 없고,
+    `TryInteractWith`의 `recipientThought`/`skills`/`CheckSocialFightStart`/`recipient.interactions`
+    경로가 전부 Humanlike 또는 null 검사로 막혀 있어 메카가 수신자여도 안전하다.
+    결과적으로 콜로니스트가 메카에게 말을 걸고, 대화 버블이 뜨고, 사회 로그에 기록되며,
+    콜로니스트의 사회 기억이 쌓여 메카에 대한 의견이 실제로 움직인다.
+  - 거는 쪽은 여전히 닫혀 있다. `PawnComponentsUtility.AddComponentsForSpawn`이
+    `RaceProps.IsFlesh`일 때만 `Pawn_InteractionsTracker`를 만들기 때문에 메카는 트래커 자체가 없고,
+    `CanInitiateInteraction`이 `interactions == null`에서 먼저 false 를 반환한다.
+    `CanInitiateRandomInteraction`은 메카의 트래커 틱에서만 호출되므로 등록해도 무해하다.
+- 미해결: 메카가 먼저 말을 거는 방향. 트래커를 만들어 주는 것만으로는 부족하고
+  `TryInteractWith`의 `pawn.skills.Learn`과 `TryInteractRandomly`의 `pawn.story.traits`(Anomaly 경로)가
+  메카에서 null 이라 예외가 난다. 바닐라 메서드 내부를 손봐야 하므로 별건으로 남긴다.
+- 메카 자신의 의견이 0에 머무는 것도 남는다. `MechSocialOpinionUtil.ComputeSafeOpinion`이 읽는
+  사회 기억이 `needs.mood`에 있는데 메카에는 mood 가 없다. 현재 메카 쪽 의견은 직접 관계와
+  ML 궁합 보정만으로 계산된다.
+- Release 빌드 성공, 배포 완료 (MechLovers 9FFC8E68C2737730).
+- 함께 배포: 보류돼 있던 MaidnoidAdventures 맵 유효성 수정 (2299FA6C07004A55).
+- 미검증: 인게임에서 콜로니스트가 메카에게 잡담/진지한 대화를 걸고 의견이 0에서 움직이는지.
+
+## HaremBed - 침대 위 소유자 이름표 숨김
+- 사용자 요청: 하렘 침대 건물 위에 뜨는 이름표를 안 보이게 하고 싶다.
+- 바닐라 `Building_Bed.DrawGUIOverlay`는 소유자가 둘 이상이면 `GetMultiOwnersLabelScreenPosFor(i)`로
+  이름표를 하나씩 그린다. 그 배치가 2인용 침대 기준이라 소유자가 여럿인 하렘 침대에서는 겹쳐 쌓인다.
+- `Patch_HideBedOwnerLabels.cs` 추가. `HaremBedUtil.IsGroupBed`인 침대에서만 prefix 로 그리기를 막는다.
+- 기존 폰 이름표 숨김(`Patch_HideOccupantLabels`)과 같은 설정
+  `HaremBedSettingsMod.HideSleepingOccupantLabels`를 쓴다. 설정을 새로 늘리지 않았다.
+- Release 빌드 성공, 배포 완료 (E1D46BEC1D317AB4).
+- 미검증: 인게임에서 하렘 침대 위 이름표가 사라지고 일반 침대는 그대로인지.
+
+## 중력부양선 발사 누락 - 조사 (미해결)
+- 사용자 제보: 발사할 때 Do Something for Idle 이나 Intimacy 계열 행동 중인 폰이
+  행동 취소 후 탑승이 아니라 아예 누락된다.
+- 바닐라 디컴파일로 확인한 사실:
+  - 콜로니스트는 `pawnsToBoard`에 들어가지 않는다. `RitualBehaviorWorker_GravshipLaunch.TryExecuteOn`이
+    거기 넣는 것은 방문자(하선), 군락 동물, 군락 메카뿐이다. 콜로니스트는 오직 의식 참가자로서만 탑승한다.
+  - 참가자로 잡히기만 하면 현재 작업은 강제 종료된다.
+    `RitualBehaviorWorker.TryExecuteOn`의 `playerForced` 분기가
+    `EndCurrentJob(InterruptForced, startNewJob: false)`를 돌린다. 즉 작업 종류 자체는 탑승을 막지 못한다.
+  - 따라서 누락은 그 폰이 참가자 목록에 없다는 뜻이다. 후보 탈락 지점은 두 곳이다.
+    (a) `Precept_GravshipLaunch`의 필터 `pawn.GetLord() != null → 제외`
+    (b) `RitualRoleAssignments.CanEverSpectate` → `RitualBehaviorWorker_GravshipLaunch.PawnCanFillRole`
+        → `GravshipUtility.TryFindSpotOnGravship` 실패 시 "NoPathToGravship"
+- 두 모드의 어셈블리를 디컴파일해 (a)를 배제했다.
+  - DSFI(1896806569): `ThinkNode_ColonistIdle`은 Lord 를 만들지 않고, 씽크트리에서도 맨 아래
+    `JobGiver_WanderColony` 자리를 대체할 뿐이라 의무(duty)를 가로채지 않는다.
+  - Intimacy(3498422643, LoveyDoveySexWithEuterpe): Lord 를 전혀 쓰지 않는다. 전부 일반 Job 이다.
+- 남은 유력 후보는 (b)다. 다만 확증하려면 발사 창에서 해당 폰이 참가 목록에 있는지,
+  아니면 참가 불가 사유와 함께 빠져 있는지 확인이 필요하다. 사유 문자열이 어느 관문인지 특정해 준다.
+- 추측으로 패치하지 않고 보류했다.
+
+## MA 1-3 / 1-4 - 임무창 정보 보강과 현장 회수품
+- 사용자 요청: 두 임무의 설명이 상황만 있고 무엇을 하면 되는지, 무엇을 얻는지가 없다.
+  목표/예상 전력/작전 기한/진행 보상/권장 편제를 명시하고, 가벼운 물품 보상도 깔아 달라.
+- `SortieChapterExpansion.xml`의 1-3, 1-4 questDescription 에 정보 블록을 넣었다.
+  작전 기한 15일은 실제 `QuestNode_WorldObjectTimeout delayTicks 900000`(=900000/60000)과 대조해 확인했다.
+  영문 DefInjected 도 같은 블록으로 갱신했다.
+- `root` 노드는 건드리지 않았다. 영문 DefInjected 가 `root.nodes.10...` 같은 인덱스 경로를 쓰므로
+  노드를 추가하면 경로가 밀린다. 설명 문자열과 별도 GenStepDef 만 손대 인덱스 드리프트를 피했다.
+- 현장 회수품은 `SortieChapterOneSites.xml`에 GenStepDef 6개로 추가했다.
+  1-3 정찰 캠프: SubcoreBasic 2, ComponentIndustrial 6.
+  1-4 보급 중계 거점: SubcoreBasic 3, ComponentIndustrial 10, MedicineIndustrial 8, Plasteel 40.
+  order 402 부터라 400(GenStep_Outpost)과 401(GenStep_Power)이 건물을 세운 뒤에 놓인다.
+  `nearMapCenter`를 붙인 이유는 GenStep_Outpost 가 map.Center 에 가장 가까운 빈 사각형을 골라
+  거점을 세우기 때문이다. 없으면 맵 구석에 떨어져 플레이어가 못 찾는다.
+- 디컴파일로 확인: `GenStep_ScatterThings.Generate`의 count 는 스택 수가 아니라 총 개수이며
+  `CountDividedIntoStacks`로 나뉜다. 지정한 수량은 모두 stackLimit 이내라 무더기 하나씩 놓인다.
+  놓인 물건은 `SetForbidden(true)` 상태다(바닐라 거점 전리품과 동일).
+- 사용된 ThingDef 4개(SubcoreBasic, ComponentIndustrial, MedicineIndustrial, Plasteel)는
+  게임 Data 에서 존재를 확인했다. XML 3개 파싱 검증 통과.
+- 배포 완료 (2299FA6C07004A55, 콘텐츠 3개 반영).
+- 미검증: 인게임에서 새로 발행된 1-3/1-4 설명에 블록이 뜨는지, 거점 맵에 물자가 실제로 놓이는지.
+  이미 발행된 퀘스트는 설명이 생성 시점에 저장되므로 다음 발행분부터 적용된다.
+
+## MB/ML - 아이템 사용 기즈모, ML 용어 '인격' → '성격'
+- 출처: 사용자 모드 기반 플레이 연재글 피드백.
+- (1) 사용 기즈모. 지금까지 자궁과 주입기는 일꾼을 고르고 대상을 우클릭해야만 쓸 수 있었다.
+  아이템을 선택해도 아무 안내가 없어 쓰는 법을 못 찾는 경우가 있었다. 아이템 쪽에 기즈모를 붙였다.
+  - MB `Comp_WombInstallGizmo`: 자궁 선택 → '이식' → 메카 지정 → `MechBaby_DoInstallWomb` 잡.
+    일꾼은 고를 여지가 없다. 우클릭 경로가 isOverseer 를 요구하므로 대상 기체의 통제관으로 고정된다.
+    연구 미완료/금지 상태는 숨기지 않고 사유를 붙여 비활성으로 보여 준다(우클릭 경로와 같은 방침).
+    휴면/통제관/도달 검사는 대상 지정 후에 하고 실패 시 기존 메시지 키를 그대로 쓴다.
+  - ML `Comp_PersonaInjectorGizmo`: 주입기 선택 → '사용' → 메카 지정 →
+    `MechLovers_UsePersonaInjector` 잡. 일꾼은 주입기와 대상 양쪽에 닿을 수 있는 정착민 중
+    주입기에서 가장 가까운 쪽으로 자동 선정한다. 이미 같은 성격이면 잡을 만들기 전에 끊는다.
+  - 두 경로가 만드는 잡은 우클릭 경로와 완전히 동일하다. 방향만 반대다.
+  - 붙인 위치는 추상 부모 하나씩이다. MB `MechBaby_WombBase`, ML `MechLovers_PersonaGiverBase`와
+    단독 def `MechLovers_PersonaInjector`. 티어나 성격이 늘어도 자동으로 따라온다.
+  - 두 부모의 thingClass 가 `ThingWithComps` 인지 게임 Data 에서 확인했다
+    (`BodyPartBase`, `ResourceBase` 둘 다 명시돼 있다). 아니었으면 comp 가 아예 동작하지 않는다.
+  - `TargetingParameters.mapObjectsOnly` 는 1.6 에 없어서 뺐다(빌드 오류로 확인).
+- (2) ML 용어 통일. '성격 부여기'(지정)와 '인격 재부여기'(무작위)가 섞여 있었다. 전부 '성격'으로 맞췄다.
+  ThingDef 라벨/설명, RecipeDef, JobDef reportString, 책 RulePack, 한국어 Keyed 4개 파일.
+  `FloatMenuOptionProvider_PersonaInjector` 에 하드코딩돼 있던 "(이미 같은 인격)"도 Keyed 로 뺐다.
+  영문은 원래 personality/persona 였으므로 표기 변경 없음.
+- 덤으로 `MechLovers_PersonaReroll_Done` 의 em-dash 를 뺐다(한/영 모두). 플레이어 노출 문구다.
+- 자궁 가격은 사용자가 직접 수정한 상태라 건드리지 않았다.
+- 신규 Keyed 키는 한/영 양쪽에 모두 추가했다. XML 12개 파싱 검증 통과.
+- 두 모드 Release 빌드 성공, 배포 완료 (ML 45FA672D7769812B, MB 75A843623FB3432C).
+- 미검증: 인게임에서 아이템 선택 시 기즈모가 뜨는지, 지정한 대상에게 잡이 정상 실행되는지,
+  '성격' 표기가 모든 화면에 반영되는지.
+
+## MechBaby - 배포 폴더에서 한 수정을 워크스페이스로 역반영
+- 사용자가 게임 Mods 폴더 쪽 파일을 직접 고쳐서, 평소와 반대 방향으로 워크스페이스에 옮겼다.
+  - `Items_ArtificialWomb.xml`: 초월공학 자궁 설명의 "남편에게도" → "상대에게도".
+  - `Keys.xml`: "메카노이드 베이비" → "메카노이드 아기"(ModName, SettingsTitle).
+  - `Keys.xml`: `{0}와` → `{0}(와)과` 4곳(MenuLovin, MenuLovinNoBaby, MenuLovinPlain, LovinCompleted).
+    괄호가 앞에 오는 표기 규칙에 맞췄다.
+- 반영 후 배포본과 재대조했다. 남은 차이는 BOM 유무뿐이고 내용은 동일하다.
+  사용자가 편집한 배포본에서 BOM 이 빠져 있었는데, 재배포로 워크스페이스판이 덮어써 정리됐다.
+- MB 한국어 Keyed 전체를 훑어 `{0}와` 형태의 조사 표기가 더 남아 있지 않은지 확인했다. 없다.
+- 재배포 완료 (75A843623FB3432C).
+
+## MechLovers - 충전 침대 (메카가 정착민 옆에 누워 충전)
+- 연재글 피드백: "혼자 자는거 좀 그런데 메이드랑 같이 자게 해줘". 사용자 요청으로 충전 기능도 합쳤다.
+- 왜 안 됐나: 메카는 humanlike 가 아니라 바닐라 침대를 못 쓴다. 디컴파일로 확인한
+  `RestUtility.CanUseBedEver` 가 맨 앞에서 `p.RaceProps.IsMechanoid` 면 바로 false 를 돌려주고,
+  다음 줄 `p.RaceProps.Humanlike != bedDef.building.bed_humanlike` 에서 한 번 더 걸린다.
+- 우회 방식: 바닐라 수면 시스템을 열지 않고 자리만 빌린다. 메카에는 `needs.rest` 가 없어
+  `CanUseBedEver` / `CompAssignableToPawn_Bed` / `JobDriver_LayDown` 을 뚫는 쪽은 위험하다.
+  `Building_Bed.GetCurOccupant(slot)` 과 `RestUtility.CurrentBed` 이 소유권이 아니라
+  위치와 자세로만 판정한다는 점을 이용했다. 수면 칸 위에서 `pawn.jobs.posture` 를 눕는 값으로
+  두면 점유자로 인식되고 렌더러도 침대에 누운 모습으로 그린다. 바닐라 침대 로직은 건드리지 않는다.
+- `Need_MechEnergy.currentCharger` 는 일부러 설정하지 않는다. `PawnUtility.GetPosture` 가
+  `p.IsCharging()`(= currentCharger != null) 이면 자세를 무조건 Standing 으로 되돌리기 때문이다.
+  세웠다면 침대에 서 있는 그림이 됐을 것이다.
+- 추가 파일:
+  - `Building_ChargingBed.cs` (Building_Bed 상속). 기즈모로 메카 1기 배정, 전력/폐기물 처리.
+  - `JobDriver_MechChargeInBed.cs`. 빈 수면 칸으로 이동 후 자세 유지하며 충전.
+    예약은 바닐라 `JobDriver_LayDown` 과 같은 형태(maxPawns = SleepingSlotsCount, stackCount 0)로
+    맞췄다. 값이 다르면 ReservationManager 가 maxPawns 불일치로 정착민 예약을 거부한다.
+  - `JobGiver_MechChargeInBed.cs` (JobGiver_GetEnergy 상속). 자동 충전 임계값 판단은 상속받아
+    그대로 쓴다. 직접 임계값을 정하면 통제 그룹의 충전 임계 설정과 어긋난다.
+  - `MechLoversChargingBedDefOf.cs`, `Buildings_ChargingBed.xml`, `Jobs_ChargingBed.xml`,
+    `Patches/ThinkTree_ChargingBed.xml`, 한/영 Keyed 7키.
+- 씽크트리 패치: `Mechanoid` 트리의 `JobGiver_GetEnergy_Charger` 3곳(충전 유지/작업 모드/충전 모드)
+  앞에 Prepend. 디컴파일로 `PatchOperationInsert` 가 매치 전부를 순회하고 order 기본값이
+  Prepend 임을 확인했다. 배정이 없으면 null 을 돌려주므로 바닐라 충전기 동작은 그대로다.
+  `PatchOperationFindMod` 는 쓰지 않았다. 모드 이름으로 찾는데 Biotech About.xml 에 <name> 이 없다.
+  packageId 를 보는 `MayRequire="Ludeon.RimWorld.Biotech"` 로 걸었다.
+- 밸런스: 충전 속도와 폐기물 생성량을 바닐라 충전기와 동일하게 맞췄다(하루 50, 기체별
+  WastepacksPerRecharge 비례). 폐기물을 빼면 상위 호환 충전기가 되어 버린다.
+  체급은 Light/Medium 까지만 허용한다. 판정은 `Building_MechCharger.IsCompatibleWithCharger` 재사용.
+- 텍스처는 바닐라 2인용 침대를 그대로 쓴다. 전용 아트는 미정.
+- Release 빌드 성공, 배포 완료 (10A2F7399BD6E568). MechLovers 1.6 XML 85개 전부 파싱 검증 통과.
+- 미검증(전부 인게임 확인 필요): 건설 가능 여부, 기즈모 배정, 메카가 침대로 오는지,
+  누운 자세로 그려지는지, 정착민과 동시에 누울 수 있는지, 충전 속도와 폐기물, 저장/불러오기.
+
+## MA - 메이드노이드 전용 소모품 배터리
+- 사용자 아이디어. 충전기에서 멀리 떨어진 원정에서 기체가 멈춰 서는 것 말고 방법이 없었다.
+- 두 등급을 만들었다. 소형(25%), 대형(50%). 회복량은 고정 수치가 아니라
+  최대 에너지 대비 비율이다. 고정으로 두면 경량기에는 과하고 중량기에는 의미가 없어진다.
+  값은 `MaidnoidBatteryExtension.energyFraction` 으로 def 에 둬서 등급을 늘리기 쉽게 했다.
+- 메이드노이드 판정은 도감이 쓰던 기준을 그대로 재사용했다. 종족 또는 PawnKind 의
+  modContentPack packageId 가 실버솔 계열 6개 중 하나인지 본다. defName 접두어로 거르지 않은
+  이유는 애드온마다 이름 규칙이 다르고 새 애드온마다 목록을 손봐야 하기 때문이다.
+  복사본을 만들지 않으려고 `MaidnoidCodexCatalog.DivisionsByPackage` 를 private 에서 internal 로
+  바꾸고 `MaidnoidRaceUtil` 이 그것만 보게 했다. 도감의 다른 코드는 건드리지 않았다.
+- 조작은 ML 성격 주입기, MB 자궁과 같은 형태로 맞췄다. 아이템 선택 → '사용' 기즈모 →
+  대상 지정 → 가장 가까운 정착민이 들고 가서 사용. 모드마다 조작이 다르면 또 헤매게 된다.
+- 낱개 소모다. `stackCount > 1` 이면 `SplitOff(1)` 만 파괴한다. 더미째 사라지면 손해가 크다.
+- 도착 시점에 이미 가득 찼으면 소모하지 않고 잡을 끝낸다(JobDriver 의 FailOn).
+- 제작: 소형은 기계 작업대 + BasicMechtech + 제작 4, 대형은 조립 작업대 + HighMechtech + 제작 8.
+  네 def 이름(TableMachining, FabricationBench, BasicMechtech, HighMechtech)은 게임 Data 에서 확인했다.
+- 텍스처는 바닐라 PowerfocusChip 을 임시로 쓴다(경로 존재 확인). 대형은 색만 다르게 했다.
+- 신규 파일: `MaidnoidRaceUtil.cs`, `MaidnoidBattery.cs`, `JobDriver_UseMaidnoidBattery.cs`,
+  `Items_MaidnoidBattery.xml`, `Jobs_MaidnoidBattery.xml`, 한/영 Keyed `MaidnoidBattery.xml`.
+- Release 빌드 성공, 배포 완료 (E7BF0C473334885B). MA 1.6 XML 162개 전부 파싱 검증 통과.
+- 미검증: 인게임 제작, 기즈모 표시, 메이드노이드만 대상으로 잡히는지, 회복량 25/50%,
+  낱개 소모, 비메이드노이드 메카에 거부되는지.
+
+## MechLovers - 충전 침대 전용 텍스처
+- 생성 이미지(1024x1024, 투명 배경)를 받아 게임용 8장으로 가공했다.
+- 재료 색 영역(마스크) 추출:
+  - 프레임은 채도 5~7, 명도 96~120 이었고 콘솔(69), 베개(254), 담요(채도 53)와 겹치지 않아
+    채도<=20, 명도 85~160 으로 1차 분리했다.
+  - 1차 마스크는 케이블 링과 충전 패널 테두리까지 먹었다. 같은 회색이라 색으로는 못 가른다.
+    실측 결과 프레임 띠는 29~36px, 잡티는 26px 이하였다. 반지름 12 원판 침식으로 핵을 만들고
+    핵이 남은 연결 요소만 복원해(형태학적 재구성) 두께로 갈랐다. 45개 요소 중 6개만 남았다.
+- 밝기 보정: 재료 색 적용은 곱연산이라 어둡게만 만든다. 원본 프레임 명도 중앙값 117 로는
+  목재(133,97,67)를 곱하면 거의 검게 나온다. 프레임 영역만 1.91배 해 중앙값 224 로 올렸다.
+  게임 Data 에서 가져온 실제 재료 색 4종(강철/목재/은/플라스틸)으로 보정 전후를 비교해 확인했다.
+- 회전: 실제 배포 침대 모드(1505332648)의 텍스처를 픽셀 비교해 방향 규칙을 확정했다.
+  north = south 180도, east = south 반시계 90도(PIL ROTATE_90). 두 경우 모두 차이 0픽셀.
+  west 는 그 모드에 파일이 없어(엔진이 east 를 뒤집어 대체) ROTATE_270 으로 직접 만들어 넣었다.
+- 크기: 바닐라 2x2 침대 규격인 256x256 으로 축소했다(워크샵 모드 2개에서 확인).
+  마스크는 1024 에서 만들어 함께 축소한 뒤 임계값 128 로 이진화해 반투명 픽셀을 없앴다.
+- 파일 위치는 ML 관례를 따라 모드 루트 `Textures/` 아래에 두었다.
+  처음에 `1.6/Textures/` 에 넣었다가 기존 `Textures/Things/Item/MechLovers/` 를 보고 옮겼다.
+- `Buildings_ChargingBed.xml` 의 texPath 를 `Things/Building/MechLovers/ChargingBed` 로 교체했다.
+- 배포 완료 (10A2F7399BD6E568, 콘텐츠 9개). 게임 폴더에 8장 도착 확인.
+- 미검증: 인게임에서 4방향 회전이 맞게 나오는지, 재료별 색이 프레임에만 입혀지는지.
+
+## MechBaby - 자기 아이를 입양해야 하던 문제, 출산 이펙트
+- 출처: 연재글 7화 피드백.
+- (1) "내 아이인데 입양 뭐야!" — 원인은 주석에 삼켜진 인자였다.
+  `Hediff_MechGestation.cs` 의 PawnGenerationRequest 가
+    `kind: ...,  // biological parent race                faction: mech.Faction,`
+  한 줄로 뭉쳐 있어 `faction:` 인자가 통째로 주석 처리돼 있었다. 줄바꿈이 사라진 사고로 보인다.
+  결과적으로 아이가 faction=null 로 생성됐고, 바닐라 `Designator_Adopt.CanDesignateThing` 이
+  `t.Faction != Faction.OfPlayer` 에서 통과해 입양 대상이 됐다. 세력이 없으니 정착민이
+  아기를 요람으로 옮기지도 않았다("안전한 곳으로 이송이 안되길래"). 줄을 분리해 인자를 살렸다.
+  워크스페이스 전체(.cs)를 같은 형태(주석 뒤에 명명 인자가 붙은 줄)로 훑었고 다른 사례는 없다.
+- (2) "스파크 튀는거 뭐죠" — `JobDriver_ExtractBaby` 가 `EffecterDefOf.MechRepairing` 을 쓰고 있었다.
+  용접 불꽃이라 출산이 아니라 정비 장면으로 읽혔다. 바닐라 출산이 쓰는 `EffecterDefOf.Birth` 로
+  교체했다(`PregnancyUtility.ApplyBirthOutcome` 첫 줄에서 확인). 소리는 메카를 다루는 결이
+  남아야 해서 `RepairMech_Touch` 를 그대로 뒀다.
+- (3) "모유 나옴?" — 아직 손대지 않았다. 바닐라는 출산 시 산모에게 `HediffDefOf.Lactating` 을
+  붙이는데(`PregnancyUtility` 에서 확인) MB 는 붙이지 않는다. 메카가 수유를 하는가는 설계 판단이라
+  사용자 확인을 받기로 했다. MechanoidMilk 와의 연계 여지도 있다.
+- Release 빌드 성공, 배포 완료 (8CD8DFD0A7AC3737).
+- 미검증: 인게임에서 출산한 아이가 바로 정착민이 되는지, 요람으로 이송되는지, 출산 이펙트 변화.
+
+## MechBaby - 메카 산모 수유 (A안 채택)
+- 연재글 피드백 "모유 나옴?" 에 대한 후속. 사용자가 A안(바닐라 Lactating 그대로 붙이기)을 선택했다.
+- hediff 만 붙여서는 동작하지 않는다. 디컴파일로 관문 두 개를 더 찾았다.
+  - `ChildcareUtility.CanFeed` 가 `!mom.RaceProps.Humanlike` 이면 `MomNotHumanLike` 로 막는다.
+    수유 경로에서 산모 쪽 Humanlike 검사는 여기 한 곳뿐임을 확인했다(아기 쪽 검사는 아기가
+    사람이라 통과, `JobDriver_Breastfeed` 는 아기의 food need 만 본다).
+  - `HediffComp_Lactating.TryCharge` 가 `if (Pawn?.needs?.food != null)` 로 감싸여 있다.
+    메카는 food need 가 없어 젖이 영영 차지 않고 `CanBreastfeedNow` 가 계속
+    `MomNotEnoughMilk` 로 막힌다.
+- `Patch_MechLactation.cs` 추가.
+  - `CanFeed` postfix: 실패 사유가 정확히 `MomNotHumanLike` 이고, 대상이 food need 없는
+    메카이며, Lactating 을 갖고 있을 때만 통과시킨다. 다른 실패 사유는 건드리지 않는다.
+  - `HediffComp_Lactating.TryCharge` prefix: 메카는 식량 대신 에너지를 쓴다.
+    젖을 가득 채우는 동안 최대 에너지의 10% 를 소모하고, 에너지가 15% 아래면 만들지 않는다.
+    바닐라가 영양을 쓰고 굶주리면 젖이 마르는 것과 같은 자리의 규칙이다.
+    `charge` 가 private 이라 `AccessTools.FieldRefAccess` 로 접근한다.
+    사람은 prefix 가 true 를 반환해 바닐라 경로를 그대로 탄다.
+- `Hediff_MechGestation.DoBirth` 에 출산 시 `HediffDefOf.Lactating` 부여와
+  `baby.mindState.SetAutofeeder(mech, AutofeedMode.Urgent)` 를 추가했다. 둘 다 바닐라
+  `PregnancyUtility.ApplyBirthOutcome` 이 하는 것과 같은 처리다.
+- 부작용 점검: Lactating 의 `fertilityFactor 0.05` 가 걸리지만 MB 는 Fertility 스탯을 쓰지 않고
+  자체 배란 주기로 임신을 판정하므로 배란 체계에 영향이 없다(소스 전체 검색으로 확인).
+  `RemoveIfOtherHediff(Malnutrition)` 도 메카에는 걸리지 않는다.
+  10일간 수유가 없으면 severity 감소로 제거되는 것은 바닐라와 동일하게 둔다.
+- 패치 등록 확인: MB `HarmonyPatches` 가 `PatchAll` 을 호출하고 두 패치 모두 특성이 붙어 있다.
+  대상 시그니처 4개(CanFeed, BreastfeedFailReason 공개 여부, TryCharge 오버라이드 위치,
+  charge 필드명)를 디컴파일로 대조했다.
+- Release 빌드 성공, 배포 완료 (3A4BAFC07F585979).
+- 미검증: 인게임에서 젖 게이지가 차는지, 아기가 메카에게 자동으로 젖을 먹으러 가는지,
+  에너지 소모량이 체감상 적절한지.
+
+## 메이드노이드 배양 재료 2배 소모 - 조사 (우리 모드 아님, 미해결)
+- 사용자 제보: 배양에 재료가 2배 이상 들어간다. 정확히 2배인 경우가 있고 예전에는 강철이
+  끝없이 들어갔다. 로그는 남지 않는다. 추가 제보로 "배양 중간에 작업이 끊기면 그런다".
+- 우리 코드를 배제했다.
+  - `MaidnoidProductionPolicy` 는 `Bill_Mech.BillTick` prefix(정책 불허 시 틱 차단),
+    `BillStack.AddBill` prefix(추가 차단), 나머지는 전부 캐시 무효화용 관찰 postfix 다.
+    빌을 지우거나 정지시키거나 재료를 건드리는 코드가 없다.
+  - 워크스페이스 전체에서 `Bill.Reset()` 호출과 gestator `innerContainer` 조작이 없음을 확인했다.
+  - ProductionAdjuster 는 CompMilkable/CompShearable/CompEggLayer 등 동물 자원만 패치한다. 무관.
+  - 실버솔 6개 어셈블리에도 `Bill_ProductionMech`/`Building_MechGestator`/`Reset()` 참조가 없다.
+- 배제한 가설
+  - 세이브/로드로 재료 장부가 날아간다: `Bill_Autonomous.ExposeData` 가 `ingredients` 를 저장하지
+    않는 것은 맞지만, 그 목록은 레시피 표시용이고 실제 배달량은 `innerContainer` 에서 센다
+    (`AppendCurrentIngredientCount` 가 `innerContainer.TotalStackCountOfDef` 와 비교). 저장 대상이다.
+  - 주기마다 재소모: 재료 파괴는 `Notify_FormingCompleted` 의 `ClearAndDestroyContents` 한 곳뿐이다.
+    다주기 레시피도 재료는 한 번만 쓴다.
+- 좁혀진 지점: 수집(Gathering) 단계다. `Bill_Autonomous.Notify_BillWorkFinished` 가 잡을 끝까지
+  마쳤을 때만 Gathering -> Forming 으로 넘긴다. 중간에 끊기면 상태는 Gathering 으로 남고 이미
+  넣은 재료는 컨테이너에 남는다. 재시도 시 `WorkGiver_DoBill.TryFindBestIngredientsHelper` 가
+  `building_WorkTableAutonomous.innerContainer` 를 후보 목록에 넣어 기존 배달분을 인정하게 돼 있는데,
+  이 인정이 실패하면 한 벌을 더 가져온다. 제보의 "끊기면 2배"와 정확히 맞는 자리다.
+  다만 코드만 읽어서는 인정이 실패하는 조건을 특정하지 못했다.
+- 함께 발견(별건, 바닐라): `Building_MechGestator.Tick()` 이 `activeBill.BillTick()` 을 부르는데
+  `base.Tick()`(`Building_WorkTableAutonomous.Tick`)도 같은 호출을 한다. `CanWork()` 는 재정의되지
+  않아 항상 true 다. 즉 전력이 들어오고 통제관 조건이 맞으면 BillTick 이 틱당 두 번 돈다.
+  재료가 아니라 배양 속도가 2배가 되는 문제다.
+- 다음 확인: 바닐라 메카(예: 리프터)로도 같은 현상이 나는지. 나오면 바닐라 문제이고
+  메이드노이드 한정이면 실버솔 레시피 쪽을 봐야 한다.
+
+## MechLovers - 성격 부여기 7종에 제작법이 없던 문제
+- 연재글 질문: "고정 성격을 부여하는 전용 주입기는 상점에서도 어떠한 제작대에서도 본 적이 없다."
+- 확인 결과 사실이다. `PersonaGivers.xml` 의 7종에 `recipeMaker`, `tradeTags`,
+  `thingSetMakerTags` 가 전부 없어 개발자 모드 외에는 얻을 방법이 없었다.
+  About 설명에는 기능으로 적혀 있으므로 명백한 누락이다.
+- 추상 부모 `MechLovers_PersonaGiverBase` 에 `costList` + `WorkToMake` + `recipeMaker` 를 넣어
+  7종 전부에 제작법이 하나씩 생기게 했다. def 를 7개 새로 쓰지 않아도 되고 성격이 늘어도 따라온다.
+- 값은 성격 재부여기(무작위)를 기준으로 한 단계 올렸다.
+  재부여기: 조립 작업대 + Fabrication + 스페이서 부품 2 + 플라스틸 30 + 작업량 5000.
+  부여기(신규): 같은 작업대/연구 + 스페이서 부품 3 + 플라스틸 40 + 작업량 7000 + 제작 8.
+  원하는 성격을 지정하는 쪽이 무작위보다 비싸야 한다는 판단이다.
+- XML 파싱 검증 통과, 배포 완료 (10A2F7399BD6E568).
+- 미검증: 인게임 조립 작업대에 7종이 모두 뜨는지.
+
+## 연재글 질문 답변용 조사 (MechLovers, 코드 확인분)
+- 고백 확률 `MechLoversProposeUtil.ConfessChance`:
+  기본 0.20 + (정착민이 메카를 보는 의견, 양수면 x0.004 최대 +0.40 / 음수면 x0.002)
+  + 사교 스킬 x0.015(20레벨 +0.30) + 통제관이면 +0.10 + 성격 보정 + 반지 보정.
+  0.02~0.98 로 클램프.
+  전투 투입, 출산 경험, 보유 기간은 계산에 전혀 들어가지 않는다. 독자가 이상하게 느낀 이유다.
+  성격 보정 편차가 크다: 응석 +0.15, 상냥 +0.12, 충성 +0.10, 서투름 +0.05, 우아 -0.08, 새침 -0.12.
+  더 중요한 것은 의견 항이 지금까지 자라지 않았다는 점이다. 사회 상호작용 패치가 등록되지 않아
+  잡담이 일어나지 않았기 때문이다(이번 세션에서 수정함). 코드 주석도 그 위험을 예고하고 있었다.
+- 성공 시 `MechLovers_MechLover` 관계가 붙는다. 이것이 연인 상태다.
+- 실패 시 그 쌍에 15일 쿨타임(`RejectCooldownTicks` 900000틱)과 거절 기억이 붙는다.
+- 반지함은 성공했을 때만 소모된다(`carried.Destroy()`). 실패하면 바닥에 내려놓고 재사용 가능하다.
+- 부여하지 않았는데 성격이 있는 기체: `Comp_MechPersonality.PostSpawnSetup` 이 성격을 굴리지 않고
+  저장된 것만 복원한다. 즉 자동 부여가 있던 구버전에서 이미 붙은 기체들이다. 현재 코드로는
+  새로 생기지 않는다. 버그가 아니라 게이팅 변경 이전의 잔재다.
+
+## 정정 - "부여 안 했는데 성격이 있다"의 원인 (앞 항목의 설명이 틀렸다)
+- 앞에서 "자동 부여가 있던 구버전의 잔재"라고 적었는데 사실이 아니다.
+  창작마당판(3761101124) 어셈블리를 디컴파일해 확인한 결과, 게이팅 변경 자체가 아직 업로드되지
+  않았다. 공개판 `Comp_MechPersonality.PostSpawnSetup` 은 여전히 `EnsureRolled()` 를 부른다.
+  설정 검사도 없어 모든 메카노이드가 스폰 시 성격을 무조건 하나 굴린다.
+  주입기로만 부여되는 동작은 로컬 빌드에만 있다.
+- 따라서 공개판 사용자 기준으로는 "모든 메카에 성격이 있다"가 정상 동작이다.
+- 그런데 왜 일부만 성격이 보이는가: 표시의 문제였다.
+  창작마당판 def 를 대조한 결과 PersonalityDef 는 7종인데 `passiveHediff` 가 지정된 것은
+  Elegant, Diligent, Clumsy 3종뿐이다. Loyal, Prim, Clingy, Kind 4종은 hediff 가 없어
+  건강 탭에 아무것도 뜨지 않는다. 7종 중 3종만 보이므로 "잇는놈 없는놈 많음" 이 된다.
+  앞선 연재글의 "? 새침함 어디감?" 도 Prim 이 이 4종 중 하나여서다.
+- 이것이 단순한 표시 누락이 아닌 이유: 보이지 않는 성격도 고백 확률에는 그대로 들어간다.
+  Prim 은 -0.12, Clingy 는 +0.15 다. 즉 플레이어가 볼 수 없는 값이 확률을 최대 27%p 흔든다.
+  독자가 고백 확률을 무작위로 느낀 원인 중 하나다.
+- 결론: 성격 hediff 4종 추가의 우선순위를 올린다. 이것과 사회 상호작용 패치 등록,
+  두 가지가 성격 시스템을 플레이어가 읽을 수 있게 만드는 핵심이다.
+
+## MechLovers - 성격 hediff 4종 추가 (표시용)
+- 성격 7종 중 Loyal, Prim, Clingy, Kind 4종에 `passiveHediff` 가 없어 건강 탭에 아무것도 뜨지 않았다.
+  그래서 "성격 있는 기체와 없는 기체가 섞여 있다"로 보였다. 실제로는 넷 다 성격을 갖고 있었다.
+- `Hediffs_Personality.xml` 에 4종을 추가하고 `PersonalityDefs.xml` 에서 각각 연결했다.
+  7종 전부가 hediff 를 갖는지, 그 hediff 가 실제로 정의됐는지, 영문 번역이 있는지를
+  스크립트로 교차 대조해 확인했다(7/7 통과).
+- 능력치 배수는 넣지 않았다. 넷의 효과는 이미 코드에 있다.
+  Loyal `furyFactor 1.5` (`Patch_LoverDamage` 의 보호 격노 강도),
+  Prim `ringMultiplier 1.5` (`ConfessChance` 의 반지 보정 배수),
+  Clingy `bandwidthBonus 1` (`MechLoversUtil` 의 대역폭 가산),
+  Kind `synergyFactor 1.5` (`Patch_LoverDamage` 의 협공 강도).
+  hediff 에 또 배수를 주면 이중 적용이 된다.
+- 대신 설명에 그 실제 수치와 고백 확률 경향을 적었다. 보이지 않는 성격이 고백 확률을
+  최대 27%p 흔들고 있던 것이 독자 혼란의 원인이었으므로, 표시의 목적은 라벨이 아니라
+  "왜 이 기체는 고백을 안 받아주는가"를 읽을 수 있게 하는 데 있다.
+- 기존 3종(우아/성실/덜렁)은 능력치 배수를 갖고 신규 4종은 갖지 않는 비대칭이 남는다.
+  의도한 것이며 필요하면 나중에 조정한다.
+- 한/영 양쪽 추가, XML 3개 파싱 검증 통과, 배포 완료 (10A2F7399BD6E568).
+- 미검증: 인게임 건강 탭에 4종이 뜨는지, 기존 세이브의 기체에도 소급 적용되는지
+  (`Comp_MechPersonality.SyncPassive` 가 CompTickRare 마다 도므로 붙을 것으로 예상).
+
+## MechLovers - 성격 부여기를 제작에서 거래 전용으로 변경
+- 앞 항목에서 부여기 7종에 제작법을 붙였으나, 사용자 결정으로 거래로만 나오게 바꿨다.
+  추가했던 `recipeMaker` / `costList` / `WorkToMake` 를 되돌렸다.
+  무작위 재부여기(`MechLovers_PersonaInjector`)는 종전대로 조립 작업대에서 제작한다.
+- `tradeability` 를 `Sellable` 에서 `All` 로 바꿨다. 이것이 핵심이다.
+  디컴파일로 확인한 `TradeabilityUtility.TraderCanSell` 은 `Buyable` 또는 `All` 일 때만
+  true 를 반환한다. `Sellable` 은 플레이어가 팔 수만 있다는 뜻이라, 이 줄을 안 고치면
+  tradeTags 를 붙여도 상점 목록에 영영 뜨지 않는다.
+- `tradeTags` 에 `ExoticMisc` 를 넣었다. 게임 Data 에서 이 태그를 취급하는 TraderKindDef 를
+  대조해 변방 정착지, 변방 상단, 외래품 궤도 상선, 제국 상인 4곳에서 모두 나옴을 확인했다.
+  특정 상인만 기다릴 필요가 없어 "상점에서 본 적이 없다"는 제보 상황을 피할 수 있다.
+- Biotech 전용 상인 태그가 있는지도 찾아봤으나 존재하지 않는다.
+- MarketValue 260 은 그대로 두었다. 필요하면 조정한다.
+- XML 파싱 검증 통과, 제작 경로가 남지 않았음을 확인, 배포 완료 (10A2F7399BD6E568).
+- 미검증: 인게임에서 실제로 상인 목록에 뜨는지.

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Setting_PersonaReroll>Allow persona reroll/assign</MechLovers_Setting_PersonaReroll>
   <MechLovers_Setting_PersonaReroll_Tip>Allows changing a mech's personality with persona injectors.</MechLovers_Setting_PersonaReroll_Tip>
@@ -6,5 +6,12 @@
   <MechLovers_Setting_MechSocial_Tip>Lets mechanoids chat with each other and with colonists. Turn off to stop mechs from taking part in social interactions.</MechLovers_Setting_MechSocial_Tip>
   <MechLovers_Menu_PersonaReroll>Reroll {0}'s persona</MechLovers_Menu_PersonaReroll>
   <MechLovers_Menu_PersonaApply>Give {0} the '{1}' personality</MechLovers_Menu_PersonaApply>
-  <MechLovers_PersonaReroll_Done>{0}'s persona has been reformed - now '{1}'.</MechLovers_PersonaReroll_Done>
+  <MechLovers_PersonaReroll_Done>{0}'s personality has been reformed. It is now '{1}'.</MechLovers_PersonaReroll_Done>
+  <MechLovers_Gizmo_UseInjector>Use</MechLovers_Gizmo_UseInjector>
+  <MechLovers_Gizmo_UseInjector_Desc>Pick a mechanoid whose personality should change. The nearest colonist will carry the injector over and use it.</MechLovers_Gizmo_UseInjector_Desc>
+  <MechLovers_Gizmo_SelectMech>Select a mechanoid whose personality should change.</MechLovers_Gizmo_SelectMech>
+  <MechLovers_Gizmo_AlreadySamePersonality>{0} already has that personality.</MechLovers_Gizmo_AlreadySamePersonality>
+  <MechLovers_Gizmo_NoWorker>No colonist can reach both the injector and the target.</MechLovers_Gizmo_NoWorker>
+  <MechLovers_Gizmo_InjectorForbidden>This item is forbidden.</MechLovers_Gizmo_InjectorForbidden>
+  <MechLovers_Gizmo_AlreadySameShort>already has this personality</MechLovers_Gizmo_AlreadySameShort>
 </LanguageData>
