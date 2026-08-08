@@ -247,3 +247,87 @@ Codex reviewed all six released mods for workshop update readiness. Claude indep
 **Applied (Claude, 2026-07-21):** GPT 권장 Prefix로 교체 — InRegenerate + __instance.TerrainAt(c)가 OurTerrains(Soil/SoilRich/WaterShallow/HotSpring)에 속할 때만 __result=null. 재빌드/배포(해시 7B4D60CEC139E56C).
 
 **Decision (2026-07-21, 인게임 확인 후):** A 유지. 내부 블렌딩(물↔흙↔비옥토↔온천)은 자연스러워짐 — 실제 개선이라 유지. 정원 외곽(정원↔금속 갑판)은 Substructure(renderPrecedence=399, edgeType=Hard) vs 흙(340) 때문에 엔진 규칙상 페이드 불가로 확정 — FoundationAt 우회와 무관. GG-002는 "내부 경계 개선 완료 / 외곽 마감 미해결(부분 완료)". 외곽은 precedence 해킹 대신 '정원 테두리/프레임' 디자인으로 후속(GG-003, LATER). GPT 최종 추천도 동일(당장 되돌리지 않기, 완료 아닌 부분 완료로 관리).
+
+---
+
+## ML-HB-001 - 충전 침대·하렘 침대 인게임 대응 교차 검토 (2026-08-08)
+
+**판정:** 폐기물 제거와 하렘 침대 틱 캐시는 유지. 충전 침대에는 확인된 기능 문제 2건이 남아 있다.
+
+1. **폐기물 대응:** 최초 `CompProperties_ThingContainer` 추가는 즉시 발생한 null 원인은 막았지만,
+   기존 침대가 저장된 세이브에는 comp 노드가 없어 `innerContainer`가 null이 되는 마이그레이션 문제를
+   만들었다. 후속 변경에서 폐기물 comp 쌍을 모두 제거했고 현재 XML·배포 DLL도 그 상태다. 붙여 넣은
+   최초 보고의 `폐기물이 가득 참` 인스펙트 안내는 현재판에는 적용되지 않는다.
+2. **하렘 침대 캐시:** 하렘 침대에만 제한되고 `DeSpawn`에서 항목을 제거하며, 작업공간과 배포 DLL 해시도
+   일치한다. 동일 틱 안에서도 폰이 눕거나 일어날 수 있어 최대 한 틱 낡은 목록을 반환할 수 있다는
+   정확성 한계는 있으나, 현재 사용처의 연인 탐색·효과 확산에서는 치명적이지 않다. 성능 수정은 유지한다.
+3. **충전 침대 슬롯 충돌(확인):** `FreeSlotFor`가 `OwnersForReading`을 보지 않고 첫 빈 물리 슬롯을
+   반환한다. 바닐라는 소유자의 슬롯을 배정 목록 인덱스로 고정한다. 따라서 메카가 깨어 있는 소유자의
+   슬롯을 먼저 차지하거나, 두 사람이 소유한 침대에 세 번째 예약자로 들어가 정착민 취침을 막을 수 있다.
+4. **충전 속도·UI(확인):** 커스텀 충전은 눕는 자세를 위해 `currentCharger`를 설정하지 않는다.
+   그 결과 `Need_MechEnergy.FallPerDay`가 계속 적용되어 하루 50 회복 코드의 실효치는 기본 활성 소모
+   10을 뺀 약 40이다. `GUIChangeArrow`도 커스텀 충전을 알지 못한다.
+5. **`StopDead` 설명(부분):** 바닐라와 같은 호출을 추가한 것은 안전하지만 `PawnUtility.GetPosture`는
+   경로 상태를 보지 않고 `jobs.posture`와 `IsCharging`만 본다. 따라서 이것이 서 있던 원인이었다는
+   설명은 확인되지 않았다. 인게임 자세 결과는 별도 검증이 필요하다.
+
+**다음 수정 기준:** 메카는 현재 누운 자기 슬롯은 유지하되 새 슬롯은 미배정 슬롯에서만 고른다.
+충전 보정과 UI 표시는 `currentCharger`를 건드리지 않는 단일 헬퍼/패치로 묶어 자세 판정과 경쟁하지 않게 한다.
+
+---
+
+## MA-004 - 지휘 임플란트·퇴각·1장 6편 첫 인게임 교차 검토 (2026-08-08)
+
+**판정:** 연결 생성 자체는 확인됐지만 생성 오류와 퇴각 전환 결함이 있었다. 원인 4건을 확인해 수정·배포했다.
+
+1. **임플란트 부위 오류(확인):** 바닐라 `StartingHediff`에는 부위 필드가 없고
+   `HealthUtility.AddStartingHediffs`는 `pawn.health.AddHediff(def)`만 호출한다. 따라서
+   `ImplantHediffBase`를 그대로 시작 헤디프로 넣으면 `Hediff_Implant.PostAdd`가 null Part를 보고한다.
+   전용 `Hediff_Implant` 하위 클래스가 base `PostAdd` 전에 뇌를 지정하도록 고쳤다.
+2. **퇴각 지연(확인):** 기존 `LordJob_ExitMapBest`는 `LordToil_ExitMap`의
+   `interruptCurrentJob`를 false로 생성한다. 새 Lord에 들어가도 진행 중 공격 잡은 끝나지 않았다.
+   전용 Lord가 이 옵션을 true로 사용하며, 60틱 검사에 맞춘 1~2초 경직 종료와 동시에 퇴각 duty를 적용한다.
+3. **이름 표시(확인):** 전체 이름을 `NameSingle`에 넣어 `ToStringShort`도 전체 이름이 됐다.
+   `NameTriple(first, nick, last)`로 분리해 지도에서는 `하운드`, 정보창에서는 전체 이름을 사용한다.
+4. **생포 후 진행 정지 위험(확인):** 1-6의 `WaveDefeated`가 `IsPrisonerOfColony`를 제외하지 않았다.
+   포로가 의식을 회복하면 적으로 계속 추적될 수 있어 1-7 발행이 막힌다. 포로를 격퇴 판정에 포함했다.
+
+**저장 호환:** 기존 통짜 이름은 해당 PawnKind와 알려진 정확한 문자열이 함께 맞을 때만 변환한다.
+null 부위 임플란트가 로드 중 제거된 기존 간부는 PawnKind의 `startingHediffs` 계약을 확인한 뒤 뇌에 복구한다.
+진행 중인 1-6은 다음 틱 판정에서 포로를 제거하므로 다시 발행할 필요가 없다.
+
+**재검증:** 반장 다운 직후 1~2초 경직, 즉시 공격 중단, 실제 지도 이탈과 짧은 이름 `하운드`를 확인한다.
+
+**인게임 확인(2026-08-08):** 생포한 반장을 사용한 1-7에서 `회수대 반장 심문 결과` 편지와 생포 전용
+본문이 정상 출력됐다. 생포 마일스톤부터 후속 퀘스트 완료까지의 경로는 확인 완료다. 다음 세션에는
+수정판 반장 사망 직후 지휘 메이드노이드의 경직·즉시 퇴각과 1-7 잔해 분석 분기를 확인한다.
+
+**추가 인게임 결함(2026-08-08):** 유니카 이름 풀이 성·이름 각 8개라 짧은 이름 후보가 고갈되어 한 습격에
+`하린` 3명, 완전히 같은 `베르크 하린` 2명이 생성됐다. `NameResolvedFrom`이 `UsedThisGame`을 검사하지만
+150회 실패 뒤 마지막 중복을 반환하는 바닐라 경로를 확인했다. 두 적대 문화의 성·이름을 각 32개로 늘렸다.
+또한 하운드는 `fixedGender` 누락으로 여성 생성이 가능했으므로 남성으로 고정했다.
+
+라이언하트 코어가 봉인된 중앙 유적에 들어간 직접 원인은 `TryDeliverRecoveredCore`의
+`GenPlace.TryPlaceThing(core, targetMap.Center, ..., ThingPlaceMode.Near)`였다. 접근성 검사가 없었다.
+반장/시체/플레이어 폰 순으로 기준점을 고르고, 기존 퀘스트 코어는 플레이어 폰이 OnCell로 도달할 수 없을 때
+저장 플래그를 사용해 한 번만 재배치하도록 수정했다.
+
+---
+
+## ML-HB-002 - ASEL 안전 가드·하렘 침대 2차 성능 검토 (2026-08-08)
+
+**판정:** Claude의 ASEL 원인 분석과 MechLovers 가드는 맞다. 하렘 침대 1차 캐시는 안전하지만
+프로파일러에 남은 비용을 다루지 못해 2차 수정이 필요했다.
+
+1. `PawnComponentsUtility`의 관계 추적기 생성 조건과 `TryInteractRandomly`의 워커 가중치 계산 경로를
+   대조했다. 공용 `IsSocialMech`의 `p.relations == null` 가드는 시작/수신 양쪽 후보를 함께 닫으며,
+   외부 모드를 패치하지 않는 방향이 맞다.
+2. 충전 침대 슬롯 보존과 전용 `BodyAngle` 패치는 바닐라 1.6 구현과 일치한다. 각도 패치는
+   `Building_ChargingBed`에 실제로 누운 메카만 대상으로 하므로 다른 침대와 다운 상태를 침범하지 않는다.
+3. 5명 기준 `JobDriver_JoinHaremBed` 76.7us/호출, 19.95%가 남았다. `CanUseBedNow` 안의
+   `AnyUnoccupiedSleepingSlot`이 점유 캐시와 별도로 전 칸을 매 인원·매 틱 스캔하고, 전체 침대
+   유효성 검사도 매 틱 반복되는 것을 확인했다. 점유 캐시를 단일 소유자로 합치고 전체 검사를
+   처음 60틱 간격으로 제한한 뒤 사용자 결정에 따라 게임 내 6시간(15,000틱)으로 늘렸다.
+   소멸·금지·하렘 해제는 기존 실패 조건이 즉시 처리한다.
+4. 두 모드 Release 빌드와 XML 파싱, 로컬 배포·해시 일치를 확인했다. 실제 TPS 수치와 충전 침대
+   방향은 다음 인게임에서 재확인한다.

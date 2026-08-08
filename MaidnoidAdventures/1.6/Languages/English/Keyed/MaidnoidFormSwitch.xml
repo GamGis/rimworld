@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FormSwitch_ToDecisive>Deploy decisive form</MaidnoidAdventures_FormSwitch_ToDecisive>
+  <MaidnoidAdventures_FormSwitch_ToBase>Return to base form</MaidnoidAdventures_FormSwitch_ToBase>
+  <MaidnoidAdventures_FormSwitch_Desc>Swap the chassis to {0}. The name, relationships, mission progress and control group are all kept. Damage and injuries do not carry over to the new chassis.</MaidnoidAdventures_FormSwitch_Desc>
+  <MaidnoidAdventures_FormSwitch_Confirm>Swap {0}'s chassis to {1}.\n\nThe name, relationships and accumulated mission progress carry over. This can be reversed at any time.\n\nProceed?</MaidnoidAdventures_FormSwitch_Confirm>
+  <MaidnoidAdventures_FormSwitch_Done>{0} has finished swapping chassis.</MaidnoidAdventures_FormSwitch_Done>
+  <MaidnoidAdventures_FormSwitch_NoOverseer>Must be connected to a mechanitor to switch form.</MaidnoidAdventures_FormSwitch_NoOverseer>
+  <MaidnoidAdventures_FormSwitch_NoBandwidth>Needs {0} more bandwidth. {1} is free right now.</MaidnoidAdventures_FormSwitch_NoBandwidth>
+  <MaidnoidAdventures_FormSwitch_Unavailable>Cannot switch form right now.</MaidnoidAdventures_FormSwitch_Unavailable>
+</LanguageData>

@@ -12,6 +12,8 @@ namespace HaremBed
     public class JobDriver_JoinHaremBed : JobDriver
     {
         private const TargetIndex BedInd = TargetIndex.A;
+        // 드문 소유권·죄수 상태 등의 전체 재검증. RimWorld 시간으로 6시간.
+        private const int FullBedValidityCheckInterval = 15000;
         private Building_Bed Bed => (Building_Bed)job.targetA.Thing;
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
@@ -42,6 +44,26 @@ namespace HaremBed
 
             // 바닐라 취침 토일 (자체 예약 없음 → 우리 예약 캡 유지)
             Toil lay = Toils_LayDown.LayDown(BedInd, true, true, true, true);
+
+            // 바닐라 LayDown은 CanUseBedNow 전체 검사를 매 틱 실행한다. 하렘 침대에서는
+            // 그 검사가 AnyUnoccupiedSleepingSlot, CurrentBed, 배정/이념 패치를 거치며
+            // 침대 인원수만큼 중복되어 잡 틱의 대부분을 차지한다.
+            //
+            // 소멸·금지·하렘 해제는 위의 전역 실패 조건이 즉시 잡는다. 나머지 드문
+            // 상태 변화(소유권, 죄수/노예 상태, 화재, 진공 등)는 게임 내 6시간마다 재검증한다.
+            // Toils_LayDown이 예상과 달리 여러 종료 조건을 갖게 된 게임 버전에서는
+            // 안전하게 바닐라 동작을 유지한다.
+            if (lay.endConditions.Count == 1)
+            {
+                lay.endConditions.Clear();
+                lay.FailOn(() => pawn.IsHashIntervalTick(FullBedValidityCheckInterval)
+                    && Toils_Bed.BedNoLongerUsable(pawn, Bed, job.def.makeTargetPrisoner));
+            }
+            else
+            {
+                Log.WarningOnce("[HaremBed] Unexpected LayDown end-condition count; "
+                    + "keeping vanilla per-tick bed validation.", 1937465201);
+            }
             yield return lay;
         }
     }

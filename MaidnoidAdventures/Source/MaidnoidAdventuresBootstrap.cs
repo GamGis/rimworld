@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using HarmonyLib;
 using Verse;
 
@@ -12,6 +12,9 @@ namespace MaidnoidAdventures
         static MaidnoidAdventuresBootstrap()
         {
             var harmony = new Harmony(HarmonyId);
+            TryInstall(
+                "form switch gizmo",
+                () => Patch_Pawn_GetGizmos_MaidnoidFormSwitch.TryInstall(harmony));
             TryInstall(
                 "Marina choice integration",
                 () => MarinaChoiceIntegration.TryInstall(harmony));

@@ -54,6 +54,7 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_NeoShenlong";
         private const string ShurikeKindDefName = "Mech_Shurike";
         private const string HoneywingKindDefName = "Mech_Honeywing";
+        private const int FlightUnitCountPerKind = 5;
         private const int BriefingToRaidDelayTicks = 120000;
         private const int RaidRetryTicks = 2500;
 
@@ -187,15 +188,15 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            var roster = new List<PawnKindDef>
+            var roster = new List<PawnKindDef>(
+                FlightUnitCountPerKind * 2);
+            for (int index = 0;
+                 index < FlightUnitCountPerKind;
+                 index++)
             {
-                shurike,
-                shurike,
-                shurike,
-                honeywing,
-                honeywing,
-                honeywing
-            };
+                roster.Add(shurike);
+                roster.Add(honeywing);
+            }
             if (!MaidnoidFixedRaidUtility.TrySpawnEdgeAssault(
                 targetMap,
                 faction,

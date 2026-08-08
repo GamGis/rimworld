@@ -8,7 +8,7 @@
   <MaidnoidAdventures_ChapterTwo_BriefingLabel>비행 편대 접근 신호</MaidnoidAdventures_ChapterTwo_BriefingLabel>
   <MaidnoidAdventures_ChapterTwo_BriefingText>현지 전선 준비 완료 신호에 응답해 신 셴롱 상회의 소규모 비행 편대가 방향을 틀었습니다.\n\n“자, 지상에서 날아다니는 애들을 쫓아다니면 저쪽 뜻대로 되는 거야. 엄폐 지키고, 내려오는 순간만 끊어 내자. 이 전투가 끝나면 다음 회선도 열 수 있어.”\n\n편대는 며칠 이내 도착할 것으로 보입니다. 솔티라이언이 정착지의 사격 진지를 점검하기 시작했습니다.</MaidnoidAdventures_ChapterTwo_BriefingText>
   <MaidnoidAdventures_ChapterTwo_RaidLabel>신 셴롱 비행 편대</MaidnoidAdventures_ChapterTwo_RaidLabel>
-  <MaidnoidAdventures_ChapterTwo_RaidText>{0} 소속 비행 편대가 정착지로 진입합니다. 슈라이크 3기와 허니윙 3기로 이루어진 카피 편대입니다.\n\n엄폐와 집중 사격으로 각 기체가 착륙하거나 사선에 들어오는 순간을 노리십시오.</MaidnoidAdventures_ChapterTwo_RaidText>
+  <MaidnoidAdventures_ChapterTwo_RaidText>{0} 소속 비행 편대가 정착지로 진입합니다. 슈라이크 5기와 허니윙 5기로 이루어진 카피 편대입니다.\n\n엄폐와 집중 사격으로 각 기체가 착륙하거나 사선에 들어오는 순간을 노리십시오.</MaidnoidAdventures_ChapterTwo_RaidText>
 
   <MaidnoidAdventures_ChapterTwo_DebugIssued>1장 9편 전선 단결 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterTwo_DebugIssued>
   <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>1장 9편 전선 단결 임무를 발행할 수 없습니다.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>

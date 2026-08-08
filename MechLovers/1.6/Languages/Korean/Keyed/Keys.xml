@@ -14,4 +14,8 @@
   <MechLovers_Gizmo_SelectMechForBed>이 침대에서 충전할 메카노이드를 선택하세요.</MechLovers_Gizmo_SelectMechForBed>
   <MechLovers_Gizmo_MechTooHeavy>{0}(은)는 이 침대에 누울 수 없는 체급입니다.</MechLovers_Gizmo_MechTooHeavy>
   <MechLovers_Inspect_AssignedMech>배정된 기체: {0}</MechLovers_Inspect_AssignedMech>
+  <MechLovers_OpinionLabel>의견</MechLovers_OpinionLabel>
+  <MechLovers_Inspect_NoPower>전력 없음</MechLovers_Inspect_NoPower>
+  <MechLovers_Inspect_WasteFull>폐기물이 가득 참</MechLovers_Inspect_WasteFull>
+  <MechLovers_Inspect_Charging>충전 중</MechLovers_Inspect_Charging>
 </LanguageData>

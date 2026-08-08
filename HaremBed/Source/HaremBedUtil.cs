@@ -1,5 +1,6 @@
 using RimWorld;
 using Verse;
+using HaremBed.Patches;
 
 namespace HaremBed
 {
@@ -85,18 +86,7 @@ namespace HaremBed
         public static int CountPileOccupants(Building_Bed bed)
         {
             if (bed == null || !bed.Spawned) return 0;
-            int count = 0;
-            foreach (IntVec3 cell in bed.OccupiedRect())
-            {
-                var things = bed.Map.thingGrid.ThingsListAt(cell);
-                for (int i = 0; i < things.Count; i++)
-                {
-                    Pawn pawn = things[i] as Pawn;
-                    if (pawn != null && pawn.CurJob != null && pawn.GetPosture().InBed())
-                        count++;
-                }
-            }
-            return count;
+            return HaremBedOccupancyCache.Get(bed).Count;
         }
 
         // 배정 순서가 바뀌어도 잠자리가 흔들리지 않도록 pawn ID로 물리 슬롯을 고른다.

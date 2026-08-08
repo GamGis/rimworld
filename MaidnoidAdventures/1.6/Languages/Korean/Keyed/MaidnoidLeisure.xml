@@ -4,6 +4,8 @@
   <MaidnoidAdventures_Leisure_DailyUsed>오늘은 이미 함께 시간을 보냄</MaidnoidAdventures_Leisure_DailyUsed>
   <MaidnoidAdventures_Leisure_Locked>호감도 {0} 필요</MaidnoidAdventures_Leisure_Locked>
   <MaidnoidAdventures_Leisure_NoDestination>함께 시간을 보낼 만한 안전한 장소를 찾지 못했습니다.</MaidnoidAdventures_Leisure_NoDestination>
+  <MaidnoidAdventures_Leisure_NotHungry>지금은 함께 식사할 만큼 배가 고프지 않습니다.</MaidnoidAdventures_Leisure_NotHungry>
+  <MaidnoidAdventures_Leisure_NoFood>먹을 수 있는 식사를 찾지 못했습니다.</MaidnoidAdventures_Leisure_NoFood>
   <MaidnoidAdventures_Leisure_GroupTitle>따라나선 메이드노이드들</MaidnoidAdventures_Leisure_GroupTitle>
   <MaidnoidAdventures_Leisure_GroupPrompt>{0}(와)과 {2}(을)를 하려던 참에 {1}(이)가 관심을 보입니다. 모두 함께 갈까요?</MaidnoidAdventures_Leisure_GroupPrompt>
   <MaidnoidAdventures_Leisure_Together>다 같이 간다</MaidnoidAdventures_Leisure_Together>

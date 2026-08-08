@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -13,6 +13,9 @@ namespace MaidnoidAdventures
         public static JobDef MaidnoidAdventures_SpendTimeWithMaidnoid;
         public static JobDef MaidnoidAdventures_JoinMaidnoidLeisure;
         public static JobDef MaidnoidAdventures_TalkToMaidnoid;
+        public static JobDef MaidnoidAdventures_ExtractBioAuthCommandImplant;
+        public static HediffDef MaidnoidAdventures_ReauthorizedCommandImplant;
+        public static ThingDef MaidnoidAdventures_RecoveredBioAuthCommandImplant;
         public static ThoughtDef MaidnoidAdventures_NamedMaidnoidLeisure;
 
         static MaidnoidAdventuresDefOf()
@@ -350,6 +353,12 @@ namespace MaidnoidAdventures
                         Sortie,
                         MessageTypeDefOf.PositiveEvent,
                         false);
+
+                    // 라이언하트 코어를 전부 되찾은 순간이 결전 사양의 근거다.
+                    // 종전에는 이 마일스톤을 아무도 부여하지 않아
+                    // 솔티버스터 배양과 형태 전환이 영영 잠겨 있었다.
+                    MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                        MaidnoidMilestone.SortieBusterUnlocked);
                 }
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;

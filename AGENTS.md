@@ -1,6 +1,17 @@
-# RimWorld Mod Workspace Guide
+﻿# RimWorld Mod Workspace Guide
 
 This directory is the shared source workspace for Codex and Claude Code. Read this file before inspecting, editing, building, or reviewing any mod.
+
+## Documents
+
+- `AGENTS.md` (this file): rules to follow. Read before any change.
+- `RIMWORLD_NOTES.md`: engine traps confirmed by decompiling the game. Read the relevant
+  section before building something in an area you have not touched before.
+- `WORK_QUEUE.md`: what is planned, in progress, and decided. Design records live here.
+- `MAdocuments/`: MaidnoidAdventures lore and scenario design.
+- `archive/CHANGES.log`: what was actually built, in order. Reference only, when you need
+  the history of one specific change. Not meant to be read front to back.
+- `archive/CROSS_REVIEW.md`: past cross-agent review rounds.
 
 ## Source Of Truth
 
@@ -14,11 +25,12 @@ This directory is the shared source workspace for Codex and Claude Code. Read th
 ## Collaboration Protocol
 
 1. Read the relevant code, XML, About metadata, and existing work before proposing or editing a change.
-2. Check `CHANGES.log` first. Append a factual entry after meaningful work; do not rewrite history.
-3. Preserve existing user changes. Never use destructive Git commands or overwrite unrelated files.
-4. Use small, scoped edits. Prefer an existing helper, component, or Def pattern over a parallel implementation.
-5. Treat unverified claims from any AI as hypotheses. Confirm them against source, XML, game logs, or the relevant DLL before acting.
-6. When handing work between agents, record: changed files, build result, deployment status, in-game checks performed, and remaining uncertainty.
+2. Read `RIMWORLD_NOTES.md` before touching an unfamiliar engine area. It records the traps we already paid for, each one confirmed against the decompiled game.
+3. Append a factual entry to `archive/CHANGES.log` after meaningful work; do not rewrite history. That file is the implementation record, consulted when you need the history of a specific change rather than read start to finish.
+4. Preserve existing user changes. Never use destructive Git commands or overwrite unrelated files.
+5. Use small, scoped edits. Prefer an existing helper, component, or Def pattern over a parallel implementation.
+6. Treat unverified claims from any AI as hypotheses. Confirm them against source, XML, game logs, or the relevant DLL before acting.
+7. When handing work between agents, record: changed files, build result, deployment status, in-game checks performed, and remaining uncertainty.
 
 ## RimWorld Modding Rules
 
@@ -52,7 +64,7 @@ For a review, lead with real bugs or risks, cite the exact file and line where p
 
 ## Current Workspace Notes
 
-- MechLovers, MechBaby, CozyCompanions, and MaidnoidAdventures have active cross-mod work. Check their current `Source` and `CHANGES.log` entry before editing.
+- MechLovers, MechBaby, CozyCompanions, and MaidnoidAdventures have active cross-mod work. Check their current `Source` and `archive/CHANGES.log` entry before editing.
 - MaidnoidAdventures uses optional Silversol mods. Character-specific integrations must remain soft dependencies and preserve the original workshop mods unchanged.
 - Before writing MaidnoidAdventures lore, dialogue, rewards, or quests, check `MAdocuments/SILVERSOL_SOURCE_LORE.md`; it indexes the five original mods' Korean ThingDef lore plus related recipes, abilities, hediffs, and Keyed dialogue.
 - MoreRaces and CozyAura cache work are queued. Do not start them incidentally while changing another mod.

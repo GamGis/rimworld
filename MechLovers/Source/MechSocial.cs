@@ -43,6 +43,22 @@ namespace MechLovers
             if (p.Faction == null || !p.Faction.IsPlayer) return false;  // 아군 메카만
             if (p.Dead || p.Destroyed || p.Downed || !p.Spawned) return false;
 
+            // 관계 추적기가 없으면 대화 후보로 내보내지 않는다.
+            //
+            // 바닐라는 Humanlike 게이트 덕분에 상호작용 상대에게 relations 가 반드시 있다.
+            // 그래서 InteractionWorker 들은 `recipient.relations.OpinionOf(...)` 를 null 검사 없이 쓴다.
+            // 바닐라뿐 아니라 다른 모드의 워커도 전부 그렇게 쓴다.
+            //
+            // 그런데 메카의 relations 는 `PawnComponentsUtility` 에서
+            // `IsFlesh` 이거나 `MechanitorUtility.IsPlayerOverseerSubject(pawn)` 일 때만 생긴다.
+            // 즉 감독관에 연결되지 않은 아군 메카는 추적기가 없다.
+            // 그 폰을 후보로 내보내면 상대 모드의 워커가 매 틱 NullReferenceException 을 던진다.
+            // 실제로 모노린 레이스(ASEL)의 InteractionWorker_Propagation 에서 그 사고가 났다.
+            //
+            // 우리가 추적기를 대신 만들어 주지는 않는다. 관계는 청혼과 결혼에서만 생기고
+            // (MechLoversProposeUtil, MechWedding), 그 전에 만들어 두면 저장 데이터만 늘어난다.
+            if (p.relations == null) return false;
+
             // 자체 종료(휴면) 중이면 대화 불가 — CompCanBeDormant.Awake (디컴파일 확인)
             CompCanBeDormant dorm = p.TryGetComp<CompCanBeDormant>();
             if (dorm != null && !dorm.Awake) return false;

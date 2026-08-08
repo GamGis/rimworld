@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_MagnaContact_Awaiting>PA-00 스틸모르건의 비인가 회선에 응답해야 합니다.</MaidnoidAdventures_MagnaContact_Awaiting>
   <MaidnoidAdventures_MagnaContact_Complete>스틸모르건과 첫 교신을 마쳤습니다.</MaidnoidAdventures_MagnaContact_Complete>
@@ -36,4 +36,30 @@
 
   <MaidnoidAdventures_MagnaDebug_Issued>마그나 3장 임무 발행을 요청했습니다.</MaidnoidAdventures_MagnaDebug_Issued>
   <MaidnoidAdventures_MagnaDebug_Failed>현재 조건에서는 마그나 3장 임무를 발행할 수 없습니다.</MaidnoidAdventures_MagnaDebug_Failed>
+  <MaidnoidAdventures_MagnaArrival_Intro_Low>복원된 통로 끝에서 긴 머리의 기체 윤곽이 팔짱을 낀 채 화면을 노려봅니다. 아직 영상 차단은 풀리지 않았습니다.
+
+“네가 통제관이냐? 먼저 말해 두는데, 내려가는 건 내 본체가 아냐. 그 덩치를 행성 표면에 들이밀었다간 정착지가 아니라 지형부터 바뀌어.”
+
+윤곽이 손끝으로 창을 넘기다 멈춥니다. 모르건이 넘긴 장부인 듯합니다.
+
+“{0} 스코어. 그 할망구 가게에서는 잔돈 취급이겠네.”
+
+잠깐 침묵이 흐르고, 어조가 조금 누그러집니다.
+
+“…뭐, 시작이 얇은 건 흉이 아니지. 나도 처음부터 함포를 달고 나온 건 아니니까. 본체랑 연결된 현지 운용 기체가 하나 갈 거야. 무장은 모르건이 죄다 잠가 놨지만, 숫자 채우는 건 같이 하면 돼.”</MaidnoidAdventures_MagnaArrival_Intro_Low>
+  <MaidnoidAdventures_MagnaArrival_Intro_High>복원된 통로 끝에서 긴 머리의 기체 윤곽이 팔짱을 낀 채 화면을 노려봅니다. 아직 영상 차단은 풀리지 않았습니다.
+
+“네가 통제관이냐? 먼저 말해 두는데, 내려가는 건 내 본체가 아냐. 그 덩치를 행성 표면에 들이밀었다간 정착지가 아니라 지형부터 바뀌어.”
+
+윤곽이 손끝으로 창을 넘기다 멈춥니다. 팔짱이 슬며시 풀립니다.
+
+“{0} 스코어. …이거, 자릿수 잘못 본 거 아니지?”
+
+윤곽은 장부를 한 번 더 위아래로 훑습니다.
+
+“그 할망구 가게 맨 윗칸까지 손이 닿는 액수야. 이 변두리에서 이만큼 긁어모은 통제관은 못 봤는데.”
+
+짧게 헛기침을 하고 자세를 고쳐 앉습니다.
+
+“본체랑 연결된 현지 운용 기체가 하나 갈 거야. 무장은 잠겨 있지만… 네가 어디까지 쓸 수 있는지는 좀 궁금해졌어.”</MaidnoidAdventures_MagnaArrival_Intro_High>
 </LanguageData>

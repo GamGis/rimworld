@@ -3,4 +3,6 @@
   <MaidnoidAdventures_EnemyCommand_Unknown>적 지휘관</MaidnoidAdventures_EnemyCommand_Unknown>
   <MaidnoidAdventures_EnemyCommand_SignalLost>{0}(이)가 쓰러지자 적 메카노이드 {1}기의 지휘 회선이 끊겼습니다. 기체들이 잠시 경직됩니다.</MaidnoidAdventures_EnemyCommand_SignalLost>
   <MaidnoidAdventures_EnemyCommand_Retreat>통제권을 잃은 적 메카노이드 {0}기가 전장에서 퇴각합니다.</MaidnoidAdventures_EnemyCommand_Retreat>
+  <MaidnoidAdventures_EnemyCommand_ExtractImplant>생체인증 지휘 임플란트 추출</MaidnoidAdventures_EnemyCommand_ExtractImplant>
+  <MaidnoidAdventures_EnemyCommand_ExtractingImplant>생체인증 지휘 임플란트를 추출하는 중.</MaidnoidAdventures_EnemyCommand_ExtractingImplant>
 </LanguageData>

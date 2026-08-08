@@ -12,21 +12,18 @@ namespace HaremBed
     /// 그 배치는 2인용 침대를 기준으로 만들어져 있어서, 소유자가 여럿인
     /// 하렘 침대에서는 이름표가 침대 위에 겹쳐 쌓인다.
     ///
-    /// 폰 이름표는 `Patch_PawnUIOverlay_DrawPawnGUIOverlay_HaremBed`가 이미 숨기므로,
-    /// 같은 설정을 침대 쪽 이름표에도 그대로 적용해 한 번에 정리한다.
+    /// 이 오버레이는 잠든 폰의 지도 이름표와 별개다. 사용자가 설정에서
+    /// 폰 이름표를 보이게 해도, 활성 하렘 침대의 배정 이름은 항상 숨긴다.
+    /// 침대를 선택했을 때 정보창에 나오는 소유자 목록은 건드리지 않는다.
     /// </summary>
     [HarmonyPatch(typeof(Building_Bed), nameof(Building_Bed.DrawGUIOverlay))]
     public static class Patch_BuildingBed_DrawGUIOverlay_HaremBed
     {
         public static bool Prefix(Building_Bed __instance)
         {
-            if (!HaremBedSettingsMod.HideSleepingOccupantLabels)
-                return true;
-
-            if (!HaremBedUtil.IsGroupBed(__instance))
-                return true;
-
-            return false;   // 하렘 침대에서는 소유자 이름표를 그리지 않는다
+            // 실제 하렘 토글 상태를 직접 본다. 잠든 폰 이름표 설정이나
+            // BedGroupManager의 재구축 시점에 침대 배정 오버레이가 좌우되면 안 된다.
+            return !Comp_HaremBed.IsHaremBed(__instance);
         }
     }
 }

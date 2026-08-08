@@ -14,4 +14,8 @@
   <MechLovers_Gizmo_SelectMechForBed>Select a mechanoid to charge in this bed.</MechLovers_Gizmo_SelectMechForBed>
   <MechLovers_Gizmo_MechTooHeavy>{0} is too heavy a weight class to lie in this bed.</MechLovers_Gizmo_MechTooHeavy>
   <MechLovers_Inspect_AssignedMech>Assigned mech: {0}</MechLovers_Inspect_AssignedMech>
+  <MechLovers_OpinionLabel>Opinion</MechLovers_OpinionLabel>
+  <MechLovers_Inspect_NoPower>no power</MechLovers_Inspect_NoPower>
+  <MechLovers_Inspect_WasteFull>waste container full</MechLovers_Inspect_WasteFull>
+  <MechLovers_Inspect_Charging>charging</MechLovers_Inspect_Charging>
 </LanguageData>

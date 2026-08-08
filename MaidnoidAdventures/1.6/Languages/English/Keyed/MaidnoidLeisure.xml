@@ -4,6 +4,8 @@
   <MaidnoidAdventures_Leisure_DailyUsed>already spent time together today</MaidnoidAdventures_Leisure_DailyUsed>
   <MaidnoidAdventures_Leisure_Locked>requires {0} affinity</MaidnoidAdventures_Leisure_Locked>
   <MaidnoidAdventures_Leisure_NoDestination>No safe place for this activity could be found.</MaidnoidAdventures_Leisure_NoDestination>
+  <MaidnoidAdventures_Leisure_NotHungry>This colonist is not hungry enough to share a meal right now.</MaidnoidAdventures_Leisure_NotHungry>
+  <MaidnoidAdventures_Leisure_NoFood>No suitable food could be found.</MaidnoidAdventures_Leisure_NoFood>
   <MaidnoidAdventures_Leisure_GroupTitle>Maidnoids who want to come along</MaidnoidAdventures_Leisure_GroupTitle>
   <MaidnoidAdventures_Leisure_GroupPrompt>As {0} prepares to enjoy {2}, {1} shows interest. Invite everyone?</MaidnoidAdventures_Leisure_GroupPrompt>
   <MaidnoidAdventures_Leisure_Together>Go together</MaidnoidAdventures_Leisure_Together>

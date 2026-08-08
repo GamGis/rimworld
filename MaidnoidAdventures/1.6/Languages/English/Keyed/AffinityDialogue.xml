@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_Affinity_FloatMenu>Talk with {0}</MaidnoidAdventures_Affinity_FloatMenu>
+  <MaidnoidAdventures_Affinity_Conversation_Vivian>Talk with Steelvivian</MaidnoidAdventures_Affinity_Conversation_Vivian>
+  <MaidnoidAdventures_Affinity_Conversation_Grace>Talk with Grace</MaidnoidAdventures_Affinity_Conversation_Grace>
+  <MaidnoidAdventures_Affinity_Conversation_CinderChariot>Talk with Cinder Chariot</MaidnoidAdventures_Affinity_Conversation_CinderChariot>
+  <MaidnoidAdventures_Affinity_Conversation_TechRegina>Talk with Tech Regina</MaidnoidAdventures_Affinity_Conversation_TechRegina>
+  <MaidnoidAdventures_Affinity_Conversation_Magna>Talk with Magna Fortress</MaidnoidAdventures_Affinity_Conversation_Magna>
+  <MaidnoidAdventures_Affinity_Conversation_Sortie>Talk with Sortielion</MaidnoidAdventures_Affinity_Conversation_Sortie>
+  <MaidnoidAdventures_Affinity_Conversation_SortieBuster>Talk with SortieBuster</MaidnoidAdventures_Affinity_Conversation_SortieBuster>
+  <MaidnoidAdventures_Affinity_Conversation_Azur>Talk with Azurtrail</MaidnoidAdventures_Affinity_Conversation_Azur>
+  <MaidnoidAdventures_Affinity_Conversation_Shepherdi>Talk with Shepherdi</MaidnoidAdventures_Affinity_Conversation_Shepherdi>
+  <MaidnoidAdventures_Affinity_Conversation_DaggerRaven>Talk with Dagger Raven</MaidnoidAdventures_Affinity_Conversation_DaggerRaven>
+  <MaidnoidAdventures_Affinity_Conversation_Marina>Talk with Stormmarina</MaidnoidAdventures_Affinity_Conversation_Marina>
+  <MaidnoidAdventures_Affinity_Conversation_Phantom>Talk with Phantomsail</MaidnoidAdventures_Affinity_Conversation_Phantom>
+  <MaidnoidAdventures_Affinity_Conversation_Seiren>Talk with Seiren</MaidnoidAdventures_Affinity_Conversation_Seiren>
   <MaidnoidAdventures_Affinity_ControllerOnly>only the currently assigned Controller can talk with her</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>Conversation with {0}</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>Affinity toward {0}: {1} / 100</MaidnoidAdventures_Affinity_Toward>

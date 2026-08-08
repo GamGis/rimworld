@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_ExtractBioAuthCommandImplant</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_ExtractBioAuthCommandImplant</driverClass>
+    <reportString>생체인증 지휘 임플란트를 추출하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

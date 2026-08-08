@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -73,7 +73,11 @@ namespace MechLovers
             };
             lieAndCharge.initAction = delegate
             {
+                // 바닐라 `Toils_LayDown.LayDown` 도 눕기 직전에 이것을 부른다.
+                // 빠뜨리면 패서가 아직 이동 중이라고 보고 서 있는 그림이 남는다.
+                pawn.pather?.StopDead();
                 pawn.jobs.posture = PawnPosture.LayingInBed;
+                PortraitsCache.SetDirty(pawn);
             };
             lieAndCharge.tickIntervalAction = (Action<int>)delegate (int delta)
             {

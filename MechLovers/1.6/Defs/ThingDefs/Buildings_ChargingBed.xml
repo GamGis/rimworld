@@ -4,7 +4,8 @@
   <!--
     충전 침대.
 
-    바닐라 2인용 침대를 기준으로 하되 전력과 폐기물 컴포넌트를 얹었다.
+    바닐라 2인용 침대를 기준으로 하되 전력 컴포넌트를 얹었다.
+    폐기물 컴포넌트는 두 번 사고를 내고 걷어냈다. 상세는 Building_ChargingBed.cs 머리말 참고.
     bed_humanlike 는 true 다. 정착민은 평소처럼 배정하고 자면 된다.
     메카는 침대 소유자가 되지 않고 기즈모로 따로 배정하며, 수면 칸 하나를 빌려 눕는다.
 
@@ -12,10 +13,24 @@
     (`Building_MechCharger.IsCompatibleWithCharger` 가 이 목록을 본다).
     침대 하나에 초중량 기체가 눕는 그림은 맞지 않아 경량과 중량까지만 허용한다.
   -->
-  <ThingDef ParentName="BedWithQualityBase" MayRequire="Ludeon.RimWorld.Biotech">
+  <!--
+    부모는 반드시 BasicBedBase 여야 한다. BedWithQualityBase 를 쓰면 게임이 터진다.
+
+    BedBase 가 `PlaceWorker_ShowFacilitiesConnections` 를 물려주는데,
+    그 PlaceWorker 는 def 에 `CompAffectedByFacilities` 가 없으면
+    `CompFacility.DrawPlaceMouseAttachmentsToPotentialThingsToLinkTo` 로 빠진다.
+    거기서 `GetCompProperties<CompProperties_Facility>()` 가 null 이라
+    `compProperties.linkableBuildings` 에서 매 OnGUI 프레임마다
+    NullReferenceException 이 난다. 건설 커서를 드는 순간 UI 가 통째로 사라진다.
+
+    바닐라 침대(Bed, DoubleBed, RoyalBed)가 전부 BasicBedBase 를 쓰는 이유가 이것이다.
+    BasicBedBase 에 `CompProperties_AffectedByFacilities` 가 있어 안전한 분기를 탄다.
+    덤으로 stuffCategories(금속/목재/석재)와 안락함도 여기서 온다.
+  -->
+  <ThingDef ParentName="BasicBedBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>MechLovers_ChargingBed</defName>
     <label>충전 침대</label>
-    <description>메카노이드가 정착민 옆에 누운 채로 충전할 수 있는 2인용 침대입니다. 배정된 기체는 충전기 대신 이곳으로 돌아옵니다. 충전 중에는 전력을 쓰고 독성 폐기물이 내부에 쌓이므로, 이따금 비워 주어야 합니다.</description>
+    <description>메카노이드가 정착민 옆에 누운 채로 충전할 수 있는 2인용 침대입니다. 배정된 기체는 충전기 대신 이곳으로 돌아옵니다. 충전기와 같은 속도로 충전하지만 독성 폐기물은 나오지 않으며, 대신 전력을 더 씁니다.</description>
     <thingClass>MechLovers.Building_ChargingBed</thingClass>
     <tickerType>Normal</tickerType>
     <graphicData>
@@ -57,12 +72,13 @@
       <li Class="CompProperties_Power">
         <compClass>CompPowerTrader</compClass>
         <shortCircuitInRain>true</shortCircuitInRain>
-        <basePowerConsumption>150</basePowerConsumption>
+        <!--
+          폐기물을 만들지 않는 대신 전력을 더 쓴다.
+          바닐라 경량 충전기가 200W 이고 폐기물을 만든다. 그쪽과 균형을 맞춘 값이다.
+        -->
+        <basePowerConsumption>300</basePowerConsumption>
       </li>
       <li Class="CompProperties_Flickable" />
-      <li Class="CompProperties_WasteProducer">
-        <showContentsInInspectPane>false</showContentsInInspectPane>
-      </li>
     </comps>
   </ThingDef>
 

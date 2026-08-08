@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -481,7 +481,10 @@ namespace MechLovers
 
         private static string BuildOpinionTooltip(int opinion, Pawn viewer, Pawn target)
         {
-            string tip = "Opinion".Translate() + ": " + opinion.ToStringWithSign();
+            // 바닐라에 "Opinion" 키는 없다. OpinionOf, Opinions 뿐이라
+            // 한국어에서 영문 그대로 노출되고 있었다. 우리 키로 바꾼다.
+            string tip = "MechLovers_OpinionLabel".Translate()
+                + ": " + opinion.ToStringWithSign();
 
             if (MechSocialOpinionUtil.IsMechPair(viewer, target))
             {

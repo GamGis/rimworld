@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using LudeonTK;
 using RimWorld;
@@ -299,6 +299,7 @@ namespace MaidnoidAdventures
 
                 Find.WindowStack.Add(
                     new Dialog_MaidnoidMagnaArrival(
+                        MagnaFortressArrivalAdapter.ReadStoredMorganScore(),
                         AcceptArrival));
             });
         }
@@ -373,12 +374,40 @@ namespace MaidnoidAdventures
     internal sealed class Dialog_MaidnoidMagnaArrival
         : Dialog_MaidnoidChoiceDialogue
     {
-        public Dialog_MaidnoidMagnaArrival(Action<int> onAccepted)
+        // 모르건 장부의 잔액에 따라 첫인상이 갈린다.
+        //
+        // 경계값은 마그나 모드의 실제 상품 가격에서 잡았다(`MorganGachaUtil` 디컴파일).
+        //   N   60~160, R 100~400, SR 600~2400, SSR 2500~6000
+        //   SSR 안에서 명명 서브코어가 3600, 왕관 코드가 6000 이다.
+        //
+        // 처음에는 상한을 2000 으로 뒀으나 원작자가 "2천점은 생각보다 금방 모인다,
+        // 보통은 넘길 것"이라고 알려 주어 올렸다. 2000 은 SR 중간이라 흔한 구간이다.
+        // 감탄 분기는 SSR 에 손이 닿을 때여야 의미가 있으므로 명명 서브코어 가격에 맞춘다.
+        // 하한도 함께 올렸다. SR 최저가(600)조차 버거운 수준이 "적음"이다.
+        private const int LowScoreThreshold = 1000;
+        private const int HighScoreThreshold = 3600;
+
+        private static string IntroKeyFor(int score)
+        {
+            if (score < LowScoreThreshold)
+            {
+                return "MaidnoidAdventures_MagnaArrival_Intro_Low";
+            }
+
+            if (score >= HighScoreThreshold)
+            {
+                return "MaidnoidAdventures_MagnaArrival_Intro_High";
+            }
+
+            return "MaidnoidAdventures_MagnaArrival_Intro";
+        }
+
+        public Dialog_MaidnoidMagnaArrival(int score, Action<int> onAccepted)
             : base(
                 "chapter2.magna.arrival",
                 "Mech_Magna",
                 "MaidnoidAdventures_MagnaArrival_Title".Translate(),
-                "MaidnoidAdventures_MagnaArrival_Intro".Translate(),
+                IntroKeyFor(score).Translate(Mathf.Max(0, score)),
                 "Things/Pawn/Mechanoid/Magna/Magna_south",
                 BuildChoices(),
                 onAccepted,

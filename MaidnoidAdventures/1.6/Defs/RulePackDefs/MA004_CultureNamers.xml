@@ -39,6 +39,58 @@
         <li>uniNick->감정사</li>
         <li>uniNick->청산</li>
         <li>uniNick->세 번째</li>
+
+        <!-- 장기 캠페인에서 NameUseChecker의 짧은 이름 풀이 고갈되지 않도록
+             기존 규칙 인덱스를 밀지 않고 성·이름 후보를 뒤에 확장한다. -->
+        <li>uniSur->카터</li>
+        <li>uniSur->헤일</li>
+        <li>uniSur->노바크</li>
+        <li>uniSur->모로</li>
+        <li>uniSur->비달</li>
+        <li>uniSur->코스타</li>
+        <li>uniSur->마이어</li>
+        <li>uniSur->클라인</li>
+        <li>uniSur->이토</li>
+        <li>uniSur->아라이</li>
+        <li>uniSur->호시노</li>
+        <li>uniSur->서</li>
+        <li>uniSur->한</li>
+        <li>uniSur->임</li>
+        <li>uniSur->권</li>
+        <li>uniSur->아렌트</li>
+        <li>uniSur->베넷</li>
+        <li>uniSur->클라크</li>
+        <li>uniSur->리드</li>
+        <li>uniSur->워드</li>
+        <li>uniSur->그레이</li>
+        <li>uniSur->로웰</li>
+        <li>uniSur->마린</li>
+        <li>uniSur->베일</li>
+
+        <li>uniGiv->로빈</li>
+        <li>uniGiv->알렉스</li>
+        <li>uniGiv->케이시</li>
+        <li>uniGiv->모건</li>
+        <li>uniGiv->조던</li>
+        <li>uniGiv->에이버리</li>
+        <li>uniGiv->퀸</li>
+        <li>uniGiv->라일리</li>
+        <li>uniGiv->레미</li>
+        <li>uniGiv->노엘</li>
+        <li>uniGiv->대니</li>
+        <li>uniGiv->미카</li>
+        <li>uniGiv->렌</li>
+        <li>uniGiv->아키</li>
+        <li>uniGiv->진</li>
+        <li>uniGiv->카이</li>
+        <li>uniGiv->니코</li>
+        <li>uniGiv->사샤</li>
+        <li>uniGiv->안드레아</li>
+        <li>uniGiv->테리</li>
+        <li>uniGiv->제이미</li>
+        <li>uniGiv->테일러</li>
+        <li>uniGiv->시드니</li>
+        <li>uniGiv->엘리스</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -89,6 +141,56 @@
         <li>shenNick->외눈</li>
         <li>shenNick->붉은손</li>
         <li>shenNick->셈꾼</li>
+
+        <li>shenSur->린</li>
+        <li>shenSur->자오</li>
+        <li>shenSur->쉬</li>
+        <li>shenSur->저우</li>
+        <li>shenSur->쑨</li>
+        <li>shenSur->마</li>
+        <li>shenSur->궈</li>
+        <li>shenSur->뤄</li>
+        <li>shenSur->허</li>
+        <li>shenSur->차오</li>
+        <li>shenSur->두</li>
+        <li>shenSur->바이</li>
+        <li>shenSur->모</li>
+        <li>shenSur->차이</li>
+        <li>shenSur->루</li>
+        <li>shenSur->진</li>
+        <li>shenSur->추</li>
+        <li>shenSur->원</li>
+        <li>shenSur->예</li>
+        <li>shenSur->쩡</li>
+        <li>shenSur->쿵</li>
+        <li>shenSur->런</li>
+        <li>shenSur->가오</li>
+        <li>shenSur->우</li>
+
+        <li>shenGiv->안</li>
+        <li>shenGiv->보</li>
+        <li>shenGiv->청</li>
+        <li>shenGiv->다이</li>
+        <li>shenGiv->언</li>
+        <li>shenGiv->펑</li>
+        <li>shenGiv->광</li>
+        <li>shenGiv->헝</li>
+        <li>shenGiv->젠</li>
+        <li>shenGiv->카이</li>
+        <li>shenGiv->란</li>
+        <li>shenGiv->레이</li>
+        <li>shenGiv->무</li>
+        <li>shenGiv->닝</li>
+        <li>shenGiv->핑</li>
+        <li>shenGiv->치엔</li>
+        <li>shenGiv->산</li>
+        <li>shenGiv->타오</li>
+        <li>shenGiv->웨이</li>
+        <li>shenGiv->신</li>
+        <li>shenGiv->쉐</li>
+        <li>shenGiv->이</li>
+        <li>shenGiv->전</li>
+        <li>shenGiv->쯔</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

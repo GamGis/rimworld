@@ -1,16 +1,107 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-  <!-- 적대 세력 전용 지휘 키. 메크링크처럼 보이는 지휘 장치지만
-       해당 세력의 생체 서명과 장비 인증에 묶여 있어 추출·재사용할 수 없다. -->
+  <!-- 적대 세력 전용 지휘 키. 살아 있는 동안에는 해당 세력의 생체
+       서명에 묶인다. 사망 뒤 메크링크로 재사용할 수는 없지만,
+       하드웨어 일부를 대역폭 증폭 회로로 재활용할 수 있다. -->
   <HediffDef ParentName="ImplantHediffBase">
     <defName>MaidnoidAdventures_BioAuthCommandImplant</defName>
+    <hediffClass>MaidnoidAdventures.Hediff_BioAuthCommandImplant</hediffClass>
     <label>생체인증 지휘 임플란트</label>
     <description>유니카 재건 선단과 신 셴롱 상회가 노획 기체를 통제하기 위해 사용하는 폐쇄형 지휘 장치입니다. 사용자의 생체 서명, 세력 장비의 암호키, 배정된 기체의 지휘 대역이 하나로 묶여 있습니다.
 
-지휘자가 무력화되면 연결된 메이드노이드들은 잠시 통제 신호를 잃은 뒤 전장에서 철수합니다. 인증값은 사망과 동시에 소거되므로 장치를 추출하거나 다른 사람이 재사용할 수 없습니다.</description>
-    <descriptionShort>세력 생체 서명에 고정된 회수 불가능한 메이드노이드 지휘 장치입니다.</descriptionShort>
+지휘자가 무력화되면 연결된 메이드노이드들은 잠시 통제 신호를 잃은 뒤 전장에서 철수합니다. 인증값은 사망과 동시에 소거되므로 장치 자체를 메크링크처럼 사용하거나 새로운 기계군주를 만들 수는 없습니다. 다만 시체에서 회로를 추출해 기존 메크링크의 대역폭 증폭기로 재활용할 수 있습니다.</description>
+    <descriptionShort>메크링크로 재사용할 수 없지만 대역폭 증폭 회로로 재활용할 수 있는 지휘 장치입니다.</descriptionShort>
     <isBad>false</isBad>
     <duplicationAllowed>false</duplicationAllowed>
     <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+
+  <ThingDef ParentName="MechanitorImplantBase">
+    <defName>MaidnoidAdventures_RecoveredBioAuthCommandImplant</defName>
+    <label>회수된 생체인증 지휘 임플란트</label>
+    <description>적 지휘관의 시체에서 적출한 폐쇄형 지휘 장치입니다. 기존 세력의 생체 인증키와 메카노이드 통제 기능은 복원할 수 없어 메크링크처럼 사용할 수 없습니다. 대신 남은 회로를 기존 메크링크의 대역폭 증폭기로 재활용할 수 있습니다.
+
+기계군주가 직접 설치하면 대역폭이 2 증가합니다. 한 명에게 최대 6개까지 연결할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_ReauthorizedCommandImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Beauty>-4</Beauty>
+      <Mass>1</Mass>
+      <MarketValue>1200</MarketValue>
+      <DeteriorationRate>0</DeteriorationRate>
+      <MaxInstallCount>6</MaxInstallCount>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/Mechlink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.65</drawSize>
+      <color>(0.35,0.82,0.78)</color>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>대역폭 증폭기로 연결</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_ReauthorizedCommandImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+        <maxSeverity>6</maxSeverity>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_ReauthorizedCommandImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <label>재활용 지휘 증폭기</label>
+    <description>메크링크 기능을 잃은 생체인증 지휘 장치의 회로를 기존 메크링크에 대역폭 증폭기로 연결한 상태입니다. 장치 하나마다 대역폭이 2 증가하며, 최대 6개까지 연결할 수 있습니다. 이 장치만으로 새로운 기계군주가 되거나 메카노이드를 통제할 수는 없습니다.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_RecoveredBioAuthCommandImplant</ThingDef>
+    </descriptionHyperlinks>
+    <defaultLabelColor>(0.35,0.82,0.78)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>6</maxSeverity>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <levelIsQuantity>true</levelIsQuantity>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statOffsets><MechBandwidth>2</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statOffsets><MechBandwidth>4</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statOffsets><MechBandwidth>6</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <statOffsets><MechBandwidth>8</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <statOffsets><MechBandwidth>10</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <minSeverity>6</minSeverity>
+        <statOffsets><MechBandwidth>12</MechBandwidth></statOffsets>
+      </li>
+    </stages>
   </HediffDef>
 </Defs>

@@ -12,6 +12,19 @@ using Verse.AI.Group;
 
 namespace MaidnoidAdventures
 {
+    public sealed class Hediff_BioAuthCommandImplant : Hediff_Implant
+    {
+        public override void PostAdd(DamageInfo? dinfo)
+        {
+            if (Part == null)
+            {
+                Part = pawn?.health?.hediffSet?.GetBrain();
+            }
+
+            base.PostAdd(dinfo);
+        }
+    }
+
     internal static class MaidnoidEnemyCommandUtility
     {
         public const string UnicaFactionDefName =
@@ -23,7 +36,7 @@ namespace MaidnoidAdventures
 
         private static HediffDef commandImplant;
 
-        private static HediffDef CommandImplant =>
+        public static HediffDef CommandImplantDef =>
             commandImplant
             ?? (commandImplant = DefDatabase<HediffDef>
                 .GetNamedSilentFail(CommandImplantDefName));
@@ -44,8 +57,8 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            return (CommandImplant != null
-                    && pawn.health.hediffSet.HasHediff(CommandImplant))
+            return (CommandImplantDef != null
+                    && pawn.health.hediffSet.HasHediff(CommandImplantDef))
                 || pawn.health.hediffSet.HasHediff(
                     HediffDefOf.MechlinkImplant);
         }
@@ -68,6 +81,7 @@ namespace MaidnoidAdventures
 
         public static void NotifyPawnSpawned(Pawn pawn)
         {
+            EnsureRequiredCommandImplant(pawn);
             if (pawn?.Map == null
                 || (!IsCommandPawn(pawn) && !IsCommandedMech(pawn)))
             {
@@ -76,6 +90,36 @@ namespace MaidnoidAdventures
 
             pawn.Map.GetComponent<MapComponent_MaidnoidEnemyCommandNetwork>()
                 ?.RequestReconcile();
+        }
+
+        private static void EnsureRequiredCommandImplant(Pawn pawn)
+        {
+            HediffDef implant = CommandImplantDef;
+            List<StartingHediff> startingHediffs =
+                pawn?.kindDef?.startingHediffs;
+            if (implant == null
+                || pawn?.health?.hediffSet == null
+                || startingHediffs.NullOrEmpty()
+                || pawn.health.hediffSet.HasHediff(implant))
+            {
+                return;
+            }
+
+            bool requiresImplant = false;
+            for (int index = 0; index < startingHediffs.Count; index++)
+            {
+                if (startingHediffs[index]?.def == implant)
+                {
+                    requiresImplant = true;
+                    break;
+                }
+            }
+
+            BodyPartRecord brain = pawn.health.hediffSet.GetBrain();
+            if (requiresImplant && brain != null)
+            {
+                pawn.health.AddHediff(implant, brain);
+            }
         }
     }
 
@@ -104,6 +148,7 @@ namespace MaidnoidAdventures
 
         private static void SpawnSetupPostfix(Pawn __instance)
         {
+            MaidnoidSortieForemanIdentity.RepairLegacyName(__instance);
             MaidnoidEnemyCommandUtility.NotifyPawnSpawned(__instance);
         }
     }
@@ -195,8 +240,9 @@ namespace MaidnoidAdventures
 
         private void LoseSignal(Map map, int now)
         {
+            int disruptionTicks = Rand.RangeInclusive(1, 2) * 60;
             signalLostTick = now;
-            retreatOrderTick = now + Rand.RangeInclusive(90, 180);
+            retreatOrderTick = now + disruptionTicks;
 
             int affected = 0;
             LookTargets targets = new LookTargets();
@@ -211,7 +257,7 @@ namespace MaidnoidAdventures
                 affected++;
                 targets.targets.Add(new GlobalTargetInfo(mech));
                 mech.stances?.stunner?.StunFor(
-                    Rand.RangeInclusive(60, 120),
+                    disruptionTicks,
                     null,
                     addBattleLog: false,
                     showMote: true);
@@ -257,10 +303,7 @@ namespace MaidnoidAdventures
 
             LordMaker.MakeNewLord(
                 faction,
-                new LordJob_ExitMapBest(
-                    LocomotionUrgency.Jog,
-                    canDig: false,
-                    canDefendSelf: true),
+                new LordJob_MaidnoidCommandRetreat(),
                 map,
                 retreating);
 
@@ -317,6 +360,23 @@ namespace MaidnoidAdventures
             {
                 mechs ??= new List<Pawn>();
             }
+        }
+    }
+
+    public sealed class LordJob_MaidnoidCommandRetreat : LordJob
+    {
+        public override StateGraph CreateGraph()
+        {
+            var graph = new StateGraph();
+            var exit = new LordToil_ExitMap(
+                LocomotionUrgency.Jog,
+                canDig: false,
+                interruptCurrentJob: true)
+            {
+                useAvoidGrid = true
+            };
+            graph.AddToil(exit);
+            return graph;
         }
     }
 

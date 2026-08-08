@@ -26,35 +26,9 @@ namespace MaidnoidAdventures
             ("MaidnoidAdventures_Affinity_Name_"
                 + DialogueKey).Translate();
 
-        public string ConversationName
-        {
-            get
-            {
-                string name = DisplayName;
-                if (LanguageDatabase.activeLanguage?.folderName
-                        != "Korean")
-                {
-                    return name;
-                }
-
-                for (int index = name.Length - 1; index >= 0; index--)
-                {
-                    char character = name[index];
-                    if (character < '\uAC00'
-                        || character > '\uD7A3')
-                    {
-                        continue;
-                    }
-
-                    bool hasFinalConsonant =
-                        (character - '\uAC00') % 28 != 0;
-                    return name
-                        + (hasFinalConsonant ? "과" : "와");
-                }
-
-                return name;
-            }
-        }
+        public string ConversationOption =>
+            ("MaidnoidAdventures_Affinity_Conversation_"
+                + DialogueKey).Translate();
 
         public MaidnoidAffinityProfile(
             string identityKey,
@@ -526,7 +500,7 @@ namespace MaidnoidAdventures
             Widgets.Label(
                 new Rect(inRect.x, inRect.y, inRect.width, 36f),
                 "MaidnoidAdventures_Affinity_Title".Translate(
-                    profile.ConversationName));
+                    profile.DisplayName));
 
             Rect portraitRect = new Rect(
                 inRect.x,
@@ -808,9 +782,7 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            string label =
-                "MaidnoidAdventures_Affinity_FloatMenu".Translate(
-                    profile.ConversationName);
+            string label = profile.ConversationOption;
             if (!MaidnoidAffinityUtility.IsControllerOf(
                     colonist,
                     clickedPawn))

@@ -5,6 +5,7 @@ using RimWorld.QuestGen;
 using UnityEngine;
 using VEF.Storyteller;
 using Verse;
+using Verse.AI;
 using Verse.Grammar;
 
 namespace MaidnoidAdventures
@@ -15,6 +16,49 @@ namespace MaidnoidAdventures
         RaidActive,
         AwaitingCapture,
         Completed
+    }
+
+    internal static class MaidnoidSortieForemanIdentity
+    {
+        private const string ForemanKindDefName =
+            "MaidnoidAdventures_UnicaRecoveryForeman";
+
+        public static void Assign(Pawn pawn)
+        {
+            if (pawn == null)
+            {
+                return;
+            }
+
+            pawn.Name = new NameTriple(
+                "MaidnoidAdventures_SortieField_ForemanFirst"
+                    .Translate()
+                    .ToString(),
+                "MaidnoidAdventures_SortieField_ForemanNick"
+                    .Translate()
+                    .ToString(),
+                "MaidnoidAdventures_SortieField_ForemanLast"
+                    .Translate()
+                    .ToString());
+        }
+
+        public static void RepairLegacyName(Pawn pawn)
+        {
+            if (pawn?.kindDef?.defName != ForemanKindDefName
+                || !(pawn.Name is NameSingle legacyName))
+            {
+                return;
+            }
+
+            string fullName = legacyName.Name;
+            if (fullName == "세르게이 ‘하운드’ 수리코프"
+                || fullName == "Sergei “Hound” Surikov"
+                || fullName == "유니카 회수대 반장"
+                || fullName == "Unica recovery foreman")
+            {
+                Assign(pawn);
+            }
+        }
     }
 
     internal static class MaidnoidSortieFieldDeploymentUtility
@@ -124,6 +168,7 @@ namespace MaidnoidAdventures
         private Thing recoveredCore;
         private bool briefingSent;
         private bool rewardDelivered;
+        private bool corePlacementValidated;
         private int captureDeadlineTick = -1;
 
         public override string DescriptionPart
@@ -162,6 +207,8 @@ namespace MaidnoidAdventures
             }
 
             MaintainThreatReservation();
+            MaidnoidSortieForemanIdentity.RepairLegacyName(
+                recoveryForeman);
             switch (stage)
             {
                 case MaidnoidSortieFieldDeploymentStage.RaidPending:
@@ -272,6 +319,7 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_SortieField_RaidText"
                         .Translate(faction.Name),
+                    MaidnoidRaidRosterPolicy.UnicaRecoveryTeam,
                     out List<Pawn> spawnedRaiders,
                     out Pawn spawnedForeman))
             {
@@ -299,13 +347,10 @@ namespace MaidnoidAdventures
 
             if (recoveryForeman != null)
             {
-                recoveryForeman.Name = new NameSingle(
-                    "MaidnoidAdventures_SortieField_ForemanName"
-                        .Translate()
-                        .ToString());
+                MaidnoidSortieForemanIdentity.Assign(recoveryForeman);
                 Messages.Message(
                     "MaidnoidAdventures_SortieField_ForemanIdentified"
-                        .Translate(),
+                        .Translate(recoveryForeman.Name.ToStringFull),
                     recoveryForeman,
                     MessageTypeDefOf.CautionInput,
                     false);
@@ -356,6 +401,7 @@ namespace MaidnoidAdventures
                     || pawn.Destroyed
                     || pawn.Dead
                     || pawn.Downed
+                    || pawn.IsPrisonerOfColony
                     || !pawn.Spawned
                     || pawn.Map != targetMap
                     || pawn.Faction == Faction.OfPlayer)
@@ -453,7 +499,14 @@ namespace MaidnoidAdventures
             {
                 if (core.Spawned && core.Map == targetMap)
                 {
-                    return true;
+                    corePlacementValidated =
+                        IsReachableByPlayerPawn(core.Position);
+                    if (corePlacementValidated)
+                    {
+                        return true;
+                    }
+
+                    return TryRelocateSpawnedCore(core);
                 }
 
                 core.holdingOwner?.Remove(core);
@@ -464,17 +517,120 @@ namespace MaidnoidAdventures
                 recoveredCore = core;
             }
 
-            if (!GenPlace.TryPlaceThing(
-                core,
-                targetMap.Center,
-                targetMap,
-                ThingPlaceMode.Near))
+            if (!TryPlaceRecoveredCore(core))
             {
                 core.Destroy(DestroyMode.Vanish);
                 return false;
             }
 
+            corePlacementValidated = true;
             return true;
+        }
+
+        private bool TryPlaceRecoveredCore(Thing core)
+        {
+            return core != null
+                && GenPlace.TryPlaceThing(
+                    core,
+                    RecoveredCoreDropAnchor(),
+                    targetMap,
+                    ThingPlaceMode.Near);
+        }
+
+        private bool TryRelocateSpawnedCore(Thing core)
+        {
+            if (core?.Spawned != true || core.Map != targetMap)
+            {
+                return false;
+            }
+
+            IntVec3 previousPosition = core.Position;
+            Map previousMap = core.Map;
+            core.DeSpawn();
+            if (TryPlaceRecoveredCore(core))
+            {
+                corePlacementValidated = true;
+                return true;
+            }
+
+            GenSpawn.Spawn(
+                core,
+                previousPosition,
+                previousMap,
+                WipeMode.Vanish);
+            return false;
+        }
+
+        private IntVec3 RecoveredCoreDropAnchor()
+        {
+            if (recoveryForeman?.Spawned == true
+                && recoveryForeman.Map == targetMap)
+            {
+                return recoveryForeman.Position;
+            }
+
+            Corpse corpse = recoveryForeman?.Corpse;
+            if (corpse?.Spawned == true && corpse.Map == targetMap)
+            {
+                return corpse.Position;
+            }
+
+            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn?.Faction == Faction.OfPlayer && !pawn.Dead)
+                {
+                    return pawn.Position;
+                }
+            }
+
+            return targetMap.Center;
+        }
+
+        private bool IsReachableByPlayerPawn(IntVec3 cell)
+        {
+            if (targetMap == null || !cell.InBounds(targetMap))
+            {
+                return false;
+            }
+
+            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn?.Faction == Faction.OfPlayer
+                    && !pawn.Dead
+                    && !pawn.Downed
+                    && pawn.CanReach(
+                        cell,
+                        PathEndMode.OnCell,
+                        Danger.Deadly))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void RepairLegacyCorePlacement()
+        {
+            if (corePlacementValidated
+                || !rewardDelivered
+                || recoveredCore?.Spawned != true
+                || recoveredCore.Map != targetMap)
+            {
+                return;
+            }
+
+            if (IsReachableByPlayerPawn(recoveredCore.Position))
+            {
+                corePlacementValidated = true;
+                return;
+            }
+
+            TryRelocateSpawnedCore(recoveredCore);
         }
 
         public override void ExposeData()
@@ -497,6 +653,10 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref briefingSent, "briefingSent", false);
             Scribe_Values.Look(ref rewardDelivered, "rewardDelivered", false);
             Scribe_Values.Look(
+                ref corePlacementValidated,
+                "corePlacementValidated",
+                false);
+            Scribe_Values.Look(
                 ref captureDeadlineTick,
                 "captureDeadlineTick",
                 -1);
@@ -512,6 +672,8 @@ namespace MaidnoidAdventures
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 trackedRaiders ??= new List<Pawn>();
+                LongEventHandler.ExecuteWhenFinished(
+                    RepairLegacyCorePlacement);
             }
         }
     }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FormSwitch_ToDecisive>결전 사양 전개</MaidnoidAdventures_FormSwitch_ToDecisive>
+  <MaidnoidAdventures_FormSwitch_ToBase>기본 사양 복귀</MaidnoidAdventures_FormSwitch_ToBase>
+  <MaidnoidAdventures_FormSwitch_Desc>{0}(으)로 차체를 바꿉니다. 이름, 관계, 임무 진척, 통제 그룹은 그대로 유지됩니다. 손상과 부상은 새 차체로 옮겨지지 않습니다.</MaidnoidAdventures_FormSwitch_Desc>
+  <MaidnoidAdventures_FormSwitch_Confirm>{0}의 차체를 {1}(으)로 바꿉니다.\n\n이름과 관계, 쌓아 온 임무 진척은 그대로 이어집니다. 언제든 되돌릴 수 있습니다.\n\n진행할까요?</MaidnoidAdventures_FormSwitch_Confirm>
+  <MaidnoidAdventures_FormSwitch_Done>{0}의 차체 전환이 끝났습니다.</MaidnoidAdventures_FormSwitch_Done>
+  <MaidnoidAdventures_FormSwitch_NoOverseer>통제관과 연결돼 있어야 전환할 수 있습니다.</MaidnoidAdventures_FormSwitch_NoOverseer>
+  <MaidnoidAdventures_FormSwitch_NoBandwidth>대역폭이 {0} 더 필요합니다. 현재 남은 대역폭은 {1}입니다.</MaidnoidAdventures_FormSwitch_NoBandwidth>
+  <MaidnoidAdventures_FormSwitch_Unavailable>지금은 전환할 수 없습니다.</MaidnoidAdventures_FormSwitch_Unavailable>
+</LanguageData>

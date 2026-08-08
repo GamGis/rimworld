@@ -7,6 +7,75 @@ using Verse;
 
 namespace MaidnoidAdventures
 {
+    internal sealed class MaidnoidRaidRosterPolicy
+    {
+        private readonly Dictionary<string, int> maximumCounts;
+        private readonly string[] overflowFillerDefNames;
+
+        public static MaidnoidRaidRosterPolicy UnicaRecoveryTeam { get; } =
+            new MaidnoidRaidRosterPolicy(
+                new Dictionary<string, int>
+                {
+                    { "Mech_Harvester", 1 }
+                },
+                "Mech_Marinecrew",
+                "MaidnoidAdventures_UnicaSalvageGunner");
+
+        private MaidnoidRaidRosterPolicy(
+            Dictionary<string, int> maximumCounts,
+            params string[] overflowFillerDefNames)
+        {
+            this.maximumCounts = maximumCounts;
+            this.overflowFillerDefNames = overflowFillerDefNames;
+        }
+
+        public int MaximumCount(PawnKindDef kind)
+        {
+            if (kind != null
+                && maximumCounts.TryGetValue(
+                    kind.defName,
+                    out int maximum))
+            {
+                return maximum;
+            }
+
+            return int.MaxValue;
+        }
+
+        public PawnGenOption FindOverflowFiller(
+            IReadOnlyList<PawnGenOption> options)
+        {
+            if (options == null)
+            {
+                return null;
+            }
+
+            for (int nameIndex = 0;
+                 nameIndex < overflowFillerDefNames.Length;
+                 nameIndex++)
+            {
+                string defName = overflowFillerDefNames[nameIndex];
+                for (int optionIndex = 0;
+                     optionIndex < options.Count;
+                     optionIndex++)
+                {
+                    PawnGenOption option = options[optionIndex];
+                    if (option?.kind?.defName == defName)
+                    {
+                        return option;
+                    }
+                }
+            }
+
+            return options
+                .Where(option =>
+                    option?.kind != null
+                    && MaximumCount(option.kind) == int.MaxValue)
+                .OrderBy(option => option.Cost)
+                .FirstOrDefault();
+        }
+    }
+
     internal static class MaidnoidFixedRaidUtility
     {
         public static bool TrySpawnEdgeAssault(
@@ -90,6 +159,7 @@ namespace MaidnoidAdventures
             float totalPoints,
             TaggedString letterLabel,
             TaggedString letterText,
+            MaidnoidRaidRosterPolicy rosterPolicy,
             out List<Pawn> spawnedPawns,
             out Pawn requiredPawn)
         {
@@ -143,6 +213,7 @@ namespace MaidnoidAdventures
                     parms,
                     requiredKind,
                     remainingPoints,
+                    rosterPolicy,
                     spawnedPawns);
 
                 if (spawnedPawns.Count == 0)
@@ -181,6 +252,7 @@ namespace MaidnoidAdventures
             IncidentParms incidentParms,
             PawnKindDef excludedKind,
             float points,
+            MaidnoidRaidRosterPolicy rosterPolicy,
             List<Pawn> pawns)
         {
             if (points <= 0f)
@@ -223,22 +295,76 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            foreach (PawnGenOptionWithXenotype option
-                     in PawnGroupMakerUtility
-                         .ChoosePawnGenOptionsByPoints(
-                             points,
-                             filteredOptions,
-                             groupParms))
+            List<PawnGenOptionWithXenotype> selectedOptions =
+                PawnGroupMakerUtility
+                    .ChoosePawnGenOptionsByPoints(
+                        points,
+                        filteredOptions,
+                        groupParms)
+                    .ToList();
+            List<PawnKindDef> selectedKinds = ApplyRosterPolicy(
+                selectedOptions,
+                filteredOptions,
+                rosterPolicy);
+            for (int index = 0; index < selectedKinds.Count; index++)
             {
                 Pawn pawn =
                     PawnGenerator.GeneratePawn(
-                        option.Option.kind,
+                        selectedKinds[index],
                         faction);
                 if (pawn != null)
                 {
                     pawns.Add(pawn);
                 }
             }
+        }
+
+        private static List<PawnKindDef> ApplyRosterPolicy(
+            IReadOnlyList<PawnGenOptionWithXenotype> selectedOptions,
+            IReadOnlyList<PawnGenOption> availableOptions,
+            MaidnoidRaidRosterPolicy policy)
+        {
+            var result = new List<PawnKindDef>();
+            if (selectedOptions == null)
+            {
+                return result;
+            }
+
+            var counts = new Dictionary<PawnKindDef, int>();
+            PawnGenOption filler = policy?.FindOverflowFiller(
+                availableOptions);
+            for (int index = 0; index < selectedOptions.Count; index++)
+            {
+                PawnKindDef kind = selectedOptions[index].Option?.kind;
+                if (kind == null)
+                {
+                    continue;
+                }
+
+                counts.TryGetValue(kind, out int count);
+                int maximum = policy?.MaximumCount(kind)
+                    ?? int.MaxValue;
+                if (count < maximum)
+                {
+                    result.Add(kind);
+                    counts[kind] = count + 1;
+                    continue;
+                }
+
+                // 고급 기체의 초과 예산은 버리지 않고 양산 기체 여러 기로
+                // 환산한다. 원본 PawnKindDef의 전역 maxPerGroup을 바꾸지
+                // 않으므로 다른 세력·퀘스트의 편성에는 영향을 주지 않는다.
+                float overflowBudget = kind.combatPower;
+                while (filler?.kind != null
+                    && filler.Cost > 0f
+                    && overflowBudget >= filler.Cost)
+                {
+                    result.Add(filler.kind);
+                    overflowBudget -= filler.Cost;
+                }
+            }
+
+            return result;
         }
 
         private static void CleanupGeneratedPawns(List<Pawn> pawns)

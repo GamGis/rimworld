@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechLovers_ChargingBed.label>charging bed</MechLovers_ChargingBed.label>
+  <MechLovers_ChargingBed.description>A double bed where a mechanoid can recharge lying beside a colonist. An assigned mech returns here instead of a recharger. It charges as fast as a recharger and produces no toxic wastepacks, but draws more power.</MechLovers_ChargingBed.description>
+</LanguageData>

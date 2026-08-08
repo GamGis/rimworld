@@ -90,10 +90,10 @@
                (열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
           <!-- 가중치는 배양 재료(서브코어 등급 + 레시피 등급)에 반비례한다. 원작 combatPower 는
                레이드레이븐(96)처럼 실제 위력을 크게 벗어나는 경우가 있어 척도로 쓰지 않는다. -->
-          <Mech_Marinecrew MayRequire="silversol.marina">6</Mech_Marinecrew>   <!-- Light/Basic -->
+          <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>  <!-- Light/Basic, 주력 양산기 -->
           <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>         <!-- Medium/Regular -->
           <Mech_Strix MayRequire="silversol.consti">4</Mech_Strix>             <!-- Medium/Regular -->
-          <Mech_Harvester MayRequire="silversol.consti">3</Mech_Harvester>     <!-- Medium/Regular, 플라스틸 150 -->
+          <Mech_Harvester MayRequire="silversol.consti">1</Mech_Harvester>     <!-- Medium/Regular, 플라스틸 150 -->
           <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>           <!-- Heavy/Regular -->
           <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>         <!-- Medium/High -->
           <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>   <!-- Heavy/High + 기본코어 6 -->
@@ -112,10 +112,10 @@
           <MaidnoidAdventures_UnicaFleetMarksman>3</MaidnoidAdventures_UnicaFleetMarksman>
           <Grenadier_Destructive>1</Grenadier_Destructive>
           <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
-          <Mech_Marinecrew MayRequire="silversol.marina">6</Mech_Marinecrew>
+          <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>
           <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>
           <Mech_Strix MayRequire="silversol.consti">4</Mech_Strix>
-          <Mech_Harvester MayRequire="silversol.consti">3</Mech_Harvester>
+          <Mech_Harvester MayRequire="silversol.consti">1</Mech_Harvester>
           <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>
           <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>
           <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>

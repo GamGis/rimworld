@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -26,8 +26,15 @@ namespace MechLovers
     //   정착민 옆에 나란히 누운 상태가 만들어진다. 바닐라 침대 로직은 건드리지 않는다.
     //
     // [충전]
-    //   바닐라 충전기와 같은 속도로 충전하고 같은 양의 폐기물을 만든다.
-    //   폐기물을 빼면 그냥 상위 호환 충전기가 되어 버리므로 그대로 두었다.
+    //   바닐라 충전기와 같은 속도(하루 50)로 충전한다. 폐기물은 만들지 않는다.
+    //
+    //   폐기물 컴포넌트를 붙였다가 두 번 사고가 나서 걷어냈다.
+    //   `CompProperties_WasteProducer` 만 붙이면 컨테이너가 없어 WorkGiver 가 예외를 던지고,
+    //   `CompProperties_ThingContainer` 를 나중에 추가하면 이미 지어 둔 침대의 저장 데이터에
+    //   그 노드가 없어 `Scribe_Deep` 이 `innerContainer` 를 null 로 덮어쓴다.
+    //   그러면 `CompThingContainer.CompTick` 이 매 틱 NullReferenceException 을 낸다.
+    //   실측상 명명 메이드노이드는 `WastepacksPerRecharge` 가 0 이라 폐기물이 애초에 안 나온다.
+    //   얻는 것이 없으므로 기능을 빼고, 대신 전력 소모를 올려 균형을 맞춘다.
     //
     //   `Need_MechEnergy.currentCharger` 는 건드리지 않는다.
     //   `PawnUtility.GetPosture` 가 `p.IsCharging()`(= currentCharger != null) 이면 자세를
@@ -38,37 +45,18 @@ namespace MechLovers
         public const float ChargePerTick = 0.00083333335f;
 
         private Pawn assignedMech;
-        private float wasteProduced;
 
         private CompPowerTrader cachedPower;
-        private CompWasteProducer cachedWasteProducer;
-        private CompThingContainer cachedContainer;
 
         public Pawn AssignedMech => assignedMech;
 
         public CompPowerTrader Power =>
             cachedPower ?? (cachedPower = GetComp<CompPowerTrader>());
 
-        private CompWasteProducer WasteProducer =>
-            cachedWasteProducer ?? (cachedWasteProducer = GetComp<CompWasteProducer>());
-
-        private CompThingContainer Container =>
-            cachedContainer ?? (cachedContainer = GetComp<CompThingContainer>());
-
-        private int WasteProducedPerChargingCycle =>
-            Container?.Props?.stackLimit ?? 0;
-
-        // 폐기물 칸이 가득 차면 더 충전할 수 없다. 바닐라 충전기와 같은 규칙.
-        public bool IsFullOfWaste =>
-            WasteProducedPerChargingCycle > 0
-            && wasteProduced >= WasteProducedPerChargingCycle
-            && Container.innerContainer.Any;
-
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_References.Look(ref assignedMech, "mechLoversAssignedMech");
-            Scribe_Values.Look(ref wasteProduced, "mechLoversWasteProduced", 0f);
         }
 
         // 이 메카에게 배정된 충전 침대. 없으면 null.
@@ -96,8 +84,6 @@ namespace MechLovers
                 return false;
             if (Power == null || !Power.PowerOn)
                 return false;
-            if (IsFullOfWaste)
-                return false;
             if (!Building_MechCharger.IsCompatibleWithCharger(def, mech.kindDef))
                 return false;
 
@@ -105,12 +91,26 @@ namespace MechLovers
         }
 
         // 메카가 누울 수 있는 수면 칸. 이미 누워 있으면 그 칸을 그대로 돌려준다.
+        //
+        // 지금 누워 있는 폰만 보면 안 된다. 바닐라는 소유자 목록의 인덱스를 그대로 수면 칸으로 쓴다
+        // (`Building_Bed.IsOwner` 가 `AssignedPawnsForReading.IndexOf(p)` 를 슬롯으로 돌려준다).
+        // 정착민이 일하러 나가 있으면 그 칸이 비어 보이므로, 메카가 그 자리를 차지했다가
+        // 나중에 돌아온 정착민과 같은 칸에 겹쳐 눕는다. 실제로 그 증상이 났다.
+        // 그래서 소유자에게 배정된 칸은 비어 있어도 건너뛴다.
         public int FreeSlotFor(Pawn mech)
         {
+            int reserved = CompAssignableToPawn?.AssignedPawnsForReading?.Count ?? 0;
+
+            // 이미 누워 있다면 그 칸을 유지한다. 도중에 칸을 바꾸면 그림이 튄다.
             for (int slot = 0; slot < SleepingSlotsCount; slot++)
             {
-                Pawn occupant = GetCurOccupant(slot);
-                if (occupant == null || occupant == mech)
+                if (GetCurOccupant(slot) == mech)
+                    return slot;
+            }
+
+            for (int slot = reserved; slot < SleepingSlotsCount; slot++)
+            {
+                if (GetCurOccupant(slot) == null)
                     return slot;
             }
 
@@ -123,22 +123,6 @@ namespace MechLovers
                 return;
 
             mech.needs.energy.CurLevel += ChargePerTick * delta;
-
-            int cycle = WasteProducedPerChargingCycle;
-            if (cycle <= 0 || WasteProducer == null)
-                return;
-
-            // 바닐라와 같은 식. 기체별 WastepacksPerRecharge 스탯에 비례한다.
-            float perTick =
-                mech.GetStatValue(StatDefOf.WastepacksPerRecharge)
-                * (ChargePerTick / mech.needs.energy.MaxLevel);
-
-            wasteProduced = Mathf.Clamp(wasteProduced + perTick * delta, 0f, cycle);
-            if (wasteProduced >= cycle && !Container.innerContainer.Any)
-            {
-                wasteProduced = 0f;
-                WasteProducer.ProduceWaste(cycle);
-            }
         }
 
         public override IEnumerable<Gizmo> GetGizmos()
@@ -244,6 +228,19 @@ namespace MechLovers
 
             string line =
                 "MechLovers_Inspect_AssignedMech".Translate(assignedMech.LabelShort);
+
+            // 왜 안 쓰이는지 침대에서 바로 보이게 한다. 이게 없으면 전력이 끊긴 것인지
+            // 조건이 안 된 것인지 알아내려고 게임을 다시 켜 봐야 한다.
+            if (Power == null || !Power.PowerOn)
+            {
+                line += " (" + "MechLovers_Inspect_NoPower".Translate() + ")";
+            }
+            else if (assignedMech.CurJobDef
+                     == MechLoversChargingBedDefOf.MechLovers_MechChargeInBed
+                     && assignedMech.CurJob?.targetA.Thing == this)
+            {
+                line += " (" + "MechLovers_Inspect_Charging".Translate() + ")";
+            }
 
             return baseString.NullOrEmpty() ? line : baseString + "\n" + line;
         }

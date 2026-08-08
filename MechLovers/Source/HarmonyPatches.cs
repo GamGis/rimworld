@@ -187,6 +187,14 @@ namespace MechLovers
                 typeof(Patch_RomanceAttempt_Weight),
                 nameof(Patch_RomanceAttempt_Weight.Postfix));
 
+            // 충전 침대에 누운 메카를 침대 방향에 맞춰 그린다.
+            // `PawnRenderer.BodyAngle` 이 침대 각도 분기를 humanlike 로 막고 있어
+            // 메카가 가로로 누웠다. 상세는 Patch_MechBedBodyAngle.cs 머리말.
+            //
+            // 이 등록부를 빠뜨리면 패치가 영영 적용되지 않는다.
+            // 이 모드는 PatchAll 을 쓰지 않는다.
+            Patch_PawnRenderer_BodyAngle_MechInBed.TryInstall(harmony);
+
             // 메카 ThingDef에 사회 탭 등록
             try
             {

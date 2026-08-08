@@ -548,6 +548,41 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            Thing mealSource = null;
+            if (definition.Activity == MaidnoidLeisureActivity.Meal)
+            {
+                if (colonist.needs?.food == null
+                    || colonist.needs.food.NutritionWanted <= 0.05f)
+                {
+                    Messages.Message(
+                        "MaidnoidAdventures_Leisure_NotHungry"
+                            .Translate(),
+                        colonist,
+                        MessageTypeDefOf.RejectInput,
+                        false);
+                    return;
+                }
+
+                if (!FoodUtility.TryFindBestFoodSourceFor(
+                        colonist,
+                        colonist,
+                        false,
+                        out mealSource,
+                        out _,
+                        canRefillDispenser: true,
+                        canUseInventory: true,
+                        allowCorpse: false))
+                {
+                    Messages.Message(
+                        "MaidnoidAdventures_Leisure_NoFood"
+                            .Translate(),
+                        colonist,
+                        MessageTypeDefOf.RejectInput,
+                        false);
+                    return;
+                }
+            }
+
             List<IntVec3> walkingRoute = null;
             Building_Bed napBed = null;
             IntVec3 destination;
@@ -616,6 +651,7 @@ namespace MaidnoidAdventures
                     destination,
                     walkingRoute,
                     napBed,
+                    mealSource,
                     new List<Pawn>());
                 return;
             }
@@ -638,6 +674,7 @@ namespace MaidnoidAdventures
                         destination,
                         walkingRoute,
                         napBed,
+                        mealSource,
                         interested),
                     "MaidnoidAdventures_Leisure_Alone".Translate(),
                     () => StartActivity(
@@ -647,6 +684,7 @@ namespace MaidnoidAdventures
                         destination,
                         walkingRoute,
                         napBed,
+                        mealSource,
                         new List<Pawn>()),
                     "MaidnoidAdventures_Leisure_GroupTitle".Translate()));
         }
@@ -737,6 +775,7 @@ namespace MaidnoidAdventures
             IntVec3 destination,
             List<IntVec3> walkingRoute,
             Building_Bed napBed,
+            Thing mealSource,
             List<Pawn> extras)
         {
             if (!CanStart(
@@ -809,11 +848,38 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            Job mainJob = JobMaker.MakeJob(
-                MaidnoidAdventuresDefOf
-                    .MaidnoidAdventures_SpendTimeWithMaidnoid,
-                napping ? napPositions[0] : destination,
-                selected);
+            Job mainJob;
+            if (definition.Activity == MaidnoidLeisureActivity.Meal)
+            {
+                if (mealSource == null
+                    || mealSource.Destroyed
+                    || mealSource is not Building_NutrientPasteDispenser
+                        && !mealSource.IngestibleNow)
+                {
+                    Messages.Message(
+                        "MaidnoidAdventures_Leisure_NoFood"
+                            .Translate(),
+                        colonist,
+                        MessageTypeDefOf.RejectInput,
+                        false);
+                    return;
+                }
+
+                mainJob = JobMaker.MakeJob(
+                    MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_SpendTimeWithMaidnoid,
+                    mealSource,
+                    selected,
+                    destination);
+            }
+            else
+            {
+                mainJob = JobMaker.MakeJob(
+                    MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_SpendTimeWithMaidnoid,
+                    napping ? napPositions[0] : destination,
+                    selected);
+            }
             mainJob.count = (int)definition.Activity;
             mainJob.playerForced = true;
             if (napping)
@@ -831,33 +897,26 @@ namespace MaidnoidAdventures
                     .ToList();
             }
 
+            colonist.jobs.TryTakeOrderedJob(mainJob, JobTag.Misc);
+
             for (int index = 0; index < participants.Count; index++)
             {
                 Pawn participant = participants[index];
-                Job companionJob;
-                if (walking)
-                {
-                    companionJob = JobMaker.MakeJob(
-                        JobDefOf.FollowClose,
-                        colonist);
-                    companionJob.followRadius = 2;
-                    companionJob.locomotionUrgency =
-                        LocomotionUrgency.Walk;
-                }
-                else
-                {
-                    companionJob = JobMaker.MakeJob(
-                        MaidnoidAdventuresDefOf
-                            .MaidnoidAdventures_JoinMaidnoidLeisure,
-                        napping
+                Job companionJob = JobMaker.MakeJob(
+                    MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_JoinMaidnoidLeisure,
+                    walking
+                        ? destination
+                        : napping
                             ? napPositions[index + 1]
                             : positions[index],
-                        colonist);
-                    companionJob.count = (int)definition.Activity;
-                    if (napping)
-                    {
-                        companionJob.targetC = napBed;
-                    }
+                    colonist);
+                companionJob.count = (int)definition.Activity;
+                companionJob.locomotionUrgency =
+                    LocomotionUrgency.Walk;
+                if (napping)
+                {
+                    companionJob.targetC = napBed;
                 }
 
                 companionJob.expiryInterval =
@@ -867,8 +926,6 @@ namespace MaidnoidAdventures
                     companionJob,
                     JobTag.Misc);
             }
-
-            colonist.jobs.TryTakeOrderedJob(mainJob, JobTag.Misc);
         }
 
         private static string DisplayNameFor(Pawn pawn)
@@ -1444,8 +1501,12 @@ namespace MaidnoidAdventures
                 foreach (Pawn participant in participants)
                 {
                     Job participantJob = participant?.CurJob;
-                    if (participantJob?.def == JobDefOf.FollowClose
-                        && participantJob.GetTarget(TargetIndex.A).Pawn
+                    if (participantJob?.def
+                            == MaidnoidAdventuresDefOf
+                                .MaidnoidAdventures_JoinMaidnoidLeisure
+                        && (MaidnoidLeisureActivity)participantJob.count
+                            == MaidnoidLeisureActivity.Walk
+                        && participantJob.GetTarget(TargetIndex.B).Pawn
                             == colonist)
                     {
                         participant.jobs.EndCurrentJob(
@@ -1753,12 +1814,30 @@ namespace MaidnoidAdventures
     {
         private Pawn NamedMaidnoid =>
             job.GetTarget(TargetIndex.B).Pawn;
+        private Thing MealSource =>
+            job.GetTarget(TargetIndex.A).Thing;
         private Building_Bed NapBed =>
             job.GetTarget(TargetIndex.C).Thing as Building_Bed;
 
         public override bool TryMakePreToilReservations(
             bool errorOnFailed)
         {
+            if ((MaidnoidLeisureActivity)job.count
+                    == MaidnoidLeisureActivity.Meal
+                && MealSource != null
+                && pawn.Faction != null
+                && MealSource is not Building_NutrientPasteDispenser
+                && !(pawn.inventory?.Contains(MealSource) ?? false))
+            {
+                return pawn.Reserve(
+                    MealSource,
+                    job,
+                    10,
+                    1,
+                    null,
+                    errorOnFailed);
+            }
+
             if ((MaidnoidLeisureActivity)job.count
                     == MaidnoidLeisureActivity.Nap
                 && NapBed != null)
@@ -1788,7 +1867,68 @@ namespace MaidnoidAdventures
 
             MaidnoidLeisureActivity activity =
                 (MaidnoidLeisureActivity)job.count;
-            if (activity == MaidnoidLeisureActivity.Nap)
+            if (activity == MaidnoidLeisureActivity.Meal)
+            {
+                if (MealSource is Building_NutrientPasteDispenser)
+                {
+                    yield return Toils_Goto.GotoThing(
+                            TargetIndex.A,
+                            PathEndMode.InteractionCell)
+                        .FailOnDespawnedNullOrForbidden(
+                            TargetIndex.A);
+                    yield return Toils_Ingest.TakeMealFromDispenser(
+                        TargetIndex.A,
+                        pawn);
+                }
+                else
+                {
+                    this.FailOn(
+                        () => MealSource != null
+                            && !MealSource.Destroyed
+                            && !MealSource.IngestibleNow);
+                    if (pawn.inventory?.Contains(MealSource) ?? false)
+                    {
+                        yield return
+                            Toils_Misc.TakeItemFromInventoryToCarrier(
+                                pawn,
+                                TargetIndex.A);
+                    }
+                    else
+                    {
+                        yield return Toils_Goto.GotoThing(
+                                TargetIndex.A,
+                                PathEndMode.ClosestTouch)
+                            .FailOnDespawnedNullOrForbidden(
+                                TargetIndex.A);
+                        yield return Toils_Ingest.PickupIngestible(
+                            TargetIndex.A,
+                            pawn);
+                    }
+                }
+
+                yield return Toils_Goto.GotoCell(
+                    TargetIndex.C,
+                    PathEndMode.OnCell);
+                yield return Toils_Ingest.FindAdjacentEatSurface(
+                    TargetIndex.C,
+                    TargetIndex.A);
+                float chewDurationMultiplier =
+                    MealSource?.def?.ingestible
+                            ?.useEatingSpeedStat == false
+                        ? 1f
+                        : 1f / pawn.GetStatValue(
+                            StatDefOf.EatingSpeed);
+                yield return Toils_Ingest.ChewIngestible(
+                    pawn,
+                    chewDurationMultiplier,
+                    TargetIndex.A,
+                    TargetIndex.C);
+                yield return Toils_Ingest.FinalizeIngest(
+                    pawn,
+                    TargetIndex.A);
+                yield return MakeWaypointPause(180);
+            }
+            else if (activity == MaidnoidLeisureActivity.Nap)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.C);
                 yield return Toils_Goto.GotoCell(
@@ -1907,8 +2047,9 @@ namespace MaidnoidAdventures
                         Colonist,
                         pawn));
 
-            if ((MaidnoidLeisureActivity)job.count
-                == MaidnoidLeisureActivity.Nap)
+            MaidnoidLeisureActivity activity =
+                (MaidnoidLeisureActivity)job.count;
+            if (activity == MaidnoidLeisureActivity.Nap)
             {
                 this.FailOnDespawnedOrNull(TargetIndex.C);
                 yield return Toils_Goto.GotoCell(
@@ -1920,26 +2061,106 @@ namespace MaidnoidAdventures
                         MaidnoidLeisureCoordinator
                             .CompanionDurationTicks);
             }
+            else if (activity == MaidnoidLeisureActivity.Walk)
+            {
+                yield return MakePersistentWalkFollower();
+            }
             else
             {
                 yield return Toils_Goto.GotoCell(
                     TargetIndex.A,
                     PathEndMode.OnCell);
 
-                Toil join = Toils_General.Wait(
-                    MaidnoidLeisureCoordinator
-                        .CompanionDurationTicks,
-                    TargetIndex.B);
+                Toil join = ToilMaker.MakeToil(
+                    "WaitForMaidnoidLeisure");
+                join.defaultCompleteMode = ToilCompleteMode.Never;
                 join.handlingFacing = true;
-                join.tickAction = delegate
+                join.tickIntervalAction = delegate(int delta)
                 {
-                    if (Colonist != null)
+                    if (!ColonistIsDoingActivity(activity))
+                    {
+                        EndJobWith(JobCondition.Succeeded);
+                        return;
+                    }
+
+                    if (Colonist != null
+                        && pawn.IsHashIntervalTick(30, delta))
                     {
                         pawn.rotationTracker.FaceTarget(Colonist);
                     }
                 };
                 yield return join;
             }
+        }
+
+        private Toil MakePersistentWalkFollower()
+        {
+            Toil follow = ToilMaker.MakeToil(
+                "FollowMaidnoidLeisureWalk");
+            follow.defaultCompleteMode = ToilCompleteMode.Never;
+            follow.handlingFacing = true;
+            follow.tickIntervalAction = delegate(int delta)
+            {
+                if (!ColonistIsDoingActivity(
+                        MaidnoidLeisureActivity.Walk))
+                {
+                    EndJobWith(JobCondition.Succeeded);
+                    return;
+                }
+
+                if (!pawn.IsHashIntervalTick(30, delta))
+                {
+                    return;
+                }
+
+                if (pawn.Position.DistanceToSquared(Colonist.Position)
+                        <= 9f
+                    && GenSight.LineOfSight(
+                        pawn.Position,
+                        Colonist.Position,
+                        pawn.Map))
+                {
+                    if (pawn.pather.Moving)
+                    {
+                        pawn.pather.StopDead();
+                    }
+
+                    pawn.rotationTracker.FaceTarget(Colonist);
+                    return;
+                }
+
+                if (!pawn.CanReach(
+                        Colonist,
+                        PathEndMode.Touch,
+                        Danger.Some))
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+
+                if (!pawn.pather.Moving
+                    || pawn.pather.Destination != Colonist)
+                {
+                    pawn.pather.StartPath(
+                        Colonist,
+                        PathEndMode.Touch);
+                }
+            };
+            return follow;
+        }
+
+        private bool ColonistIsDoingActivity(
+            MaidnoidLeisureActivity activity)
+        {
+            Job colonistJob = Colonist?.CurJob;
+            return colonistJob?.def
+                    == MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_SpendTimeWithMaidnoid
+                && (MaidnoidLeisureActivity)colonistJob.count
+                    == activity
+                && colonistJob.targetQueueB != null
+                && colonistJob.targetQueueB.Any(
+                    target => target.Pawn == pawn);
         }
     }
 }

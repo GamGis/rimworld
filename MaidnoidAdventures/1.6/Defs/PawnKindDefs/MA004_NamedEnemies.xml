@@ -71,6 +71,7 @@
     <defName>MaidnoidAdventures_UnicaRecoveryForeman</defName>
     <label>회수대 반장</label>
     <labelPlural>회수대 반장들</labelPlural>
+    <fixedGender>Male</fixedGender>
     <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
     <combatPower>200</combatPower>
     <maxPerGroup>1</maxPerGroup>

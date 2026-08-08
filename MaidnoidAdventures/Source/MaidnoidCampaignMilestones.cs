@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -156,6 +156,30 @@ namespace MaidnoidAdventures
             if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
             {
                 BeginVivianFieldAnalysisPreparation();
+            }
+
+            // 사단 완결은 그 사단 기체가 전원 해금되면 자동으로 열린다.
+            // 여기서 재귀로 부르지 않고 목록을 받아 순차 처리한다.
+            // 완결 마일스톤이 또 다른 완결의 전제가 되는 구조는 없지만,
+            // 재진입을 만들지 않는 편이 나중에 목록이 늘어도 안전하다.
+            List<MaidnoidMilestone> divisions =
+                MaidnoidDivisionCompletion.NewlyCompletedDivisions(this);
+            if (divisions != null)
+            {
+                for (int index = 0; index < divisions.Count; index++)
+                {
+                    MaidnoidMilestone division = divisions[index];
+                    if (completedMilestones.Contains(division))
+                    {
+                        continue;
+                    }
+
+                    completedMilestones.Add(division);
+                    MaidnoidSortieAbilityProgression.NotifyMilestoneCompleted(
+                        division);
+                    MagnaFortressArrivalAdapter.NotifyMilestoneCompleted(
+                        division);
+                }
             }
 
             ScheduleScenarioQuestReconciliation();

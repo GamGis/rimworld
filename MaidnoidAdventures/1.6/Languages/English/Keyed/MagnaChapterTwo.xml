@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_MagnaContact_Awaiting>Answer PA-00 Steelmorgan's unauthorized channel.</MaidnoidAdventures_MagnaContact_Awaiting>
   <MaidnoidAdventures_MagnaContact_Complete>First contact with Steelmorgan is complete.</MaidnoidAdventures_MagnaContact_Complete>
@@ -36,4 +36,30 @@
 
   <MaidnoidAdventures_MagnaDebug_Issued>Requested a Chapter 3 Magna quest.</MaidnoidAdventures_MagnaDebug_Issued>
   <MaidnoidAdventures_MagnaDebug_Failed>The Chapter 3 Magna quest cannot be issued under the current conditions.</MaidnoidAdventures_MagnaDebug_Failed>
+  <MaidnoidAdventures_MagnaArrival_Intro_Low>At the end of the restored corridor, a long-haired silhouette glares at the screen with its arms folded. The video block is still up.
+
+"So you're the overseer. Let's get one thing straight: what comes down is not my hull. Push that mass onto a planet surface and it isn't the colony that changes, it's the terrain."
+
+The silhouette flicks through a window and stops. Morgan's ledger, by the look of it.
+
+"{0} score. In that old woman's shop that's pocket change."
+
+A pause. The tone softens slightly.
+
+"...A thin start is nothing to be ashamed of. I didn't come off the line with main guns either. One local unit linked to my hull will be sent down. Morgan locked every weapon on it, but filling out that number is something we can do together."</MaidnoidAdventures_MagnaArrival_Intro_Low>
+  <MaidnoidAdventures_MagnaArrival_Intro_High>At the end of the restored corridor, a long-haired silhouette glares at the screen with its arms folded. The video block is still up.
+
+"So you're the overseer. Let's get one thing straight: what comes down is not my hull. Push that mass onto a planet surface and it isn't the colony that changes, it's the terrain."
+
+The silhouette flicks through a window and stops. The folded arms come loose.
+
+"{0} score. ...That's the right number of digits, is it?"
+
+It runs back over the ledger once more.
+
+"That reaches the top shelf of the old woman's shop. I have not met an overseer out here who scraped together this much."
+
+A short cough, and it sits up straighter.
+
+"One local unit linked to my hull will be sent down. The weapons are locked, but... I have become a little curious about how far you can push it."</MaidnoidAdventures_MagnaArrival_Intro_High>
 </LanguageData>

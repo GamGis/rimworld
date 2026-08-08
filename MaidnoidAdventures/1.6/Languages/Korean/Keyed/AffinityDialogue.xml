@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_Affinity_FloatMenu>{0} 대화</MaidnoidAdventures_Affinity_FloatMenu>
+  <MaidnoidAdventures_Affinity_Conversation_Vivian>스틸비비안과 대화</MaidnoidAdventures_Affinity_Conversation_Vivian>
+  <MaidnoidAdventures_Affinity_Conversation_Grace>그레이스와 대화</MaidnoidAdventures_Affinity_Conversation_Grace>
+  <MaidnoidAdventures_Affinity_Conversation_CinderChariot>신더 채리엇과 대화</MaidnoidAdventures_Affinity_Conversation_CinderChariot>
+  <MaidnoidAdventures_Affinity_Conversation_TechRegina>테크 레기나와 대화</MaidnoidAdventures_Affinity_Conversation_TechRegina>
+  <MaidnoidAdventures_Affinity_Conversation_Magna>마그나 포트리스와 대화</MaidnoidAdventures_Affinity_Conversation_Magna>
+  <MaidnoidAdventures_Affinity_Conversation_Sortie>솔티라이언과 대화</MaidnoidAdventures_Affinity_Conversation_Sortie>
+  <MaidnoidAdventures_Affinity_Conversation_SortieBuster>솔티버스터와 대화</MaidnoidAdventures_Affinity_Conversation_SortieBuster>
+  <MaidnoidAdventures_Affinity_Conversation_Azur>아주르트레일과 대화</MaidnoidAdventures_Affinity_Conversation_Azur>
+  <MaidnoidAdventures_Affinity_Conversation_Shepherdi>셰퍼디와 대화</MaidnoidAdventures_Affinity_Conversation_Shepherdi>
+  <MaidnoidAdventures_Affinity_Conversation_DaggerRaven>대거 레이븐과 대화</MaidnoidAdventures_Affinity_Conversation_DaggerRaven>
+  <MaidnoidAdventures_Affinity_Conversation_Marina>스톰마리나와 대화</MaidnoidAdventures_Affinity_Conversation_Marina>
+  <MaidnoidAdventures_Affinity_Conversation_Phantom>팬텀세일과 대화</MaidnoidAdventures_Affinity_Conversation_Phantom>
+  <MaidnoidAdventures_Affinity_Conversation_Seiren>세이렌과 대화</MaidnoidAdventures_Affinity_Conversation_Seiren>
   <MaidnoidAdventures_Affinity_ControllerOnly>현재 감독자로 연결된 통제관만 대화할 수 있음</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>{0}의 대화</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>{0}에 대한 호감도: {1} / 100</MaidnoidAdventures_Affinity_Toward>

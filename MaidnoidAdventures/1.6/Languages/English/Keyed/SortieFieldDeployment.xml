@@ -12,8 +12,10 @@
   <MaidnoidAdventures_SortieField_RaidText>A recovery team belonging to {0} is entering the colony to seize its production records and gestated units. Its human foreman carries one Lionheart subcore.\n\nDefeat the team. Capturing the downed foreman changes the follow-up intelligence.</MaidnoidAdventures_SortieField_RaidText>
   <MaidnoidAdventures_SortieField_AftermathLabel>Chance to capture the recovery foreman</MaidnoidAdventures_SortieField_AftermathLabel>
   <MaidnoidAdventures_SortieField_AftermathText>Organized resistance has ended. A Lionheart subcore was found in the foreman's equipment and moved into colony storage.\n\nIf the foreman survived, take them prisoner within one day. Failure to capture them does not block the story; wreckage analysis provides the alternate route.</MaidnoidAdventures_SortieField_AftermathText>
-  <MaidnoidAdventures_SortieField_ForemanName>Unica recovery foreman</MaidnoidAdventures_SortieField_ForemanName>
-  <MaidnoidAdventures_SortieField_ForemanIdentified>The recovery foreman carrying the Lionheart subcore signal has been identified.</MaidnoidAdventures_SortieField_ForemanIdentified>
+  <MaidnoidAdventures_SortieField_ForemanFirst>Sergei</MaidnoidAdventures_SortieField_ForemanFirst>
+  <MaidnoidAdventures_SortieField_ForemanNick>Hound</MaidnoidAdventures_SortieField_ForemanNick>
+  <MaidnoidAdventures_SortieField_ForemanLast>Surikov</MaidnoidAdventures_SortieField_ForemanLast>
+  <MaidnoidAdventures_SortieField_ForemanIdentified>The recovery foreman carrying the Lionheart subcore signal has been identified as {0}.</MaidnoidAdventures_SortieField_ForemanIdentified>
 
   <MaidnoidAdventures_SortieField_DebugIssued>Requested Chapter 1, Act 6: Defeat the Recovery Team.</MaidnoidAdventures_SortieField_DebugIssued>
   <MaidnoidAdventures_SortieField_DebugIssueFailed>Chapter 1, Act 6: Defeat the Recovery Team could not be issued.</MaidnoidAdventures_SortieField_DebugIssueFailed>

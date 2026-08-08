@@ -8,7 +8,7 @@
   <MaidnoidAdventures_ChapterTwo_BriefingLabel>Flight squadron approach signal</MaidnoidAdventures_ChapterTwo_BriefingLabel>
   <MaidnoidAdventures_ChapterTwo_BriefingText>In response to the local frontline readiness signal, a small Neo-Shenlong flight squadron has turned toward the colony.\n\n“Chasing flying girls around on foot is exactly what they want. Hold your cover and cut them down when they descend. Once this is over, we can open the next channel.”\n\nThe squadron is expected within the next few days. SortieLion begins checking the colony's firing positions.</MaidnoidAdventures_ChapterTwo_BriefingText>
   <MaidnoidAdventures_ChapterTwo_RaidLabel>Neo-Shenlong flight squadron</MaidnoidAdventures_ChapterTwo_RaidLabel>
-  <MaidnoidAdventures_ChapterTwo_RaidText>A flight squadron belonging to {0} is entering the colony. It is a copied formation of three Shurikes and three Honeywings.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
+  <MaidnoidAdventures_ChapterTwo_RaidText>A flight squadron belonging to {0} is entering the colony. It is a copied formation of five Shurikes and five Honeywings.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
 
   <MaidnoidAdventures_ChapterTwo_DebugIssued>Requested Chapter 1, Act 9: Frontline Unity.</MaidnoidAdventures_ChapterTwo_DebugIssued>
   <MaidnoidAdventures_ChapterTwo_DebugIssueFailed>Chapter 1, Act 9: Frontline Unity could not be issued.</MaidnoidAdventures_ChapterTwo_DebugIssueFailed>
