@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>GG_ReleaseFishFry</defName>
+    <driverClass>GravshipGarden.JobDriver_ReleaseFishFry</driverClass>
+    <reportString>치어를 방류하는 중.</reportString>
+  </JobDef>
+</Defs>

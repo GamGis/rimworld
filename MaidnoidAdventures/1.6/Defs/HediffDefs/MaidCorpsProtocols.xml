@@ -93,15 +93,16 @@
     <defName>MaidnoidAdventures_AzurLogisticsNetworkProtocol</defName>
     <label>아주르 병참 프로토콜</label>
     <description>아주르트레일이 소탕한 컨디션 유발기 시설만큼 보급 항로가 넓어져, 파견을 나갔다 돌아올 때 가져오는 보상(전리품·상단 소환·임무)이 늘어납니다. 파괴한 시설 1개마다 파견 보상이 5%씩 증가하며, 네 시설을 모두 소탕하면 +20%가 됩니다.\n\n이 프로토콜은 진행 상황을 보여주는 표시일 뿐이며, 아주르트레일의 능력치에는 영향을 주지 않습니다.</description>
+    <defaultLabelColor>(0.35, 0.68, 0.95)</defaultLabelColor>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <maxSeverity>4</maxSeverity>
     <!-- 심각도 = 소탕한 유발기 시설 수 (1~4). 효과는 파견 보상 부스트(하모니 패치)로 적용되며, 이 헤디프는 표시 전용. -->
     <stages>
-      <li><minSeverity>1</minSeverity><label>1차 항로망 (파견 보상 +5%)</label></li>
-      <li><minSeverity>2</minSeverity><label>2차 항로망 (파견 보상 +10%)</label></li>
-      <li><minSeverity>3</minSeverity><label>3차 항로망 (파견 보상 +15%)</label></li>
-      <li><minSeverity>4</minSeverity><label>완전 병참망 (파견 보상 +20%)</label></li>
+      <li><minSeverity>1</minSeverity><label>1차 항로망</label></li>
+      <li><minSeverity>2</minSeverity><label>2차 항로망</label></li>
+      <li><minSeverity>3</minSeverity><label>3차 항로망</label></li>
+      <li><minSeverity>4</minSeverity><label>4차 항로망</label></li>
     </stages>
   </HediffDef>
 </Defs>

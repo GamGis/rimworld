@@ -4,7 +4,7 @@
     <defName>MaidnoidAdventures_MarinaStormRecoverySite</defName>
     <label>압류된 항로 표지소</label>
     <description>신 셴롱 상회가 압류한 중력부양선 항로 표지소입니다. 항법 표지를 뜯어내려는 중장비와, 스톰마리나의 진입 좌표를 봉쇄하는 지상 경비대가 배치되어 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
@@ -46,7 +46,7 @@
     <defName>MaidnoidAdventures_MarinaPhantomRecoverySite</defName>
     <label>봉쇄된 사략 거점</label>
     <description>유니카 재건 선단이 버려진 도킹 구역을 사략 거점으로 바꿨습니다. 팬텀세일의 탐사 신호를 붙잡아 놓고, 좁은 진입로마다 지상 화력을 집중하고 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>

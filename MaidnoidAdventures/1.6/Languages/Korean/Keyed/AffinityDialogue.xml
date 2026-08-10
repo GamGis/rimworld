@@ -13,6 +13,7 @@
   <MaidnoidAdventures_Affinity_Conversation_Marina>스톰마리나와 대화</MaidnoidAdventures_Affinity_Conversation_Marina>
   <MaidnoidAdventures_Affinity_Conversation_Phantom>팬텀세일과 대화</MaidnoidAdventures_Affinity_Conversation_Phantom>
   <MaidnoidAdventures_Affinity_Conversation_Seiren>세이렌과 대화</MaidnoidAdventures_Affinity_Conversation_Seiren>
+  <MaidnoidAdventures_Affinity_Conversation_Custom>{0}(과)와 대화</MaidnoidAdventures_Affinity_Conversation_Custom>
   <MaidnoidAdventures_Affinity_ControllerOnly>현재 감독자로 연결된 통제관만 대화할 수 있음</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>{0}의 대화</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>{0}에 대한 호감도: {1} / 100</MaidnoidAdventures_Affinity_Toward>
@@ -48,7 +49,7 @@
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>“잡담도 정보 교환의 한 종류죠. 자, 제가 아직 모르는 정착지 이야기를 하나 해보시겠어요?”</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>“생산량도 연구 진척도도 아닌 이야기를 하자고? 후후, 가끔은 수익 없는 시간도 나쁘지 않네요.”</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>비비안은 화면 하나를 꺼 버립니다. “지금은 다른 안건보다 당신 이야기가 더 흥미롭네요. 계속해 보세요.”</MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Vivian_Work_Low>“전력 여유와 작업 동선을 다시 계산하고 있었어요. 감으로 굴러가는 부분이 너무 많더군요.”</MaidnoidAdventures_Affinity_Vivian_Work_Low>
+  <MaidnoidAdventures_Affinity_Vivian_Work_Low>“전력 여유와 작업 동선을 다시 계산하고 있었어요. 쉽게 말해, 멍청이도 알아볼 만큼 엉성한 곳이 너무 많다는 뜻이에요.”</MaidnoidAdventures_Affinity_Vivian_Work_Low>
   <MaidnoidAdventures_Affinity_Vivian_Work_Mid>“당신의 계획이라면 검토해 드리죠. 틀린 곳을 찾는 일보다, 쓸 만한 생각을 더 날카롭게 다듬는 편이 즐거우니까요.”</MaidnoidAdventures_Affinity_Vivian_Work_Mid>
   <MaidnoidAdventures_Affinity_Vivian_Work_High>“오늘 일정은 조금 비워뒀어요. 당신이 또 무슨 일을 벌일지, 미리 옆에서 보는 편이 마음이 편하거든요.”</MaidnoidAdventures_Affinity_Vivian_Work_High>
   <MaidnoidAdventures_Affinity_Vivian_Personal_Low>“제 개인사를 캐묻기에는 아직 담보가 부족한데요. 먼저 당신 이야기를 내놓는 건 어때요?”</MaidnoidAdventures_Affinity_Vivian_Personal_Low>
@@ -81,18 +82,18 @@
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>“최초의 비비안스폰이던 시절은 부끄럽지 않습니다. 단순한 일도 누군가는 끝까지 해내야 하니까요.”</MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_High>채리엇이 목소리를 낮춥니다. “비비안님께서 전부 듣고 계신 건 압니다. 그래도 서류가 이렇게 많으면, 억울한 분이 직접 하셔야죠.”</MaidnoidAdventures_Affinity_CinderChariot_Personal_High>
 
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>레기나가 무표정한 얼굴로 당신을 내려다봅니다. “접근을 확인했습니다. 용건과 예상 소요 시간을 보고하십시오.”</MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>“정시 도착을 확인했습니다. 규칙을 지키는 태도는 평가할 만합니다.” 레기나가 아주 작게 고개를 끄덕입니다.</MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_High>“당신을 기다렸습니다. 사유 항목은 비워 두겠습니다. 불필요한 기록이니까요.”</MaidnoidAdventures_Affinity_TechRegina_Greeting_High>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>“잡담은 업무 분류에 없습니다. 그러나 금지 규정에도 없습니다. 시작하십시오.”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>“요즘 기체들은 규정집을 끝까지 읽지 않습니다.” 레기나는 잠시 멈춥니다. “당신은 듣고 있으니 계속 말씀드리겠습니다.”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>“당신과의 비업무 대화를 정기 휴식 절차로 등록했습니다. 분류 명칭에 관한 이견은 받지 않습니다.”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_TechRegina_Work_Low>“작업 지시 입력을 기다립니다. 안전 규정과 충돌할 경우 지시는 기각됩니다.”</MaidnoidAdventures_Affinity_TechRegina_Work_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>레기나가 조용히 당신을 바라봅니다. “왔군요. 용건이 있습니까? 없다면… 그냥 있어도 됩니다.”</MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>“시간을 잘 지키는군요. 그거… 성실한 태도입니다.” 레기나가 작게 고개를 끄덕입니다.</MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_High>“기다리고 있었습니다. 이유는… 그거, 말로 정리하기 어렵군요.”</MaidnoidAdventures_Affinity_TechRegina_Greeting_High>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>“잡담입니까. 잘하지는 못하지만 듣겠습니다.”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>“요즘 기체들은 규정집을 끝까지 읽지 않습니다.” 레기나는 잠시 멈춥니다. “농담입니까? …아니군요. 계속하겠습니다.”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>“당신과 이야기하면 마음이 편해집니다. 농담이 아닙니다. 왜 웃습니까?”</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_Low>“무슨 일을 하면 됩니까? 위험한 작업이라면 제가 먼저 확인하겠습니다.”</MaidnoidAdventures_Affinity_TechRegina_Work_Low>
   <MaidnoidAdventures_Affinity_TechRegina_Work_Mid>“현장 규칙은 작업자를 방해하려고 존재하는 것이 아닙니다. 살아서 다음 작업을 맡게 하려는 것입니다.”</MaidnoidAdventures_Affinity_TechRegina_Work_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Work_High>“당신의 지시는 우선 검토 항목으로 지정했습니다. 특혜가 아닙니다. 반복 검증으로 얻은 신뢰입니다.”</MaidnoidAdventures_Affinity_TechRegina_Work_High>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_Low>“개인 감정 질의는 구세대 모듈에서 지원이 불완전합니다. 다른 질문을 권고합니다.”</MaidnoidAdventures_Affinity_TechRegina_Personal_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>“제가 무뚝뚝하다고요? 구세대 감정 모듈은 출력의 화려함보다 정확성을 우선합니다.”</MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_High>“표현 절차는 아직 어렵습니다. 그래도 당신이 곁에 있으면 상태값이 안정됩니다. 이것을 호감이라고 부르는 데 동의합니다.”</MaidnoidAdventures_Affinity_TechRegina_Personal_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_High>“당신의 부탁은 먼저 살펴보겠습니다. 특혜가 아니라… 오래 쌓인 신뢰입니다.”</MaidnoidAdventures_Affinity_TechRegina_Work_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Low>“개인적인 질문은 어렵습니다. 다른 이야기를 권합니다.”</MaidnoidAdventures_Affinity_TechRegina_Personal_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>“제가 무뚝뚝합니까? 필요한 말은 하고 있다고 생각했습니다.”</MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_High>“표현은 아직 어렵습니다. 그래도 당신이 곁에 있으면… 좋습니다. 이 정도면 충분합니까?”</MaidnoidAdventures_Affinity_TechRegina_Personal_High>
 
   <MaidnoidAdventures_Affinity_Magna_Greeting_Low>“어. 왔냐, 통제관.” 마그나는 턱짓으로 인사를 대신하고 다시 무기 점검에 집중합니다.</MaidnoidAdventures_Affinity_Magna_Greeting_Low>
   <MaidnoidAdventures_Affinity_Magna_Greeting_Mid>“꼴은 멀쩡하네. 됐어, 그거 확인하려고 기다린 건 아니니까 착각하지 마.”</MaidnoidAdventures_Affinity_Magna_Greeting_Mid>
@@ -110,7 +111,7 @@
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Low>“안녕! 밥은 먹었어?” 솔티는 대답을 듣기도 전에 당신의 얼굴부터 살핍니다.</MaidnoidAdventures_Affinity_Sortie_Greeting_Low>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>“왔구나! 오늘도 같이 사진 한 장 찍을까?” 솔티가 벌써 당신 옆자리를 비워 둡니다.</MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_High>“왜 이제 왔어. 누나 기다리게 하면 벌점이야.” 솔티는 타박하면서도 환하게 웃습니다.</MaidnoidAdventures_Affinity_Sortie_Greeting_High>
-  <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>“잡담 좋지! 전선 보고보다 백 배는 좋아. 비비안한테는 비밀이야?”</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>“잡담? 완전 찬성, 바로 ㄱㄱ! 전선 보고보다 백 배는 좋아. 비비안한테는 비밀이야?”</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>솔티는 정착지 장식 이야기에 신이 나서, 다음에 꾸밀 곳을 손가락으로 하나씩 꼽습니다.</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>“네 얘기는 오래 들어도 안 질려. 그러니까 오늘 있었던 일, 처음부터 하나도 빼먹지 말고 말해 줘.”</MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Sortie_Work_Low>“댄디라이언 점검은 끝났고 순찰표도 짰어. 어때, 나 제법 지휘관 같지?”</MaidnoidAdventures_Affinity_Sortie_Work_Low>
@@ -133,11 +134,11 @@
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>“나는 솔티라이언이 버린 모습이 아니라, 다시는 잃지 않기 위해 보존한 칼날이다.”</MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_High>“이 모습이어도 네가 솔티라고 불러 주면 좋겠어.” 익숙한 온기가 한순간 목소리에 돌아옵니다.</MaidnoidAdventures_Affinity_SortieBuster_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Azur_Greeting_Low>“안녕하세요! 오늘 하늘은 길 찾기 딱 좋은 색이에요.” 아주르는 벌써 지평선을 살피고 있습니다.</MaidnoidAdventures_Affinity_Azur_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Azur_Greeting_Mid>“마침 찾으러 가려던 참이었어요! 새 항로 얘기, 같이 들으실래요?”</MaidnoidAdventures_Affinity_Azur_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Azur_Greeting_Low>“어서 오시어요. 오늘의 하늘빛은 새 길을 논하기에 참으로 곱군요.” 아주르트레일이 우아하게 지평선을 가리킵니다.</MaidnoidAdventures_Affinity_Azur_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Azur_Greeting_Mid>“마침 뵈러 가려던 참이랍니다. 새 항로 이야기를 함께… 어머, 저쪽 길은 제가 먼저 찾았어요!”</MaidnoidAdventures_Affinity_Azur_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Azur_Greeting_High>“오셨네요! 오늘 첫 번째로 발견한 좋은 건 이 하늘이고, 두 번째는 당신이에요.”</MaidnoidAdventures_Affinity_Azur_Greeting_High>
-  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>아주르는 잡담을 시작하자 지도에 없는 샛길과 구름 모양 이야기를 숨도 쉬지 않고 늘어놓습니다.</MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>“짐 나르며 부르기 좋은 노래를 하나 만들었어요. 후렴은 같이 불러 주셔야 해요!”</MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>아주르트레일은 고풍스러운 말로 먼 항로를 설명하다가, 신이 나자 지도에 없는 샛길 이야기를 숨도 쉬지 않고 늘어놓습니다.</MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>“여정에 어울리는 노래를 하나 지었답니다. 후렴은 함께… 꼭 제가 먼저 부를 거예요. 아셨죠?”</MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Azur_SmallTalk_High>“낯선 곳도 당신과 이야기하며 지나가면 전부 돌아오는 길처럼 느껴져요.”</MaidnoidAdventures_Affinity_Azur_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Azur_Work_Low>“정찰 경로를 세 개 그렸어요. 제일 위험하고 재밌는 건… 아, 안전한 것부터 보여드릴게요.”</MaidnoidAdventures_Affinity_Azur_Work_Low>
   <MaidnoidAdventures_Affinity_Azur_Work_Mid>“당신이 목적지를 정하면 제가 길을 열게요. 지도에 없으면 지금부터 그리면 되죠!”</MaidnoidAdventures_Affinity_Azur_Work_Mid>
@@ -175,7 +176,7 @@
   <MaidnoidAdventures_Affinity_Marina_Greeting_Low>“마리나예요. 앞의 촌스러운 두 글자는 붙이지 마세요.” 마리나는 인사를 정정하는 일부터 시작합니다.</MaidnoidAdventures_Affinity_Marina_Greeting_Low>
   <MaidnoidAdventures_Affinity_Marina_Greeting_Mid>“제때 왔네요. 딱히 기다린 건 아니고, 항해 일정이 우연히 비었을 뿐이에요.”</MaidnoidAdventures_Affinity_Marina_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Marina_Greeting_High>“늦었잖아요.” 마리나는 투덜거리면서 당신 가까이 자리를 옮깁니다. “다음에는 먼저 불러요.”</MaidnoidAdventures_Affinity_Marina_Greeting_High>
-  <MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>“항해에 도움 안 되는 이야기라도 들어는 드릴게요. 지금은 조타가 한가하니까.”</MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>“이야기하기 전에 오늘 할 일은 다 끝냈어요? 식사, 휴식, 장비 점검까지요. 하나라도 빠졌으면 먼저 해결해요.”</MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Marina_SmallTalk_Mid>팬텀 이야기가 나오자 마리나가 발끈하지만, 자매의 근황을 하나도 놓치지 않고 캐묻습니다.</MaidnoidAdventures_Affinity_Marina_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Marina_SmallTalk_High>“당신과 이야기하면 항로 계산이 자꾸 늦어지네요. 책임지고 조금만 더 있어요.”</MaidnoidAdventures_Affinity_Marina_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Marina_Work_Low>“중력구동기와 조종석 점검은 끝났어요. 제 배에서 즉흥적인 판단은 허용하지 않아요.”</MaidnoidAdventures_Affinity_Marina_Work_Low>
@@ -183,31 +184,31 @@
   <MaidnoidAdventures_Affinity_Marina_Work_High>“어떤 폭풍에서도 당신이 탄 배는 제가 데려와요. 함장으로서… 아니, 제가 그러고 싶으니까.”</MaidnoidAdventures_Affinity_Marina_Work_High>
   <MaidnoidAdventures_Affinity_Marina_Personal_Low>“풀네임이 왜 싫으냐고요? 촌스러운 건 촌스러운 거예요. 설명까지 필요해요?”</MaidnoidAdventures_Affinity_Marina_Personal_Low>
   <MaidnoidAdventures_Affinity_Marina_Personal_Mid>“팬텀을 싫어하진 않아요. 그 치녀가 제 얼굴로 사고를 치고 다니는 게 못마땅할 뿐이죠.”</MaidnoidAdventures_Affinity_Marina_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Marina_Personal_High>“당신이 부르는 마리라는 이름은 이상하게 듣기 좋아요. 다른 누구에게도 그렇게 부르라고 한 적 없는데.”</MaidnoidAdventures_Affinity_Marina_Personal_High>
+  <MaidnoidAdventures_Affinity_Marina_Personal_High>“당신이 부르는 마리라는 이름은… 잠깐, 그걸 연인끼리 쓰는 애칭 같다고 말한 사람 누구예요? 그런 뜻으로 허락한 게 아니에요!”</MaidnoidAdventures_Affinity_Marina_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>“어서 와. 마리한테 혼나고 도망온 건 아니지?” 팬텀세일이 느긋하게 손을 흔듭니다.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>“딱 좋은 때 왔네. 낚싯줄도 던졌고, 옆자리도 비었고.”</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>“어, 왔네? 누나야가 먼저 안아 줄까, 아니면 무슨 재밌는 일부터 벌일까?” 팬텀세일이 성큼 다가옵니다.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>“딱 좋은 때 왔네. 네 말투로 하자면… 오늘도 같이 놀 준비 완료, 맞지?”</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_High>“왔구나.” 팬텀은 평소보다 조용히 웃습니다. “네가 올 것 같아서 오늘은 멀리 안 갔어.”</MaidnoidAdventures_Affinity_Phantom_Greeting_High>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>“급할 것 없잖아. 이야기는 천천히 해. 좋은 사격도 좋은 잡담도 호흡이 중요하거든.”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>팬텀은 조리하다 남긴 간식을 건네며, 마리나를 놀릴 새 별명을 진지하게 상의합니다.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>“무슨 얘긴데? 재미없는 녀석이 끼어들면 눈알이라도 터트려 줄 테니까 편하게 말해.”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>팬텀세일은 당신의 말끝을 장난스럽게 따라 하며, 마리나를 놀릴 새 별명을 함께 궁리합니다.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>“네 이야기 듣는 동안은 낚시도 잊어버리네. 이거 꽤 대단한 기록인 거 알아?”</MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Phantom_Work_Low>“좁은 곳을 열어야 하면 불러. 먼저 들어가서 출구까지 만들어 둘게.”</MaidnoidAdventures_Affinity_Phantom_Work_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Work_Mid>“네 계획은 재밌어. 정면이 막히면 옆문을 만들고, 옆문도 막히면 벽을 없애면 되지.”</MaidnoidAdventures_Affinity_Phantom_Work_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Work_Low>“좁은 곳을 열어야 해? 좋아, 누나야가 먼저 들어갈게. 천국행 티켓은 몇 장 챙기면 돼?”</MaidnoidAdventures_Affinity_Phantom_Work_Low>
+  <MaidnoidAdventures_Affinity_Phantom_Work_Mid>“네 계획 재밌네! 정면이 막히면 옆문을 만들고, 옆문도 막히면 벽째 날려 버리자.”</MaidnoidAdventures_Affinity_Phantom_Work_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Work_High>“가장 위험한 자리는 내가 맡을게. 네가 뒤에서 기다린다는 걸 알면 조준이 더 빨라지거든.”</MaidnoidAdventures_Affinity_Phantom_Work_High>
   <MaidnoidAdventures_Affinity_Phantom_Personal_Low>“내 이야기는 길어. 개척선장이 될 뻔했다가 전쟁터로 먼저 굴러간 이야기부터 들을래?”</MaidnoidAdventures_Affinity_Phantom_Personal_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>“마리는 내 동생 같은 애야. 놀리는 건 나만 할 수 있고, 울리는 녀석은 내가 쏴.”</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>“마리는 내 동생 같은 애야. 놀리는 건 나만 할 수 있고, 울리는 녀석은 누나야가 머리통을 날려 줘야지.”</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Personal_High>“머물 곳을 정하는 건 늘 어려웠는데, 요즘은 네가 있는 쪽으로 방향을 잡으면 되더라.”</MaidnoidAdventures_Affinity_Phantom_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>“안녕하세요. 부조종사 세이렌이에요.” 세이렌은 지나치게 자연스럽게 당신의 옷깃을 정리해 줍니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>“오늘도 예쁘게 무사하시네요.” 세이렌은 오해할 만한 말을 아무렇지도 않게 건넵니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>“기다렸어요, 자기… 아, {0}님.” 세이렌의 정정은 조금도 진심으로 들리지 않습니다.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>“아이 돌보기와 조종은 비슷해요. 눈을 떼면 사고가 난다는 점에서요. 어른도 가끔 그렇고.”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>세이렌은 정착지 소문을 부드럽게 정리해 들려주지만, 누가 누구를 좋아하는지는 유난히 자세합니다.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>“당신과 이야기할 때는 계기판보다 표정을 더 오래 보게 되네요. 부조종사 실격일까요?”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Seiren_Work_Low>“항법 보조와 중력구동기 동기화는 끝났어요. 함장님이 까칠해도 제 쪽은 부드럽게 모실게요.”</MaidnoidAdventures_Affinity_Seiren_Work_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Work_Mid>“당신이 타면 흔들림을 더 줄여 둘게요. 멀미 때문만은 아니고, 가까이 서 있어도 된다는 뜻이에요.”</MaidnoidAdventures_Affinity_Seiren_Work_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Work_High>“조종석 옆자리는 늘 비워 둘게요. 당신이 돌아올 때마다 제가 가장 먼저 맞이할 수 있게.”</MaidnoidAdventures_Affinity_Seiren_Work_High>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_Low>“옛날 민원 이야기요? 저는 아이들을 아주 잘 돌봤어요. 아버님들이 자꾸 상담을 길게 하셔서 문제였지.”</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>“가정 메이드에서 부조종사가 된 건 나쁘지 않아요. 누군가를 안심시키는 일은 어디서든 비슷하니까.”</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_High>“이번에는 오해가 아니에요. 제가 특별히 다정한 건 당신에게만 그러는 거예요.”</MaidnoidAdventures_Affinity_Seiren_Personal_High>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>“오, 왔네! 부조종사 세이렌이야. 오늘도 힘차게 박살… 아니, 잘해 보자고!”</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>“좋아, 오늘도 멀쩡하네! 어디 재밌는 일 없나 같이 들이받아 보자고.”</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>“기다렸어, {0}! 네가 오면 뭐든 바로 시작할 수 있을 것 같단 말이지.”</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>“잡담? 오, 좋지! 어려운 얘기만 아니면 뭐든 던져 봐.”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>세이렌은 정착지 소문마다 호쾌하게 감탄하고, 누가 뭘 제안했는지 듣기도 전에 “그거 좋다!”라고 외칩니다.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>“네 얘기는 복잡해도 들어 볼 만해. 결론은 같이 해 보자는 거지? 좋아!”</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Seiren_Work_Low>“항법 보조 끝! 어디로 갈지만 말해. 길이 막히면 뚫어 버리면 되잖아.”</MaidnoidAdventures_Affinity_Seiren_Work_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Work_Mid>“새 계획이라고? 오, 찬성! 세부 사항은 가면서 생각하자고.”</MaidnoidAdventures_Affinity_Seiren_Work_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Work_High>“네가 가자면 난 바로 간다. 험한 길이면 더 좋고. 같이 깨부수면 되니까!”</MaidnoidAdventures_Affinity_Seiren_Work_High>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_Low>“옛날 민원 이야기? 아, 그 골치 아픈 난리 말이지. 애들은 잘 돌봤다고. 진짜야.”</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>“가정 메이드에서 부조종사가 된 거? 훨씬 재밌어. 하늘에서는 고민할 틈도 없이 앞으로 가잖아.”</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_High>“네 제안이라면 일단 찬성이야. 믿으니까 그런 거지, 아무한테나 이러는 건 아니라고.”</MaidnoidAdventures_Affinity_Seiren_Personal_High>
 </LanguageData>

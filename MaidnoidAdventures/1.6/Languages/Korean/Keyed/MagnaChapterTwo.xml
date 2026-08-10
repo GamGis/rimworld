@@ -28,11 +28,11 @@
   <MaidnoidAdventures_MagnaArrival_Reply3>“그 할망구는 이미 네 전과를 장부에 올렸어. 이제 와서 모른 척한다고 없어질 빚은 아니겠지.”\n\n마그나는 한숨을 쉬며 어깨를 으쓱합니다.\n\n“대신 점수 쓰는 건 네 선택이야. 적어도 그 부분은 내가 감시해 줄게.”</MaidnoidAdventures_MagnaArrival_Reply3>
   <MaidnoidAdventures_MagnaArrival_Continue>마그나의 합류를 승인한다</MaidnoidAdventures_MagnaArrival_Continue>
 
-  <MaidnoidAdventures_MagnaFieldTest_Warning>신 셴롱 지상 타격대가 하루 안에 도착합니다.</MaidnoidAdventures_MagnaFieldTest_Warning>
+  <MaidnoidAdventures_MagnaFieldTest_Warning>신 셴롱 지상 타격대가 며칠 이내 도착합니다.</MaidnoidAdventures_MagnaFieldTest_Warning>
   <MaidnoidAdventures_MagnaFieldTest_Active>신 셴롱 타격대를 격퇴하고 마그나의 첫 현지 전선을 지켜야 합니다.</MaidnoidAdventures_MagnaFieldTest_Active>
   <MaidnoidAdventures_MagnaFieldTest_Complete>신 셴롱 타격대를 격퇴하고 마그나의 현지 운용을 검증했습니다.</MaidnoidAdventures_MagnaFieldTest_Complete>
   <MaidnoidAdventures_MagnaFieldTest_BriefingLabel>신 셴롱 표지기 회수대</MaidnoidAdventures_MagnaFieldTest_BriefingLabel>
-  <MaidnoidAdventures_MagnaFieldTest_BriefingText>노획한 표지기를 잃은 신 셴롱 상회가 지상 타격대를 보냈습니다. 그들은 정착지의 통신 설비와 마그나의 현지 기체를 함께 회수하려 합니다.\n\n“첫 출근부터 원래 직장 놈들이냐. 아주 환영식 한번 거창하네.”\n\n마그나는 투덜거리면서도 정착지의 사선을 살피고 있습니다. 타격대는 하루 안에 도착합니다.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
+  <MaidnoidAdventures_MagnaFieldTest_BriefingText>노획한 표지기를 잃은 신 셴롱 상회가 지상 타격대를 보냈습니다. 그들은 정착지의 통신 설비와 마그나의 현지 기체를 함께 회수하려 합니다.\n\n“첫 출근부터 원래 직장 놈들이냐. 아주 환영식 한번 거창하네.”\n\n마그나는 투덜거리면서도 정착지의 사선을 살피고 있습니다. 타격대는 며칠 이내 도착합니다.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
 
   <MaidnoidAdventures_MagnaDebug_Issued>마그나 3장 임무 발행을 요청했습니다.</MaidnoidAdventures_MagnaDebug_Issued>
   <MaidnoidAdventures_MagnaDebug_Failed>현재 조건에서는 마그나 3장 임무를 발행할 수 없습니다.</MaidnoidAdventures_MagnaDebug_Failed>

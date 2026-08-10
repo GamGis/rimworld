@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GG_FishFry_Gizmo>방류</GG_FishFry_Gizmo>
+  <GG_FishFry_Gizmo_Desc>물 칸을 지정하면 정착민이 치어를 가져가 풀어줍니다. 어군이 없던 수역에는 어군이 자리를 잡고, 이미 있는 수역에는 개체수를 보충합니다.</GG_FishFry_Gizmo_Desc>
+  <GG_FishFry_NotWater>물이 아닙니다.</GG_FishFry_NotWater>
+  <GG_FishFry_AlreadyStocked>이 수역(은)는 이미 물고기로 가득합니다.</GG_FishFry_AlreadyStocked>
+  <GG_FishFry_NoSpecies>이 지역에는 풀어줄 만한 어종이 없습니다.</GG_FishFry_NoSpecies>
+  <GG_FishFry_NoWorker>치어를 옮길 수 있는 정착민이 없습니다.</GG_FishFry_NoWorker>
+  <GG_FishFry_Released>치어를 방류했습니다. 이 수역에 어군이 자리를 잡았습니다.</GG_FishFry_Released>
+</LanguageData>

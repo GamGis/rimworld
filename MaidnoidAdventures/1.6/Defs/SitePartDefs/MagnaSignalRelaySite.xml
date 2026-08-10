@@ -4,7 +4,7 @@
     <defName>MaidnoidAdventures_MagnaSignalRelaySite</defName>
     <label>신 셴롱 표지기 중계소</label>
     <description>신 셴롱 상회가 노획한 단방향 표지기를 점프 엔진 분석 장비에 연결한 임시 중계소입니다. 무장 인원들이 항법 서명과 포격 좌표를 추출하고 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>

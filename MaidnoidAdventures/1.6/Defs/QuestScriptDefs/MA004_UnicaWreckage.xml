@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions].\n\n해체장을 공략해 잔해를 회수해야 합니다. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
+        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions]\n\n해체장을 공략해 잔해를 회수해야 합니다. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -56,6 +56,11 @@
           <standardMinimum>500</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName>
+          <storeAs>enemyFaction</storeAs>
         </li>
 
         <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">

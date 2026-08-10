@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
   <!-- MA-004 두 적대 세력의 공략 대상 전초기지.
-       바닐라 Outpost 구조(SitePartWorker_Outpost + GenStep_Outpost + GenStep_Power)를 그대로 쓰되,
+       바닐라 Outpost 구조(공용 MA Outpost 워커 + GenStep_Outpost + GenStep_Power)를 그대로 쓰되,
        ParentName 상속은 쓰지 않는다. 바닐라 Outpost 의 태그(ItemStashQuestThreat 등)를 물려받으면
        바닐라 퀘스트가 아무 세력에게나 "유니카 해체장"을 붙일 수 있어 세력 서사가 깨진다.
        전용 태그(MaidnoidAdventures_HostileOutpost)만 달아 우리 퀘스트에서만 선택되게 한다.
@@ -13,7 +13,7 @@
     <defName>MaidnoidAdventures_UnicaBreakingYard</defName>
     <label>해체장</label>
     <description>유니카 재건 선단이 회수한 선체와 기체를 뜯어내는 현장입니다. 절단기와 적치대 사이에 아직 값이 남은 부품과, 값이 다한 것으로 분류된 카피 기체가 함께 쌓여 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
@@ -64,7 +64,7 @@
     <defName>MaidnoidAdventures_ShenlongTransitDepot</defName>
     <label>중계항</label>
     <description>신 셴롱 상회가 변방 항로에서 뜯어낸 물량을 모아 넘기는 중계 거점입니다. 하역대에는 출처를 지운 화물이 쌓여 있고, 장부를 지키는 무장 인원이 상주합니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>

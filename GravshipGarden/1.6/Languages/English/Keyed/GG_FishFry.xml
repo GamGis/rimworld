@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GG_FishFry_Gizmo>Release</GG_FishFry_Gizmo>
+  <GG_FishFry_Gizmo_Desc>Pick a water cell and a colonist will carry the fry over and release them. An empty water body gains a fish population; a stocked one is topped up.</GG_FishFry_Gizmo_Desc>
+  <GG_FishFry_NotWater>Not water.</GG_FishFry_NotWater>
+  <GG_FishFry_AlreadyStocked>This water body is already fully stocked.</GG_FishFry_AlreadyStocked>
+  <GG_FishFry_NoSpecies>No fish species live in this region.</GG_FishFry_NoSpecies>
+  <GG_FishFry_NoWorker>No colonist can carry the fry.</GG_FishFry_NoWorker>
+  <GG_FishFry_Released>The fry were released. A fish population has taken hold here.</GG_FishFry_Released>
+</LanguageData>

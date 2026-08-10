@@ -268,6 +268,7 @@ namespace MaidnoidAdventures
 
         public override void StartedNewGame()
         {
+            MaidnoidEnemyXenotypeUtility.ReconcileShenlongGuildmaster();
             MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
             MaidnoidChapterZeroUtility.TryScheduleIfReady();
             MaidnoidCampaignUtility.Progress
@@ -276,6 +277,7 @@ namespace MaidnoidAdventures
 
         public override void LoadedGame()
         {
+            MaidnoidEnemyXenotypeUtility.ReconcileShenlongGuildmaster();
             MaidnoidCampaignUtility.Progress?.TryShowScenarioBriefing();
             MaidnoidChapterZeroUtility.TryScheduleIfReady();
             MaidnoidCampaignUtility.Progress

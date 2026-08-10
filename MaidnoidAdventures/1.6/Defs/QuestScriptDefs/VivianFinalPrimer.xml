@@ -72,24 +72,6 @@
           <worldObjects>$site</worldObjects>
         </li>
 
-        <li Class="QuestNode_WorldObjectTimeout">
-          <worldObject>$site</worldObject>
-          <isQuestTimeout>true</isQuestTimeout>
-          <delayTicks>900000</delayTicks>
-          <inSignalDisable>site.MapGenerated</inSignalDisable>
-          <node Class="QuestNode_Sequence">
-            <nodes>
-              <li Class="QuestNode_Letter">
-                <label>ST-01 중계소 신호 소실</label>
-                <text>폐쇄된 중계소의 미약한 전력이 끊어졌습니다. ST-01 지휘 기록 장치의 위치를 더는 추적할 수 없습니다.</text>
-              </li>
-              <li Class="QuestNode_End">
-                <outcome>Fail</outcome>
-              </li>
-            </nodes>
-          </node>
-        </li>
-
         <li Class="QuestNode_AddItemsReward">
           <items>$generatedItemStashThings</items>
           <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>

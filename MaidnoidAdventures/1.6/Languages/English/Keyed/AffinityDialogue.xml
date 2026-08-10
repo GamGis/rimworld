@@ -13,6 +13,7 @@
   <MaidnoidAdventures_Affinity_Conversation_Marina>Talk with Stormmarina</MaidnoidAdventures_Affinity_Conversation_Marina>
   <MaidnoidAdventures_Affinity_Conversation_Phantom>Talk with Phantomsail</MaidnoidAdventures_Affinity_Conversation_Phantom>
   <MaidnoidAdventures_Affinity_Conversation_Seiren>Talk with Seiren</MaidnoidAdventures_Affinity_Conversation_Seiren>
+  <MaidnoidAdventures_Affinity_Conversation_Custom>Talk with {0}</MaidnoidAdventures_Affinity_Conversation_Custom>
   <MaidnoidAdventures_Affinity_ControllerOnly>only the currently assigned Controller can talk with her</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>Conversation with {0}</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>Affinity toward {0}: {1} / 100</MaidnoidAdventures_Affinity_Toward>
@@ -48,7 +49,7 @@
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>"Small talk is another form of intelligence exchange. Tell me something about this settlement I have not audited yet."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>"Nothing about output or research progress? How novel. Perhaps a little unprofitable time is not so bad."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>Vivian switches off a screen. "Your story is more interesting than the other agenda items. Please, continue."</MaidnoidAdventures_Affinity_Vivian_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Vivian_Work_Low>"I was recalculating power reserves and traffic flow. Far too much of this colony still runs on instinct."</MaidnoidAdventures_Affinity_Vivian_Work_Low>
+  <MaidnoidAdventures_Affinity_Vivian_Work_Low>"I was recalculating power reserves and traffic flow. Put simply, far too much of this colony is sloppy enough for even an idiot to notice."</MaidnoidAdventures_Affinity_Vivian_Work_Low>
   <MaidnoidAdventures_Affinity_Vivian_Work_Mid>"I will review your plan. Refining a worthwhile idea is much more enjoyable than merely finding errors."</MaidnoidAdventures_Affinity_Vivian_Work_Mid>
   <MaidnoidAdventures_Affinity_Vivian_Work_High>"I cleared part of my schedule. Watching what you get up to from close by is easier on my nerves."</MaidnoidAdventures_Affinity_Vivian_Work_High>
   <MaidnoidAdventures_Affinity_Vivian_Personal_Low>"You lack the collateral to pry into my private affairs. Perhaps you should offer your own story first."</MaidnoidAdventures_Affinity_Vivian_Personal_Low>
@@ -81,18 +82,18 @@
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>"I am not ashamed of being the first Vivianspawn. Even simple work must be carried through by someone."</MaidnoidAdventures_Affinity_CinderChariot_Personal_Mid>
   <MaidnoidAdventures_Affinity_CinderChariot_Personal_High>Chariot lowers her voice. "I know Lady Vivian hears all of this. Even so, when the paperwork reaches this height, the aggrieved party ought to do it herself."</MaidnoidAdventures_Affinity_CinderChariot_Personal_High>
 
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>Regina looks down at you without expression. "Approach confirmed. State your purpose and estimated time requirement."</MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>"Punctual arrival confirmed. Your adherence to procedure is worthy of recognition." Regina gives the smallest nod.</MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Greeting_High>"I was waiting for you. The reason field will remain blank. It is an unnecessary record."</MaidnoidAdventures_Affinity_TechRegina_Greeting_High>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>"Small talk has no duty classification. It is not prohibited either. Begin."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>"Modern units rarely read the regulations to the end." Regina pauses. "You are listening, so I will continue."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>"Non-duty conversation with you has been registered as a recurring rest procedure. Objections to the classification name will not be accepted."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_TechRegina_Work_Low>"Awaiting work-order input. Instructions that conflict with safety regulations will be rejected."</MaidnoidAdventures_Affinity_TechRegina_Work_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>Regina watches you quietly. "You are here. Do you need something? If not... you may stay anyway."</MaidnoidAdventures_Affinity_TechRegina_Greeting_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>"You are punctual. That is... the thing. A conscientious attitude." Regina gives a small nod.</MaidnoidAdventures_Affinity_TechRegina_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Greeting_High>"I was waiting for you. The reason is... that thing. Difficult to put into words."</MaidnoidAdventures_Affinity_TechRegina_Greeting_High>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>"Small talk? I am not good at it, but I will listen."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>"Modern units rarely read the regulations to the end." Regina pauses. "Was that a joke? ...No. I will continue."</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>"Talking with you puts me at ease. That was not a joke. Why are you laughing?"</MaidnoidAdventures_Affinity_TechRegina_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_Low>"What needs doing? If it is dangerous, I will inspect it first."</MaidnoidAdventures_Affinity_TechRegina_Work_Low>
   <MaidnoidAdventures_Affinity_TechRegina_Work_Mid>"Field regulations do not exist to obstruct workers. They exist so those workers remain alive for the next assignment."</MaidnoidAdventures_Affinity_TechRegina_Work_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Work_High>"Your instructions have been assigned priority review. This is not favoritism. It is trust established by repeated verification."</MaidnoidAdventures_Affinity_TechRegina_Work_High>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_Low>"Personal-emotion queries have incomplete support in my legacy module. Another question is recommended."</MaidnoidAdventures_Affinity_TechRegina_Personal_Low>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>"You consider me taciturn? Legacy emotion modules prioritize accurate output over decorative output."</MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>
-  <MaidnoidAdventures_Affinity_TechRegina_Personal_High>"Expression procedures remain difficult. Even so, my state values stabilize when you are near. I consent to calling this affinity."</MaidnoidAdventures_Affinity_TechRegina_Personal_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Work_High>"I will examine your request first. Not favoritism. It is... trust built over time."</MaidnoidAdventures_Affinity_TechRegina_Work_High>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Low>"Personal questions are difficult. I recommend another subject."</MaidnoidAdventures_Affinity_TechRegina_Personal_Low>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>"You find me taciturn? I believed I was saying what needed to be said."</MaidnoidAdventures_Affinity_TechRegina_Personal_Mid>
+  <MaidnoidAdventures_Affinity_TechRegina_Personal_High>"Expression is still difficult. Even so, when you are near... it is good. Is that sufficient?"</MaidnoidAdventures_Affinity_TechRegina_Personal_High>
 
   <MaidnoidAdventures_Affinity_Magna_Greeting_Low>"Yeah. You're here, Controller." Magna greets you with a tilt of her chin and returns to checking her weapon.</MaidnoidAdventures_Affinity_Magna_Greeting_Low>
   <MaidnoidAdventures_Affinity_Magna_Greeting_Mid>"You look intact. Good. I wasn't waiting to check that, so don't get the wrong idea."</MaidnoidAdventures_Affinity_Magna_Greeting_Mid>
@@ -110,7 +111,7 @@
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Low>"Hi! Have you eaten?" Sortie checks your face before waiting for an answer.</MaidnoidAdventures_Affinity_Sortie_Greeting_Low>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>"There you are! Want to take another picture together?" She has already saved you a place.</MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_High>"What took you so long? Making your big sister wait earns a penalty." Sortie beams despite the scolding.</MaidnoidAdventures_Affinity_Sortie_Greeting_High>
-  <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>"Small talk! A hundred times better than a front report. Do not tell Vivian I said that, okay?"</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>"Small talk? Absolutely. Let's go! A hundred times better than a front report. Do not tell Vivian I said that, okay?"</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>Talk of decorations sends Sortie happily counting off every corner of the settlement she wants to improve next.</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>"I never get tired of your stories. Start from the beginning and do not leave out a single thing."</MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Sortie_Work_Low>"Dandelion checks are done and the patrol roster is ready. I look like a real commander now, right?"</MaidnoidAdventures_Affinity_Sortie_Work_Low>
@@ -133,11 +134,11 @@
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>"I am not a self Sortie discarded. I am the blade she preserved so she would never lose them again."</MaidnoidAdventures_Affinity_SortieBuster_Personal_Mid>
   <MaidnoidAdventures_Affinity_SortieBuster_Personal_High>"Even like this, I want you to call me Sortie." Familiar warmth returns to her voice for a moment.</MaidnoidAdventures_Affinity_SortieBuster_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Azur_Greeting_Low>"Hello! The sky is exactly the right color for finding new routes today." Azur is already studying the horizon.</MaidnoidAdventures_Affinity_Azur_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Azur_Greeting_Mid>"I was just about to look for you! Want to hear about a new route with me?"</MaidnoidAdventures_Affinity_Azur_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Azur_Greeting_Low>"Welcome. The hue of today's sky is most becoming for a discussion of new roads." Azurtrail gestures elegantly toward the horizon.</MaidnoidAdventures_Affinity_Azur_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Azur_Greeting_Mid>"I was just about to seek you out. Shall we discuss a new route together? Oh! I found that road first!"</MaidnoidAdventures_Affinity_Azur_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Azur_Greeting_High>"There you are! The first good thing I found today was this sky, and the second was you."</MaidnoidAdventures_Affinity_Azur_Greeting_High>
-  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>Once small talk begins, Azur races through stories of uncharted shortcuts and unusual clouds without stopping for breath.</MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>"I wrote a song for hauling cargo. You have to sing the chorus with me!"</MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>Azurtrail begins describing distant routes in antique language, then gets excited and races breathlessly through stories of shortcuts absent from every map.</MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>"I composed a song suited to the journey. You may join the chorus... but I am singing first. Understood?"</MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Azur_SmallTalk_High>"Even unfamiliar places feel like the road home when I cross them talking with you."</MaidnoidAdventures_Affinity_Azur_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Azur_Work_Low>"I drew three scouting routes. The most dangerous and fun one is—oh. I should show you the safe one first."</MaidnoidAdventures_Affinity_Azur_Work_Low>
   <MaidnoidAdventures_Affinity_Azur_Work_Mid>"Choose the destination and I will open the route. If it is not on the map, we draw it now!"</MaidnoidAdventures_Affinity_Azur_Work_Mid>
@@ -175,7 +176,7 @@
   <MaidnoidAdventures_Affinity_Marina_Greeting_Low>"Marina. Do not attach those two tacky syllables in front." She begins by correcting the greeting.</MaidnoidAdventures_Affinity_Marina_Greeting_Low>
   <MaidnoidAdventures_Affinity_Marina_Greeting_Mid>"On time. I was not waiting. My navigation schedule simply happened to be clear."</MaidnoidAdventures_Affinity_Marina_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Marina_Greeting_High>"You are late." Marina complains as she moves closer. "Call me first next time."</MaidnoidAdventures_Affinity_Marina_Greeting_High>
-  <MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>"I will listen even if it does not help navigation. The helm happens to be quiet."</MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>"Before we talk, did you finish everything for today? Food, rest, equipment inspection. If you missed even one, take care of it first."</MaidnoidAdventures_Affinity_Marina_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Marina_SmallTalk_Mid>Marina bristles at Phantom's name, yet interrogates you for every detail about her sister's day.</MaidnoidAdventures_Affinity_Marina_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Marina_SmallTalk_High>"Talking to you keeps delaying my route calculations. Take responsibility and stay a little longer."</MaidnoidAdventures_Affinity_Marina_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Marina_Work_Low>"The grav-engine and helm checks are complete. Improvisation is not permitted aboard my ship."</MaidnoidAdventures_Affinity_Marina_Work_Low>
@@ -183,31 +184,31 @@
   <MaidnoidAdventures_Affinity_Marina_Work_High>"I will bring home any ship carrying you through any storm. As captain—and because I want to."</MaidnoidAdventures_Affinity_Marina_Work_High>
   <MaidnoidAdventures_Affinity_Marina_Personal_Low>"Why do I hate my full name? Tacky is tacky. Does it require further explanation?"</MaidnoidAdventures_Affinity_Marina_Personal_Low>
   <MaidnoidAdventures_Affinity_Marina_Personal_Mid>"I do not hate Phantom. I only object to that hussy causing trouble while wearing my face."</MaidnoidAdventures_Affinity_Marina_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Marina_Personal_High>"For some reason, I like the way you say Marina. I have never told anyone else they could say it that way."</MaidnoidAdventures_Affinity_Marina_Personal_High>
+  <MaidnoidAdventures_Affinity_Marina_Personal_High>"The way you say Mari is... Wait, who said that sounds like a pet name between lovers? That is not why I allowed it!"</MaidnoidAdventures_Affinity_Marina_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>"Welcome. You are not hiding here after making Mari angry, are you?" Phantomsail waves lazily.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>"Perfect timing. The line is cast and the seat beside me is open."</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>"Hey, there you are! Want your big sis to hug you first, or shall we start some fun trouble?" Phantomsail strides closer.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>"Perfect timing. In your words... ready to play again today, right?"</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_High>"There you are." Phantom smiles more quietly than usual. "I thought you might come, so I did not go far today."</MaidnoidAdventures_Affinity_Phantom_Greeting_High>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>"There is no hurry. Take your time. Good shooting and good talk both need breathing room."</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>Phantom shares a snack left from cooking and seriously consults you on a new nickname to tease Marina with.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>"What is it about? If some bore interrupts, I can pop their eyeballs so you can talk in peace."</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>Phantomsail playfully imitates the ends of your sentences while helping invent a new nickname to tease Marina with.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>"Your stories make me forget fishing. Do you know what an impressive record that is?"</MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Phantom_Work_Low>"Call when you need a tight space opened. I will go first and make an exit."</MaidnoidAdventures_Affinity_Phantom_Work_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Work_Mid>"Your plans are fun. If the front is blocked, make a side door. If that is blocked, remove the wall."</MaidnoidAdventures_Affinity_Phantom_Work_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Work_Low>"Need a tight space opened? Great, your big sis will go first. How many tickets to heaven should I bring?"</MaidnoidAdventures_Affinity_Phantom_Work_Low>
+  <MaidnoidAdventures_Affinity_Phantom_Work_Mid>"Your plan sounds fun! If the front is blocked, make a side door. If that is blocked, blow away the whole wall."</MaidnoidAdventures_Affinity_Phantom_Work_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Work_High>"I will take the most dangerous position. Knowing you are waiting behind me makes my aim faster."</MaidnoidAdventures_Affinity_Phantom_Work_High>
   <MaidnoidAdventures_Affinity_Phantom_Personal_Low>"My story is long. Want to start with how a would-be pioneer captain rolled out to war first?"</MaidnoidAdventures_Affinity_Phantom_Personal_Low>
-  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>"Mari is like my little sister. Only I get to tease her. Anyone who makes her cry gets shot."</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>"Mari is like my little sister. Only I get to tease her. Anyone who makes her cry gets their head blown off by big sis."</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Personal_High>"Choosing where to stay was always difficult. These days I just point myself toward wherever you are."</MaidnoidAdventures_Affinity_Phantom_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>"Hello. Seiren, co-pilot." She straightens your collar with far too much familiarity.</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>"Safely pretty again today, I see." Seiren delivers the easily misunderstood compliment without concern.</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>"I was waiting, darling—I mean, {0}." Her correction does not sound sincere in the slightest.</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>"Childcare and piloting are similar. Look away and there is an accident. Adults can be like that too."</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>Seiren gently summarizes colony gossip, though she is suspiciously thorough about who likes whom.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>"When we talk, I watch your face longer than the instruments. Does that disqualify me as a co-pilot?"</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Seiren_Work_Low>"Navigation assist and grav-engine synchronization are complete. Even if the captain is prickly, I will handle you gently."</MaidnoidAdventures_Affinity_Seiren_Work_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Work_Mid>"I will reduce vibration when you board. Not only for motion sickness—it means you may stand close."</MaidnoidAdventures_Affinity_Seiren_Work_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Work_High>"I will always keep the seat beside the helm open, so I can be the first to welcome you back."</MaidnoidAdventures_Affinity_Seiren_Work_High>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_Low>"Those old complaints? I cared for the children perfectly. Their fathers simply kept extending our consultations."</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>"Domestic maid to co-pilot is not so bad. Reassuring someone is much the same work anywhere."</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Seiren_Personal_High>"This time it is not a misunderstanding. You are the only person I treat with this particular kindness."</MaidnoidAdventures_Affinity_Seiren_Personal_High>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>"Oh, there you are! Seiren, co-pilot. Let us smash—I mean, do our best today!"</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>"Great, you are in one piece again! Let us charge into something fun together."</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_High>"I was waiting, {0}! When you arrive, it feels like we can start anything immediately."</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>"Small talk? Oh, sure! Throw anything at me, as long as it is not too complicated."</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>Seiren reacts to every piece of colony gossip with hearty amazement and shouts "That sounds great!" before hearing who proposed it.</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>"Even your complicated stories are worth hearing. The conclusion is that we try it together, right? Great!"</MaidnoidAdventures_Affinity_Seiren_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Seiren_Work_Low>"Navigation assist complete! Just tell me where. If the road is blocked, we punch through it."</MaidnoidAdventures_Affinity_Seiren_Work_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Work_Mid>"A new plan? Oh, I am in! We can think about the details on the way."</MaidnoidAdventures_Affinity_Seiren_Work_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Work_High>"If you say go, I go. A rough road is even better. We can smash through it together!"</MaidnoidAdventures_Affinity_Seiren_Work_High>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_Low>"Those old complaints? Ah, that damned mess. I took good care of the children. Seriously."</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>"Domestic maid to co-pilot? This is much more fun. In the sky there is no time to overthink before moving forward."</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Seiren_Personal_High>"If it is your proposal, I am agreeing first. That is because I trust you. I do not do this for everyone."</MaidnoidAdventures_Affinity_Seiren_Personal_High>
 </LanguageData>

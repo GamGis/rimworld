@@ -6,7 +6,7 @@
     <defName>MaidnoidAdventures_UnicaScoutCamp</defName>
     <label>유니카 정찰 캠프</label>
     <description>유니카 재건 선단이 현지 메크 신호와 이동로를 기록하는 소형 정찰 캠프입니다. 임시 안테나와 얕은 방어선만 갖춘 전초 지점입니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
@@ -48,7 +48,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelay</defName>
     <label>유니카 보급 중계 거점</label>
     <description>회수대가 정착지로 향하기 전 탄약과 감정 장비를 넘겨받는 임시 보급 거점입니다. 하역표에는 라이언하트 생산선을 겨냥한 압류 물자 목록이 남아 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>

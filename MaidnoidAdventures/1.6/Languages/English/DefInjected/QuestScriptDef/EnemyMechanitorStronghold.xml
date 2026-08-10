@@ -3,7 +3,7 @@
   <MaidnoidAdventures_EnemyMechanitorStronghold.questNameRules.rulesStrings.0>questName->Enemy Mechanitor Licensing Station</MaidnoidAdventures_EnemyMechanitorStronghold.questNameRules.rulesStrings.0>
   <MaidnoidAdventures_EnemyMechanitorStronghold.questDescriptionRules.rulesStrings.0>questDescription->Azurtrail's wide-area surveillance network has detected the formal licensing signal of an enemy mechanitor.
 
-[allSitePartsDescriptions].
+[allSitePartsDescriptions]
 
 Unlike the bio-auth implants carried by ordinary officers, the commander at this site uses a true mechlink. If the commander falls, the linked hostile mechanoids will lose control, seize up briefly, and then retreat.
 

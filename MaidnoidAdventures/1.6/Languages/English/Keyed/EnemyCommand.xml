@@ -5,4 +5,5 @@
   <MaidnoidAdventures_EnemyCommand_Retreat>{0} hostile mechanoid(s), now without command authority, are retreating from the battlefield.</MaidnoidAdventures_EnemyCommand_Retreat>
   <MaidnoidAdventures_EnemyCommand_ExtractImplant>Extract bio-auth command implant</MaidnoidAdventures_EnemyCommand_ExtractImplant>
   <MaidnoidAdventures_EnemyCommand_ExtractingImplant>Extracting bio-auth command implant.</MaidnoidAdventures_EnemyCommand_ExtractingImplant>
+  <MaidnoidAdventures_EnemyCommand_AmplifierTier>tier {0}</MaidnoidAdventures_EnemyCommand_AmplifierTier>
 </LanguageData>

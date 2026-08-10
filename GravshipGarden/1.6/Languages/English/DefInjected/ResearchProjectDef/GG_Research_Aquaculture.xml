@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <GG_ClosedWaterEcology.label>closed-water aquaculture</GG_ClosedWaterEcology.label>
+  <GG_ClosedWaterEcology.description>Techniques for circulating water and sustaining a food chain in the small, closed water bodies found aboard a gravship.
+
+A natural water body has to reach a certain size before fish will settle in it, but with circulation gear in place, far smaller water can be stocked. Once researched, you can fish in narrow water, and a water body of any given size holds more fish.
+
+It also unlocks fish fry culturing, letting you introduce a population to water that holds none.</GG_ClosedWaterEcology.description>
+</LanguageData>

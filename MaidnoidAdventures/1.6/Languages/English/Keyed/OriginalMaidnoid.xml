@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_OriginalResurrection_NoCorpse>There is no recoverable original maidnoid corpse or persona backup core in this weight class.</MaidnoidAdventures_OriginalResurrection_NoCorpse>
+  <MaidnoidAdventures_OriginalBackup_Label>{0}'s persona backup core</MaidnoidAdventures_OriginalBackup_Label>
+  <MaidnoidAdventures_OriginalBackup_Inspect>This core preserves {0}'s original persona and individual record. It can be used for the matching original maidnoid resurrection operation at a mech gestator.</MaidnoidAdventures_OriginalBackup_Inspect>
+  <MaidnoidAdventures_OriginalBackup_Recovered>{0}'s body was lost, but the original persona backup core was recovered.</MaidnoidAdventures_OriginalBackup_Recovered>
+  <MaidnoidAdventures_OriginalBackup_Unknown>unknown original</MaidnoidAdventures_OriginalBackup_Unknown>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_OriginalResurrection_NoCorpse>이 체급에서 복구할 수 있는 오리지널 기체 시체나 인격 백업 코어가 없습니다.</MaidnoidAdventures_OriginalResurrection_NoCorpse>
+  <MaidnoidAdventures_OriginalBackup_Label>{0}의 인격 백업 코어</MaidnoidAdventures_OriginalBackup_Label>
+  <MaidnoidAdventures_OriginalBackup_Inspect>{0}의 오리지널 인격과 개체 기록을 보존하고 있습니다. 메카노이드 배양기의 해당 체급 오리지널 기체 소생 작업에 사용할 수 있습니다.</MaidnoidAdventures_OriginalBackup_Inspect>
+  <MaidnoidAdventures_OriginalBackup_Recovered>{0}의 시체는 소실되었지만 오리지널 인격 백업 코어를 회수했습니다.</MaidnoidAdventures_OriginalBackup_Recovered>
+  <MaidnoidAdventures_OriginalBackup_Unknown>알 수 없는 오리지널</MaidnoidAdventures_OriginalBackup_Unknown>
+</LanguageData>

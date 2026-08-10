@@ -1,8 +1,10 @@
 using System;
 using System.Reflection;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -89,8 +91,106 @@ namespace HaremBed.Patches
     }
 
     /// <summary>
-    /// 그룹 lovin' 부가 효과: 하트 이펙트 + RomanceOnTheRim 연애 욕구.
-    /// Patch_Thoughts.cs의 GotSomeLovin 확산 시 호출됨.
+    /// 바닐라 JobDriver_Lovin이 상대에게 두 번째 Lovin 잡을 시작한 직후가 한 세션의
+    /// 유일한 시작 경계다. 처음 JobGiver가 낸 잡에서는 상대가 아직 Lovin 중이 아니므로
+    /// 이 조건을 통과하지 않는다. 여기서 같은 침대의 추가 연인만 참가 잡으로 전환한다.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
+    public static class Patch_StartJob_GroupLovin
+    {
+        public static void Postfix(
+            Pawn_JobTracker __instance,
+            Job newJob,
+            Pawn ___pawn)
+        {
+            if (newJob?.def != JobDefOf.Lovin
+                || ___pawn?.CurJob != newJob)
+            {
+                return;
+            }
+
+            Pawn leader = newJob.targetA.Pawn;
+            Building_Bed bed = newJob.targetB.Thing as Building_Bed;
+            if (leader == null
+                || bed == null
+                || !Comp_HaremBed.IsHaremBed(bed)
+                || leader.CurJob?.def != JobDefOf.Lovin
+                || leader.CurJob.targetA.Pawn != ___pawn
+                || leader.CurJob.targetB.Thing != bed)
+            {
+                return;
+            }
+
+            List<Pawn> occupants = bed.CurOccupants.ToList();
+            for (int index = 0; index < occupants.Count; index++)
+            {
+                Pawn candidate = occupants[index];
+                if (!CanJoin(candidate, leader, ___pawn, bed))
+                {
+                    continue;
+                }
+
+                Job participantJob = JobMaker.MakeJob(
+                    HaremBedDefOf.HaremBed_GroupLovinParticipant,
+                    leader,
+                    bed,
+                    ___pawn);
+                candidate.jobs.StartJob(
+                    participantJob,
+                    JobCondition.InterruptForced,
+                    resumeCurJobAfterwards: false,
+                    cancelBusyStances: true,
+                    continueSleeping: true);
+
+                if (candidate.jobs.curDriver
+                    is JobDriver_GroupLovinParticipant driver)
+                {
+                    driver.InitializeSession(
+                        leader.CurJob.loadID,
+                        newJob.loadID);
+                }
+            }
+        }
+
+        private static bool CanJoin(
+            Pawn candidate,
+            Pawn leader,
+            Pawn partner,
+            Building_Bed bed)
+        {
+            if (candidate == null
+                || candidate == leader
+                || candidate == partner
+                || candidate.Dead
+                || candidate.Downed
+                || !candidate.Spawned
+                || candidate.Map != bed.Map
+                || candidate.InMentalState
+                || candidate.Drafted
+                || !candidate.GetPosture().InBed()
+                || candidate.CurrentBed() != bed
+                || !candidate.health.capacities.CanBeAwake
+                || Find.TickManager.TicksGame
+                    < candidate.mindState.canLovinTick
+                || candidate.CurJob?.def == JobDefOf.Lovin
+                || candidate.CurJob?.def
+                    == HaremBedDefOf.HaremBed_GroupLovinParticipant)
+            {
+                return false;
+            }
+
+            return LovePartnerRelationUtility.LovePartnerRelationExists(
+                    candidate,
+                    leader)
+                || LovePartnerRelationUtility.LovePartnerRelationExists(
+                    candidate,
+                    partner);
+        }
+    }
+
+    /// <summary>
+    /// 추가 참가자의 바닐라 보상과 선택 모드 부가 효과를 한곳에서 처리한다.
+    /// 원래 두 사람은 JobDriver_Lovin이 그대로 처리하므로 이 경로를 타지 않는다.
     /// </summary>
     public static class GroupLovinUtil
     {
@@ -99,19 +199,101 @@ namespace HaremBed.Patches
         private static MethodInfo _gainRomanceNeed;
         private static FieldInfo _romanceGainFromLovin;
 
-        public static void ApplyGroupLovinEffects(Pawn receiver, Pawn initiator, BedGroup group)
-        {
-            var partners = group.GetPartnersLyingInGroup(receiver);
-            for (int i = 0; i < partners.Count; i++)
+        private static readonly SimpleCurve LovinIntervalHoursFromAgeCurve =
+            new SimpleCurve
             {
-                var partner = partners[i];
-                if (partner == initiator) continue;
+                new CurvePoint(16f, 1.5f),
+                new CurvePoint(22f, 1.5f),
+                new CurvePoint(30f, 4f),
+                new CurvePoint(50f, 12f),
+                new CurvePoint(75f, 36f)
+            };
 
-                if (partner.Spawned && partner.Map != null)
-                    FleckMaker.ThrowMetaIcon(partner.Position, partner.Map, FleckDefOf.Heart);
-
-                TryGainRomanceNeed(partner, receiver);
+        public static void AwardParticipant(Pawn participant, Pawn partner)
+        {
+            if (participant == null || partner == null)
+            {
+                return;
             }
+
+            Thought_Memory memory = (Thought_Memory)ThoughtMaker.MakeThought(
+                ThoughtDefOf.GotSomeLovin);
+            if (HasLoveEnhancer(participant) || HasLoveEnhancer(partner))
+            {
+                memory.moodPowerFactor = 1.5f;
+            }
+
+            participant.needs?.mood?.thoughts?.memories
+                ?.TryGainMemory(memory, partner);
+            Find.HistoryEventsManager.RecordEvent(
+                new HistoryEvent(
+                    HistoryEventDefOf.GotLovin,
+                    participant.Named(HistoryEventArgsNames.Doer)));
+            HistoryEventDef relationEvent = participant.relations?
+                .DirectRelationExists(PawnRelationDefOf.Spouse, partner) == true
+                ? HistoryEventDefOf.GotLovin_Spouse
+                : HistoryEventDefOf.GotLovin_NonSpouse;
+            Find.HistoryEventsManager.RecordEvent(
+                new HistoryEvent(
+                    relationEvent,
+                    participant.Named(HistoryEventArgsNames.Doer)));
+            participant.mindState.canLovinTick =
+                Find.TickManager.TicksGame
+                + GenerateRandomMinTicksToNextLovin(participant);
+
+            if (participant.Spawned && participant.Map != null)
+            {
+                FleckMaker.ThrowMetaIcon(
+                    participant.Position,
+                    participant.Map,
+                    FleckDefOf.Heart);
+            }
+
+            TryGainRomanceNeed(participant, partner);
+        }
+
+        private static bool HasLoveEnhancer(Pawn pawn)
+        {
+            return pawn?.health?.hediffSet?.hediffs?.Any(
+                hediff => hediff.def == HediffDefOf.LoveEnhancer) == true;
+        }
+
+        // 바닐라 1.6 JobDriver_Lovin의 재사용 대기 계산을 그대로 따른다.
+        // 다만 임신과 심령 유대는 원래 두 사람의 바닐라 잡만 처리한다.
+        private static int GenerateRandomMinTicksToNextLovin(Pawn pawn)
+        {
+            if (DebugSettings.alwaysDoLovin)
+            {
+                return 100;
+            }
+
+            float hours = LovinIntervalHoursFromAgeCurve.Evaluate(
+                pawn.ageTracker.AgeBiologicalYearsFloat);
+            if (ModsConfig.BiotechActive && pawn.genes != null)
+            {
+                foreach (Gene gene in pawn.genes.GenesListForReading)
+                {
+                    hours *= gene.def.lovinMTBFactor;
+                }
+            }
+
+            foreach (Hediff hediff in pawn.health.hediffSet.hediffs)
+            {
+                HediffComp_GiveLovinMTBFactor factor =
+                    hediff.TryGetComp<HediffComp_GiveLovinMTBFactor>();
+                if (factor != null)
+                {
+                    hours *= factor.Props.lovinMTBFactor;
+                }
+            }
+
+            hours = Rand.Gaussian(hours, 0.3f);
+            if (hours < 0.5f)
+            {
+                hours = 0.5f;
+            }
+
+            return (int)(hours * 2500f);
         }
 
         private static void TryGainRomanceNeed(Pawn pawn, Pawn partner)

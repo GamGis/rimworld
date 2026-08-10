@@ -1,10 +1,47 @@
 using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 using Verse.AI;
 
 namespace MaidnoidAdventures
 {
+    internal static class MechlinkCommandAmplifierLabelPatch
+    {
+        internal static void TryInstall(Harmony harmony)
+        {
+            var labelGetter = AccessTools.PropertyGetter(
+                typeof(Hediff_Level),
+                nameof(Hediff_Level.Label));
+            if (labelGetter == null)
+            {
+                return;
+            }
+
+            harmony.Patch(
+                labelGetter,
+                postfix: new HarmonyMethod(
+                    typeof(MechlinkCommandAmplifierLabelPatch),
+                    nameof(LabelPostfix)));
+        }
+
+        private static void LabelPostfix(
+            Hediff_Level __instance,
+            ref string __result)
+        {
+            if (__instance?.def != MaidnoidAdventuresDefOf
+                    .MaidnoidAdventures_ReauthorizedCommandImplant)
+            {
+                return;
+            }
+
+            __result = __instance.def.label + " ("
+                + "MaidnoidAdventures_EnemyCommand_AmplifierTier"
+                    .Translate(__instance.level)
+                + ")";
+        }
+    }
+
     public sealed class FloatMenuOptionProvider_ExtractBioAuthCommandImplant
         : FloatMenuOptionProvider
     {

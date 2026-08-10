@@ -3483,3 +3483,461 @@ Append new entries at the end. Keep entries factual: no speculative fixes marked
   `B08EB46D2EB53766D23ED7CE62BD3DCC16C13B73A9C2D1636FBC5747E1F6BDAB`이다.
   최초 빌드 때는 RimWorld 실행 중이라 배포를 보류했고, 종료 확인 뒤 플레이용 모드에 배포했다.
   작업공간·플레이본 DLL SHA256과 변경한 한·영 XML 4개의 해시가 모두 일치한다.
+
+[2026-08-09] Codex — 사용자 작명 대화·식탁 착석·산책 대형 개선
+- 대화 메뉴는 `Name.Numerical == false`인 실제 작명값을 우선해 `{이름}(과)와 대화`로 표시한다.
+  자동 번호 이름이나 이름이 없는 기체는 기존 13종 완성 기체명 문구를 유지한다.
+- 마그나 포트리스의 스틸비비안 EX를 디컴파일했다. 전용 데이트 경로가 아니라 씽크트리에서 감독관을
+  2칸 반경으로 계속 `FollowClose`하고, 가까우면 600틱 대기한 뒤 다시 평가하며, 빠른 감독관에게는
+  이동속도 저하 헤디프를 주는 구조다. 전역 추종과 헤디프는 복제하지 않았다.
+- MA 산책은 통제관과 참가자의 이동 긴급도를 `Walk`로 통일하고, 통제관 JobDriver가 가장 느린 참가자를
+  `locomotionUrgencySameAs`로 참조한다. 출발 전과 각 경유지에서 선택한 메이드가 2칸 안에 올 때까지
+  기다리며, 도달 불가로 동행 잡이 끝나면 산책도 미완료로 종료한다.
+- 식사 목적지는 테이블 `InteractionCell` 대신 빈 의자/스툴 중 인접 칸에 식탁 표면이 있는 실제 착석
+  칸으로 고른다. 음식과 좌석을 함께 예약하고 도착 뒤 바닐라 섭취 Toil로 인접 식탁을 바라본다.
+- Release 빌드 성공, MA XML 168개 전수 파싱과 호감도 한·영 198개 키 대칭 검사를 통과했다.
+  작업공간 DLL SHA256은
+  `5669DC99CE7F60BA400E00CAEAE66F490AEBA27052FFD534541D7C658E7693BA`다.
+  RimWorld 실행 중이라 플레이용 모드 배포는 보류했다.
+
+[2026-08-09] Codex — 임무 문체·풀네임·메크링크 지휘 증폭기 표시 정리
+- 2-7·3-5·5-8 임무 본문에서 이야기꾼 배율, 표준 습격 포인트, 상한처럼 플레이어에게 불필요한
+  제작자용 수치 문장을 제거했다. 실제 위협 예산과 상한 계산은 바꾸지 않았다.
+- 2-7·3-5·4-8의 습격 도착 안내를 한국어 `며칠 이내`, 영어 `within the next few days`로 통일했다.
+  분석 소요 시간과 생포 기한처럼 별도의 실제 진행 조건은 유지했다.
+- QuestScriptDef와 임무용 보고·대화 서술에서 `아주르`·`솔티` 단독 표기를 `아주르트레일`·
+  `솔티라이언`으로 정리했다. 인물이 직접 허용한 애칭과 친밀도·여가 대화는 그대로 두었다.
+- 생체인증 지휘 임플란트 설명의 `기계군주`를 `메카나이터`로 고치고 설치 헤디프 이름을
+  `메크링크 지휘 증폭기`로 변경했다. 기존 `Hediff_Level` 저장 구조와 1~6단계 대역폭은 유지하며,
+  해당 Def의 라벨만 좁게 후처리해 기존 세이브 장착분도 `1등급`~`6등급`으로 표시한다.
+- Release 빌드 성공, MA XML 167개 전수 파싱과 변경한 한·영 Keyed 파일 3쌍의 키 대칭 검사를
+  통과했다. RimWorld 종료 상태에서 플레이용 모드에 배포했고 작업공간·플레이본 DLL SHA256은
+  `5549F647881F5CCE68618D66047631AC62BF6051F1FEA5AB46A8801F71DF7487`로 일치한다.
+
+[2026-08-09] Codex — 원작자 최신 페르소나 11종 반영
+- 원작자 최신 직접 답변을 `SILVERSOL_SOURCE_LORE.md`의 최우선 인격·말투 기준으로 등록했다.
+  기존 역할·과거 사건은 유지하되 2026-07-29 이전 말투 해석과 충돌하면 최신 답변을 우선한다.
+- RimTalk 페르소나의 스틸비비안·솔티라이언·아주르트레일·테크 레기나·팬텀세일·스톰마리나를
+  최신본으로 개정하고, 세이렌·셰퍼디·마젤란·체이서·스틸모르건을 새로 연결했다. 선택 모드 Def는
+  기존처럼 존재할 때만 Comp가 주입되는 소프트 의존 구조다.
+- 이전 MA 페르소나 한·영 12개를 레거시 목록에 등록해 MA 구버전만 자동 교체하고, 사용자가 직접 작성한
+  RimTalk 커스텀 페르소나는 보존한다.
+- 최신본과 충돌하던 호감도·여가 대사를 함께 정리했다. 테크 레기나는 인간적인 짧은 대화와 `…그거`,
+  세이렌은 거친 감탄과 즉시 찬성, 아주르트레일은 고풍스러운 영애 연기 붕괴, 팬텀세일은 `누나야`와
+  과격한 농담, 스톰마리나는 일과 점검과 연애 농담 취약, 비비안은 쉬운 말 재요약, 솔티라이언은 드문
+  인터넷식 줄임말을 대표 대사에 반영했다.
+- Release 빌드 성공, MA XML 167개 전수 파싱과 페르소나 14·호감도 198·여가 116개 한영 키 대칭을
+  통과했다. RimWorld 종료 상태에서 배포했고 작업공간·플레이본 DLL SHA256은
+  `D752C50FF3D833D354E3A1E91DD47A5A15B8160C5DEA608DA5C29BF01F712DF0`로 일치한다.
+
+## MechLovers - 충전 침대 충전 연출
+- 사용자 제보: 충전이 되는지 화면으로 알 수가 없고 밋밋하다.
+- 바닐라 `Building_MechCharger.Tick` 과 동일한 방식으로 붙였다.
+    moteCharging = MoteMaker.MakeAttachedOverlay(mech, ThingDefOf.Mote_MechCharging, Vector3.zero);
+    sustainerCharging = SoundDefOf.MechChargerCharging.TrySpawnSustainer(SoundInfo.InMap(this));
+  둘 다 매 틱 Maintain 한다. 케이블 파동(Mote_ChargingCablesPulse)은 침대에 케이블이 없어 뺐다.
+- 소유자를 건물 `Tick()` 으로 둔 이유: `Mote.Maintain` 은 lastMaintainTick 갱신뿐이고
+  알파 계산이 `TicksGame - lastMaintainTick > 0` 이면 즉시 페이드에 들어간다. 매 틱 호출이 필요한데
+  잡 드라이버의 tickIntervalAction 은 delta 가 1 이 아닐 수 있어 소유자로 부적합하다.
+  def 에 tickerType Normal 이 이미 있었고 Building_Bed 에는 Tick 오버라이드가 없어 그대로 넣었다.
+- `ChargingMech` 프로퍼티로 인스펙트 문구와 연출이 같은 판정을 쓰게 정리했다.
+- DeSpawn 에서 sustainer 를 끝낸다. 안 그러면 침대가 사라져도 소리가 남는다.
+- 빌드 성공, 배포 완료 (8332A8F86BBD6C49).
+
+## GravshipGarden - 중력선 낚시 (폐쇄 수계 양식)
+- 사용자 요청 두 건. (1) 연구를 마치면 물이 적어도 낚시 가능 + 수역 최대치 증가,
+  (2) 치어를 직접 풀어 수역이 없는 중력선 물에도 어군을 들인다.
+- 근본 원인을 먼저 찾았다. `Verse.GridsUtility.GetWaterBodyType` 이
+    if (map.terrainGrid.FoundationAt(c) != null) return map.terrainGrid.BaseTerrainAt(c).waterBodyType;
+  로 시작한다. 기반 구조물 위에서는 위에 얹은 물이 아니라 밑의 기반을 보므로 항상 None 이고,
+  `WaterBodyTracker` 는 None 인 칸에 수역을 아예 만들지 않는다.
+  즉 중력선 물은 수역이 아니었다. GG-002 지형 경계 페이드와 같은 뿌리다
+  (그쪽은 `SectionLayer_Terrain.Regenerate` 가 FoundationAt==null 을 요구했다).
+- 사용자 선택은 B안(넓게). `Patch_GravshipWaterBody.cs` 가 `GetWaterBodyType` 을 postfix 해
+  결과가 None 이고 기반이 있을 때만 기반 분기가 없었다면 바닐라가 냈을 값을 돌려준다.
+  임시 지형 분기도 바닐라 그대로 따른다. 물 지형만 waterBodyType 이 None 이 아니라 물에만 반응한다.
+  `Notify_TerrainChanged` 가 이 메서드를 부르므로 물을 까는 즉시 수역이 생기고,
+  `ConstructBodies` 가 맵 로드 때 전 셀을 훑으므로 기존 중력선 물도 다음 로드에서 수역을 얻는다.
+  세이브 이관 코드가 필요 없다.
+- 크기 관문 실측 (FishingUtility): FishPopulationFactorPerBodySizeCurve 는 74.9 -> 0, 75 -> 0.03,
+  ChanceForCommonFishFromWaterBodySizeCurve 는 74.9 -> 0, 75 -> 0.05, 200 -> 1.
+  MaxPopulation = max(TileInfo.MaxFishPopulation * PopulationFactor, 20). 75칸이 하드 바닥이다.
+- 신규 연구 `GG_ClosedWaterEcology`(폐쇄 수계 양식, 2500, 선행 GG_GravshipTerraforming + Fishing).
+  `Patch_SmallWaterFishing.cs` 가 PopulationFactor 게터를 후처리해 75칸 미만 수역을 75칸으로 평가하고,
+  MaxPopulation 에 배수 2를 얹는다. 곡선 자체는 전역 static readonly 라 건드리지 않았다.
+  `cachedPopulationFactor` 는 크기 변화로만 무효화되므로 `ResearchManager.FinishProject` postfix 에서
+  전 맵 수역의 캐시를 -1 로 비운다. 안 하면 연구를 끝내도 효과가 안 보인다.
+- 치어 `GG_FishFry` + 레시피(약물 실험대, 연구 선행) + 기즈모/잡.
+  `CompPlantable` 을 상속하지 않았다. `JobDriver_PlantSeed` 가 `CanEverPlantAt` 과
+  `AdjacentSowBlocker` 로 실패 조건을 걸어 물 칸에서는 무엇을 넘겨도 즉시 실패한다.
+  대신 이 워크스페이스에서 검증된 타겟팅 기즈모 + 전용 잡 방식을 썼다(ML 인격 부여기, MB 자궁과 동일).
+  방류는 어군이 없으면 바이옴의 흔한 어종 하나를 심고, 있으면 개체수만 보충한다.
+  어종 목록은 바닐라 SetFishTypes 와 같은 풀을 쓰므로 이 맵에 없던 물고기가 나오지 않는다.
+  Population 세터가 상한으로 클램프한다.
+- 낚시는 Odyssey 전용이라(WaterBodyTracker/FishingUtility 가 OdysseyActive 로 막힘) 신규 def 전부
+  MayRequire="Ludeon.RimWorld.Odyssey" 를 붙였다.
+- 빌드 0/0, XML 파싱 통과, Keyed 한/영 대칭 확인, 배포 완료 (F5357EF42894DCEE).
+- 미검증(전부): 중력선 물에 수역 생성, 연구 후 좁은 물 낚시, 치어 제작/방류, 방류 후 실제 조과.
+- 미완: 치어 전용 텍스처가 없어 바닐라 `Things/Item/Fish/Tilapia` 를 임시로 쓴다.
+
+[2026-08-09] Codex — 3-1 선택 안내와 마그나 퀘스트 아이콘 정리
+- `장면 기억`은 장면 ID·선택 번호·말투·선택 시점을 저장하는 내부 대화 선택 기록임을 확인했다.
+  3-1 후속 진행은 현재 이 값을 읽지 않으므로, 플레이어용 설명은 어떤 답을 골라도 임무 진행·모르건
+  스코어·보상이 달라지지 않는다고 직접 안내하도록 한·영 문구를 고쳤다. 저장 구조는 유지했다.
+- 마그나 퀘스트의 전용 `MorganStageChip` 아이콘이 같은 UI 슬롯의 기본·선택 모드 아이콘 위에 투명하게
+  덧그려지던 경로를 수정했다. 전용 아이콘이 있으면 바닐라 자선 아이콘을 생략하고, 마지막 후처리에서
+  해당 슬롯을 비운 뒤 스테이지 칩 하나만 그린다. 원본 마그나 텍스처는 읽기 전용 참조를 유지했다.
+- Release 빌드 성공, MA XML 168개 전수 파싱 통과. RimWorld 종료 상태에서 배포했고 작업공간·플레이본
+  DLL SHA256은 `02DF72853302AAB0CA806BDFA24CD233111F733A00B6E3FB6E2A0138D6335339`로 일치한다.
+- 인게임 확인 필요: 새 3-1 본문의 선택 안내, 임무 목록의 소형 칩, 선택 상세창의 32px 칩이 다른 아이콘과
+  겹치지 않는지 확인한다.
+
+[2026-08-09] Codex — 아주르트레일 위협 중 긴급 복귀
+- 대거 레이븐 해금 뒤 정착지에 활성 적대 위협이 있고 같은 맵에서 아주르트레일이 실제 파견 중이면,
+  아주르 앵커와 비행 메이드 관제기에 `아주르트레일 긴급 복귀` 기즈모를 추가했다. 관제기는 전력이
+  필요하고 앵커는 원본 사양대로 무전력으로 작동한다.
+- 원본 아주르 모드의 `FlyAwayReturnWorldManager.ReturnTicket` 계약을 리플렉션으로 읽어 대상 맵의
+  플레이어 소유 `Mech_Azurtrail` 귀환 티켓만 현재 시각으로 앞당긴다. 새 폰을 만들거나 전 기종 월드
+  폰을 강제 소환하지 않으므로 이름·관계·통제관·파견 개체가 그대로 귀환한다.
+- 긴급 복귀는 진행 중인 물품·상단·임무 payload를 지운 뒤 원본 귀환 투사체 경로를 사용한다. 즉시 귀환으로
+  파견 보상을 반복 획득할 수 없고, 다음 정상 파견에서는 원본 AbilityComp가 payload를 다시 설정한다.
+  착륙 뒤 대거 레이븐 전환은 기존 양방향 전환 기즈모로 플레이어가 직접 수행한다.
+- 원본 어셈블리에서 manager·ticket·payload 필드 계약을 확인했다. 계약이 바뀌면 기능 전체가 안전하게
+  비활성화되고, 같은 맵·미스폰·생존·월드 폰·미도래 티켓 조건을 모두 만족할 때만 대상에 포함한다.
+- Release 빌드 성공, MA XML 168개 전수 파싱과 한·영 `AzurMission` 20개 키 대칭을 통과했다.
+  RimWorld 종료 상태에서 배포했고 작업공간·플레이본 DLL SHA256은
+  `8EDD9699CDE341F8060EA4D4F4EBD7823C4BC389FDCD4D11D108012BED3DF8FE`로 일치한다.
+- 인게임 확인 필요: 아주르 파견→습격 발생→두 건물의 기즈모 노출, 관제기 정전 비활성, 확인창,
+  보상 없는 원본 귀환 연출, 귀환 후 대거 레이븐 전환, 습격 종료 뒤 기즈모 숨김.
+
+[2026-08-09] Codex — 마그나 퀘스트 아이콘 겹침 2차 수정
+- 사용자 스크린샷으로 목록과 상세창 모두에서 `MorganStageChip` 아래에 VEF 퀘스트 체인 아이콘이
+  남는 것을 확인했다. 원인은 바닐라 자선 아이콘이 아니라 VEF의
+  `MainTabWindow_Quests.DoRow`·`DoCharityIcon` postfix였다. MA 본선의 `QuestChainExtension`을 보고
+  `MaidnoidAdventures_MainCampaign` 체인 아이콘을 전용 아이콘과 같은 좌표에 그린다.
+- 전용 `MaidnoidQuestIconExtension`이 있는 임무에 한해서만 VEF의 두 체인 아이콘 postfix 실행을
+  건너뛴다. 다른 VEF 퀘스트 체인은 원래 아이콘과 툴팁을 유지한다.
+- 상세창 슬롯을 `Widgets.WindowBGFillColor`로 덮던 임시 처리를 제거했다. 이 색이 선택 패널과 달라
+  생기던 검은 사각 배경도 함께 사라지고, 투명한 원본 스테이지 칩만 직접 그린다.
+- Release 빌드 성공. RimWorld 종료 상태에서 배포했고 작업공간·플레이본 DLL SHA256은
+  `0B1902B0C0EE96C3BC3A55ED4ACC867EB07E75296836499108D20F79D34EAE60`으로 일치한다.
+- 인게임 확인 필요: 임무 목록 15px와 상세창 32px 모두 스테이지 칩 하나만 보이며 배경 사각형이
+  없는지 확인한다.
+
+[2026-08-09] Codex — MA 커스텀 전초기지 자동 정보 문장 통일
+- 3-2의 `[allSitePartsDescriptions]`가 `신 셴롱 표지기 중계소...`로만 표시된 원인을
+  `QuestGen_Sites.GenerateSite`와 `SitePartWorker_Outpost` 디컴파일로 확인했다. 자동 문법은 워커의
+  상속 타입이 아니라 `sitePart=SitePartDef.defName` 상수를 판정하므로, 커스텀 defName은 바닐라
+  `sitePart==Outpost` 규칙을 타지 못하고 `[label]` fallback으로 빠지고 있었다.
+- 공용 `SitePartWorker_MaidnoidOutpost`를 추가해 바닐라 전초기지 동작과 적 수 계산은 그대로 두고,
+  설명 문법에 전달되는 `sitePart`만 `Outpost`로 정규화했다. 개별 퀘스트 문구 복제 없이 한국어의
+  `적 종류 n명이 지키고 있는 전초기지` 형식을 그대로 재사용한다.
+- 같은 위험이 있던 MA 커스텀 전초기지 14종을 전수 교체했다: 1장 정찰·보급 거점, 마리나·팬텀 회수
+  거점, 마그나 표지기 중계소, 유니카·셴롱 해체장/중계항과 메카나이터 거점, 4~5장 공략 거점 5종.
+  실제 바닐라 `Outpost`와 컨디션 유발기, 휴면 메카노이드 사이트는 건드리지 않았다.
+- MA XML 167개 전수 파싱 통과, 남은 직접 `SitePartWorker_Outpost` 지정 0개를 확인했다. Release 빌드
+  성공 후 RimWorld 종료 상태에서 배포했고 작업공간·플레이본 DLL SHA256은
+  `04488E57DBE273ED22689289A070EBA0F16A1163F93F1298F0DB9E18FD1B9227`로 일치한다.
+- 기존 발행 임무 설명은 갱신하지 않는다. 새로 발행되는 현장 임무에서 적 종류·예상 인원·전초기지
+  문장이 표시되는지 확인한다.
+
+[2026-08-09] Codex — MA 본선 현장 무기한화와 실패 재발급 안전망
+- 본선의 일회성 현장 임무 0-5, 1-3, 1-4, 3-2에서 `QuestNode_WorldObjectTimeout`을 제거했다.
+  1-3/1-4 정보 블록과 영문 번역의 기한도 `없음`/`none`으로 맞추고, 노드 삭제로 이동한 영문
+  DefInjected 경로를 실제 노드 인덱스에 맞춰 갱신했다. 0-5 SitePartDef의 불필요한 timeout inspect
+  소유 표식도 제거했다.
+- `MaidnoidScenarioQuestTiming`이 MA 시나리오 본선의 비반복 임무에만 실패 후 1~2일 재발급을
+  일괄 설정한다. 성공 뒤 반복 발행은 계속 막으며, 실패한 인스턴스의 현장·적·전리품을 재사용하지 않고
+  VEF가 새 임무를 생성한다.
+- VEF `FutureQuestInfo.TryFire` 앞에 MA 전용 안전 게이트를 추가했다. 예약 시각에 메크링크나 선행
+  조건이 일시적으로 충족되지 않으면 VEF가 예약을 제거하지 못하게 보존하고, 완료 마일스톤으로 영구
+  차단된 예약만 정상 소모한다. 다른 모드의 퀘스트와 MTB 반복 예약은 건드리지 않는다.
+- 반복 가능한 P 외전 2종과 본편 독립 희귀 `적 메카나이터 인가소`의 15일 기한 및 기존 재발행
+  정책은 유지했다. 이미 발행된 퀘스트에 직렬화된 timeout part는 소급 제거하지 않지만, 실패 재발급
+  설정과 예약 보존 패치는 로드 뒤 적용된다.
+- MA XML 167개 전수 파싱 통과. Release 빌드 성공 후 RimWorld 종료 상태에서 배포했고 작업공간·
+  플레이본 DLL SHA256은 `3F9251C2063B0ACC129BEAC0C3870DC42BB428DEB8554B0B9E198F26F7894A25`로
+  일치한다.
+- 인게임 확인 필요: 새 0-5/1-3/1-4/3-2에 만료 별·남은 일수 표시가 없는지, 개발자 도구로 본선
+  임무 실패 시 1~2일 뒤 재발급되는지, 재발급 대기 중 메크링크를 제거했다가 복구해도 예약이 남는지.
+
+[2026-08-09] Codex — 현장 자동 설명 중복 마침표 정리
+- `[allSitePartsDescriptions]`가 생성하는 전초기지 설명이 자체 마침표를 포함하는데 퀘스트 원문도
+  자리표시자 뒤에 `.`을 덧붙여 `전초기지..`로 표시되던 것을 확인했다.
+- 3-2만 고치지 않고 같은 `[allSitePartsDescriptions].` 형식을 쓰던 한·영 QuestScriptDef 번역을
+  전수 검색해 16개 파일에서 외부 마침표를 제거했다. 원래 외부 마침표가 없던 2-2/2-4 문구는 그대로
+  유지했다.
+- 중복 패턴 0개와 MA XML 167개 전수 파싱 통과를 확인했다. RimWorld 실행 중이라 플레이본 배포는
+  보류했다. 다음 종료 상태에서 콘텐츠 배포 후 새로 발행된 임무 설명을 확인한다.
+
+[2026-08-09] Codex — 오리지널 개체와 양산형 설계 기준 등록
+- 원작자 Silversol의 직접 답변을 반영해 닐로케시스·레드나이트·카티야·린페이·체이서의 차체 규격은
+  양산 가능하지만, 원작 서사의 개인은 사적 에피소드와 개인 정보가 남은 오리지널이라는 기준을
+  `SILVERSOL_SOURCE_LORE.md`에 기록했다. 판매·추가 생산형은 같은 차체의 양산형이지 동일 개인의
+  복제로 서술하지 않는다.
+- MA는 원작 생산을 차단하거나 이 PawnKind들을 전역 1기 제한으로 바꾸지 않는다. 계보별 첫 정식
+  확보·배양 개체를 월드 진행도에 등록하고 `오리지널 기체` 헤디프로 표시하며, 개인 대화·외전·개인
+  업그레이드만 오리지널에게 귀속하는 설계를 `WORK_QUEUE.md`와 `MA_SCENARIO_DESIGN.md`에 반영했다.
+- 헤디프는 표시·게이트이고 월드의 개체 식별값이 정본이다. 안전한 폰 교체식 업그레이드는 오리지널
+  등록, 이름, 관계, 통제관과 진행도를 새 차체로 이전한다. 우선 계보는 마유미→하베스터,
+  스위피→스트릭스→포터라인, 콘스티→시스티다.
+- 마그나 전술 파견 5종은 원작 모르건 스코어·상점의 정식 해금과 비용을 그대로 사용한 뒤 첫 확보
+  개체만 오리지널로 등록한다. MA는 무료 지급이나 해금 우회를 하지 않는다.
+- 후속 사용자 결정으로 자동 승계는 폐기했다. 오리지널 시체가 남으면 일반 메카노이드 소생과 같은
+  전용 복구 작업으로 동일 폰을 되살리되, 바닐라 체급별 비용보다 추가 재료와 작업량을 요구한다.
+  시체까지 완전히 소실되면 월드 기록만 `소실`로 보존하고, 별도 데이터 회수 외전 전에는 복구하거나
+  다음 양산형을 오리지널로 승격하지 않는다.
+- 문서 설계 변경만 수행했으며 빌드·배포는 없다.
+
+[2026-08-10] Codex — 오리지널 소생 비용·MA 궤도 엔딩·Animaly·하렘 합동 사랑나누기 설계 등록
+- 오리지널 전용 소생 비용을 바닐라 체급별 강철의 2배로 확정했다. 바닐라 강철 25개당 부품 1개를
+  추가하되 바닐라 비용 100개 이상은 고급 부품으로 교체해, 경량 50+부품 1 / 중형 100+부품 2 /
+  대형 200+고급 부품 1 / 초대형 300+고급 부품 2로 기록했다.
+- MA 자체 엔딩을 본체 함선이 있는 궤도로 귀환해 실버솔과 함께 지내는 결말로 등록했다. 오리지널 전원
+  실제 보유, 모든 메인·사이드 스토리 완료, 네임드 전원 호감도 100을 모두 요구하며, 저장별 엔딩 명단과
+  공개 진행표를 두어 선택 모드 추가로 완주 조건이 소급 변하지 않게 설계했다.
+- 영혼나무 독립 모드의 최종 이름을 `Animaly`(`Anima + Anomaly`)로 확정했다.
+- 하렘 침대의 기존 제3자 기분 전파를 실제 합동 사랑나누기로 대체하는 방향을 등록했다. 같은 침대에서
+  자는 유효한 연인만 단일 그룹 진행에 참여시키고, 기억·대기시간·연출의 중복 적용과 다중 작업 충돌을
+  막으며 임신 판정은 별도 다인 규칙 전까지 원래 시작한 한 쌍에만 유지한다.
+- 문서 설계 변경만 수행했으며 빌드·배포는 없다.
+
+[2026-08-10] Codex — 오리지널 레지스트리·전용 소생 및 하렘 합동 사랑나누기 구현
+- MA 시나리오 월드에 계보별 오리지널 레지스트리를 추가했다. 계보는 XML Def가 기본형·개량형 목록을
+  소유하며, 첫 플레이어 보유 생존 개체만 등록한다. 월드 참조가 정본이고 `오리지널 기체` 헤디프는
+  표시·기능 게이트다. 기존 저장은 미등록 계보의 현재 보유 개체 중 가장 오래된 thingID를 이관한다.
+- 콘스티·스위피·마유미 계보, 본선 네임드와 마그나 전술 파견 5종을 등록했다. 안전한 형태 전환은
+  이름·관계와 함께 오리지널 참조도 새 폰으로 옮긴다. 저장마다 엔딩 필수 오리지널 Def 이름을 한 번
+  고정하고 전원 생존·플레이어 소유 상태를 판정하는 기반 API도 추가했다.
+- 전용 소생 레시피는 경량 강철 50+부품 1, 중형 100+부품 2, 대형 200+고급 부품 1, 초대형
+  300+고급 부품 2를 사용한다. 커스텀 `Bill_ResurrectMech` 파생형이 동일 체급의 등록된 오리지널
+  시체만 받고, 소생 뒤 레지스트리 표식을 복원한다. 시체가 죽은 상태로 완전히 파괴되면 자동 승계 없이
+  `소실` 기록만 남긴다.
+- HaremBed는 기존 제3자 기분 전파를 실제 참가 잡으로 교체했다. 바닐라 Lovin 한 쌍은 그대로 두어
+  임신·심령 유대·타 모드 패치를 보존하고, 두 번째 Lovin 잡 시작 때 같은 침대에서 자는 유효한 연인만
+  동기화한다. 추가 참가자에게 기억·역사 이벤트·재사용 대기·하트·RomanceOnTheRim 효과를 한 번만 준다.
+- MaidnoidAdventures와 HaremBed Release 빌드 경고 0/오류 0. 두 모드 XML 합계 179개 파싱 통과,
+  신규 계보 form 27개가 설치된 원본 Def에 모두 존재함을 확인했다.
+- RimWorld 종료 상태에서 배포했다. 작업공간·플레이본 SHA256은 MA
+  `22830F22356DBF4BC6FFB3D224D795C0A2D3226200DF62F39E34A7ED4EAE804F`, HaremBed
+  `4527736C298F0B8BD58713EFE0D257CE1A5A2CA31F6AFB5D96C83D4A6A1BA4CE`로 일치한다.
+- 인게임 확인 필요: 기존/신규 시나리오의 최초 오리지널 표식과 중복 방지, 형태 전환 뒤 표식 보존,
+  네 체급 소생 재료·대상 제한, 시체 소실 뒤 승계 차단, 3명 이상 합동 사랑나누기와 중간 취소·저장/로드.
+
+[2026-08-10] Codex — 오리지널 시체 소실 안전망 추가
+- 낙석·폭발처럼 플레이어가 통제하기 어려운 시체 소실이 오리지널을 영구 삭제하지 않도록 기존
+  `소실` 처리를 교체했다. 죽은 동일 Pawn 참조를 월드 폰으로 보존하고, 같은 피해 열거가 끝난 다음
+  틱에 `오리지널 인격 백업 코어`로 회수한다. 이름·관계·호감도·개인 진행은 새 양산형이 아니라 원본
+  Pawn에 그대로 남는다.
+- 백업 코어는 `Corpse` 컨테이너를 사용해 기존 `Bill_ResurrectMech`의 동일 개체 소생 경로를 재사용한다.
+  지도에서는 고급 서브코어 그래픽으로 그리고 일반 시체 카테고리에는 넣지 않아 화장·도축 작업의
+  오선택을 막았다. 체급별 전용 소생 레시피만 코어를 명시적으로 받는다.
+- 코어 자체가 파괴돼도 같은 원본으로 다시 회수한다. 정상 소생 뒤 배양기가 시체 컨테이너를 정리할
+  때는 원본 Pawn이 이미 살아 있으므로 백업을 만들지 않는다. 배치할 지도가 잠시 없으면 월드 폰으로
+  계속 보존하고 플레이어 지도에서 다시 회수한다.
+- MaidnoidAdventures Release 빌드 성공. 전체 MA XML 파싱과 신규 한·영 Keyed 대칭 검사를 통과했다.
+  RimWorld 종료 상태에서 배포했고 작업공간·플레이본 DLL SHA256은
+  `A79D34FE34D057E3FB2F65129E7636393D6C71B2FA7FBCECB0E063E006DEA2A6`로 일치한다.
+- 인게임 확인 필요: 오리지널 시체 폭파 뒤 다음 틱 코어 생성·이름 표시, 코어를 사용한 체급별 소생,
+  코어 재파괴 뒤 재회수, 소생 완료 때 여분 코어 미생성, 저장·로드 후 동일 Pawn 관계와 진행 보존.
+
+## MaidnoidAdventures - 게임 시작/불러오기마다 나던 NullReferenceException
+- 사용자 제보 로그: `PawnOrCorpseStatUtility.TryGetPawnOrCorpseStat` 에서 NRE.
+  `FoodRestrictionDatabase..ctor` -> `GenerateStartingFoodRestrictions` -> `MakeNewFoodRestriction`
+  -> `GetStatValueAbstract(Nutrition)` -> `StatPart_BodySize.TransformValue` 경로다.
+  스택에 남의 모드 트랜스파일러(MissileGirl.Optimizations.StatWorker_Patch)가 찍혀 있어
+  원인이 밖에 있는 것처럼 보이지만 그 모드는 무관하다.
+- 원인은 우리 def 다. `MaidnoidAdventures_OriginalIdentityBackup` 의 thingClass 인
+  `MaidnoidOriginalIdentityBackup` 이 `Corpse` 를 상속한다. `ThingDef.IsCorpse` 는 thingClass 가
+  Corpse 이거나 그 하위 클래스면 true 이므로 이 def 가 시체로 판정된다.
+  그런데 ResourceBase 계열이라 `<ingestible>` 노드가 없어 `thingDef.ingestible` 이 null 이고,
+  `stat = pawnDefStatGetter(thingDef.ingestible.sourceDef);` 에서 터진다.
+  `MakeNewFoodRestriction` 이 DefDatabase 의 **모든 ThingDef** 영양가를 계산하므로
+  새 게임과 불러오기마다 반복됐다.
+- `<ingestible>` 만 넣는 것으로는 못 고친다. `sourceDef` 가 비면 `x => x.race.baseBodySize` 안에서
+  똑같이 터진다. 실제 종족 def 를 지정해야 하는데 백업 코어는 특정 기종에 묶이지 않고
+  우리 기체 종족은 전부 선택적 외부 모드 소유다. 억지로 Human 등을 넣으면 도축 산출물이나
+  시체 표기 경로가 그 종족처럼 동작할 위험이 있어 데이터를 거짓으로 채우지 않았다.
+- `Patch_CorpseStatNullGuard.cs` 로 prefix 를 걸어, 실물이 없고 출처 종족을 알 수 없는 시체 def 면
+  바닐라가 이미 가진 폴백(`stat = 0f; return false;`)을 그대로 돌려준다. 새 동작은 없다.
+  조건이 `ingestible?.sourceDef?.race == null` 이라 정상 시체는 건드리지 않으며,
+  다른 모드에 같은 형태의 def 가 있어도 함께 막힌다.
+- MA 는 PatchAll 을 쓰지 않으므로 부트스트랩 TryInstall 목록에 등록하고 주석으로 못박았다.
+- 빌드 0/0. 게임 실행 중이라 배포 보류. 다음 종료 시 배포 필요.
+- `RIMWORLD_NOTES.md` 에 "Corpse 를 상속하면 ingestible 이 반드시 있어야 한다" 항목 추가.
+
+## MaidnoidAdventures - 위 시체 def 문제의 두 번째 지점 (GPT 교차 검토 지적)
+- 앞 항목의 "배포 보류"는 그 뒤 배포로 해소됐다 (B61F5165A065941F).
+- GPT 지적: 첫 지점만 막으면 Ideology 활성 시 `CreateIdeologyFoodRestrictions` 에서 다시 터진다.
+  바닐라 코드로 직접 확인한 결과 지적이 맞다. 우리 def 로 추적하면 전부 통과해 그 줄에 닿는다.
+    UnacceptableCarnivore -> IsIngestible(= ingestible != null) 이 false 라 false -> 통과
+    GetMeatSourceCategory -> ingestible == null 이라 Undefined -> Humanlike 아님 -> 통과
+    IsCorpse -> true 라 continue 안 함
+    allDef2.ingestible.sourceDef -> NRE
+- 추가로 `.IsCorpse` 를 읽는 바닐라 36곳을 전수 확인했다. 미방어 지점은 이 둘뿐이다.
+  `BillUtility`, `Widgets`, `SpecialThingFilterWorker_CorpsesLarge` 는 스스로 널 검사를 한다.
+  즉 출처 없는 시체 def 는 엔진이 허용하는 상태이고 검사를 빠뜨린 두 곳이 바닐라 누락이다.
+  `MaybeAcceptableCannibalDef` 와 `MaybeAcceptableInsectMeatEatersDef` 는 IsIngestible 게이트에서
+  먼저 걸러지고 `RaceProperties.ConfigErrors` 는 IsCorpse 면 즉시 빠져나간다.
+- `FoodUtility.UnacceptableCarnivore` 에 postfix 를 걸어 `ingestible == null && IsCorpse` 인 def 에
+  true 를 돌려준다. 그 줄에 닿는 유일한 통로다. 소비처는 둘뿐이고 나머지 하나인
+  `SpecialThingFilterWorker_Vegetarian.CanEverMatch` 는 실제 판정 `Matches(Thing)` 이
+  `AcceptableVegetarian` 에서 ingestible 을 요구해 어차피 false 라 영향이 없다.
+  이 def 는 ItemsMisc 라 음식 필터 트리에 나타나지도 않는다.
+- 트랜스파일러로 해당 한 줄만 바꾸는 안은 채택하지 않았다. 로딩이 길어 재현 비용이 크고,
+  게임 갱신으로 패턴이 어긋나면 조용히 무동작이 되어 크래시가 되돌아온다.
+- GPT 의 노트 제목 지적도 반영했다. "Corpse 를 상속하면 ingestible 이 반드시 있어야 한다" 는
+  부정확하다. 실제로는 출처 없는 시체 def 가 합법이며, 시체 def 를 가정하는 추상 조회 경로를
+  전부 방어해야 한다는 것이 맞다. 제목과 본문을 그렇게 고쳤다.
+- 빌드 0/0.
+
+## MaidnoidAdventures - 세 번째 지점, 그리고 진짜 해법 (def 수정)
+- 사용자 제보: `Exception in ConfigErrors() of MaidnoidAdventures_OriginalIdentityBackup`.
+  `DefDatabase.ErrorCheckAllDefs` -> `ThingDef.ConfigErrors` 경로다.
+- 결정적 사실: 이 지점은 **하모니로 막을 수 없다.** `ErrorCheckAllDefs` 는
+  `PlayDataLoader.DoPlayLoad` 안에서 실행되고 그것은 `StaticConstructorOnStartup` 보다 먼저다.
+  즉 앞의 두 패치는 이 지점에 아예 도달하지 못한다. 런타임 패치로 증상을 쫓은 접근의 한계였다.
+- 터지는 줄은 `ThingDef.ConfigErrors` 1840 행이다.
+    if (ingestible == null && this.GetStatValueAbstract(StatDefOf.Nutrition) != 0f)
+  `&&` 는 단락 평가이므로 `ingestible` 이 있으면 스탯 호출 자체를 건너뛴다.
+- 빈 `<ingestible>` 로는 부족하다. `IngestibleProperties.ConfigErrors` 124 행이
+  `GetStatValueAbstract(Nutrition)` 을 다시 부르고, sourceDef 가 null 이면
+  `pawnDefStatGetter(null)` -> `x => x.race.baseBodySize` 에서 똑같이 터진다.
+  실제 종족 def 가 반드시 필요하다.
+- 적용한 최소 형태:
+    <ingestible>
+      <foodType>Corpse</foodType>
+      <preferability>NeverForNutrition</preferability>
+      <sourceDef>Mech_Militor</sourceDef>
+    </ingestible>
+  근거:
+    sourceDef     MA 는 About.xml 에서 ludeon.rimworld.biotech 를 하드 의존하므로 항상 존재한다.
+                  이 값은 몸 크기 스탯 파트에만 쓰이는데 영양가가 0 이라 결과에 영향이 없고,
+                  라벨은 MaidnoidOriginalIdentityBackup 이 LabelNoCount 로 직접 만든다.
+    foodType      Corpse(8) 만 넣고 Meat(2) 는 넣지 않았다. GetMeatSourceCategory 가
+                  Meat 비트가 없으면 sourceDef 를 보기 전에 NotMeat 으로 빠지므로 식인 판정에 끼지 않는다.
+    preferability IngestibleProperties.ConfigErrors 가 영양가 0 인 ingestible 에 대해
+                  NeverForNutrition 을 명시적으로 요구한다. 폰이 먹으려 들지도 않는다.
+- IngestibleProperties.ConfigErrors 의 다섯 조건을 모두 대조해 새 경고가 생기지 않음을 확인했다.
+  128 행은 `!parent.IsCorpse` 조건이라 우리 def 는 해당 없음.
+- 이 def 수정으로 세 지점이 모두 해소된다. 앞서 넣은 하모니 가드 두 개는 조건이
+  `ingestible == null` 이라 이제 발동하지 않는다. 같은 바닐라 누락을 가진 외부 모드 def 를 위한
+  안전망으로 남겨 둔다. 제거하지 않은 이유는 그 두 지점이 실제로 바닐라 미방어 구간이기 때문이다.
+- 배포 완료 (콘텐츠 1개 반영, DLL 해시는 직전과 동일 D3C92202F37FB79F).
+
+[2026-08-10] Codex — 비비안스폰 오리지널 계보와 아주르 항로망 표시 정리
+- `Mech_Vivianspawn`이 오리지널 계보 Def에서 빠져 있어 기존 저장의 비비안스폰에 표식이 붙지 않던
+  문제를 확인했다. 스틸비비안과 별도의 비비안스폰 계보를 추가해 계보별 첫 플레이어 보유 개체가
+  오리지널로 등록되게 했다. 기존 저장도 로드 시 미등록 계보 이관 과정에서 가장 오래된 비비안스폰을
+  선택한다.
+- 아주르 병참 프로토콜의 단계명을 `1차 항로망`부터 `4차 항로망`까지로 줄였다. 파견 보상 증가는
+  기존대로 작동하고 설명에서 확인할 수 있지만, 건강 탭 단계명에는 수치를 반복 표시하지 않는다.
+- 아주르 헤디프 글자색을 마리나 계열 청색 `(0.45, 0.75, 1)`보다 한 톤 어두운
+  `(0.35, 0.68, 0.95)`로 지정했다. 영문 단계명도 `route network I`~`IV`로 맞췄다.
+- 미검증: 다음 로드에서 세 오류가 모두 사라지는지.
+
+## MaidnoidAdventures - 불필요해진 전역 하모니 가드 제거 (GPT 교차 검토 지적)
+- XML 수정으로 백업 코어에 유효한 `ingestible.sourceDef.race` 가 생겼으므로,
+  앞서 넣은 하모니 가드 두 개는 MA 자체 def 에 더 이상 발동하지 않는다.
+  남겨 두면 "다른 모드의 출처 없는 Corpse def 를 전역 보정하는 패치"가 되어 MA 책임 범위를 벗어난다.
+- 더 나쁜 것은 주석이었다. `Patch_CorpseStatNullGuard.cs` 머리말의
+  "왜 def 에 ingestible 을 넣지 않는가" 가 현재 XML 과 정면으로 모순된다.
+  다음 세션이 그 주석을 읽고 반대로 판단할 수 있으므로 이것만으로도 제거 사유가 된다.
+- `Source/Patch_CorpseStatNullGuard.cs` 삭제, 부트스트랩 TryInstall 등록 제거.
+  잔여 참조 없음 확인. 빌드 0/0.
+- 이번 건의 MA 정식 해결책은 `OriginalIdentityBackup.xml` 의 `<ingestible>` 하나다.
+- 노트 표현도 고쳤다. "출처 없는 시체 def 자체는 합법이다" 는 과했다.
+  일부 소비처가 널을 견디는 것과 엔진이 그 형태를 지원하는 것은 다르며,
+  `ThingDef.ConfigErrors` 가 로드마다 먼저 터지므로 그 def 는 검사를 통과하지 못한다.
+  "소비처마다 태도가 다르지만 지원되는 상태는 아니다. 채워야 한다" 로 수정했다.
+
+## 인게임 확인 (사용자 제보)
+- 로드 시점 오류가 사라졌다. `OriginalIdentityBackup.xml` 의 `<ingestible>` 추가로
+  ConfigErrors / PawnOrCorpseStat / Ideology 식단 세 지점이 모두 해소된 것으로 본다.
+- 주의: ASEL 상호작용 NRE 와 폐기물 예외 2종은 로드가 아니라 플레이 중에 나오는 것이라
+  이번 확인만으로는 검증되지 않았다. 계속 관찰이 필요하다.
+
+[2026-08-10] Codex — 비비안스폰 계보·아주르 표시 배포 검증
+- MA XML 178개 전수 파싱을 통과했고 `Mech_Vivianspawn` ThingDef와 신규 계보 참조가 일치함을
+  확인했다. 아주르 단계는 `1차 항로망`~`4차 항로망`, 색은 `(0.35, 0.68, 0.95)`로 파싱됐다.
+- Release 빌드 성공 후 RimWorld 종료 상태에서 콘텐츠 4개를 배포했다. 앞선 정리에서 불필요한 전역
+  시체 가드가 소스와 부트스트랩에서 제거됐으므로 DLL은 해당 가드 도입 전 코드와 같은 결과가 됐다.
+  작업공간·플레이본 SHA256은
+  `A79D34FE34D057E3FB2F65129E7636393D6C71B2FA7FBCECB0E063E006DEA2A6`로 일치한다.
+- 인게임 확인 필요: 기존 비비안스폰에 오리지널 표식이 붙는지, 아주르 건강 탭에 간결한 단계명과
+  마리나보다 살짝 어두운 청색이 표시되는지 확인한다.
+
+[2026-08-11] Codex — 시나리오 전초기지 적대 세력 고정
+- `QuestNode_GetSitePartDefsByTagsAndFaction`가 `enemyFaction`을 받지 못해 활성 적대 세력 중 하나를
+  임의 선택하던 문제를 확인했다. 그 결과 4-2 유니카 중계소가 래비 세력 소유로 발급될 수 있었다.
+- 같은 경로를 쓰는 시나리오 거점 7개를 전수 정리했다. 유니카의 잔해·그레이스 작업장·방패 시험·
+  고위 기체 보관소는 `MaidnoidAdventures_UnicaReclamation`, 셴롱 도약로·신더 경호 거점·셰퍼디
+  관측소는 `MaidnoidAdventures_NeoShenlong`을 `enemyFaction`으로 먼저 고정한다.
+- 공용 `QuestNode_MaidnoidGetFaction`은 TestRun에서도 Slate에 결과를 기록하게 고쳤다. 뒤따르는
+  사이트 선택 노드가 사전 검사 중 다른 종족 세력으로 폴백하지 않는다.
+- MA XML 178개 전수 파싱 통과. Release 빌드 및 콘텐츠 4개 배포 완료. 작업공간·플레이본 DLL
+  SHA256 `5E2B7AB12BA5D687CCE5032BBC8149DD99620012EA905E65315C789332C83047` 일치.
+- 기존에 발급되어 Site 세력이 저장된 임무에는 소급하지 않는다. 재발급되거나 새로 발급된 거점에서
+  유니카/신 셴롱 세력명과 해당 전용 인간 편제가 표시되는지 확인이 필요하다.
+
+[2026-08-11] Codex — 유니카·신 셴롱 바이오테크 제노타입 혼성 편제
+- 두 적대 세력은 별도 종족 모드를 편입하지 않고 `Human` 종족 안에서 바이오테크 제노타입을
+  혼성 운용하도록 FactionDef `xenotypeSet`을 추가했다. 유니카는 명시 제노타입 61%·베이스라이너
+  39%, 신 셴롱은 60%·40%다(Odyssey 미사용 시 Starjack 몫 2%는 베이스라이너로 돌아간다).
+  양쪽 모두 웨이스터·임피드·피그스킨을 포함하며, 추가로 전투/노동 성향 제노타입을 낮은 비율로
+  섞었다.
+- 신 셴롱 회주 PawnKind는 세력 분포를 따르지 않고 피그스킨 100%를 사용한다. 이미 지도자가
+  생성된 기존 저장도 로드 시 동일 인물의 제노타입만 피그스킨으로 이관하며 지도자 Pawn 자체는
+  교체하지 않는다.
+- 검토 중 만들었던 래비·드라고니안 계약병, 선택적 loadAfter, 자동 외부 종족 편입 코드는 사용자
+  결정에 따라 전부 제거했다. 관련 참조가 0개임을 확인했다.
+- MA XML 178개 전수 파싱 통과. 첫 빌드에서 비공개 `XenotypeDefOf.Pigskin` 필드 가정을 발견해
+  DefDatabase 조회로 수정한 뒤 Release 빌드 및 콘텐츠 2개 배포 성공. 작업공간·플레이본 DLL
+  SHA256 `0D6D06FA233ED2F3760D761ABAE5C3CF27C2CE39BBFFE4A2F26F2B006F3CDBAB` 일치.
+- 인게임 확인 필요: 새 유니카/신 셴롱 인간 병력에 여러 제노타입이 섞이는지, 기존 세계의 신 셴롱
+  회주가 로드 후 피그스킨으로 표시되는지 확인한다.
+
+[2026-08-11] Codex — 유니카 외부 종족 용병 풀 25% 편입
+- 활성 외부 세력의 성인 인간형 전투 PawnKind를 런타임에 찾아 유니카의 Combat·Settlement 편제에만
+  추가한다. 신 셴롱은 바닐라 Human·바이오테크 제노타입 편제를 유지하며 외부 종족을 받지 않는다.
+- 유니카의 인간 병력 선택 가중치를 기준으로 외부 종족 전체 몫을 25%로 고정했다. 설치된 종족 모드
+  수가 늘어도 총 비율은 불어나지 않으며, 외부 몫은 서로 다른 race Def에 균등 배분한 뒤 각 종족의
+  전투 PawnKind 원본 가중치에 따라 나눈다. 소규모 습격의 실제 인원 비율은 무작위성과 전투력 비용
+  때문에 흔들릴 수 있지만 반복 생성 평균은 목표치에 수렴한다.
+- 드라고니안 계열은 race defName의 `Dragonian` 토큰으로 전부 제외했다. 메카노이드·비인간형·유년기·
+  지도자·보스·뮤턴트와 전투력 25 미만 또는 350 초과 PawnKind도 용병 후보에서 제외한다.
+- 빌려온 PawnKind가 유니카 소속으로 생성될 때 대상 세력의 인간 제노타입을 잘못 받지 않도록,
+  `PawnGenerator.XenotypesAvailableFor`의 해당 조합만 원본 세력 분포로 되돌리는 좁은 어댑터를
+  등록했다. 외부 모드 Def와 About 의존성은 추가하지 않았다.
+- MA XML 177개 전수 파싱 통과. Release 빌드 및 콘텐츠 2개 배포 완료. 작업공간·플레이본 DLL
+  SHA256 `BD9AD97449EF4355287B9C32C37A56D0981B8046CD5108395C705D61D87C9832` 일치.
+- 인게임 확인 필요: 시작 로그에 탐지된 외부 race·PawnKind 수가 표시되는지, 새 유니카 습격/거점에서
+  외부 종족이 평균 약 25%로 섞이는지, 드라고니안과 보스가 나오지 않는지 확인한다.
+
+[2026-08-11] Codex — 고전투력 종족 용병 감쇠·회주 기존 저장 이관 제거
+- 실제 설치된 Milira Race 1.6 Def를 확인했다. 현 필터에서 밀리라 종족으로 들어오는 일반 Combat
+  PawnKind는 사실상 전투력 350의 `Milira_YoungWarrior`이며, 전투 드론과 플라즈마·입자 무장을 쓴다.
+  전투력 상한을 250 아래로 내리면 밀리라 자체가 용병 풀에서 사라지므로 단순 제외는 하지 않았다.
+- 대신 한 종족의 사용 가능한 최저 병종이 전투력 250을 넘으면 그 종족 몫에 `250 / 최저 전투력`을
+  곱한다(최저 0.5). 밀리라만 유일한 외부 종족인 극단적인 경우 유기체 선택 가중치가 25%에서 약
+  19.2%로 내려가며, 실제 인원은 전투력 350의 포인트 비용으로 한 번 더 제한된다. 일반 종족은 기존
+  25% 상한과 종족별 균등 분배를 유지한다.
+- 선택 가중치 감쇠만으로는 연속 추첨을 완전히 막지 못하므로, 전투력 250 초과 외부 용병은 유니카
+  한 전투 편제에서 같은 종족 최대 1명으로 제한했다. `PawnGroupMakerUtility.PawnGenOptionValid`의
+  유니카·빌려온 PawnKind 조합만 닫으므로 원본 종족 세력의 습격 편제에는 영향을 주지 않는다.
+- 신 셴롱 회주의 PawnKind 자체가 `useFactionXenotypes=false`, Pigskin 100%를 가지므로 신규 세계에는
+  별도 보정이 필요 없다. 테스트 중인 기존 저장까지 강제로 바꾸던 `MaidnoidEnemyXenotypes.cs`와
+  새 게임/로드 호출을 제거했다. 이제 기존 Pawn은 건드리지 않고 새 세계에서 생성되는 회주만 피그스킨이다.
+- MA XML 177개 전수 파싱 통과. Release 빌드 및 배포 완료. 작업공간·플레이본 DLL SHA256
+  `FF49CE254DBC7E495075B78383E971A8A60A62811C3F6A1834B6302ACC155146` 일치.
+- 인게임 확인 필요: 밀리라가 활성일 때 새 유니카 편제에 드물게 섞이는지, 신규 세계 회주가 피그스킨인지,
+  기존 저장 회주의 제노타입이 로드만으로 더 이상 변경되지 않는지 확인한다.
+
+[2026-08-11] Codex — 회주 기존 저장 피그스킨 이관 임시 복구
+- 사용자의 현재 테스트 저장은 아직 신 셴롱 회주를 피그스킨으로 변환해 저장하지 않은 상태였으므로,
+  직전 제거가 한 단계 빨랐음을 확인했다. `MaidnoidEnemyXenotypes.cs`와 새 게임/로드 호출을 복구했다.
+- 현재 테스트 저장을 한 번 로드해 회주가 피그스킨으로 바뀐 것을 확인하고 다시 저장할 때까지만 유지한다.
+  사용자가 저장 완료를 알리면 이 임시 이관 코드와 두 호출을 제거한다. 이미 피그스킨이면 아무 작업도
+  하지 않으므로 그전까지 반복 로드해도 추가 변형은 없다.
+- Release 빌드 및 배포 완료. 작업공간·플레이본 DLL SHA256
+  `021BE5CE247B5301EF25106EC30C62F7762F5BF358BB76F65F60CE9B3904EDE7` 일치.

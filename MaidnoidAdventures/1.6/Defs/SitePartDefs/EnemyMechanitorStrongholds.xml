@@ -8,7 +8,7 @@
     <defName>MaidnoidAdventures_UnicaMechanitorStronghold</defName>
     <label>유니카 메카나이터 인가소</label>
     <description>유니카 재건 선단이 회수한 메카노이드를 재등록하고 현장 지휘권을 발급하는 비밀 인가소입니다. 책임자는 실제 메크링크와 생체인증 지휘 임플란트를 함께 지니고 있습니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
@@ -50,7 +50,7 @@
     <defName>MaidnoidAdventures_ShenlongMechanitorStronghold</defName>
     <label>셴롱 기계함대 관제소</label>
     <description>신 셴롱 상회가 무장 메카노이드와 전용 항로를 통제하는 관제 거점입니다. 상회가 정식으로 인가한 메카나이터가 실제 메크링크를 통해 현장 기체들을 지휘합니다.</description>
-    <workerClass>SitePartWorker_Outpost</workerClass>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
     <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>

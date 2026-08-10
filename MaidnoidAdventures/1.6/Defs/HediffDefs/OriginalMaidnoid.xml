@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MaidnoidAdventures_OriginalMaidnoid</defName>
+    <label>오리지널 기체</label>
+    <description>개인사와 사적 기록이 온전히 남아 있는 최초 확보 기체입니다. 개인 외전과 전용 업그레이드의 주체이며, 파괴되더라도 다른 양산형에게 이 지위가 자동으로 승계되지 않습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>

@@ -44,7 +44,7 @@
   <MaidnoidAdventures_Leisure_PhantomFishing_Label>조용히 낚시한다</MaidnoidAdventures_Leisure_PhantomFishing_Label>
   <MaidnoidAdventures_Leisure_PhantomCooking_Label>잡은 것을 함께 요리한다</MaidnoidAdventures_Leisure_PhantomCooking_Label>
   <MaidnoidAdventures_Leisure_SeirenFlightSimulation_Label>비행 시뮬레이션을 돌린다</MaidnoidAdventures_Leisure_SeirenFlightSimulation_Label>
-  <MaidnoidAdventures_Leisure_SeirenCounseling_Label>서로의 걱정을 들어준다</MaidnoidAdventures_Leisure_SeirenCounseling_Label>
+  <MaidnoidAdventures_Leisure_SeirenCounseling_Label>즉흥 모험 계획을 세운다</MaidnoidAdventures_Leisure_SeirenCounseling_Label>
 
   <MaidnoidAdventures_Leisure_Vivian_Meal_Story>비비안은 {0}에게 직접 한입을 건네며 지나치게 상냥한 미소를 지었습니다. 멀찍이 있던 메이드들이 일제히 시선을 피하자, 비비안은 아무 일도 없다는 듯 {1}의 몫까지 가지런히 챙겼습니다.</MaidnoidAdventures_Leisure_Vivian_Meal_Story>
   <MaidnoidAdventures_Leisure_Vivian_Walk_Story>{1}(은)는 자연스럽게 {0}의 팔에 팔짱을 끼었습니다. 마주친 메이드들이 길을 비켜 주는 속도가 유난히 빨랐지만, 비비안은 “다들 배려가 깊네요.”라며 태연하게 산책을 이어 갔습니다.</MaidnoidAdventures_Leisure_Vivian_Walk_Story>
@@ -55,9 +55,9 @@
   <MaidnoidAdventures_Leisure_CinderChariot_Meal_Story>{1}(은)는 식사 중에도 업무 보고를 멈추지 않았습니다. {0}(이)가 서류를 덮자 잠시 굳어 있다가, “이 휴식은 통제관 지시로 기록하겠습니다.”라며 마침내 한술 떴습니다.</MaidnoidAdventures_Leisure_CinderChariot_Meal_Story>
   <MaidnoidAdventures_Leisure_CinderChariot_Walk_Story>{1}(은)는 산책로에서도 경비 동선과 미처리 안건을 확인했습니다. 그러다 {0}(이)가 오늘만큼은 쉬라고 하자, 아주 작게 “그 말씀은 비비안 님께도 해 주십시오.”라고 답했습니다.</MaidnoidAdventures_Leisure_CinderChariot_Walk_Story>
   <MaidnoidAdventures_Leisure_CinderChariot_Nap_Story>{1}(은)는 자신은 휴식이 필요 없다며 버텼지만 결국 {0} 곁에 앉았습니다. 잠들기 직전 들린 마지막 말은 “비비안 님이 찾으시면 통제관께서 강요했다고 하겠습니다.”였습니다.</MaidnoidAdventures_Leisure_CinderChariot_Nap_Story>
-  <MaidnoidAdventures_Leisure_TechRegina_Meal_Story>{1}(은)는 영양과 휴식 시간을 규정대로 계산해 {0}의 접시를 정돈했습니다. “섭취 속도 정상. 표정값 양호.” 무뚝뚝한 보고 뒤에 아주 작은 만족 표시가 붙었습니다.</MaidnoidAdventures_Leisure_TechRegina_Meal_Story>
-  <MaidnoidAdventures_Leisure_TechRegina_Walk_Story>{1}(은)는 산책이라면서도 위험한 돌과 미끄러운 지면을 먼저 치웠습니다. {0}(이)가 손을 내밀자 “추락 방지 보조를 승인합니다.”라며 단단히 잡았습니다.</MaidnoidAdventures_Leisure_TechRegina_Walk_Story>
-  <MaidnoidAdventures_Leisure_TechRegina_Nap_Story>{1}(은)는 {0}의 호흡과 체온을 확인한 뒤 정확히 곁을 지켰습니다. “휴식 절차를 개시하십시오. 경계 임무는 제가 수행합니다.” 그 말 덕분에 눈을 감기가 쉬웠습니다.</MaidnoidAdventures_Leisure_TechRegina_Nap_Story>
+  <MaidnoidAdventures_Leisure_TechRegina_Meal_Story>{1}(은)는 {0}의 접시를 보고 부족한 음식을 말없이 더 챙겼습니다. “그거… 영양 균형이 맞지 않았습니다.” 짧은 설명 뒤에 조용한 배려가 남았습니다.</MaidnoidAdventures_Leisure_TechRegina_Meal_Story>
+  <MaidnoidAdventures_Leisure_TechRegina_Walk_Story>{1}(은)는 위험한 돌과 미끄러운 지면을 먼저 치웠습니다. {0}(이)가 손을 내밀자 잠깐 뜻을 고민한 뒤 단단히 맞잡았습니다. 농담으로 내민 손이었다는 설명은 끝내 이해하지 못했습니다.</MaidnoidAdventures_Leisure_TechRegina_Walk_Story>
+  <MaidnoidAdventures_Leisure_TechRegina_Nap_Story>{1}(은)는 {0}의 호흡과 체온을 확인한 뒤 곁에 앉았습니다. “편히 쉬십시오. 제가 지키겠습니다.” 짧고 자연스러운 말 덕분에 눈을 감기가 쉬웠습니다.</MaidnoidAdventures_Leisure_TechRegina_Nap_Story>
   <MaidnoidAdventures_Leisure_Magna_Meal_Story>{1}(은)는 음식에 별 관심 없는 척하다가 뜨끈한 국물 앞에서 태도가 달라졌습니다. {0}(이)가 웃자 “뭘 봐. 잘 먹어야 포격도 잘하는 거야.”라며 자기 몫의 고기를 슬쩍 건넸습니다.</MaidnoidAdventures_Leisure_Magna_Meal_Story>
   <MaidnoidAdventures_Leisure_Magna_Walk_Story>{1}(은)는 담배라도 물 것 같은 험상궂은 얼굴로 {0}의 반걸음 앞을 걸었습니다. 위험한 곳에서는 말없이 팔을 막아 세웠고, 들키면 “길이 좁아서 그런 거야.”라고 우겼습니다.</MaidnoidAdventures_Leisure_Magna_Walk_Story>
   <MaidnoidAdventures_Leisure_Magna_Nap_Story>{1}(은)는 누가 곁잠 같은 걸 자냐며 투덜댔지만 가장 바람을 잘 막는 쪽에 앉았습니다. {0}(이)가 잠든 뒤에도 자리를 뜨지 않은 이유는 끝내 설명하지 않았습니다.</MaidnoidAdventures_Leisure_Magna_Nap_Story>
@@ -82,9 +82,9 @@
   <MaidnoidAdventures_Leisure_Phantom_Meal_Story>{1}(은)는 말없이 조리한 접시를 {0} 앞에 놓았습니다. 칭찬을 들은 뒤에도 표정은 담담했지만, 다음 접시에는 좋아하는 재료가 눈에 띄게 더 들어갔습니다.</MaidnoidAdventures_Leisure_Phantom_Meal_Story>
   <MaidnoidAdventures_Leisure_Phantom_Walk_Story>{1}(은)는 사람이 적고 조용한 길만 골랐습니다. 말이 없어도 어색하지 않았고, 돌아오는 길에 맞춘 발걸음은 처음보다 훨씬 가까워져 있었습니다.</MaidnoidAdventures_Leisure_Phantom_Walk_Story>
   <MaidnoidAdventures_Leisure_Phantom_Nap_Story>{1}(은)는 “소리 내면 두고 간다.”라고 했지만, {0}이 잠든 뒤 가장 작은 소음까지 막아 냈습니다. 깨어날 때까지 자리를 지킨 사실은 굳이 말하지 않았습니다.</MaidnoidAdventures_Leisure_Phantom_Nap_Story>
-  <MaidnoidAdventures_Leisure_Seiren_Meal_Story>{1}(은)는 부조종사답게 {0}의 손이 닿기 좋은 위치로 식기를 정리했습니다. 사소한 배려를 알아차리자 “편안한 비행은 작은 조정에서 시작하니까요.”라며 웃었습니다.</MaidnoidAdventures_Leisure_Seiren_Meal_Story>
-  <MaidnoidAdventures_Leisure_Seiren_Walk_Story>{1}(은)는 나란히 걸으며 무리하지 않는 속도를 맞췄습니다. 길이 끝날 즈음에는 {0}이 품고 있던 걱정까지 자연스럽게 들어 주고 있었습니다.</MaidnoidAdventures_Leisure_Seiren_Walk_Story>
-  <MaidnoidAdventures_Leisure_Seiren_Nap_Story>{1}(은)는 “부조종석은 비워 둘게요.”라며 {0} 곁에 자리를 만들었습니다. 부드러운 목소리와 일정한 기계음이 섞여, 오래된 비행선 안처럼 편안했습니다.</MaidnoidAdventures_Leisure_Seiren_Nap_Story>
+  <MaidnoidAdventures_Leisure_Seiren_Meal_Story>{1}(은)는 먹어 보고 싶은 것을 전부 꺼내 놓고 “좋아, 남김없이 해치우자!”라고 외쳤습니다. 식사는 어느새 작은 도전 과제가 되었고 둘은 웃으며 접시를 비웠습니다.</MaidnoidAdventures_Leisure_Seiren_Meal_Story>
+  <MaidnoidAdventures_Leisure_Seiren_Walk_Story>{1}(은)는 갈림길마다 망설임 없이 더 재미있어 보이는 쪽을 골랐습니다. “길을 잃으면 새 길을 뚫으면 되지!”라는 말 덕분에 평범한 산책이 짧은 모험이 되었습니다.</MaidnoidAdventures_Leisure_Seiren_Walk_Story>
+  <MaidnoidAdventures_Leisure_Seiren_Nap_Story>{1}(은)는 “복잡하게 생각하지 말고 일단 쉬자!”라며 {0} 옆에 털썩 누웠습니다. 자신만만한 선언 뒤로 먼저 잠든 쪽은 세이렌이었습니다.</MaidnoidAdventures_Leisure_Seiren_Nap_Story>
 
   <MaidnoidAdventures_Leisure_VivianChess_Story>{1}(은)는 몇 수 앞을 보면서도 일부러 아슬아슬한 틈을 남겼습니다. {0}(이)가 이기자 “제가 져 드린 건 아니에요.”라고 말했지만, 다음 대국 일정은 이미 비워 두었습니다.</MaidnoidAdventures_Leisure_VivianChess_Story>
   <MaidnoidAdventures_Leisure_VivianTelevision_Story>{1}(은)는 영화보다 {0}의 반응을 더 흥미롭게 지켜보았습니다. 팔이 닿을 때마다 멀찍이 있던 마그나가 완전히 굳었지만, 비비안은 공포 영화를 싫어하나 보다 하고 넘겼습니다.</MaidnoidAdventures_Leisure_VivianTelevision_Story>
@@ -112,7 +112,7 @@
   <MaidnoidAdventures_Leisure_PhantomFishing_Story>{1}(은)는 좋은 자리를 골라 낚싯줄을 드리우고 침묵을 강요했습니다. 물고기는 많이 잡히지 않았지만, {0}과 나눈 조용한 시간만큼은 굳이 숨기지 않았습니다.</MaidnoidAdventures_Leisure_PhantomFishing_Story>
   <MaidnoidAdventures_Leisure_PhantomCooking_Story>{1}(은)는 잡은 재료를 능숙하게 손질하고 {0}에게 간을 맡겼습니다. 완성된 음식은 마리나에게 줄 몫까지 있었지만, 가장 좋은 한 접시는 조용히 {0} 앞으로 밀었습니다.</MaidnoidAdventures_Leisure_PhantomCooking_Story>
   <MaidnoidAdventures_Leisure_SeirenFlightSimulation_Story>{1}(은)는 {0}을 부조종석에 앉히고 가장 부드러운 항로부터 가르쳤습니다. 난기류를 넘을 때마다 두 사람의 조작은 조금씩 자연스럽게 맞아 갔습니다.</MaidnoidAdventures_Leisure_SeirenFlightSimulation_Story>
-  <MaidnoidAdventures_Leisure_SeirenCounseling_Story>{1}(은)는 {0}의 이야기를 끝까지 들은 뒤 자기 걱정도 하나 꺼냈습니다. 서로를 돌보는 일이 일방통행이 아니라는 걸 확인한 조용한 시간이었습니다.</MaidnoidAdventures_Leisure_SeirenCounseling_Story>
+  <MaidnoidAdventures_Leisure_SeirenCounseling_Story>{1}(은)는 {0}의 첫 제안이 끝나기도 전에 “오, 그거 좋다!”라고 외쳤습니다. 세부 계획보다 감탄사가 먼저 쌓인 끝에 둘만의 즉흥 모험 코스가 완성되었습니다.</MaidnoidAdventures_Leisure_SeirenCounseling_Story>
 
   <MaidnoidAdventures_Leisure_Group_GenericShared>{0}(이)가 {1}(과)와 {3}(을)를 시작하자 {2}도 자연스럽게 합류했습니다. 예정과 달리 북적였지만 각자의 방식으로 손을 보태며, 정착지의 평범한 하루 한 장면이 되었습니다.</MaidnoidAdventures_Leisure_Group_GenericShared>
   <MaidnoidAdventures_Leisure_Group_GenericCatfight>{0}(이)가 {1}(과)와 {3}(을)를 하려던 자리에 {2}까지 나타났습니다. 누가 더 가까이 앉을지, 누가 통제관을 더 잘 아는지를 두고 정중하지만 날카로운 기싸움이 이어졌고, {0}(은)는 웃어야 할지 말려야 할지 끝내 결정하지 못했습니다.</MaidnoidAdventures_Leisure_Group_GenericCatfight>

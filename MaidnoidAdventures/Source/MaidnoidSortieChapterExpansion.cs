@@ -71,21 +71,41 @@ namespace MaidnoidAdventures
 
         protected override bool TestRunInt(Slate slate)
         {
-            return !factionDefName.NullOrEmpty()
-                && !storeAs.NullOrEmpty()
-                && MaidnoidChapterOneUtility.FindLivingFaction(
-                    factionDefName) != null;
+            return TryStoreFaction(slate);
         }
 
         protected override void RunInt()
         {
+            if (!TryStoreFaction(RimWorld.QuestGen.QuestGen.slate))
+            {
+                Log.Error(
+                    "[MaidnoidAdventures] Could not resolve required faction "
+                    + factionDefName + ".");
+            }
+        }
+
+        private bool TryStoreFaction(Slate slate)
+        {
+            if (slate == null
+                || factionDefName.NullOrEmpty()
+                || storeAs.NullOrEmpty())
+            {
+                return false;
+            }
+
             Faction faction =
                 MaidnoidChapterOneUtility.FindLivingFaction(
                     factionDefName);
-            if (faction != null)
+            if (faction == null)
             {
-                RimWorld.QuestGen.QuestGen.slate.Set(storeAs, faction);
+                return false;
             }
+
+            // Dependent quest nodes also run during TestRun. Store the resolved
+            // faction there as well so site-part selection cannot fall back to
+            // an unrelated hostile faction from another active race mod.
+            slate.Set(storeAs, faction);
+            return true;
         }
     }
 

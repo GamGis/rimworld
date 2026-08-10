@@ -176,6 +176,22 @@ FindMod 는 모드 **이름**으로 찾는데 Biotech 의 About.xml 에는 `<nam
 여러 단계 동안 동행을 유지해야 하면 활동 잡의 생존 여부를 직접 확인하는 전용 동행 JobDriver가
 소유해야 한다. 일정 간격으로 거리를 보정하되, 대상이 멈췄다는 이유만으로 성공 처리하지 않는다.
 
+### 동행 속도는 `locomotionUrgencySameAs`로 맞출 수 있다
+
+`Pawn_PathFollower.CostToMoveIntoCell`은 현재 JobDriver의 `locomotionUrgencySameAs`가 가리키는 폰이
+더 느리면 그 폰의 이동 비용을 사용한다. 두 폰의 `locomotionUrgency`를 같게 두고 빠른 쪽 드라이버가
+느린 쪽을 참조하면, 전역 헤디프나 이동속도 패치 없이 해당 잡 안에서만 보폭을 맞출 수 있다.
+
+참조를 서로에게 거는 순환은 만들지 않는다. 여러 동행자가 있으면 원시 `TicksPerMoveCardinal`이 가장
+큰 폰 하나를 빠른 쪽의 기준으로 고르고, 경유지마다 참가자 근접 여부를 확인해 이탈 누적을 막는다.
+
+### 식탁의 `InteractionCell`은 식사 좌석이 아니다
+
+테이블 건물의 `InteractionCell`로 이동시키면 폰이 식탁 앞 바닥에 서 있을 뿐이다. 실제 식사 목적지는
+`building.isSittable`인 의자/스툴의 빈 점유 칸 중, 인접 칸에 `SurfaceType.Eat` 표면이 있는 자리로
+골라야 한다. 해당 칸은 `ReserveSittableOrSpot`으로 예약한 뒤 이동하고,
+`Toils_Ingest.FindAdjacentEatSurface`로 바라볼 식탁 칸을 정한다.
+
 ---
 
 ## 4. Def 와 번역
@@ -268,6 +284,80 @@ DefInjected 폴더 이름에 네임스페이스를 포함해야 한다. 예: `VE
 `WorkGiver_EmptyWasteContainer` 가 `ArgumentNullException(source)` 을 던진다.
 ML 충전 침대에서 한쪽만 붙였다가 한 번, 나중에 짝을 채웠다가 위의 세이브 문제로 또 한 번 터졌다.
 
+### `Corpse` 를 상속하면 시체 def 를 가정하는 추상 조회를 전부 방어해야 한다
+
+`ThingDef.IsCorpse` 는 `thingClass` 가 `Corpse` 이거나 **그 하위 클래스**면 true 다.
+클래스 이름에 Corpse 가 없어도 상속만 하면 걸린다.
+
+그러면 `PawnOrCorpseStatUtility.TryGetPawnOrCorpseStat` 의 이 분기를 탄다.
+
+```csharp
+if (thingDef.IsCorpse)
+{
+    stat = pawnDefStatGetter(thingDef.ingestible.sourceDef);
+}
+```
+
+자원 아이템 계열 def 에는 `<ingestible>` 이 없으므로 여기서 NullReferenceException 이 난다.
+바닐라가 자동 생성하는 시체 def 는 생성기가 `ingestible.sourceDef` 를 채우기 때문에
+이 함정은 **손으로 쓴 Corpse 파생 def 에서만** 나타난다.
+
+**언제 터지나**: `FoodRestrictionDatabase` 생성자다. `MakeNewFoodRestriction` 이
+
+```csharp
+DefDatabase<ThingDef>.AllDefs.Where(x => x.GetStatValueAbstract(StatDefOf.Nutrition) > 0f)
+```
+
+로 **모든 ThingDef** 의 영양가를 계산한다. `StatPart_BodySize` 가 Nutrition 에 붙어 있어
+def 하나만 잘못돼도 **새 게임과 불러오기마다** 예외가 뜬다.
+스택이 남의 모드 최적화 트랜스파일러를 함께 찍어서 원인이 밖에 있는 것처럼 보인다.
+
+**소비처마다 태도가 다르다.** `.IsCorpse` 를 읽는 바닐라 36곳을 확인한 결과
+`BillUtility`, `Widgets`, `SpecialThingFilterWorker_CorpsesLarge` 는 스스로
+`ingestible?.sourceDef` 를 널 검사한다. 그래서 "엔진이 허용하는 상태"로 착각하기 쉽다.
+
+**하지만 지원되는 상태는 아니다.** 아래 표의 `ThingDef.ConfigErrors` 가 로드마다 먼저 터지므로
+그 def 는 애초에 검사를 통과하지 못한다. 일부 소비처가 널을 견딘다는 것과
+엔진이 그 형태를 지원한다는 것은 다르다. 결론은 하나다. **채워야 한다.**
+
+**미방어 지점은 세 곳이다.**
+
+| 지점 | 조건 | 하모니로 막히나 |
+|---|---|---|
+| `ThingDef.ConfigErrors` | 항상 | **아니오** |
+| `PawnOrCorpseStatUtility.TryGetPawnOrCorpseStat` | 항상 | 예 |
+| `FoodRestrictionDatabase.CreateIdeologyFoodRestrictions` | Ideology 활성 시 | 예 |
+
+**첫 번째는 하모니로 막을 수 없다.** `DefDatabase.ErrorCheckAllDefs` 는
+`PlayDataLoader.DoPlayLoad` 안에서 돌고, 그것은 `StaticConstructorOnStartup` 보다 **먼저**다.
+패치가 걸리기 전에 이미 실행되므로 **def 단계에서 해결하는 것 외에 방법이 없다.**
+
+이것이 이 함정의 핵심이다. 런타임 패치로 증상을 쫓으면 로드 시점 지점은 영원히 남는다.
+
+**`<ingestible>` 을 채우는 것이 정답이다.** 단 빈 노드로는 안 된다.
+`IngestibleProperties.ConfigErrors` 가 `GetStatValueAbstract(Nutrition)` 을 다시 부르므로
+`sourceDef` 가 null 이면 `x => x.race.baseBodySize` 안에서 똑같이 터진다.
+최소 형태는 이렇다.
+
+```xml
+<ingestible>
+  <foodType>Corpse</foodType>                    <!-- Meat 비트를 넣지 않는다 -->
+  <preferability>NeverForNutrition</preferability><!-- 영양가 0 이면 이 값이어야 한다 -->
+  <sourceDef>실제로 존재하는 종족 def</sourceDef>
+</ingestible>
+```
+
+`foodType` 에 `Meat` 를 넣지 않으면 `GetMeatSourceCategory` 가 sourceDef 를 보기 전에
+`NotMeat` 으로 빠지므로, sourceDef 로 무엇을 쓰든 식인 판정에 끼지 않는다.
+
+**한 곳만 막으면 오류 위치가 옮겨질 뿐이다.** 두 번째는 `!UnacceptableCarnivore(def)` 가
+유일한 통로이므로 거기서 막는다. 그 메서드의 소비처는 둘뿐이고
+나머지 하나(`SpecialThingFilterWorker_Vegetarian.CanEverMatch`)는 실제 판정에서
+ingestible 을 요구하므로 눈에 보이는 영향이 없다.
+
+**`ThingDef.IsCorpse` 를 통째로 false 로 만드는 것은 답이 아니다.**
+`ThingSetMakerUtility`(무작위 전리품 후보)와 `DamageWorker`(폭발 피해 계수)가 함께 바뀐다.
+
 ### `Tradeability.Sellable` 은 상인이 못 판다
 
 ```csharp
@@ -287,6 +377,66 @@ PlayerCanSell => tradeability == Sellable || All
 `nearMapCenter` 를 안 붙이면 맵 구석에 떨어져 플레이어가 못 찾는다.
 전초 기지는 `map.Center` 근처에 생성되므로 보통 이 옵션이 필요하다.
 놓인 물건은 `SetForbidden(true)` 상태가 된다.
+
+### 커스텀 전초기지는 자동 임무 설명에서 `Outpost`로 정규화해야 한다
+
+`SitePartWorker_Outpost`를 쓴다고 해서 `[allSitePartsDescriptions]`가 자동으로
+전초기지 문장을 고르는 것은 아니다. `QuestGen_Sites.GenerateSite`는 워커의 실제 타입이 아니라
+`Notify_GeneratedByQuestGen`이 넣은 `sitePart` 상수, 즉 `SitePartDef.defName`으로
+`Util_GenerateSite.singleSitePartRules`를 고른다.
+
+커스텀 defName은 `sitePart==Outpost`에 맞지 않아 최후 규칙 `root->[label]`로 떨어진다.
+한국어에서는 결과가 `사이트 이름...`처럼 보여 적의 종류와 예상 인원도 사라진다.
+
+**대응**
+- 커스텀 전초기지용 `SitePartWorker_Outpost` 파생형을 하나 두고, base 호출 뒤
+  `outExtraDescriptionConstants["sitePart"] = "Outpost"`로 정규화한다.
+- 그러면 바닐라가 계산한 `enemiesCount`와 `enemiesLabel`을 그대로 유지하면서
+  `적 종류 n명이 지키고 있는 전초기지` 번역 규칙을 재사용한다.
+- 개별 퀘스트마다 같은 설명 문장을 복사하지 않는다.
+
+### 메카노이드 소생 RecipeDef만으로 커스텀 Bill을 고를 수 없다
+
+`BillUtility.MakeNewBill`은 `RecipeDef.mechResurrection`이 true면 무조건
+`new Bill_ResurrectMech(recipe, precept)`를 만든다. `RecipeDef`에는 임의의 billClass를 지정하는
+필드가 없다. 오리지널 시체처럼 빌 단위 재료 제한이 필요하면 해당 레시피의 ModExtension을 확인하는
+`MakeNewBill` 패치에서 파생 Bill을 반환해야 한다. 일반 소생 레시피는 그대로 통과시킨다.
+
+`Building_MechGestator.Notify_FormingCompleted`의 순서는 `activeBill.CreateProducts()` 다음
+`innerContainer.ClearAndDestroyContents()`다. 소생 레시피는 먼저 시체 안의 동일 Pawn을 살리고 나서
+시체 컨테이너를 파괴한다. 시체 파괴를 영구 소실 신호로 쓸 때는 `InnerPawn.Dead`를 다시 검사해야
+정상 소생 직후의 시체 정리를 소실로 오인하지 않는다.
+
+`Corpse.Destroy`는 `InnerPawn`을 로컬에 보관한 뒤 내부 컨테이너를 비우고, 장비·인벤토리·건강의
+시체 파괴 통지를 처리한다. 파괴된 폰을 계속 저장해야 한다면 postfix에서 죽은 폰을
+`WorldPawns.PassToWorld(..., KeepForever)`로 먼저 보존해야 한다. 폭발 중 같은 셀에 대체 아이템을
+즉시 생성하면 현재 피해 열거에 다시 잡힐 수 있으므로 다음 `WorldComponentTick`에 배치한다. 복구할
+때는 월드 폰에서 제거한 뒤 새 컨테이너에 넣어 참조 소유자를 하나로 유지한다.
+
+### 다인 사랑나누기는 원래 Lovin 한 쌍을 교체하지 않는다
+
+바닐라 `JobDriver_Lovin`은 첫 폰이 시작될 때 상대에게 두 번째 `JobDefOf.Lovin` 잡을 직접 시작한다.
+이 두 잡이 `GotSomeLovin`, 재사용 대기시간, 임신과 심령 유대를 소유한다. 커스텀 그룹 잡으로 전부
+갈아끼우면 다른 연애 모드가 `JobDefOf.Lovin`을 보고 붙인 동작까지 사라진다.
+
+안전한 시작 경계는 `Pawn_JobTracker.StartJob`에서 두 번째 Lovin 잡이 시작된 직후다. 새 잡의 A가
+첫 폰이고 첫 폰의 현재 Lovin 잡 A가 새 잡 소유자인지 상호 확인하면 최초 JobGiver 호출과 구분된다.
+원래 한 쌍은 그대로 두고 추가 참가자만 동기화 잡에 넣으며, 참가 보상은 첫 `GotSomeLovin` 발생 때
+한 번만 지급한다.
+
+### 외부 종족 PawnKind를 다른 세력 편제에 빌리면 제노타입 출처도 바뀐다
+
+`PawnGenerator.XenotypesAvailableFor`는 `PawnKindDef`만 보지 않고 생성 요청의 `FactionDef`도 함께
+사용한다. 종족 모드의 전투 PawnKind를 유니카 같은 다른 세력 `PawnGroupMaker`에 그대로 넣으면,
+그 종족의 원래 설정 대신 대상 세력의 인간 제노타입 분포가 적용될 수 있다.
+
+외부 전투종을 빌릴 때는 원본 `FactionDef`를 PawnKind별로 기억하고, 실제 생성 요청이 대상 세력이며
+그 PawnKind가 빌려온 종류일 때만 원본 세력·PawnKind 조합의 분포를 복사한다. 전역 제노타입 판정을
+바꾸거나 외부 모드 Def를 수정하지 않는다. 여러 종족 모드의 수에 따라 편입 비율이 불어나지 않게
+외부 종족 전체 상한을 먼저 고정하고, 그 안에서 종족별 몫을 나눈다. 사용 가능한 최저 병종부터
+전투력이 매우 높은 종족은 그 몫을 감쇠해야, 고급 장비 종족 하나가 선택 가중치를 독점하지 않는다.
+평균 가중치만으로는 연속 추첨을 막지 못하므로, 고전투력 외부 용병의 편제당 상한은
+`PawnGroupMakerUtility.PawnGenOptionValid`에서 대상 세력·빌려온 PawnKind 조합에만 적용한다.
 
 ---
 

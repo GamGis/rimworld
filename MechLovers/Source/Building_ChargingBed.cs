@@ -3,6 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.Sound;
 
 namespace MechLovers
 {
@@ -125,6 +126,87 @@ namespace MechLovers
             mech.needs.energy.CurLevel += ChargePerTick * delta;
         }
 
+        // 지금 이 침대에서 실제로 충전 중인 기체. 아니면 null.
+        // 인스펙트 문구와 충전 연출이 같은 판정을 쓰도록 한 곳에 모은다.
+        public Pawn ChargingMech
+        {
+            get
+            {
+                if (assignedMech == null || Power == null || !Power.PowerOn)
+                    return null;
+                if (assignedMech.CurJobDef
+                    != MechLoversChargingBedDefOf.MechLovers_MechChargeInBed)
+                    return null;
+                if (assignedMech.CurJob?.targetA.Thing != this)
+                    return null;
+
+                return assignedMech;
+            }
+        }
+
+        // 충전 연출.
+        //
+        // 이게 없으면 충전이 되고 있는지 화면으로 알 수가 없다(사용자 제보).
+        // 바닐라 `Building_MechCharger.Tick` 과 같은 방식을 그대로 쓴다.
+        //   moteCharging = MoteMaker.MakeAttachedOverlay(mech, ThingDefOf.Mote_MechCharging, Vector3.zero);
+        //   moteCharging?.Maintain();
+        //
+        // `Mote.Maintain` 은 `lastMaintainTick` 을 갱신할 뿐이고,
+        // `Mote` 의 알파 계산이 `TicksGame - lastMaintainTick > 0` 이면 곧바로 페이드에 들어간다.
+        // 즉 **매 틱 불러 줘야** 한다. 잡 드라이버의 tickIntervalAction 은 delta 가 1 이 아닐 수 있어
+        // 소유자로 적합하지 않다. 그래서 def 의 tickerType Normal 을 쓰는 건물 쪽에서 유지한다.
+        //
+        // 케이블 파동(`Mote_ChargingCablesPulse`)은 쓰지 않는다. 침대에는 케이블이 없다.
+        private Mote moteCharging;
+
+        private Sustainer sustainerCharging;
+
+        protected override void Tick()
+        {
+            base.Tick();
+
+            Pawn mech = ChargingMech;
+            if (mech == null)
+            {
+                EndChargingEffects();
+                return;
+            }
+
+            if (moteCharging == null || moteCharging.Destroyed)
+            {
+                moteCharging = MoteMaker.MakeAttachedOverlay(
+                    mech, ThingDefOf.Mote_MechCharging, Vector3.zero);
+            }
+
+            moteCharging?.Maintain();
+
+            if (sustainerCharging == null)
+            {
+                sustainerCharging =
+                    SoundDefOf.MechChargerCharging.TrySpawnSustainer(SoundInfo.InMap(this));
+            }
+
+            sustainerCharging?.Maintain();
+        }
+
+        private void EndChargingEffects()
+        {
+            moteCharging = null;
+
+            if (sustainerCharging != null)
+            {
+                sustainerCharging.End();
+                sustainerCharging = null;
+            }
+        }
+
+        public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+        {
+            // 침대가 사라져도 소리가 남으면 맵에서 계속 웅웅거린다.
+            EndChargingEffects();
+            base.DeSpawn(mode);
+        }
+
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach (Gizmo gizmo in base.GetGizmos())
@@ -235,9 +317,7 @@ namespace MechLovers
             {
                 line += " (" + "MechLovers_Inspect_NoPower".Translate() + ")";
             }
-            else if (assignedMech.CurJobDef
-                     == MechLoversChargingBedDefOf.MechLovers_MechChargeInBed
-                     && assignedMech.CurJob?.targetA.Thing == this)
+            else if (ChargingMech != null)
             {
                 line += " (" + "MechLovers_Inspect_Charging".Translate() + ")";
             }

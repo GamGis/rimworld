@@ -17,4 +17,15 @@
   <MaidnoidAdventures_AzurMission_Fail_GenFailed>Failed to generate the sweep mission. Please try again later.</MaidnoidAdventures_AzurMission_Fail_GenFailed>
 
   <MaidnoidAdventures_AzurProtocol_TierUp>The Azur logistics protocol has risen to tier {0}. Dispatch rewards +{1}%.</MaidnoidAdventures_AzurProtocol_TierUp>
+
+  <!-- Early return for a dispatched Azurtrail during an active threat, after Dagger Raven is unlocked. -->
+  <MaidnoidAdventures_AzurEmergencyRecall_Label>Emergency Azurtrail recall</MaidnoidAdventures_AzurEmergencyRecall_Label>
+  <MaidnoidAdventures_AzurEmergencyRecall_Desc>Order the {0} Azurtrail unit(s) currently dispatched from this settlement to return immediately. All item, trader and quest rewards from the active dispatch are forfeited. After landing, Azurtrail can switch to the Dagger Raven chassis.</MaidnoidAdventures_AzurEmergencyRecall_Desc>
+  <MaidnoidAdventures_AzurEmergencyRecall_Confirm>Recall {0} dispatched Azurtrail unit(s) immediately. All rewards from the active dispatch will be forfeited, and this cannot be undone.
+
+Send the emergency recall signal?</MaidnoidAdventures_AzurEmergencyRecall_Confirm>
+  <MaidnoidAdventures_AzurEmergencyRecall_Sent>Emergency recall transmitted. {0} Azurtrail unit(s) are returning for combat.</MaidnoidAdventures_AzurEmergencyRecall_Sent>
+  <MaidnoidAdventures_AzurEmergencyRecall_Failed>No active Azurtrail dispatch could be recalled.</MaidnoidAdventures_AzurEmergencyRecall_Failed>
+  <MaidnoidAdventures_AzurEmergencyRecall_NoPower>The Flying Maid Control Station needs power to transmit an emergency recall.</MaidnoidAdventures_AzurEmergencyRecall_NoPower>
+  <MaidnoidAdventures_AzurEmergencyRecall_NoLanding>No safe, unroofed landing cell could be found nearby.</MaidnoidAdventures_AzurEmergencyRecall_NoLanding>
 </LanguageData>

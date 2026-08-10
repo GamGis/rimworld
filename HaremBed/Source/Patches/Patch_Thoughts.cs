@@ -72,12 +72,12 @@ namespace HaremBed.Patches
         }
     }
 
-    // === GotSomeLovin 무드 그룹 확산 ===
+    // === 실제 합동 참가자에게 GotSomeLovin 보상 지급 ===
     [HarmonyPatch]
     public static class Patch_LovinThought
     {
         [System.ThreadStatic]
-        private static bool _spreading;
+        private static bool _awarding;
 
         static System.Reflection.MethodBase TargetMethod()
         {
@@ -88,32 +88,29 @@ namespace HaremBed.Patches
 
         static void Postfix(MemoryThoughtHandler __instance, Thought_Memory newThought, Pawn otherPawn)
         {
-            if (_spreading) return;
+            if (_awarding) return;
             if (newThought?.def != ThoughtDefOf.GotSomeLovin) return;
 
             var receiver = __instance.pawn;
-            var bed = receiver?.CurrentBed();
+            var bed = receiver?.CurrentBed() ?? otherPawn?.CurrentBed();
             if (bed == null) return;
+            if (!Comp_HaremBed.IsHaremBed(bed)) return;
 
-            var group = HaremBedUtil.GetGroup(bed);
-            if (group == null) return;
-
-            _spreading = true;
+            _awarding = true;
             try
             {
-                var partners = group.GetPartnersLyingInGroup(receiver);
-                for (int i = 0; i < partners.Count; i++)
+                var occupants = new System.Collections.Generic.List<Pawn>(
+                    bed.CurOccupants);
+                for (int i = 0; i < occupants.Count; i++)
                 {
-                    if (partners[i] == otherPawn) continue;
-                    // GotSomeLovin 무드
-                    var t = (Thought_Memory)ThoughtMaker.MakeThought(ThoughtDefOf.GotSomeLovin);
-                    partners[i].needs?.mood?.thoughts?.memories?.TryGainMemory(t, receiver);
+                    if (occupants[i]?.jobs?.curDriver
+                        is JobDriver_GroupLovinParticipant participant)
+                    {
+                        participant.TryAward(receiver, otherPawn);
+                    }
                 }
-
-                // 하트 이펙트 + RomanceOnTheRim 연애 욕구
-                GroupLovinUtil.ApplyGroupLovinEffects(receiver, otherPawn, group);
             }
-            finally { _spreading = false; }
+            finally { _awarding = false; }
         }
     }
 }

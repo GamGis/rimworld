@@ -23,10 +23,10 @@
   <MaidnoidAdventures_AzurReport_ToAzur>Report wide-area route readiness to Azurtrail</MaidnoidAdventures_AzurReport_ToAzur>
   <MaidnoidAdventures_AzurReport_ViaMechlink>Transmit wide-area route readiness via mechlink</MaidnoidAdventures_AzurReport_ViaMechlink>
 
-  <MaidnoidAdventures_AzurRetaliation_Warning>A Unica ground recovery team is moving in and will arrive in about two days.</MaidnoidAdventures_AzurRetaliation_Warning>
+  <MaidnoidAdventures_AzurRetaliation_Warning>A Unica ground recovery team is moving in and will arrive within the next few days.</MaidnoidAdventures_AzurRetaliation_Warning>
   <MaidnoidAdventures_AzurRetaliation_Active>Defeat the Unica ground recovery team.</MaidnoidAdventures_AzurRetaliation_Active>
   <MaidnoidAdventures_AzurRetaliation_Complete>The retaliation force has been defeated and the wide-area routes are secure.</MaidnoidAdventures_AzurRetaliation_Complete>
   <MaidnoidAdventures_AzurRetaliation_BriefingLabel>Unica ground force approaching</MaidnoidAdventures_AzurRetaliation_BriefingLabel>
-  <MaidnoidAdventures_AzurRetaliation_BriefingText>After losing both routes, the Unica Reconstruction Fleet has dispatched a ground recovery team to destroy the colony's navigation beacons and logistics relays.\n\nPrepare the defenses while Azurtrail monitors the routes. The force will arrive in about two days.</MaidnoidAdventures_AzurRetaliation_BriefingText>
+  <MaidnoidAdventures_AzurRetaliation_BriefingText>After losing both routes, the Unica Reconstruction Fleet has dispatched a ground recovery team to destroy the colony's navigation beacons and logistics relays.\n\nPrepare the defenses while Azurtrail monitors the routes. The force will arrive within the next few days.</MaidnoidAdventures_AzurRetaliation_BriefingText>
   <MaidnoidAdventures_AzurMission_Disabled_Story>Complete Chapter 2-4, “Toxic Corridor,” to unlock optional route-clearing missions.</MaidnoidAdventures_AzurMission_Disabled_Story>
 </LanguageData>

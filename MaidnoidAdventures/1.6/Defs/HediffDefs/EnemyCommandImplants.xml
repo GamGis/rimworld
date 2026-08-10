@@ -9,7 +9,7 @@
     <label>생체인증 지휘 임플란트</label>
     <description>유니카 재건 선단과 신 셴롱 상회가 노획 기체를 통제하기 위해 사용하는 폐쇄형 지휘 장치입니다. 사용자의 생체 서명, 세력 장비의 암호키, 배정된 기체의 지휘 대역이 하나로 묶여 있습니다.
 
-지휘자가 무력화되면 연결된 메이드노이드들은 잠시 통제 신호를 잃은 뒤 전장에서 철수합니다. 인증값은 사망과 동시에 소거되므로 장치 자체를 메크링크처럼 사용하거나 새로운 기계군주를 만들 수는 없습니다. 다만 시체에서 회로를 추출해 기존 메크링크의 대역폭 증폭기로 재활용할 수 있습니다.</description>
+지휘자가 무력화되면 연결된 메이드노이드들은 잠시 통제 신호를 잃은 뒤 전장에서 철수합니다. 인증값은 사망과 동시에 소거되므로 장치 자체를 메크링크처럼 사용하거나 새로운 메카나이터를 만들 수는 없습니다. 다만 시체에서 회로를 추출해 기존 메크링크의 대역폭 증폭기로 재활용할 수 있습니다.</description>
     <descriptionShort>메크링크로 재사용할 수 없지만 대역폭 증폭 회로로 재활용할 수 있는 지휘 장치입니다.</descriptionShort>
     <isBad>false</isBad>
     <duplicationAllowed>false</duplicationAllowed>
@@ -21,7 +21,7 @@
     <label>회수된 생체인증 지휘 임플란트</label>
     <description>적 지휘관의 시체에서 적출한 폐쇄형 지휘 장치입니다. 기존 세력의 생체 인증키와 메카노이드 통제 기능은 복원할 수 없어 메크링크처럼 사용할 수 없습니다. 대신 남은 회로를 기존 메크링크의 대역폭 증폭기로 재활용할 수 있습니다.
 
-기계군주가 직접 설치하면 대역폭이 2 증가합니다. 한 명에게 최대 6개까지 연결할 수 있습니다.</description>
+메카나이터가 직접 설치하면 대역폭이 2 증가합니다. 한 명에게 최대 6개까지 연결할 수 있습니다.</description>
     <descriptionHyperlinks>
       <HediffDef>MaidnoidAdventures_ReauthorizedCommandImplant</HediffDef>
     </descriptionHyperlinks>
@@ -44,7 +44,7 @@
       <li Class="CompProperties_Usable">
         <compClass>CompUsableImplant</compClass>
         <useJob>UseItem</useJob>
-        <useLabel>대역폭 증폭기로 연결</useLabel>
+        <useLabel>메크링크 지휘 증폭기로 연결</useLabel>
         <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
       </li>
       <li Class="CompProperties_UseEffectInstallImplant">
@@ -63,8 +63,8 @@
   <HediffDef>
     <defName>MaidnoidAdventures_ReauthorizedCommandImplant</defName>
     <hediffClass>Hediff_Level</hediffClass>
-    <label>재활용 지휘 증폭기</label>
-    <description>메크링크 기능을 잃은 생체인증 지휘 장치의 회로를 기존 메크링크에 대역폭 증폭기로 연결한 상태입니다. 장치 하나마다 대역폭이 2 증가하며, 최대 6개까지 연결할 수 있습니다. 이 장치만으로 새로운 기계군주가 되거나 메카노이드를 통제할 수는 없습니다.</description>
+    <label>메크링크 지휘 증폭기</label>
+    <description>메크링크 기능을 잃은 생체인증 지휘 장치의 회로를 기존 메크링크에 대역폭 증폭기로 연결한 상태입니다. 장치 하나마다 대역폭이 2 증가하며, 최대 6개까지 연결할 수 있습니다. 이 장치만으로 새로운 메카나이터가 되거나 메카노이드를 통제할 수는 없습니다.</description>
     <descriptionHyperlinks>
       <ThingDef>MaidnoidAdventures_RecoveredBioAuthCommandImplant</ThingDef>
     </descriptionHyperlinks>

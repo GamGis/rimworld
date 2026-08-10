@@ -121,6 +121,7 @@ namespace MaidnoidAdventures
         public override void WorldComponentTick()
         {
             base.WorldComponentTick();
+            TickOriginalBackups();
             TickChapterZeroNegotiation();
             TickVivianDirectLinkReview();
 

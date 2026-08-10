@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    폐쇄 수계 양식.
+
+    낚시는 Odyssey 전용이다. `WaterBodyTracker.ConstructBodies` 와 `FishingUtility` 가
+    `ModsConfig.OdysseyActive` 로 통째로 막혀 있고 바닐라 `Fishing` 연구도 Odyssey 소유다.
+    그래서 이 연구와 치어는 전부 MayRequire 로 묶는다. Odyssey 가 없으면 아예 나타나지 않는다.
+  -->
+  <ResearchProjectDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>GG_ClosedWaterEcology</defName>
+    <label>폐쇄 수계 양식</label>
+    <description>중력선처럼 좁고 닫힌 수역에서도 어군이 유지되도록 순환과 먹이 사슬을 설계하는 기술.
+
+자연 수역은 일정 규모를 넘어야 어군이 자리를 잡지만, 순환 장치를 갖추면 훨씬 작은 물에서도 물고기를 기를 수 있다. 연구를 마치면 좁은 물에서도 낚시할 수 있고, 같은 크기의 수역이 더 많은 물고기를 품는다.
+
+또한 치어를 배양할 수 있게 되어, 물고기가 살지 않는 물에 직접 어군을 들일 수 있다.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>GG_GravshipTerraforming</li>
+      <li>Fishing</li>
+    </prerequisites>
+    <researchViewX>12.0</researchViewX>
+    <researchViewY>2.0</researchViewY>
+  </ResearchProjectDef>
+
+</Defs>

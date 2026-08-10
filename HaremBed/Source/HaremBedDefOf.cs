@@ -8,6 +8,7 @@ namespace HaremBed
     public static class HaremBedDefOf
     {
         public static JobDef HaremBed_JoinPile;
+        public static JobDef HaremBed_GroupLovinParticipant;
 
         static HaremBedDefOf()
         {

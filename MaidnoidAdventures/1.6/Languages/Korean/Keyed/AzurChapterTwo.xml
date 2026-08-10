@@ -24,11 +24,11 @@
   <MaidnoidAdventures_AzurReport_ToAzur>아주르트레일에게 광역 항로 준비 완료 보고</MaidnoidAdventures_AzurReport_ToAzur>
   <MaidnoidAdventures_AzurReport_ViaMechlink>메크링크로 광역 항로 준비 완료 전송</MaidnoidAdventures_AzurReport_ViaMechlink>
 
-  <MaidnoidAdventures_AzurRetaliation_Warning>유니카의 지상 회수대가 이동 중입니다. 약 이틀 안에 도착합니다.</MaidnoidAdventures_AzurRetaliation_Warning>
+  <MaidnoidAdventures_AzurRetaliation_Warning>유니카의 지상 회수대가 이동 중입니다. 며칠 이내 도착합니다.</MaidnoidAdventures_AzurRetaliation_Warning>
   <MaidnoidAdventures_AzurRetaliation_Active>유니카의 지상 회수대를 격퇴하십시오.</MaidnoidAdventures_AzurRetaliation_Active>
   <MaidnoidAdventures_AzurRetaliation_Complete>유니카의 보복 회수대를 격퇴하고 광역 항로를 지켜냈습니다.</MaidnoidAdventures_AzurRetaliation_Complete>
   <MaidnoidAdventures_AzurRetaliation_BriefingLabel>유니카 지상 회수대 접근</MaidnoidAdventures_AzurRetaliation_BriefingLabel>
-  <MaidnoidAdventures_AzurRetaliation_BriefingText>두 항로를 잃은 유니카 재건 선단이 정착지로 지상 회수대를 보냈습니다. 목적은 항법 표지와 병참 중계기를 파괴하는 것입니다.\n\n아주르트레일이 항로 감시에 집중하는 동안 정착지 방어선을 준비하십시오. 회수대는 약 이틀 안에 도착합니다.</MaidnoidAdventures_AzurRetaliation_BriefingText>
+  <MaidnoidAdventures_AzurRetaliation_BriefingText>두 항로를 잃은 유니카 재건 선단이 정착지로 지상 회수대를 보냈습니다. 목적은 항법 표지와 병참 중계기를 파괴하는 것입니다.\n\n아주르트레일이 항로 감시에 집중하는 동안 정착지 방어선을 준비하십시오. 회수대는 며칠 이내 도착합니다.</MaidnoidAdventures_AzurRetaliation_BriefingText>
 
   <MaidnoidAdventures_AzurMission_Disabled_Story>2장 4편 ‘독성 회랑’을 완료하면 선택 항로 소탕 임무가 개방됩니다.</MaidnoidAdventures_AzurMission_Disabled_Story>
 </LanguageData>

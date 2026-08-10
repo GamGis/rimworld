@@ -11,6 +11,8 @@ namespace MaidnoidAdventures
         // 앞 임무를 정리하고 한숨 돌린 뒤 다음 임무가 오도록 하루 안쪽에서 확실히 벌린다.
         public const int MinimumArrivalDelayTicks = 15000;
         public const int MaximumArrivalDelayTicks = 30000;
+        public const float MinimumFailureRetryDays = 1f;
+        public const float MaximumFailureRetryDays = 2f;
         private const int VefFutureQuestPollIntervalTicks = 60;
 
         private static bool applied;
@@ -42,6 +44,17 @@ namespace MaidnoidAdventures
                 if (scenario == null || chain == null)
                 {
                     continue;
+                }
+
+                // Main campaign quests are one-shot on success, but a failed
+                // attempt must never permanently lock the chain. VEF queues a
+                // fresh quest instance, so no old site or reward state is reused.
+                if (!chain.isRepeatable)
+                {
+                    chain.grantAgainOnFailure = true;
+                    chain.daysUntilGrantAgainOnFailure = new FloatRange(
+                        MinimumFailureRetryDays,
+                        MaximumFailureRetryDays);
                 }
 
                 bool followsSuccessfulQuest =

@@ -7,7 +7,6 @@
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidST01Archive</workerClass>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
-    <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
     <arrivedLetter>오래된 중계소는 반쯤 무너졌지만 내부 전력은 완전히 끊기지 않았습니다. ST-01 지휘 기록 장치는 중계소 중앙에 보관되어 있습니다.</arrivedLetter>
     <arrivedLetterDef>NeutralEvent</arrivedLetterDef>

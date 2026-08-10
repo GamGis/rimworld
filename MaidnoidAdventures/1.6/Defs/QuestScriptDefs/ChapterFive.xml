@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <QuestScriptDef>
     <defName>MaidnoidAdventures_DualRouteComparison</defName>
@@ -29,10 +29,11 @@
     <defName>MaidnoidAdventures_SeniorArchive</defName>
     <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept><sendAvailableLetter>true</sendAvailableLetter><questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->오래된 두 규격</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->5장 4편 - 오래된 두 규격\n\n두 장부가 함께 가리키는 고위 기체 규격 보관소를 공략합니다.\n\n[allSitePartsDescriptions].\n\n보관소에는 테크 레기나의 고유 인격 인증, 아우로라 생산 인가, PA-02 마젤란의 원본 배양 규격이 나뉘어 남아 있습니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->5장 4편 - 오래된 두 규격\n\n두 장부가 함께 가리키는 고위 기체 규격 보관소를 공략합니다.\n\n[allSitePartsDescriptions]\n\n보관소에는 테크 레기나의 고유 인격 인증, 아우로라 생산 인가, PA-02 마젤란의 원본 배양 규격이 나뉘어 남아 있습니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>4~16</value></li><li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li><li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.35</factor><standardMinimum>700</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_SeniorArchive</tag></li></sitePartsTags></li><li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li><li Class="QuestNode_GetDefaultSitePartsParams"><tile>$siteTile</tile><faction>$siteFaction</faction><sitePartDefs>$sitePartDefs</sitePartDefs><storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs></li><li Class="QuestNode_SubScript"><def>Util_GenerateSite</def><parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms></li><li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
       <li Class="QuestNode_Signal"><inSignal>site.AllEnemiesDefeated</inSignal><node Class="QuestNode_Sequence"><nodes>
         <li Class="QuestNode_Letter"><letterDef>PositiveEvent</letterDef><label>고위 기체 규격 회수</label><text>보관소에서 세 개의 온전한 생산 인가를 회수했습니다.\n\n테크 레기나의 인격 인증은 단 한 기체에만 적용할 수 있고, 아우로라는 정식 생산선으로 복구할 수 있습니다. PA-02 마젤란은 원본 규격 그대로 대형 배양기에서 재기동해야 합니다.\n\n마젤란 배양에는 플라스틸 300, 고급 부품 6, 기본 서브코어 12, 고등 서브코어 1과 8사이클이 필요합니다.</text></li>
@@ -63,9 +64,10 @@
     <defName>MaidnoidAdventures_ShepherdiTrail</defName>
     <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept><sendAvailableLetter>true</sendAvailableLetter><questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->셰퍼디의 항적</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->5장 6편 - 셰퍼디의 항적\n\n마젤란이 두 항로표 사이의 공백을 계산해 002 중대의 마지막 관측소를 찾았습니다.\n\n[allSitePartsDescriptions].\n\n관측소를 확보하면 셰퍼디의 최종 피난 좌표와 두 세력의 추적 경로를 복원할 수 있습니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->5장 6편 - 셰퍼디의 항적\n\n마젤란이 두 항로표 사이의 공백을 계산해 002 중대의 마지막 관측소를 찾았습니다.\n\n[allSitePartsDescriptions]\n\n관측소를 확보하면 셰퍼디의 최종 피난 좌표와 두 세력의 추적 경로를 복원할 수 있습니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>5~18</value></li><li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li><li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li><li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.75</factor><standardMinimum>800</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_NeoShenlong</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_ShepherdiTrail</tag></li></sitePartsTags></li><li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li><li Class="QuestNode_GetDefaultSitePartsParams"><tile>$siteTile</tile><faction>$siteFaction</faction><sitePartDefs>$sitePartDefs</sitePartDefs><storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs></li><li Class="QuestNode_SubScript"><def>Util_GenerateSite</def><parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms></li><li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidCharacterDialogue">
         <inSignalEnable>site.AllEnemiesDefeated</inSignalEnable><outSignalComplete>TrailDecoded</outSignalComplete><sceneId>chapter5.shepherdi.trace</sceneId><speakerDefName>Mech_Shepherdi</speakerDefName>
@@ -92,7 +94,7 @@
     <defName>MaidnoidAdventures_ChapterFiveBorder</defName>
     <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept><sendAvailableLetter>true</sendAvailableLetter><questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->두 유산의 경계</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->5장 8편 - 두 유산의 경계\n\n유니카와 신 셴롱의 지상 선발대가 처음으로 같은 정착지를 향합니다. 아직 동맹은 유지되지만, 두 지휘망의 명령과 사격선은 서로를 믿지 않습니다.\n\n두 파동의 합계 상한은 이야기꾼 난이도 배율 적용 전 표준 습격 포인트 3,000입니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->5장 8편 - 두 유산의 경계\n\n유니카와 신 셴롱의 지상 선발대가 처음으로 같은 정착지를 향합니다. 아직 동맹은 유지되지만, 두 지휘망의 명령과 사격선은 서로를 믿지 않습니다.\n\n두 선발대는 시간차를 두고 정착지의 방어선을 시험하려 합니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidJointRaid"><outSignalComplete>BorderHeld</outSignalComplete><warningTicks>60000</warningTicks><firstWaveFactor>1</firstWaveFactor><secondWaveFactor>1</secondWaveFactor><minimumPointsPerWave>500</minimumPointsPerWave><maximumPointsPerWave>1500</maximumPointsPerWave><warningLabelKey>MaidnoidAdventures_Chapter5_Border_WarningLabel</warningLabelKey><warningTextKey>MaidnoidAdventures_Chapter5_Border_WarningText</warningTextKey><activeDescriptionKey>MaidnoidAdventures_Chapter5_Border_Active</activeDescriptionKey><completedDescriptionKey>MaidnoidAdventures_Chapter5_Border_Complete</completedDescriptionKey></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone"><inSignalSuccess>BorderHeld</inSignalSuccess><milestone>ChapterFiveBorderHeld</milestone></li>

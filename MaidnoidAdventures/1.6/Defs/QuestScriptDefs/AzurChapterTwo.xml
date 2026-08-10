@@ -144,7 +144,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>첫 항로 개방</label>
-                <text>광역 교란기가 침묵했습니다. 아주르트레일은 되살아난 항법 표지들을 병참망에 연결했고, 슈라이크 생산 규격도 정착지 배양기에 넘겼습니다.\n\n아주르 병참 프로토콜이 첫 단계로 확장됩니다. 단, 셰퍼디의 본체나 인격 데이터는 발견되지 않았습니다.</text>
+                <text>광역 교란기가 침묵했습니다. 아주르트레일은 되살아난 항법 표지들을 병참망에 연결했고, 슈라이크 생산 규격도 정착지 배양기에 넘겼습니다.\n\n아주르트레일 병참 프로토콜이 첫 단계로 확장됩니다. 단, 셰퍼디의 본체나 인격 데이터는 발견되지 않았습니다.</text>
               </li>
               <li Class="QuestNode_Notify_PlayerRaidedSomeone">
                 <getRaidersFromMapParent>$site</getRaidersFromMapParent>
@@ -485,7 +485,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 7편 - 제해권 사수\n\n항로를 잃은 유니카 재건 선단이 정착지를 향해 지상 회수대를 보냈습니다. 아직 상급 대공 메이드노이드를 양산할 단계가 아니므로, 아주르트레일은 확보한 항로를 유지하는 데 집중합니다.\n\n경고 뒤 약 이틀 후 도착하는 지상군을 격퇴해야 합니다. 습격 규모는 현재 이야기꾼 난이도를 반영하되, 표준 난이도 기준 1,400점을 넘지 않습니다.</li>
+        <li>questDescription->2장 7편 - 제해권 사수\n\n항로를 잃은 유니카 재건 선단이 정착지를 향해 지상 회수대를 보냈습니다. 아직 상급 대공 메이드노이드를 양산할 단계가 아니므로, 아주르트레일은 확보한 항로를 유지하는 데 집중합니다.\n\n경고 뒤 며칠 이내 도착하는 지상군을 격퇴해야 합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -505,7 +505,7 @@
           <inSignal>RetaliationDefeated</inSignal>
           <letterDef>PositiveEvent</letterDef>
           <label>광역 항로 확보</label>
-          <text>유니카의 지상 회수대가 무너졌습니다. 아주르트레일은 두 개의 개척 항로와 정착지 병참망을 하나의 지휘표에 묶었습니다.\n\n복원한 신 셴롱 항법표의 변두리에서 아주르가 낯선 도약 서명을 골라냅니다. ST 계열 함선과는 다른 PA-00 표식입니다. 스틸모르건은 발견되기를 기다렸다는 듯 곧바로 회선을 열었습니다.\n\n2장이 완료되었습니다. 아주르 본체와 기본 생산선, 병참 프로토콜이 확보되었으며, 3장에서는 PA-00의 호출을 따라 마그나 포트리스의 현지 기체를 찾습니다. 방패 분대는 4장 전선 임무에서, 중대 강하는 5장의 첫 정보 회수에서 해금됩니다.</text>
+          <text>유니카의 지상 회수대가 무너졌습니다. 아주르트레일은 두 개의 개척 항로와 정착지 병참망을 하나의 지휘표에 묶었습니다.\n\n복원한 신 셴롱 항법표의 변두리에서 아주르트레일이 낯선 도약 서명을 골라냅니다. ST 계열 함선과는 다른 PA-00 표식입니다. 스틸모르건은 발견되기를 기다렸다는 듯 곧바로 회선을 열었습니다.\n\n2장이 완료되었습니다. 아주르트레일 본체와 기본 생산선, 병참 프로토콜이 확보되었으며, 3장에서는 PA-00의 호출을 따라 마그나 포트리스의 현지 기체를 찾습니다. 방패 분대는 4장 전선 임무에서, 중대 강하는 5장의 첫 정보 회수에서 해금됩니다.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>RetaliationDefeated</inSignal>

@@ -49,6 +49,7 @@ namespace MaidnoidAdventures
             TransferComps(from, to);
             TransferRelations(from, to);
             TransferPlayerSettings(from, to);
+            MaidnoidCampaignUtility.Progress?.TransferOriginal(from, to);
         }
 
         private static void TransferName(Pawn from, Pawn to)

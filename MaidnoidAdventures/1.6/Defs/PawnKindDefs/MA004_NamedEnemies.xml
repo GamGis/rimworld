@@ -302,6 +302,13 @@
     <labelPlural>신 셴롱 회주들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
     <factionLeader>true</factionLeader>
+    <!-- 실버솔 원안: 진주 목걸이를 두른 악덕 회주 이미지를 피그스킨으로 고정한다. -->
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <xenotypeSet>
+      <xenotypeChances>
+        <Pigskin>1</Pigskin>
+      </xenotypeChances>
+    </xenotypeSet>
     <combatPower>420</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <itemQuality>Excellent</itemQuality>

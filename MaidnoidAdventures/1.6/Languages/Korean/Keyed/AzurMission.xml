@@ -16,5 +16,16 @@
   <MaidnoidAdventures_AzurMission_Fail_NoSite>지금은 소탕 임무에 적합한 지점을 찾지 못했습니다. 잠시 후 다시 시도해 주세요.</MaidnoidAdventures_AzurMission_Fail_NoSite>
   <MaidnoidAdventures_AzurMission_Fail_GenFailed>소탕 임무 생성에 실패했습니다. 잠시 후 다시 시도해 주세요.</MaidnoidAdventures_AzurMission_Fail_GenFailed>
 
-  <MaidnoidAdventures_AzurProtocol_TierUp>아주르 병참 프로토콜이 {0}단계로 상승했습니다. 파견 보상 +{1}%.</MaidnoidAdventures_AzurProtocol_TierUp>
+  <MaidnoidAdventures_AzurProtocol_TierUp>아주르트레일 병참 프로토콜이 {0}단계로 상승했습니다. 파견 보상 +{1}%.</MaidnoidAdventures_AzurProtocol_TierUp>
+
+  <!-- 대거 레이븐 해금 뒤, 위협 발생 중 파견 아주르트레일 조기 귀환. -->
+  <MaidnoidAdventures_AzurEmergencyRecall_Label>아주르트레일 긴급 복귀</MaidnoidAdventures_AzurEmergencyRecall_Label>
+  <MaidnoidAdventures_AzurEmergencyRecall_Desc>현재 이 정착지에서 파견 중인 아주르트레일 {0}기에게 긴급 복귀 신호를 보냅니다. 진행 중인 파견의 물품·상단·임무 보상은 포기합니다. 귀환한 뒤 대거 레이븐 차체로 전환할 수 있습니다.</MaidnoidAdventures_AzurEmergencyRecall_Desc>
+  <MaidnoidAdventures_AzurEmergencyRecall_Confirm>파견 중인 아주르트레일 {0}기를 긴급 복귀시킵니다. 현재 파견 보상은 모두 포기하며 되돌릴 수 없습니다.
+
+긴급 복귀 신호를 보내시겠습니까?</MaidnoidAdventures_AzurEmergencyRecall_Confirm>
+  <MaidnoidAdventures_AzurEmergencyRecall_Sent>긴급 복귀 신호를 보냈습니다. 아주르트레일 {0}기가 전투 복귀 중입니다.</MaidnoidAdventures_AzurEmergencyRecall_Sent>
+  <MaidnoidAdventures_AzurEmergencyRecall_Failed>긴급 복귀시킬 수 있는 아주르트레일 파견을 찾지 못했습니다.</MaidnoidAdventures_AzurEmergencyRecall_Failed>
+  <MaidnoidAdventures_AzurEmergencyRecall_NoPower>비행 메이드 관제기에 전력이 공급되어야 긴급 복귀 신호를 보낼 수 있습니다.</MaidnoidAdventures_AzurEmergencyRecall_NoPower>
+  <MaidnoidAdventures_AzurEmergencyRecall_NoLanding>주변에서 지붕이 없는 안전한 착륙 지점을 찾을 수 없습니다.</MaidnoidAdventures_AzurEmergencyRecall_NoLanding>
 </LanguageData>

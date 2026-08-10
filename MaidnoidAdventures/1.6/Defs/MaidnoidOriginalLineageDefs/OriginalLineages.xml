@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef>
+    <defName>MaidnoidOriginal_Consti</defName>
+    <label>콘스티 계보</label>
+    <forms>
+      <li>Mech_Consti</li>
+      <li>Mech_Sisti</li>
+      <li>Mech_Misti</li>
+    </forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef>
+    <defName>MaidnoidOriginal_Sweepy</defName>
+    <label>스위피 계보</label>
+    <forms>
+      <li>Mech_Sweepy</li>
+      <li>Mech_Strix</li>
+      <li>Mech_Porterline</li>
+    </forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef>
+    <defName>MaidnoidOriginal_Mayumi</defName>
+    <label>마유미 계보</label>
+    <forms>
+      <li>Mech_Mayumi</li>
+      <li>Mech_Harvester</li>
+    </forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidOriginal_Steelvivian</defName>
+    <label>스틸비비안</label>
+    <forms><li>Mech_Steelvivian</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidOriginal_Vivianspawn</defName>
+    <label>비비안스폰</label>
+    <forms><li>Mech_Vivianspawn</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidOriginal_Grace</defName>
+    <label>그레이스</label>
+    <forms><li>Mech_Grace</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidOriginal_CinderChariot</defName>
+    <label>신더 채리엇</label>
+    <forms><li>Mech_CChariot</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidOriginal_TechRegina</defName>
+    <label>테크레기나</label>
+    <forms><li>Mech_TechRegina</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.sortie">
+    <defName>MaidnoidOriginal_SortieLion</defName>
+    <label>솔티라이언</label>
+    <forms>
+      <li>Mech_Sortie</li>
+      <li>Mech_SortieBuster</li>
+    </forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
+    <defName>MaidnoidOriginal_Stormmarina</defName>
+    <label>스톰마리나</label>
+    <forms><li>Mech_Marina</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
+    <defName>MaidnoidOriginal_Phantomsail</defName>
+    <label>팬텀세일</label>
+    <forms><li>Mech_Phantomsail</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
+    <defName>MaidnoidOriginal_Seiren</defName>
+    <label>세이렌</label>
+    <forms><li>Mech_Seiren</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.azur">
+    <defName>MaidnoidOriginal_Azurtrail</defName>
+    <label>아주르트레일</label>
+    <forms>
+      <li>Mech_Azurtrail</li>
+      <li>Mech_DARaven</li>
+    </forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.azur">
+    <defName>MaidnoidOriginal_Shepherdi</defName>
+    <label>셰퍼디</label>
+    <forms><li>Mech_Shepherdi</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.azur">
+    <defName>MaidnoidOriginal_Magellan</defName>
+    <label>마젤란</label>
+    <forms><li>Mech_Magellan</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_Magna</defName>
+    <label>마그나 포트리스</label>
+    <forms><li>Mech_Magna</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_Nilokesis</defName>
+    <label>닐로케시스</label>
+    <forms><li>Mech_Nilokesis</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_RedKnight</defName>
+    <label>레드나이트</label>
+    <forms><li>Mech_RedKnight</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_Katya</defName>
+    <label>카티야</label>
+    <forms><li>Mech_Katya</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_Linfei</defName>
+    <label>린페이</label>
+    <forms><li>Mech_Linfei</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
+    <defName>MaidnoidOriginal_Chaser</defName>
+    <label>체이서</label>
+    <forms><li>Mech_Chaser</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+</Defs>

@@ -487,12 +487,14 @@ namespace MaidnoidAdventures
             ExposeVivianFieldAnalysis();
             ExposeCampaignThreatCoordinator();
             ExposeMaidnoidCodex();
+            ExposeOriginalRegistry();
         }
 
         public override void FinalizeInit(bool fromLoad)
         {
             base.FinalizeInit(fromLoad);
             FinalizeMaidnoidCodex();
+            FinalizeOriginalRegistry();
 
             if (mode != MaidnoidCampaignMode.Unset)
             {
@@ -618,6 +620,9 @@ namespace MaidnoidAdventures
             var creationTarget = AccessTools.Method(
                 typeof(QuestUtils),
                 nameof(QuestUtils.CreateQuest));
+            var futureQuestTarget = AccessTools.Method(
+                typeof(FutureQuestInfo),
+                nameof(FutureQuestInfo.TryFire));
 
             if (schedulerTarget == null)
             {
@@ -648,6 +653,21 @@ namespace MaidnoidAdventures
                         typeof(MaidnoidScenarioQuestGate),
                         nameof(CreateQuestPrefix)));
             }
+
+            if (futureQuestTarget == null)
+            {
+                Log.Error(
+                    "[MaidnoidAdventures] VEF future quest entry point was not found. "
+                    + "Temporarily blocked campaign retries may be lost.");
+            }
+            else
+            {
+                harmony.Patch(
+                    futureQuestTarget,
+                    prefix: new HarmonyMethod(
+                        typeof(MaidnoidScenarioQuestGate),
+                        nameof(FutureQuestTryFirePrefix)));
+            }
         }
 
         private static bool TryScheduleQuestPrefix(
@@ -674,7 +694,45 @@ namespace MaidnoidAdventures
                 || CanIssue(questDef);
         }
 
-        private static bool CanIssue(QuestScriptDef quest)
+        private static bool FutureQuestTryFirePrefix(
+            FutureQuestInfo __instance,
+            ref bool __result)
+        {
+            QuestScriptDef quest = __instance?.questDef;
+            MaidnoidScenarioQuestExtension extension =
+                quest?.GetModExtension<MaidnoidScenarioQuestExtension>();
+            if (extension == null
+                || __instance.tickToFire <= 0
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame < __instance.tickToFire)
+            {
+                return true;
+            }
+
+            MaidnoidCampaignWorldComponent campaign =
+                Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
+            if (campaign != null
+                && extension.blockedByMilestone != MaidnoidMilestone.None
+                && campaign.HasMilestone(extension.blockedByMilestone))
+            {
+                // The quest was completed through another valid path while a
+                // retry was pending. Let VEF consume the now-obsolete entry.
+                return true;
+            }
+
+            if (CanIssue(quest))
+            {
+                return true;
+            }
+
+            // VEF removes FutureQuestInfo even when our CreateQuest gate blocks
+            // generation. Keep the save-backed entry until transient gates such
+            // as a missing mechlink become valid again.
+            __result = false;
+            return false;
+        }
+
+        internal static bool CanIssue(QuestScriptDef quest)
         {
             if (quest?.GetModExtension<MaidnoidScenarioQuestExtension>() == null)
             {

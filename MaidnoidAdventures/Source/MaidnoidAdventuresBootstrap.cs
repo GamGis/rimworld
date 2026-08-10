@@ -37,6 +37,10 @@ namespace MaidnoidAdventures
                 "Azur dispatch boost",
                 () => AzurDispatchBoostUtil.TryInstall(harmony));
             TryInstall(
+                "Azur emergency recall",
+                () => Patch_ThingWithComps_GetGizmos_AzurEmergencyRecall
+                    .TryInstall(harmony));
+            TryInstall(
                 "scenario quest gate",
                 () => MaidnoidScenarioQuestGate.TryInstall(harmony));
             TryInstall(
@@ -46,8 +50,14 @@ namespace MaidnoidAdventures
                 "enemy hierarchy validation",
                 MaidnoidEnemyHierarchyValidator.Validate);
             TryInstall(
+                "Unica alien mercenary pool",
+                () => MaidnoidEnemyRaceMix.TryInstall(harmony));
+            TryInstall(
                 "enemy command network",
                 () => MaidnoidEnemyCommandPatches.TryInstall(harmony));
+            TryInstall(
+                "mechlink command amplifier label",
+                () => MechlinkCommandAmplifierLabelPatch.TryInstall(harmony));
             TryInstall(
                 "scenario arrival adapters",
                 () => MaidnoidScenarioArrivalAdapters.TryInstall(harmony));
@@ -69,6 +79,9 @@ namespace MaidnoidAdventures
             TryInstall(
                 "maidnoid codex gizmo",
                 () => MaidnoidCodexGizmoPatches.TryInstall(harmony));
+            TryInstall(
+                "original maidnoid registry",
+                () => MaidnoidOriginalPatches.TryInstall(harmony));
         }
 
         private static void TryInstall(

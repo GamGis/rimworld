@@ -782,7 +782,13 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            string label = profile.ConversationOption;
+            string pawnName = clickedPawn.Name?.Numerical == false
+                ? clickedPawn.Name.ToStringShort
+                : null;
+            string label = pawnName.NullOrEmpty()
+                ? profile.ConversationOption
+                : "MaidnoidAdventures_Affinity_Conversation_Custom"
+                    .Translate(pawnName);
             if (!MaidnoidAffinityUtility.IsControllerOf(
                     colonist,
                     clickedPawn))

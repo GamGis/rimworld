@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n잔해만으로는 아무것도 되살릴 수 없습니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차가 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions].\n\n중계항을 공략해 장부와 접근 절차를 회수해야 합니다. 다음 하역이 끝나면 자료는 흩어집니다.</li>
+        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n잔해만으로는 아무것도 되살릴 수 없습니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차가 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions]\n\n중계항을 공략해 장부와 접근 절차를 회수해야 합니다. 다음 하역이 끝나면 자료는 흩어집니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -53,6 +53,11 @@
           <standardMinimum>550</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_NeoShenlong</factionDefName>
+          <storeAs>enemyFaction</storeAs>
         </li>
 
         <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">

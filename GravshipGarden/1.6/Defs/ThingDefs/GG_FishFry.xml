@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 치어.
+       중력선 물은 수역으로 인정되어도 크기가 작아 어군 추첨을 통과하지 못한다
+       (ChanceForCommonFishFromWaterBodySizeCurve 는 75칸 미만에서 0).
+       치어는 그 추첨을 건너뛰고 어군을 직접 들이는 유일한 수단이다. -->
+  <ThingDef ParentName="ResourceBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>GG_FishFry</defName>
+    <label>치어</label>
+    <description>배양조에서 기른 어린 물고기가 든 수송용 꾸러미. 물가에서 풀어주면 그 수역에 어군이 자리를 잡습니다. 이미 물고기가 사는 물에 풀면 개체수를 보충합니다.
+
+좁고 닫힌 물에서도 어군이 유지되도록 조정된 종자라, 자연 수역이 없는 중력선 안에서도 살아남습니다.</description>
+    <graphicData>
+      <!-- 전용 텍스처가 아직 없어 바닐라 치어용 대체로 연어 아이콘을 쓴다.
+           전용 아트가 생기면 Things/Item/Resource/GG_FishFry 로 바꾼다. -->
+      <texPath>Things/Item/Fish/Tilapia</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MarketValue>140</MarketValue>
+      <Mass>0.5</Mass>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <comps>
+      <li Class="GravshipGarden.CompProperties_FishFry" />
+    </comps>
+    <tradeability>All</tradeability>
+    <alwaysHaulable>true</alwaysHaulable>
+  </ThingDef>
+
+  <RecipeDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>GG_MakeFishFry</defName>
+    <label>치어 배양</label>
+    <description>어린 물고기를 배양해 방류용 꾸러미로 포장합니다.</description>
+    <jobString>치어를 배양하는 중.</jobString>
+    <workAmount>1400</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Machining</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <researchPrerequisite>GG_ClosedWaterEcology</researchPrerequisite>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawFungus</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantMatter</li>
+          </categories>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawFungus</li>
+      </thingDefs>
+      <categories>
+        <li>PlantMatter</li>
+      </categories>
+    </fixedIngredientFilter>
+    <products>
+      <GG_FishFry>1</GG_FishFry>
+    </products>
+  </RecipeDef>
+
+</Defs>
