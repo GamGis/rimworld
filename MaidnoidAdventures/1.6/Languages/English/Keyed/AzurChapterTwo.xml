@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_AzurLink_Complete>Azurtrail's link calibration and arrival are complete.</MaidnoidAdventures_AzurLink_Complete>
-  <MaidnoidAdventures_AzurLink_NeedMechlink>A colonist with a mechlink is required.</MaidnoidAdventures_AzurLink_NeedMechlink>
+  <MaidnoidAdventures_AzurLink_NeedMechlink>A mechlink bearer or powered silvertech remote link relay is required.</MaidnoidAdventures_AzurLink_NeedMechlink>
   <MaidnoidAdventures_AzurLink_NeedResearch>Basic mechtech research must be completed.</MaidnoidAdventures_AzurLink_NeedResearch>
   <MaidnoidAdventures_AzurLink_NeedConsole>A powered comms console is required. Calibration pauses during a power outage.</MaidnoidAdventures_AzurLink_NeedConsole>
   <MaidnoidAdventures_AzurLink_Progress>Calibrating long-range link: {0}</MaidnoidAdventures_AzurLink_Progress>
@@ -17,7 +17,7 @@
   <MaidnoidAdventures_AzurLedger_Progress>Azurtrail is restoring the transfer log from a burned navigation ledger.</MaidnoidAdventures_AzurLedger_Progress>
   <MaidnoidAdventures_AzurLedger_Complete>The log shows that Unica and Neo Shenlong each took a different half of the records.</MaidnoidAdventures_AzurLedger_Complete>
 
-  <MaidnoidAdventures_AzurReport_Awaiting>Select a human colonist, then right-click Azurtrail or a mechlink bearer to report route readiness.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Awaiting>Select a human colonist and right-click Azurtrail or a mechlink bearer, or select a powered silvertech remote link relay to report route readiness.</MaidnoidAdventures_AzurReport_Awaiting>
   <MaidnoidAdventures_AzurReport_Complete>The wide-area route readiness report is complete.</MaidnoidAdventures_AzurReport_Complete>
   <MaidnoidAdventures_AzurReport_Ready>Azurtrail has accepted the readiness report. Enemy retaliation movement has been detected.</MaidnoidAdventures_AzurReport_Ready>
   <MaidnoidAdventures_AzurReport_ToAzur>Report wide-area route readiness to Azurtrail</MaidnoidAdventures_AzurReport_ToAzur>

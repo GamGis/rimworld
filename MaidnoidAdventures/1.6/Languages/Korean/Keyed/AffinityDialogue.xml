@@ -13,7 +13,7 @@
   <MaidnoidAdventures_Affinity_Conversation_Marina>스톰마리나와 대화</MaidnoidAdventures_Affinity_Conversation_Marina>
   <MaidnoidAdventures_Affinity_Conversation_Phantom>팬텀세일과 대화</MaidnoidAdventures_Affinity_Conversation_Phantom>
   <MaidnoidAdventures_Affinity_Conversation_Seiren>세이렌과 대화</MaidnoidAdventures_Affinity_Conversation_Seiren>
-  <MaidnoidAdventures_Affinity_Conversation_Custom>{0}(과)와 대화</MaidnoidAdventures_Affinity_Conversation_Custom>
+  <MaidnoidAdventures_Affinity_Conversation_Custom>{0}(와)과 대화</MaidnoidAdventures_Affinity_Conversation_Custom>
   <MaidnoidAdventures_Affinity_ControllerOnly>현재 감독자로 연결된 통제관만 대화할 수 있음</MaidnoidAdventures_Affinity_ControllerOnly>
   <MaidnoidAdventures_Affinity_Title>{0}의 대화</MaidnoidAdventures_Affinity_Title>
   <MaidnoidAdventures_Affinity_Toward>{0}에 대한 호감도: {1} / 100</MaidnoidAdventures_Affinity_Toward>
@@ -56,18 +56,18 @@
   <MaidnoidAdventures_Affinity_Vivian_Personal_Mid>“제가 왜 그렇게 영향력을 넓히느냐고요? 남의 결정에 끌려다니는 건 질색이라서요. 꽤 시시한 답이죠?”</MaidnoidAdventures_Affinity_Vivian_Personal_Mid>
   <MaidnoidAdventures_Affinity_Vivian_Personal_High>“솔직한 사람은 계산하기 어려워서 싫었는데, 당신은 예외가 되어 버렸네요. 책임져 주실 거죠?”</MaidnoidAdventures_Affinity_Vivian_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Grace_Greeting_Low>그레이스가 쿠션 더미에서 눈만 내밉니다. “응… 안녕. 급한 수리 아니면 여기 앉아도 돼.”</MaidnoidAdventures_Affinity_Grace_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Grace_Greeting_Mid>“왔네.” 그레이스는 당신이 앉을 자리를 만들려고 쿠션 하나를 마지못해 밀어냅니다.</MaidnoidAdventures_Affinity_Grace_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Grace_Greeting_High>그레이스가 미리 비워 둔 쿠션을 가리킵니다. “늦었어. 네 자리 눌리지 않게 지키느라 힘들었다고.”</MaidnoidAdventures_Affinity_Grace_Greeting_High>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>“잡담하면서 손은 놀려도 머리는 안 놀아.” 그레이스는 작은 부품을 분해하며 듣겠다는 표시를 합니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>“그 이야기, 장치로 만들면 웃길 것 같아.” 그레이스의 손이 벌써 빈 종이에 구조를 그리고 있습니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_High>“네 목소리는 작업 소음보다 좋아.” 말해 놓고 민망했는지 그레이스가 쿠션 속으로 조금 더 파고듭니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Grace_Work_Low>“고장 난 걸 가져와. 대신 직접 지정해 줘. 안 그러면 귀찮아서 도망갈지도 몰라.”</MaidnoidAdventures_Affinity_Grace_Work_Low>
-  <MaidnoidAdventures_Affinity_Grace_Work_Mid>“정착지 공구는 나쁘지 않아. 몇 군데만 뜯어고치면 내 기준에도 쓸 만해질 거야.”</MaidnoidAdventures_Affinity_Grace_Work_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_Low>그레이스가 쿠션 더미에서 눈만 내밉니다. “응…… 안녕. 급한 수리 아니면 여기 앉아도 돼.”</MaidnoidAdventures_Affinity_Grace_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_Mid>“……왔네.” 그레이스는 당신이 앉을 자리를 만들려고 쿠션 하나를 마지못해 밀어냅니다.</MaidnoidAdventures_Affinity_Grace_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_High>그레이스가 미리 비워 둔 쿠션을 가리킵니다. “늦었어…… 네 자리 눌리지 않게 지키느라 힘들었다고.”</MaidnoidAdventures_Affinity_Grace_Greeting_High>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>“잡담하면서…… 손은 놀려도 머리는 안 놀아.” 그레이스는 작은 부품을 분해하며 듣겠다는 표시를 합니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>“그 이야기…… 장치로 만들면 웃길 것 같아.” 그레이스의 손이 벌써 빈 종이에 구조를 그리고 있습니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_High>“네 목소리는…… 작업 소음보다 좋아.” 말해 놓고 민망했는지 그레이스가 쿠션 속으로 조금 더 파고듭니다.</MaidnoidAdventures_Affinity_Grace_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Grace_Work_Low>“고장 난 걸 가져와…… 대신 직접 지정해 줘. 안 그러면 귀찮아서 도망갈지도 몰라.”</MaidnoidAdventures_Affinity_Grace_Work_Low>
+  <MaidnoidAdventures_Affinity_Grace_Work_Mid>“정착지 공구는…… 나쁘지 않아. 몇 군데만 뜯어고치면 내 기준에도 쓸 만해질 거야.”</MaidnoidAdventures_Affinity_Grace_Work_Mid>
   <MaidnoidAdventures_Affinity_Grace_Work_High>“네가 부탁한 건 먼저 해둘게. 다른 사람 일보다 중요해서가 아니라… 네가 다시 오게 만들기 편하니까.”</MaidnoidAdventures_Affinity_Grace_Work_High>
-  <MaidnoidAdventures_Affinity_Grace_Personal_Low>“개인적인 이야기? 그런 건 전원 끄고 자는 동안 잊어버렸어.”</MaidnoidAdventures_Affinity_Grace_Personal_Low>
-  <MaidnoidAdventures_Affinity_Grace_Personal_Mid>“비비안 집무실 구석이 좋았던 건 조용하고 쿠션이 많아서야. 그래도 요즘은 여기도 괜찮아.”</MaidnoidAdventures_Affinity_Grace_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Grace_Personal_High>“내 발명품에 핸들러 서명을 남기는 이유? 네가 어디선가 발견하고 나를 떠올렸으면 해서.”</MaidnoidAdventures_Affinity_Grace_Personal_High>
+  <MaidnoidAdventures_Affinity_Grace_Personal_Low>“개인적인 이야기……? 그런 건 전원 끄고 자는 동안 잊어버렸어.”</MaidnoidAdventures_Affinity_Grace_Personal_Low>
+  <MaidnoidAdventures_Affinity_Grace_Personal_Mid>“비비안 집무실 구석이 좋았던 건…… 조용하고 쿠션이 많아서야. 그래도 요즘은 여기도 괜찮아.”</MaidnoidAdventures_Affinity_Grace_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Personal_High>“내 발명품에 핸들러 서명을 남기는 이유……? 네가 어디선가 발견하고 나를 떠올렸으면 해서.”</MaidnoidAdventures_Affinity_Grace_Personal_High>
 
   <MaidnoidAdventures_Affinity_CinderChariot_Greeting_Low>신더 채리엇은 자세를 바로 세우고 고개를 숙입니다. “인사를 확인했습니다. 오늘도 맡은 구역을 지키겠습니다.”</MaidnoidAdventures_Affinity_CinderChariot_Greeting_Low>
   <MaidnoidAdventures_Affinity_CinderChariot_Greeting_Mid>“무사하셔서 다행입니다.” 짧은 말이지만, 채리엇은 당신의 상태를 꼼꼼히 훑어봅니다.</MaidnoidAdventures_Affinity_CinderChariot_Greeting_Mid>

@@ -28,11 +28,11 @@
   <MaidnoidAdventures_MagnaArrival_Reply3>“That old woman already entered your record in her ledger. Pretending otherwise won't erase the debt now.”\n\nMagna sighs and shrugs.\n\n“You still decide where the score goes. I'll at least keep an eye on that part.”</MaidnoidAdventures_MagnaArrival_Reply3>
   <MaidnoidAdventures_MagnaArrival_Continue>Authorize Magna's deployment</MaidnoidAdventures_MagnaArrival_Continue>
 
-  <MaidnoidAdventures_MagnaFieldTest_Warning>A Neo-Shenlong ground force will arrive within the next few days.</MaidnoidAdventures_MagnaFieldTest_Warning>
+  <MaidnoidAdventures_MagnaFieldTest_Warning>A Neo-Shenlong drop assault force will arrive within the next few days.</MaidnoidAdventures_MagnaFieldTest_Warning>
   <MaidnoidAdventures_MagnaFieldTest_Active>Defeat the Neo-Shenlong strike force and hold Magna's first local line.</MaidnoidAdventures_MagnaFieldTest_Active>
   <MaidnoidAdventures_MagnaFieldTest_Complete>The strike force is defeated and Magna's local deployment is proven.</MaidnoidAdventures_MagnaFieldTest_Complete>
   <MaidnoidAdventures_MagnaFieldTest_BriefingLabel>Neo-Shenlong beacon recovery force</MaidnoidAdventures_MagnaFieldTest_BriefingLabel>
-  <MaidnoidAdventures_MagnaFieldTest_BriefingText>After losing the seized beacon, the Neo-Shenlong Trading Company has sent a ground strike force. They intend to recover both the colony's communications equipment and Magna's local chassis.\n\n“First day on the job and it's already the old company. Some welcome party.”\n\nMagna complains while inspecting the colony's firing lanes. The force will arrive within the next few days.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
+  <MaidnoidAdventures_MagnaFieldTest_BriefingText>After losing the seized beacon, the Neo-Shenlong Trading Company has sent a drop assault force. They intend to recover both the colony's communications equipment and Magna's local chassis.\n\n“First day on the job and it's already the old company. Some welcome party.”\n\nMagna complains while inspecting likely drop zones around the colony. The force will arrive within the next few days.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
 
   <MaidnoidAdventures_MagnaDebug_Issued>Requested a Chapter 3 Magna quest.</MaidnoidAdventures_MagnaDebug_Issued>
   <MaidnoidAdventures_MagnaDebug_Failed>The Chapter 3 Magna quest cannot be issued under the current conditions.</MaidnoidAdventures_MagnaDebug_Failed>

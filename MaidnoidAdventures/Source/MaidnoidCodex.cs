@@ -14,8 +14,9 @@ namespace MaidnoidAdventures
     {
         Unknown = 0,
         Encountered = 1,
-        ProductionUnlocked = 2,
-        Owned = 3
+        ResearchPending = 2,
+        ProductionUnlocked = 3,
+        Owned = 4
     }
 
     internal sealed class MaidnoidCodexEntry
@@ -464,6 +465,11 @@ namespace MaidnoidAdventures
                 return MaidnoidCodexState.ProductionUnlocked;
             }
 
+            if (IsStoryProductionAuthorized(entry))
+            {
+                return MaidnoidCodexState.ResearchPending;
+            }
+
             return MaidnoidCampaignUtility.Progress
                     ?.HasDiscoveredMaidnoid(entry.DefName) == true
                 ? MaidnoidCodexState.Encountered
@@ -471,8 +477,8 @@ namespace MaidnoidAdventures
         }
 
         // 생산 가능 판정.
-        //   시나리오 모드는 장 진행이 생산을 통제한다. 고유 인격 기체는 서사로 합류하므로 생산 대상이
-        //   아니고(세이렌만 예외), 나머지는 마일스톤이나 생산 정책이 열어 줘야 한다.
+        //   시나리오 모드는 장 진행이 생산을 통제한다. 고유 인격 기체도 명시적인 생산 규칙과
+        //   마일스톤이 있으면 한 기체 배양 대상으로 표시하고, 규칙이 없는 서사 합류 기체만 제외한다.
         //   일반 모드에는 장 진행이 없으므로 그 조건을 모두 빼고 연구 완료 여부만 본다.
         //   즉 원작 모드가 정한 배양 레시피의 연구 선행 조건이 그대로 기준이 된다(사용자 결정 2026-08-02).
         public static bool IsProductionUnlocked(MaidnoidCodexEntry entry)
@@ -487,16 +493,17 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (campaign?.IsScenario == true)
             {
-                if (entry.Named && entry.DefName != "Mech_Seiren")
-                {
-                    return false;
-                }
-
                 if (MaidnoidProductionPolicy.TryGetRequiredMilestone(
                         entry.ThingDef,
                         out MaidnoidMilestone milestone))
                 {
-                    return campaign.HasMilestone(milestone);
+                    return campaign.HasMilestone(milestone)
+                        && recipe.AvailableNow;
+                }
+
+                if (entry.Named && entry.DefName != "Mech_Seiren")
+                {
+                    return false;
                 }
 
                 if (MaidnoidProductionPolicy.ManagesRecipe(recipe))
@@ -506,6 +513,56 @@ namespace MaidnoidAdventures
             }
 
             return recipe.AvailableNow;
+        }
+
+        public static bool IsStoryProductionAuthorized(
+            MaidnoidCodexEntry entry)
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && entry?.ProductionRecipe != null
+                && MaidnoidProductionPolicy.TryGetRequiredMilestone(
+                    entry.ThingDef,
+                    out MaidnoidMilestone milestone)
+                && campaign.HasMilestone(milestone);
+        }
+
+        public static string RequiredResearchLabel(
+            MaidnoidCodexEntry entry)
+        {
+            RecipeDef recipe = entry?.ProductionRecipe;
+            if (recipe == null)
+            {
+                return "MaidnoidAdventures_Codex_ResearchUnknown"
+                    .Translate();
+            }
+
+            var requirements = new List<ResearchProjectDef>();
+            if (recipe.researchPrerequisite != null)
+            {
+                requirements.Add(recipe.researchPrerequisite);
+            }
+            if (!recipe.researchPrerequisites.NullOrEmpty())
+            {
+                requirements.AddRange(recipe.researchPrerequisites);
+            }
+
+            List<ResearchProjectDef> unique = requirements
+                .Where(project => project != null)
+                .Distinct()
+                .ToList();
+            List<ResearchProjectDef> unfinished = unique
+                .Where(project => !project.IsFinished)
+                .ToList();
+            List<ResearchProjectDef> shown = unfinished.Count > 0
+                ? unfinished
+                : unique;
+            return shown.Count > 0
+                ? shown.Select(project => project.LabelCap.ToString())
+                    .ToCommaList()
+                : "MaidnoidAdventures_Codex_ResearchUnknown"
+                    .Translate();
         }
 
         public static Dictionary<string, int> SnapshotOwnedCounts()
@@ -591,6 +648,8 @@ namespace MaidnoidAdventures
         private static readonly Color UnknownColor = Color.black;
         private static readonly Color EncounteredColor =
             new Color(0.36f, 0.36f, 0.36f, 1f);
+        private static readonly Color ResearchPendingColor =
+            new Color(0.43f, 0.43f, 0.43f, 1f);
         // 배양은 열렸지만 아직 한 기도 보유하지 않은 상태. 보유중과 같은 흰색이면 구분이 되지 않으므로
         // 절반 밝기로 낮춘다. 조우(0.36)보다는 밝아 미조우 → 조우 → 배양 가능 → 보유 순으로 읽힌다.
         private static readonly Color ProductionColor =
@@ -598,6 +657,8 @@ namespace MaidnoidAdventures
         private static readonly Color OwnedColor = Color.white;
         private static readonly Color ProductionBorder =
             new Color(0.25f, 0.62f, 0.95f, 1f);
+        private static readonly Color ResearchPendingBorder =
+            new Color(0.72f, 0.58f, 0.28f, 1f);
         private static readonly Color OwnedBorder =
             new Color(0.95f, 0.72f, 0.25f, 1f);
 
@@ -950,7 +1011,7 @@ namespace MaidnoidAdventures
 
             TooltipHandler.TipRegion(
                 rect,
-                StateLabel(state, owned));
+                StateLabel(entry, state, owned));
         }
 
         private void DrawDetails(Rect rect)
@@ -996,7 +1057,7 @@ namespace MaidnoidAdventures
             Text.Font = GameFont.Small;
             textY += 34f;
 
-            string status = StateLabel(state, owned);
+            string status = StateLabel(selectedEntry, state, owned);
             string production = ProductionLabel(selectedEntry);
             string description = state == MaidnoidCodexState.Unknown
                 ? "MaidnoidAdventures_Codex_UnknownDescription".Translate()
@@ -1080,6 +1141,8 @@ namespace MaidnoidAdventures
             {
                 case MaidnoidCodexState.Encountered:
                     return EncounteredColor;
+                case MaidnoidCodexState.ResearchPending:
+                    return ResearchPendingColor;
                 case MaidnoidCodexState.ProductionUnlocked:
                     return ProductionColor;
                 case MaidnoidCodexState.Owned:
@@ -1095,6 +1158,8 @@ namespace MaidnoidAdventures
             {
                 case MaidnoidCodexState.ProductionUnlocked:
                     return ProductionBorder;
+                case MaidnoidCodexState.ResearchPending:
+                    return ResearchPendingBorder;
                 case MaidnoidCodexState.Owned:
                     return OwnedBorder;
                 case MaidnoidCodexState.Encountered:
@@ -1119,6 +1184,11 @@ namespace MaidnoidAdventures
             {
                 symbol = "◆";
                 color = ProductionBorder;
+            }
+            else if (state == MaidnoidCodexState.ResearchPending)
+            {
+                symbol = "◇";
+                color = ResearchPendingBorder;
             }
             else
             {
@@ -1145,6 +1215,7 @@ namespace MaidnoidAdventures
         }
 
         private static string StateLabel(
+            MaidnoidCodexEntry entry,
             MaidnoidCodexState state,
             int owned)
         {
@@ -1156,6 +1227,11 @@ namespace MaidnoidAdventures
                 case MaidnoidCodexState.ProductionUnlocked:
                     return "MaidnoidAdventures_Codex_StateProduction"
                         .Translate();
+                case MaidnoidCodexState.ResearchPending:
+                    return "MaidnoidAdventures_Codex_StateResearchPending"
+                        .Translate(
+                            MaidnoidCodexUtility
+                                .RequiredResearchLabel(entry));
                 case MaidnoidCodexState.Encountered:
                     return "MaidnoidAdventures_Codex_StateEncountered"
                         .Translate();
@@ -1167,11 +1243,37 @@ namespace MaidnoidAdventures
 
         private static string ProductionLabel(MaidnoidCodexEntry entry)
         {
-            // 고유 인격 기체가 생산 대상에서 빠지는 것은 시나리오 규칙이다. 일반 모드에서는 원작 레시피
-            // 그대로 배양할 수 있으므로 IsProductionUnlocked 와 같은 기준으로 표시해야 한다.
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            MaidnoidMilestone milestone = MaidnoidMilestone.None;
+            bool hasScenarioRule = entry.ProductionRecipe != null
+                && campaign?.IsScenario == true
+                && MaidnoidProductionPolicy.TryGetRequiredMilestone(
+                    entry.ThingDef,
+                    out milestone);
+            if (entry.Named && hasScenarioRule)
+            {
+                if (!campaign.HasMilestone(milestone))
+                {
+                    return "MaidnoidAdventures_Codex_UniqueProductionLocked"
+                        .Translate(entry.ProductionRecipe.LabelCap);
+                }
+
+                return entry.ProductionRecipe.AvailableNow
+                    ? "MaidnoidAdventures_Codex_UniqueProductionReady"
+                        .Translate(entry.ProductionRecipe.LabelCap)
+                    : "MaidnoidAdventures_Codex_UniqueProductionResearchPending"
+                        .Translate(
+                            entry.ProductionRecipe.LabelCap,
+                            MaidnoidCodexUtility
+                                .RequiredResearchLabel(entry));
+            }
+
+            // 스토리 해금 규칙이 없는 고유 인격 기체만 직접 배양 불가로 표시한다.
+            // 일반 모드에서는 원작 레시피와 연구 조건을 그대로 따른다.
             if (entry.Named
                 && entry.DefName != "Mech_Seiren"
-                && MaidnoidCampaignUtility.Progress?.IsScenario == true)
+                && campaign?.IsScenario == true)
             {
                 return "MaidnoidAdventures_Codex_UniqueNoProduction"
                     .Translate();
@@ -1181,6 +1283,16 @@ namespace MaidnoidAdventures
             {
                 return "MaidnoidAdventures_Codex_NoProductionRecipe"
                     .Translate();
+            }
+
+            if (hasScenarioRule
+                && campaign.HasMilestone(milestone)
+                && !entry.ProductionRecipe.AvailableNow)
+            {
+                return "MaidnoidAdventures_Codex_ProductionResearchPending"
+                    .Translate(
+                        entry.ProductionRecipe.LabelCap,
+                        MaidnoidCodexUtility.RequiredResearchLabel(entry));
             }
 
             return MaidnoidCodexUtility.IsProductionUnlocked(entry)
@@ -1262,7 +1374,7 @@ namespace MaidnoidAdventures
                 }
             }
 
-            // 도감은 일반 모드에서도 쓸 수 있다. 시나리오 여부는 생산 가능 판정에서만 갈린다.
+            // MA 도감은 일반 모드와 시나리오 모드 양쪽에서 쓸 수 있다.
             // 도감 등재 여부는 해시셋 조회 한 번이고 메카나이터 판정은 그보다 무겁다.
             // 폰을 선택할 때마다 도는 경로이므로 싼 검사를 먼저 둔다.
             if (__instance?.Faction != Faction.OfPlayer
@@ -1321,7 +1433,7 @@ namespace MaidnoidAdventures
 
     public sealed class MainButtonWorker_MaidnoidCodex : MainButtonWorker
     {
-        // 일반 모드에서도 표시한다. 표시 여부는 설정 하나로만 정한다.
+        // MA 도감은 일반 모드와 시나리오 모드에서 모두 표시할 수 있다.
         public override bool Visible =>
             base.Visible
             && MaidnoidAdventuresMod.Settings?.showCodexMainButton == true;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace MaidnoidAdventures
@@ -14,6 +15,7 @@ namespace MaidnoidAdventures
     {
         public static void TryInstall(Harmony harmony)
         {
+            MaidnoidScenarioArrivalAgeUtility.TryInstall(harmony);
             TryInstallAdapter(
                 "SteelVivian",
                 () => SteelVivianArrivalAdapter.TryInstall(harmony));
@@ -94,6 +96,91 @@ namespace MaidnoidAdventures
                     + " scenario arrival hold could not be installed: "
                     + exception.Message);
             }
+        }
+    }
+
+    // 시나리오의 대장들은 오래된 인격을 새 현지 차체에 연결해 보내는
+    // 방식으로 합류한다. 원본 모드가 PawnKind의 무작위 연령을 쓰더라도,
+    // MA가 직접 호출한 합류 생성 범위 안에서만 새 차체의 두 연령을 0으로
+    // 맞춘다. 일반 모드의 자동 합류와 배양·적 생성에는 개입하지 않는다.
+    internal static class MaidnoidScenarioArrivalAgeUtility
+    {
+        private static readonly HashSet<string> ScenarioArrivalDefNames =
+            new HashSet<string>
+            {
+                "Mech_Steelvivian",
+                "Mech_Vivianspawn",
+                "Mech_Marina",
+                "Mech_Phantomsail",
+                "Mech_Sortie",
+                "Mech_Azurtrail",
+                "Mech_Magna"
+            };
+
+        private static int scenarioGrantDepth;
+
+        public static void TryInstall(Harmony harmony)
+        {
+            MethodInfo generatePawn = AccessTools.Method(
+                typeof(PawnGenerator),
+                nameof(PawnGenerator.GeneratePawn),
+                new[]
+                {
+                    typeof(PawnKindDef),
+                    typeof(Faction),
+                    typeof(PlanetTile?)
+                });
+            if (generatePawn == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Scenario arrival age hook "
+                    + "was not found; newly linked command chassis may "
+                    + "keep their source PawnKind age.");
+                return;
+            }
+
+            harmony.Patch(
+                generatePawn,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidScenarioArrivalAgeUtility),
+                    nameof(GeneratePawnPostfix)));
+        }
+
+        public static object InvokeGrant(
+            MethodInfo method,
+            object instance,
+            object[] arguments)
+        {
+            if (method == null)
+            {
+                return null;
+            }
+
+            scenarioGrantDepth++;
+            try
+            {
+                return method.Invoke(instance, arguments);
+            }
+            finally
+            {
+                scenarioGrantDepth--;
+            }
+        }
+
+        public static void GeneratePawnPostfix(Pawn __result)
+        {
+            if (scenarioGrantDepth <= 0
+                || MaidnoidCampaignUtility.Progress?.IsScenario != true
+                || __result?.ageTracker == null
+                || __result.Faction != Faction.OfPlayer
+                || !ScenarioArrivalDefNames.Contains(
+                    __result.def?.defName ?? string.Empty))
+            {
+                return;
+            }
+
+            __result.ageTracker.AgeBiologicalTicks = 0L;
+            __result.ageTracker.AgeChronologicalTicks = 0L;
         }
     }
 
@@ -268,7 +355,10 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
-                grantMethod.Invoke(component, null);
+                MaidnoidScenarioArrivalAgeUtility.InvokeGrant(
+                    grantMethod,
+                    component,
+                    null);
                 MaidnoidCampaignUtility.Progress
                     ?.RecordVivianArrivalChoice(choice);
                 markResolvedMethod.Invoke(component, null);
@@ -383,7 +473,8 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
-                scenarioGrantMethod.Invoke(
+                MaidnoidScenarioArrivalAgeUtility.InvokeGrant(
+                    scenarioGrantMethod,
                     component,
                     new object[] { map, mechDefName });
                 grantedField?.SetValue(component, true);
@@ -524,7 +615,10 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
-                scenarioGrantMethod.Invoke(component, new object[] { map });
+                MaidnoidScenarioArrivalAgeUtility.InvokeGrant(
+                    scenarioGrantMethod,
+                    component,
+                    new object[] { map });
                 grantedField?.SetValue(component, true);
                 return true;
             }
@@ -641,7 +735,10 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
-                scenarioGrantMethod.Invoke(component, new object[] { map });
+                MaidnoidScenarioArrivalAgeUtility.InvokeGrant(
+                    scenarioGrantMethod,
+                    component,
+                    new object[] { map });
                 grantedField?.SetValue(component, true);
                 return true;
             }
@@ -964,7 +1061,10 @@ namespace MaidnoidAdventures
                 }
 
                 bool wasGranted = WasAlreadyGranted(component);
-                grantMethod.Invoke(component, null);
+                MaidnoidScenarioArrivalAgeUtility.InvokeGrant(
+                    grantMethod,
+                    component,
+                    null);
                 return wasGranted || WasAlreadyGranted(component);
             }
             catch (Exception exception)

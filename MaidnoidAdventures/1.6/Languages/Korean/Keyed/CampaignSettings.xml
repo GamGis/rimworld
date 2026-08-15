@@ -17,7 +17,7 @@
   <MaidnoidAdventures_Settings_CodexMainButton>하단 메인 탭에 도감 표시</MaidnoidAdventures_Settings_CodexMainButton>
   <MaidnoidAdventures_Settings_CodexMainButtonDesc>하단 메인 탭에 도감 버튼을 표시합니다. 이 설정을 꺼도 통제관과 메이드노이드의 도감 열기 명령은 계속 사용할 수 있습니다.
 
-도감은 일반 모드에서도 쓸 수 있습니다. 다만 일반 모드에서는 임무 진행 조건 없이 배양 레시피의 연구 완료 여부만으로 생산 가능 여부를 표시합니다.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
+도감은 일반 모드와 시나리오 모드에서 모두 사용할 수 있습니다. 일반 모드에서는 배양 레시피와 연구 상태를, 시나리오 모드에서는 임무 진행과 고유 기체 해금 규칙을 함께 반영합니다.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
 
   <MaidnoidAdventures_Briefing_Title>메이드노이드 어드벤처</MaidnoidAdventures_Briefing_Title>
   <MaidnoidAdventures_Briefing_Subtitle>실버테크 개척 회선 · 시나리오 캠페인 개시</MaidnoidAdventures_Briefing_Subtitle>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RidgeChocolateFocus</defName>
+    <label>달콤한 감각 교정</label>
+    <description>릿지는 영양소가 아니라 맛을 즐기기 위해 릿지에몽을 마셨습니다. 미각 센서가 정밀하게 교정되어, 다음에 직접 완성하는 품질 보유 제작품 하나의 품질이 한 단계 상승합니다. 이미 전설적인 품질이라면 효과를 소비하지 않습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

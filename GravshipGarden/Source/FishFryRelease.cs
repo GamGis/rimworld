@@ -46,6 +46,16 @@ namespace GravshipGarden
             return cell.GetWaterBody(map);
         }
 
+        // 대상 지정 단계에서는 "눈에 보이는 물 칸인가"만 판정한다.
+        // 개체수나 지역 어종까지 validator에서 막으면 클릭 콜백이 실행되지 않아
+        // 이미 가득 참/어종 없음 같은 번역된 거절 사유를 플레이어에게 보여 줄 수 없다.
+        public static bool IsWaterCell(IntVec3 cell, Map map)
+        {
+            return map != null
+                   && cell.InBounds(map)
+                   && GridsUtility.GetWaterBodyType(cell, map) != WaterBodyType.None;
+        }
+
         // 이 칸에 치어를 풀 수 있는가. 막히면 사유를 돌려준다.
         public static AcceptanceReport CanReleaseAt(IntVec3 cell, Map map)
         {
@@ -66,7 +76,9 @@ namespace GravshipGarden
                 return new AcceptanceReport("GG_FishFry_AlreadyStocked".Translate());
             }
 
-            if (PickFishFor(body) == null)
+            // 이미 어군이 있는 수역은 기존 어종의 개체수만 보충하므로
+            // 새로 심을 지역 어종이 필요하지 않다.
+            if (!body.HasFish && !HasFishFor(body))
             {
                 return new AcceptanceReport("GG_FishFry_NoSpecies".Translate());
             }
@@ -74,9 +86,7 @@ namespace GravshipGarden
             return true;
         }
 
-        // 이 수역에 심을 어종. 바이옴의 흔한 어종에서 고른다.
-        // 바닐라 `SetFishTypes` 와 같은 목록을 쓰므로 이 맵에 없던 물고기가 나오지 않는다.
-        private static ThingDef PickFishFor(WaterBody body)
+        private static List<FishChance> FishPoolFor(WaterBody body)
         {
             BiomeFishTypes fishTypes = body?.map?.Biome?.fishTypes;
             if (fishTypes == null)
@@ -84,10 +94,37 @@ namespace GravshipGarden
                 return null;
             }
 
-            List<FishChance> pool =
+            return
                 body.waterBodyType == WaterBodyType.Saltwater
                     ? fishTypes.saltwater_Common
                     : fishTypes.freshwater_Common;
+        }
+
+        private static bool HasFishFor(WaterBody body)
+        {
+            List<FishChance> pool = FishPoolFor(body);
+            if (pool == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < pool.Count; i++)
+            {
+                if (pool[i]?.fishDef != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // 이 수역에 심을 어종. 바이옴의 흔한 어종에서 고른다.
+        // 바닐라 `SetFishTypes` 와 같은 목록을 쓰므로 이 맵에 없던 물고기가 나오지 않는다.
+        // 실제 방류 시 한 번만 추첨한다. 대상 미리보기와 잡 실패 검사는 RNG를 소비하지 않는다.
+        private static ThingDef PickFishFor(WaterBody body)
+        {
+            List<FishChance> pool = FishPoolFor(body);
 
             if (pool == null || !pool.TryRandomElement(out FishChance chosen))
             {

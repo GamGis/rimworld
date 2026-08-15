@@ -82,6 +82,15 @@ namespace MaidnoidAdventures
             TryInstall(
                 "original maidnoid registry",
                 () => MaidnoidOriginalPatches.TryInstall(harmony));
+            TryInstall(
+                "maidnoid side stories",
+                () => MaidnoidSideStoryPatches.TryInstall(harmony));
+            TryInstall(
+                "Grace Ridge-emong drink",
+                () => RidgeChocolateDrinkPatches.TryInstall(harmony));
+            TryInstall(
+                "Auto Drop Shield Belts pawn-generation compatibility",
+                () => AutoDropShieldBeltsCompatibility.TryInstall(harmony));
         }
 
         private static void TryInstall(

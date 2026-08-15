@@ -34,7 +34,10 @@ namespace GravshipGarden
                 yield break;
             }
 
-            if (parent.MapHeld == null || parent.Faction != Faction.OfPlayer)
+            // 일반 자원 아이템은 바닥에 놓여 있어도 Faction이 null이다.
+            // 소속 검사는 방류 버튼을 영구히 숨기므로, 실제 맵에 생성된 꾸러미인지만 본다.
+            // MapHeld만 검사하면 운반 중이거나 컨테이너 안의 아이템도 통과할 수 있다.
+            if (!parent.Spawned)
             {
                 yield break;
             }
@@ -66,7 +69,7 @@ namespace GravshipGarden
                 canTargetLocations = true,
                 validator = target =>
                     target.Cell.IsValid
-                    && FishFryUtility.CanReleaseAt(target.Cell, map).Accepted
+                    && FishFryUtility.IsWaterCell(target.Cell, map)
             };
 
             Find.Targeter.BeginTargeting(

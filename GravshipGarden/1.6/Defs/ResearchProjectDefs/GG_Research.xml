@@ -3,7 +3,7 @@
   <ResearchProjectDef>
     <defName>GG_GravshipAgronomy</defName>
     <label>중력 토양학</label>
-    <description>중력장 안에서 토양 구조를 안정화하는 기초 기술. 연구를 마치면 중력선 구조물 위에 기본적인 자연 환경을 조성할 수 있다.</description>
+    <description>중력장 안에서 토양 구조를 안정화하는 기초 기술로, 연구를 마치면 중력선 구조물 위에 기본적인 자연 환경을 조성할 수 있습니다.</description>
     <baseCost>1500</baseCost>
     <techLevel>Spacer</techLevel>
     <researchViewX>10.0</researchViewX>
@@ -13,7 +13,7 @@
   <ResearchProjectDef>
     <defName>GG_GravshipTerraforming</defName>
     <label>중력선 테라포밍</label>
-    <description>중력선 내부에 수원을 끌어들이고 토양을 비옥하게 배양하는 고급 기술. 연구를 마치면 얕은 물을 채우고, 깔아둔 토양을 비옥한 토양으로 배양할 수 있다.</description>
+    <description>중력선 내부에 수원을 끌어들이고 토양을 비옥하게 배양하는 고급 기술로, 연구를 마치면 얕은 물을 채우고, 깔아둔 토양을 비옥한 토양으로 배양할 수 있습니다.</description>
     <baseCost>2500</baseCost>
     <techLevel>Spacer</techLevel>
     <prerequisites>
@@ -26,7 +26,7 @@
   <ResearchProjectDef>
     <defName>GG_TreeTransplant</defName>
     <label>특수 나무 이식</label>
-    <description>영혼나무나 요정나무와 같은 특별한 나무들을 뿌리째 파내는 기술. 파낸 나무는 운반할 수 있고 재설치하면 자라던 상태 그대로 이어서 자라지만, 뿌리가 흙을 떠나 있는 동안 나무는 서서히 죽어가므로, 너무 오래 방치해서는 안 된다.</description>
+    <description>영혼나무나 요정나무와 같은 특별한 나무들을 뿌리째 파내는 기술입니다. 파낸 나무는 운반할 수 있고 재설치하면 자라던 상태 그대로 이어서 자라지만, 뿌리가 흙을 떠나 있는 동안 나무는 서서히 죽어가므로, 너무 오래 방치해서는 안 됩니다.</description>
     <baseCost>1000</baseCost>
     <techLevel>Industrial</techLevel>
     <prerequisites>
@@ -39,7 +39,7 @@
   <ResearchProjectDef>
     <defName>GG_HarmonicMeditation</defName>
     <label>자연 조화</label>
-    <description>특수한 나무들과 명상 시설이 인공 건축물과 조화를 이루도록 정신감응장을 안정화한다. 연구를 마치면 영혼나무·정화나무·요정나무·시생나무, 영혼석, 자연 성소가 주변 건물의 방해를 받지 않는다. 정화나무는 건물이 가까워도 오염을 계속 흡수한다. 또한 천장 아래에서도 뿌리내릴 수 있게 되어, 온전한 실내 정원을 꾸밀 수 있다. 다만 나무가 자라려면 여전히 충분한 빛과 온도가 필요하다.</description>
+    <description>특수한 나무들과 명상 시설이 인공 건축물과 조화를 이루도록 정신감응장을 안정화합니다. 연구를 마치면 영혼나무·정화나무·요정나무·시생나무, 영혼석, 자연 성소가 주변 건물의 방해를 받지 않는다. 정화나무는 건물이 가까워도 오염을 계속 흡수합니다. 또한 천장 아래에서도 뿌리내릴 수 있게 되어, 온전한 실내 정원을 꾸밀 수 있지만 나무가 자라려면 여전히 충분한 빛과 온도가 필요합니다.</description>
     <baseCost>3000</baseCost>
     <techLevel>Spacer</techLevel>
     <prerequisites>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_AzurLink_Complete>아주르트레일 회선 보정과 본체 합류가 완료되었습니다.</MaidnoidAdventures_AzurLink_Complete>
-  <MaidnoidAdventures_AzurLink_NeedMechlink>메크링크 보유자가 필요합니다.</MaidnoidAdventures_AzurLink_NeedMechlink>
+  <MaidnoidAdventures_AzurLink_NeedMechlink>메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.</MaidnoidAdventures_AzurLink_NeedMechlink>
   <MaidnoidAdventures_AzurLink_NeedResearch>기본 기계공학 연구를 완료해야 합니다.</MaidnoidAdventures_AzurLink_NeedResearch>
   <MaidnoidAdventures_AzurLink_NeedConsole>전력이 공급되는 통신기가 필요합니다. 정전 중에는 보정이 일시 정지됩니다.</MaidnoidAdventures_AzurLink_NeedConsole>
   <MaidnoidAdventures_AzurLink_Progress>장거리 회선 보정 중: {0}</MaidnoidAdventures_AzurLink_Progress>
@@ -18,7 +18,7 @@
   <MaidnoidAdventures_AzurLedger_Progress>아주르트레일이 불탄 항법표의 인수 기록을 복원하고 있습니다.</MaidnoidAdventures_AzurLedger_Progress>
   <MaidnoidAdventures_AzurLedger_Complete>유니카와 신 셴롱이 서로 다른 절반의 자료를 가져갔다는 정황을 확인했습니다.</MaidnoidAdventures_AzurLedger_Complete>
 
-  <MaidnoidAdventures_AzurReport_Awaiting>인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하고 광역 항로 준비 완료를 보고하십시오.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Awaiting>인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 광역 항로 준비 완료를 보고하십시오.</MaidnoidAdventures_AzurReport_Awaiting>
   <MaidnoidAdventures_AzurReport_Complete>광역 항로 준비 완료 보고를 마쳤습니다.</MaidnoidAdventures_AzurReport_Complete>
   <MaidnoidAdventures_AzurReport_Ready>아주르트레일이 준비 완료 보고를 접수했습니다. 적의 보복 이동이 감지됩니다.</MaidnoidAdventures_AzurReport_Ready>
   <MaidnoidAdventures_AzurReport_ToAzur>아주르트레일에게 광역 항로 준비 완료 보고</MaidnoidAdventures_AzurReport_ToAzur>

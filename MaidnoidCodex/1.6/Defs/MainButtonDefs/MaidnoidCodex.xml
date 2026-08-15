@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>MaidnoidCodex_Main</defName>
+    <label>메이드 도감</label>
+    <description>설치된 메이드노이드 기체의 필요 연구, 배양 가능 여부와 보유 현황을 확인합니다.</description>
+    <workerClass>MaidnoidCodex.MainButtonWorker_MaidnoidCodex</workerClass>
+    <order>68</order>
+    <validWithoutMap>true</validWithoutMap>
+  </MainButtonDef>
+</Defs>

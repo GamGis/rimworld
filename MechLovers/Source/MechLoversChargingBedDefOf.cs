@@ -8,6 +8,8 @@ namespace MechLovers
     {
         public static JobDef MechLovers_MechChargeInBed;
 
+        public static ThingDef MechLovers_Mote_ChargingBed;
+
         static MechLoversChargingBedDefOf()
         {
             DefOfHelper.EnsureInitializedInCtor(typeof(MechLoversChargingBedDefOf));

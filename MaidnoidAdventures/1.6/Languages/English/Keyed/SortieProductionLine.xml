@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieProduction_Complete>The local deployment of the mass-produced Lionheart units has been approved.</MaidnoidAdventures_SortieProduction_Complete>
-  <MaidnoidAdventures_SortieProduction_NeedMechanitor>A colonist with a mechlink is required.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
+  <MaidnoidAdventures_SortieProduction_NeedMechanitor>A mechlink bearer or powered silvertech remote link relay is required.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
   <MaidnoidAdventures_SortieProduction_NeedSortie>SortieLion must be present locally.</MaidnoidAdventures_SortieProduction_NeedSortie>
   <MaidnoidAdventures_SortieProduction_NeedGestator>A powered small mech gestator is required.</MaidnoidAdventures_SortieProduction_NeedGestator>
-  <MaidnoidAdventures_SortieProduction_NeedSameMap>Keep SortieLion, a mechanitor, and a powered small mech gestator on the same map.</MaidnoidAdventures_SortieProduction_NeedSameMap>
+  <MaidnoidAdventures_SortieProduction_NeedSameMap>Keep SortieLion, a mechlink bearer or relay, and a powered small mech gestator on the same map.</MaidnoidAdventures_SortieProduction_NeedSameMap>
   <MaidnoidAdventures_SortieProduction_Progress>Lionheart local deployment validation: {0}%</MaidnoidAdventures_SortieProduction_Progress>
   <MaidnoidAdventures_SortieProduction_AwaitingFormation>Dandylion production is open. Gestate two Dandylions and deploy them at the same colony as SortieLion.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
   <MaidnoidAdventures_SortieProduction_DandylionLabel>Dandylion production opened</MaidnoidAdventures_SortieProduction_DandylionLabel>

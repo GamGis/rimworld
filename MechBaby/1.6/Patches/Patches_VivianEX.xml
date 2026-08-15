@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    Silversol's Magna Fortress의 Vivian EX는 전용 ThinkTree를 사용한다.
+    이 트리에는 저전력 셧다운만 있고 작업 모드 SelfShutdown 분기가 없어,
+    휴면 자가충전을 선택해도 전용 추종 잡이 계속 우선된다.
+
+    바닐라 플레이어 메카 트리와 같은 분기를 전용 추종 잡 바로 앞에 넣는다.
+    상위 모드가 같은 분기를 추가한 경우에는 중복 삽입하지 않는다.
+    MayRequire는 packageId를 확인하므로 마그나가 없을 때는 안전하게 건너뛴다.
+  -->
+  <Operation Class="PatchOperationConditional" MayRequire="silversol.magna">
+    <xpath>/Defs/ThinkTreeDef[defName="Vivian"]//subNodes[li[@Class="VivianX.JobGiver_Vivian"] and not(li[@Class="ThinkNode_ConditionalWorkMode" and workMode="SelfShutdown"])]/li[@Class="VivianX.JobGiver_Vivian"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>/Defs/ThinkTreeDef[defName="Vivian"]//subNodes[li[@Class="VivianX.JobGiver_Vivian"] and not(li[@Class="ThinkNode_ConditionalWorkMode" and workMode="SelfShutdown"])]/li[@Class="VivianX.JobGiver_Vivian"]</xpath>
+      <order>Prepend</order>
+      <value>
+        <li Class="ThinkNode_ConditionalWorkMode" MayRequire="Ludeon.RimWorld.Biotech">
+          <workMode>SelfShutdown</workMode>
+          <subNodes>
+            <li Class="JobGiver_SeekAllowedArea" />
+            <li Class="JobGiver_SelfShutdown" />
+          </subNodes>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

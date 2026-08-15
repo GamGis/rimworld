@@ -147,16 +147,9 @@ namespace MechLovers
         // 충전 연출.
         //
         // 이게 없으면 충전이 되고 있는지 화면으로 알 수가 없다(사용자 제보).
-        // 바닐라 `Building_MechCharger.Tick` 과 같은 방식을 그대로 쓴다.
-        //   moteCharging = MoteMaker.MakeAttachedOverlay(mech, ThingDefOf.Mote_MechCharging, Vector3.zero);
-        //   moteCharging?.Maintain();
-        //
-        // `Mote.Maintain` 은 `lastMaintainTick` 을 갱신할 뿐이고,
-        // `Mote` 의 알파 계산이 `TicksGame - lastMaintainTick > 0` 이면 곧바로 페이드에 들어간다.
-        // 즉 **매 틱 불러 줘야** 한다. 잡 드라이버의 tickIntervalAction 은 delta 가 1 이 아닐 수 있어
-        // 소유자로 적합하지 않다. 그래서 def 의 tickerType Normal 을 쓰는 건물 쪽에서 유지한다.
-        //
-        // 케이블 파동(`Mote_ChargingCablesPulse`)은 쓰지 않는다. 침대에는 케이블이 없다.
+        // 바닐라 `Mote_MechCharging`의 파란 몸 실루엣은 유지하되, 그 Def 자체는 쓰지 않는다.
+        // 원본 Graphic_PawnBodySilhouette가 침대의 폰에게 story가 있다고 가정해 메카에서 NRE를 내므로,
+        // 메카 몸체만 그리는 우리 전용 null-safe 그래픽 Def를 연결한다.
         private Mote moteCharging;
 
         private Sustainer sustainerCharging;
@@ -175,7 +168,9 @@ namespace MechLovers
             if (moteCharging == null || moteCharging.Destroyed)
             {
                 moteCharging = MoteMaker.MakeAttachedOverlay(
-                    mech, ThingDefOf.Mote_MechCharging, Vector3.zero);
+                    mech,
+                    MechLoversChargingBedDefOf.MechLovers_Mote_ChargingBed,
+                    Vector3.zero);
             }
 
             moteCharging?.Maintain();

@@ -128,17 +128,22 @@
     <labelPlural>재건 선단장들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
     <factionLeader>true</factionLeader>
-    <combatPower>420</combatPower>
+    <combatPower>480</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <itemQuality>Excellent</itemQuality>
     <apparelColor>(0.78, 0.90, 0.86)</apparelColor>
     <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
     <gearHealthRange>1~1</gearHealthRange>
     <apparelMoney>7000~10000</apparelMoney>
-    <weaponMoney>1800~3000</weaponMoney>
+    <weaponMoney>2800~4800</weaponMoney>
+    <weaponTags Inherit="False">
+      <li>IndustrialGunAdvanced</li>
+      <li>GunHeavy</li>
+      <li>SpacerGun</li>
+    </weaponTags>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <techHediffsChance>0.8</techHediffsChance>
-    <biocodeWeaponChance>0.8</biocodeWeaponChance>
+    <biocodeWeaponChance>1</biocodeWeaponChance>
     <initialResistanceRange>35~50</initialResistanceRange>
     <maxGenerationAge>65</maxGenerationAge>
     <skills>
@@ -309,17 +314,22 @@
         <Pigskin>1</Pigskin>
       </xenotypeChances>
     </xenotypeSet>
-    <combatPower>420</combatPower>
+    <combatPower>480</combatPower>
     <maxPerGroup>1</maxPerGroup>
     <itemQuality>Excellent</itemQuality>
     <apparelColor>(0.92, 0.62, 0.24)</apparelColor>
     <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
     <gearHealthRange>1~1</gearHealthRange>
     <apparelMoney>10000~14000</apparelMoney>
-    <weaponMoney>2500~4000</weaponMoney>
+    <weaponMoney>3200~5200</weaponMoney>
+    <weaponTags Inherit="False">
+      <li>IndustrialGunAdvanced</li>
+      <li>GunHeavy</li>
+      <li>SpacerGun</li>
+    </weaponTags>
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <techHediffsChance>1</techHediffsChance>
-    <biocodeWeaponChance>0.9</biocodeWeaponChance>
+    <biocodeWeaponChance>1</biocodeWeaponChance>
     <initialResistanceRange>40~55</initialResistanceRange>
     <maxGenerationAge>65</maxGenerationAge>
     <skills>

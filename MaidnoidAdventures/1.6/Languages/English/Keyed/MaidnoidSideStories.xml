@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SideStory_Command>Side story: {0}</MaidnoidAdventures_SideStory_Command>
+  <MaidnoidAdventures_SideStory_NeedSettlement>This story must take place on an active player settlement map.</MaidnoidAdventures_SideStory_NeedSettlement>
+  <MaidnoidAdventures_SideStory_PrimaryUnavailable>{0} is downed or drafted.</MaidnoidAdventures_SideStory_PrimaryUnavailable>
+  <MaidnoidAdventures_SideStory_NeedOriginal>The original {0} is required.</MaidnoidAdventures_SideStory_NeedOriginal>
+  <MaidnoidAdventures_SideStory_OriginalUnavailable>{0} cannot participate while dead, dispatched, or stored as a backup.</MaidnoidAdventures_SideStory_OriginalUnavailable>
+  <MaidnoidAdventures_SideStory_NeedSameMap>{0} must be on the same settlement map.</MaidnoidAdventures_SideStory_NeedSameMap>
+  <MaidnoidAdventures_SideStory_ParticipantUnavailable>{0} is downed or drafted.</MaidnoidAdventures_SideStory_ParticipantUnavailable>
+  <MaidnoidAdventures_SideStory_DialogueOpen>Finish the current conversation first.</MaidnoidAdventures_SideStory_DialogueOpen>
+  <MaidnoidAdventures_SideStory_Completed>Side story “{0}” completed. {1} has changed.</MaidnoidAdventures_SideStory_Completed>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>The Last Screw - Excess Draw</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>While reviewing charger logs, {0} calls {1} over. Her energy draw is consistently higher than other light frames doing the same mining and hauling.\n\n“I was made to be cheap. I still finished every job.”\n\n{0} studies the old plans for a long moment.\n\n“Not a performance failure. Design responsibility is... mine.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>“{1} did nothing wrong. Let’s inspect it together.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>{0} gives a short nod.\n\n“Agreed. Defect assessment and individual assessment must remain separate.”\n\nOnly then does {1} leave the charging port and join you.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>“Define the exact scope of the problem first.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>“Gestation is an external production condition. No current revision required. Operational loss occurs at three joints.”\n\n{0} lays the plans out in front of {1}.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>“So the bill for saving one screw finally arrived?”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>“There is no bill.”\n\nAfter a pause, {0} looks between you and the smiling {1}.\n\n“...Classified as a joke. Revision review will continue.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>The Last Screw - What Stays</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>{0}'s fastest proposal replaces the cheap joint assembly outright. The numbers are simple, but {1} remains beside the maintenance bench.\n\n“If you fix everything, will I stop being Tiki?”\n\n{0} cannot answer immediately. She presses one corner of the plans, searching for the right word.\n\n“...That. Identity-preservation conditions must be established first.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>“Even repaired, {1} will still be {1}.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>After thinking it over, {1} climbs onto the bench.\n\n“Then I don't mind becoming a little less tired.”\n\n{0} writes those words as the first design condition.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>“Keep her body and memories. Correct only the defect.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>“Conditions confirmed. Full replacement discarded. Recalculating for single-point reinforcement.”\n\n{1}'s small legs begin to swing with relief.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>“If one screw changes your name, I must be a different person every day.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>{1} bursts out laughing. {0} scans you briefly.\n\n“Organic fastener count... classified as analogy. Intent understood.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>The Last Screw - One Piece of Plasteel</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>When the recalculation ends, a single plasteel screw rests in {0}'s palm. Reinforcing the worst joint will preserve every other part of the low-cost design.\n\n“Individual traits preserved. Operational efficiency improved. Added material: one plasteel screw.”\n\n{1} studies it in both hands before returning it to {0}.\n\n“Then this isn't a new body. It's a gift that makes me less tired.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>“If you both agree, let’s begin.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>{0} opens the joint and carefully seats the screw. The repair is brief, though she checks the final torque three times.\n\n“Complete. You can now work longer than before. This does not authorize overwork.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>“Record the revision in the original registry.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>“Record name: Plasteel screw. Individual identity and design lineage unchanged.”\n\n{0} closes the maintenance log only after {1}'s power flow has stabilized.</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>“One piece of plasteel made you a premium Tiki.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>“No premium specification change occurred.”\n\nAs {0} corrects you in complete seriousness, {1} answers first.\n\n“The controller says I'm premium to them.”\n\n“...That assessment is permitted.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>
+</LanguageData>

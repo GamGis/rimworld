@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>MaidnoidAdventures_MechlinkRelay</defName>
+    <label>실버테크 원격 회선 중계기</label>
+    <description>여분의 메크링크를 고정식 인증 회선으로 전환한 실버테크 중계기입니다. 전력이 공급되는 동안 같은 정착지에서 메이드노이드 모험 시나리오의 임무 통신, 생산 인증, 전선 보고를 처리합니다. 메카나이터 능력이나 대역폭, 메카노이드 통제권은 제공하지 않습니다.</description>
+    <thingClass>MaidnoidAdventures.Building_MaidnoidMechlinkRelay</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/MechbandAntenna</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+      <shadowData>
+        <volume>(1.7,0.75,0.8)</volume>
+        <offset>(0.15,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.3</fillPercent>
+    <size>(2,1)</size>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <placeWorkers>
+      <li>MaidnoidAdventures.PlaceWorker_MaidnoidMechlinkRelay</li>
+    </placeWorkers>
+    <designationCategory>Biotech</designationCategory>
+    <uiOrder>2451</uiOrder>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+    </building>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>10000</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Mechlink>1</Mechlink>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <researchPrerequisites>
+      <li>StandardMechtech</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+  </ThingDef>
+</Defs>

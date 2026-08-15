@@ -12,12 +12,18 @@
   <MaidnoidAdventures_Codex_UnknownDescription>아직 식별하지 못한 기체입니다. 직접 조우하거나 생산선을 확인하면 기록이 드러납니다.</MaidnoidAdventures_Codex_UnknownDescription>
   <MaidnoidAdventures_Codex_StateUnknown>상태: 미식별</MaidnoidAdventures_Codex_StateUnknown>
   <MaidnoidAdventures_Codex_StateEncountered>상태: 조우 기록 확보</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateResearchPending>상태: 생산 승인 · 연구 대기 ({0})</MaidnoidAdventures_Codex_StateResearchPending>
   <MaidnoidAdventures_Codex_StateProduction>상태: 생산 회선 해금</MaidnoidAdventures_Codex_StateProduction>
   <MaidnoidAdventures_Codex_StateOwned>상태: 정착지 보유 ({0}기)</MaidnoidAdventures_Codex_StateOwned>
   <MaidnoidAdventures_Codex_NoProductionRecipe>생산: 직접 배양할 수 없는 기체</MaidnoidAdventures_Codex_NoProductionRecipe>
   <MaidnoidAdventures_Codex_UniqueNoProduction>생산: 고유 인격 기체는 직접 배양할 수 없음</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_UniqueProductionReady>생산: 고유 인격 배양 규격 확보 ({0}, 1기 제한)</MaidnoidAdventures_Codex_UniqueProductionReady>
+  <MaidnoidAdventures_Codex_UniqueProductionResearchPending>생산: 고유 인격 배양 승인 확보 · 연구 대기 ({0}, 필요 연구: {1}, 1기 제한)</MaidnoidAdventures_Codex_UniqueProductionResearchPending>
+  <MaidnoidAdventures_Codex_UniqueProductionLocked>생산: 스토리 진행으로 배양 규격 해금 ({0}, 고유 인격 1기)</MaidnoidAdventures_Codex_UniqueProductionLocked>
   <MaidnoidAdventures_Codex_ProductionReady>생산: 가능 ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionResearchPending>생산: 회선 승인 완료 · 연구 대기 ({0}, 필요 연구: {1})</MaidnoidAdventures_Codex_ProductionResearchPending>
   <MaidnoidAdventures_Codex_ProductionLocked>생산: 회선 또는 연구 미확보 ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_ResearchUnknown>필요 연구 확인</MaidnoidAdventures_Codex_ResearchUnknown>
   <MaidnoidAdventures_Codex_Division_Common>실버테크</MaidnoidAdventures_Codex_Division_Common>
   <MaidnoidAdventures_Codex_Division_Vivian>스틸비비안</MaidnoidAdventures_Codex_Division_Vivian>
   <MaidnoidAdventures_Codex_Division_Lionheart>솔티라이언</MaidnoidAdventures_Codex_Division_Lionheart>

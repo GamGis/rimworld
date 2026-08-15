@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieProduction_Complete>라이언하트 양산형의 현지 편제가 승인되었습니다.</MaidnoidAdventures_SortieProduction_Complete>
-  <MaidnoidAdventures_SortieProduction_NeedMechanitor>메크링크를 가진 정착민이 필요합니다.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
+  <MaidnoidAdventures_SortieProduction_NeedMechanitor>메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
   <MaidnoidAdventures_SortieProduction_NeedSortie>현지 솔티라이언이 필요합니다.</MaidnoidAdventures_SortieProduction_NeedSortie>
   <MaidnoidAdventures_SortieProduction_NeedGestator>전원이 공급되는 소형 메카노이드 배양기가 필요합니다.</MaidnoidAdventures_SortieProduction_NeedGestator>
-  <MaidnoidAdventures_SortieProduction_NeedSameMap>솔티라이언, 메크링크 보유자, 전원이 공급되는 소형 배양기를 같은 지도에 두십시오.</MaidnoidAdventures_SortieProduction_NeedSameMap>
+  <MaidnoidAdventures_SortieProduction_NeedSameMap>솔티라이언, 메크링크 보유자나 중계기, 전원이 공급되는 소형 배양기를 같은 지도에 두십시오.</MaidnoidAdventures_SortieProduction_NeedSameMap>
   <MaidnoidAdventures_SortieProduction_Progress>라이언하트 현지 편제 검증: {0}%</MaidnoidAdventures_SortieProduction_Progress>
   <MaidnoidAdventures_SortieProduction_AwaitingFormation>댄디라이언 생산선이 열렸습니다. 댄디라이언 2기를 배양해 솔티라이언과 같은 정착지에 배치하십시오.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
   <MaidnoidAdventures_SortieProduction_DandylionLabel>댄디라이언 생산선 개방</MaidnoidAdventures_SortieProduction_DandylionLabel>

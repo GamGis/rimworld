@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Mechanoid Lovers</name>
   <packageId>GG.MechLovers</packageId>
@@ -16,6 +16,15 @@
 [특징]
 - 메카노이드에 사회 탭 표시 (관계 UI)
 - 메카노이드-사람 연인 관계, 우클릭 프로포즈와 결혼
+
+[연인에서 결혼까지]
+1. 우클릭 -> 고백. 맨손으로도 되고, 청혼 반지함을 들고 가면 성공률이 오릅니다.
+2. 연인이 되면 우클릭 -> 반지 끼워주기. 청혼 반지함 하나를 씁니다.
+   (청혼 반지함은 결혼반지 + 빈 반지 케이스로 만듭니다)
+3. 반지를 나눈 뒤 우클릭 -> 약혼.
+4. 결혼식은 자동으로 열립니다. 정착민끼리 결혼할 때와 같습니다.
+   결혼식 장소는 식이 열릴 위치를 정해주는 표식일 뿐이라 클릭해도 메뉴가 없으며,
+   짓지 않아도 알아서 자리를 찾습니다. 바로 안 열리면 두 사람의 징집을 풀고 기다리세요.
 - 성격 시스템: 인격 부여기/재부여기로 메카의 성격 부여·변경
 - 연인 전용 무드와 유대, 기념일
 - 메카끼리, 그리고 정착민과의 사회 상호작용 (설정에서 끌 수 있음)
@@ -31,7 +40,7 @@ RimTalk이 있으면 성격에 맞는 대화 페르소나가 적용됩니다.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-A mod that makes mechanoids more than mere tools — companions who can form relationships with colonists.
+A mod that makes mechanoids more than mere tools. They become companions who can form relationships with colonists.
 
 Mechanitors can become lovers with their mechanoids, and mechs display relationship info in their Social tab. 
 
@@ -40,6 +49,15 @@ This mod was developed with help from Opus 4.8 and GPT 5.5.
 [Features]
 - Social tab enabled for mechanoids
 - Mech-human lover relationships, right-click propose, and marriage
+
+[From lovers to marriage]
+1. Right-click, Confess. Bare-handed works; bringing a proposal ring box raises the chance.
+2. Once they are lovers, right-click, Give a ring. This consumes one proposal ring box.
+   (A proposal ring box is crafted from a wedding ring plus an empty ring case.)
+3. After the rings are exchanged, right-click, Get engaged.
+4. The ceremony starts on its own, exactly like a wedding between two colonists.
+   A marriage spot only marks where the ceremony will be held, so it has no menu of its own
+   and is not required. If nothing happens, undraft both and give them free time.
 - Personality system: assign or reroll a mech's personality with injectors
 - Lover-specific moods, bonds, and anniversaries
 - Social interactions between mechs and with colonists (can be disabled in settings)

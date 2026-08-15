@@ -45,5 +45,6 @@
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>ludeon.rimworld.biotech</li>
+    <li>silversol.magna</li>
   </loadAfter>
 </ModMetaData>

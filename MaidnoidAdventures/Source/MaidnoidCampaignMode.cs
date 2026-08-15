@@ -488,6 +488,7 @@ namespace MaidnoidAdventures
             ExposeCampaignThreatCoordinator();
             ExposeMaidnoidCodex();
             ExposeOriginalRegistry();
+            ExposeSideStories();
         }
 
         public override void FinalizeInit(bool fromLoad)
@@ -752,7 +753,7 @@ namespace MaidnoidAdventures
             MaidnoidScenarioQuestExtension extension =
                 quest.GetModExtension<MaidnoidScenarioQuestExtension>();
             if (extension.requiresMechlink
-                && !MaidnoidChapterZeroUtility.HasPlayerMechlink())
+                && !MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint())
             {
                 return false;
             }

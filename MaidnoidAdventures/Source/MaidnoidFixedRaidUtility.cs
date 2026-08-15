@@ -7,6 +7,56 @@ using Verse;
 
 namespace MaidnoidAdventures
 {
+    internal enum MaidnoidRaidArrivalPolicy
+    {
+        EdgeWalkIn,
+        EdgeDropGroups
+    }
+
+    internal static class MaidnoidRaidArrivalUtility
+    {
+        private const string EdgeDropGroupsDefName = "EdgeDropGroups";
+
+        public static PawnsArrivalModeDef ResolveDef(
+            MaidnoidRaidArrivalPolicy policy)
+        {
+            if (policy == MaidnoidRaidArrivalPolicy.EdgeDropGroups)
+            {
+                PawnsArrivalModeDef dropGroups =
+                    DefDatabase<PawnsArrivalModeDef>.GetNamedSilentFail(
+                        EdgeDropGroupsDefName);
+                if (dropGroups != null)
+                {
+                    return dropGroups;
+                }
+            }
+
+            return PawnsArrivalModeDefOf.EdgeWalkIn;
+        }
+
+        public static bool TryResolveForManualRaid(
+            IncidentParms parms,
+            MaidnoidRaidArrivalPolicy policy)
+        {
+            parms.raidArrivalMode = ResolveDef(policy);
+            if (parms.raidArrivalMode?.Worker
+                    ?.TryResolveRaidSpawnCenter(parms) == true)
+            {
+                return true;
+            }
+
+            if (parms.raidArrivalMode == PawnsArrivalModeDefOf.EdgeWalkIn)
+            {
+                return false;
+            }
+
+            parms.spawnCenter = IntVec3.Invalid;
+            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            return parms.raidArrivalMode.Worker
+                .TryResolveRaidSpawnCenter(parms);
+        }
+    }
+
     internal sealed class MaidnoidRaidRosterPolicy
     {
         private readonly Dictionary<string, int> maximumCounts;
@@ -86,6 +136,25 @@ namespace MaidnoidAdventures
             TaggedString letterText,
             out List<Pawn> spawnedPawns)
         {
+            return TrySpawnAssault(
+                map,
+                faction,
+                roster,
+                MaidnoidRaidArrivalPolicy.EdgeWalkIn,
+                letterLabel,
+                letterText,
+                out spawnedPawns);
+        }
+
+        public static bool TrySpawnAssault(
+            Map map,
+            Faction faction,
+            IReadOnlyList<PawnKindDef> roster,
+            MaidnoidRaidArrivalPolicy arrivalPolicy,
+            TaggedString letterLabel,
+            TaggedString letterText,
+            out List<Pawn> spawnedPawns)
+        {
             spawnedPawns = new List<Pawn>();
             if (map == null
                 || faction == null
@@ -101,12 +170,12 @@ namespace MaidnoidAdventures
                     map);
             parms.faction = faction;
             parms.forced = true;
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.points = roster.Sum(kind => kind?.combatPower ?? 0f);
 
-            if (!parms.raidArrivalMode.Worker
-                .TryResolveRaidSpawnCenter(parms))
+            if (!MaidnoidRaidArrivalUtility.TryResolveForManualRaid(
+                    parms,
+                    arrivalPolicy))
             {
                 return false;
             }

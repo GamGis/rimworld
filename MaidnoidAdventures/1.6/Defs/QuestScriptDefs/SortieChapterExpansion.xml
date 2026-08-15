@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 3편 - 첫 순찰\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 대규모 부대가 아니라 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions]\n\n목표: 유니카 정찰 캠프의 적대 세력을 전부 무력화\n예상 전력: 소규모 정찰대\n작전 기한: 없음\n현장 회수품: 기본 서브코어와 산업 부품 소량\n진행 보상: 통신 기록 확보, 1장 4편 보급 차단 개방\n권장 편제: 솔티라이언과 댄디라이언 현지 분대\n\n솔티라이언과 댄디라이언을 포함한 원정대를 보내 정찰 캠프를 무력화해야 합니다. 캠프의 통신 기록은 뒤따르는 회수대의 보급 경로를 찾는 단서가 됩니다.</li>
+        <li>questDescription->1장 3편 - 첫 순찰\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 대규모 부대가 아니라 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions]\n\n목표: 유니카 정찰 캠프의 암호화 현장 단말기 해킹\n예상 전력: 소규모 정찰대\n작전 기한: 없음\n현장 회수품: 기본 서브코어와 산업 부품 소량\n진행 보상: 통신 기록 확보, 1장 4편 보급 차단 개방\n권장 편제: 솔티라이언과 댄디라이언 현지 분대\n\n캠프에 침투해 암호화 단말기의 통신 기록을 확보해야 합니다. 적을 모두 쓰러뜨릴 필요는 없으며, 기록만 확보하고 철수해도 작전은 성공합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -73,17 +73,24 @@
         <li Class="QuestNode_SpawnWorldObjects">
           <worldObjects>$site</worldObjects>
         </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidHackObjective">
+          <site>$site</site>
+          <terminalDefName>MaidnoidAdventures_EncryptedFieldTerminal</terminalDefName>
+          <outSignalComplete>ScoutRecordsHacked</outSignalComplete>
+          <activeDescriptionKey>MaidnoidAdventures_HackObjective_Scout_Active</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_HackObjective_Scout_Complete</completedDescriptionKey>
+        </li>
         <li Class="QuestNode_Signal">
-          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <inSignal>ScoutRecordsHacked</inSignal>
           <node Class="QuestNode_Sequence">
             <nodes>
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>첫 순찰 완료</label>
-                <text>정찰 캠프가 무력화되었습니다. 솔티라이언은 회수한 통신 기록에서 유니카 보급대가 잠시 머무는 중계 좌표를 찾아냈습니다.\n\n“좋아, 우리 애들이 남의 명령표를 따라 움직이는 부품이 아니라는 건 보여 줬네. 이제 저쪽이 큰 회수대를 꾸리기 전에 보급선부터 끊자.”</text>
+                <text>정찰 캠프의 통신 기록을 확보했습니다. 솔티라이언은 그 안에서 유니카 보급대가 잠시 머무는 중계 좌표를 찾아냈습니다.\n\n“좋아, 우리 애들이 남의 명령표를 따라 움직이는 부품이 아니라는 건 보여 줬네. 이제 저쪽이 큰 회수대를 꾸리기 전에 보급선부터 끊자.”</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
-                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <inSignalSuccess>ScoutRecordsHacked</inSignalSuccess>
                 <milestone>SortiePatrolCompleted</milestone>
               </li>
               <li Class="QuestNode_End">
@@ -365,7 +372,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 8편 - 현지 전선 보고\n\n솔티라이언은 회수대의 기록에서 신 셴롱 비행 편대의 접근 가능성을 확인했지만, 정착지의 준비가 끝나기 전에는 회신하지 않겠다고 결정했습니다.\n\n준비가 끝났을 때 플레이어 소속 솔티라이언을 우클릭해 현지 전선 보고를 받거나, 메크링크를 가진 정착민을 우클릭해 준비 완료 신호를 전송해야 합니다. 이 선택을 하기 전에는 다음 비행 편대 경고와 전투가 시작되지 않습니다.</li>
+        <li>questDescription->1장 8편 - 현지 전선 보고\n\n솔티라이언은 회수대의 기록에서 신 셴롱 비행 편대의 접근 가능성을 확인했지만, 정착지의 준비가 끝나기 전에는 회신하지 않겠다고 결정했습니다.\n\n준비가 끝났을 때 플레이어 소속 솔티라이언 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 준비 완료 신호를 전송해야 합니다. 이 선택을 하기 전에는 다음 비행 편대 경고와 전투가 시작되지 않습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

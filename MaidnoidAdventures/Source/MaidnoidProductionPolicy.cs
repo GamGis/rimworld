@@ -268,6 +268,15 @@ namespace MaidnoidAdventures
                 return true;
             }
 
+            // Once an autonomous bill has left Gathering, the gestator owns
+            // that production run. In Formed state its newly created pawn is
+            // already visible to PawnsFinder, so the ordinary duplicate scan
+            // must not block the final 300-tick extraction work.
+            if (IsCommittedAutonomousBill(currentBill))
+            {
+                return true;
+            }
+
             UniqueIdentityState uniqueState = GetUniqueIdentityState(rule);
             Bill firstPendingBill = uniqueState.GetFirstPendingBill();
             if (uniqueState.HasRecoverableIdentity
@@ -284,6 +293,19 @@ namespace MaidnoidAdventures
             }
 
             return true;
+        }
+
+        private static bool IsCommittedAutonomousBill(Bill currentBill)
+        {
+            if (!(currentBill is Bill_Autonomous autonomousBill)
+                || autonomousBill.State == FormingState.Gathering)
+            {
+                return false;
+            }
+
+            return currentBill.billStack?.billGiver
+                    is Building_WorkTableAutonomous workTable
+                && ReferenceEquals(workTable.ActiveBill, currentBill);
         }
 
         internal void InvalidateUniqueStateCache()

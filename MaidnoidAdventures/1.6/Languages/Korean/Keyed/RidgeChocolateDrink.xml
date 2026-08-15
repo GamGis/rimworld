@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RidgeDrink_GizmoLabel>릿지에몽 마시기</MaidnoidAdventures_RidgeDrink_GizmoLabel>
+  <MaidnoidAdventures_RidgeDrink_GizmoDesc>완성된 릿지에몽이 없으면 고주스 1개와 초콜릿 2개를 섞어 현장에서 만듭니다. 인간용 약물 효과는 받지 않으며, 다음에 릿지가 직접 완성하는 품질 제작품 하나의 품질이 한 단계 상승합니다.</MaidnoidAdventures_RidgeDrink_GizmoDesc>
+  <MaidnoidAdventures_RidgeDrink_Downed>쓰러진 상태에서는 마실 수 없습니다.</MaidnoidAdventures_RidgeDrink_Downed>
+  <MaidnoidAdventures_RidgeDrink_Drafted>징집을 해제해야 마실 수 있습니다.</MaidnoidAdventures_RidgeDrink_Drafted>
+  <MaidnoidAdventures_RidgeDrink_AlreadyCharged>이미 다음 제작을 위한 감각 교정이 끝났습니다.</MaidnoidAdventures_RidgeDrink_AlreadyCharged>
+  <MaidnoidAdventures_RidgeDrink_NoDrink>사용 가능한 릿지에몽이나 고주스가 없습니다.</MaidnoidAdventures_RidgeDrink_NoDrink>
+  <MaidnoidAdventures_RidgeDrink_NoChocolate>사용 가능한 초콜릿이 {0}개 필요합니다.</MaidnoidAdventures_RidgeDrink_NoChocolate>
+  <MaidnoidAdventures_RidgeDrink_NoSeat>비어 있는 의자와 인접한 식탁이 필요합니다.</MaidnoidAdventures_RidgeDrink_NoSeat>
+  <MaidnoidAdventures_RidgeDrink_Unavailable>릿지에몽, 재료 또는 식탁 자리를 사용할 수 없습니다.</MaidnoidAdventures_RidgeDrink_Unavailable>
+  <MaidnoidAdventures_RidgeDrink_Charged>{0}(은)는 릿지에몽을 다 마시고 다음 제작을 위한 감각 교정을 마쳤습니다.</MaidnoidAdventures_RidgeDrink_Charged>
+  <MaidnoidAdventures_RidgeDrink_QualityApplied>{0}의 감각 교정이 적용되어 제작 품질이 {1}(으)로 상승했습니다.</MaidnoidAdventures_RidgeDrink_QualityApplied>
+</LanguageData>

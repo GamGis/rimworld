@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_SideStory_TechReginaTiki</defName>
+    <label>마지막 나사</label>
+    <description>테크레기나와 티키가 오래된 저가형 설계 기록을 함께 점검합니다. 두 오리지널 기체가 같은 정착지에 있어야 합니다.</description>
+    <primaryLineage>MaidnoidOriginal_TechRegina</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_TechRegina</li>
+      <li>MaidnoidOriginal_Tiki</li>
+    </requiredOriginals>
+    <workerClass>MaidnoidAdventures.TechReginaTikiSideStoryWorker</workerClass>
+    <iconThing>Mech_Tiki</iconThing>
+    <rewardLineage>MaidnoidOriginal_Tiki</rewardLineage>
+    <rewardHediff>MaidnoidAdventures_TikiPlasteelScrews</rewardHediff>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
+</Defs>

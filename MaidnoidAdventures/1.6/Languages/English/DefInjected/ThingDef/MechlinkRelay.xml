@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MechlinkRelay.label>silvertech remote link relay</MaidnoidAdventures_MechlinkRelay.label>
+  <MaidnoidAdventures_MechlinkRelay.description>A spare mechlink converted into a fixed silvertech authentication relay. While powered, it handles Maidnoid Adventures scenario mission communications, production authorization, and field reports on the same colony map. It grants no mechanitor abilities, bandwidth, or mechanoid control.</MaidnoidAdventures_MechlinkRelay.description>
+</LanguageData>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Maidnoid Codex</name>
+  <author>GamGi</author>
+  <packageId>gg.maidnoidcodex</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>ludeon.rimworld.biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>silversol.consti</packageId>
+      <displayName>Silversol's Maidnoid</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>silversol.consti</li>
+    <li>silversol.sortie</li>
+    <li>silversol.steelvivian</li>
+    <li>silversol.marina</li>
+    <li>silversol.azur</li>
+    <li>silversol.magna</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>gg.maidnoidadventures</li>
+  </incompatibleWith>
+  <description>
+설치된 실버솔의 메이드노이드 본편과 애드온의 기체를 한곳에서 확인하는 독립 도감입니다.
+Maidnoid Adventures에 포함된 도감 기능에서 출발했으며, MA 정식 공개에 앞서 독립판을 먼저 공개했습니다.
+
+- 설치된 계열만 자동으로 표시
+- 모든 기체의 이름·초상·설명을 처음부터 공개
+- 미연구(필요 연구명), 배양 가능, 현재 보유 상태 표시
+- 기체별 작업, 대역폭, 배양 재료 요약
+- 전체·기초·기본·첨단·최첨단 연구 단계 필터
+- 대역폭순·현지화 이름순 및 오름차순·내림차순 정렬
+- 기체 정보 카드 바로가기
+- 하단 메인 탭과 메카나이터·메이드노이드 기즈모를 각각 설정 가능
+
+Maidnoid Adventures와는 함께 사용할 수 없습니다. MA는 일반·시나리오 모드에 맞는 자체 도감을 포함합니다.
+
+---
+
+An independent codex for browsing units from the installed Silversol's Maidnoid base mod and add-ons.
+This feature originated as the codex included in Maidnoid Adventures; the standalone edition was released ahead of MA's official release.
+
+- Automatically shows only installed Maidnoid lines
+- Reveals every unit's name, portrait, and description from the start
+- Shows unresearched requirements, gestation availability, and current ownership
+- Summarizes work capabilities, bandwidth, and gestation materials
+- Filters by All, Basic, Standard, High, or Ultra mechtech tier
+- Sorts by bandwidth or localized name in either direction
+- Opens each unit's full information card
+- Separate settings for the bottom main tab and pawn gizmo
+
+Maidnoid Codex is incompatible with Maidnoid Adventures. MA includes its own codex tailored to General and Scenario modes.</description>
+</ModMetaData>

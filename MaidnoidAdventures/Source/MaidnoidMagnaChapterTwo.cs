@@ -158,7 +158,7 @@ namespace MaidnoidAdventures
                     MaidnoidMilestone.MagnaSignalDetected)
                 && !campaign.HasMilestone(
                     MaidnoidMilestone.MagnaContactEstablished)
-                && MaidnoidChapterZeroUtility.HasPlayerMechlink();
+                && MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint();
         }
 
         protected override void RunInt()
@@ -352,7 +352,7 @@ namespace MaidnoidAdventures
                     MaidnoidMilestone.MagnaSignalStabilized)
                 && !campaign.HasMilestone(
                     MaidnoidMilestone.MagnaArrivalUnlocked)
-                && MaidnoidChapterZeroUtility.HasPlayerMechlink()
+                && MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint()
                 && Find.AnyPlayerHomeMap != null;
         }
 
@@ -571,7 +571,8 @@ namespace MaidnoidAdventures
                     targetMap);
             parms.faction = faction;
             parms.forced = true;
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidArrivalMode = MaidnoidRaidArrivalUtility.ResolveDef(
+                MaidnoidRaidArrivalPolicy.EdgeDropGroups);
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.points =
                 MaidnoidCampaignThreatUtility.ApplyChapterBudget(

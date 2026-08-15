@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MechlinkRelay_ReportDesc>Transmit the current report through this colony's silvertech remote link.</MaidnoidAdventures_MechlinkRelay_ReportDesc>
+  <MaidnoidAdventures_MechlinkRelay_NoPower>The relay is not receiving power.</MaidnoidAdventures_MechlinkRelay_NoPower>
+  <MaidnoidAdventures_MechlinkRelay_NotUnlocked>Establish the Vivian division link first.</MaidnoidAdventures_MechlinkRelay_NotUnlocked>
+  <MaidnoidAdventures_SortieFrontReport_ViaRelay>Transmit frontline report by relay</MaidnoidAdventures_SortieFrontReport_ViaRelay>
+  <MaidnoidAdventures_AzurReport_ViaRelay>Transmit route report by relay</MaidnoidAdventures_AzurReport_ViaRelay>
+</LanguageData>

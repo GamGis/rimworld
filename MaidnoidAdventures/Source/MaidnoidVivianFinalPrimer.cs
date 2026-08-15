@@ -304,7 +304,13 @@ namespace MaidnoidAdventures
 
             if (targetSite != null)
             {
-                return map.Parent == targetSite;
+                if (map.Parent == targetSite)
+                {
+                    return true;
+                }
+
+                return map.Parent is PocketMapParent pocket
+                    && pocket.sourceMap?.Parent == targetSite;
             }
 
             return IsArchiveSiteMap(map);
@@ -468,14 +474,14 @@ namespace MaidnoidAdventures
 
         private static bool IsArchiveSiteMap(Map map)
         {
-            if (map?.Parent is not Site site)
+            Site site = map?.Parent as Site;
+            if (site == null
+                && map?.Parent is PocketMapParent pocket)
             {
-                return false;
+                site = pocket.sourceMap?.Parent as Site;
             }
 
-            SitePartDef archivePartDef =
-                MaidnoidVivianFinalPrimerUtility.ArchiveSitePartDef;
-            if (archivePartDef == null)
+            if (site == null)
             {
                 return false;
             }
@@ -483,7 +489,12 @@ namespace MaidnoidAdventures
             List<SitePart> parts = site.parts;
             for (int index = 0; index < parts.Count; index++)
             {
-                if (parts[index]?.def == archivePartDef)
+                string defName = parts[index]?.def?.defName;
+                if (defName
+                        == MaidnoidVivianFinalPrimerUtility
+                            .ArchiveSitePartDefName
+                    || defName
+                        == "MaidnoidAdventures_ST01UndergroundArchive")
                 {
                     return true;
                 }

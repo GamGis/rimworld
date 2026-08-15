@@ -1,0 +1,636 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace MaidnoidAdventures
+{
+    public sealed class MaidnoidSideStoryDef : Def
+    {
+        public MaidnoidOriginalLineageDef primaryLineage;
+        public List<MaidnoidOriginalLineageDef> requiredOriginals;
+        public Type workerClass;
+        public ThingDef iconThing;
+        public MaidnoidOriginalLineageDef rewardLineage;
+        public HediffDef rewardHediff;
+        public bool requiredForEnding = true;
+
+        private MaidnoidSideStoryWorker workerInt;
+
+        public MaidnoidSideStoryWorker Worker
+        {
+            get
+            {
+                if (workerInt == null
+                    && workerClass != null
+                    && typeof(MaidnoidSideStoryWorker)
+                        .IsAssignableFrom(workerClass))
+                {
+                    workerInt = (MaidnoidSideStoryWorker)
+                        Activator.CreateInstance(workerClass);
+                }
+
+                return workerInt;
+            }
+        }
+
+        public override IEnumerable<string> ConfigErrors()
+        {
+            foreach (string error in base.ConfigErrors())
+            {
+                yield return error;
+            }
+
+            if (primaryLineage == null)
+            {
+                yield return defName + " has no primaryLineage.";
+            }
+
+            if (requiredOriginals == null || requiredOriginals.Count == 0)
+            {
+                yield return defName + " has no requiredOriginals.";
+            }
+            else
+            {
+                var seen = new HashSet<MaidnoidOriginalLineageDef>();
+                for (int index = 0; index < requiredOriginals.Count; index++)
+                {
+                    MaidnoidOriginalLineageDef lineage =
+                        requiredOriginals[index];
+                    if (lineage == null)
+                    {
+                        yield return defName
+                            + " contains a null requiredOriginal.";
+                    }
+                    else if (!seen.Add(lineage))
+                    {
+                        yield return defName
+                            + " contains duplicate lineage "
+                            + lineage.defName
+                            + ".";
+                    }
+                }
+
+                if (primaryLineage != null
+                    && !requiredOriginals.Contains(primaryLineage))
+                {
+                    yield return defName
+                        + " primaryLineage is not in requiredOriginals.";
+                }
+            }
+
+            if (workerClass == null
+                || !typeof(MaidnoidSideStoryWorker)
+                    .IsAssignableFrom(workerClass)
+                || workerClass.IsAbstract)
+            {
+                yield return defName
+                    + " has no concrete MaidnoidSideStoryWorker.";
+            }
+
+            if ((rewardLineage == null) != (rewardHediff == null))
+            {
+                yield return defName
+                    + " must define rewardLineage and rewardHediff together.";
+            }
+        }
+    }
+
+    public abstract class MaidnoidSideStoryWorker
+    {
+        public abstract void Start(
+            MaidnoidSideStoryDef story,
+            Pawn primary,
+            IReadOnlyList<Pawn> participants);
+    }
+
+    public sealed partial class MaidnoidCampaignWorldComponent
+    {
+        private List<string> completedSideStoryDefNames =
+            new List<string>();
+
+        internal bool HasCompletedSideStory(MaidnoidSideStoryDef story)
+        {
+            return story != null
+                && completedSideStoryDefNames.Contains(story.defName);
+        }
+
+        internal bool TryCompleteSideStory(MaidnoidSideStoryDef story)
+        {
+            if (!IsScenario
+                || story == null
+                || HasCompletedSideStory(story))
+            {
+                return false;
+            }
+
+            completedSideStoryDefNames.Add(story.defName);
+            return true;
+        }
+
+        internal bool HasCompletedAllRequiredSideStories()
+        {
+            if (!IsScenario)
+            {
+                return false;
+            }
+
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (story.requiredForEnding
+                    && !HasCompletedSideStory(story))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void ExposeSideStories()
+        {
+            Scribe_Collections.Look(
+                ref completedSideStoryDefNames,
+                "maidnoidCompletedSideStories",
+                LookMode.Value);
+
+            if (Scribe.mode != LoadSaveMode.PostLoadInit)
+            {
+                return;
+            }
+
+            completedSideStoryDefNames ??= new List<string>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            completedSideStoryDefNames.RemoveAll(
+                defName => defName.NullOrEmpty() || !seen.Add(defName));
+        }
+    }
+
+    internal static class MaidnoidSideStoryUtility
+    {
+        private static Dictionary<
+            MaidnoidOriginalLineageDef,
+            List<MaidnoidSideStoryDef>> storiesByPrimary;
+
+        internal static IEnumerable<MaidnoidSideStoryDef> StoriesFor(
+            Pawn pawn)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            MaidnoidOriginalRecord record = progress?.FindOriginal(pawn);
+            if (progress?.IsScenario != true
+                || record?.Pawn != pawn
+                || record.State != MaidnoidOriginalState.Active
+                || record.Lineage == null)
+            {
+                yield break;
+            }
+
+            EnsureIndex();
+            if (!storiesByPrimary.TryGetValue(
+                    record.Lineage,
+                    out List<MaidnoidSideStoryDef> stories))
+            {
+                yield break;
+            }
+
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (!progress.HasCompletedSideStory(story))
+                {
+                    yield return story;
+                }
+            }
+        }
+
+        internal static bool TryResolveParticipants(
+            MaidnoidSideStoryDef story,
+            Pawn primary,
+            out List<Pawn> participants,
+            out string disabledReason)
+        {
+            participants = new List<Pawn>();
+            disabledReason = null;
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (story == null
+                || progress?.IsScenario != true
+                || primary == null
+                || !primary.Spawned
+                || primary.Faction != Faction.OfPlayer
+                || primary.Map?.IsPlayerHome != true
+                || !MaidnoidMapValidity.Exists(primary.Map))
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_NeedSettlement"
+                        .Translate();
+                return false;
+            }
+
+            if (primary.Downed || primary.Drafted)
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_PrimaryUnavailable"
+                        .Translate(primary.LabelShortCap);
+                return false;
+            }
+
+            MaidnoidOriginalRecord primaryRecord =
+                progress.FindOriginal(primary);
+            if (primaryRecord?.Lineage != story.primaryLineage
+                || primaryRecord.State != MaidnoidOriginalState.Active)
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_NeedOriginal"
+                        .Translate(story.primaryLineage?.LabelCap ?? "?");
+                return false;
+            }
+
+            List<MaidnoidOriginalLineageDef> required =
+                story.requiredOriginals;
+            for (int lineageIndex = 0;
+                lineageIndex < required.Count;
+                lineageIndex++)
+            {
+                MaidnoidOriginalLineageDef lineage = required[lineageIndex];
+                MaidnoidOriginalRecord record = FindRecord(progress, lineage);
+                if (record == null)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_NeedOriginal"
+                            .Translate(lineage.LabelCap);
+                    return false;
+                }
+
+                Pawn participant = record.Pawn;
+                if (record.State != MaidnoidOriginalState.Active
+                    || participant == null
+                    || participant.Dead
+                    || participant.Faction != Faction.OfPlayer
+                    || !participant.Spawned)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_OriginalUnavailable"
+                            .Translate(record.LastKnownLabel
+                                ?? lineage.LabelCap);
+                    return false;
+                }
+
+                if (participant.Map != primary.Map)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_NeedSameMap"
+                            .Translate(participant.LabelShortCap);
+                    return false;
+                }
+
+                if (participant.Downed || participant.Drafted)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_ParticipantUnavailable"
+                            .Translate(participant.LabelShortCap);
+                    return false;
+                }
+
+                participants.Add(participant);
+            }
+
+            if (Find.WindowStack
+                ?.IsOpen<Dialog_MaidnoidChoiceDialogue>() == true)
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_DialogueOpen".Translate();
+                return false;
+            }
+
+            return true;
+        }
+
+        internal static bool TryComplete(
+            MaidnoidSideStoryDef story,
+            IReadOnlyList<Pawn> participants)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (story == null
+                || progress?.IsScenario != true
+                || progress.HasCompletedSideStory(story))
+            {
+                return false;
+            }
+
+            Pawn rewardPawn = null;
+            if (story.rewardHediff != null)
+            {
+                rewardPawn = FindParticipant(
+                    story.rewardLineage,
+                    participants);
+                if (rewardPawn?.health?.hediffSet == null)
+                {
+                    Log.Error(
+                        "[MaidnoidAdventures] Side story "
+                        + story.defName
+                        + " could not find its reward pawn.");
+                    return false;
+                }
+
+                if (!rewardPawn.health.hediffSet.HasHediff(
+                        story.rewardHediff))
+                {
+                    Hediff added = rewardPawn.health.AddHediff(
+                        story.rewardHediff);
+                    if (added == null)
+                    {
+                        Log.Error(
+                            "[MaidnoidAdventures] Side story "
+                            + story.defName
+                            + " could not apply "
+                            + story.rewardHediff.defName
+                            + ".");
+                        return false;
+                    }
+                }
+            }
+
+            if (!progress.TryCompleteSideStory(story))
+            {
+                return false;
+            }
+
+            Thing lookTarget = rewardPawn;
+            Messages.Message(
+                "MaidnoidAdventures_SideStory_Completed".Translate(
+                    story.LabelCap,
+                    rewardPawn?.LabelShortCap ?? string.Empty),
+                lookTarget,
+                MessageTypeDefOf.PositiveEvent,
+                false);
+            return true;
+        }
+
+        private static Pawn FindParticipant(
+            MaidnoidOriginalLineageDef lineage,
+            IReadOnlyList<Pawn> participants)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            for (int index = 0; index < participants.Count; index++)
+            {
+                Pawn pawn = participants[index];
+                if (progress?.FindOriginal(pawn)?.Lineage == lineage)
+                {
+                    return pawn;
+                }
+            }
+
+            return null;
+        }
+
+        private static MaidnoidOriginalRecord FindRecord(
+            MaidnoidCampaignWorldComponent progress,
+            MaidnoidOriginalLineageDef lineage)
+        {
+            IReadOnlyList<MaidnoidOriginalRecord> records =
+                progress.OriginalRecords;
+            for (int index = 0; index < records.Count; index++)
+            {
+                MaidnoidOriginalRecord record = records[index];
+                if (record?.Lineage == lineage)
+                {
+                    return record;
+                }
+            }
+
+            return null;
+        }
+
+        private static void EnsureIndex()
+        {
+            if (storiesByPrimary != null)
+            {
+                return;
+            }
+
+            storiesByPrimary = new Dictionary<
+                MaidnoidOriginalLineageDef,
+                List<MaidnoidSideStoryDef>>();
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (story?.primaryLineage == null)
+                {
+                    continue;
+                }
+
+                if (!storiesByPrimary.TryGetValue(
+                        story.primaryLineage,
+                        out List<MaidnoidSideStoryDef> list))
+                {
+                    list = new List<MaidnoidSideStoryDef>();
+                    storiesByPrimary.Add(story.primaryLineage, list);
+                }
+
+                list.Add(story);
+            }
+        }
+    }
+
+    public sealed class TechReginaTikiSideStoryWorker
+        : MaidnoidSideStoryWorker
+    {
+        private const string ReginaDefName = "Mech_TechRegina";
+        private const string TikiDefName = "Mech_Tiki";
+        private const string ReginaPortrait =
+            "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
+        private const string TikiPortrait =
+            "Things/Pawn/Mechanoid/Tiki/Tiki_south";
+
+        private static readonly MaidnoidDialogueTone[] Tones =
+        {
+            MaidnoidDialogueTone.Warm,
+            MaidnoidDialogueTone.Direct,
+            MaidnoidDialogueTone.Playful
+        };
+
+        public override void Start(
+            MaidnoidSideStoryDef story,
+            Pawn primary,
+            IReadOnlyList<Pawn> participants)
+        {
+            Pawn regina = FindByDef(participants, ReginaDefName);
+            Pawn tiki = FindByDef(participants, TikiDefName);
+            if (story == null
+                || regina == null
+                || tiki == null
+                || Find.WindowStack == null)
+            {
+                return;
+            }
+
+            ShowScene(story, regina, tiki, participants, 1);
+        }
+
+        private static void ShowScene(
+            MaidnoidSideStoryDef story,
+            Pawn regina,
+            Pawn tiki,
+            IReadOnlyList<Pawn> participants,
+            int scene)
+        {
+            string prefix =
+                "MaidnoidAdventures_SideStory_TechReginaTiki_S"
+                + scene;
+            bool tikiLeads = scene == 2;
+            Find.WindowStack.Add(
+                new Dialog_MaidnoidChoiceDialogue(
+                    "side.techregina_tiki." + scene,
+                    tikiLeads ? TikiDefName : ReginaDefName,
+                    (prefix + "_Title").Translate(
+                        regina.LabelShortCap,
+                        tiki.LabelShortCap),
+                    (prefix + "_Intro").Translate(
+                        regina.LabelShortCap,
+                        tiki.LabelShortCap),
+                    tikiLeads ? TikiPortrait : ReginaPortrait,
+                    BuildChoices(prefix, regina, tiki),
+                    delegate
+                    {
+                        if (scene < 3)
+                        {
+                            ShowScene(
+                                story,
+                                regina,
+                                tiki,
+                                participants,
+                                scene + 1);
+                        }
+                        else
+                        {
+                            MaidnoidSideStoryUtility.TryComplete(
+                                story,
+                                participants);
+                        }
+                    },
+                    secondaryPortraitPath:
+                        tikiLeads ? ReginaPortrait : TikiPortrait));
+        }
+
+        private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices(
+            string prefix,
+            Pawn regina,
+            Pawn tiki)
+        {
+            var choices = new List<MaidnoidDialogueChoice>();
+            for (int index = 0; index < Tones.Length; index++)
+            {
+                int number = index + 1;
+                choices.Add(
+                    new MaidnoidDialogueChoice(
+                        (prefix + "_Choice" + number).Translate(
+                            regina.LabelShortCap,
+                            tiki.LabelShortCap),
+                        (prefix + "_Reply" + number).Translate(
+                            regina.LabelShortCap,
+                            tiki.LabelShortCap),
+                        Tones[index]));
+            }
+
+            return choices;
+        }
+
+        private static Pawn FindByDef(
+            IReadOnlyList<Pawn> participants,
+            string defName)
+        {
+            for (int index = 0; index < participants.Count; index++)
+            {
+                Pawn pawn = participants[index];
+                if (pawn?.def?.defName == defName)
+                {
+                    return pawn;
+                }
+            }
+
+            return null;
+        }
+    }
+
+    internal static class MaidnoidSideStoryPatches
+    {
+        public static void TryInstall(Harmony harmony)
+        {
+            MethodInfo getGizmos = AccessTools.Method(
+                typeof(Pawn),
+                nameof(Pawn.GetGizmos));
+            if (getGizmos == null)
+            {
+                throw new MissingMethodException(
+                    "Pawn.GetGizmos was not found for side stories.");
+            }
+
+            harmony.Patch(
+                getGizmos,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidSideStoryPatches),
+                    nameof(GetGizmosPostfix)));
+        }
+
+        public static IEnumerable<Gizmo> GetGizmosPostfix(
+            IEnumerable<Gizmo> values,
+            Pawn __instance)
+        {
+            foreach (Gizmo gizmo in values)
+            {
+                yield return gizmo;
+            }
+
+            foreach (MaidnoidSideStoryDef story
+                in MaidnoidSideStoryUtility.StoriesFor(__instance))
+            {
+                yield return BuildCommand(story, __instance);
+            }
+        }
+
+        private static Gizmo BuildCommand(
+            MaidnoidSideStoryDef story,
+            Pawn primary)
+        {
+            bool ready = MaidnoidSideStoryUtility.TryResolveParticipants(
+                story,
+                primary,
+                out List<Pawn> participants,
+                out string disabledReason);
+            ThingDef iconThing = story.iconThing;
+            var command = new Command_Action
+            {
+                defaultLabel =
+                    "MaidnoidAdventures_SideStory_Command".Translate(
+                        story.LabelCap),
+                defaultDesc = story.description,
+                icon = iconThing?.uiIcon ?? BaseContent.BadTex,
+                iconAngle = iconThing?.uiIconAngle ?? 0f,
+                iconOffset = iconThing?.uiIconOffset ?? Vector2.zero,
+                action = delegate
+                {
+                    story.Worker?.Start(story, primary, participants);
+                }
+            };
+
+            if (!ready)
+            {
+                command.Disable(disabledReason);
+            }
+
+            return command;
+        }
+    }
+}

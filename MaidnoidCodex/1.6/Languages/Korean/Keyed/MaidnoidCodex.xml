@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidCodex_Title>메이드노이드 도감</MaidnoidCodex_Title>
+  <MaidnoidCodex_Refresh>기록 갱신</MaidnoidCodex_Refresh>
+  <MaidnoidCodex_Open>도감 열기</MaidnoidCodex_Open>
+  <MaidnoidCodex_OpenDesc>설치된 메이드노이드 계열의 필요 연구, 배양 가능 여부와 현재 보유 현황을 확인합니다.</MaidnoidCodex_OpenDesc>
+  <MaidnoidCodex_Information>기체 정보 열기</MaidnoidCodex_Information>
+  <MaidnoidCodex_Progress>배양 가능 {0}/{1} · 보유 {2}</MaidnoidCodex_Progress>
+  <MaidnoidCodex_Collection>기체 목록</MaidnoidCodex_Collection>
+  <MaidnoidCodex_SortBandwidth>대역폭순</MaidnoidCodex_SortBandwidth>
+  <MaidnoidCodex_SortName>이름순</MaidnoidCodex_SortName>
+  <MaidnoidCodex_ResearchTierAll>전체</MaidnoidCodex_ResearchTierAll>
+  <MaidnoidCodex_ResearchTierBasic>기초</MaidnoidCodex_ResearchTierBasic>
+  <MaidnoidCodex_ResearchTierStandard>기본</MaidnoidCodex_ResearchTierStandard>
+  <MaidnoidCodex_ResearchTierHigh>첨단</MaidnoidCodex_ResearchTierHigh>
+  <MaidnoidCodex_ResearchTierUltra>최첨단</MaidnoidCodex_ResearchTierUltra>
+  <MaidnoidCodex_ResearchTierEmpty>이 연구 단계에 해당하는 기체가 없습니다.</MaidnoidCodex_ResearchTierEmpty>
+  <MaidnoidCodex_SelectEntry>기체를 선택하면 상세 정보와 현재 상태를 볼 수 있습니다.</MaidnoidCodex_SelectEntry>
+  <MaidnoidCodex_StateUnresearched>상태: 미연구 ({0})</MaidnoidCodex_StateUnresearched>
+  <MaidnoidCodex_StateNoProduction>상태: 직접 배양 불가</MaidnoidCodex_StateNoProduction>
+  <MaidnoidCodex_StateProduction>상태: 배양 가능</MaidnoidCodex_StateProduction>
+  <MaidnoidCodex_StateOwned>상태: 보유 중 ({0}기)</MaidnoidCodex_StateOwned>
+  <MaidnoidCodex_ResearchUnknown>필요 연구 확인</MaidnoidCodex_ResearchUnknown>
+  <MaidnoidCodex_Division_Common>실버테크</MaidnoidCodex_Division_Common>
+  <MaidnoidCodex_Division_Vivian>스틸비비안</MaidnoidCodex_Division_Vivian>
+  <MaidnoidCodex_Division_Lionheart>솔티라이언</MaidnoidCodex_Division_Lionheart>
+  <MaidnoidCodex_Division_Stormmarine>스톰마리나</MaidnoidCodex_Division_Stormmarine>
+  <MaidnoidCodex_Division_Azur>아주르트레일</MaidnoidCodex_Division_Azur>
+  <MaidnoidCodex_Division_Magna>마그나 포트리스</MaidnoidCodex_Division_Magna>
+  <MaidnoidCodex_SummaryWork>작업: {0}</MaidnoidCodex_SummaryWork>
+  <MaidnoidCodex_SummaryBandwidth>대역폭: {0}</MaidnoidCodex_SummaryBandwidth>
+  <MaidnoidCodex_SummaryMaterials>배양 재료: {0}</MaidnoidCodex_SummaryMaterials>
+  <MaidnoidCodex_SettingsCategory>메이드노이드 도감</MaidnoidCodex_SettingsCategory>
+  <MaidnoidCodex_SettingsMainButton>하단 메인 탭에 도감 표시</MaidnoidCodex_SettingsMainButton>
+  <MaidnoidCodex_SettingsPawnGizmo>메카나이터와 메이드노이드에 도감 명령 표시</MaidnoidCodex_SettingsPawnGizmo>
+  <MaidnoidCodex_SettingsDormant>Maidnoid Adventures와 Maidnoid Codex는 함께 사용할 수 없습니다. 중복 도감 동작을 막기 위해 독립 도감이 휴면 중입니다. 모드 목록에서 둘 중 하나를 꺼 주세요.</MaidnoidCodex_SettingsDormant>
+</LanguageData>

@@ -29,6 +29,17 @@
     </forms>
   </MaidnoidAdventures.MaidnoidOriginalLineageDef>
 
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.consti">
+    <defName>MaidnoidOriginal_Linlin</defName>
+    <label>린린</label>
+    <forms><li>Mech_Linlin</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+  <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.consti">
+    <defName>MaidnoidOriginal_Tiki</defName>
+    <label>티키</label>
+    <forms><li>Mech_Tiki</li></forms>
+  </MaidnoidAdventures.MaidnoidOriginalLineageDef>
+
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
     <defName>MaidnoidOriginal_Steelvivian</defName>
     <label>스틸비비안</label>

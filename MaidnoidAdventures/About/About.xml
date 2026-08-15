@@ -34,6 +34,9 @@
     <li>silversol.azur</li>
     <li>silversol.magna</li>
   </loadAfter>
+  <incompatibleWith>
+    <li>gg.maidnoidcodex</li>
+  </incompatibleWith>
   <description><![CDATA[
 A fan-made, permission-based addon for Silversol's Maidnoid mods.
 

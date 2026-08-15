@@ -64,6 +64,11 @@ namespace MaidnoidAdventures
             return false;
         }
 
+        public static bool HasPlayerCommandEndpoint()
+        {
+            return MaidnoidMechlinkRelayUtility.HasAnyCommandEndpoint();
+        }
+
         public static bool HasPoweredCommsConsole()
         {
             commsConsoleDef ??=

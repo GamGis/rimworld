@@ -90,7 +90,8 @@ namespace MaidnoidAdventures
                     continue;
                 }
 
-                bool mapHasMechanitor = HasMechanitor(map);
+                bool mapHasMechanitor =
+                    MaidnoidMechlinkRelayUtility.HasCommandEndpoint(map);
                 bool mapHasComms =
                     HasPoweredBuilding(map, CommsConsoleDefName);
                 bool mapHasLargeGestator =
@@ -403,26 +404,6 @@ namespace MaidnoidAdventures
             vivianSubcoreDef ??=
                 DefDatabase<ThingDef>.GetNamedSilentFail(
                     VivianSubcoreDefName);
-
-        private static bool HasMechanitor(Map map)
-        {
-            List<Pawn> colonists = map?.mapPawns?.FreeColonistsSpawned;
-            if (colonists == null)
-            {
-                return false;
-            }
-
-            for (int index = 0; index < colonists.Count; index++)
-            {
-                if (colonists[index]?.health?.hediffSet?.HasHediff(
-                        HediffDefOf.MechlinkImplant) == true)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
 
         private static bool HasPoweredBuilding(
             Map map,

@@ -80,7 +80,7 @@ namespace MaidnoidAdventures
                         .Translate();
                 }
 
-                if (!MaidnoidChapterZeroUtility.HasPlayerMechlink())
+                if (!MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint())
                 {
                     return "MaidnoidAdventures_AzurLink_NeedMechlink"
                         .Translate();
@@ -126,7 +126,7 @@ namespace MaidnoidAdventures
 
             int elapsed = now - lastCheckedTick;
             lastCheckedTick = now;
-            if (!MaidnoidChapterZeroUtility.HasPlayerMechlink()
+            if (!MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint()
                 || !MaidnoidAzurChapterTwoUtility.HasBasicMechtech()
                 || !MaidnoidChapterZeroUtility.HasPoweredCommsConsole())
             {

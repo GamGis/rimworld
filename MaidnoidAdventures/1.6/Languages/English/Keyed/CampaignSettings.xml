@@ -17,7 +17,7 @@
   <MaidnoidAdventures_Settings_CodexMainButton>Show the codex on the bottom main bar</MaidnoidAdventures_Settings_CodexMainButton>
   <MaidnoidAdventures_Settings_CodexMainButtonDesc>Show the codex button in the bottom main tab row. The Open Codex command on Controllers and Maidnoids remains available when this setting is disabled.
 
-The codex works in General mode too. There, production availability comes purely from the gestation recipe's research prerequisites, with no mission progress involved.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
+The codex is available in both General and Scenario modes. General mode follows gestation recipes and research, while Scenario mode also reflects mission progress and unique-unit unlock rules.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
 
   <MaidnoidAdventures_Briefing_Title>Maidnoid Adventures</MaidnoidAdventures_Briefing_Title>
   <MaidnoidAdventures_Briefing_Subtitle>Silvertech Expedition Link · Scenario Campaign Initiated</MaidnoidAdventures_Briefing_Subtitle>

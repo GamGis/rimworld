@@ -41,6 +41,21 @@ MA 의 `MaidnoidMapValidity.Exists` 가 그 구현이다. 맵을 캐시하는 �
 (`RitualBehaviorWorker.TryExecuteOn` 의 `playerForced` 분기가 `EndCurrentJob(InterruptForced)`).
 즉 작업 종류는 탑승을 막지 못한다. 누락은 곧 "참가자 목록에 없다"는 뜻이다.
 
+### `AncientHatch` 지하 목표물은 포켓맵 생성 중에 옮긴다
+
+Odyssey의 `MapPortal.GeneratePocketMap()`은 포켓맵을 만들기 직전에
+`PocketMapUtility.currentlyGeneratingPortal = this`를 세우고, 생성이 끝나면 null로 되돌린다.
+`AncientHatch.GetExtraGenSteps()`는 `AncientStockpile` GenStep을 돌려 실제 지하 `PocketMap`을 만든다.
+
+**함정**: 사이트의 중요 물품은 퀘스트 생성 때 `SitePart.things`라는 `ThingOwner` 안에 있다.
+지상 `GenStep_ItemStash`와 지하 상자 GenStep을 동시에 연결하면 같은 Thing의 소유자가 둘이 되거나,
+지상에 먼저 배치되어 지하 상자가 비게 된다.
+
+**해법**: 지하 전용 SitePart에는 지상 `GenStep_ItemStash`를 연결하지 않는다. 커스텀 해치가 base의
+`AncientStockpile` 뒤에 목표 GenStep을 하나 더 yield하고, 그 GenStep이
+`currentlyGeneratingPortal.Map.Parent`의 SitePart를 찾아 물품을 `Building_Crate`의 ThingOwner로
+직접 transfer한다. 포켓맵의 원래 사이트는 `PocketMapParent.sourceMap.Parent`로 역추적한다.
+
 ---
 
 ## 2. 메카노이드에 사람 기능 붙이기
@@ -55,6 +70,17 @@ MA 의 `MaidnoidMapValidity.Exists` 가 그 구현이다. 맵을 캐시하는 �
 | 수유 | `ChildcareUtility.CanFeed` 의 `Humanlike` | 산모 쪽 검사는 **여기 한 곳뿐** |
 | 젖 충전 | `HediffComp_Lactating.TryCharge` 가 `needs.food` 없으면 무동작 | 메카는 food need 가 없다 |
 | 침대 누운 각도 | `PawnRenderer.BodyAngle` 의 `pawn.RaceProps.Humanlike` | 안 열면 침대와 어긋나 가로로 눕는다 |
+
+### 새 차체의 나이 표시는 두 값을 함께 초기화한다
+
+`Pawn_AgeTracker.AgeNumberString`은 생물학적 나이와 연대기 나이가 다르면 연대기 나이를 괄호 안에
+함께 표시한다. 따라서 새로 생성한 차체를 0살로 보이게 하면서 `AgeBiologicalTicks`만 0으로 바꾸면
+기존에 뽑힌 큰 나이가 괄호 안에 남는다.
+
+**해법**: 생성 범위를 좁힌 뒤 `AgeBiologicalTicks`와 `AgeChronologicalTicks`를 모두 0으로 설정한다.
+두 setter는 각각 성장·생애 단계와 출생 절대 틱을 다시 계산한다. 0살이 유효한지는 대상 종족의
+`race.lifeStageAges` 첫 단계가 0부터 시작하는지도 확인해야 한다. 이미 저장된 폰을 일괄 보정하지 말고,
+새 차체를 실제로 생성한 경로에서만 적용하면 기존 서사와 다른 생성 경로의 연령을 보존할 수 있다.
 
 ### 메카의 `relations` 는 감독관에 연결돼 있을 때만 존재한다
 
@@ -113,12 +139,48 @@ Humanlike 게이트는 "사람이다"만 뜻하지 않는다. relations, needs.m
 `CurrentBed()` 가 null 이면 렌더러가 침대 정렬을 포기하고 바닥 눕기 각도로 그린다.
 "누웠는데 침대와 어긋나 보인다" 는 증상은 대부분 이것이다.
 
+### 비인간형은 침대 안쪽 몸 위치 보정도 받지 못한다
+
+`PawnRenderer.GetBodyPos`의 침대 분기는 `CurrentBed()`가 있어도 `pawn.RaceProps.Humanlike`가 아니면
+실행되지 않는다. 사람형은 `BaseHeadOffsetAt(South).z + bodyType.bedOffset + bed_pawnDrawOffset`만큼
+침대가 바라보는 방향으로 이동하지만, 메카는 수면 칸 중심에 그대로 남아 큰 그래픽의 머리가 침대 밖으로
+튀어나와 보일 수 있다.
+
+메카에 `story`를 임시로 만들거나 전역 렌더 패치를 추가하지 않는다. 전용 침대 잡의
+`JobDriver.ForcedBodyOffset`에서 실제로 해당 침대에 누운 동안만 `bed.Rotation.FacingCell` 방향으로
+보정한다. 이 값은 `Pawn_DrawTracker.DrawPos`에 합산되므로 본체와 폰에 붙은 충전 모트가 함께 이동하고,
+이동 중이거나 일어난 뒤에는 자동으로 0이 된다.
+
 ### 충전 상태를 세우면 자세가 무너진다
 
 `PawnUtility.GetPosture` 가 `p.IsCharging()` 이면 자세를 **무조건 Standing 으로** 되돌린다.
 `IsCharging()` 은 `needs.energy.currentCharger != null` 이다.
 
 메카를 눕히면서 충전시키려면 `currentCharger` 를 설정하면 안 된다. 세우는 순간 침대에 서 있는 그림이 된다.
+
+### `Graphic_PawnBodySilhouette`는 침대의 폰에게 `story`가 있다고 가정한다
+
+`Mote_MechCharging`을 비롯한 몸 실루엣 모트는 `Graphic_PawnBodySilhouette.DrawWorker`를 쓴다.
+이 그래픽은 연결된 폰의 `CurrentBed()`가 null이 아니면 침대 정렬 오프셋을 계산하면서
+`pawn.story.bodyType.bedOffset`을 null 검사 없이 읽는다. 바닐라 메카는 침대에 눕지 않으므로 드러나지 않지만,
+침대에 누운 메카는 `story`가 없어 매 프레임 `NullReferenceException`이 난다.
+
+`PawnRenderer.BaseHeadOffsetAt`도 안전한 공통 렌더 함수가 아니다. 내부 첫 줄에서 다시
+`pawn.story.bodyType.headOffset`을 읽으므로, `bedOffset`만 null-safe로 바꾸고 이 메서드를 남기면 같은
+NRE가 한 단계 뒤에서 재발한다. VEF가 이 메서드에 postfix를 붙인 환경에서도 예외는 postfix보다 앞선
+바닐라 본문에서 먼저 발생한다.
+
+또한 바닐라 몸 실루엣은 마지막 그리기 직전에 침대의 `bed_showSleeperBody`를 따른다.
+`BasicBedBase`는 이 값이 false라서, 충전 침대 전용 그래픽이 해당 조건까지 그대로 복제하면 오류 없이
+아무 효과도 그리지 않는다. 이 값은 본체를 침구 아래 숨길지 정하는 정책이다. 충전 에너지 오버레이는
+본체와 별개이므로 전용 모트에서 몸체 Mesh를 무조건 그린다.
+
+**해법**: 바닐라 `Graphic_PawnBodySilhouette`를 침대의 메카에 직접 쓰지 않는다. 단순 연출이면
+`Graphic_MoteWithAgeSecs` 같은 독립 그래픽으로 교체한다. 원래 몸 실루엣이 꼭 필요하면 전역 Prefix로
+다른 모드의 효과까지 막지 말고, 해당 모트 전용 `Graphic_Mote`가 비인간형 몸체 렌더 경로만 소유하게
+한다. 메카의 `Pawn.DrawPos`를 몸체 기준점으로 그대로 쓰고 사람용 `bedOffset`과 `BaseHeadOffsetAt`은
+둘 다 호출하지 않는다. `bed_showSleeperBody`도 충전 오버레이에는 적용하지 않고, 바닐라의 색·셰이더·
+머티리얼 속성은 그대로 유지한다.
 
 ### 예약 maxPawns 는 바닐라와 정확히 맞춰야 한다
 
@@ -413,6 +475,19 @@ PlayerCanSell => tradeability == Sellable || All
 즉시 생성하면 현재 피해 열거에 다시 잡힐 수 있으므로 다음 `WorldComponentTick`에 배치한다. 복구할
 때는 월드 폰에서 제거한 뒤 새 컨테이너에 넣어 참조 소유자를 하나로 유지한다.
 
+### 완성된 배양 폰은 반출 작업 전에 이미 전역 폰 검색에 잡힌다
+
+`Bill_Mech.BillTick`이 마지막 배양 주기를 끝내면 먼저 `FormingState.Formed`로 바꾸고
+`Building_MechGestator.Notify_FormingCompleted()`를 호출한다. 이 메서드는 완성 폰을 생성해 배양기
+`innerContainer`에 넣는다. 이후 메카나이터가 수행하는 마지막 300틱 `DoBill`이 폰을 꺼내고 빌을
+초기화한다.
+
+따라서 고유 개체 중복 검사에서 `PawnsFinder.All_AliveOrDead`만 보면, 배양기 안의 완성 폰을 이미
+보유한 개체로 세어 바로 그 폰을 꺼낼 현재 빌까지 차단할 수 있다. 새 빌과 `Gathering` 단계에는
+중복 제한을 적용하되, 해당 작업대의 `ActiveBill`이며 상태가 `Preparing`, `Forming`, `Formed`인
+`Bill_Autonomous`는 이미 확정된 생산 실행으로 보고 끝까지 허용한다. 단순히 모든 `currentBill`을
+허용하면 대기열의 두 번째 고유 개체 빌까지 열리므로 활성 빌 소유권도 함께 확인한다.
+
 ### 다인 사랑나누기는 원래 Lovin 한 쌍을 교체하지 않는다
 
 바닐라 `JobDriver_Lovin`은 첫 폰이 시작될 때 상대에게 두 번째 `JobDefOf.Lovin` 잡을 직접 시작한다.
@@ -423,6 +498,17 @@ PlayerCanSell => tradeability == Sellable || All
 첫 폰이고 첫 폰의 현재 Lovin 잡 A가 새 잡 소유자인지 상호 확인하면 최초 JobGiver 호출과 구분된다.
 원래 한 쌍은 그대로 두고 추가 참가자만 동기화 잡에 넣으며, 참가 보상은 첫 `GotSomeLovin` 발생 때
 한 번만 지급한다.
+
+### 운반할 물건의 `Despawned` 실패 조건은 집기 전 toil에만 붙인다
+
+`Toils_Haul.StartCarryThing`은 물건을 폰의 운반 컨테이너로 옮기고 같은 물건으로 잡 대상을
+갱신한다. 이때 물건은 정상적으로 지도에서 디스폰된다. JobDriver 전체에
+`FailOnDespawnedNullOrForbidden(targetIndex)`를 붙이면 물건을 성공적으로 집은 직후부터 그 잡이
+자기 실패 조건을 만족해 조용히 종료된다.
+
+운반 대상의 디스폰·금지 검사는 `GotoThing(...).FailOnDespawnedNullOrForbidden(...)`처럼 집으러
+가는 toil에만 붙인다. 집은 뒤에는 운반 컨테이너의 `CarriedThing`이 null·파괴되었는지를 검사한다.
+고정된 상대나 좌석처럼 끝까지 지도에 남아야 하는 대상만 JobDriver 전체에서 디스폰을 감시한다.
 
 ### 외부 종족 PawnKind를 다른 세력 편제에 빌리면 제노타입 출처도 바뀐다
 
@@ -437,6 +523,18 @@ PlayerCanSell => tradeability == Sellable || All
 전투력이 매우 높은 종족은 그 몫을 감쇠해야, 고급 장비 종족 하나가 선택 가중치를 독점하지 않는다.
 평균 가중치만으로는 연속 추첨을 막지 못하므로, 고전투력 외부 용병의 편제당 상한은
 `PawnGroupMakerUtility.PawnGenOptionValid`에서 대상 세력·빌려온 PawnKind 조합에만 적용한다.
+
+### 폰 장비 생성 시점에는 아직 맵과 스폰 위치가 없다
+
+`PawnWeaponGenerator.TryGenerateWeaponFor`는 폰이 맵에 배치되기 전에
+`Pawn_EquipmentTracker.AddEquipment`를 호출한다. 이 경로를 패치한 코드가 `pawn.Map`,
+`pawn.DrawPos`, 전투 문구나 모트를 곧바로 사용하면 폰 한 명의 생성뿐 아니라 이를 감싼
+`PawnGroupMakerUtility.GeneratePawns` 전체가 예외로 중단될 수 있다. 현장에는 별도 경로로
+보장한 대장 한 명만 남고, 퀘스트 설명의 예상 호위 인원과 실제 맵이 크게 어긋나는 형태로 보인다.
+
+장비·의복 이동 자체가 생성 중에도 필요한 동작이면 그 기능을 차단하지 않는다. 화면 효과만
+`pawn.Spawned && pawn.Map != null`일 때 허용한다. 선택 모드 호환 패치는 타입과 정확한 메서드
+시그니처를 런타임에 확인하고, 대상 모드가 없을 때는 아무 일도 하지 않아야 한다.
 
 ---
 

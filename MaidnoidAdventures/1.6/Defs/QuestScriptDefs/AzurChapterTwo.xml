@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 1편 - 끊어진 위성 회선\n\n신 셴롱 비행 편대의 지휘 로그에서 복원한 ST-02 전용 회선은 아직 불안정합니다. 메크링크와 전력이 공급되는 통신기를 유지하고, 기본 기계공학 연구를 마쳐 아주르트레일의 장거리 항법 자료를 받아내야 합니다.\n\n필요 조건이 모두 유지되는 동안 6시간의 회선 보정이 진행됩니다. 정전되거나 조건이 부족하면 진행은 일시 정지되지만 초기화되지는 않습니다.</li>
+        <li>questDescription->2장 1편 - 끊어진 위성 회선\n\n신 셴롱 비행 편대의 지휘 로그에서 복원한 ST-02 전용 회선은 아직 불안정합니다. 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기와 전력이 공급되는 통신기를 유지하고, 기본 기계공학 연구를 마쳐 아주르트레일의 장거리 항법 자료를 받아내야 합니다.\n\n필요 조건이 모두 유지되는 동안 6시간의 회선 보정이 진행됩니다. 정전되거나 조건이 부족하면 진행은 일시 정지되지만 초기화되지는 않습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -434,7 +434,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 6편 - 전선 보고\n\n두 항로의 개척과 항법 자료 분석이 끝났습니다. 마지막 보복전에 들어갈 시점은 플레이어가 정합니다.\n\n정착지에서 인간 정착민을 선택한 뒤 아주르트레일 또는 메크링크 보유자를 우클릭하고 ‘광역 항로 준비 완료’를 선택해야 합니다.</li>
+        <li>questDescription->2장 6편 - 전선 보고\n\n두 항로의 개척과 항법 자료 분석이 끝났습니다. 마지막 보복전에 들어갈 시점은 플레이어가 정합니다.\n\n정착지에서 인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 ‘광역 항로 준비 완료’를 선택해야 합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

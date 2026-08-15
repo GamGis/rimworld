@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SideStory_Command>외전: {0}</MaidnoidAdventures_SideStory_Command>
+  <MaidnoidAdventures_SideStory_NeedSettlement>살아 있는 플레이어 정착지 지도에서 진행해야 합니다.</MaidnoidAdventures_SideStory_NeedSettlement>
+  <MaidnoidAdventures_SideStory_PrimaryUnavailable>{0}(이)가 쓰러졌거나 징집된 상태입니다.</MaidnoidAdventures_SideStory_PrimaryUnavailable>
+  <MaidnoidAdventures_SideStory_NeedOriginal>{0} 오리지널 기체가 필요합니다.</MaidnoidAdventures_SideStory_NeedOriginal>
+  <MaidnoidAdventures_SideStory_OriginalUnavailable>{0}(이)가 사망·파견·백업 상태이므로 참여할 수 없습니다.</MaidnoidAdventures_SideStory_OriginalUnavailable>
+  <MaidnoidAdventures_SideStory_NeedSameMap>{0}(이)가 같은 정착지 지도에 있어야 합니다.</MaidnoidAdventures_SideStory_NeedSameMap>
+  <MaidnoidAdventures_SideStory_ParticipantUnavailable>{0}(이)가 쓰러졌거나 징집된 상태입니다.</MaidnoidAdventures_SideStory_ParticipantUnavailable>
+  <MaidnoidAdventures_SideStory_DialogueOpen>다른 대화를 먼저 마쳐야 합니다.</MaidnoidAdventures_SideStory_DialogueOpen>
+  <MaidnoidAdventures_SideStory_Completed>외전 ‘{0}’ 완료. {1}에게 변화가 생겼습니다.</MaidnoidAdventures_SideStory_Completed>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>마지막 나사 - 과다한 소모 기록</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>충전소 기록을 훑던 {0}(이)가 {1}(을)를 불러 세웁니다. 같은 양의 채굴과 운반을 끝낸 다른 소형 기체보다 전력 소모가 반복해서 높았습니다.\n\n“싸게 만들었으니까요. 그래도 맡은 일은 전부 했어요.”\n\n{1}(이)가 대수롭지 않게 답하자 {0}(은)는 한동안 오래된 설계표만 바라봅니다.\n\n“성능 부족 아님. 설계 책임은… 제 쪽입니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>“{1}(이)가 잘못한 건 하나도 없네. 같이 살펴보자.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>{0}(이)가 짧게 고개를 끄덕입니다.\n\n“동의합니다. 결함과 개체 평가는 분리해야 합니다.”\n\n{1}(은)는 그제야 충전 단자에서 손을 떼고 두 사람 곁으로 다가옵니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>“문제 범위부터 정확히 정리해 줘.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>“배양 절차는 차체 외부 조건. 현재 수정 불필요. 운용 중 손실은 세 결합부에서 발생.”\n\n{0}(은)는 짧고 정확하게 답한 뒤 {1} 앞에 설계도를 펼칩니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>“나사 하나 아낀 청구서가 이제 온 건가?”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>“청구서는 없습니다.”\n\n잠시 침묵하던 {0}(이)가 {1}의 웃는 얼굴을 번갈아 봅니다.\n\n“…농담으로 분류했습니다. 수정 검토는 계속합니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>마지막 나사 - 바꾸지 않을 것</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>{0}(이)가 제시한 가장 빠른 수정안은 값싼 결합부를 통째로 교체하는 것입니다. 수치만 보면 간단한 일이지만 {1}(은)는 정비대 위로 올라가지 않고 묻습니다.\n\n“전부 고치면, 전 더는 티키가 아닌가요?”\n\n{0}(은)는 곧바로 답하지 못합니다. 필요한 단어를 찾지 못한 듯 손가락으로 설계도의 모서리만 누릅니다.\n\n“…그거. 동일성 보존 조건을 먼저 정해야 합니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>“고쳐도 {1}(은)는 {1}(이)야.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>{1}(은)는 한참 생각한 뒤 정비대 위에 올라앉습니다.\n\n“그럼 덜 피곤해지는 정도는 괜찮아요.”\n\n{0}(은)는 그 말을 설계 조건의 첫 줄에 그대로 적습니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>“차체와 기억은 그대로. 결함만 최소한으로 보완하자.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>“조건 확인. 전면 교체안 폐기. 단일 지점 보강으로 재계산합니다.”\n\n{0}의 답을 들은 {1}(이)가 안심한 듯 작은 다리를 흔듭니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>“나사 하나로 이름이 바뀐다면 나도 매일 다른 사람이겠네.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>{1}(이)가 웃음을 터뜨립니다. {0}(은)는 잠시 당신을 스캔합니다.\n\n“유기체의 체결 부품 수는… 비유로 판단. 의도는 이해했습니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>마지막 나사 - 플라스틸 한 조각</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>재계산을 끝낸 {0}의 손바닥에는 플라스틸 나사 하나만 놓여 있습니다. 전력 손실이 가장 컸던 결합부 하나를 보완하면 나머지 저가형 구조는 그대로 남길 수 있습니다.\n\n“개체 특성 보존. 운용 효율 개선. 자재 추가량, 플라스틸 나사 하나.”\n\n{1}(은)는 나사를 양손으로 받아 들고 잠시 들여다보다가 {0}에게 돌려줍니다.\n\n“그럼 이건 새 몸이 아니라, 제가 덜 지치게 해 주는 선물이네요.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>“둘이 결정했으면 시작하자.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>{0}(은)는 조심스럽게 {1}의 결합부를 열고 나사를 고정합니다. 정비는 짧았지만, 마지막 토크 값만은 세 번 확인합니다.\n\n“완료. 이제 이전보다 오래 일할 수 있습니다. 무리해도 된다는 뜻은 아닙니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>“수정 내역을 오리지널 기록에 남겨 줘.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>“기록명 ‘플라스틸 나사’. 개체명과 설계 계보는 변경 없음.”\n\n{0}(은)는 정비 기록을 닫고 {1}의 전력 흐름이 안정되는 것을 끝까지 확인합니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>“플라스틸 하나로 최고급 티키가 됐네.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>“최고급 규격으로의 변경은 없습니다.”\n\n{0}(이)가 진지하게 정정하자 {1}(이)가 먼저 대답합니다.\n\n“그래도 통제관에게는 제가 최고급이래요.”\n\n“…그 평가는 허용합니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>
+</LanguageData>

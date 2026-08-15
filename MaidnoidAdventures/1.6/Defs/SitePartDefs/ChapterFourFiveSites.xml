@@ -34,6 +34,14 @@
     <order>401</order>
     <genStep Class="GenStep_Power" />
   </GenStepDef>
+  <GenStepDef>
+    <defName>MaidnoidAdventures_GraceWorkshopTerminal</defName>
+    <linkWithSite>MaidnoidAdventures_GraceWorkshop</linkWithSite>
+    <order>402</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidMissionTerminal">
+      <terminalDef>MaidnoidAdventures_EncryptedFieldTerminal</terminalDef>
+    </genStep>
+  </GenStepDef>
 
   <SitePartDef>
     <defName>MaidnoidAdventures_ShieldTrialOutpost</defName>
@@ -173,5 +181,13 @@
     <linkWithSite>MaidnoidAdventures_ShepherdiTrail</linkWithSite>
     <order>401</order>
     <genStep Class="GenStep_Power" />
+  </GenStepDef>
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShepherdiTrailTerminal</defName>
+    <linkWithSite>MaidnoidAdventures_ShepherdiTrail</linkWithSite>
+    <order>402</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidMissionTerminal">
+      <terminalDef>MaidnoidAdventures_EncryptedFieldTerminal</terminalDef>
+    </genStep>
   </GenStepDef>
 </Defs>

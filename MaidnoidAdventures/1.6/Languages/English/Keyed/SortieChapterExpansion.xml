@@ -10,7 +10,7 @@
   <MaidnoidAdventures_SortieAftermath_WreckageLabel>Recovery-team wreckage analysis</MaidnoidAdventures_SortieAftermath_WreckageLabel>
   <MaidnoidAdventures_SortieAftermath_WreckageText>Reconstructing the foreman's equipment and damaged communications confirms that the subcore was not mere loot. Unica intended to compare its ST-01 access signature against local gestation records to produce degraded copies or inject false authentication into Sortie's command network.\n\nThe wreckage also contains identification codes for a small Neo-Shenlong flight squadron. Sortie confirms the signal but withholds any response until the player approves the local frontline report.</MaidnoidAdventures_SortieAftermath_WreckageText>
 
-  <MaidnoidAdventures_SortieFrontReport_Awaiting>When ready, right-click SortieLion or a colonist with a mechlink to approve the local frontline report.</MaidnoidAdventures_SortieFrontReport_Awaiting>
+  <MaidnoidAdventures_SortieFrontReport_Awaiting>When ready, right-click SortieLion or a mechlink bearer, or select a powered silvertech remote link relay to approve the local frontline report.</MaidnoidAdventures_SortieFrontReport_Awaiting>
   <MaidnoidAdventures_SortieFrontReport_Complete>Local frontline readiness has been approved.</MaidnoidAdventures_SortieFrontReport_Complete>
   <MaidnoidAdventures_SortieFrontReport_ToSortie>Receive the local frontline report from SortieLion</MaidnoidAdventures_SortieFrontReport_ToSortie>
   <MaidnoidAdventures_SortieFrontReport_ViaMechlink>Transmit local frontline readiness via mechlink</MaidnoidAdventures_SortieFrontReport_ViaMechlink>

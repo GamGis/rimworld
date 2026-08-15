@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_HackObjective_Scout_Active>Hack the encrypted field terminal at the scout camp to recover its communications log. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Scout_Active>
+  <MaidnoidAdventures_HackObjective_Scout_Complete>The Unica scout camp communications log has been recovered.</MaidnoidAdventures_HackObjective_Scout_Complete>
+  <MaidnoidAdventures_HackObjective_Beacon_Active>Hack the encrypted field terminal at the Shenlong relay to recover the beacon navigation log. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Beacon_Active>
+  <MaidnoidAdventures_HackObjective_Beacon_Complete>The one-way beacon navigation log has been recovered.</MaidnoidAdventures_HackObjective_Beacon_Complete>
+  <MaidnoidAdventures_HackObjective_Grace_Active>Hack the encrypted field terminal at the dormant handler relay to recover ST-07's work log and identity credentials. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Grace_Active>
+  <MaidnoidAdventures_HackObjective_Grace_Complete>ST-07's work log and identity credentials have been recovered.</MaidnoidAdventures_HackObjective_Grace_Complete>
+  <MaidnoidAdventures_HackObjective_Trail_Active>Hack the encrypted field terminal at Observation Post 002 to reconstruct Shepherdi's final refuge coordinates. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Trail_Active>
+  <MaidnoidAdventures_HackObjective_Trail_Complete>Shepherdi's final refuge coordinates have been reconstructed.</MaidnoidAdventures_HackObjective_Trail_Complete>
+</LanguageData>

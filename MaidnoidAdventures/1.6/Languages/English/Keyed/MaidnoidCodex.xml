@@ -12,12 +12,18 @@
   <MaidnoidAdventures_Codex_UnknownDescription>This unit has not been identified. Encounter it or unlock its production line to reveal its records.</MaidnoidAdventures_Codex_UnknownDescription>
   <MaidnoidAdventures_Codex_StateUnknown>Status: unidentified</MaidnoidAdventures_Codex_StateUnknown>
   <MaidnoidAdventures_Codex_StateEncountered>Status: encounter recorded</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateResearchPending>Status: production authorized · research pending ({0})</MaidnoidAdventures_Codex_StateResearchPending>
   <MaidnoidAdventures_Codex_StateProduction>Status: production line unlocked</MaidnoidAdventures_Codex_StateProduction>
   <MaidnoidAdventures_Codex_StateOwned>Status: colony owns {0}</MaidnoidAdventures_Codex_StateOwned>
   <MaidnoidAdventures_Codex_NoProductionRecipe>Production: cannot be gestated directly</MaidnoidAdventures_Codex_NoProductionRecipe>
   <MaidnoidAdventures_Codex_UniqueNoProduction>Production: unique personality units cannot be gestated directly</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_UniqueProductionReady>Production: unique personality pattern secured ({0}, limit one)</MaidnoidAdventures_Codex_UniqueProductionReady>
+  <MaidnoidAdventures_Codex_UniqueProductionResearchPending>Production: unique personality gestation authorized · research pending ({0}, required research: {1}, limit one)</MaidnoidAdventures_Codex_UniqueProductionResearchPending>
+  <MaidnoidAdventures_Codex_UniqueProductionLocked>Production: pattern unlocked through story progress ({0}, one unique identity)</MaidnoidAdventures_Codex_UniqueProductionLocked>
   <MaidnoidAdventures_Codex_ProductionReady>Production: available ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionResearchPending>Production: line authorized · research pending ({0}, required research: {1})</MaidnoidAdventures_Codex_ProductionResearchPending>
   <MaidnoidAdventures_Codex_ProductionLocked>Production: line or research locked ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_ResearchUnknown>check required research</MaidnoidAdventures_Codex_ResearchUnknown>
   <MaidnoidAdventures_Codex_Division_Common>SilverTech</MaidnoidAdventures_Codex_Division_Common>
   <MaidnoidAdventures_Codex_Division_Vivian>SteelVivian</MaidnoidAdventures_Codex_Division_Vivian>
   <MaidnoidAdventures_Codex_Division_Lionheart>SortieLion</MaidnoidAdventures_Codex_Division_Lionheart>

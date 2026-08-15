@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidCodex_Title>Maidnoid Codex</MaidnoidCodex_Title>
+  <MaidnoidCodex_Refresh>Refresh records</MaidnoidCodex_Refresh>
+  <MaidnoidCodex_Open>Open codex</MaidnoidCodex_Open>
+  <MaidnoidCodex_OpenDesc>Review required research, gestation availability, and current ownership for installed Maidnoid lines.</MaidnoidCodex_OpenDesc>
+  <MaidnoidCodex_Information>Open unit information</MaidnoidCodex_Information>
+  <MaidnoidCodex_Progress>Gestation available {0}/{1} · Owned {2}</MaidnoidCodex_Progress>
+  <MaidnoidCodex_Collection>Unit list</MaidnoidCodex_Collection>
+  <MaidnoidCodex_SortBandwidth>Bandwidth</MaidnoidCodex_SortBandwidth>
+  <MaidnoidCodex_SortName>Name (A–Z)</MaidnoidCodex_SortName>
+  <MaidnoidCodex_ResearchTierAll>All</MaidnoidCodex_ResearchTierAll>
+  <MaidnoidCodex_ResearchTierBasic>Basic</MaidnoidCodex_ResearchTierBasic>
+  <MaidnoidCodex_ResearchTierStandard>Standard</MaidnoidCodex_ResearchTierStandard>
+  <MaidnoidCodex_ResearchTierHigh>High</MaidnoidCodex_ResearchTierHigh>
+  <MaidnoidCodex_ResearchTierUltra>Ultra</MaidnoidCodex_ResearchTierUltra>
+  <MaidnoidCodex_ResearchTierEmpty>No units belong to this research tier.</MaidnoidCodex_ResearchTierEmpty>
+  <MaidnoidCodex_SelectEntry>Select a unit to review its details and current status.</MaidnoidCodex_SelectEntry>
+  <MaidnoidCodex_StateUnresearched>Status: unresearched ({0})</MaidnoidCodex_StateUnresearched>
+  <MaidnoidCodex_StateNoProduction>Status: cannot be gestated directly</MaidnoidCodex_StateNoProduction>
+  <MaidnoidCodex_StateProduction>Status: gestation available</MaidnoidCodex_StateProduction>
+  <MaidnoidCodex_StateOwned>Status: owned ({0})</MaidnoidCodex_StateOwned>
+  <MaidnoidCodex_ResearchUnknown>check required research</MaidnoidCodex_ResearchUnknown>
+  <MaidnoidCodex_Division_Common>SilverTech</MaidnoidCodex_Division_Common>
+  <MaidnoidCodex_Division_Vivian>SteelVivian</MaidnoidCodex_Division_Vivian>
+  <MaidnoidCodex_Division_Lionheart>SortieLion</MaidnoidCodex_Division_Lionheart>
+  <MaidnoidCodex_Division_Stormmarine>StormMarina</MaidnoidCodex_Division_Stormmarine>
+  <MaidnoidCodex_Division_Azur>Azurtrail</MaidnoidCodex_Division_Azur>
+  <MaidnoidCodex_Division_Magna>Magna Fortress</MaidnoidCodex_Division_Magna>
+  <MaidnoidCodex_SummaryWork>Work: {0}</MaidnoidCodex_SummaryWork>
+  <MaidnoidCodex_SummaryBandwidth>Bandwidth: {0}</MaidnoidCodex_SummaryBandwidth>
+  <MaidnoidCodex_SummaryMaterials>Gestation materials: {0}</MaidnoidCodex_SummaryMaterials>
+  <MaidnoidCodex_SettingsCategory>Maidnoid Codex</MaidnoidCodex_SettingsCategory>
+  <MaidnoidCodex_SettingsMainButton>Show the codex on the bottom main bar</MaidnoidCodex_SettingsMainButton>
+  <MaidnoidCodex_SettingsPawnGizmo>Show the codex command on mechanitors and Maidnoids</MaidnoidCodex_SettingsPawnGizmo>
+  <MaidnoidCodex_SettingsDormant>Maidnoid Adventures and Maidnoid Codex cannot be used together. The standalone codex is dormant to prevent duplicate codex behavior. Disable one of the two mods.</MaidnoidCodex_SettingsDormant>
+</LanguageData>

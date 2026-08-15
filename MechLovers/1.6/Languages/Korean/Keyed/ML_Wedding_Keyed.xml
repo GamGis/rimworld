@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Engage>{0}에게 청혼하기</MechLovers_Engage>
   <MechLovers_Engage_NotLovers>아직 연인이 아니다</MechLovers_Engage_NotLovers>
-  <MechLovers_Engage_NeedRing>결혼 반지가 필요하다</MechLovers_Engage_NeedRing>
+  <MechLovers_Engage_NeedRing>반지를 먼저 나눠야 한다 (우클릭 → 반지 끼워주기)</MechLovers_Engage_NeedRing>
   <MechLovers_Engage_AlreadyEngaged>이미 약혼했다</MechLovers_Engage_AlreadyEngaged>
   <MechLovers_Engage_AlreadyMarried>이미 부부다</MechLovers_Engage_AlreadyMarried>
   <MechLovers_Engage_HasOtherFiance>{0}(와)과 약혼한 상태다</MechLovers_Engage_HasOtherFiance>

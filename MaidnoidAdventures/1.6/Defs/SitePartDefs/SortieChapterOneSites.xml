@@ -44,6 +44,15 @@
     <genStep Class="GenStep_Power" />
   </GenStepDef>
 
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCampTerminal</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>404</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidMissionTerminal">
+      <terminalDef>MaidnoidAdventures_EncryptedFieldTerminal</terminalDef>
+    </genStep>
+  </GenStepDef>
+
   <SitePartDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaSupplyRelay</defName>
     <label>유니카 보급 중계 거점</label>

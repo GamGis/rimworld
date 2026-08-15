@@ -65,7 +65,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 2편 - 거함의 잔향\n\n스틸모르건이 숨겨 둔 단방향 표지기 하나가 신 셴롱 상회의 손에 들어갔습니다. 그들은 표지기를 임시 중계소에 연결해 점프 엔진 서명과 포격 좌표를 역추적하고 있습니다.\n\n[allSitePartsDescriptions]\n\n중계소를 무력화하고 표지기의 항법 기록을 회수해야 합니다. 스코어와 경품은 원본 모르건 회선이 관리하며, 이 임무는 별도 점수를 지급하지 않습니다.</li>
+        <li>questDescription->3장 2편 - 거함의 잔향\n\n스틸모르건이 숨겨 둔 단방향 표지기 하나가 신 셴롱 상회의 손에 들어갔습니다. 그들은 표지기를 임시 중계소에 연결해 점프 엔진 서명과 포격 좌표를 역추적하고 있습니다.\n\n[allSitePartsDescriptions]\n\n중계소의 암호화 현장 단말기를 해킹해 표지기의 항법 기록을 회수해야 합니다. 적을 모두 쓰러뜨릴 필요는 없습니다. 스코어와 경품은 원본 모르건 회선이 관리하며, 이 임무는 별도 점수를 지급하지 않습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -116,17 +116,24 @@
         <li Class="QuestNode_SpawnWorldObjects">
           <worldObjects>$site</worldObjects>
         </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidHackObjective">
+          <site>$site</site>
+          <terminalDefName>MaidnoidAdventures_EncryptedFieldTerminal</terminalDefName>
+          <outSignalComplete>BeaconRecordsHacked</outSignalComplete>
+          <activeDescriptionKey>MaidnoidAdventures_HackObjective_Beacon_Active</activeDescriptionKey>
+          <completedDescriptionKey>MaidnoidAdventures_HackObjective_Beacon_Complete</completedDescriptionKey>
+        </li>
         <li Class="QuestNode_Signal">
-          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <inSignal>BeaconRecordsHacked</inSignal>
           <node Class="QuestNode_Sequence">
             <nodes>
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>단방향 표지기 회수</label>
-                <text>신 셴롱의 임시 중계소가 무력화되었습니다. 해체 중이던 표지기에서 거대한 함선의 좌표가 아니라, 함선과 연결된 소형 기체를 호출하기 위한 잘린 항법 기록이 발견되었습니다.\n\n스틸모르건은 이 정도면 회선을 다시 맞출 수 있다며 하루의 분석 시간을 요구합니다.</text>
+                <text>신 셴롱의 임시 중계소에서 항법 기록을 빼냈습니다. 해체 중이던 표지기에는 거대한 함선의 좌표가 아니라, 함선과 연결된 소형 기체를 호출하기 위한 잘린 항법 기록이 남아 있었습니다.\n\n스틸모르건은 이 정도면 회선을 다시 맞출 수 있다며 하루의 분석 시간을 요구합니다.</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
-                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <inSignalSuccess>BeaconRecordsHacked</inSignalSuccess>
                 <milestone>MagnaBeaconRecovered</milestone>
               </li>
               <li Class="QuestNode_End">
@@ -289,7 +296,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 5편 - 첫 포격선\n\n표지기를 잃은 신 셴롱 상회가 점프 엔진 기록을 회수하기 위해 지상 타격대를 보냈습니다. 마그나는 이것을 자신의 현지 기체와 통제관의 지휘 체계를 시험할 첫 전투로 삼겠다고 합니다.\n\n며칠 이내 도착하는 타격대를 격퇴해야 합니다. 완료 점수는 따로 주지 않으며, 처치한 적대 메카노이드의 스코어만 원본 규칙대로 기록됩니다.</li>
+        <li>questDescription->3장 5편 - 첫 포격선\n\n표지기를 잃은 신 셴롱 상회가 점프 엔진 기록을 회수하기 위해 강하 타격대를 보냈습니다. 마그나는 이것을 자신의 현지 기체와 통제관의 지휘 체계를 시험할 첫 전투로 삼겠다고 합니다.\n\n며칠 이내 분산 강하하는 타격대를 격퇴해야 합니다. 완료 점수는 따로 주지 않으며, 처치한 적대 메카노이드의 스코어만 원본 규칙대로 기록됩니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

@@ -197,10 +197,11 @@ namespace MaidnoidAdventures
                 roster.Add(shurike);
                 roster.Add(honeywing);
             }
-            if (!MaidnoidFixedRaidUtility.TrySpawnEdgeAssault(
+            if (!MaidnoidFixedRaidUtility.TrySpawnAssault(
                 targetMap,
                 faction,
                 roster,
+                MaidnoidRaidArrivalPolicy.EdgeDropGroups,
                 "MaidnoidAdventures_ChapterTwo_RaidLabel".Translate(),
                 "MaidnoidAdventures_ChapterTwo_RaidText"
                     .Translate(faction.Name),

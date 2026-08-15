@@ -11,11 +11,11 @@
   <ResearchProjectDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>GG_ClosedWaterEcology</defName>
     <label>폐쇄 수계 양식</label>
-    <description>중력선처럼 좁고 닫힌 수역에서도 어군이 유지되도록 순환과 먹이 사슬을 설계하는 기술.
+    <description>중력선처럼 좁고 닫힌 수역에서도 어군이 유지되도록 순환과 먹이 사슬을 설계하는 기술입니다.
 
-자연 수역은 일정 규모를 넘어야 어군이 자리를 잡지만, 순환 장치를 갖추면 훨씬 작은 물에서도 물고기를 기를 수 있다. 연구를 마치면 좁은 물에서도 낚시할 수 있고, 같은 크기의 수역이 더 많은 물고기를 품는다.
+자연 수역은 일정 규모를 넘어야 어군이 자리를 잡지만, 순환 장치를 갖추면 훨씬 작은 물에서도 물고기를 기를 수 있습니다. 연구를 마치면 좁은 물에서도 낚시할 수 있고, 같은 크기의 수역이 더 많은 물고기를 품게 됩니다.
 
-또한 치어를 배양할 수 있게 되어, 물고기가 살지 않는 물에 직접 어군을 들일 수 있다.</description>
+또한 치어를 배양할 수 있게 되어, 물고기가 살지 않는 물에 직접 어군을 들일 수 있습니다.</description>
     <baseCost>2500</baseCost>
     <techLevel>Spacer</techLevel>
     <prerequisites>

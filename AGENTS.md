@@ -48,7 +48,7 @@ This directory is the shared source workspace for Codex and Claude Code. Read th
 - Parse changed XML after editing. Confirm `defName`, `Class`, `MayRequire`, and referenced Def names against actual source data.
 - This workspace uses Korean as the default Def text unless a mod already establishes a different convention. Keep English in `Languages/English` and avoid misleading English-only base text.
 - Move user-visible C# strings to Keyed translations when practical. Do not leave new Korean literals embedded in shared logic.
-- Korean particle syntax must use `(이)가`, `(은)는`, `(을)를`, `(과)와` where RimWorld grammar resolution is intended.
+- Korean particle syntax must use `(이)가`, `(은)는`, `(을)를`, `(와)과`, `(아)야`, `(이)어`, `(으)로` where RimWorld grammar resolution is intended.
 - Keep `About.xml` dependencies, load order, workshop description, and actual DLC/mod requirements aligned.
 
 ## Verification Standard

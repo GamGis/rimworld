@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -19,9 +20,39 @@ namespace MechLovers
         private const TargetIndex BedInd = TargetIndex.A;
         private const TargetIndex SlotInd = TargetIndex.B;
 
+        // 바닐라 성인 체형의 BaseHeadOffsetAt(South).z(0.34)에 실제 침대 텍스처 정렬용
+        // 0.03을 더한 값이다.
+        // 메카에는 story/bodyType이 없어 PawnRenderer.GetBodyPos의 침대 보정 분기를 타지 못하므로,
+        // 이 잡이 누워 있는 동안에만 같은 깊이만큼 침대 안쪽으로 보낸다.
+        private const float InBedBodyOffset = 0.37f;
+
+        // 남향 침대 인게임 화면에서 왼쪽으로 요청된 미세 정렬값. 침대를 회전해도
+        // 같은 침대 기준 옆 방향을 유지하도록 월드 X 고정값 대신 RighthandCell을 쓴다.
+        private const float InBedLateralOffset = 0.03f;
+
         private int slotIndex = -1;
 
         private Building_ChargingBed Bed => job.GetTarget(BedInd).Thing as Building_ChargingBed;
+
+        public override Vector3 ForcedBodyOffset
+        {
+            get
+            {
+                Building_ChargingBed bed = Bed;
+                if (pawn == null
+                    || bed == null
+                    || pawn.GetPosture() == PawnPosture.Standing
+                    || pawn.CurrentBed() != bed)
+                {
+                    return Vector3.zero;
+                }
+
+                // SleepingSlotPos는 머리 쪽 칸이다. 침대가 바라보는 방향이 그 칸에서
+                // 발치/중앙으로 향하는 방향이므로 네 회전 모두 같은 계산을 쓸 수 있다.
+                return bed.Rotation.FacingCell.ToVector3() * InBedBodyOffset
+                    + bed.Rotation.RighthandCell.ToVector3() * InBedLateralOffset;
+            }
+        }
 
         public override void ExposeData()
         {

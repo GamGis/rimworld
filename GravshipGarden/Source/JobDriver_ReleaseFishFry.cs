@@ -24,19 +24,23 @@ namespace GravshipGarden
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
             this.FailOn(() => !FishFryUtility.CanReleaseAt(WaterCell, base.Map).Accepted);
 
+            // 디스폰 검사는 집으러 가는 동안에만 유효하다. StartCarryThing 뒤에는
+            // 같은 치어가 정상적으로 운반 컨테이너에 들어가 디스폰되므로 전역 실패 조건을 걸면 안 된다.
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
                 .FailOnDespawnedNullOrForbidden(TargetIndex.A);
 
             yield return Toils_Haul.StartCarryThing(TargetIndex.A);
 
-            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.Touch);
+            Toil gotoWater = Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.Touch);
+            gotoWater.FailOn(() => pawn.carryTracker?.CarriedThing == null);
+            yield return gotoWater;
 
             Toil release = Toils_General.Wait(ReleaseTicks);
             release.WithProgressBarToilDelay(TargetIndex.B);
             release.FailOnCannotTouch(TargetIndex.B, PathEndMode.Touch);
+            release.FailOn(() => pawn.carryTracker?.CarriedThing == null);
             yield return release;
 
             Toil finish = ToilMaker.MakeToil("ReleaseFishFry");

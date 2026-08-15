@@ -14,6 +14,8 @@ namespace MaidnoidAdventures
         public string speakerDefName;
         public string title;
         public string intro;
+        public string presentSpeakerIntro;
+        public bool presentSpeakerMustBeOriginal;
         public string portraitPath;
         public string replyPortraitPath;
         public MaidnoidPortraitPresentation portraitPresentation;
@@ -89,7 +91,7 @@ namespace MaidnoidAdventures
                         sceneId,
                         speakerDefName,
                         title,
-                        intro,
+                        ResolveIntroForCurrentSpeakerLocation(),
                         portraitPath,
                         choices,
                         _ => Resolve(),
@@ -113,6 +115,51 @@ namespace MaidnoidAdventures
             Complete();
         }
 
+        private string ResolveIntroForCurrentSpeakerLocation()
+        {
+            if (presentSpeakerIntro.NullOrEmpty()
+                || speakerDefName.NullOrEmpty())
+            {
+                return intro;
+            }
+
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            List<Map> maps = Find.Maps;
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.IsPlayerHome != true || map.IsPocketMap)
+                {
+                    continue;
+                }
+
+                IReadOnlyList<Pawn> pawns =
+                    map.mapPawns?.AllPawnsSpawned;
+                if (pawns == null)
+                {
+                    continue;
+                }
+
+                for (int pawnIndex = 0; pawnIndex < pawns.Count; pawnIndex++)
+                {
+                    Pawn pawn = pawns[pawnIndex];
+                    if (pawn?.Faction != Faction.OfPlayer
+                        || pawn.def?.defName != speakerDefName
+                        || pawn.Dead
+                        || (presentSpeakerMustBeOriginal
+                            && progress?.IsOriginal(pawn) != true))
+                    {
+                        continue;
+                    }
+
+                    return presentSpeakerIntro;
+                }
+            }
+
+            return intro;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -120,6 +167,13 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref speakerDefName, "speakerDefName");
             Scribe_Values.Look(ref title, "title");
             Scribe_Values.Look(ref intro, "intro");
+            Scribe_Values.Look(
+                ref presentSpeakerIntro,
+                "presentSpeakerIntro");
+            Scribe_Values.Look(
+                ref presentSpeakerMustBeOriginal,
+                "presentSpeakerMustBeOriginal",
+                false);
             Scribe_Values.Look(ref portraitPath, "portraitPath");
             Scribe_Values.Look(
                 ref replyPortraitPath,
@@ -164,6 +218,8 @@ namespace MaidnoidAdventures
         public string speakerDefName;
         public string titleKey;
         public string introKey;
+        public string presentSpeakerIntroKey;
+        public bool presentSpeakerMustBeOriginal;
         public string portraitPath;
         public string replyPortraitPath;
         public MaidnoidPortraitPresentation portraitPresentation;
@@ -210,6 +266,11 @@ namespace MaidnoidAdventures
                 speakerDefName = speakerDefName,
                 title = titleKey.Translate(),
                 intro = translatedIntro,
+                presentSpeakerIntro = presentSpeakerIntroKey.NullOrEmpty()
+                    ? null
+                    : presentSpeakerIntroKey.Translate(),
+                presentSpeakerMustBeOriginal =
+                    this.presentSpeakerMustBeOriginal,
                 portraitPath = portraitPath,
                 replyPortraitPath = replyPortraitPath,
                 portraitPresentation = portraitPresentation,
@@ -709,7 +770,10 @@ namespace MaidnoidAdventures
                 targetMap);
             parms.faction = faction;
             parms.forced = true;
-            parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
+            parms.raidArrivalMode = MaidnoidRaidArrivalUtility.ResolveDef(
+                waveIndex == 0
+                    ? MaidnoidRaidArrivalPolicy.EdgeWalkIn
+                    : MaidnoidRaidArrivalPolicy.EdgeDropGroups);
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.points = MaidnoidCampaignThreatUtility.ApplyChapterBudget(
                 parms.points,

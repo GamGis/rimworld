@@ -121,7 +121,7 @@ namespace MaidnoidAdventures
             switch (state)
             {
                 case MaidnoidChapterPState.Dormant:
-                    if (MaidnoidChapterZeroUtility.HasPlayerMechlink()
+                    if (MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint()
                         && MaidnoidCampaignUtility.Progress?.HasMilestone(
                             MaidnoidMilestone.VivianCorpsUnlocked) == true
                         && PlayerHasGravEngine())

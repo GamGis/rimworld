@@ -56,18 +56,18 @@
   <MaidnoidAdventures_Affinity_Vivian_Personal_Mid>"Why do I seek influence? I detest being dragged along by other people's decisions. A rather ordinary answer, no?"</MaidnoidAdventures_Affinity_Vivian_Personal_Mid>
   <MaidnoidAdventures_Affinity_Vivian_Personal_High>"I used to dislike honest people because they were hard to calculate. You have become the exception. You will take responsibility, yes?"</MaidnoidAdventures_Affinity_Vivian_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Grace_Greeting_Low>Grace peers out from a mound of cushions. "Mm. Hi. If this is not an urgent repair, you can sit here."</MaidnoidAdventures_Affinity_Grace_Greeting_Low>
-  <MaidnoidAdventures_Affinity_Grace_Greeting_Mid>"You came." Grace reluctantly pushes one cushion aside to make room for you.</MaidnoidAdventures_Affinity_Grace_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Grace_Greeting_High>Grace points to a cushion she reserved. "Late. Keeping anyone from squashing your spot was hard work."</MaidnoidAdventures_Affinity_Grace_Greeting_High>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>"My hands can work while we talk. My head can too." Grace dismantles a tiny component to show she is listening.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>"That story would make a funny device." Her hand is already sketching a mechanism on scrap paper.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>
-  <MaidnoidAdventures_Affinity_Grace_SmallTalk_High>"Your voice is nicer than workshop noise." Embarrassed by her own admission, Grace burrows deeper into the cushions.</MaidnoidAdventures_Affinity_Grace_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Grace_Work_Low>"Bring me whatever is broken. Assign it directly, though. Otherwise I may get lazy and run away."</MaidnoidAdventures_Affinity_Grace_Work_Low>
-  <MaidnoidAdventures_Affinity_Grace_Work_Mid>"The colony's tools are not bad. A few modifications and they might even meet my standards."</MaidnoidAdventures_Affinity_Grace_Work_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_Low>Grace peers out from a mound of cushions. "Mm... hi. If this is not an urgent repair, you can sit here."</MaidnoidAdventures_Affinity_Grace_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_Mid>"...You came." Grace reluctantly pushes one cushion aside to make room for you.</MaidnoidAdventures_Affinity_Grace_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Greeting_High>Grace points to a cushion she reserved. "Late... keeping anyone from squashing your spot was hard work."</MaidnoidAdventures_Affinity_Grace_Greeting_High>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>"While we talk... my hands can work. My head can too." Grace dismantles a tiny component to show she is listening.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>"That story... would make a funny device." Her hand is already sketching a mechanism on scrap paper.</MaidnoidAdventures_Affinity_Grace_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Grace_SmallTalk_High>"Your voice is... nicer than workshop noise." Embarrassed by her own admission, Grace burrows deeper into the cushions.</MaidnoidAdventures_Affinity_Grace_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Grace_Work_Low>"Bring me whatever is broken... assign it directly, though. Otherwise I may get lazy and run away."</MaidnoidAdventures_Affinity_Grace_Work_Low>
+  <MaidnoidAdventures_Affinity_Grace_Work_Mid>"The colony's tools are... not bad. A few modifications and they might even meet my standards."</MaidnoidAdventures_Affinity_Grace_Work_Mid>
   <MaidnoidAdventures_Affinity_Grace_Work_High>"I will do your request first. Not because it matters more, but because it is a convenient excuse to make you come back."</MaidnoidAdventures_Affinity_Grace_Work_High>
-  <MaidnoidAdventures_Affinity_Grace_Personal_Low>"Personal history? I powered down and forgot all of that."</MaidnoidAdventures_Affinity_Grace_Personal_Low>
-  <MaidnoidAdventures_Affinity_Grace_Personal_Mid>"Vivian's office corner was quiet and had lots of cushions. This place is becoming pretty good too."</MaidnoidAdventures_Affinity_Grace_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Grace_Personal_High>"Why sign my inventions Handler? I hoped you might find one somewhere and think of me."</MaidnoidAdventures_Affinity_Grace_Personal_High>
+  <MaidnoidAdventures_Affinity_Grace_Personal_Low>"Personal history...? I powered down and forgot all of that."</MaidnoidAdventures_Affinity_Grace_Personal_Low>
+  <MaidnoidAdventures_Affinity_Grace_Personal_Mid>"Vivian's office corner was... quiet and had lots of cushions. This place is becoming pretty good too."</MaidnoidAdventures_Affinity_Grace_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Grace_Personal_High>"Why sign my inventions Handler...? I hoped you might find one somewhere and think of me."</MaidnoidAdventures_Affinity_Grace_Personal_High>
 
   <MaidnoidAdventures_Affinity_CinderChariot_Greeting_Low>Cinder Chariot straightens and bows. "Greeting acknowledged. I will secure my assigned sector today as well."</MaidnoidAdventures_Affinity_CinderChariot_Greeting_Low>
   <MaidnoidAdventures_Affinity_CinderChariot_Greeting_Mid>"I am glad you are unharmed." The words are brief, but Chariot carefully checks your condition.</MaidnoidAdventures_Affinity_CinderChariot_Greeting_Mid>
@@ -140,7 +140,7 @@
   <MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>Azurtrail begins describing distant routes in antique language, then gets excited and races breathlessly through stories of shortcuts absent from every map.</MaidnoidAdventures_Affinity_Azur_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>"I composed a song suited to the journey. You may join the chorus... but I am singing first. Understood?"</MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Azur_SmallTalk_High>"Even unfamiliar places feel like the road home when I cross them talking with you."</MaidnoidAdventures_Affinity_Azur_SmallTalk_High>
-  <MaidnoidAdventures_Affinity_Azur_Work_Low>"I drew three scouting routes. The most dangerous and fun one is—oh. I should show you the safe one first."</MaidnoidAdventures_Affinity_Azur_Work_Low>
+  <MaidnoidAdventures_Affinity_Azur_Work_Low>"I drew three scouting routes. The most dangerous and fun one is... oh. I should show you the safe one first."</MaidnoidAdventures_Affinity_Azur_Work_Low>
   <MaidnoidAdventures_Affinity_Azur_Work_Mid>"Choose the destination and I will open the route. If it is not on the map, we draw it now!"</MaidnoidAdventures_Affinity_Azur_Work_Mid>
   <MaidnoidAdventures_Affinity_Azur_Work_High>"Wherever we go, I will secure the route home. No road that loses you will remain on my map."</MaidnoidAdventures_Affinity_Azur_Work_High>
   <MaidnoidAdventures_Affinity_Azur_Personal_Low>"I look like I love money? I simply understand logistics extremely well!"</MaidnoidAdventures_Affinity_Azur_Personal_Low>
@@ -181,7 +181,7 @@
   <MaidnoidAdventures_Affinity_Marina_SmallTalk_High>"Talking to you keeps delaying my route calculations. Take responsibility and stay a little longer."</MaidnoidAdventures_Affinity_Marina_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Marina_Work_Low>"The grav-engine and helm checks are complete. Improvisation is not permitted aboard my ship."</MaidnoidAdventures_Affinity_Marina_Work_Low>
   <MaidnoidAdventures_Affinity_Marina_Work_Mid>"If you are aboard, I will add extra safety margins. That is not favoritism, merely careful handling of important cargo."</MaidnoidAdventures_Affinity_Marina_Work_Mid>
-  <MaidnoidAdventures_Affinity_Marina_Work_High>"I will bring home any ship carrying you through any storm. As captain—and because I want to."</MaidnoidAdventures_Affinity_Marina_Work_High>
+  <MaidnoidAdventures_Affinity_Marina_Work_High>"I will bring home any ship carrying you through any storm. As captain, and because I want to."</MaidnoidAdventures_Affinity_Marina_Work_High>
   <MaidnoidAdventures_Affinity_Marina_Personal_Low>"Why do I hate my full name? Tacky is tacky. Does it require further explanation?"</MaidnoidAdventures_Affinity_Marina_Personal_Low>
   <MaidnoidAdventures_Affinity_Marina_Personal_Mid>"I do not hate Phantom. I only object to that hussy causing trouble while wearing my face."</MaidnoidAdventures_Affinity_Marina_Personal_Mid>
   <MaidnoidAdventures_Affinity_Marina_Personal_High>"The way you say Mari is... Wait, who said that sounds like a pet name between lovers? That is not why I allowed it!"</MaidnoidAdventures_Affinity_Marina_Personal_High>
@@ -199,7 +199,7 @@
   <MaidnoidAdventures_Affinity_Phantom_Personal_Mid>"Mari is like my little sister. Only I get to tease her. Anyone who makes her cry gets their head blown off by big sis."</MaidnoidAdventures_Affinity_Phantom_Personal_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Personal_High>"Choosing where to stay was always difficult. These days I just point myself toward wherever you are."</MaidnoidAdventures_Affinity_Phantom_Personal_High>
 
-  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>"Oh, there you are! Seiren, co-pilot. Let us smash—I mean, do our best today!"</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Seiren_Greeting_Low>"Oh, there you are! Seiren, co-pilot. Let us smash... I mean, do our best today!"</MaidnoidAdventures_Affinity_Seiren_Greeting_Low>
   <MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>"Great, you are in one piece again! Let us charge into something fun together."</MaidnoidAdventures_Affinity_Seiren_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Seiren_Greeting_High>"I was waiting, {0}! When you arrive, it feels like we can start anything immediately."</MaidnoidAdventures_Affinity_Seiren_Greeting_High>
   <MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>"Small talk? Oh, sure! Throw anything at me, as long as it is not too complicated."</MaidnoidAdventures_Affinity_Seiren_SmallTalk_Low>
