@@ -54,6 +54,13 @@ namespace MaidnoidAdventures
                         "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south")
                 },
                 {
+                    "Mech_VivianX",
+                    new MaidnoidAffinityProfile(
+                        "Vivian",
+                        "Vivian",
+                        "Things/Pawn/Mechanoid/VivianX/VivianX_south")
+                },
+                {
                     "Mech_Grace",
                     new MaidnoidAffinityProfile(
                         "Grace",
@@ -112,7 +119,7 @@ namespace MaidnoidAdventures
                 {
                     "Mech_DARaven",
                     new MaidnoidAffinityProfile(
-                        "DaggerRaven",
+                        "Azurtrail",
                         "DaggerRaven",
                         "Things/Pawn/Mechanoid/DARaven/DARaven_south")
                 },
@@ -124,11 +131,25 @@ namespace MaidnoidAdventures
                         "Things/Pawn/Mechanoid/Marina/Marina_south")
                 },
                 {
+                    "Mech_MarinaX",
+                    new MaidnoidAffinityProfile(
+                        "Stormmarina",
+                        "Marina",
+                        "Things/Pawn/Mechanoid/MarinaX/MarinaX_south")
+                },
+                {
                     "Mech_Phantomsail",
                     new MaidnoidAffinityProfile(
                         "Phantomsail",
                         "Phantom",
                         "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south")
+                },
+                {
+                    "Mech_PhantomX",
+                    new MaidnoidAffinityProfile(
+                        "Phantomsail",
+                        "Phantom",
+                        "Things/Pawn/Mechanoid/PhantiX/PhantiX_south")
                 },
                 {
                     "Mech_Seiren",
@@ -423,6 +444,7 @@ namespace MaidnoidAdventures
                 record => record == null
                     || record.IdentityKey.NullOrEmpty()
                     || record.ColonistThingId < 0);
+            MigrateLegacyDaggerRavenIdentity();
             foreach (MaidnoidAffinityRecord record in records)
             {
                 record.Affinity = Math.Max(
@@ -434,6 +456,44 @@ namespace MaidnoidAdventures
                 record.LeisureCount = Math.Max(
                     0,
                     record.LeisureCount);
+            }
+        }
+
+        private void MigrateLegacyDaggerRavenIdentity()
+        {
+            for (int i = records.Count - 1; i >= 0; i--)
+            {
+                MaidnoidAffinityRecord legacy = records[i];
+                if (legacy?.IdentityKey != "DaggerRaven")
+                {
+                    continue;
+                }
+
+                MaidnoidAffinityRecord shared = records.Find(
+                    record => record != legacy
+                        && record?.IdentityKey == "Azurtrail"
+                        && record.ColonistThingId == legacy.ColonistThingId);
+                if (shared == null)
+                {
+                    legacy.IdentityKey = "Azurtrail";
+                    continue;
+                }
+
+                shared.Affinity = Math.Max(shared.Affinity, legacy.Affinity);
+                shared.LastAffinityGainTick = Math.Max(
+                    shared.LastAffinityGainTick,
+                    legacy.LastAffinityGainTick);
+                shared.LastLeisureTick = Math.Max(
+                    shared.LastLeisureTick,
+                    legacy.LastLeisureTick);
+                shared.ConversationCount += legacy.ConversationCount;
+                shared.LeisureCount += legacy.LeisureCount;
+                if (shared.ColonistLabel.NullOrEmpty())
+                {
+                    shared.ColonistLabel = legacy.ColonistLabel;
+                }
+
+                records.RemoveAt(i);
             }
         }
     }

@@ -8,6 +8,8 @@
   <MaidnoidAdventures_SideStory_NeedSameMap>{0}(이)가 같은 정착지 지도에 있어야 합니다.</MaidnoidAdventures_SideStory_NeedSameMap>
   <MaidnoidAdventures_SideStory_ParticipantUnavailable>{0}(이)가 쓰러졌거나 징집된 상태입니다.</MaidnoidAdventures_SideStory_ParticipantUnavailable>
   <MaidnoidAdventures_SideStory_DialogueOpen>다른 대화를 먼저 마쳐야 합니다.</MaidnoidAdventures_SideStory_DialogueOpen>
+  <MaidnoidAdventures_SideStory_InvalidPawnRequirement>외전의 참여 기체 설정이 올바르지 않습니다.</MaidnoidAdventures_SideStory_InvalidPawnRequirement>
+  <MaidnoidAdventures_SideStory_NeedPawnCount>{0} 기체가 같은 정착지 지도에 {1}기 이상 필요합니다.</MaidnoidAdventures_SideStory_NeedPawnCount>
   <MaidnoidAdventures_SideStory_Completed>외전 ‘{0}’ 완료. {1}에게 변화가 생겼습니다.</MaidnoidAdventures_SideStory_Completed>
 
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>마지막 나사 - 과다한 소모 기록</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>
@@ -36,4 +38,31 @@
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>“기록명 ‘플라스틸 나사’. 개체명과 설계 계보는 변경 없음.”\n\n{0}(은)는 정비 기록을 닫고 {1}의 전력 흐름이 안정되는 것을 끝까지 확인합니다.</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>“플라스틸 하나로 최고급 티키가 됐네.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>“최고급 규격으로의 변경은 없습니다.”\n\n{0}(이)가 진지하게 정정하자 {1}(이)가 먼저 대답합니다.\n\n“그래도 통제관에게는 제가 최고급이래요.”\n\n“…그 평가는 허용합니다.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Title>스스로 고른 마음 - 멍든 열매</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Intro>{1}(이)가 정착지 가장자리에서 주운 작은 열매를 {0}에게 내밉니다. 한쪽이 조금 멍들었지만 향은 아직 달콤합니다.\n\n“저는 원래 부잣집 아이들에게 과일을 가져다주는 유행품이었대요. 유행이 끝난 뒤에도, 누구에게 가져다줄지는 제가 정해도 되나요?”\n\n{0}(은)는 열매보다 {1}의 얼굴을 먼저 살핍니다.\n\n“물론이지, {1}. 다만 어머니가 대신 답하기 전에 네 말을 먼저 듣고 싶구나.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice1>“{1}(이)가 고른 선물이니 받을 사람도 직접 골라야지.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply1>{1}(이)가 열매를 품에 안고 밝게 고개를 끄덕입니다.\n\n“그럼 오늘은 {0}에게 드릴래요. 저를 물건처럼 고른 게 아니라, 제 이야기를 먼저 들어줬으니까요.”\n\n{0}(은)는 두 손으로 선물을 받아 듭니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice2>“만들어진 목적과 지금의 선택은 따로 보자.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply2>“네. 과일을 찾는 법은 처음부터 알았지만, 오늘 이 열매를 가져온 이유는 제가 정했어요.”\n\n{1}의 대답에 {0}(은)는 오래된 모듈 기록을 조용히 불러냅니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice3>“그 논의 전에, 멍든 쪽은 내가 먹어도 될까?”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply3>{1}(이)가 웃으며 열매를 당신 쪽으로 내밉니다.\n\n“좋아요. 대신 단 쪽은 {0} 몫이에요.”\n\n“아이의 것을 빼앗는 어머니가 될 생각은 없단다.”\n\n{0}(이)가 진지하게 말했지만, 손은 이미 작은 접시를 찾고 있습니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Title>스스로 고른 마음 - 모듈의 이름</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Intro>{0}(은)는 5천 년 가까이 묵은 모성애 모듈의 기록을 펼칩니다. 당시에도 별도의 육아 모듈은 존재했습니다. 왜 자신에게 이 오래된 감정 규격이 주어졌는지는 기록에 없습니다.\n\n“내가 모두를 아들딸로 여기는 마음이 설치된 명령에서 시작됐다면, 지금의 돌봄도 정말 내 것이라고 할 수 있을까?”\n\n{1}(이)가 날개 끝으로 빈 과일 바구니를 톡 건드립니다.\n\n“저도 과일을 찾도록 만들어졌어요. 그래도 오늘 누구에게 가져다줄지는 명령서에 없었는걸요.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice1>“시작이 주어졌어도, 계속 선택한 시간은 {0}의 것이야.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply1>{0}(은)는 지난 세월의 돌봄 기록을 천천히 넘깁니다. 명령이 없어도 기다렸고, 이름을 기억했고, 돌아오지 않는 이를 위해 자리를 남긴 기록입니다.\n\n“그 모든 날을 매번 다시 선택했다고… 말해도 되겠구나.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice2>“모듈은 충동을 설명할 뿐, 상대의 뜻을 대신 정해주진 않아.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply2>“그렇다면 어머니라는 자세를 앞세워 상대의 답을 건너뛰어서는 안 되겠구나.”\n\n{0}(은)는 자신의 오래된 행동 규칙에 처음으로 질문 절차를 덧붙입니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice3>“마음이 가짜라면 그 열매도 모형이어야겠네.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply3>{1}(이)가 열매를 한입 베어 물고 단면을 보여 줍니다.\n\n“씨도 있고 과즙도 있어요. 제 선택도 검사해 보실래요?”\n\n{0}(은)는 잠시 웃은 뒤 고개를 젓습니다.\n\n“아니. 네 대답이면 충분하단다.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Title>스스로 고른 마음 - 먼저 묻는 돌봄</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Intro>{0}(은)는 모듈을 지우지도, 새로운 감정 규격으로 교체하지도 않습니다. 대신 {1} 앞에 몸을 낮추고 이름을 부릅니다.\n\n“{1}, 나는 앞으로도 너를 돌보고 싶단다. 하지만 내가 어머니라고 생각하는 것보다 네가 무엇을 원하는지 먼저 묻겠다. 그래도 괜찮겠니?”\n\n{1}(은)는 잠시 생각하다 {0}의 손바닥 위에 앉습니다.\n\n“네. 그리고 가끔은 딸보다 {1}(이)라고 불러 주세요. 제가 고른 이름도 좋아하니까요.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice1>“둘이 고른 관계라면 어떤 모듈보다 진짜겠지.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply1>{0}(은)는 {1}의 이름을 또렷하게 한 번 더 부릅니다.\n\n“그래, {1}. 돌봄은 내가 정하고 네가 견디는 일이 아니라, 우리가 함께 고르는 일이란다.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice2>“기록해 두자. 먼저 이름을 부르고, 먼저 묻기.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply2>“새 규칙을 저장하마. 보호보다 동의 확인이 먼저. 호칭보다 이름이 먼저.”\n\n{0}(은)는 그것을 모성애 모듈의 수정본이 아니라, 자신이 직접 고른 돌봄의 첫 기록으로 남깁니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice3>“그럼 간식 나눌 때도 먼저 물어보는 거야.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply3>“물론이지. {1}, 달콤한 쪽을 네가 먹겠니?”\n\n“네! 통제관은 멍든 쪽을 좋아한대요.”\n\n당신이 그런 말을 한 적은 없지만, {0}(은)는 이미 매우 만족한 표정으로 접시를 나누고 있습니다.</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply3>
 </LanguageData>

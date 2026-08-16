@@ -1,5 +1,6 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.Sound;
@@ -127,15 +128,44 @@ namespace MechBaby
             // IFnL/RotR 켰다면 친밀도·연애 욕구도 해소 (soft 연동, 미설치 시 무동작)
             IntimacyBridge.SatisfyFromMechLovin(pawn);
 
-            // 임신: tryForBaby + 아버지가 될 수 있는 메카나이터 + 자궁 + 배란 + 비임신
+            // 임신: 관계 탭 접근 방식 또는 명시적 시도 + 유전 물질 제공자 + 자궁 + 가임 상태
+            // 배란 주기를 쓰면 창이 열린 동안에만, 대신 높은 확률로 임신한다.
+            // 끄면 배란 조건 없이 러빙마다 낮은 확률로 임신한다(바닐라 방식, 창작마당 요청).
+            //
+            // 바닐라 값은 러빙 1회당 0.05 에 양쪽 Fertility 를 곱한 것이다(디컴파일 확인:
+            // `Rand.Chance(PregnancyChance * PregnancyChanceForPartners(...))`, PregnancyChance = 0.05f).
+            // 메카에는 Fertility 가 없어 곱할 값이 없으므로 그 자리에 자궁 등급을 쓴다.
+            // 등급을 올릴 이유가 사라지지 않게 하려는 것이다.
+            // 바닐라는 임신 접근 방식으로 배수만 바꾼다(디컴파일 확인).
+            //   Normal x1, AvoidPregnancy x0.25, TryForBaby x4
+            // 메카 연인은 관계 탭에 저장한 값을 쓴다. 배란 주기를 켠 상태의
+            // 기존 명시적 "임신 시도" 75%는 18.75% x4로 그대로 보존한다.
+            // 관계 탭 설정이 없는 비연인 경로는 종전처럼 명시적 시도만 배란 중 임신한다.
             bool tryForBaby = (job.count == 1);
-            if (tryForBaby
+            bool ovulationRequired = MechBabyMod.OvulationCycleOn;
+            float approachFactor =
+                MechPregnancyApproachUtility.ConceptionFactor(
+                    pawn, Mech, out bool hasPersistentApproach);
+            if (tryForBaby)
+            {
+                approachFactor = TryForBabyFactor;
+            }
+
+            bool canConceive = ovulationRequired
+                ? tryForBaby || hasPersistentApproach
+                : true;
+            if (canConceive
                 && HarReproductionBridge.CanSire(pawn)
                 && MechBabyValidator.HasWomb(Mech)
-                && MechBabyValidator.IsOvulating(Mech)
+                && MechBabyValidator.FertileNow(Mech)
                 && !MechBabyValidator.IsPregnant(Mech))
             {
-                if (Rand.Chance(0.75f))
+                float baseChance = ovulationRequired
+                    ? 0.75f / TryForBabyFactor
+                    : VanillaStyleChance(Mech);
+                float conceiveChance = Mathf.Clamp01(
+                    baseChance * approachFactor);
+                if (Rand.Chance(conceiveChance))
                 {
                     BodyPartRecord abdomen = JobDriver_InstallWomb.FindAbdomenPart(Mech);
                     Hediff_MechGestation hediff = (Hediff_MechGestation)HediffMaker.MakeHediff(
@@ -161,6 +191,27 @@ namespace MechBaby
                 Messages.Message("MechBaby_LovinCompleted".Translate(Mech.LabelShort),
                     Mech, MessageTypeDefOf.NeutralEvent);
             }
+        }
+
+        // 바닐라의 TryForBaby 배수와 같은 값이다.
+        // `PregnancyChanceFactor_PregnancyApproach_TryForBaby = 4f`
+        private const float TryForBabyFactor = 4f;
+
+        // 배란을 끈 상태의 1회당 임신 확률.
+        // 바닐라 기준 0.05 에서 자궁 등급만큼 올린다. 1등급 5%, 2등급 7.5%, 3등급 10%.
+        // 등급을 모르면 기준값을 쓴다.
+        private static float VanillaStyleChance(Pawn mech)
+        {
+            const float baseChance = 0.05f;
+            WombTierExtension ext =
+                MechBabyJobUtility.GetWombTierExtension(mech);
+            int tier = ext?.tier ?? 1;
+            if (tier < 1)
+            {
+                tier = 1;
+            }
+
+            return baseChance * (1f + (tier - 1) * 0.5f);
         }
     }
 }

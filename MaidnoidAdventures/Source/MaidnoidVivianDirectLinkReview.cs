@@ -133,7 +133,9 @@ namespace MaidnoidAdventures
                 .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
             {
                 if (pawn?.Faction == Faction.OfPlayer
-                    && pawn.def?.defName == SteelVivianDefName)
+                    && MaidnoidFormSwitchUtility.MatchesFamily(
+                        pawn,
+                        SteelVivianDefName))
                 {
                     return true;
                 }

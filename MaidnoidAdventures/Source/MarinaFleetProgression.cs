@@ -127,9 +127,6 @@ namespace MaidnoidAdventures
         private static HediffDef stormBridgeSynchronizationHediff;
         private static HediffDef seirenBridgeSynchronizationHediff;
         private static HediffDef primaryConnectionHediff;
-        private static ThingDef phantomsailDef;
-        private static ThingDef stormDef;
-
         public static MarinaFleetProgressionDef ProgressionDef => progressionDef
             ?? (progressionDef = DefDatabase<MarinaFleetProgressionDef>.GetNamedSilentFail(ProgressionDefName));
 
@@ -184,7 +181,7 @@ namespace MaidnoidAdventures
             return pawn != null
                 && !pawn.Dead
                 && pawn.Faction == Faction.OfPlayer
-                && pawn.def?.defName == defName;
+                && MaidnoidFormSwitchUtility.MatchesFamily(pawn, defName);
         }
 
         public static Pawn FindRepresentative(string defName)
@@ -307,30 +304,26 @@ namespace MaidnoidAdventures
 
         public static bool HasActivePhantomsailOnMap(Map map)
         {
-            ThingDef def = phantomsailDef
-                ?? (phantomsailDef = DefDatabase<ThingDef>.GetNamedSilentFail(PhantomsailDefName));
-            return HasActiveFleetPawnOnMap(map, def);
+            return HasActiveFleetPawnOnMap(map, PhantomsailDefName);
         }
 
         public static bool HasActiveStormmarinaOnMap(Map map)
         {
-            ThingDef def = stormDef
-                ?? (stormDef = DefDatabase<ThingDef>.GetNamedSilentFail(StormDefName));
-            return HasActiveFleetPawnOnMap(map, def);
+            return HasActiveFleetPawnOnMap(map, StormDefName);
         }
 
-        private static bool HasActiveFleetPawnOnMap(Map map, ThingDef def)
+        private static bool HasActiveFleetPawnOnMap(Map map, string baseDefName)
         {
-            if (map == null || def == null)
+            if (map?.mapPawns == null)
             {
                 return false;
             }
 
-            List<Thing> things = map.listerThings.ThingsOfDef(def);
-            for (int i = 0; i < things.Count; i++)
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
             {
-                Pawn pawn = things[i] as Pawn;
-                if (pawn != null && pawn.Faction == Faction.OfPlayer && !pawn.Dead && !pawn.Downed)
+                Pawn pawn = pawns[i];
+                if (IsPlayerFleetPawn(pawn, baseDefName) && !pawn.Downed)
                 {
                     return true;
                 }
@@ -341,7 +334,7 @@ namespace MaidnoidAdventures
 
         public static void UpdateCompetitionHediff(Pawn storm)
         {
-            if (storm?.def?.defName != StormDefName)
+            if (!MaidnoidFormSwitchUtility.MatchesFamily(storm, StormDefName))
             {
                 return;
             }
@@ -356,7 +349,8 @@ namespace MaidnoidAdventures
 
         public static void UpdateComposureHediff(Pawn phantomsail)
         {
-            if (phantomsail?.def?.defName != PhantomsailDefName)
+            if (!MaidnoidFormSwitchUtility.MatchesFamily(
+                    phantomsail, PhantomsailDefName))
             {
                 return;
             }
@@ -403,7 +397,9 @@ namespace MaidnoidAdventures
             bool isRepairDriver = driver is JobDriver_RepairMech
                 || (driver != null && MaidRepairDriverType?.IsInstanceOfType(driver) == true);
             bool repairingSister = isRepairDriver
-                && storm.CurJob?.GetTarget(TargetIndex.A).Pawn?.def?.defName == PhantomsailDefName;
+                && MaidnoidFormSwitchUtility.MatchesFamily(
+                    storm.CurJob?.GetTarget(TargetIndex.A).Pawn,
+                    PhantomsailDefName);
 
             Hediff existing = storm.health.hediffSet.GetFirstHediffOfDef(careDef);
             if (repairingSister)
@@ -430,11 +426,12 @@ namespace MaidnoidAdventures
         {
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
-                if (pawn?.def?.defName == StormDefName)
+                if (MaidnoidFormSwitchUtility.MatchesFamily(pawn, StormDefName))
                 {
                     UpdateCompetitionHediff(pawn);
                 }
-                else if (pawn?.def?.defName == PhantomsailDefName)
+                else if (MaidnoidFormSwitchUtility.MatchesFamily(
+                             pawn, PhantomsailDefName))
                 {
                     UpdateComposureHediff(pawn);
                 }
@@ -525,6 +522,8 @@ namespace MaidnoidAdventures
         {
             Inject(MarinaFleetProgressUtility.StormDefName);
             Inject(MarinaFleetProgressUtility.PhantomsailDefName);
+            Inject("Mech_MarinaX");
+            Inject("Mech_PhantomX");
         }
 
         private static void Inject(string defName)
@@ -585,7 +584,8 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (pawn.def?.defName == MarinaFleetProgressUtility.StormDefName
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.StormDefName)
                 && pawn.IsHashIntervalTick(SisterCareCheckIntervalTicks))
             {
                 MarinaFleetProgressUtility.UpdateSisterCareHediff(pawn);
@@ -600,11 +600,13 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (pawn.def?.defName == MarinaFleetProgressUtility.StormDefName)
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.StormDefName))
             {
                 MarinaFleetProgressUtility.UpdateCompetitionHediff(pawn);
             }
-            else if (pawn.def?.defName == MarinaFleetProgressUtility.PhantomsailDefName)
+            else if (MaidnoidFormSwitchUtility.MatchesFamily(
+                         pawn, MarinaFleetProgressUtility.PhantomsailDefName))
             {
                 MarinaFleetProgressUtility.UpdateComposureHediff(pawn);
             }
@@ -625,7 +627,8 @@ namespace MaidnoidAdventures
                 return null;
             }
 
-            if (pawn.def.defName == MarinaFleetProgressUtility.StormDefName)
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.StormDefName))
             {
                 if (progress.StormRewardUnlocked)
                 {
@@ -642,7 +645,8 @@ namespace MaidnoidAdventures
                     questStatus);
             }
 
-            if (pawn.def.defName == MarinaFleetProgressUtility.PhantomsailDefName)
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.PhantomsailDefName))
             {
                 if (progress.PhantomsailRewardUnlocked)
                 {
@@ -667,7 +671,8 @@ namespace MaidnoidAdventures
                 return null;
             }
 
-            if (pawn.def.defName == MarinaFleetProgressUtility.StormDefName)
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.StormDefName))
             {
                 if (progress.StormRewardUnlocked)
                 {
@@ -683,7 +688,8 @@ namespace MaidnoidAdventures
                     questStatus);
             }
 
-            if (pawn.def.defName == MarinaFleetProgressUtility.PhantomsailDefName)
+            if (MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, MarinaFleetProgressUtility.PhantomsailDefName))
             {
                 return progress.PhantomsailRewardUnlocked
                     ? "MaidnoidAdventures_PhantomsailProgress_RimHUD_Complete".Translate()

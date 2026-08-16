@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using RimWorld;
@@ -134,6 +134,17 @@ namespace MechBaby
 
         public static bool IsOvulating(Pawn mech)
             => mech?.health?.hediffSet?.HasHediff(MechBabyDefOf.MechBaby_Ovulation) == true;
+
+        // 지금 임신할 수 있는 상태인가.
+        //
+        // 배란 주기를 켰다면 배란 창이 열려 있어야 하고, 껐다면 언제나 가능하다.
+        // 임신 가능 여부를 묻는 자리는 전부 이것을 써야 한다.
+        // `IsOvulating` 은 배란 hediff 가 실제로 붙어 있는지만 답하는 그대로의 질문으로 남긴다.
+        //
+        // 이것을 따로 두지 않고 판정부만 고치면, 배란을 꺼도 우클릭 메뉴가 뜨지 않거나
+        // 정자 주입 잡이 시작하자마자 실패한다. 게이트가 세 곳에 흩어져 있기 때문이다.
+        public static bool FertileNow(Pawn mech)
+            => !MechBabyMod.OvulationCycleOn || IsOvulating(mech);
 
         public static bool IsPregnant(Pawn mech)
         {

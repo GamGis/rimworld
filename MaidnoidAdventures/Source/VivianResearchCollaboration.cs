@@ -200,7 +200,9 @@ namespace MaidnoidAdventures
 
         public static bool IsSupportedVivian(Pawn pawn)
         {
-            return pawn?.def?.defName == VivianDefName;
+            return MaidnoidFormSwitchUtility.MatchesFamily(
+                pawn,
+                VivianDefName);
         }
 
         public static Comp_VivianResearchProgress GetProgress(Pawn pawn)

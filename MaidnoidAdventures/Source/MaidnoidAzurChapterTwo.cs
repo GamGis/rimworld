@@ -56,7 +56,8 @@ namespace MaidnoidAdventures
         public static bool IsAzur(Pawn pawn)
         {
             return pawn?.Faction == Faction.OfPlayer
-                && pawn.def?.defName == AzurDefName;
+                && MaidnoidFormSwitchUtility.MatchesFamily(
+                    pawn, AzurDefName);
         }
     }
 

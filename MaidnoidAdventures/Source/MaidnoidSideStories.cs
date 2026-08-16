@@ -8,10 +8,17 @@ using Verse;
 
 namespace MaidnoidAdventures
 {
+    public sealed class MaidnoidSideStoryPawnRequirement
+    {
+        public ThingDef pawnDef;
+        public int count = 1;
+    }
+
     public sealed class MaidnoidSideStoryDef : Def
     {
         public MaidnoidOriginalLineageDef primaryLineage;
         public List<MaidnoidOriginalLineageDef> requiredOriginals;
+        public List<MaidnoidSideStoryPawnRequirement> requiredPawns;
         public Type workerClass;
         public ThingDef iconThing;
         public MaidnoidOriginalLineageDef rewardLineage;
@@ -79,6 +86,35 @@ namespace MaidnoidAdventures
                 {
                     yield return defName
                         + " primaryLineage is not in requiredOriginals.";
+                }
+            }
+
+            if (!requiredPawns.NullOrEmpty())
+            {
+                var seenPawnDefs = new HashSet<ThingDef>();
+                for (int index = 0; index < requiredPawns.Count; index++)
+                {
+                    MaidnoidSideStoryPawnRequirement requirement =
+                        requiredPawns[index];
+                    if (requirement?.pawnDef == null)
+                    {
+                        yield return defName
+                            + " contains a required pawn without pawnDef.";
+                    }
+                    else if (requirement.count <= 0)
+                    {
+                        yield return defName
+                            + " requires a non-positive count of "
+                            + requirement.pawnDef.defName
+                            + ".";
+                    }
+                    else if (!seenPawnDefs.Add(requirement.pawnDef))
+                    {
+                        yield return defName
+                            + " contains duplicate required pawn "
+                            + requirement.pawnDef.defName
+                            + ".";
+                    }
                 }
             }
 
@@ -302,11 +338,84 @@ namespace MaidnoidAdventures
                 participants.Add(participant);
             }
 
+            if (!TryAddRequiredPawns(
+                    story,
+                    primary.Map,
+                    participants,
+                    out disabledReason))
+            {
+                return false;
+            }
+
             if (Find.WindowStack
                 ?.IsOpen<Dialog_MaidnoidChoiceDialogue>() == true)
             {
                 disabledReason =
                     "MaidnoidAdventures_SideStory_DialogueOpen".Translate();
+                return false;
+            }
+
+            return true;
+        }
+
+        private static bool TryAddRequiredPawns(
+            MaidnoidSideStoryDef story,
+            Map map,
+            List<Pawn> participants,
+            out string disabledReason)
+        {
+            disabledReason = null;
+            if (story.requiredPawns.NullOrEmpty())
+            {
+                return true;
+            }
+
+            List<Pawn> playerPawns =
+                map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+            for (int requirementIndex = 0;
+                requirementIndex < story.requiredPawns.Count;
+                requirementIndex++)
+            {
+                MaidnoidSideStoryPawnRequirement requirement =
+                    story.requiredPawns[requirementIndex];
+                if (requirement?.pawnDef == null
+                    || requirement.count <= 0)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_InvalidPawnRequirement"
+                            .Translate();
+                    return false;
+                }
+
+                int found = 0;
+                for (int pawnIndex = 0;
+                    pawnIndex < playerPawns.Count
+                    && found < requirement.count;
+                    pawnIndex++)
+                {
+                    Pawn pawn = playerPawns[pawnIndex];
+                    if (pawn?.def != requirement.pawnDef
+                        || pawn.Dead
+                        || pawn.Downed
+                        || pawn.Drafted
+                        || participants.Contains(pawn))
+                    {
+                        continue;
+                    }
+
+                    participants.Add(pawn);
+                    found++;
+                }
+
+                if (found >= requirement.count)
+                {
+                    continue;
+                }
+
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_NeedPawnCount".Translate(
+                        requirement.pawnDef.LabelCap,
+                        requirement.count);
                 return false;
             }
 
@@ -444,16 +553,9 @@ namespace MaidnoidAdventures
         }
     }
 
-    public sealed class TechReginaTikiSideStoryWorker
+    public abstract class ThreeSceneMaidnoidSideStoryWorker
         : MaidnoidSideStoryWorker
     {
-        private const string ReginaDefName = "Mech_TechRegina";
-        private const string TikiDefName = "Mech_Tiki";
-        private const string ReginaPortrait =
-            "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
-        private const string TikiPortrait =
-            "Things/Pawn/Mechanoid/Tiki/Tiki_south";
-
         private static readonly MaidnoidDialogueTone[] Tones =
         {
             MaidnoidDialogueTone.Warm,
@@ -461,55 +563,65 @@ namespace MaidnoidAdventures
             MaidnoidDialogueTone.Playful
         };
 
+        protected abstract string FirstDefName { get; }
+        protected abstract string SecondDefName { get; }
+        protected abstract string FirstPortrait { get; }
+        protected abstract string SecondPortrait { get; }
+        protected abstract string DialogueKeyPrefix { get; }
+        protected abstract string DialogueIdPrefix { get; }
+
+        protected virtual bool SecondLeads(int scene)
+        {
+            return scene == 2;
+        }
+
         public override void Start(
             MaidnoidSideStoryDef story,
             Pawn primary,
             IReadOnlyList<Pawn> participants)
         {
-            Pawn regina = FindByDef(participants, ReginaDefName);
-            Pawn tiki = FindByDef(participants, TikiDefName);
+            Pawn first = FindByDef(participants, FirstDefName);
+            Pawn second = FindByDef(participants, SecondDefName);
             if (story == null
-                || regina == null
-                || tiki == null
+                || first == null
+                || second == null
                 || Find.WindowStack == null)
             {
                 return;
             }
 
-            ShowScene(story, regina, tiki, participants, 1);
+            ShowScene(story, first, second, participants, 1);
         }
 
-        private static void ShowScene(
+        private void ShowScene(
             MaidnoidSideStoryDef story,
-            Pawn regina,
-            Pawn tiki,
+            Pawn first,
+            Pawn second,
             IReadOnlyList<Pawn> participants,
             int scene)
         {
-            string prefix =
-                "MaidnoidAdventures_SideStory_TechReginaTiki_S"
-                + scene;
-            bool tikiLeads = scene == 2;
+            string prefix = DialogueKeyPrefix + scene;
+            bool secondLeads = SecondLeads(scene);
             Find.WindowStack.Add(
                 new Dialog_MaidnoidChoiceDialogue(
-                    "side.techregina_tiki." + scene,
-                    tikiLeads ? TikiDefName : ReginaDefName,
+                    DialogueIdPrefix + scene,
+                    secondLeads ? SecondDefName : FirstDefName,
                     (prefix + "_Title").Translate(
-                        regina.LabelShortCap,
-                        tiki.LabelShortCap),
+                        first.LabelShortCap,
+                        second.LabelShortCap),
                     (prefix + "_Intro").Translate(
-                        regina.LabelShortCap,
-                        tiki.LabelShortCap),
-                    tikiLeads ? TikiPortrait : ReginaPortrait,
-                    BuildChoices(prefix, regina, tiki),
+                        first.LabelShortCap,
+                        second.LabelShortCap),
+                    secondLeads ? SecondPortrait : FirstPortrait,
+                    BuildChoices(prefix, first, second),
                     delegate
                     {
                         if (scene < 3)
                         {
                             ShowScene(
                                 story,
-                                regina,
-                                tiki,
+                                first,
+                                second,
                                 participants,
                                 scene + 1);
                         }
@@ -521,13 +633,13 @@ namespace MaidnoidAdventures
                         }
                     },
                     secondaryPortraitPath:
-                        tikiLeads ? ReginaPortrait : TikiPortrait));
+                        secondLeads ? FirstPortrait : SecondPortrait));
         }
 
         private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices(
             string prefix,
-            Pawn regina,
-            Pawn tiki)
+            Pawn first,
+            Pawn second)
         {
             var choices = new List<MaidnoidDialogueChoice>();
             for (int index = 0; index < Tones.Length; index++)
@@ -536,11 +648,11 @@ namespace MaidnoidAdventures
                 choices.Add(
                     new MaidnoidDialogueChoice(
                         (prefix + "_Choice" + number).Translate(
-                            regina.LabelShortCap,
-                            tiki.LabelShortCap),
+                            first.LabelShortCap,
+                            second.LabelShortCap),
                         (prefix + "_Reply" + number).Translate(
-                            regina.LabelShortCap,
-                            tiki.LabelShortCap),
+                            first.LabelShortCap,
+                            second.LabelShortCap),
                         Tones[index]));
             }
 
@@ -561,6 +673,41 @@ namespace MaidnoidAdventures
             }
 
             return null;
+        }
+    }
+
+    public sealed class TechReginaTikiSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_TechRegina";
+        protected override string SecondDefName => "Mech_Tiki";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Tiki/Tiki_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_TechReginaTiki_S";
+        protected override string DialogueIdPrefix =>
+            "side.techregina_tiki.";
+    }
+
+    public sealed class MagellanHoneywingSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Magellan";
+        protected override string SecondDefName => "Mech_Honeywing";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Magellan/Magellan_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Honeywing/Honeywing_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_MagellanHoneywing_S";
+        protected override string DialogueIdPrefix =>
+            "side.magellan_honeywing.";
+
+        protected override bool SecondLeads(int scene)
+        {
+            return scene == 1;
         }
     }
 

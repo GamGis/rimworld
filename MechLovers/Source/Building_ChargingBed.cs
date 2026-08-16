@@ -109,7 +109,13 @@ namespace MechLovers
                     return slot;
             }
 
-            for (int slot = reserved; slot < SleepingSlotsCount; slot++)
+            // 뒤쪽 칸부터 고른다.
+            //
+            // 사람은 소유자 목록 순서대로 앞 칸을 쓰므로 메카가 뒤를 쓰면 자리가 겹치지 않는다.
+            // 그리고 MechBaby 의 러빙 파트너 잡이 `Bed.GetSleepingSlotPos(1)` 로 뒤 칸을 쓰기 때문에,
+            // 앞에서부터 고르면 소유자가 없는 침대에서 충전은 0번, 러빙은 1번이 되어
+            // 같은 침대인데 눕는 자리가 달라진다(사용자 제보). 뒤에서부터 고르면 둘이 일치한다.
+            for (int slot = SleepingSlotsCount - 1; slot >= reserved; slot--)
             {
                 if (GetCurOccupant(slot) == null)
                     return slot;

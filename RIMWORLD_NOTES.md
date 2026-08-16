@@ -107,6 +107,18 @@ if (ModsConfig.BiotechActive && MechanitorUtility.IsPlayerOverseerSubject(pawn))
 Humanlike 게이트는 "사람이다"만 뜻하지 않는다. relations, needs.mood, story 같은
 트래커가 전부 있다는 보장이기도 하다. 게이트를 열면 그 보장이 함께 사라진다.
 
+### 메카 관계의 임신 접근 방식은 전역 사랑 관계 판정을 열지 않는다
+
+`LovePartnerRelationUtility.IsLovePartnerRelation`은 바닐라의 연인·약혼자·배우자 Def만 인정한다.
+커스텀 메카 연인을 여기에 전역으로 추가하면 관계 탭 아이콘뿐 아니라 이별·질투·바람·무드 코드도
+메카를 사랑 상대자로 받게 되고, 그 하류는 양쪽의 humanlike 트래커를 전제로 할 수 있다.
+
+관계 탭의 임신 접근 방식만 필요하면 `SocialCardUtility.RecacheEntryInt`에서 해당 커스텀 관계 행의
+`pregnancyApproach` 캐시만 채우고, `DrawPregnancyApproach`도 그 행에서만 전용 판정을 사용한다.
+값은 `Pawn_RelationsTracker.GetPregnancyApproachForPartner`와 `SetPregnancyApproach`를 이용하면
+바닐라의 대칭 저장 및 Scribe 경로를 그대로 쓸 수 있다. 전역 `IsLovePartnerRelation`이나
+`PregnancyUtility.CanEverProduceChild`의 결과는 바꾸지 않는다.
+
 ### 침대는 소유권이 아니라 위치와 자세로 판정한다
 
 `Building_Bed.GetCurOccupant(slot)` 과 `RestUtility.CurrentBed` 는 소유자 목록을 보지 않는다.

@@ -28,7 +28,20 @@ namespace MaidnoidAdventures
             typeof(Comp_VivianResearchProgress),
             typeof(Comp_MaidnoidPersona),
             typeof(Comp_MaidCorpsProtocolReceiver),
+            typeof(Comp_MaidnoidDecisiveFormState),
         };
+
+        // 선택적 원본 모드의 기본형 능력이 보관하는 상태. 타입을 직접 참조하면
+        // 하드 의존성이 되므로 실제 ThingComp 타입의 전체 이름만 비교한다.
+        private static readonly HashSet<string> CarriedExternalCompTypeNames =
+            new HashSet<string>(StringComparer.Ordinal)
+            {
+                "proj.vivian.CompSteelVivianTuningTracker",
+                "SteelVivian.CompFlareswitch",
+                "Azurtrail.CompFlyReturnPayload",
+                "Azurtrail.CompFlyReturnCallTrader",
+                "Azurtrail.CompFlyReturnCallQuest",
+            };
 
         // 전환해도 유지되어야 하는 hediff. 심각도까지 그대로 옮긴다.
         private static readonly string[] CarriedHediffDefNames =
@@ -47,9 +60,42 @@ namespace MaidnoidAdventures
             TransferAge(from, to);
             TransferHediffs(from, to);
             TransferComps(from, to);
+            TransferAbilityState(from, to);
             TransferRelations(from, to);
             TransferPlayerSettings(from, to);
             MaidnoidCampaignUtility.Progress?.TransferOriginal(from, to);
+        }
+
+        // 통합을 쿨다운·충전량 초기화 수단으로 쓸 수 없게 같은 능력의
+        // 남은 사용 상태를 옮긴다. 결전형 고유 능력은 생성 당시 상태를 유지한다.
+        private static void TransferAbilityState(Pawn from, Pawn to)
+        {
+            if (from.abilities == null || to.abilities == null)
+            {
+                return;
+            }
+
+            List<Ability> abilities = from.abilities.AllAbilitiesForReading;
+            for (int index = 0; index < abilities.Count; index++)
+            {
+                Ability source = abilities[index];
+                Ability target = source?.def == null
+                    ? null
+                    : to.abilities.GetAbility(source.def);
+                if (target == null)
+                {
+                    continue;
+                }
+
+                target.maxCharges = source.maxCharges;
+                target.RemainingCharges = source.RemainingCharges;
+                target.lastCastTick = source.lastCastTick;
+                int cooldown = source.CooldownTicksRemaining;
+                if (cooldown > 0)
+                {
+                    target.StartCooldown(cooldown);
+                }
+            }
         }
 
         private static void TransferName(Pawn from, Pawn to)
@@ -116,6 +162,29 @@ namespace MaidnoidAdventures
                 }
 
                 CopyCompState(source, target);
+            }
+
+            List<ThingComp> sourceComps = from.AllComps;
+            if (sourceComps == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < sourceComps.Count; index++)
+            {
+                ThingComp source = sourceComps[index];
+                Type type = source?.GetType();
+                if (type == null
+                    || !CarriedExternalCompTypeNames.Contains(type.FullName))
+                {
+                    continue;
+                }
+
+                ThingComp target = FindComp(to, type);
+                if (target != null)
+                {
+                    CopyCompState(source, target);
+                }
             }
         }
 
@@ -200,13 +269,16 @@ namespace MaidnoidAdventures
                     continue;
                 }
 
-                if (to.relations.DirectRelationExists(
+                if (!to.relations.DirectRelationExists(
                         relation.def, relation.otherPawn))
                 {
-                    continue;
+                    to.relations.AddDirectRelation(
+                        relation.def, relation.otherPawn);
                 }
 
-                to.relations.AddDirectRelation(
+                // Destroy는 사망 시 제거되는 관계만 정리한다. 이전 폰 쪽 관계를
+                // 명시적으로 떼지 않으면 상대에게 옛 개체와 새 개체가 함께 남는다.
+                from.relations.TryRemoveDirectRelation(
                     relation.def, relation.otherPawn);
             }
         }

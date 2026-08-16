@@ -245,8 +245,11 @@ namespace MaidnoidAdventures
         private static readonly Dictionary<string, string> PersonaKeys = new Dictionary<string, string>
         {
             { "Mech_Marina", "MaidnoidAdventures_Persona_Marina" },
+            { "Mech_MarinaX", "MaidnoidAdventures_Persona_Marina" },
             { "Mech_Phantomsail", "MaidnoidAdventures_Persona_Phantomsail" },
+            { "Mech_PhantomX", "MaidnoidAdventures_Persona_Phantomsail" },
             { "Mech_Steelvivian", "MaidnoidAdventures_Persona_Vivian" },
+            { "Mech_VivianX", "MaidnoidAdventures_Persona_Vivian" },
             { "Mech_Sortie", "MaidnoidAdventures_Persona_Sortie" },
             { "Mech_SortieBuster", "MaidnoidAdventures_Persona_SortieBuster" },
             { "Mech_Azurtrail", "MaidnoidAdventures_Persona_Azurtrail" },

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_FormSwitch_ToDecisive>Deploy decisive form</MaidnoidAdventures_FormSwitch_ToDecisive>
-  <MaidnoidAdventures_FormSwitch_ToBase>Return to base form</MaidnoidAdventures_FormSwitch_ToBase>
-  <MaidnoidAdventures_FormSwitch_Desc>Swap the chassis to {0}. The name, relationships, mission progress and control group are all kept. Damage and injuries do not carry over to the new chassis.</MaidnoidAdventures_FormSwitch_Desc>
-  <MaidnoidAdventures_FormSwitch_Confirm>Swap {0}'s chassis to {1}.\n\nThe name, relationships and accumulated mission progress carry over. This can be reversed at any time.\n\nProceed?</MaidnoidAdventures_FormSwitch_Confirm>
-  <MaidnoidAdventures_FormSwitch_Done>{0} has finished swapping chassis.</MaidnoidAdventures_FormSwitch_Done>
-  <MaidnoidAdventures_FormSwitch_NoOverseer>Must be connected to a mechanitor to switch form.</MaidnoidAdventures_FormSwitch_NoOverseer>
-  <MaidnoidAdventures_FormSwitch_NoBandwidth>Needs {0} more bandwidth. {1} is free right now.</MaidnoidAdventures_FormSwitch_NoBandwidth>
-  <MaidnoidAdventures_FormSwitch_Unavailable>Cannot switch form right now.</MaidnoidAdventures_FormSwitch_Unavailable>
+  <MaidnoidAdventures_FormSwitch_Integrate>Integrate decisive specifications</MaidnoidAdventures_FormSwitch_Integrate>
+  <MaidnoidAdventures_FormSwitch_IntegrateDesc>Integrate {0}'s decisive-form performance and base-form abilities into one chassis. The chassis is upgraded only once; afterward, changing forms affects appearance only.</MaidnoidAdventures_FormSwitch_IntegrateDesc>
+  <MaidnoidAdventures_FormSwitch_IntegrateConfirm>Permanently integrate {0}'s capabilities into the {1} chassis.\n\nName, relations, mission progress, and control group will carry over. Chassis damage will not be copied to the new upgraded chassis. You will then be able to choose freely between the base and decisive appearances.\n\nProceed?</MaidnoidAdventures_FormSwitch_IntegrateConfirm>
+  <MaidnoidAdventures_FormSwitch_IntegrateDone>{0}'s decisive specifications have been integrated.</MaidnoidAdventures_FormSwitch_IntegrateDone>
+  <MaidnoidAdventures_FormSwitch_AppearanceBase>Use base appearance</MaidnoidAdventures_FormSwitch_AppearanceBase>
+  <MaidnoidAdventures_FormSwitch_AppearanceDecisive>Use decisive appearance</MaidnoidAdventures_FormSwitch_AppearanceDecisive>
+  <MaidnoidAdventures_FormSwitch_AppearanceDesc>Change only the displayed appearance while keeping all performance and abilities intact.</MaidnoidAdventures_FormSwitch_AppearanceDesc>
+  <MaidnoidAdventures_FormSwitch_AppearanceDone>{0}'s appearance setting has been changed.</MaidnoidAdventures_FormSwitch_AppearanceDone>
+  <MaidnoidAdventures_FormSwitch_NoOverseer>The mech must be connected to an overseer before its specifications can be integrated.</MaidnoidAdventures_FormSwitch_NoOverseer>
+  <MaidnoidAdventures_FormSwitch_NoBandwidth>The upgraded chassis requires {0} more bandwidth. Current free bandwidth: {1}.</MaidnoidAdventures_FormSwitch_NoBandwidth>
+  <MaidnoidAdventures_FormSwitch_Unavailable>The decisive specifications cannot be integrated right now.</MaidnoidAdventures_FormSwitch_Unavailable>
+  <MaidnoidAdventures_FormSwitch_VivianQuestRequired>Complete Steelvivian's primer mission first.</MaidnoidAdventures_FormSwitch_VivianQuestRequired>
 </LanguageData>

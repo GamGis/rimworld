@@ -17,6 +17,7 @@
   <MechBaby_NotOvulating>메카노이드가 배란 중이어야 합니다</MechBaby_NotOvulating>
   <MechBaby_NoWomb>이 메카노이드에는 인공 자궁이 이식되어 있지 않습니다.</MechBaby_NoWomb>
   <MechBaby_AlreadyPregnant>이 메카노이드는 이미 임신 중입니다.</MechBaby_AlreadyPregnant>
+  <MechBaby_PregnancyApproach_IncompatiblePartner>{0}(은)는 이 관계에서 임신에 필요한 유전 물질을 제공할 수 없습니다.</MechBaby_PregnancyApproach_IncompatiblePartner>
 
   <MechBaby_BiologicalFather>친부</MechBaby_BiologicalFather>
   <MechBaby_BiologicalMother>친모</MechBaby_BiologicalMother>
@@ -69,4 +70,8 @@
   <MechBaby_Gizmo_InstallWomb_Desc>자궁을 이식할 메카노이드를 지정합니다. 해당 기체의 통제관이 자궁을 들고 가서 이식합니다. 기체는 휴면 상태여야 합니다.</MechBaby_Gizmo_InstallWomb_Desc>
   <MechBaby_Gizmo_SelectMech>자궁을 이식할 메카노이드를 선택하세요.</MechBaby_Gizmo_SelectMech>
   <MechBaby_Gizmo_WombForbidden>금지된 물건입니다.</MechBaby_Gizmo_WombForbidden>
+  <MechBaby_Setting_Ovulation>배란 주기 사용</MechBaby_Setting_Ovulation>
+  <MechBaby_Setting_Ovulation_Tip>켜짐(기본): 배란 창이 열린 동안에만 임신할 수 있고, 그때는 확률이 높습니다.
+
+꺼짐: 배란을 쓰지 않고 바닐라 임신처럼 사랑을 나눌 때마다 낮은 확률로 임신합니다. 주기를 챙기고 싶지 않을 때 쓰세요.</MechBaby_Setting_Ovulation_Tip>
 </LanguageData>

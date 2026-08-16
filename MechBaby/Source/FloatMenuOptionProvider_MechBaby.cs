@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -74,7 +74,7 @@ namespace MechBaby
 
             // ===== 정자 주입 =====
             if (MechBabyValidator.HasWomb(target)
-                && MechBabyValidator.IsOvulating(target)
+                && MechBabyValidator.FertileNow(target)
                 && !MechBabyValidator.IsPregnant(target))
             {
                 yield return BuildInjectSpermOption(target, worker, isOverseer);
@@ -449,7 +449,7 @@ namespace MechBaby
             // 판정부(JobDriver_LovinWithMech.ApplyResults)가 배란을 요구하는데 옵션은 자궁 유무만 봤기 때문에,
             // 배란 전에 아무리 시도해도 100% 실패하면서 플레이어는 이유를 알 수 없었다.
             // 여기서 이유를 붙여 비활성화하면 배란 주기를 기다려야 한다는 사실이 메뉴에서 바로 드러난다.
-            if (tryForBaby && !MechBabyValidator.IsOvulating(mech))
+            if (tryForBaby && !MechBabyValidator.FertileNow(mech))
             {
                 return new FloatMenuOption(
                     label + " (" + "MechBaby_NotOvulating".Translate() + ")",
@@ -483,7 +483,8 @@ namespace MechBaby
                         Job job = JobMaker.MakeJob(
                             DefDatabase<JobDef>.GetNamed("MechBaby_LovinWithMech"),
                             mech, bed);
-                        // 임신 시도 여부를 jab.count에 인코딩 (1 = 시도, 0 = 안 함)
+                        // 명시적 임신 시도 여부를 job.count에 인코딩한다.
+                        // 0이면 메카 연인의 관계 탭 접근 방식(없으면 일반)을 사용한다.
                         job.count = tryForBaby ? 1 : 0;
                         worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
                     });

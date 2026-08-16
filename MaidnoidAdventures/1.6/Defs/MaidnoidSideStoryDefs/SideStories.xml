@@ -14,4 +14,24 @@
     <rewardLineage>MaidnoidOriginal_Tiki</rewardLineage>
     <rewardHediff>MaidnoidAdventures_TikiPlasteelScrews</rewardHediff>
   </MaidnoidAdventures.MaidnoidSideStoryDef>
+
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_SideStory_MagellanHoneywing</defName>
+    <label>스스로 고른 마음</label>
+    <description>마젤란이 자신의 모성애 모듈과 허니윙에게 주어진 역할이 진짜 마음을 부정하는지 함께 묻습니다. 마젤란 오리지널과 같은 정착지의 허니윙 최소 1기가 필요합니다.</description>
+    <primaryLineage>MaidnoidOriginal_Magellan</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_Magellan</li>
+    </requiredOriginals>
+    <requiredPawns>
+      <li>
+        <pawnDef>Mech_Honeywing</pawnDef>
+        <count>1</count>
+      </li>
+    </requiredPawns>
+    <workerClass>MaidnoidAdventures.MagellanHoneywingSideStoryWorker</workerClass>
+    <iconThing>Mech_Honeywing</iconThing>
+    <rewardLineage>MaidnoidOriginal_Magellan</rewardLineage>
+    <rewardHediff>MaidnoidAdventures_MagellanChosenCare</rewardHediff>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
 </Defs>

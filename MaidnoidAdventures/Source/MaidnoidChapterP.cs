@@ -668,7 +668,7 @@ namespace MaidnoidAdventures
                 in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
                 if (pawn?.Faction == Faction.OfPlayer
-                    && pawn.def?.defName == defName)
+                    && MaidnoidFormSwitchUtility.MatchesFamily(pawn, defName))
                 {
                     return true;
                 }

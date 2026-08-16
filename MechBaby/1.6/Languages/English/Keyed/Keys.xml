@@ -17,6 +17,7 @@
   <MechBaby_NotOvulating>The mechanoid must be ovulating</MechBaby_NotOvulating>
   <MechBaby_NoWomb>This mechanoid has no artificial womb installed.</MechBaby_NoWomb>
   <MechBaby_AlreadyPregnant>This mechanoid is already pregnant.</MechBaby_AlreadyPregnant>
+  <MechBaby_PregnancyApproach_IncompatiblePartner>{0} cannot provide the genetic material required for conception in this relationship.</MechBaby_PregnancyApproach_IncompatiblePartner>
 
   <MechBaby_BiologicalFather>Biological Father</MechBaby_BiologicalFather>
 
@@ -35,7 +36,7 @@
   <MechBaby_MenuExtractBaby>Extract baby from {0}</MechBaby_MenuExtractBaby>
   <MechBaby_ReadyToBirthMessage>{0} is ready to give birth. A mechanitor must extract the baby.</MechBaby_ReadyToBirthMessage>
   <MechBaby_MenuLovin>Spend intimate time with {0} (try for baby)</MechBaby_MenuLovin>
-  <MechBaby_MenuLovinNoBaby>Spend intimate time with {0} (no baby)</MechBaby_MenuLovinNoBaby>
+  <MechBaby_MenuLovinNoBaby>Spend intimate time with {0}</MechBaby_MenuLovinNoBaby>
   <MechBaby_MenuLovinPlain>Spend intimate time with {0}</MechBaby_MenuLovinPlain>
   <MechBaby_NotOverseer>Only this mechanoid's overseer can perform this</MechBaby_NotOverseer>
   <MechBaby_NeedsCalm>The mechanoid must be calm</MechBaby_NeedsCalm>
@@ -69,4 +70,8 @@
   <MechBaby_Gizmo_InstallWomb_Desc>Pick a mechanoid to receive this womb. Its overseer will carry the womb over and install it. The mech must be dormant.</MechBaby_Gizmo_InstallWomb_Desc>
   <MechBaby_Gizmo_SelectMech>Select a mechanoid to receive the womb.</MechBaby_Gizmo_SelectMech>
   <MechBaby_Gizmo_WombForbidden>This item is forbidden.</MechBaby_Gizmo_WombForbidden>
+  <MechBaby_Setting_Ovulation>Use ovulation cycle</MechBaby_Setting_Ovulation>
+  <MechBaby_Setting_Ovulation_Tip>On (default): conception is only possible while the ovulation window is open, and the chance is high during it.
+
+Off: no ovulation. Each lovin has a low chance of conception, the way vanilla pregnancy works. Use this if you would rather not track a cycle.</MechBaby_Setting_Ovulation_Tip>
 </LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_MagellanChosenCare</defName>
+    <label>스스로 고른 돌봄</label>
+    <description>마젤란은 모성애 모듈이 마음의 출발점일 수는 있어도, 지금 누구를 어떻게 돌볼지는 스스로 묻고 선택할 수 있다는 답을 얻었습니다. 이것은 새로운 성능 규격이 아니라 마젤란이 직접 고른 태도의 기록입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.86, 0.68, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

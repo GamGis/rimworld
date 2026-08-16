@@ -155,7 +155,8 @@ namespace MaidnoidAdventures
                 int targetMapId = (int)ticketMapIdField.GetValue(ticket);
                 int dueTick = (int)ticketDueTickField.GetValue(ticket);
                 return pawn != null
-                    && pawn.def?.defName == AzurDefName
+                    && MaidnoidFormSwitchUtility.MatchesFamily(
+                        pawn, AzurDefName)
                     && pawn.Faction == Faction.OfPlayer
                     && !pawn.Spawned
                     && !pawn.Dead

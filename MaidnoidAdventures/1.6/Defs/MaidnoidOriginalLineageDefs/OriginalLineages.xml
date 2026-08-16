@@ -43,7 +43,10 @@
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
     <defName>MaidnoidOriginal_Steelvivian</defName>
     <label>스틸비비안</label>
-    <forms><li>Mech_Steelvivian</li></forms>
+    <forms>
+      <li>Mech_Steelvivian</li>
+      <li MayRequire="silversol.magna">Mech_VivianX</li>
+    </forms>
   </MaidnoidAdventures.MaidnoidOriginalLineageDef>
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.steelvivian">
     <defName>MaidnoidOriginal_Vivianspawn</defName>
@@ -78,12 +81,18 @@
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
     <defName>MaidnoidOriginal_Stormmarina</defName>
     <label>스톰마리나</label>
-    <forms><li>Mech_Marina</li></forms>
+    <forms>
+      <li>Mech_Marina</li>
+      <li>Mech_MarinaX</li>
+    </forms>
   </MaidnoidAdventures.MaidnoidOriginalLineageDef>
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
     <defName>MaidnoidOriginal_Phantomsail</defName>
     <label>팬텀세일</label>
-    <forms><li>Mech_Phantomsail</li></forms>
+    <forms>
+      <li>Mech_Phantomsail</li>
+      <li>Mech_PhantomX</li>
+    </forms>
   </MaidnoidAdventures.MaidnoidOriginalLineageDef>
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.marina">
     <defName>MaidnoidOriginal_Seiren</defName>

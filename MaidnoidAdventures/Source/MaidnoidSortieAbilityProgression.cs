@@ -21,7 +21,7 @@ namespace MaidnoidAdventures
             Pawn pawn = ability?.pawn;
             MaidnoidCampaignWorldComponent campaign =
                 MaidnoidCampaignUtility.Progress;
-            if (pawn?.def?.defName != SortieDefName
+            if (!MaidnoidFormSwitchUtility.MatchesFamily(pawn, SortieDefName)
                 || pawn.Faction == null
                 || !pawn.Faction.IsPlayer
                 || campaign == null

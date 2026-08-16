@@ -16,6 +16,12 @@ namespace MaidnoidAdventures
                 "form switch gizmo",
                 () => Patch_Pawn_GetGizmos_MaidnoidFormSwitch.TryInstall(harmony));
             TryInstall(
+                "decisive form appearance system",
+                () => MaidnoidDecisiveFormSystem.TryInstall(harmony));
+            TryInstall(
+                "native decisive upgrade compatibility",
+                () => MaidnoidNativeDecisiveUpgrades.TryInstall(harmony));
+            TryInstall(
                 "Marina choice integration",
                 () => MarinaChoiceIntegration.TryInstall(harmony));
             TryInstall(

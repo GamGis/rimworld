@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using UnityEngine;
@@ -28,6 +28,8 @@ namespace MaidnoidCodex
         private MaidnoidCodexEntry selectedEntry;
         private Vector2 collectionScroll;
         private Vector2 detailScroll;
+        private string searchQuery = string.Empty;
+        private string tagInput = string.Empty;
         private Dictionary<string, int> ownedCounts =
             new Dictionary<string, int>();
 
@@ -211,6 +213,8 @@ namespace MaidnoidCodex
                         == MaidnoidCodexResearchTier.All
                         || MaidnoidCodexCatalog.ResearchTier(entry)
                             == CurrentResearchTierFilter)
+                    .Where(entry =>
+                        MaidnoidCodexTags.MatchesSearch(entry, searchQuery))
                     .ToList();
             MaidnoidCodexSortMode sortMode = CurrentSortMode;
             bool descending = CurrentSortDescending;
@@ -236,23 +240,42 @@ namespace MaidnoidCodex
                 MaidnoidCodexUtility.IsProductionUnlocked);
             int owned = divisionEntries.Count(entry =>
                 OwnedCount(entry.DefName) > 0);
+
+            // 배양 레시피가 아예 없는 목록에서는 "배양 가능 0/N" 이 뜻이 없다.
+            // 특수 탭이 대표적이다. 그 기체들은 서사나 특수 경로로만 오므로
+            // 0 은 진행이 덜 됐다는 뜻이 아니라 애초에 해당 없다는 뜻이다.
+            // 탭 이름으로 판단하지 않고 목록의 내용으로 판단한다. 특수 목록에
+            // 배양 가능한 기체가 섞여 있으면 그때는 그대로 보여 주는 편이 맞다.
+            bool anyProducible = divisionEntries.Any(
+                entry => entry?.ProductionRecipe != null);
             Text.Font = GameFont.Tiny;
-            Text.Anchor = TextAnchor.UpperRight;
-            Widgets.Label(
-                new Rect(inner.x, inner.y + 2f, inner.width, 22f),
-                "MaidnoidCodex_Progress".Translate(
-                    available,
-                    divisionEntries.Count,
-                    owned));
-            Text.Anchor = TextAnchor.UpperLeft;
+            // 목록이 비었으면 진행도를 아예 그리지 않는다.
+            // "보유 0/0" 은 아무 정보도 주지 않고, 가운데의 "해당하는 기체가 없습니다" 와 겹친다.
+            if (divisionEntries.Count > 0)
+            {
+                Text.Anchor = TextAnchor.UpperRight;
+                Widgets.Label(
+                    new Rect(inner.x, inner.y + 2f, inner.width, 22f),
+                    anyProducible
+                        ? "MaidnoidCodex_Progress".Translate(
+                            available,
+                            divisionEntries.Count,
+                            owned)
+                        : "MaidnoidCodex_ProgressOwnedOnly".Translate(
+                            owned,
+                            divisionEntries.Count));
+                Text.Anchor = TextAnchor.UpperLeft;
+            }
             Text.Font = GameFont.Small;
             DrawResearchTierFilters(
                 new Rect(inner.x, inner.y + 28f, inner.width, 24f));
+            DrawSearchBar(
+                new Rect(inner.x, inner.y + 56f, inner.width, 26f));
             Rect gridRect = new Rect(
                 inner.x,
-                inner.y + 56f,
+                inner.y + 88f,
                 inner.width,
-                inner.height - 56f);
+                inner.height - 88f);
             DrawGrid(gridRect, divisionEntries);
         }
 
@@ -331,6 +354,168 @@ namespace MaidnoidCodex
             }
         }
 
+        // 상세 창의 태그 구역. 자동 태그(회색)와 개인 태그(파랑), 그리고 입력줄.
+        // 실제로 쓴 높이를 돌려주어 아래 본문이 그만큼 밀리게 한다.
+        private float DrawTagSection(Rect rect, MaidnoidCodexEntry entry)
+        {
+            const float chipHeight = 22f;
+            const float chipGap = 4f;
+            const float rowGap = 3f;
+
+            float x = rect.x;
+            float y = rect.y;
+            float lineHeight = 0f;
+
+            void Chip(string text, bool personal)
+            {
+                float width = Text.CalcSize(text).x + 16f;
+                if (x + width > rect.xMax && x > rect.x)
+                {
+                    x = rect.x;
+                    y += chipHeight + rowGap;
+                }
+
+                Rect chip = new Rect(x, y, width, chipHeight);
+                Color previous = GUI.color;
+                GUI.color = personal
+                    ? new Color(0.35f, 0.62f, 0.92f, 0.30f)
+                    : new Color(1f, 1f, 1f, 0.10f);
+                Widgets.DrawBoxSolid(chip, GUI.color);
+                GUI.color = previous;
+
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(chip, text);
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.UpperLeft;
+
+                if (personal)
+                {
+                    // 개인 태그만 지울 수 있다. 자동 태그는 def 에서 오므로 손댈 것이 없다.
+                    TooltipHandler.TipRegion(
+                        chip, "MaidnoidCodex_TagRemoveTip".Translate());
+                    if (Widgets.ButtonInvisible(chip))
+                    {
+                        MaidnoidCodexTags.RemovePersonalTag(
+                            entry.DefName, text);
+                    }
+                }
+
+                x += width + chipGap;
+                lineHeight = chipHeight;
+            }
+
+            foreach (string tag in MaidnoidCodexTags.AutoTags(entry))
+            {
+                Chip(tag, false);
+            }
+
+            foreach (string tag in
+                     MaidnoidCodexTags.PersonalTags(entry.DefName).ToList())
+            {
+                Chip(tag, true);
+            }
+
+            if (lineHeight > 0f)
+            {
+                y += chipHeight + rowGap;
+            }
+
+            // 입력줄. 엔터 또는 + 버튼으로 추가한다.
+            Rect inputRect = new Rect(rect.x, y, rect.width - 56f, 24f);
+            Rect addRect = new Rect(rect.xMax - 52f, y, 24f, 24f);
+            Rect pickRect = new Rect(rect.xMax - 24f, y, 24f, 24f);
+
+            GUI.SetNextControlName("MaidnoidCodexTagInput");
+            tagInput = Widgets.TextField(inputRect, tagInput);
+            if (tagInput.NullOrEmpty())
+            {
+                Color previous = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.35f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(
+                    new Rect(inputRect.x + 6f, inputRect.y, inputRect.width - 12f, 24f),
+                    "MaidnoidCodex_TagHint".Translate());
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = previous;
+            }
+
+            bool submit =
+                Event.current.type == EventType.KeyDown
+                && (Event.current.keyCode == KeyCode.Return
+                    || Event.current.keyCode == KeyCode.KeypadEnter)
+                && GUI.GetNameOfFocusedControl() == "MaidnoidCodexTagInput";
+
+            if (Widgets.ButtonText(addRect, "+") || submit)
+            {
+                if (MaidnoidCodexTags.AddPersonalTag(entry.DefName, tagInput))
+                {
+                    tagInput = string.Empty;
+                }
+
+                if (submit)
+                {
+                    Event.current.Use();
+                }
+            }
+
+            // 이미 쓴 태그를 고르는 목록. 같은 태그를 손으로 다시 치면 오타로 갈라진다.
+            List<string> known = MaidnoidCodexTags.AllPersonalTags();
+            if (Widgets.ButtonText(pickRect, "▾") && known.Count > 0)
+            {
+                var options = new List<FloatMenuOption>();
+                foreach (string tag in known)
+                {
+                    string captured = tag;
+                    options.Add(new FloatMenuOption(
+                        captured,
+                        () => MaidnoidCodexTags.AddPersonalTag(
+                            entry.DefName, captured)));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+
+            return y + 24f + 8f - rect.y;
+        }
+
+        // 이름, 일련번호, 자동 태그, 개인 태그를 한 번에 훑는 검색창.
+        // 낱말을 띄어 쓰면 전부 만족하는 것만 남는다("중형 누나" 처럼 좁힐 수 있다).
+        private void DrawSearchBar(Rect rect)
+        {
+            Rect clearRect = new Rect(rect.xMax - 24f, rect.y + 2f, 22f, 22f);
+            Rect fieldRect = new Rect(
+                rect.x,
+                rect.y,
+                rect.width - (searchQuery.NullOrEmpty() ? 0f : 28f),
+                26f);
+
+            string next = Widgets.TextField(fieldRect, searchQuery);
+            if (next != searchQuery)
+            {
+                searchQuery = next;
+            }
+
+            if (searchQuery.NullOrEmpty())
+            {
+                // 빈 칸에 안내를 겹쳐 둔다. 검색창인지 알 수 있어야 한다.
+                Color previous = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.35f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(
+                    new Rect(fieldRect.x + 6f, fieldRect.y, fieldRect.width - 12f, 26f),
+                    "MaidnoidCodex_SearchHint".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = previous;
+            }
+            else if (Widgets.ButtonText(clearRect, "x"))
+            {
+                searchQuery = string.Empty;
+            }
+        }
+
         private void DrawResearchTierFilters(Rect rect)
         {
             MaidnoidCodexResearchTier[] tiers =
@@ -339,7 +524,8 @@ namespace MaidnoidCodex
                 MaidnoidCodexResearchTier.Basic,
                 MaidnoidCodexResearchTier.Standard,
                 MaidnoidCodexResearchTier.High,
-                MaidnoidCodexResearchTier.Ultra
+                MaidnoidCodexResearchTier.Ultra,
+                MaidnoidCodexResearchTier.Special
             };
 
             const float gap = 6f;
@@ -403,9 +589,13 @@ namespace MaidnoidCodex
             {
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = Color.gray;
+                // 검색 때문에 비었는지, 그 분류에 원래 없는지를 구분해 준다.
+                // 같은 문구를 쓰면 검색어를 지워야 한다는 것을 알아채기 어렵다.
                 Widgets.Label(
                     rect,
-                    "MaidnoidCodex_ResearchTierEmpty".Translate());
+                    searchQuery.NullOrEmpty()
+                        ? "MaidnoidCodex_ResearchTierEmpty".Translate()
+                        : "MaidnoidCodex_SearchEmpty".Translate());
                 GUI.color = Color.white;
                 Text.Anchor = TextAnchor.UpperLeft;
                 return;
@@ -545,6 +735,11 @@ namespace MaidnoidCodex
                 selectedEntry.Label.ToString());
             Text.Font = GameFont.Small;
             textY += 34f;
+
+            float tagHeight = DrawTagSection(
+                new Rect(inner.x, textY, inner.width, 0f),
+                selectedEntry);
+            textY += tagHeight;
 
             string status = StateLabel(selectedEntry, state, owned);
             string description = selectedEntry.Description;
@@ -699,8 +894,11 @@ namespace MaidnoidCodex
             }
         }
 
-        // 한눈에 보는 요약 세 줄. 스탯 전체는 아래 `기체 정보 열기`가 담당하므로 여기서는
-        // 도감에서 실제로 비교하게 되는 값만 남긴다. 값이 없는 줄은 아예 빼서 빈 항목을 만들지 않는다.
+        // 한눈에 보는 요약. 스탯 전체는 아래 `기체 정보 열기`가 담당한다.
+        //
+        // 작업 종류와 대역폭은 여기서 뺐다. 태그 줄이 같은 값을 이미 보여 주기 때문이다.
+        // 같은 정보를 두 곳에 두면 화면만 길어지고, 한쪽이 바뀌었을 때 어긋난다.
+        // 배양 재료는 태그로 만들기에 너무 길어서 여기 남긴다.
         private static string SummaryBlock(MaidnoidCodexEntry entry)
         {
             ThingDef def = entry?.ThingDef;
@@ -710,24 +908,6 @@ namespace MaidnoidCodex
             }
 
             var lines = new List<string>();
-
-            List<WorkTypeDef> works = def.race?.mechEnabledWorkTypes;
-            if (!works.NullOrEmpty())
-            {
-                lines.Add("MaidnoidCodex_SummaryWork".Translate(
-                    works
-                        .Select(work => (work.labelShort.NullOrEmpty()
-                            ? work.label
-                            : work.labelShort).CapitalizeFirst())
-                        .ToCommaList()));
-            }
-
-            float bandwidth = def.GetStatValueAbstract(StatDefOf.BandwidthCost);
-            if (bandwidth > 0f)
-            {
-                lines.Add("MaidnoidCodex_SummaryBandwidth".Translate(
-                    bandwidth.ToString("0.##")));
-            }
 
             List<IngredientCount> ingredients =
                 entry.ProductionRecipe?.ingredients;

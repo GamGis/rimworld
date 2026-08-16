@@ -55,8 +55,11 @@
       <li>Mech_Sortie</li>
       <li>Mech_SortieBuster</li>
       <li>Mech_Steelvivian</li>
+      <li MayRequire="silversol.magna">Mech_VivianX</li>
       <li>Mech_Marina</li>
+      <li>Mech_MarinaX</li>
       <li>Mech_Phantomsail</li>
+      <li>Mech_PhantomX</li>
       <li>Mech_Azurtrail</li>
     </numberedUnits>
   </MaidnoidAdventures.MaidCorpsProtocolDef>

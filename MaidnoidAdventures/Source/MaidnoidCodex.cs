@@ -145,6 +145,7 @@ namespace MaidnoidAdventures
             new HashSet<string>(StringComparer.Ordinal)
             {
                 "Mech_Steelvivian",
+                "Mech_VivianX",
                 "Mech_Grace",
                 "Mech_CChariot",
                 "Mech_TechRegina",
@@ -155,7 +156,9 @@ namespace MaidnoidAdventures
                 "Mech_Magellan",
                 "Mech_Shepherdi",
                 "Mech_Marina",
+                "Mech_MarinaX",
                 "Mech_Phantomsail",
+                "Mech_PhantomX",
                 "Mech_Seiren",
                 "Mech_Magna",
                 "Mech_Zerosix",

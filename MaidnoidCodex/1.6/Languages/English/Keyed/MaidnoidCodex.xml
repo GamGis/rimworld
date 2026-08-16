@@ -14,7 +14,8 @@
   <MaidnoidCodex_ResearchTierStandard>Standard</MaidnoidCodex_ResearchTierStandard>
   <MaidnoidCodex_ResearchTierHigh>High</MaidnoidCodex_ResearchTierHigh>
   <MaidnoidCodex_ResearchTierUltra>Ultra</MaidnoidCodex_ResearchTierUltra>
-  <MaidnoidCodex_ResearchTierEmpty>No units belong to this research tier.</MaidnoidCodex_ResearchTierEmpty>
+  <MaidnoidCodex_ResearchTierSpecial>Special</MaidnoidCodex_ResearchTierSpecial>
+  <MaidnoidCodex_ResearchTierEmpty>No units belong to this category.</MaidnoidCodex_ResearchTierEmpty>
   <MaidnoidCodex_SelectEntry>Select a unit to review its details and current status.</MaidnoidCodex_SelectEntry>
   <MaidnoidCodex_StateUnresearched>Status: unresearched ({0})</MaidnoidCodex_StateUnresearched>
   <MaidnoidCodex_StateNoProduction>Status: cannot be gestated directly</MaidnoidCodex_StateNoProduction>
@@ -27,11 +28,15 @@
   <MaidnoidCodex_Division_Stormmarine>StormMarina</MaidnoidCodex_Division_Stormmarine>
   <MaidnoidCodex_Division_Azur>Azurtrail</MaidnoidCodex_Division_Azur>
   <MaidnoidCodex_Division_Magna>Magna Fortress</MaidnoidCodex_Division_Magna>
-  <MaidnoidCodex_SummaryWork>Work: {0}</MaidnoidCodex_SummaryWork>
-  <MaidnoidCodex_SummaryBandwidth>Bandwidth: {0}</MaidnoidCodex_SummaryBandwidth>
   <MaidnoidCodex_SummaryMaterials>Gestation materials: {0}</MaidnoidCodex_SummaryMaterials>
   <MaidnoidCodex_SettingsCategory>Maidnoid Codex</MaidnoidCodex_SettingsCategory>
   <MaidnoidCodex_SettingsMainButton>Show the codex on the bottom main bar</MaidnoidCodex_SettingsMainButton>
   <MaidnoidCodex_SettingsPawnGizmo>Show the codex command on mechanitors and Maidnoids</MaidnoidCodex_SettingsPawnGizmo>
   <MaidnoidCodex_SettingsDormant>Maidnoid Adventures and Maidnoid Codex cannot be used together. The standalone codex is dormant to prevent duplicate codex behavior. Disable one of the two mods.</MaidnoidCodex_SettingsDormant>
+  <MaidnoidCodex_SearchHint>Search by name or tag (all words must match)</MaidnoidCodex_SearchHint>
+  <MaidnoidCodex_TagHint>Add your own tag</MaidnoidCodex_TagHint>
+  <MaidnoidCodex_TagRemoveTip>Click to remove this tag.</MaidnoidCodex_TagRemoveTip>
+  <MaidnoidCodex_TagBandwidth>bandwidth {0}</MaidnoidCodex_TagBandwidth>
+  <MaidnoidCodex_ProgressOwnedOnly>Owned {0}/{1}</MaidnoidCodex_ProgressOwnedOnly>
+  <MaidnoidCodex_SearchEmpty>No results.</MaidnoidCodex_SearchEmpty>
 </LanguageData>

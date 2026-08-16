@@ -1,4 +1,5 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
@@ -53,6 +54,15 @@ namespace MechBaby
 
             int now = Find.TickManager.TicksGame;
             HediffDef ovulationDef = MechBabyDefOf.MechBaby_Ovulation;
+
+            // 배란 주기를 껐다면 주기를 돌리지 않는다.
+            // 이미 붙어 있던 배란 hediff 는 아래 정리 구간이 자연히 걷어내도록 두지 않고
+            // 여기서 직접 제거한다. 켜고 끄기를 오가도 상태가 남지 않아야 한다.
+            if (!MechBabyMod.OvulationCycleOn)
+            {
+                RemoveAllOvulation(ovulationDef);
+                return;
+            }
             HediffDef pregnantDef = MechBabyDefOf.MechBaby_Gestation;
 
             foreach (Pawn mech in map.mapPawns.AllPawnsSpawned)
@@ -148,6 +158,25 @@ namespace MechBaby
             if (Scribe.mode == LoadSaveMode.PostLoadInit && lastOvulationStartTick == null)
             {
                 lastOvulationStartTick = new Dictionary<Pawn, int>();
+            }
+        }
+
+        // 설정을 끈 뒤 남아 있는 배란 hediff 를 전부 제거한다.
+        private void RemoveAllOvulation(HediffDef ovulationDef)
+        {
+            if (ovulationDef == null || map?.mapPawns == null)
+            {
+                return;
+            }
+
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+            {
+                Hediff hediff =
+                    pawn?.health?.hediffSet?.GetFirstHediffOfDef(ovulationDef);
+                if (hediff != null)
+                {
+                    pawn.health.RemoveHediff(hediff);
+                }
             }
         }
     }

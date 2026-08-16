@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -357,7 +357,7 @@ namespace MechBaby
                 if (!(job.GetTarget(MechInd).Thing is Pawn mech)) return true;
                 if (mech.Dead) return true;
                 if (!MechBabyValidator.HasWomb(mech)) return true;
-                if (!MechBabyValidator.IsOvulating(mech)) return true;
+                if (!MechBabyValidator.FertileNow(mech)) return true;
                 if (MechBabyValidator.IsPregnant(mech)) return true;
                 return false;
             });

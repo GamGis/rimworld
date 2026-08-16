@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using Verse;
 
 namespace MechBaby
@@ -11,9 +11,17 @@ namespace MechBaby
         //         조건도, 2인용 침대 조건도 없고 메카끼리도 성립하므로 그쪽을 원하는 플레이어를 위한 선택지다.
         public bool suppressIFnLMechPaths = true;
 
+        // 배란 주기를 쓸지.
+        //   켜짐(기본): 지금까지의 동작. 배란 창이 열린 동안에만 임신할 수 있고 확률이 높다.
+        //   꺼짐: 배란을 쓰지 않고 바닐라 임신처럼 러빙마다 낮은 확률로 임신한다.
+        //         창작마당 요청이다. "everything else 처럼 그냥 일어나게 해 달라"는 것이고,
+        //         주기를 관리하고 싶지 않은 플레이어를 위한 선택지다.
+        public bool useOvulationCycle = true;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref suppressIFnLMechPaths, "suppressIFnLMechPaths", true);
+            Scribe_Values.Look(ref useOvulationCycle, "useOvulationCycle", true);
             base.ExposeData();
         }
     }
@@ -31,6 +39,10 @@ namespace MechBaby
         public static bool SuppressIFnLMechPathsOn =>
             Settings == null || Settings.suppressIFnLMechPaths;
 
+        // 설정을 아직 못 읽은 시점에도 기존 동작(배란 주기)을 유지한다.
+        public static bool OvulationCycleOn =>
+            Settings == null || Settings.useOvulationCycle;
+
         // 설정 목록에 뜨는 이름. 하드코딩하면 한국어 게임에서도 영어로 나오므로 번역 키를 쓴다.
         public override string SettingsCategory() => "MechBaby_ModName".Translate();
 
@@ -42,6 +54,11 @@ namespace MechBaby
                 "MechBaby_Setting_SuppressIFnL".Translate(),
                 ref Settings.suppressIFnLMechPaths,
                 "MechBaby_Setting_SuppressIFnL_Tip".Translate());
+            l.GapLine();
+            l.CheckboxLabeled(
+                "MechBaby_Setting_Ovulation".Translate(),
+                ref Settings.useOvulationCycle,
+                "MechBaby_Setting_Ovulation_Tip".Translate());
             l.End();
             Settings.Write();
         }

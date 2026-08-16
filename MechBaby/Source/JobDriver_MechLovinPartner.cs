@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -36,7 +36,12 @@ namespace MechBaby
             this.FailOn(() => Partner.CurJob == null
                 || Partner.CurJob.def != LeadJobDef);
 
-            // 침대 옆 슬롯(1번)으로 이동
+            // 침대 옆 슬롯(1번)으로 이동.
+            //
+            // 뒤쪽 칸을 쓰는 것은 MechLovers 충전 침대와 맞춘 약속이다.
+            // 그쪽 `Building_ChargingBed.FreeSlotFor` 도 뒤쪽 칸부터 고른다.
+            // 한쪽만 바꾸면 같은 침대인데 충전할 때와 사랑을 나눌 때 눕는 자리가 달라진다.
+            // 실제로 그 증상이 났었다. 여기를 고칠 일이 생기면 그쪽도 함께 본다.
             Toil go = ToilMaker.MakeToil("MechGotoSlot");
             go.initAction = delegate
             {

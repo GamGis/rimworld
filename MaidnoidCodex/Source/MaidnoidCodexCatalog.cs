@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -32,7 +32,10 @@ namespace MaidnoidCodex
         Basic = 1,
         Standard = 2,
         High = 3,
-        Ultra = 4
+        Ultra = 4,
+        // 연구 단계로 오해하기 쉬운 예외 기체를 위한 독립 분류다.
+        // 기존 저장의 0~4 값은 바꾸지 않는다.
+        Special = 5
     }
 
     internal sealed class MaidnoidCodexEntry
@@ -127,6 +130,9 @@ namespace MaidnoidCodex
                 { "silversol.magna", "Magna" }
             };
 
+        // 범용 양산 기체 묶음. 연구 없이 만드는 것이 정상인 유일한 사단이다.
+        private const string CommonDivisionId = "Common";
+
         private static readonly string[] DivisionOrder =
         {
             "Common",
@@ -154,6 +160,15 @@ namespace MaidnoidCodex
                 "Mech_MagdroneB",
                 "Mech_Zerosix"
             };
+
+        // 마그나 포트리스 패키지 전체는 원본의 시험·상점·특수 합류 경로에 속한다.
+        //
+        // 예전에는 여기에 `Mech_Marina`, `Mech_Phantom` 접두사 목록이 있었다. 그런데 접두사 매칭이라
+        // EX 파생형뿐 아니라 **기본형까지** 특수로 끌려갔다. 스톰마리나와 팬텀세일 기본형은
+        // `MediumMechanoidRecipe` 를 상속해 `StandardMechtech` 를 요구하는 기본 단계 기체다(사용자 제보).
+        //
+        // 목록을 고치는 대신 없앴다. EX 파생형은 배양 레시피가 아예 없어서 아래 규칙이
+        // 이미 특수로 분류한다. 이름 목록을 유지하면 기체가 늘 때마다 같은 실수를 반복하게 된다.
 
         private static List<MaidnoidCodexEntry> entries;
         private static Dictionary<string, MaidnoidCodexEntry> entriesByDefName;
@@ -355,6 +370,11 @@ namespace MaidnoidCodex
         internal static MaidnoidCodexResearchTier ResearchTier(
             MaidnoidCodexEntry entry)
         {
+            if (IsSpecial(entry))
+            {
+                return MaidnoidCodexResearchTier.Special;
+            }
+
             RecipeDef recipe = entry?.ProductionRecipe;
             if (recipe == null)
             {
@@ -392,9 +412,48 @@ namespace MaidnoidCodex
                     return "MaidnoidCodex_ResearchTierHigh";
                 case MaidnoidCodexResearchTier.Ultra:
                     return "MaidnoidCodex_ResearchTierUltra";
+                case MaidnoidCodexResearchTier.Special:
+                    return "MaidnoidCodex_ResearchTierSpecial";
                 default:
                     return "MaidnoidCodex_ResearchTierAll";
             }
+        }
+
+        private static bool IsSpecial(MaidnoidCodexEntry entry)
+        {
+            if (entry == null)
+            {
+                return false;
+            }
+
+            if (entry.DivisionId == "Magna")
+            {
+                return true;
+            }
+
+            // 연구로 열 수 없는 기체는 연구 단계 축에 속하지 않는다.
+            //
+            // 이 판정이 없으면 솔티라이언·라이오네타·댄디라이온처럼 서사로 합류하는 기체가
+            // "연구 요구가 없다"는 이유로 기초에 섞인다(사용자 제보). 연구 단계 필터인데
+            // 연구가 없는 기체를 첫 단계에 두면 실제로 첫 단계에서 여는 기체와 구분되지 않는다.
+            //
+            // 다만 Common 사단은 예외다. 그쪽은 "연구 없이 바로 만드는 범용 양산 기체" 묶음이라
+            // 연구가 없는 것이 정상이고 기초가 맞는 분류다. 콘스티·스위피·마유미·티키가 그렇다.
+            // 나머지 사단은 특정 함선과 인물에 속한 명단이므로, 거기서 연구 없이 나온다면
+            // 연구 축이 아니라 서사나 특수 경로로 오는 기체로 본다.
+            if (entry.DivisionId == CommonDivisionId)
+            {
+                return false;
+            }
+
+            return !HasResearchGate(entry);
+        }
+
+        // 배양 레시피가 있고 그 레시피에 연구 선행이 하나라도 걸려 있는가.
+        private static bool HasResearchGate(MaidnoidCodexEntry entry)
+        {
+            RecipeDef recipe = entry?.ProductionRecipe;
+            return recipe != null && ResearchProjects(recipe).Any();
         }
 
         private static string NormalizeSortLabel(string label)
