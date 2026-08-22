@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- 5장 1편: 유니카의 잔해.
-       유니카 재건 선단의 해체장을 공략해 셰퍼디 잔해와 인격 데이터 일부를 회수한다.
+       유니카 재건 선단의 해체장을 공략해 붕괴 현장에서 나온 셰퍼디 보호 구조와 오류 정정 기록을 회수한다.
        5장 2편(셴롱의 도약로)과 병렬이며, 둘 다 성공해야 5장 3편의 대조 분석이 열린다.
        사이트는 MA-004 전용 SitePartDef(해체장)와 세력을 강제해 다른 세력·다른 퀘스트와 섞이지 않게 한다. -->
   <QuestScriptDef>
@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 파괴된 002 셰퍼디 중대의 잔해가 '미분류 자산'으로 적혀 있습니다. 인격 데이터가 남아 있을 가능성이 있는 코어 조각도 포함되어 있습니다.\n\n[allSitePartsDescriptions]\n\n해체장을 공략해 잔해를 회수해야 합니다. 절단이 끝나면 남는 것은 고철뿐입니다.</li>
+        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 002 셰퍼디 중대가 건물째 무너진 현장에서 회수된 구조재가 '미분류 자산'으로 적혀 있습니다. 셰퍼디 전용 코어 보호 케이스의 파편과 오류 정정 기록도 포함되어 있지만, 인격 데이터가 든 원본 코어 자체는 보이지 않습니다.\n\n[allSitePartsDescriptions]\n\n해체장을 공략해 자료를 회수해야 합니다. 절단이 끝나면 보호 구조를 복원할 단서도 고철과 함께 사라집니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -38,22 +38,15 @@
         </li>
 
         <!-- 5장은 네 계열 지휘관을 모두 확보한 뒤이므로 난이도를 가파르게 올린다(사용자 결정).
-             하한선(minThreatPoints)이 아니라 포인트 자체를 1.5배로 키운다. 하한선은 자격 조건이라
-             올리면 사이트가 후보에서 빠져 퀘스트가 생성되지 않는다(SitePartDef 주석 참고).
-             거리 보정 뒤에 곱하므로 원거리 완화는 그대로 유지된다.
-
-             종전에는 이 1.5배를 QuestNode_EvaluateSimpleCurve 로 따로 걸고 아래 예산 노드는
-             factor 1 로 하한·상한만 맡았다. 그 커브는 전 구간 기울기가 정확히 1.5인 선형이라
-             배율 노드 하나로 합쳐도 결과가 같고, 5장 배율을 한 곳에서 비교할 수 있다.
-
+             하한선(minThreatPoints)은 사이트 자격 조건이라 건드리지 않고, 거리 보정 뒤 포인트에
+             1.9배를 적용해 원거리 완화와 이야기꾼 난이도 배율을 그대로 유지한다.
              0~6장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
              현재 points에는 이미 이야기꾼 난이도 배율이 들어 있으므로 하한·상한만 같은 배율로 환산한다. -->
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>1.5</factor>
-          <!-- 수석 감정관 290 CP와 최소 호위대를 같은 예산 안에 배치한다.
-               전투 설계 정본의 5장 1편 하한 500과 일치. -->
-          <standardMinimum>500</standardMinimum>
+          <factor>1.9</factor>
+          <!-- 수석 감정관 290 CP를 예약한 뒤에도 유니카 다수 호위대가 남도록 1,250점을 보장한다. -->
+          <standardMinimum>1250</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
         </li>
@@ -105,7 +98,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>유니카 측 자료 회수</label>
-                <text>해체장이 정리되었습니다. 적치대 사이에서 감정 대기표가 붙은 코어 조각과, 천 년 전 배치 기록이 남은 잔해가 회수되었습니다.\n\n스틸비비안은 조각의 손상이 심하지만 인격 데이터의 흔적이 확실히 남아 있다고 확인했습니다. 다만 이것만으로는 무엇도 복구할 수 없습니다. 접근 절차와 항로 좌표는 다른 쪽이 쥐고 있습니다.</text>
+                <text>해체장이 정리되었습니다. 적치대 사이에서 감정 대기표가 붙은 코어 보호 케이스 파편과, 천 년 전 배치·오류 정정 기록이 남은 구조재가 회수되었습니다.\n\n스틸비비안은 원본 코어가 이곳에 없다고 확인했습니다. 대신 이 자료라면 코어의 손상 구역을 검증하고 인격 없는 빈 차체를 준비할 수 있습니다. 봉인을 열려면 신 셴롱 측의 접근 절차와 항로 좌표가 더 필요합니다.</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
                 <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>

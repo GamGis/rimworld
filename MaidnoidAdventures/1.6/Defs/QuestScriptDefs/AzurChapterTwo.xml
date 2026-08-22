@@ -35,6 +35,12 @@
           <inSignalSuccess>LinkEstablished</inSignalSuccess>
           <milestone>AzurLinkEstablished</milestone>
         </li>
+        <li Class="QuestNode_Letter">
+          <inSignal>LinkEstablished</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>ST-02 회선 연결</label>
+          <text>아주르트레일의 장거리 항법 자료가 정착지 지휘망에 안착했습니다. 항로 작업에는 아직 현장 검증이 필요하지만, 비행 부대가 쓰던 중거리 지원 규격 일부는 먼저 복원할 수 있습니다.\n\n가공과 로켓 지원을 맡는 이스코르카, 조리·의료·재봉을 맡는 프리메라의 생산 규격이 개방되었습니다. 원작의 연구·배양 재료·배양기 요구는 그대로 적용됩니다.</text>
+        </li>
         <li Class="QuestNode_End">
           <inSignal>LinkEstablished</inSignal>
           <outcome>Success</outcome>
@@ -95,9 +101,9 @@
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>0.7</factor>
-          <standardMinimum>350</standardMinimum>
-          <standardCap>1000</standardCap>
+          <factor>0.9</factor>
+          <standardMinimum>450</standardMinimum>
+          <standardCap>1400</standardCap>
           <storeAs>points</storeAs>
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidPrepareAzurRoute">
@@ -144,7 +150,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>첫 항로 개방</label>
-                <text>광역 교란기가 침묵했습니다. 아주르트레일은 되살아난 항법 표지들을 병참망에 연결했고, 슈라이크 생산 규격도 정착지 배양기에 넘겼습니다.\n\n아주르트레일 병참 프로토콜이 첫 단계로 확장됩니다. 단, 셰퍼디의 본체나 인격 데이터는 발견되지 않았습니다.</text>
+                <text>광역 교란기가 침묵했습니다. 아주르트레일은 되살아난 항법 표지들을 병참망에 연결했고, 슈라이크 생산 규격도 정착지 배양기에 넘겼습니다.\n\n아주르트레일 병참 프로토콜이 첫 단계로 확장됩니다. 다만 아주르트레일이 찾던 맏언니 셰퍼디의 본체나 인격 데이터는 발견되지 않았습니다.</text>
               </li>
               <li Class="QuestNode_Notify_PlayerRaidedSomeone">
                 <getRaidersFromMapParent>$site</getRaidersFromMapParent>
@@ -206,7 +212,7 @@
           <outSignalComplete>TraceDecoded</outSignalComplete>
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
-          <inSignalSuccess>TraceDecoded</inSignalSuccess>
+          <inSignalSuccess>TraceBriefed</inSignalSuccess>
           <milestone>AzurShepherdiTraceDecoded</milestone>
         </li>
         <li Class="QuestNode_Letter">
@@ -215,8 +221,32 @@
           <label>002의 항적</label>
           <text>기록 속에서 002 중대의 오래된 항로 식별값과 피난선 좌표 일부가 복원되었습니다. 셰퍼디가 이 항로를 지나갔다는 흔적은 분명하지만, 본체나 인격 자료는 없습니다.\n\n같은 항적의 후반부는 독성으로 봉쇄된 다른 회랑에서 끊겨 있습니다.</text>
         </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCharacterDialogue">
+          <inSignalEnable>TraceDecoded</inSignalEnable>
+          <outSignalComplete>TraceBriefed</outSignalComplete>
+          <sceneId>chapter2.azur.shepherdi_promise</sceneId>
+          <speakerDefName>Mech_Azurtrail</speakerDefName>
+          <titleKey>MaidnoidAdventures_AzurShepherdiPromise_Title</titleKey>
+          <introKey>MaidnoidAdventures_AzurShepherdiPromise_Intro</introKey>
+          <portraitPath>Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south</portraitPath>
+          <choiceLabelKeys>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Choice1</li>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Choice2</li>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Choice3</li>
+          </choiceLabelKeys>
+          <choiceReplyKeys>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Reply1</li>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Reply2</li>
+            <li>MaidnoidAdventures_AzurShepherdiPromise_Reply3</li>
+          </choiceReplyKeys>
+          <choiceTones>
+            <li>Warm</li>
+            <li>Direct</li>
+            <li>Playful</li>
+          </choiceTones>
+        </li>
         <li Class="QuestNode_End">
-          <inSignal>TraceDecoded</inSignal>
+          <inSignal>TraceBriefed</inSignal>
           <outcome>Success</outcome>
           <sendStandardLetter>false</sendStandardLetter>
         </li>
@@ -258,7 +288,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 4편 - 독성 회랑\n\n유니카 재건 선단이 [map_definite] 인근의 피난 항로를 [problemCauserLabel](으)로 봉쇄했습니다. 인간 원정대는 노출 시간이 길어질수록 위험하지만, 메카노이드는 독성 축적에 영향을 받지 않습니다.\n\n거점을 점령하거나 적을 전멸시킬 필요는 없습니다. [problemCauserLabel]만 파괴하고 빠르게 이탈해야 합니다.\n\n[allSitePartsDescriptions]</li>
+        <li>questDescription->2장 4편 - 독성 회랑\n\n목표: [problemCauserLabel](을)를 파괴하고 이탈하기\n현장 회수품: 표준 서브코어 1개, 플라스틸 30\n\n유니카 재건 선단이 [map_definite] 인근의 피난 항로를 [problemCauserLabel](으)로 봉쇄했습니다. 인간 원정대는 노출 시간이 길어질수록 위험하지만, 메카노이드는 독성 축적에 영향을 받지 않습니다.\n\n거점을 점령하거나 적을 전멸시킬 필요는 없습니다. [problemCauserLabel]만 파괴하고 빠르게 이탈해야 합니다.\n\n[allSitePartsDescriptions]</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -275,9 +305,9 @@
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>0.8</factor>
-          <standardMinimum>450</standardMinimum>
-          <standardCap>1200</standardCap>
+          <factor>1.05</factor>
+          <standardMinimum>550</standardMinimum>
+          <standardCap>1600</standardCap>
           <storeAs>points</storeAs>
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidPrepareAzurRoute">
@@ -389,7 +419,7 @@
           <inSignal>LedgerDecoded</inSignal>
           <letterDef>PositiveEvent</letterDef>
           <label>반으로 갈린 기록</label>
-          <text>항법표의 인수 기록이 복원되었습니다. 유니카 재건 선단은 셰퍼디의 구조·배양 관련 자료를, 신 셴롱 상회는 항공 식별값과 전투 기록을 각각 가져갔습니다.\n\n둘 중 어느 한쪽만 쫓아서는 셰퍼디를 되찾을 수 없습니다. 실제 잔해와 인격 자료의 회수는 더 깊은 전선에서 다뤄야 합니다.</text>
+          <text>항법표의 인수 기록이 복원되었습니다. 유니카 재건 선단은 셰퍼디의 보호 구조·복구 관련 자료를, 신 셴롱 상회는 항공 식별값과 접근 기록을 각각 가져갔습니다.\n\n둘 중 어느 한쪽만 쫓아서는 셰퍼디를 되찾을 수 없습니다. 봉인된 원본 코어의 위치와 회수는 더 깊은 전선에서 다뤄야 합니다.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>LedgerDecoded</inSignal>
@@ -434,7 +464,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 6편 - 전선 보고\n\n두 항로의 개척과 항법 자료 분석이 끝났습니다. 마지막 보복전에 들어갈 시점은 플레이어가 정합니다.\n\n정착지에서 인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 ‘광역 항로 준비 완료’를 선택해야 합니다.</li>
+        <li>questDescription->2장 6편 - 전선 보고\n\n두 항로의 개척과 항법 자료 분석이 끝났습니다. 마지막 보복전에 들어갈 시점은 플레이어가 정합니다.\n\n정착지에서 인간 정착민을 선택해 아주르트레일, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭하고 ‘광역 항로 준비 완료’를 선택해야 합니다. 정착민이 대상에게 직접 이동해 승인합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

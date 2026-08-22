@@ -47,6 +47,9 @@ namespace MaidnoidAdventures
         private static readonly string[] CarriedHediffDefNames =
         {
             "MaidnoidAdventures_SortieCoreResonance",
+            // RimTalk의 비인간 화자 권한. 결전형 개조가 촉매를 다시 요구하거나
+            // 같은 이름의 이전 폰만 대화 화자로 남기지 않게 새 차체로 옮긴다.
+            "VocalLinkImplant",
         };
 
         public static void Transfer(Pawn from, Pawn to)
@@ -63,6 +66,8 @@ namespace MaidnoidAdventures
             TransferAbilityState(from, to);
             TransferRelations(from, to);
             TransferPlayerSettings(from, to);
+            // 남의 모드가 폰에 붙여 둔 것 중, 사용자가 직접 적어 둔 값은 옮긴다.
+            MaidnoidRimTalkPersonaCarry.Transfer(from, to);
             MaidnoidCampaignUtility.Progress?.TransferOriginal(from, to);
         }
 

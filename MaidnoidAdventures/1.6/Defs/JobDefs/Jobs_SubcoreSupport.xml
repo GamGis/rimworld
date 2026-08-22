@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_DeliverSupportSubcore</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_DeliverSupportSubcore</driverClass>
+    <reportString>지원 회선용 서브코어를 전달하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

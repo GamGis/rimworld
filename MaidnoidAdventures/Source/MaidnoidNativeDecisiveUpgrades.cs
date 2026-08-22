@@ -261,6 +261,7 @@ namespace MaidnoidAdventures
                 existing.Severity = 1f;
             }
 
+            MarinaFleetProgressUtility.ReconcileDecisiveSisterCore(upgraded);
             MarinaFleetProgressUtility.ScheduleFleetConnectionReconcile();
             return upgraded;
         }

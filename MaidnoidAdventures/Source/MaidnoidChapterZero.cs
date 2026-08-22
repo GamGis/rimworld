@@ -464,6 +464,7 @@ namespace MaidnoidAdventures
         public int requiredTicks = 15000;
         private int alignedTicks;
         private bool completed;
+        private bool discoverySongPlayed;
 
         public override string DescriptionPart
         {
@@ -502,6 +503,13 @@ namespace MaidnoidAdventures
         public override void QuestPartTick()
         {
             base.QuestPartTick();
+
+            if (!discoverySongPlayed
+                && State == QuestPartState.Enabled)
+            {
+                discoverySongPlayed = true;
+                MaidnoidCampaignMusicUtility.PlayDiscovery();
+            }
 
             if (completed
                 || Find.TickManager.TicksGame % 60
@@ -549,6 +557,10 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref completed,
                 "completed",
+                false);
+            Scribe_Values.Look(
+                ref discoverySongPlayed,
+                "discoverySongPlayed",
                 false);
         }
 

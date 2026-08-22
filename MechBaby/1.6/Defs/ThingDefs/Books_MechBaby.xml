@@ -44,11 +44,10 @@
               <MechBaby_BionicWombResearch />
             </include>
           </li>
-          <li Class="BookOutcomeProperties_GainSkillExp">
-            <skills>
-              <Medicine>1</Medicine>
-            </skills>
-          </li>
+          <!-- 바닐라 연구/기술 doer는 둘 다 "values"라는 저장 라벨을 써서
+               한 책에 함께 두면 두 번째 사전이 첫 번째 사전을 잘못 읽는다.
+               고정 의학 효과는 고유 저장 라벨을 소유하는 전용 doer가 처리한다. -->
+          <li Class="MechBaby.BookOutcomeProperties_ClinicalMedicine" />
         </doers>
       </li>
     </comps>

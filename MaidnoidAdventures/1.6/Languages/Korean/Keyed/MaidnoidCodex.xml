@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Codex_Title>메이드노이드 도감</MaidnoidAdventures_Codex_Title>
   <MaidnoidAdventures_Codex_Refresh>기록 갱신</MaidnoidAdventures_Codex_Refresh>
@@ -30,7 +30,23 @@
   <MaidnoidAdventures_Codex_Division_Stormmarine>스톰마리나</MaidnoidAdventures_Codex_Division_Stormmarine>
   <MaidnoidAdventures_Codex_Division_Azur>아주르트레일</MaidnoidAdventures_Codex_Division_Azur>
   <MaidnoidAdventures_Codex_Division_Magna>마그나 포트리스</MaidnoidAdventures_Codex_Division_Magna>
-  <MaidnoidAdventures_Codex_SummaryWork>작업: {0}</MaidnoidAdventures_Codex_SummaryWork>
-  <MaidnoidAdventures_Codex_SummaryBandwidth>대역폭: {0}</MaidnoidAdventures_Codex_SummaryBandwidth>
   <MaidnoidAdventures_Codex_SummaryMaterials>배양 재료: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
+  <MaidnoidAdventures_Codex_Division_All>전체</MaidnoidAdventures_Codex_Division_All>
+  <MaidnoidAdventures_Codex_SearchHint>이름이나 태그로 검색 (여러 낱말은 모두 만족)</MaidnoidAdventures_Codex_SearchHint>
+  <MaidnoidAdventures_Codex_SearchEmpty>검색 결과가 없습니다.</MaidnoidAdventures_Codex_SearchEmpty>
+  <MaidnoidAdventures_Codex_Empty>이 계열에 표시할 기체가 없습니다.</MaidnoidAdventures_Codex_Empty>
+  <MaidnoidAdventures_Codex_TagHint>내 태그 추가</MaidnoidAdventures_Codex_TagHint>
+  <MaidnoidAdventures_Codex_TagRemoveTip>클릭하면 이 태그를 지웁니다.</MaidnoidAdventures_Codex_TagRemoveTip>
+  <MaidnoidAdventures_Codex_TagBandwidth>대역폭{0}</MaidnoidAdventures_Codex_TagBandwidth>
+  <MaidnoidAdventures_Codex_UnlockBenefit>해금 시 개방: {0}</MaidnoidAdventures_Codex_UnlockBenefit>
+  <MaidnoidAdventures_Codex_Benefit_Linlin>조리 전담과 열탄·하푼을 함께 맡는 대형 주방장 전력</MaidnoidAdventures_Codex_Benefit_Linlin>
+  <MaidnoidAdventures_Codex_Benefit_Fulmina>소지한 박격포탄으로 현장에서 즉시 재장전하는 이동 포격</MaidnoidAdventures_Codex_Benefit_Fulmina>
+  <MaidnoidAdventures_Codex_Benefit_Parvati>연구·해킹·메카노이드 지휘를 한 기체에 묶은 야전 부관</MaidnoidAdventures_Codex_Benefit_Parvati>
+  <MaidnoidAdventures_Codex_Benefit_TriSera>다중 미니건과 소형 메카 전개를 이용한 전선 유지</MaidnoidAdventures_Codex_Benefit_TriSera>
+  <MaidnoidAdventures_Codex_Benefit_Aurora>조립·제련·수리를 한 기체에 묶은 후반 제작선</MaidnoidAdventures_Codex_Benefit_Aurora>
+  <MaidnoidAdventures_Codex_Benefit_Magellan>오리지널 육아·돌봄 역할과 허니윙 외전</MaidnoidAdventures_Codex_Benefit_Magellan>
+  <MaidnoidAdventures_Codex_Benefit_Sortie>완전 복구 뒤 라이언하트 코어로 긴급 호출·방패 분대 대기시간 초기화</MaidnoidAdventures_Codex_Benefit_Sortie>
+  <MaidnoidAdventures_Codex_Benefit_Vivian>호감도 70부터 비비안 코어로 SS 상선 긴급 호출</MaidnoidAdventures_Codex_Benefit_Vivian>
+  <MaidnoidAdventures_Codex_Benefit_Azur>아주르 코어로 선택한 비행 기체의 파견 대기시간 초기화</MaidnoidAdventures_Codex_Benefit_Azur>
+  <MaidnoidAdventures_Codex_Benefit_Marina>스톰마린 코어로 같은 지도의 중력엔진 발진 대기시간 초기화</MaidnoidAdventures_Codex_Benefit_Marina>
 </LanguageData>

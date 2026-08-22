@@ -13,6 +13,8 @@ namespace MaidnoidAdventures
         : GenStep_Outpost
     {
         public PawnKindDef requiredKind;
+        public PawnKindDef secondaryCommandKind;
+        public List<PawnKindDef> specialistKinds;
         public bool deployFactionLeader;
         public float minRetinuePoints = 60f;
 
@@ -25,6 +27,20 @@ namespace MaidnoidAdventures
                 deployFactionLeader ? faction?.leader : null;
             PawnKindDef reservedKind =
                 existingLeader?.kindDef ?? requiredKind;
+            float reservedCombatPower =
+                reservedKind?.combatPower ?? 0f;
+            reservedCombatPower +=
+                secondaryCommandKind?.combatPower ?? 0f;
+            if (specialistKinds != null)
+            {
+                for (int index = 0;
+                     index < specialistKinds.Count;
+                     index++)
+                {
+                    reservedCombatPower +=
+                        specialistKinds[index]?.combatPower ?? 0f;
+                }
+            }
 
             float originalThreatPoints = -1f;
             if (parms.sitePart?.parms != null
@@ -35,7 +51,7 @@ namespace MaidnoidAdventures
                 parms.sitePart.parms.threatPoints = Mathf.Max(
                     minRetinuePoints,
                     originalThreatPoints
-                        - reservedKind.combatPower);
+                        - reservedCombatPower);
             }
 
             try
@@ -79,6 +95,48 @@ namespace MaidnoidAdventures
                     "[Maidnoid Adventures] Ranked outpost could not "
                     + "deploy its required officer for faction "
                     + faction.ToStringSafe());
+            }
+
+            DeployRequiredKind(
+                map,
+                faction,
+                secondaryCommandKind,
+                "secondary commander");
+            if (specialistKinds != null)
+            {
+                for (int index = 0;
+                     index < specialistKinds.Count;
+                     index++)
+                {
+                    DeployRequiredKind(
+                        map,
+                        faction,
+                        specialistKinds[index],
+                        "mission specialist");
+                }
+            }
+        }
+
+        private static void DeployRequiredKind(
+            Map map,
+            Faction faction,
+            PawnKindDef kind,
+            string role)
+        {
+            if (kind == null
+                || FindExistingOfficer(map, faction, kind) != null)
+            {
+                return;
+            }
+
+            if (TryGenerateOfficer(map, faction, kind) == null)
+            {
+                Log.Error(
+                    "[Maidnoid Adventures] Ranked outpost could not "
+                    + "deploy its "
+                    + role
+                    + " kind "
+                    + kind.defName);
             }
         }
 
@@ -308,6 +366,21 @@ namespace MaidnoidAdventures
             }
         };
 
+        private static readonly string[] ForbiddenRandomMechKinds =
+        {
+            "Mech_Seiren",
+            "Mech_Porterline",
+            "Mech_TriSera",
+            "Mech_Lionetta",
+            "Mech_Artemis",
+            "Mech_Iskorka",
+            "Mech_Phoenixia",
+            "Mech_Thirtyfox",
+            "Mech_Fulmina",
+            "Mech_Honeywing",
+            "Mech_Shurike"
+        };
+
         public static void Validate()
         {
             ValidateFaction(
@@ -333,6 +406,7 @@ namespace MaidnoidAdventures
                     "MaidnoidAdventures_ShenlongRouteOverseer"
                 });
             ValidateRankPairs();
+            ValidateFieldMaidnoidRoster();
         }
 
         private static void ValidateFaction(
@@ -473,6 +547,136 @@ namespace MaidnoidAdventures
                         + index
                         + " must have maxPerGroup 1.");
                 }
+            }
+        }
+
+        private static void ValidateFieldMaidnoidRoster()
+        {
+            FactionDef unica = DefDatabase<FactionDef>.GetNamedSilentFail(
+                UnicaFactionDefName);
+            FactionDef shenlong = DefDatabase<FactionDef>.GetNamedSilentFail(
+                ShenlongFactionDefName);
+            if (unica == null || shenlong == null)
+            {
+                return;
+            }
+
+            var combatRosters = new[] { unica, shenlong }
+                .SelectMany(faction => faction.pawnGroupMakers
+                    ?.Where(maker =>
+                        maker.kindDef == PawnGroupKindDefOf.Combat
+                        || maker.kindDef == PawnGroupKindDefOf.Settlement)
+                    .SelectMany(maker =>
+                        maker.options ?? new List<PawnGenOption>())
+                    ?? Enumerable.Empty<PawnGenOption>())
+                .ToList();
+
+            for (int index = 0;
+                 index < ForbiddenRandomMechKinds.Length;
+                 index++)
+            {
+                string defName = ForbiddenRandomMechKinds[index];
+                if (combatRosters.Any(option =>
+                        option.kind?.defName == defName))
+                {
+                    Log.Error(
+                        "[Maidnoid Adventures] High-tier or unarmed "
+                        + "maidnoid leaked into a random enemy roster: "
+                        + defName);
+                }
+            }
+
+            ValidateArmedCopy(
+                shenlong,
+                "Mech_Honeywing",
+                "MaidnoidAdventures_EnemyHoneywing",
+                75f);
+            ValidateArmedCopy(
+                shenlong,
+                "Mech_Shurike",
+                "MaidnoidAdventures_EnemyShurike",
+                90f);
+            ValidateCampaignCopy(
+                unica,
+                "MaidnoidAdventures_EnemyArtemis",
+                125f,
+                2,
+                "AssaultRifle");
+            ValidateCampaignCopy(
+                shenlong,
+                "MaidnoidAdventures_EnemyIskorka",
+                160f,
+                1,
+                "SniperRifle");
+        }
+
+        private static void ValidateCampaignCopy(
+            FactionDef faction,
+            string kindDefName,
+            float expectedCombatPower,
+            int expectedMaxPerGroup,
+            string expectedWeaponTag)
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>
+                .GetNamedSilentFail(kindDefName);
+            if (kind == null)
+            {
+                // The source character mod is an optional dependency.
+                return;
+            }
+
+            int rosterCount = faction.pawnGroupMakers?
+                .Count(maker =>
+                    (maker.kindDef == PawnGroupKindDefOf.Combat
+                        || maker.kindDef == PawnGroupKindDefOf.Settlement)
+                    && maker.options?.Any(option => option.kind == kind)
+                        == true) ?? 0;
+            if (rosterCount != 2
+                || Math.Abs(kind.combatPower - expectedCombatPower) > 0.01f
+                || kind.maxPerGroup != expectedMaxPerGroup
+                || kind.weaponTags?.Contains(expectedWeaponTag) != true
+                || kind.abilities?.Count > 0)
+            {
+                Log.Error(
+                    "[Maidnoid Adventures] Campaign-gated combat copy "
+                    + "contract is invalid for "
+                    + kindDefName);
+            }
+        }
+
+        private static void ValidateArmedCopy(
+            FactionDef faction,
+            string originalKindDefName,
+            string armedKindDefName,
+            float expectedCombatPower)
+        {
+            // 원작 선택 모드가 없으면 파생 PawnKind도 MayRequire로 빠진다.
+            if (DefDatabase<PawnKindDef>.GetNamedSilentFail(
+                    originalKindDefName) == null)
+            {
+                return;
+            }
+
+            PawnKindDef armed = DefDatabase<PawnKindDef>
+                .GetNamedSilentFail(armedKindDefName);
+            bool inBothRosters = faction.pawnGroupMakers?
+                .Where(maker =>
+                    maker.kindDef == PawnGroupKindDefOf.Combat
+                    || maker.kindDef == PawnGroupKindDefOf.Settlement)
+                .GroupBy(maker => maker.kindDef)
+                .Count(group => group.Any(maker =>
+                    maker.options?.Any(option => option.kind == armed)
+                        == true)) == 2;
+            if (armed == null
+                || !inBothRosters
+                || armed.weaponTags?.Contains("PumpShotgun") != true
+                || Math.Abs(armed.combatPower - expectedCombatPower) > 0.01f
+                || armed.maxPerGroup != 8)
+            {
+                Log.Error(
+                    "[Maidnoid Adventures] Armed field copy contract "
+                    + "is invalid for "
+                    + armedKindDefName);
             }
         }
     }

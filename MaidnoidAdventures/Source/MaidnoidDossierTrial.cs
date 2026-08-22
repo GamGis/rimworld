@@ -79,7 +79,7 @@ namespace MaidnoidAdventures
                 return MaidnoidDossierTrialState.NeedDesk;
             }
 
-            if (!AnyHomeMapHas(DossierDef))
+            if (!AnyHomeMapHasDossierBatch())
             {
                 return MaidnoidDossierTrialState.NeedDossier;
             }
@@ -99,11 +99,62 @@ namespace MaidnoidAdventures
 
         public static Thing FindTransmitDossier(Map map)
         {
-            if (map == null || DossierDef == null)
+            List<Thing> dossiers = FindTransmitDossierStacks(map);
+            return dossiers.Count > 0 ? dossiers[0] : null;
+        }
+
+        public static int CountTransmitDossiers(Map map)
+        {
+            int count = 0;
+            List<Thing> dossiers = FindTransmitDossierStacks(map);
+            for (int index = 0; index < dossiers.Count; index++)
             {
-                return null;
+                count += dossiers[index].stackCount;
             }
 
+            return count;
+        }
+
+        public static bool TryConsumeTransmitDossiers(
+            Map map,
+            int requestedCount)
+        {
+            List<Thing> dossiers = FindTransmitDossierStacks(map);
+            int available = 0;
+            for (int index = 0; index < dossiers.Count; index++)
+            {
+                available += dossiers[index].stackCount;
+            }
+
+            if (requestedCount <= 0 || available < requestedCount)
+            {
+                return false;
+            }
+
+            int remaining = requestedCount;
+            for (int index = 0;
+                index < dossiers.Count && remaining > 0;
+                index++)
+            {
+                Thing dossier = dossiers[index];
+                int take = System.Math.Min(remaining, dossier.stackCount);
+                Thing consumed = dossier.SplitOff(take);
+                consumed.Destroy(DestroyMode.Vanish);
+                remaining -= take;
+            }
+
+            return remaining == 0;
+        }
+
+        private static List<Thing> FindTransmitDossierStacks(Map map)
+        {
+            var result = new List<Thing>();
+            if (map == null || DossierDef == null)
+            {
+                return result;
+            }
+
+            var seen = new HashSet<Thing>();
             foreach (Building_OrbitalTradeBeacon beacon
                 in Building_OrbitalTradeBeacon.AllPowered(map))
             {
@@ -114,15 +165,16 @@ namespace MaidnoidAdventures
                     {
                         Thing thing = things[index];
                         if (thing?.def == DossierDef
-                            && !thing.Destroyed)
+                            && !thing.Destroyed
+                            && seen.Add(thing))
                         {
-                            return thing;
+                            result.Add(thing);
                         }
                     }
                 }
             }
 
-            return null;
+            return result;
         }
 
         public static bool HasPoweredTradeBeacon(Map map)
@@ -157,7 +209,9 @@ namespace MaidnoidAdventures
                     continue;
                 }
 
-                if (FindTransmitDossier(map) != null
+                int requiredCount =
+                    VivianResearchUtility.RequiredOrbitalSubmissionCount(map);
+                if (CountTransmitDossiers(map) >= requiredCount
                     || HasLocalSteelVivianAndDossier(map))
                 {
                     return true;
@@ -191,8 +245,23 @@ namespace MaidnoidAdventures
         private static bool HasLocalSteelVivianAndDossier(Map map)
         {
             if (map?.mapPawns?.AllPawnsSpawned == null
-                || DossierDef == null
-                || map.listerThings.ThingsOfDef(DossierDef).Count == 0)
+                || DossierDef == null)
+            {
+                return false;
+            }
+
+            int dossierCount = 0;
+            List<Thing> dossiers = map.listerThings.ThingsOfDef(DossierDef);
+            for (int index = 0; index < dossiers.Count; index++)
+            {
+                if (dossiers[index] != null && !dossiers[index].Destroyed)
+                {
+                    dossierCount += dossiers[index].stackCount;
+                }
+            }
+
+            if (dossierCount
+                < Comp_VivianResearchProgress.SubmissionBatchSize)
             {
                 return false;
             }
@@ -204,6 +273,40 @@ namespace MaidnoidAdventures
                 Pawn pawn = pawns[index];
                 if (pawn?.Faction == Faction.OfPlayer
                     && VivianResearchUtility.IsSupportedVivian(pawn))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool AnyHomeMapHasDossierBatch()
+        {
+            List<Map> maps = Find.Maps;
+            if (DossierDef == null || maps == null)
+            {
+                return false;
+            }
+
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.IsPlayerHome != true)
+                {
+                    continue;
+                }
+
+                int count = 0;
+                List<Thing> dossiers =
+                    map.listerThings.ThingsOfDef(DossierDef);
+                for (int index = 0; index < dossiers.Count; index++)
+                {
+                    count += dossiers[index]?.stackCount ?? 0;
+                }
+
+                if (count
+                    >= Comp_VivianResearchProgress.SubmissionBatchSize)
                 {
                     return true;
                 }
@@ -266,8 +369,13 @@ namespace MaidnoidAdventures
                 && thing.TryGetComp<CompPowerTrader>()?.PowerOn == true;
         }
 
-        public static void NotifyDossierSubmitted()
+        public static void NotifyDossiersSubmitted(int count)
         {
+            if (count <= 0)
+            {
+                return;
+            }
+
             Quest quest = FindActiveQuest();
             if (quest == null)
             {
@@ -430,8 +538,12 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
+            int requiredCount =
+                VivianResearchUtility.RequiredOrbitalSubmissionCount(
+                    worker.Map);
             string label =
-                "MaidnoidAdventures_DossierTrial_Transmit".Translate();
+                "MaidnoidAdventures_DossierTrial_Transmit"
+                    .Translate(requiredCount);
             if (!MaidnoidDossierTrialUtility.IsPoweredComms(clickedThing))
             {
                 yield return new FloatMenuOption(
@@ -457,14 +569,16 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            if (MaidnoidDossierTrialUtility.FindTransmitDossier(
-                    worker.Map) == null)
+            int availableCount =
+                MaidnoidDossierTrialUtility.CountTransmitDossiers(
+                    worker.Map);
+            if (availableCount < requiredCount)
             {
                 yield return new FloatMenuOption(
                     label
                         + " ("
                         + "MaidnoidAdventures_DossierTrial_NoBeaconDossier"
-                            .Translate()
+                            .Translate(availableCount, requiredCount)
                         + ")",
                     null);
                 yield break;
@@ -492,7 +606,8 @@ namespace MaidnoidAdventures
                         MaidnoidDossierTrialUtility.TransmitJobDef;
                     if (jobDef == null
                         || MaidnoidDossierTrialUtility
-                            .FindTransmitDossier(worker.Map) == null)
+                            .CountTransmitDossiers(worker.Map)
+                            < requiredCount)
                     {
                         return;
                     }
@@ -560,10 +675,11 @@ namespace MaidnoidAdventures
             Toil finish = new Toil();
             finish.initAction = delegate
             {
-                Thing dossier =
-                    MaidnoidDossierTrialUtility.FindTransmitDossier(
+                int requestedCount =
+                    VivianResearchUtility.RequiredOrbitalSubmissionCount(
                         CommsConsole?.Map);
-                if (dossier == null
+                if (MaidnoidDossierTrialUtility.CountTransmitDossiers(
+                        CommsConsole?.Map) < requestedCount
                     || !MaidnoidResearchSubmissionRouter
                         .IsSubmissionQuestActive
                     || !MaidnoidDossierTrialUtility.IsPoweredComms(
@@ -573,13 +689,23 @@ namespace MaidnoidAdventures
                     return;
                 }
 
-                Thing consumed = dossier.SplitOff(1);
-                consumed.Destroy(DestroyMode.Vanish);
                 bool credited =
-                    VivianResearchUtility.TrySubmitOrbitalDossier(
+                    VivianResearchUtility.TrySubmitOrbitalDossiers(
                         CommsConsole.Map,
+                        requestedCount,
+                        out int acceptedCount,
                         out Pawn creditedVivian,
                         out Comp_VivianResearchProgress creditedProgress);
+                if (acceptedCount <= 0
+                    || !MaidnoidDossierTrialUtility
+                        .TryConsumeTransmitDossiers(
+                            CommsConsole.Map,
+                            acceptedCount))
+                {
+                    EndJobWith(JobCondition.Incompletable);
+                    return;
+                }
+
                 Messages.Message(
                     credited
                         ? "MaidnoidAdventures_DossierTrial_TransmittedCredited"
@@ -588,9 +714,10 @@ namespace MaidnoidAdventures
                                 creditedVivian.LabelShort,
                                 creditedProgress.SubmittedDossiers,
                                 Comp_VivianResearchProgress
-                                    .MaxSubmittedDossiers)
+                                    .MaxSubmittedDossiers,
+                                acceptedCount)
                         : "MaidnoidAdventures_DossierTrial_Transmitted"
-                            .Translate(pawn.LabelShort),
+                            .Translate(pawn.LabelShort, acceptedCount),
                     credited
                         ? new LookTargets(
                             pawn,
@@ -604,15 +731,6 @@ namespace MaidnoidAdventures
                     VivianResearchUtility.NotifySubmissionMilestone(
                         creditedVivian,
                         creditedProgress);
-                }
-                else
-                {
-                    // 현지 스틸비비안이 없는 0장 분기도 ST-00 궤도 회선에
-                    // 기록을 제출할 수 있어야 한다. 현지 수령자가 있으면
-                    // Comp가 이미 라우터에 알리므로 여기서는 실패 시에만
-                    // 퀘스트 제출로 계산해 중복 증가를 막는다.
-                    MaidnoidResearchSubmissionRouter
-                        .NotifyDossierSubmitted();
                 }
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
@@ -650,7 +768,8 @@ namespace MaidnoidAdventures
         {
             if (MaidnoidDossierTrialUtility.IsActive)
             {
-                MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
+                MaidnoidDossierTrialUtility.NotifyDossiersSubmitted(
+                    Comp_VivianResearchProgress.SubmissionBatchSize);
                 Messages.Message(
                     "MaidnoidAdventures_DossierTrial_DebugCompleted"
                         .Translate(),

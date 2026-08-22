@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace MaidnoidAdventures
 {
@@ -57,77 +59,251 @@ namespace MaidnoidAdventures
         }
     }
 
-    internal sealed class MaidnoidRaidRosterPolicy
-    {
-        private readonly Dictionary<string, int> maximumCounts;
-        private readonly string[] overflowFillerDefNames;
-
-        public static MaidnoidRaidRosterPolicy UnicaRecoveryTeam { get; } =
-            new MaidnoidRaidRosterPolicy(
-                new Dictionary<string, int>
-                {
-                    { "Mech_Harvester", 1 }
-                },
-                "Mech_Marinecrew",
-                "MaidnoidAdventures_UnicaSalvageGunner");
-
-        private MaidnoidRaidRosterPolicy(
-            Dictionary<string, int> maximumCounts,
-            params string[] overflowFillerDefNames)
-        {
-            this.maximumCounts = maximumCounts;
-            this.overflowFillerDefNames = overflowFillerDefNames;
-        }
-
-        public int MaximumCount(PawnKindDef kind)
-        {
-            if (kind != null
-                && maximumCounts.TryGetValue(
-                    kind.defName,
-                    out int maximum))
-            {
-                return maximum;
-            }
-
-            return int.MaxValue;
-        }
-
-        public PawnGenOption FindOverflowFiller(
-            IReadOnlyList<PawnGenOption> options)
-        {
-            if (options == null)
-            {
-                return null;
-            }
-
-            for (int nameIndex = 0;
-                 nameIndex < overflowFillerDefNames.Length;
-                 nameIndex++)
-            {
-                string defName = overflowFillerDefNames[nameIndex];
-                for (int optionIndex = 0;
-                     optionIndex < options.Count;
-                     optionIndex++)
-                {
-                    PawnGenOption option = options[optionIndex];
-                    if (option?.kind?.defName == defName)
-                    {
-                        return option;
-                    }
-                }
-            }
-
-            return options
-                .Where(option =>
-                    option?.kind != null
-                    && MaximumCount(option.kind) == int.MaxValue)
-                .OrderBy(option => option.Cost)
-                .FirstOrDefault();
-        }
-    }
-
     internal static class MaidnoidFixedRaidUtility
     {
+        public static bool TrySpawnBudgetedDefendersWithExistingPawn(
+            Map map,
+            Faction faction,
+            Pawn requiredPawn,
+            float totalPoints,
+            IntVec3 baseCenter,
+            out List<Pawn> spawnedPawns)
+        {
+            spawnedPawns = new List<Pawn>();
+            if (!MaidnoidMapValidity.Exists(map)
+                || faction == null
+                || requiredPawn == null
+                || requiredPawn.Dead
+                || requiredPawn.Destroyed
+                || requiredPawn.Spawned
+                || requiredPawn.Faction != faction
+                || !baseCenter.InBounds(map))
+            {
+                return false;
+            }
+
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(
+                IncidentCategoryDefOf.ThreatBig,
+                map);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.points = Mathf.Max(
+                totalPoints,
+                requiredPawn.kindDef?.combatPower ?? 0f);
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+
+            bool removedFromWorld = false;
+            try
+            {
+                if (Find.WorldPawns?.Contains(requiredPawn) == true)
+                {
+                    Find.WorldPawns.RemovePawn(requiredPawn);
+                    removedFromWorld = true;
+                }
+
+                spawnedPawns.Add(requiredPawn);
+                float remainingPoints = Mathf.Max(
+                    0f,
+                    parms.points
+                        - (requiredPawn.kindDef?.combatPower ?? 0f));
+                AddBudgetedRetinue(
+                    faction,
+                    parms,
+                    requiredPawn.kindDef,
+                    remainingPoints,
+                    spawnedPawns);
+
+                for (int index = 0; index < spawnedPawns.Count; index++)
+                {
+                    Pawn pawn = spawnedPawns[index];
+                    IntVec3 cell = CellFinder.FindNoWipeSpawnLocNear(
+                        baseCenter,
+                        map,
+                        pawn.def,
+                        Rot4.Random,
+                        14);
+                    if (!cell.IsValid)
+                    {
+                        throw new InvalidOperationException(
+                            "No valid joint-garrison spawn cell.");
+                    }
+
+                    GenSpawn.Spawn(
+                        pawn,
+                        cell,
+                        map,
+                        Rot4.Random,
+                        WipeMode.Vanish);
+                }
+
+                LordMaker.MakeNewLord(
+                    faction,
+                    new LordJob_DefendBase(
+                        faction,
+                        baseCenter,
+                        120000,
+                        attackWhenPlayerBecameEnemy: false),
+                    map,
+                    spawnedPawns);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                for (int index = spawnedPawns.Count - 1; index >= 0; index--)
+                {
+                    Pawn pawn = spawnedPawns[index];
+                    if (pawn == requiredPawn)
+                    {
+                        continue;
+                    }
+
+                    if (pawn != null && !pawn.Destroyed)
+                    {
+                        pawn.Destroy(DestroyMode.Vanish);
+                    }
+                }
+
+                if (!requiredPawn.Destroyed && !requiredPawn.Dead)
+                {
+                    if (requiredPawn.Spawned)
+                    {
+                        requiredPawn.DeSpawn(DestroyMode.Vanish);
+                    }
+
+                    if ((removedFromWorld
+                            || Find.WorldPawns?.Contains(requiredPawn) != true)
+                        && Find.WorldPawns != null)
+                    {
+                        Find.WorldPawns.PassToWorld(
+                            requiredPawn,
+                            PawnDiscardDecideMode.KeepForever);
+                    }
+                }
+
+                spawnedPawns.Clear();
+                Log.Error(
+                    "[Maidnoid Adventures] Joint garrison spawn failed: "
+                    + exception);
+                return false;
+            }
+        }
+
+        public static bool TrySpawnBudgetedAssaultWithExistingPawn(
+            Map map,
+            Faction faction,
+            Pawn requiredPawn,
+            float totalPoints,
+            MaidnoidRaidArrivalPolicy arrivalPolicy,
+            out List<Pawn> spawnedPawns)
+        {
+            spawnedPawns = new List<Pawn>();
+            if (!MaidnoidMapValidity.Exists(map)
+                || faction == null
+                || requiredPawn == null
+                || requiredPawn.Dead
+                || requiredPawn.Destroyed
+                || requiredPawn.Spawned
+                || requiredPawn.Faction != faction)
+            {
+                return false;
+            }
+
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(
+                IncidentCategoryDefOf.ThreatBig,
+                map);
+            parms.faction = faction;
+            parms.forced = true;
+            parms.points = Mathf.Max(
+                totalPoints,
+                requiredPawn.kindDef?.combatPower ?? 0f);
+            parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
+            parms.canKidnap = false;
+            parms.canSteal = false;
+            parms.canTimeoutOrFlee = false;
+            PawnsArrivalModeDef requestedArrival =
+                MaidnoidRaidArrivalUtility.ResolveDef(arrivalPolicy);
+            if (!MaidnoidRaidArrivalUtility.TryResolveForManualRaid(
+                    parms,
+                    arrivalPolicy))
+            {
+                return false;
+            }
+
+            // 6장 대표는 "강하대와 함께 내려오는 인물"이라는 장면 자체가
+            // 서사 조건이다. 일반 고정 습격의 안전 폴백과 달리, 이 경로는
+            // 강하 위치를 못 잡으면 보행으로 바꾸지 않고 다음 주기에 재시도한다.
+            if (arrivalPolicy == MaidnoidRaidArrivalPolicy.EdgeDropGroups
+                && parms.raidArrivalMode != requestedArrival)
+            {
+                return false;
+            }
+
+            bool removedFromWorld = false;
+            try
+            {
+                if (Find.WorldPawns?.Contains(requiredPawn) == true)
+                {
+                    Find.WorldPawns.RemovePawn(requiredPawn);
+                    removedFromWorld = true;
+                }
+
+                spawnedPawns.Add(requiredPawn);
+                float remainingPoints = Mathf.Max(
+                    0f,
+                    parms.points
+                        - (requiredPawn.kindDef?.combatPower ?? 0f));
+                AddBudgetedRetinue(
+                    faction,
+                    parms,
+                    requiredPawn.kindDef,
+                    remainingPoints,
+                    spawnedPawns);
+
+                parms.raidArrivalMode.Worker.Arrive(spawnedPawns, parms);
+                parms.raidStrategy.Worker.MakeLords(parms, spawnedPawns);
+                return true;
+            }
+            catch (Exception exception)
+            {
+                for (int index = spawnedPawns.Count - 1; index >= 0; index--)
+                {
+                    Pawn pawn = spawnedPawns[index];
+                    if (pawn == requiredPawn)
+                    {
+                        continue;
+                    }
+
+                    if (pawn != null && !pawn.Destroyed)
+                    {
+                        pawn.Destroy(DestroyMode.Vanish);
+                    }
+                }
+
+                if (!requiredPawn.Destroyed && !requiredPawn.Dead)
+                {
+                    if (requiredPawn.Spawned)
+                    {
+                        requiredPawn.DeSpawn(DestroyMode.Vanish);
+                    }
+
+                    if ((removedFromWorld
+                            || Find.WorldPawns?.Contains(requiredPawn) != true)
+                        && Find.WorldPawns != null)
+                    {
+                        Find.WorldPawns.PassToWorld(
+                            requiredPawn,
+                            PawnDiscardDecideMode.KeepForever);
+                    }
+                }
+
+                spawnedPawns.Clear();
+                Log.Error(
+                    "[Maidnoid Adventures] Existing-leader raid spawn failed: "
+                    + exception);
+                return false;
+            }
+        }
+
         public static bool TrySpawnEdgeAssault(
             Map map,
             Faction faction,
@@ -228,7 +404,6 @@ namespace MaidnoidAdventures
             float totalPoints,
             TaggedString letterLabel,
             TaggedString letterText,
-            MaidnoidRaidRosterPolicy rosterPolicy,
             out List<Pawn> spawnedPawns,
             out Pawn requiredPawn)
         {
@@ -282,7 +457,6 @@ namespace MaidnoidAdventures
                     parms,
                     requiredKind,
                     remainingPoints,
-                    rosterPolicy,
                     spawnedPawns);
 
                 if (spawnedPawns.Count == 0)
@@ -321,7 +495,6 @@ namespace MaidnoidAdventures
             IncidentParms incidentParms,
             PawnKindDef excludedKind,
             float points,
-            MaidnoidRaidRosterPolicy rosterPolicy,
             List<Pawn> pawns)
         {
             if (points <= 0f)
@@ -371,10 +544,8 @@ namespace MaidnoidAdventures
                         filteredOptions,
                         groupParms)
                     .ToList();
-            List<PawnKindDef> selectedKinds = ApplyRosterPolicy(
-                selectedOptions,
-                filteredOptions,
-                rosterPolicy);
+            List<PawnKindDef> selectedKinds = ExtractSelectedKinds(
+                selectedOptions);
             for (int index = 0; index < selectedKinds.Count; index++)
             {
                 Pawn pawn =
@@ -388,10 +559,8 @@ namespace MaidnoidAdventures
             }
         }
 
-        private static List<PawnKindDef> ApplyRosterPolicy(
-            IReadOnlyList<PawnGenOptionWithXenotype> selectedOptions,
-            IReadOnlyList<PawnGenOption> availableOptions,
-            MaidnoidRaidRosterPolicy policy)
+        private static List<PawnKindDef> ExtractSelectedKinds(
+            IReadOnlyList<PawnGenOptionWithXenotype> selectedOptions)
         {
             var result = new List<PawnKindDef>();
             if (selectedOptions == null)
@@ -399,37 +568,12 @@ namespace MaidnoidAdventures
                 return result;
             }
 
-            var counts = new Dictionary<PawnKindDef, int>();
-            PawnGenOption filler = policy?.FindOverflowFiller(
-                availableOptions);
             for (int index = 0; index < selectedOptions.Count; index++)
             {
                 PawnKindDef kind = selectedOptions[index].Option?.kind;
-                if (kind == null)
-                {
-                    continue;
-                }
-
-                counts.TryGetValue(kind, out int count);
-                int maximum = policy?.MaximumCount(kind)
-                    ?? int.MaxValue;
-                if (count < maximum)
+                if (kind != null)
                 {
                     result.Add(kind);
-                    counts[kind] = count + 1;
-                    continue;
-                }
-
-                // 고급 기체의 초과 예산은 버리지 않고 양산 기체 여러 기로
-                // 환산한다. 원본 PawnKindDef의 전역 maxPerGroup을 바꾸지
-                // 않으므로 다른 세력·퀘스트의 편성에는 영향을 주지 않는다.
-                float overflowBudget = kind.combatPower;
-                while (filler?.kind != null
-                    && filler.Cost > 0f
-                    && overflowBudget >= filler.Cost)
-                {
-                    result.Add(filler.kind);
-                    overflowBudget -= filler.Cost;
                 }
             }
 

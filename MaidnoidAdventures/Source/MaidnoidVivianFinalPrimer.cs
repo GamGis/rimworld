@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using HarmonyLib;
 using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
@@ -248,6 +249,8 @@ namespace MaidnoidAdventures
 
         private bool completed;
         private bool guardsConfigured;
+        private bool departureWarningSent;
+        private int archiveMissingSinceTick = -1;
         private Map guardMap;
         public WorldObject targetSite;
         private readonly List<Thing> archiveCandidates = new List<Thing>();
@@ -269,7 +272,9 @@ namespace MaidnoidAdventures
 
             ResolveGuardMap();
             ResolveArchiveReferenceForLegacyQuest();
+            TryRecoverMissingArchive();
             ConfigureDormantGuards();
+            WarnOnFirstArrival();
             WakeGuardsOnApproach();
             WakeGuardsOnHaulIntent();
 
@@ -427,6 +432,109 @@ namespace MaidnoidAdventures
                     }
                 }
             }
+
+            foreach (Pawn pawn in PawnsFinder
+                .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
+            {
+                ThingOwner<Thing> inventory = pawn?.inventory?.innerContainer;
+                if (inventory == null)
+                {
+                    continue;
+                }
+
+                for (int index = 0; index < inventory.Count; index++)
+                {
+                    if (inventory[index]?.def == def)
+                    {
+                        archive = inventory[index];
+                        return;
+                    }
+                }
+            }
+        }
+
+        public bool IsTargetMap(Map map)
+        {
+            return IsQuestSiteMap(map);
+        }
+
+        private void WarnOnFirstArrival()
+        {
+            Map map = guardMap ?? archive?.MapHeld;
+            if (departureWarningSent
+                || !IsQuestSiteMap(map)
+                || map.mapPawns.FreeColonistsSpawnedCount == 0)
+            {
+                return;
+            }
+
+            departureWarningSent = true;
+            Find.LetterStack.ReceiveLetter(
+                "MaidnoidAdventures_FinalPrimer_DepartureWarningLabel"
+                    .Translate(),
+                "MaidnoidAdventures_FinalPrimer_DepartureWarningText"
+                    .Translate(),
+                LetterDefOf.NeutralEvent,
+                archive != null
+                    ? new LookTargets(archive)
+                    : new LookTargets(targetSite));
+        }
+
+        private void TryRecoverMissingArchive()
+        {
+            if (archive != null && !archive.Destroyed)
+            {
+                archiveMissingSinceTick = -1;
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            if (archiveMissingSinceTick < 0)
+            {
+                archiveMissingSinceTick = now;
+                return;
+            }
+
+            if (now - archiveMissingSinceTick < 2500)
+            {
+                return;
+            }
+
+            ThingDef def = MaidnoidVivianFinalPrimerUtility.ArchiveDef;
+            Map recoveryMap = guardMap != null
+                    && Find.Maps.Contains(guardMap)
+                ? guardMap
+                : Find.AnyPlayerHomeMap;
+            if (def == null || recoveryMap == null)
+            {
+                return;
+            }
+
+            IntVec3 cell = CellFinder.RandomClosewalkCellNear(
+                recoveryMap.Center,
+                recoveryMap,
+                12);
+            Thing replacement = ThingMaker.MakeThing(def);
+            if (!GenPlace.TryPlaceThing(
+                    replacement,
+                    cell,
+                    recoveryMap,
+                    ThingPlaceMode.Near))
+            {
+                replacement.Destroy(DestroyMode.Vanish);
+                return;
+            }
+
+            archive = replacement;
+            archiveMissingSinceTick = -1;
+            Find.LetterStack.ReceiveLetter(
+                "MaidnoidAdventures_FinalPrimer_RecoveryLabel".Translate(),
+                (IsQuestSiteMap(recoveryMap)
+                    ? "MaidnoidAdventures_FinalPrimer_RecoverySiteText"
+                    : "MaidnoidAdventures_FinalPrimer_RecoveryHomeText")
+                    .Translate(),
+                LetterDefOf.NeutralEvent,
+                replacement);
         }
 
         private static Thing SelectBestArchiveCandidate(
@@ -678,8 +786,96 @@ namespace MaidnoidAdventures
                 ref guardsConfigured,
                 "guardsConfigured",
                 false);
+            Scribe_Values.Look(
+                ref departureWarningSent,
+                "departureWarningSent",
+                false);
+            Scribe_Values.Look(
+                ref archiveMissingSinceTick,
+                "archiveMissingSinceTick",
+                -1);
             Scribe_References.Look(ref guardMap, "guardMap");
             Scribe_References.Look(ref targetSite, "targetSite");
+        }
+    }
+
+    [HarmonyPatch(typeof(Dialog_FormCaravan), "TryReformCaravan")]
+    internal static class Patch_DialogFormCaravan_FinalPrimerArchiveWarning
+    {
+        private static bool Prefix(
+            Map ___map,
+            List<TransferableOneWay> ___transferables,
+            ref bool __result)
+        {
+            Quest quest = MaidnoidVivianFinalPrimerUtility.FindActiveQuest();
+            if (quest == null || ___map == null || ___transferables == null)
+            {
+                return true;
+            }
+
+            QuestPart_MaidnoidVivianFinalPrimer recoveryPart = null;
+            IReadOnlyList<QuestPart> parts = quest.PartsListForReading;
+            for (int index = 0; index < parts.Count; index++)
+            {
+                if (parts[index]
+                        is QuestPart_MaidnoidVivianFinalPrimer candidate
+                    && candidate.IsTargetMap(___map))
+                {
+                    recoveryPart = candidate;
+                    break;
+                }
+            }
+
+            if (recoveryPart == null)
+            {
+                return true;
+            }
+
+            ThingDef archiveDef = MaidnoidVivianFinalPrimerUtility.ArchiveDef;
+            List<Pawn> selectedPawns =
+                TransferableUtility.GetPawnsFromTransferables(___transferables);
+            for (int pawnIndex = 0;
+                pawnIndex < selectedPawns.Count;
+                pawnIndex++)
+            {
+                ThingOwner<Thing> inventory =
+                    selectedPawns[pawnIndex]?.inventory?.innerContainer;
+                if (inventory == null)
+                {
+                    continue;
+                }
+
+                for (int itemIndex = 0;
+                    itemIndex < inventory.Count;
+                    itemIndex++)
+                {
+                    if (inventory[itemIndex]?.def == archiveDef)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            for (int index = 0; index < ___transferables.Count; index++)
+            {
+                TransferableOneWay transferable = ___transferables[index];
+                if (transferable?.ThingDef == archiveDef
+                    && transferable.CountToTransfer > 0)
+                {
+                    return true;
+                }
+            }
+
+            LookTargets lookTargets = recoveryPart.archive != null
+                ? new LookTargets(recoveryPart.archive)
+                : new LookTargets(___map.Center, ___map);
+            Messages.Message(
+                "MaidnoidAdventures_FinalPrimer_CaravanBlocked".Translate(),
+                lookTargets,
+                MessageTypeDefOf.RejectInput,
+                false);
+            __result = false;
+            return false;
         }
     }
 

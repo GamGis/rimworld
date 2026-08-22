@@ -19,6 +19,9 @@
     <fillPercent>0.3</fillPercent>
     <size>(2,1)</size>
     <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
     <placeWorkers>
       <li>MaidnoidAdventures.PlaceWorker_MaidnoidMechlinkRelay</li>
     </placeWorkers>

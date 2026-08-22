@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -29,10 +29,43 @@ namespace MaidnoidAdventures
         private const float FullRaceShareCombatPower = 250f;
         private const float MinimumRaceShareFactor = 0.5f;
         private const int MaximumEliteMercenariesPerRace = 1;
+        private const string CampaignArtemisKindDefName =
+            "MaidnoidAdventures_EnemyArtemis";
+        private const string CampaignIskorkaKindDefName =
+            "MaidnoidAdventures_EnemyIskorka";
 
         private static readonly Dictionary<PawnKindDef, FactionDef>
             SourceFactionByImportedKind =
                 new Dictionary<PawnKindDef, FactionDef>();
+
+        // 빌려온 kind 의 원 소속 유전자 분포. 한 번 계산하면 바뀌지 않는다.
+        //
+        // [왜 캐시가 필수인가]
+        //   바닐라 `SitePartWorker_Outpost.GetPostProcessedThreatLabel` 은 매 프레임
+        //   `GetEnemiesCount` 를 부르고, 그것이 `GeneratePawnKindsExample` 로 폰 그룹 생성을
+        //   처음부터 다시 돌린다. 캐시가 없다. 세계 지도에서 사이트를 선택해 둔 동안 계속이다.
+        //
+        //   유니카에는 다른 종족 kind 를 대량 주입했으므로 그 순회가 프레임당 3만 번을 넘었다
+        //   (사용자 프로파일러: 30428 calls/frame). 셴롱은 같은 워커를 쓰지만 자기 kind 만
+        //   있어서 문제가 없었다. 유니카 전초기지만 렉이 걸린 이유가 이것이다.
+        //
+        //   여기서 캐시가 없으면 그 3만 번마다 `XenotypesAvailableFor` 를 한 번 더 부르게 되고,
+        //   그 재호출에 AlienRace 와 RPEF 의 패치가 그대로 얹혀 온다. 프로파일러에서 세 항목의
+        //   호출 수가 정확히 같았던 이유다(우리 55ms + HAR 51ms + RPEF 35ms).
+        //   우리 계산이 무거운 것이 아니라, 우리가 남의 무거운 패치를 3만 번 태우고 있었다.
+        private static readonly Dictionary<PawnKindDef,
+            Dictionary<XenotypeDef, float>> ImportedXenotypeCache =
+                new Dictionary<PawnKindDef, Dictionary<XenotypeDef, float>>();
+
+        // `PawnGenerator.tmpXenotypeChances`. 바닐라가 결과를 담아 두는 정적 공유 버퍼다.
+        // `GenerateXenotype` 이 반환값 대신 이것을 읽으므로 우리도 여기에 써야 한다.
+        // 필드 이름이 바뀌면 null 이 되고, 그때는 반환값 경로만 동작한다(옵션 가중치는 유지되고
+        // 생성되는 유전자만 유니카 기준으로 돌아간다). 조용히 크래시하지는 않는다.
+        private static readonly FieldInfo TmpXenotypeChancesField =
+            AccessTools.Field(typeof(PawnGenerator), "tmpXenotypeChances");
+
+        private static object SharedXenotypeBuffer =>
+            TmpXenotypeChancesField?.GetValue(null);
 
         public static void TryInstall(Harmony harmony)
         {
@@ -332,24 +365,82 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            // PawnGenerator returns a shared temporary dictionary. Resolve the
-            // source faction's distribution, then copy it before returning to
-            // the outer Unica call so the borrowed race keeps its own genes.
-            Dictionary<XenotypeDef, float> sourceDistribution =
-                PawnGenerator.XenotypesAvailableFor(
+            Dictionary<XenotypeDef, float> normalized =
+                ResolveImportedDistribution(kind, sourceFaction);
+            if (normalized == null)
+            {
+                return;
+            }
+
+            // 두 곳에 모두 써야 한다.
+            //
+            // [반환값을 갈아 끼우는 것만으로는 부족하다]
+            //   `PawnGroupMakerUtility.ChoosePawnGenOptionsByPoints` 와 `AnyOptionValid` 는
+            //   반환값을 foreach 로 읽는다. 그쪽은 __result 로 해결된다.
+            //   그런데 실제 유전자를 뽑는 `PawnGenerator.GenerateXenotype` 은 반환값을 받지 않고
+            //   정적 필드 `tmpXenotypeChances` 를 직접 읽는다(1.6 기준 확인).
+            //   따라서 __result 만 바꾸면 옵션 가중치는 소속 세력 분포를 쓰고
+            //   정작 생성되는 폰은 유니카 분포를 쓰는 불일치가 생긴다.
+            //
+            //   이전 구현은 이 경로를 우연히 만족시키고 있었다. 안쪽 재호출이
+            //   그 정적 버퍼를 소속 세력 분포로 덮어써 두었기 때문이다. 의도가 아니라 부작용이었고,
+            //   재호출을 캐시로 없애는 순간 함께 사라지는 동작이었다. 그래서 명시적으로 쓴다.
+            CopyInto(__result, normalized);
+            if (SharedXenotypeBuffer is Dictionary<XenotypeDef, float> shared
+                && !ReferenceEquals(shared, __result))
+            {
+                CopyInto(shared, normalized);
+            }
+        }
+
+        // kind 하나당 한 번만 계산한다. 주입이 끝난 뒤에는 값이 변하지 않는다.
+        // 빈 분포도 null 로 기억해 매 프레임 재시도하지 않는다.
+        private static Dictionary<XenotypeDef, float> ResolveImportedDistribution(
+            PawnKindDef kind,
+            FactionDef sourceFaction)
+        {
+            if (ImportedXenotypeCache.TryGetValue(
                     kind,
-                    sourceFaction,
-                    null);
+                    out Dictionary<XenotypeDef, float> cached))
+            {
+                return cached;
+            }
+
+            // 이 호출은 같은 정적 버퍼를 소속 세력 분포로 덮어쓴다. 위에서 어차피
+            // 다시 채우므로 상관없다. kind 당 한 번만 일어난다.
+            Dictionary<XenotypeDef, float> sourceDistribution =
+                PawnGenerator.XenotypesAvailableFor(kind, sourceFaction, null);
             float totalWeight = sourceDistribution?
                 .Where(pair => pair.Key != null && pair.Value > 0f)
                 .Sum(pair => pair.Value) ?? 0f;
-            if (totalWeight > 0f)
-            {
-                __result = sourceDistribution
+            Dictionary<XenotypeDef, float> normalized = totalWeight > 0f
+                ? sourceDistribution
                     .Where(pair => pair.Key != null && pair.Value > 0f)
                     .ToDictionary(
                         pair => pair.Key,
-                        pair => pair.Value / totalWeight);
+                        pair => pair.Value / totalWeight)
+                : null;
+
+            ImportedXenotypeCache[kind] = normalized;
+            return normalized;
+        }
+
+        // 캐시한 사전을 그대로 넘기지 않고 내용만 옮긴다.
+        // 바닐라 호출자 중 하나가 `RemoveAll` 로 버퍼를 직접 수정하므로
+        // (MustBeCapableOfViolence 처리) 우리 인스턴스를 넘기면 캐시가 영구히 오염된다.
+        private static void CopyInto(
+            Dictionary<XenotypeDef, float> target,
+            Dictionary<XenotypeDef, float> source)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            target.Clear();
+            foreach (KeyValuePair<XenotypeDef, float> pair in source)
+            {
+                target[pair.Key] = pair.Value;
             }
         }
 
@@ -360,6 +451,13 @@ namespace MaidnoidAdventures
             ref bool __result)
         {
             PawnKindDef kind = o?.kind;
+            if (__result
+                && IsCampaignRosterLocked(kind, groupParms?.faction))
+            {
+                __result = false;
+                return;
+            }
+
             if (!__result
                 || groupParms?.faction?.def?.defName
                     != UnicaFactionDefName
@@ -383,6 +481,39 @@ namespace MaidnoidAdventures
             {
                 __result = false;
             }
+        }
+
+        private static bool IsCampaignRosterLocked(
+            PawnKindDef kind,
+            Faction faction)
+        {
+            if (kind == null
+                || (faction?.def?.defName != UnicaFactionDefName
+                    && faction?.def?.defName != ShenlongFactionDefName))
+            {
+                return false;
+            }
+
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            if (campaign?.IsScenario != true)
+            {
+                return false;
+            }
+
+            if (kind.defName == CampaignArtemisKindDefName)
+            {
+                return !campaign.HasMilestone(
+                    MaidnoidMilestone.AzurChapterTwoCompleted);
+            }
+
+            if (kind.defName == CampaignIskorkaKindDefName)
+            {
+                return !campaign.HasMilestone(
+                    MaidnoidMilestone.MagnaChapterTwoCompleted);
+            }
+
+            return false;
         }
 
         private sealed class ImportedCandidate

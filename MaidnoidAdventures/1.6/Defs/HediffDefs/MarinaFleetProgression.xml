@@ -141,4 +141,28 @@
       </li>
     </stages>
   </HediffDef>
+
+  <!-- 마리나 EX와 팬텀 EX가 공유하는 최종 결전 코어.
+       서로 다른 원본 포뮬러/하이튠 헤디프를 EX 전환 뒤 이 하나로 통합한다. -->
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_DecisiveSisterCore</defName>
+    <label>자매 함장 코어</label>
+    <description>ST-04와 ST-05의 최종 조율값을 하나로 합친 결전형 코어입니다. 두 자매는 서로의 사격 제어, 함선 조종, 수역 탐사 계산을 같은 규격으로 나누어 받습니다.</description>
+    <defaultLabelColor>(0.65, 0.55, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <PilotingAbility>1.00</PilotingAbility>
+        </statOffsets>
+        <statFactors>
+          <FishingSpeed>1.50</FishingSpeed>
+          <FishingYield>1.50</FishingYield>
+          <AimingDelayFactor>0.50</AimingDelayFactor>
+          <RangedCooldownFactor>0.50</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

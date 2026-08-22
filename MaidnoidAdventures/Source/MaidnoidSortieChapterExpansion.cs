@@ -412,19 +412,14 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            string label = (sortieEndpoint
-                ? "MaidnoidAdventures_SortieFrontReport_ToSortie"
-                : "MaidnoidAdventures_SortieFrontReport_ViaMechlink")
-                .Translate();
-            yield return new FloatMenuOption(
-                label,
-                delegate
-                {
-                    part.TryMarkReady(clickedPawn.Map);
-                },
-                MenuOptionPriority.High,
-                null,
-                clickedPawn);
+            FloatMenuOption option =
+                MaidnoidOperationApprovalUtility.CreateOption(
+                    worker,
+                    clickedPawn);
+            if (option != null)
+            {
+                yield return option;
+            }
         }
     }
 }

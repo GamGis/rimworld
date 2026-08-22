@@ -56,8 +56,33 @@ namespace MaidnoidAdventures
                 "enemy hierarchy validation",
                 MaidnoidEnemyHierarchyValidator.Validate);
             TryInstall(
+                "campaign enemy mech-carrier safety",
+                () => MaidnoidEnemyCarrierSafety.TryInstall(harmony));
+            TryInstall(
                 "Unica alien mercenary pool",
                 () => MaidnoidEnemyRaceMix.TryInstall(harmony));
+            TryInstall(
+                "outpost enemy count cache",
+                () => Patch_OutpostEnemyCountCache.TryInstall(harmony));
+            TryInstall(
+                "sortie recall mission",
+                () => Patch_Pawn_GetGizmos_MaidnoidSortieTrauma
+                    .TryInstall(harmony));
+            TryInstall(
+                "sortie recall temporary support",
+                () => SortieRecallSupportCompatibility.TryInstall(harmony));
+            TryInstall(
+                "recall echo score suppression",
+                () => Patch_MorganScoreEchoSuppress.TryInstall(harmony));
+            TryInstall(
+                "recall echo tint",
+                () => Patch_PawnRenderNode_RecallEchoTint.TryInstall(harmony));
+            TryInstall(
+                "Dubs Bad Hygiene pocket-map compatibility",
+                () => DubsBadHygienePocketMapCompatibility.TryInstall(harmony));
+            TryInstall(
+                "faction culture leak guard",
+                () => Patch_CultureLeakGuard.TryInstall(harmony));
             TryInstall(
                 "enemy command network",
                 () => MaidnoidEnemyCommandPatches.TryInstall(harmony));
@@ -92,11 +117,21 @@ namespace MaidnoidAdventures
                 "maidnoid side stories",
                 () => MaidnoidSideStoryPatches.TryInstall(harmony));
             TryInstall(
+                "maidnoid leisure interruption guard",
+                () => MaidnoidLeisureInterruptionGuard
+                    .TryInstall(harmony));
+            TryInstall(
+                "exclusive maidnoid relationship display",
+                () => MaidnoidExclusiveBondPatches.TryInstall(harmony));
+            TryInstall(
                 "Grace Ridge-emong drink",
                 () => RidgeChocolateDrinkPatches.TryInstall(harmony));
             TryInstall(
                 "Auto Drop Shield Belts pawn-generation compatibility",
                 () => AutoDropShieldBeltsCompatibility.TryInstall(harmony));
+            TryInstall(
+                "Mechcrate scenario maidnoid drop guard",
+                () => MechcrateDropCompatibility.TryInstall(harmony));
         }
 
         private static void TryInstall(

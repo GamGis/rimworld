@@ -31,6 +31,11 @@ namespace MechBaby
         private static FieldInfo generalSettingsField;
         private static FieldInfo reproductionField;
         private static FieldInfo fertilizingGenderField;
+        private static FieldInfo childKindDefField;
+
+        // 종족 단위 값이라 def 하나당 한 번만 읽으면 된다. 없으면 null 을 기억한다.
+        private static readonly Dictionary<ThingDef, PawnKindDef> childKindCache =
+            new Dictionary<ThingDef, PawnKindDef>();
 
         // 종족 단위 판정이라 def 하나당 한 번만 계산하면 된다.
         private static readonly Dictionary<ThingDef, bool> femaleCanSireCache =
@@ -57,6 +62,8 @@ namespace MechBaby
 
                 fertilizingGenderField =
                     AccessTools.Field(reproductionField.FieldType, "fertilizingGender");
+                childKindDefField =
+                    AccessTools.Field(reproductionField.FieldType, "childKindDef");
 
                 if (fertilizingGenderField != null)
                 {
@@ -88,6 +95,78 @@ namespace MechBaby
             bool allowed = ReadFemaleCanSire(def);
             femaleCanSireCache[def] = allowed;
             return allowed;
+        }
+
+        /// <summary>The pawn kind this race declares for its own children.</summary>
+        ///
+        /// [왜 필요한가]
+        ///   출산 시 아기를 만들 때 지금까지 유전적 부모의 `kindDef` 를 그대로 썼다.
+        ///   그런데 그 부모가 습격자나 마을 주민 계열이면, 그 kind 로 **신생아**를 만들게 된다.
+        ///   HAR 종족은 그런 사고를 막으려고 아래 필드에 아이 전용 kind 를 따로 선언한다.
+        ///
+        ///     alienRace.generalSettings.reproduction.childKindDef
+        ///
+        ///   예: 드라고니안은 `Dragonian_Colonist` 를 선언한다.
+        ///   선언된 값을 무시하고 부모 kind 로 신생아를 찍으면 생성이 실패하거나
+        ///   무기·의복·배경이 붙은 이상한 아기가 나온다(커뮤니티 제보: 혼혈 배아 출산 불가).
+        ///
+        /// [한계]
+        ///   HAR 의 `hybridSpecific`(상대 종족별 아이 kind)은 아직 읽지 않는다.
+        ///   드라고니안은 그 목록을 주석 처리해 두어 이번 사례에는 영향이 없다.
+        ///   다른 종족에서 필요해지면 그때 확장한다.
+        public static PawnKindDef ChildKindFor(Pawn parent)
+        {
+            ThingDef def = parent?.def;
+            if (def == null)
+            {
+                return null;
+            }
+
+            Resolve();
+            if (childKindDefField == null)
+            {
+                return null;
+            }
+
+            if (childKindCache.TryGetValue(def, out PawnKindDef cached))
+            {
+                return cached;
+            }
+
+            PawnKindDef kind = ReadChildKind(def);
+            childKindCache[def] = kind;
+            return kind;
+        }
+
+        private static PawnKindDef ReadChildKind(ThingDef def)
+        {
+            try
+            {
+                if (!alienDefType.IsInstanceOfType(def))
+                {
+                    return null;
+                }
+
+                object settings = alienRaceField.GetValue(def);
+                object general = settings == null
+                    ? null
+                    : generalSettingsField.GetValue(settings);
+                object reproduction = general == null
+                    ? null
+                    : reproductionField.GetValue(general);
+                if (reproduction == null)
+                {
+                    return null;
+                }
+
+                return childKindDefField.GetValue(reproduction) as PawnKindDef;
+            }
+            catch (Exception e)
+            {
+                Log.Warning("[MechBaby] Reading HAR child kind for "
+                    + def.defName + " failed: " + e.Message);
+                return null;
+            }
         }
 
         private static bool ReadFemaleCanSire(ThingDef def)

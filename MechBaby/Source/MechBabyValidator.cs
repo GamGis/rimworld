@@ -59,6 +59,10 @@ namespace MechBaby
             if (energy != null && energy.IsSelfShutdown) return true;
 
             // (D) 충전기에서 충전 '중'
+            // WVC Work Modes의 작업 및 충전도 바닐라 MechCharge 잡을 발행한다.
+            // 충전기 연결 필드가 채워지기 전 짧은 구간에는 IsCharging()만으로는 놓치므로
+            // 현재 잡도 함께 본다. 이식 명령이 시작되면 충전 잡은 정상적으로 중단된다.
+            if (mech.CurJobDef == JobDefOf.MechCharge) return true;
             try { if (mech.IsCharging()) return true; }
             catch { }
 

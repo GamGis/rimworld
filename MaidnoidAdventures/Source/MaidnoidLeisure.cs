@@ -10,6 +10,141 @@ using Verse.AI;
 
 namespace MaidnoidAdventures
 {
+    /// <summary>
+    /// Optional character mods occasionally issue automatic jobs through
+    /// APIs intended for direct player orders. That bypasses JobDef's
+    /// casualInterruptible contract. Keep the appointment as the owner of
+    /// both pawns until it finishes, while still allowing drafted/manual
+    /// orders and every job outside MA leisure to behave normally.
+    /// </summary>
+    internal static class MaidnoidLeisureInterruptionGuard
+    {
+        private const string MarinaTuneWorkGiverTypeName =
+            "StormMarina.WorkGiver_TuneGravEngine";
+
+        private static readonly FieldInfo PawnField =
+            AccessTools.Field(typeof(Pawn_JobTracker), "pawn");
+
+        public static void TryInstall(Harmony harmony)
+        {
+            if (harmony == null)
+            {
+                return;
+            }
+
+            MethodInfo orderedJob = AccessTools.Method(
+                typeof(Pawn_JobTracker),
+                nameof(Pawn_JobTracker.TryTakeOrderedJob),
+                new[]
+                {
+                    typeof(Job),
+                    typeof(JobTag?),
+                    typeof(bool)
+                });
+            MethodInfo orderedPrefix = AccessTools.Method(
+                typeof(MaidnoidLeisureInterruptionGuard),
+                nameof(TryTakeOrderedJobPrefix));
+            if (orderedJob != null && orderedPrefix != null)
+            {
+                harmony.Patch(
+                    orderedJob,
+                    prefix: new HarmonyMethod(orderedPrefix));
+            }
+
+            Type marinaWorkGiver = AccessTools.TypeByName(
+                MarinaTuneWorkGiverTypeName);
+            if (marinaWorkGiver == null)
+            {
+                return;
+            }
+
+            MethodInfo shouldSkip = AccessTools.Method(
+                marinaWorkGiver,
+                nameof(WorkGiver.ShouldSkip));
+            MethodInfo hasJob = AccessTools.Method(
+                marinaWorkGiver,
+                nameof(WorkGiver_Scanner.HasJobOnThing));
+            MethodInfo skipPrefix = AccessTools.Method(
+                typeof(MaidnoidLeisureInterruptionGuard),
+                nameof(MarinaShouldSkipPrefix));
+            MethodInfo hasJobPrefix = AccessTools.Method(
+                typeof(MaidnoidLeisureInterruptionGuard),
+                nameof(MarinaHasJobOnThingPrefix));
+            if (shouldSkip != null && skipPrefix != null)
+            {
+                harmony.Patch(
+                    shouldSkip,
+                    prefix: new HarmonyMethod(skipPrefix));
+            }
+
+            if (hasJob != null && hasJobPrefix != null)
+            {
+                harmony.Patch(
+                    hasJob,
+                    prefix: new HarmonyMethod(hasJobPrefix));
+            }
+        }
+
+        private static bool TryTakeOrderedJobPrefix(
+            Pawn_JobTracker __instance,
+            Job job,
+            ref bool __result)
+        {
+            Pawn pawn = PawnField?.GetValue(__instance) as Pawn;
+            if (!IsLeisureJob(pawn?.CurJob)
+                || job?.def != JobDefOf.Wait_Combat)
+            {
+                return true;
+            }
+
+            // SteelVivian's automatic charger uses TryTakeOrderedJob with
+            // Wait_Combat to hold its target. That API marks the job as a
+            // player order internally, so casualInterruptible alone cannot
+            // distinguish it. A real player can still draft the pawn or give
+            // any other explicit order to cancel the appointment.
+            __result = false;
+            return false;
+        }
+
+        private static bool MarinaShouldSkipPrefix(
+            Pawn pawn,
+            bool forced,
+            ref bool __result)
+        {
+            if (forced || !IsLeisureJob(pawn?.CurJob))
+            {
+                return true;
+            }
+
+            __result = true;
+            return false;
+        }
+
+        private static bool MarinaHasJobOnThingPrefix(
+            Pawn pawn,
+            bool forced,
+            ref bool __result)
+        {
+            if (forced || !IsLeisureJob(pawn?.CurJob))
+            {
+                return true;
+            }
+
+            __result = false;
+            return false;
+        }
+
+        private static bool IsLeisureJob(Job job)
+        {
+            return job?.def
+                    == MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_SpendTimeWithMaidnoid
+                || job?.def
+                    == MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_JoinMaidnoidLeisure;
+        }
+    }
+
     internal enum MaidnoidLeisureActivity
     {
         Meal = 1,
@@ -79,6 +214,22 @@ namespace MaidnoidAdventures
             ("MaidnoidAdventures_Leisure_"
                 + Activity
                 + "_Label").Translate();
+
+        public string GroupInvitation
+        {
+            get
+            {
+                string suffix = Activity switch
+                {
+                    MaidnoidLeisureActivity.Meal => "Meal",
+                    MaidnoidLeisureActivity.Walk => "Walk",
+                    MaidnoidLeisureActivity.Nap => "Nap",
+                    _ => "Generic"
+                };
+                return ("MaidnoidAdventures_Leisure_GroupInvitation_"
+                    + suffix).Translate();
+            }
+        }
 
         public string StoryKey(string dialogueKey)
         {
@@ -468,6 +619,7 @@ namespace MaidnoidAdventures
     {
         private const int ActivityTicks = 1500;
         private const int CompanionExtraTicks = 120;
+        private const int RendezvousTimeoutTicks = 7500;
         private const int MaximumExtraCompanionsOutsideWalk = 2;
 
         public static void OpenActivityMenu(
@@ -663,9 +815,9 @@ namespace MaidnoidAdventures
                 new Dialog_MessageBox(
                     "MaidnoidAdventures_Leisure_GroupPrompt"
                         .Translate(
-                            profile.DisplayName,
+                            namedMaidnoid.LabelShortCap,
                             names,
-                            definition.Label),
+                            definition.GroupInvitation),
                     "MaidnoidAdventures_Leisure_Together".Translate(),
                     () => StartActivity(
                         colonist,
@@ -713,6 +865,8 @@ namespace MaidnoidAdventures
                     || !MaidnoidAffinityProfiles.TryGet(
                         pawn,
                         out MaidnoidAffinityProfile profile)
+                    || MaidnoidAffinityUtility.Progress
+                        ?.CanSpendTimeToday(profile, colonist) == false
                     || (MaidnoidAffinityUtility.Progress?.GetAffinity(
                             profile,
                             colonist) ?? 0) < 30
@@ -794,7 +948,14 @@ namespace MaidnoidAdventures
                         pawn => pawn != null
                             && pawn != selected
                             && pawn.Spawned
-                            && pawn.Map == colonist.Map));
+                            && pawn.Map == colonist.Map
+                            && MaidnoidAffinityProfiles.TryGet(
+                                pawn,
+                                out MaidnoidAffinityProfile extraProfile)
+                            && MaidnoidAffinityUtility.Progress
+                                ?.CanSpendTimeToday(
+                                    extraProfile,
+                                    colonist) != false));
             }
 
             bool walking =
@@ -828,7 +989,7 @@ namespace MaidnoidAdventures
                 positions = FindParticipantCells(
                     colonist,
                     destination,
-                    participants.Count);
+                    participants);
             }
 
             if (napping
@@ -925,7 +1086,10 @@ namespace MaidnoidAdventures
                 }
 
                 companionJob.expiryInterval =
-                    ActivityTicks + CompanionExtraTicks + 2500;
+                    ActivityTicks
+                    + CompanionExtraTicks
+                    + RendezvousTimeoutTicks
+                    + 2500;
                 companionJob.playerForced = true;
                 participant.jobs.TryTakeOrderedJob(
                     companionJob,
@@ -935,11 +1099,7 @@ namespace MaidnoidAdventures
 
         private static string DisplayNameFor(Pawn pawn)
         {
-            return MaidnoidAffinityProfiles.TryGet(
-                pawn,
-                out MaidnoidAffinityProfile profile)
-                ? profile.DisplayName
-                : pawn?.LabelShortCap ?? string.Empty;
+            return pawn?.LabelShortCap ?? string.Empty;
         }
 
         private static bool CanStart(
@@ -973,28 +1133,53 @@ namespace MaidnoidAdventures
         private static List<IntVec3> FindParticipantCells(
             Pawn colonist,
             IntVec3 center,
-            int count)
+            IReadOnlyList<Pawn> participants)
         {
             var result = new List<IntVec3>();
-            foreach (IntVec3 cell
-                in GenRadial.RadialCellsAround(center, 4.9f, true))
+            if (colonist?.Map == null || participants == null)
             {
-                if (cell == center
-                    || !cell.InBounds(colonist.Map)
-                    || !cell.Walkable(colonist.Map)
-                    || !colonist.CanReach(
-                        cell,
-                        PathEndMode.OnCell,
-                        Danger.Some))
+                return result;
+            }
+
+            Map map = colonist.Map;
+            List<IntVec3> candidates =
+                GenRadial.RadialCellsAround(center, 4.9f, true)
+                    .Where(cell => cell != center
+                        && cell.InBounds(map)
+                        && cell.Walkable(map)
+                        && GenSight.LineOfSight(center, cell, map))
+                    .ToList();
+            foreach (Pawn participant in participants)
+            {
+                IntVec3 best = IntVec3.Invalid;
+                float bestDistance = float.MaxValue;
+                foreach (IntVec3 cell in candidates)
                 {
-                    continue;
+                    if (result.Contains(cell)
+                        || participant?.Map != map
+                        || !participant.CanReach(
+                            cell,
+                            PathEndMode.OnCell,
+                            Danger.Some))
+                    {
+                        continue;
+                    }
+
+                    float distance =
+                        participant.Position.DistanceToSquared(cell);
+                    if (distance < bestDistance)
+                    {
+                        best = cell;
+                        bestDistance = distance;
+                    }
                 }
 
-                result.Add(cell);
-                if (result.Count >= count)
+                if (!best.IsValid)
                 {
                     break;
                 }
+
+                result.Add(best);
             }
 
             return result;
@@ -1436,7 +1621,7 @@ namespace MaidnoidAdventures
             };
         }
 
-        public static void CompleteActivity(
+        public static bool CompleteActivity(
             Pawn colonist,
             Pawn selected,
             MaidnoidLeisureActivity activity)
@@ -1453,10 +1638,10 @@ namespace MaidnoidAdventures
                     selected,
                     out MaidnoidAffinityProfile selectedProfile))
             {
-                return;
+                return false;
             }
 
-            var participants = new List<Pawn> { selected };
+            var participants = new List<Pawn>();
             if (colonist.CurJob?.targetQueueB != null)
             {
                 foreach (LocalTargetInfo target
@@ -1464,20 +1649,26 @@ namespace MaidnoidAdventures
                 {
                     Pawn pawn = target.Pawn;
                     if (pawn == null
-                        || pawn == selected
-                        || !pawn.Spawned
-                        || pawn.Map != colonist.Map
-                        || pawn.Position.DistanceToSquared(
-                            colonist.Position) > 144f
-                        || !MaidnoidAffinityUtility.IsControllerOf(
+                        || participants.Contains(pawn)
+                        || !IsActiveParticipant(
+                            pawn,
                             colonist,
-                            pawn))
+                            activity,
+                            36f))
                     {
                         continue;
                     }
 
                     participants.Add(pawn);
                 }
+            }
+
+            // The named maidnoid owns the appointment. If she never reached
+            // it or left midway, there was no shared activity to reward.
+            // Extra invitees may leave without cancelling the core pair.
+            if (!participants.Contains(selected))
+            {
+                return false;
             }
 
             var identityKeys = new HashSet<string>();
@@ -1586,6 +1777,35 @@ namespace MaidnoidAdventures
                     definition.Label,
                     story,
                     totalGain));
+            return true;
+        }
+
+        internal static void CleanupParticipantJobs(
+            Pawn colonist,
+            Job activityJob)
+        {
+            if (colonist == null || activityJob?.targetQueueB == null)
+            {
+                return;
+            }
+
+            foreach (LocalTargetInfo target
+                in activityJob.targetQueueB.ToList())
+            {
+                Pawn participant = target.Pawn;
+                Job participantJob = participant?.CurJob;
+                if (participantJob?.def
+                        != MaidnoidAdventuresDefOf
+                            .MaidnoidAdventures_JoinMaidnoidLeisure
+                    || participantJob.GetTarget(TargetIndex.B).Pawn
+                        != colonist)
+                {
+                    continue;
+                }
+
+                participant.jobs.EndCurrentJob(
+                    JobCondition.Succeeded);
+            }
         }
 
         private static bool HasRivalry(List<Pawn> participants)
@@ -1656,6 +1876,35 @@ namespace MaidnoidAdventures
         internal static int DurationTicks => ActivityTicks;
         internal static int CompanionDurationTicks =>
             ActivityTicks + CompanionExtraTicks;
+        internal static int RendezvousTicks => RendezvousTimeoutTicks;
+
+        internal static bool IsActiveParticipant(
+            Pawn participant,
+            Pawn colonist,
+            MaidnoidLeisureActivity activity,
+            float maximumDistanceSquared)
+        {
+            Job participantJob = participant?.CurJob;
+            return participant?.Spawned == true
+                && colonist?.Spawned == true
+                && participant.Map == colonist.Map
+                && MaidnoidAffinityUtility.IsControllerOf(
+                    colonist,
+                    participant)
+                && participantJob?.def
+                    == MaidnoidAdventuresDefOf
+                        .MaidnoidAdventures_JoinMaidnoidLeisure
+                && (MaidnoidLeisureActivity)participantJob.count
+                    == activity
+                && participantJob.GetTarget(TargetIndex.B).Pawn
+                    == colonist
+                && participant.Position.DistanceToSquared(
+                    colonist.Position) <= maximumDistanceSquared
+                && GenSight.LineOfSight(
+                    participant.Position,
+                    colonist.Position,
+                    colonist.Map);
+        }
     }
 
     internal sealed class Dialog_MaidnoidLeisureResult : Window
@@ -1877,6 +2126,8 @@ namespace MaidnoidAdventures
 
     public sealed class JobDriver_SpendTimeWithMaidnoid : JobDriver
     {
+        private bool activityCompletedSuccessfully;
+
         private Pawn NamedMaidnoid =>
             job.GetTarget(TargetIndex.B).Pawn;
         private Thing MealSource =>
@@ -1946,8 +2197,35 @@ namespace MaidnoidAdventures
             return true;
         }
 
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(
+                ref activityCompletedSuccessfully,
+                "activityCompletedSuccessfully",
+                false);
+        }
+
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            AddFinishAction(
+                condition =>
+                {
+                    MaidnoidLeisureCoordinator.CleanupParticipantJobs(
+                        pawn,
+                        job);
+                    if ((condition != JobCondition.Succeeded
+                            || !activityCompletedSuccessfully)
+                        && pawn?.Faction == Faction.OfPlayer)
+                    {
+                        Messages.Message(
+                            "MaidnoidAdventures_Leisure_InterruptedRetry"
+                                .Translate(),
+                            MessageTypeDefOf.NeutralEvent,
+                            historical: false);
+                    }
+                });
+
             this.FailOnDespawnedOrNull(TargetIndex.B);
             this.FailOn(
                 () => NamedMaidnoid == null
@@ -2004,6 +2282,7 @@ namespace MaidnoidAdventures
                 yield return Toils_Ingest.FindAdjacentEatSurface(
                     TargetIndex.C,
                     TargetIndex.A);
+                yield return MakeWaitForParticipants(36f);
                 float chewDurationMultiplier =
                     MealSource?.def?.ingestible
                             ?.useEatingSpeedStat == false
@@ -2026,6 +2305,7 @@ namespace MaidnoidAdventures
                 yield return Toils_Goto.GotoCell(
                     TargetIndex.A,
                     PathEndMode.OnCell);
+                yield return MakeWaitForParticipants(36f);
                 yield return MaidnoidLeisureBedUtility
                     .MakeBedNapToil(
                         TargetIndex.C,
@@ -2061,13 +2341,26 @@ namespace MaidnoidAdventures
             }
             else
             {
+                yield return Toils_Goto.GotoCell(
+                    TargetIndex.A,
+                    PathEndMode.OnCell);
+                yield return MakeWaitForParticipants(36f);
                 Toil spendTime = Toils_General.Wait(
                     MaidnoidLeisureCoordinator.DurationTicks,
                     TargetIndex.B);
                 spendTime.handlingFacing = true;
                 spendTime.tickAction = delegate
                 {
-                    if (NamedMaidnoid != null)
+                    if (!MaidnoidLeisureCoordinator
+                            .IsActiveParticipant(
+                                NamedMaidnoid,
+                                pawn,
+                                activity,
+                                36f))
+                    {
+                        EndJobWith(JobCondition.Incompletable);
+                    }
+                    else
                     {
                         pawn.rotationTracker.FaceTarget(
                             NamedMaidnoid);
@@ -2081,10 +2374,11 @@ namespace MaidnoidAdventures
                 defaultCompleteMode = ToilCompleteMode.Instant,
                 initAction = delegate
                 {
-                    MaidnoidLeisureCoordinator.CompleteActivity(
-                        pawn,
-                        NamedMaidnoid,
-                        (MaidnoidLeisureActivity)job.count);
+                    activityCompletedSuccessfully =
+                        MaidnoidLeisureCoordinator.CompleteActivity(
+                            pawn,
+                            NamedMaidnoid,
+                            (MaidnoidLeisureActivity)job.count);
                 }
             };
             yield return finish;
@@ -2104,6 +2398,149 @@ namespace MaidnoidAdventures
                 }
             };
             return pause;
+        }
+
+        private Toil MakeWaitForParticipants(
+            float maximumDistanceSquared)
+        {
+            int waitedTicks = 0;
+            Toil wait = ToilMaker.MakeToil(
+                "WaitForMaidnoidLeisureParticipants");
+            wait.defaultCompleteMode = ToilCompleteMode.Never;
+            wait.handlingFacing = true;
+            wait.initAction = delegate
+            {
+                pawn.pather.StopDead();
+            };
+            wait.tickIntervalAction = delegate(int delta)
+            {
+                waitedTicks += delta;
+                if (!pawn.IsHashIntervalTick(15, delta))
+                {
+                    return;
+                }
+
+                MaidnoidLeisureActivity activity =
+                    (MaidnoidLeisureActivity)job.count;
+                bool namedIsJoining = IsJoiningActivity(
+                    NamedMaidnoid,
+                    activity);
+                if (!namedIsJoining)
+                {
+                    // Companion jobs are issued immediately after the
+                    // controller job. A small setup grace keeps the first
+                    // tick from cancelling an otherwise valid appointment.
+                    if (waitedTicks >= 120)
+                    {
+                        EndJobWith(JobCondition.Incompletable);
+                    }
+
+                    return;
+                }
+
+                if (AllJoiningParticipantsAreNearby(
+                        activity,
+                        maximumDistanceSquared))
+                {
+                    ReadyForNextToil();
+                    return;
+                }
+
+                if (waitedTicks
+                    >= MaidnoidLeisureCoordinator.RendezvousTicks)
+                {
+                    if (!MaidnoidLeisureCoordinator
+                            .IsActiveParticipant(
+                                NamedMaidnoid,
+                                pawn,
+                                activity,
+                                maximumDistanceSquared))
+                    {
+                        EndJobWith(JobCondition.Incompletable);
+                        return;
+                    }
+
+                    DropLateExtraParticipants(
+                        activity,
+                        maximumDistanceSquared);
+                    ReadyForNextToil();
+                    return;
+                }
+
+                pawn.rotationTracker.FaceTarget(NamedMaidnoid);
+            };
+            return wait;
+        }
+
+        private bool AllJoiningParticipantsAreNearby(
+            MaidnoidLeisureActivity activity,
+            float maximumDistanceSquared)
+        {
+            if (job.targetQueueB == null)
+            {
+                return false;
+            }
+
+            foreach (LocalTargetInfo target in job.targetQueueB)
+            {
+                Pawn participant = target.Pawn;
+                if (!IsJoiningActivity(participant, activity))
+                {
+                    if (participant == NamedMaidnoid)
+                    {
+                        return false;
+                    }
+
+                    continue;
+                }
+
+                if (!MaidnoidLeisureCoordinator
+                        .IsActiveParticipant(
+                            participant,
+                            pawn,
+                            activity,
+                            maximumDistanceSquared))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void DropLateExtraParticipants(
+            MaidnoidLeisureActivity activity,
+            float maximumDistanceSquared)
+        {
+            if (job.targetQueueB == null)
+            {
+                return;
+            }
+
+            for (int index = job.targetQueueB.Count - 1;
+                index >= 0;
+                index--)
+            {
+                Pawn participant = job.targetQueueB[index].Pawn;
+                if (participant == null
+                    || participant == NamedMaidnoid
+                    || MaidnoidLeisureCoordinator
+                        .IsActiveParticipant(
+                            participant,
+                            pawn,
+                            activity,
+                            maximumDistanceSquared))
+                {
+                    continue;
+                }
+
+                job.targetQueueB.RemoveAt(index);
+                if (IsJoiningActivity(participant, activity))
+                {
+                    participant.jobs.EndCurrentJob(
+                        JobCondition.Succeeded);
+                }
+            }
         }
 
         private Toil MakeWaitForWalkParticipants()
@@ -2171,6 +2608,15 @@ namespace MaidnoidAdventures
 
         private bool IsJoiningWalk(Pawn participant)
         {
+            return IsJoiningActivity(
+                participant,
+                MaidnoidLeisureActivity.Walk);
+        }
+
+        private bool IsJoiningActivity(
+            Pawn participant,
+            MaidnoidLeisureActivity activity)
+        {
             Job participantJob = participant?.CurJob;
             return participant?.Spawned == true
                 && participant.Map == pawn.Map
@@ -2178,7 +2624,7 @@ namespace MaidnoidAdventures
                     == MaidnoidAdventuresDefOf
                         .MaidnoidAdventures_JoinMaidnoidLeisure
                 && (MaidnoidLeisureActivity)participantJob.count
-                    == MaidnoidLeisureActivity.Walk
+                    == activity
                 && participantJob.GetTarget(TargetIndex.B).Pawn
                     == pawn;
         }
@@ -2270,7 +2716,9 @@ namespace MaidnoidAdventures
             Toil follow = ToilMaker.MakeToil(
                 "FollowMaidnoidLeisureWalk");
             follow.defaultCompleteMode = ToilCompleteMode.Never;
-            follow.handlingFacing = true;
+            // 이동 중에는 Pawn_PathFollower가 회전을 맡아야 한다. true면
+            // 연구대에서 유지하던 방향으로 뒤로 걷는 것처럼 보일 수 있다.
+            follow.handlingFacing = false;
             follow.tickIntervalAction = delegate(int delta)
             {
                 if (!ColonistIsDoingActivity(

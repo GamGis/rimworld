@@ -217,7 +217,10 @@ namespace MaidnoidAdventures
                         nextActionTick =
                             Find.TickManager.TicksGame
                             + NegotiationDelayTicks;
-                    }));
+                    },
+                    continueLabel:
+                        "MaidnoidAdventures_Dialogue_ContinueTransmission"
+                            .Translate()));
         }
 
         private void QueueNegotiation(Map homeMap)
@@ -299,6 +302,9 @@ namespace MaidnoidAdventures
                             choiceSelections[selected];
                         BeginInitialGrant(homeMap, requested);
                     },
+                    continueLabel:
+                        "MaidnoidAdventures_Dialogue_ContinueTransmission"
+                            .Translate(),
                     replyPortraitPath:
                         "Things/Pawn/Mechanoid/Marina/Marina_south",
                     secondaryPortraitPath:
@@ -456,6 +462,9 @@ namespace MaidnoidAdventures
                         state =
                             MaidnoidChapterPState.RecoveryMissionIssued;
                     },
+                    continueLabel:
+                        "MaidnoidAdventures_Dialogue_ContinueTransmission"
+                            .Translate(),
                     replyPortraitPath: revealedPortraitPath,
                     portraitPresentation:
                         MaidnoidPortraitPresentation.Silhouette));
@@ -623,6 +632,9 @@ namespace MaidnoidAdventures
                             MessageTypeDefOf.PositiveEvent,
                             false);
                     },
+                    continueLabel:
+                        "MaidnoidAdventures_Dialogue_ContinueTransmission"
+                            .Translate(),
                     portraitPresentation:
                         MaidnoidPortraitPresentation.Silhouette));
         }

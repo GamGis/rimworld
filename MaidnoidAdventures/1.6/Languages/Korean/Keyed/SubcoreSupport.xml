@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SubcoreSupport_Give>{0}에게 지원 회선용 서브코어 건네기</MaidnoidAdventures_SubcoreSupport_Give>
+  <MaidnoidAdventures_SubcoreSupport_NoCore>도달 가능한 {0}(이)가 없습니다</MaidnoidAdventures_SubcoreSupport_NoCore>
+  <MaidnoidAdventures_SubcoreSupport_NoTarget>초기화할 수 있는 지원 회선이 없습니다.</MaidnoidAdventures_SubcoreSupport_NoTarget>
+  <MaidnoidAdventures_SubcoreSupport_NotCooling>아직 재사용 대기 중인 능력이 아닙니다.</MaidnoidAdventures_SubcoreSupport_NotCooling>
+  <MaidnoidAdventures_SubcoreSupport_Unavailable>현재 지원 회선에 접속할 수 없습니다.</MaidnoidAdventures_SubcoreSupport_Unavailable>
+  <MaidnoidAdventures_SubcoreSupport_Title>{0}의 지원 회선</MaidnoidAdventures_SubcoreSupport_Title>
+  <MaidnoidAdventures_SubcoreSupport_Intro>{0}(이)가 {1}(을)를 {2}에게 직접 건넵니다.\n\n코어에 담긴 접속 권한을 어느 지원 회선에 사용할지 선택해야 합니다. 효과가 실제로 적용될 때만 코어 한 개를 소비합니다.</MaidnoidAdventures_SubcoreSupport_Intro>
+  <MaidnoidAdventures_SubcoreSupport_Ability>{0}: {1} 재정렬</MaidnoidAdventures_SubcoreSupport_Ability>
+  <MaidnoidAdventures_SubcoreSupport_AbilityReply>{0}의 {1} 지원 회선이 다시 열립니다.</MaidnoidAdventures_SubcoreSupport_AbilityReply>
+  <MaidnoidAdventures_SubcoreSupport_Gravship>중력부양선 항로 재계산</MaidnoidAdventures_SubcoreSupport_Gravship>
+  <MaidnoidAdventures_SubcoreSupport_GravshipReply>{0}(이)가 가장 오래 걸릴 항로 계산부터 다시 정렬합니다. 중력엔진의 발진 대기시간이 초기화됩니다.</MaidnoidAdventures_SubcoreSupport_GravshipReply>
+  <MaidnoidAdventures_SubcoreSupport_NoGravCooldown>같은 지도에 재사용 대기 중인 중력엔진이 없습니다.</MaidnoidAdventures_SubcoreSupport_NoGravCooldown>
+  <MaidnoidAdventures_SubcoreSupport_SSMerchant>SS 상선 긴급 호출</MaidnoidAdventures_SubcoreSupport_SSMerchant>
+  <MaidnoidAdventures_SubcoreSupport_SSMerchantReply>{0}(이)가 코어의 일회용 인증을 항로 우선권으로 전환합니다. SS 상선이 정착지 궤도로 호출됩니다.</MaidnoidAdventures_SubcoreSupport_SSMerchantReply>
+  <MaidnoidAdventures_SubcoreSupport_VivianLocked>비비안 사단 회선을 먼저 열어야 합니다.</MaidnoidAdventures_SubcoreSupport_VivianLocked>
+  <MaidnoidAdventures_SubcoreSupport_Affinity>비비안과 현재 통제관의 호감도가 {0} 이상이어야 합니다.</MaidnoidAdventures_SubcoreSupport_Affinity>
+  <MaidnoidAdventures_SubcoreSupport_NoComms>전원이 들어온 통신기가 필요합니다.</MaidnoidAdventures_SubcoreSupport_NoComms>
+  <MaidnoidAdventures_SubcoreSupport_OrbitFull>궤도에 더 이상 상선을 받을 자리가 없습니다.</MaidnoidAdventures_SubcoreSupport_OrbitFull>
+  <MaidnoidAdventures_SubcoreSupport_TraderPresent>이미 SS 상선이 궤도에 머물고 있습니다.</MaidnoidAdventures_SubcoreSupport_TraderPresent>
+  <MaidnoidAdventures_SubcoreSupport_Failed>지원 회선 상태가 바뀌어 코어를 사용하지 못했습니다.</MaidnoidAdventures_SubcoreSupport_Failed>
+  <MaidnoidAdventures_SubcoreSupport_Done>{0}의 지원 회선이 갱신되었습니다: {1}</MaidnoidAdventures_SubcoreSupport_Done>
+</LanguageData>

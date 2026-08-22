@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <MaidnoidAdventures_SortieTrauma_Label>극복</MaidnoidAdventures_SortieTrauma_Label>
+  <MaidnoidAdventures_SortieTrauma_Desc>솔티라이언이 오래 미뤄 둔 한 장면으로 들어갑니다. 통제관과 솔티라이언 둘만 들어가며, 돌아올 때까지 본진은 일반 사건으로부터 보호됩니다.</MaidnoidAdventures_SortieTrauma_Desc>
+  <MaidnoidAdventures_SortieTrauma_Confirm>{0}(와)과 {1}(이)가 그날의 자리로 들어갑니다.\n\n둘만 들어가며 다른 기체는 데려갈 수 없습니다. 두 사람이 돌아올 때까지 정착지에는 일반 사건이 새로 발생하지 않지만, 시간과 작업은 계속 흐릅니다. 이미 진행 중인 임무의 강제 위협은 막지 않습니다.\n\n둘 중 하나가 쓰러지면 임무는 실패로 끝나고 즉시 돌아옵니다. 회상에서 입은 손상은 귀환하며 복구되고, 다시 시도할 수 있습니다.</MaidnoidAdventures_SortieTrauma_Confirm>
+  <MaidnoidAdventures_SortieTrauma_NoOverseer>연결된 통제관이 없습니다.</MaidnoidAdventures_SortieTrauma_NoOverseer>
+  <MaidnoidAdventures_SortieTrauma_Apart>통제관과 같은 지도에 있어야 합니다.</MaidnoidAdventures_SortieTrauma_Apart>
+  <MaidnoidAdventures_SortieTrauma_NeedFront>라이언하트 사단의 전선 배치 임무를 먼저 마쳐야 합니다.</MaidnoidAdventures_SortieTrauma_NeedFront>
+  <MaidnoidAdventures_SortieTrauma_NeedCores>라이언하트 서브코어를 전부 복구해야 합니다. ({0}/{1})</MaidnoidAdventures_SortieTrauma_NeedCores>
+
+  <MaidnoidAdventures_SortieTrauma_Frozen>{0}(이)가 그 자리에서 멈춰 섭니다. 눈앞의 형상이 그날과 겹쳐 보입니다.</MaidnoidAdventures_SortieTrauma_Frozen>
+  <MaidnoidAdventures_SortieTrauma_CoreAwakens>전열의 잔상들이 흩어지자, 그 뒤에 서 있던 마그나 포트리스의 형상이 선명해집니다.</MaidnoidAdventures_SortieTrauma_CoreAwakens>
+
+  <MaidnoidAdventures_SortieTrauma_Victory_DialogueTitle>그날의 끝</MaidnoidAdventures_SortieTrauma_Victory_DialogueTitle>
+  <MaidnoidAdventures_SortieTrauma_Victory_Intro>마그나 포트리스의 거대한 형상이 가장자리부터 무너집니다. 마지막 잔광이 사라진 뒤에도 {0}(은)는 한동안 무기를 내리지 않습니다.
+
+“그날에는 내가 멈췄고, 다른 애들이 대신 쓰러졌어. 그래서 다시 움직이는 것만 생각했지. 그런데 이번에는 알겠더라.”
+
+솔티라이언이 통제관을 똑바로 바라봅니다.
+
+“내가 지켜야 할 게 누구인지 알면, 무서워도 움직일 수 있었어. 이번에는 끝까지 움직였고.”</MaidnoidAdventures_SortieTrauma_Victory_Intro>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice1>잘 해냈어.</MaidnoidAdventures_SortieTrauma_Victory_Choice1>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply1>솔티라이언이 마침내 무기를 내리고, 평소처럼 웃습니다.
+
+“고마워. 이번엔 혼자가 아니었네.”</MaidnoidAdventures_SortieTrauma_Victory_Reply1>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice2>이번에는 지켜 냈네.</MaidnoidAdventures_SortieTrauma_Victory_Choice2>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply2>“응. 지켜야 할 게 누군지 알고 있었으니까.”
+
+짧은 대답 뒤, 솔티라이언은 사라진 요새의 자리를 한 번 돌아봅니다. 이제 그 시선에는 망설임이 없습니다.</MaidnoidAdventures_SortieTrauma_Victory_Reply2>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice3>돌아가자.</MaidnoidAdventures_SortieTrauma_Victory_Choice3>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply3>“좋아. 이제 그날 말고, 우리가 돌아갈 곳으로.”
+
+솔티라이언이 통제관 옆에 섭니다. 둘이 함께 발을 떼자 회상의 자리가 천천히 어두워집니다.</MaidnoidAdventures_SortieTrauma_Victory_Reply3>
+
+  <MaidnoidAdventures_SortieTrauma_Release_Label>멈추지 않는다</MaidnoidAdventures_SortieTrauma_Release_Label>
+  <MaidnoidAdventures_SortieTrauma_Release>{1}(이)가 위험해지는 것을 본 순간 {0}(이)가 움직입니다.\n\n그날 잃은 것은 옆에 선 동료였고, 멈춰도 전선은 남아 있었습니다. 여기는 다릅니다. 지켜야 할 것이 하나뿐이고 그것이 눈앞에 있습니다.\n\n"이번에는 안 비켜."</MaidnoidAdventures_SortieTrauma_Release>
+
+  <MaidnoidAdventures_SortieTrauma_Victory_Label>그날의 자리</MaidnoidAdventures_SortieTrauma_Victory_Label>
+  <MaidnoidAdventures_SortieTrauma_Victory>통제관과 솔티라이언이 정착지로 돌아왔습니다. 솔티라이언은 이제 그날의 전장을 피하지 않습니다.</MaidnoidAdventures_SortieTrauma_Victory>
+
+  <MaidnoidAdventures_SortieTrauma_Defeat_Label>다시 그 자리</MaidnoidAdventures_SortieTrauma_Defeat_Label>
+  <MaidnoidAdventures_SortieTrauma_Defeat>통제관이 쓰러지고 자리가 무너집니다. 정신을 차렸을 때 둘 다 정착지로 돌아와 있습니다.\n\n솔티라이언은 아무 말도 하지 않습니다. 다시 시도할 수 있습니다.</MaidnoidAdventures_SortieTrauma_Defeat>
+
+  <MaidnoidAdventures_Recall_AlreadyActive>이미 진행 중인 회상이 있습니다.</MaidnoidAdventures_Recall_AlreadyActive>
+  <MaidnoidAdventures_Recall_NoComponent>회상 기록을 불러오지 못했습니다.</MaidnoidAdventures_Recall_NoComponent>
+  <MaidnoidAdventures_Recall_NotSpawned>둘 다 지도 위에 있어야 합니다.</MaidnoidAdventures_Recall_NotSpawned>
+  <MaidnoidAdventures_Recall_NoGenerator>회상 지형 정의를 찾지 못했습니다.</MaidnoidAdventures_Recall_NoGenerator>
+  <MaidnoidAdventures_Recall_NoMap>회상 공간을 만들지 못했습니다.</MaidnoidAdventures_Recall_NoMap>
+  <MaidnoidAdventures_Recall_NeedHome>플레이어 정착지에서만 들어갈 수 있습니다.</MaidnoidAdventures_Recall_NeedHome>
+  <MaidnoidAdventures_Recall_NeedStable>통제관과 솔티라이언에게 치료되지 않은 부상이 없어야 합니다.</MaidnoidAdventures_Recall_NeedStable>
+  <MaidnoidAdventures_Recall_HomeThreat>본진에 활성화된 적대 위협이 없어야 합니다.</MaidnoidAdventures_Recall_HomeThreat>
+  <MaidnoidAdventures_Recall_MoveFailed>회상 공간으로 안전하게 이동하지 못했습니다.</MaidnoidAdventures_Recall_MoveFailed>
+
+</LanguageData>

@@ -54,7 +54,7 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_NeoShenlong";
         private const string ShurikeKindDefName = "Mech_Shurike";
         private const string HoneywingKindDefName = "Mech_Honeywing";
-        private const int FlightUnitCountPerKind = 5;
+        private const int FlightUnitCountPerKind = 6;
         private const int BriefingToRaidDelayTicks = 120000;
         private const int RaidRetryTicks = 2500;
 

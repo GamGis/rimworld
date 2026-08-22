@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_LegacyFinalStronghold.label>joint legacy stronghold</MaidnoidAdventures_LegacyFinalStronghold.label>
+  <MaidnoidAdventures_LegacyFinalStronghold.description>A massive outpost where Unica Reclamation and the Neo Shenlong Guild conduct their final joint operation over Shepherdi's original core. Beneath the alliance signal, both commands have concealed orders to betray the other first.</MaidnoidAdventures_LegacyFinalStronghold.description>
+  <MaidnoidAdventures_LegacyFinalStronghold.approachOrderString>Attack {0}</MaidnoidAdventures_LegacyFinalStronghold.approachOrderString>
+  <MaidnoidAdventures_LegacyFinalStronghold.approachingReportString>Attacking {0}</MaidnoidAdventures_LegacyFinalStronghold.approachingReportString>
+  <MaidnoidAdventures_LegacyFinalStronghold.arrivedLetter>You have reached the joint legacy stronghold. Neo Shenlong drop signals begin overlapping the Unica defensive line.</MaidnoidAdventures_LegacyFinalStronghold.arrivedLetter>
+</LanguageData>

@@ -4,6 +4,8 @@
   <MaidnoidAdventures_FormSwitch_IntegrateDesc>{0}의 결전 사양 성능과 기본 사양 능력을 하나의 차체에 통합합니다. 최초 한 번만 차체를 강화하며, 이후에는 성능 변화 없이 외형만 선택합니다.</MaidnoidAdventures_FormSwitch_IntegrateDesc>
   <MaidnoidAdventures_FormSwitch_IntegrateConfirm>{0}의 성능을 {1} 차체에 영구 통합합니다.\n\n이름, 관계, 임무 진척, 통제 그룹은 이어집니다. 차체 손상은 새 강화 차체로 옮기지 않습니다. 이후 기본형과 결전형 외형을 자유롭게 선택할 수 있습니다.\n\n진행할까요?</MaidnoidAdventures_FormSwitch_IntegrateConfirm>
   <MaidnoidAdventures_FormSwitch_IntegrateDone>{0}의 결전 성능 통합이 끝났습니다.</MaidnoidAdventures_FormSwitch_IntegrateDone>
+  <MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>{0}의 결전 성능 통합이 끝났습니다. 사용한 재료: {1}</MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>
+  <MaidnoidAdventures_FormSwitch_Appearance>외형: {0}</MaidnoidAdventures_FormSwitch_Appearance>
   <MaidnoidAdventures_FormSwitch_AppearanceBase>평상형 외형으로</MaidnoidAdventures_FormSwitch_AppearanceBase>
   <MaidnoidAdventures_FormSwitch_AppearanceDecisive>결전형 외형으로</MaidnoidAdventures_FormSwitch_AppearanceDecisive>
   <MaidnoidAdventures_FormSwitch_AppearanceDesc>성능과 능력은 그대로 유지하고 표시 외형만 바꿉니다.</MaidnoidAdventures_FormSwitch_AppearanceDesc>

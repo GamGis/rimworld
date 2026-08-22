@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
@@ -80,19 +80,26 @@ namespace MechBaby
 
         private static void ShowCombinedImplantMenu(HumanEmbryo embryo)
         {
-            Map map = Find.CurrentMap;
+            // 배아가 놓인 맵을 쓴다. `Find.CurrentMap` 은 플레이어가 지금 보고 있는 맵이라
+            // 다른 맵의 배아를 조작하면 엉뚱한 폰 목록이 나온다.
+            Map map = embryo?.MapHeld ?? Find.CurrentMap;
             if (embryo == null || map == null || VanillaImplantOption == null)
                 return;
 
             List<FloatMenuOption> options = new List<FloatMenuOption>();
 
-            // Preserve vanilla's exact choices for biological colonists.
-            List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;
-            for (int i = 0; i < colonists.Count; i++)
+            // 바닐라와 같은 후보 집합을 쓴다.
+            //
+            // [버그 이력] 여기서 `FreeColonistsSpawned` 를 쓰는 바람에 **수감자가 통째로 빠졌다.**
+            // 바닐라 `HumanEmbryo.GetGizmos` 는 `FreeColonistsAndPrisonersSpawned` 를 순회하므로
+            // 이 모드를 켜면 수감자 대리모 이식이 불가능해졌다(커뮤니티 제보).
+            // 우리는 이 메뉴의 동작만 바꿔 끼우는 입장이므로 후보 집합은 바닐라를 그대로 따라야 한다.
+            List<Pawn> candidates = map.mapPawns.FreeColonistsAndPrisonersSpawned;
+            for (int i = 0; i < candidates.Count; i++)
             {
                 FloatMenuOption option = VanillaImplantOption.Invoke(
                     embryo,
-                    new object[] { colonists[i], true }) as FloatMenuOption;
+                    new object[] { candidates[i], true }) as FloatMenuOption;
                 if (option != null)
                     options.Add(option);
             }

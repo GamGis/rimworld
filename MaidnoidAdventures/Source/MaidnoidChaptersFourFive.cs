@@ -21,6 +21,7 @@ namespace MaidnoidAdventures
         public MaidnoidPortraitPresentation portraitPresentation;
         public MaidnoidPortraitPresentation replyPortraitPresentation;
         public string continueLabel;
+        public string presentSpeakerContinueLabel;
         public List<string> choiceLabels = new List<string>();
         public List<string> choiceReplies = new List<string>();
         public List<MaidnoidDialogueTone> choiceTones =
@@ -95,7 +96,7 @@ namespace MaidnoidAdventures
                         portraitPath,
                         choices,
                         _ => Resolve(),
-                        continueLabel,
+                        ResolveContinueLabelForCurrentSpeakerLocation(),
                         replyPortraitPath,
                         portraitPresentation: portraitPresentation,
                         replyPortraitPresentation:
@@ -123,6 +124,24 @@ namespace MaidnoidAdventures
                 return intro;
             }
 
+            return IsSpeakerPresent() ? presentSpeakerIntro : intro;
+        }
+
+        private string ResolveContinueLabelForCurrentSpeakerLocation()
+        {
+            if (presentSpeakerContinueLabel.NullOrEmpty()
+                || speakerDefName.NullOrEmpty())
+            {
+                return continueLabel;
+            }
+
+            return IsSpeakerPresent()
+                ? presentSpeakerContinueLabel
+                : continueLabel;
+        }
+
+        private bool IsSpeakerPresent()
+        {
             MaidnoidCampaignWorldComponent progress =
                 MaidnoidCampaignUtility.Progress;
             List<Map> maps = Find.Maps;
@@ -153,11 +172,11 @@ namespace MaidnoidAdventures
                         continue;
                     }
 
-                    return presentSpeakerIntro;
+                    return true;
                 }
             }
 
-            return intro;
+            return false;
         }
 
         public override void ExposeData()
@@ -187,6 +206,9 @@ namespace MaidnoidAdventures
                 "replyPortraitPresentation",
                 MaidnoidPortraitPresentation.Normal);
             Scribe_Values.Look(ref continueLabel, "continueLabel");
+            Scribe_Values.Look(
+                ref presentSpeakerContinueLabel,
+                "presentSpeakerContinueLabel");
             Scribe_Collections.Look(
                 ref choiceLabels,
                 "choiceLabels",
@@ -225,6 +247,7 @@ namespace MaidnoidAdventures
         public MaidnoidPortraitPresentation portraitPresentation;
         public MaidnoidPortraitPresentation replyPortraitPresentation;
         public string continueKey;
+        public string presentSpeakerContinueKey;
         public bool introWithMorganScore;
         public List<string> choiceLabelKeys;
         public List<string> choiceReplyKeys;
@@ -278,6 +301,10 @@ namespace MaidnoidAdventures
                 continueLabel = continueKey.NullOrEmpty()
                     ? "MaidnoidAdventures_Dialogue_Continue".Translate()
                     : continueKey.Translate(),
+                presentSpeakerContinueLabel =
+                    presentSpeakerContinueKey.NullOrEmpty()
+                        ? null
+                        : presentSpeakerContinueKey.Translate(),
                 choiceLabels = labels,
                 choiceReplies = replies,
                 choiceTones = choiceTones != null
@@ -533,38 +560,17 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            TaggedString rejection = TaggedString.Empty;
-            bool ready = part.TryMarkReadyPreview(out rejection);
-            yield return new FloatMenuOption(
-                ready
-                    ? part.optionLabelKey.Translate()
-                    : part.optionLabelKey.Translate()
-                        + " (" + rejection + ")",
-                ready
-                    ? delegate
-                    {
-                        if (part.TryMarkReady(
-                            clickedPawn.Map,
-                            out TaggedString reason))
-                        {
-                            Messages.Message(
-                                "MaidnoidAdventures_ChapterReport_Ready"
-                                    .Translate(),
-                                MessageTypeDefOf.PositiveEvent,
-                                false);
-                        }
-                        else if (!reason.NullOrEmpty())
-                        {
-                            Messages.Message(
-                                reason,
-                                MessageTypeDefOf.RejectInput,
-                                false);
-                        }
-                    }
-                    : null);
+            FloatMenuOption option =
+                MaidnoidOperationApprovalUtility.CreateOption(
+                    worker,
+                    clickedPawn);
+            if (option != null)
+            {
+                yield return option;
+            }
         }
 
-        private static QuestPart_MaidnoidChapterReport FindActivePart(
+        internal static QuestPart_MaidnoidChapterReport FindActivePart(
             Pawn clickedPawn)
         {
             List<Quest> quests = Find.QuestManager?.QuestsListForReading;
@@ -720,6 +726,18 @@ namespace MaidnoidAdventures
 
             if (nextWaveIndex < 2)
             {
+                // 2026-08-16 이전 저장은 강하 포드 사건이 성공했어도
+                // 포드가 열리기 전 AllPawnsSpawned가 비어 있다는 이유로
+                // 실패 처리했다. 그 상태(stage=Launching, 같은 wave index)에서
+                // 이미 해당 세력의 적이 내려와 있다면 새 부대를 더 부르지 말고
+                // 성공한 파동으로 복구한다.
+                if (HasActiveWavePresence(nextWaveIndex))
+                {
+                    TrackSpawnedRaiders();
+                    AdvanceWave(now);
+                    return;
+                }
+
                 stage = MaidnoidJointRaidStage.Launching;
                 if (!TryLaunchWave(nextWaveIndex))
                 {
@@ -727,16 +745,11 @@ namespace MaidnoidAdventures
                     return;
                 }
 
-                nextWaveIndex++;
-                nextActionTick = now + BetweenWavesTicks;
-                if (nextWaveIndex >= 2)
-                {
-                    stage = MaidnoidJointRaidStage.Active;
-                }
-
+                AdvanceWave(now);
                 return;
             }
 
+            TrackSpawnedRaiders();
             if (WaveDefeated())
             {
                 stage = MaidnoidJointRaidStage.Completed;
@@ -787,19 +800,95 @@ namespace MaidnoidAdventures
             }
 
             pawns = targetMap.mapPawns.AllPawnsSpawned;
-            int added = 0;
             for (int index = 0; index < pawns.Count; index++)
             {
                 Pawn pawn = pawns[index];
                 if (!before.Contains(pawn.thingIDNumber)
-                    && pawn.Faction == faction)
+                    && pawn.Faction == faction
+                    && !trackedRaiders.Contains(pawn))
                 {
                     trackedRaiders.Add(pawn);
-                    added++;
                 }
             }
 
-            return added > 0;
+            // IncidentWorker.TryExecute가 성공했다면 파동은 이미 발생했다.
+            // 강하 포드의 탑승자는 이 시점에 아직 MapPawns에 없을 수 있으므로
+            // 즉시 발견한 폰 수를 성공 판정으로 사용하면 안 된다. 포드가 열린
+            // 뒤 QuestPartTick에서 다시 수집한다.
+            return true;
+        }
+
+        private void AdvanceWave(int now)
+        {
+            nextWaveIndex++;
+            nextActionTick = now + BetweenWavesTicks;
+            if (nextWaveIndex >= 2)
+            {
+                stage = MaidnoidJointRaidStage.Active;
+            }
+        }
+
+        private bool HasActiveWavePresence(int waveIndex)
+        {
+            if (stage != MaidnoidJointRaidStage.Launching
+                || targetMap == null)
+            {
+                return false;
+            }
+
+            string factionDefName = waveIndex == 0
+                ? UnicaFactionDefName
+                : ShenlongFactionDefName;
+            Faction faction = MaidnoidChapterOneUtility.FindLivingFaction(
+                factionDefName);
+            if (faction == null)
+            {
+                return false;
+            }
+
+            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn?.Faction == faction
+                    && !pawn.Dead
+                    && !pawn.Downed
+                    && pawn.HostileTo(Faction.OfPlayer))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void TrackSpawnedRaiders()
+        {
+            if (targetMap == null)
+            {
+                return;
+            }
+
+            Faction unica = MaidnoidChapterOneUtility.FindLivingFaction(
+                UnicaFactionDefName);
+            Faction shenlong = MaidnoidChapterOneUtility.FindLivingFaction(
+                ShenlongFactionDefName);
+            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn == null
+                    || pawn.Dead
+                    || pawn.Downed
+                    || !pawn.HostileTo(Faction.OfPlayer)
+                    || (pawn.Faction != unica && pawn.Faction != shenlong)
+                    || trackedRaiders.Contains(pawn))
+                {
+                    continue;
+                }
+
+                trackedRaiders.Add(pawn);
+            }
         }
 
         private bool WaveDefeated()

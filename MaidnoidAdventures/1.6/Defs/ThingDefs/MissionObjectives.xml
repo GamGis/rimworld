@@ -1,24 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
-  <ThingDef ParentName="BuildingBase">
+  <ThingDef ParentName="AncientTerminalBase">
     <defName>MaidnoidAdventures_EncryptedFieldTerminal</defName>
     <label>암호화 현장 단말기</label>
     <description>적대 세력이 현장 기록과 항법 자료를 보관하는 독립형 단말기입니다. 지적 능력을 갖춘 인원이 해킹해 자료를 확보할 수 있습니다.</description>
-    <thingClass>Building</thingClass>
-    <graphicData>
-      <texPath>Things/Building/Misc/CommsConsole</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1.5,1.5)</drawSize>
-    </graphicData>
-    <size>(1,1)</size>
-    <rotatable>true</rotatable>
-    <selectable>true</selectable>
-    <drawerType>MapMeshAndRealTime</drawerType>
-    <passability>PassThroughOnly</passability>
-    <pathCost>30</pathCost>
-    <fillPercent>0.35</fillPercent>
-    <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <useHitPoints>false</useHitPoints>
     <building>
@@ -34,6 +19,33 @@
         <hackedInspectString>현장 자료 확보 완료.</hackedInspectString>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
         <hackedMessage>{HACKER_labelShort}(이)가 {SUBJECT_labelNoParenthesisDef}의 자료를 확보했습니다.</hackedMessage>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="AncientTerminalBase">
+    <defName>MaidnoidAdventures_CommandRelay</defName>
+    <label>전술 지휘 중계기</label>
+    <description>현장 지휘관의 생체인증 회선을 대신 이어 주는 예비 중계기입니다. 지휘관과 중계기를 모두 무력화해야 연결된 메카노이드가 퇴각합니다. 파괴하거나 지적 능력을 갖춘 인원이 해킹할 수 있습니다.</description>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>420</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Hackable">
+        <defence>8500</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+        <notHackedInspectString>적 메카노이드의 예비 지휘 회선을 유지하고 있습니다.</notHackedInspectString>
+        <hackedInspectString>예비 지휘 회선 차단 완료.</hackedInspectString>
+        <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+        <hackedMessage>{HACKER_labelShort}(이)가 {SUBJECT_labelNoParenthesisDef}의 예비 회선을 차단했습니다.</hackedMessage>
       </li>
     </comps>
   </ThingDef>

@@ -1,0 +1,19 @@
+Maidnoid Adventures - supplied music files
+
+Discovery
+- Artist metadata: Scott Buckley
+- Source filename supplied by the project owner: Discovery.mp3
+- Campaign use: story opening
+
+Geography
+- Artist metadata: Aylex
+- Source filename supplied by the project owner: Aylex - Geography (freetouse.com).mp3
+- Campaign use: story completion
+
+Original MA ending (reserved; not currently triggered)
+- Artist metadata: not embedded in the supplied file
+- Source filename supplied by the project owner:
+  nocopyrightsound633-epic-action-cinematic-music-by-nocopyrightsound-279527.mp3
+- Campaign use: future original MA ending
+
+Confirm each track's current publication and attribution terms before a public release.

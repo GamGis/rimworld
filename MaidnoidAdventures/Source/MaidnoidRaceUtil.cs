@@ -18,10 +18,22 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            string packageId =
-                pawn.kindDef?.modContentPack?.PackageId
-                ?? pawn.def?.modContentPack?.PackageId;
+            return IsMaidnoid(pawn.kindDef)
+                || IsMaidnoidPackage(pawn.def?.modContentPack?.PackageId);
+        }
 
+        // 다른 모드가 실버솔의 종족 Def를 자기 PawnKind로 감싸도 메이드노이드다.
+        // `kindDef ?? race` 식으로 한쪽만 보면 그런 래퍼가 판정을 빠져나간다.
+        public static bool IsMaidnoid(PawnKindDef kindDef)
+        {
+            return kindDef?.race?.race?.IsMechanoid == true
+                && (IsMaidnoidPackage(kindDef.modContentPack?.PackageId)
+                    || IsMaidnoidPackage(
+                        kindDef.race.modContentPack?.PackageId));
+        }
+
+        private static bool IsMaidnoidPackage(string packageId)
+        {
             return !packageId.NullOrEmpty()
                 && MaidnoidCodexCatalog.DivisionsByPackage.ContainsKey(packageId);
         }

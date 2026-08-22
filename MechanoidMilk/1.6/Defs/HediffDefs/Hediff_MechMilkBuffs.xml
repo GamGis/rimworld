@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <HediffDef>
     <defName>MechMilkBuff_Magellan</defName>
@@ -30,8 +30,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>
@@ -62,8 +68,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>
@@ -93,8 +105,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>
@@ -128,8 +146,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>
@@ -154,8 +178,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>
@@ -191,8 +221,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="HediffCompProperties_SeverityPerDay">
-        <severityPerDay>-1.0</severityPerDay>
+      <!-- 남은 시간을 보여 주기 위해 Disappears 를 쓴다.
+           이전에는 SeverityPerDay(-1.0)로 하루에 걸쳐 심각도를 0까지 떨어뜨렸는데,
+           그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
+           단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
+           60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
       </li>
     </comps>
   </HediffDef>

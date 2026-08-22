@@ -243,7 +243,7 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        public static void NotifyDossierSubmitted()
+        public static void NotifyDossiersSubmitted(int count)
         {
             Quest quest = FindActiveQuest();
             if (quest == null)
@@ -258,7 +258,7 @@ namespace MaidnoidAdventures
                 if (parts[index]
                     is QuestPart_MaidnoidVivianDirectLinkReview part)
                 {
-                    part.NotifyDossierSubmitted();
+                    part.NotifyDossiersSubmitted(count);
                     return;
                 }
             }
@@ -627,14 +627,15 @@ namespace MaidnoidAdventures
                         vivianReviewCompletionDialoguePending = false;
                         vivianReviewCompletionDialogueQueued = false;
                     },
-                    "MaidnoidAdventures_Dialogue_Continue".Translate()));
+                    "MaidnoidAdventures_Dialogue_ContinueTransmission"
+                        .Translate()));
         }
     }
 
     public sealed class QuestPart_MaidnoidVivianDirectLinkReview
         : QuestPartActivable
     {
-        public int requiredDossiers = 3;
+        public int requiredDossiers = 10;
         public int requiredChannelTicks = 30000;
         public string outSignalRewardGranted;
         public string outSignalAlreadySecured;
@@ -701,14 +702,18 @@ namespace MaidnoidAdventures
             }
         }
 
-        public void NotifyDossierSubmitted()
+        public void NotifyDossiersSubmitted(int count)
         {
-            if (completed || submittedDossiers >= requiredDossiers)
+            if (completed
+                || submittedDossiers >= requiredDossiers
+                || count <= 0)
             {
                 return;
             }
 
-            submittedDossiers++;
+            submittedDossiers = System.Math.Min(
+                requiredDossiers,
+                submittedDossiers + count);
             Messages.Message(
                 "MaidnoidAdventures_VivianReview_DossierSubmitted"
                     .Translate(submittedDossiers, requiredDossiers),
@@ -753,7 +758,7 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref requiredDossiers,
                 "requiredDossiers",
-                3);
+                10);
             Scribe_Values.Look(
                 ref requiredChannelTicks,
                 "requiredChannelTicks",
@@ -817,7 +822,7 @@ namespace MaidnoidAdventures
         public SlateRef<string> outSignalComplete;
         public SlateRef<string> outSignalRewardGranted;
         public SlateRef<string> outSignalAlreadySecured;
-        public int requiredDossiers = 3;
+        public int requiredDossiers = 10;
         public int requiredChannelTicks = 30000;
 
         protected override bool TestRunInt(Slate slate)

@@ -81,6 +81,7 @@ namespace MaidnoidAdventures
 
         public static void NotifyPawnSpawned(Pawn pawn)
         {
+            RemoveRedundantCommandImplant(pawn);
             EnsureRequiredCommandImplant(pawn);
             if (pawn?.Map == null
                 || (!IsCommandPawn(pawn) && !IsCommandedMech(pawn)))
@@ -90,6 +91,26 @@ namespace MaidnoidAdventures
 
             pawn.Map.GetComponent<MapComponent_MaidnoidEnemyCommandNetwork>()
                 ?.RequestReconcile();
+        }
+
+        public static void RemoveRedundantCommandImplant(Pawn pawn)
+        {
+            HediffSet hediffSet = pawn?.health?.hediffSet;
+            HediffDef implant = CommandImplantDef;
+            if (hediffSet == null
+                || implant == null
+                || !hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
+            {
+                return;
+            }
+
+            Hediff redundant = hediffSet.GetFirstHediffOfDef(implant);
+            if (redundant != null)
+            {
+                // 진짜 메크링크는 폐쇄형 지휘 키를 완전히 대체한다. 이 정리는
+                // 잘못 생성된 구세이브 개체에 보상 아이템을 추가로 만들지 않는다.
+                pawn.health.RemoveHediff(redundant);
+            }
         }
 
         private static void EnsureRequiredCommandImplant(Pawn pawn)
@@ -144,12 +165,39 @@ namespace MaidnoidAdventures
                 postfix: new HarmonyMethod(
                     typeof(MaidnoidEnemyCommandPatches),
                     nameof(SpawnSetupPostfix)));
+
+            var exposeData = AccessTools.Method(
+                typeof(Pawn),
+                nameof(Pawn.ExposeData));
+            if (exposeData == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] Pawn.ExposeData was not found; "
+                    + "legacy dual command implants will be normalized "
+                    + "when their pawn next spawns.");
+                return;
+            }
+
+            harmony.Patch(
+                exposeData,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidEnemyCommandPatches),
+                    nameof(ExposeDataPostfix)));
         }
 
         private static void SpawnSetupPostfix(Pawn __instance)
         {
             MaidnoidSortieForemanIdentity.RepairLegacyName(__instance);
             MaidnoidEnemyCommandUtility.NotifyPawnSpawned(__instance);
+        }
+
+        private static void ExposeDataPostfix(Pawn __instance)
+        {
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                MaidnoidEnemyCommandUtility
+                    .RemoveRedundantCommandImplant(__instance);
+            }
         }
     }
 
@@ -228,7 +276,7 @@ namespace MaidnoidAdventures
 
         private bool CommandHasBeenLost(Map map)
         {
-            return commander == null
+            bool commanderLost = commander == null
                 || commander.Destroyed
                 || commander.Dead
                 || commander.Downed
@@ -236,6 +284,9 @@ namespace MaidnoidAdventures
                 || commander.Faction == Faction.OfPlayer
                 || !commander.Spawned
                 || commander.Map != map;
+            return commanderLost
+                && !MaidnoidEnemyCommandRelayUtility
+                    .HasActiveRelay(map, commander?.Faction);
         }
 
         private void LoseSignal(Map map, int now)
@@ -360,6 +411,47 @@ namespace MaidnoidAdventures
             {
                 mechs ??= new List<Pawn>();
             }
+        }
+    }
+
+    internal static class MaidnoidEnemyCommandRelayUtility
+    {
+        private const string RelayDefName =
+            "MaidnoidAdventures_CommandRelay";
+
+        public static bool HasActiveRelay(Map map, Faction faction)
+        {
+            if (map == null)
+            {
+                return false;
+            }
+
+            ThingDef relayDef = DefDatabase<ThingDef>
+                .GetNamedSilentFail(RelayDefName);
+            if (relayDef == null)
+            {
+                return false;
+            }
+
+            List<Thing> relays = map.listerThings.ThingsOfDef(relayDef);
+            for (int index = 0; index < relays.Count; index++)
+            {
+                Thing relay = relays[index];
+                if (relay == null
+                    || relay.Destroyed
+                    || (faction != null && relay.Faction != faction))
+                {
+                    continue;
+                }
+
+                CompHackable hackable = relay.TryGetComp<CompHackable>();
+                if (hackable?.IsHacked != true)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_LineageUpgrade_Command>Refit to {0} chassis</MaidnoidAdventures_LineageUpgrade_Command>
+  <MaidnoidAdventures_LineageUpgrade_Desc>Refit this original unit to a {1} chassis according to the choice made in “{0}.” Her name, age, relations, overseer, control group, and personal records remain. Damage to the old chassis does not carry over.</MaidnoidAdventures_LineageUpgrade_Desc>
+  <MaidnoidAdventures_LineageUpgrade_Materials>Additional materials: {0}</MaidnoidAdventures_LineageUpgrade_Materials>
+  <MaidnoidAdventures_LineageUpgrade_Unavailable>This chassis cannot be refitted right now.</MaidnoidAdventures_LineageUpgrade_Unavailable>
+  <MaidnoidAdventures_LineageUpgrade_PawnUnavailable>A living, active original unit must be present at a player settlement.</MaidnoidAdventures_LineageUpgrade_PawnUnavailable>
+  <MaidnoidAdventures_LineageUpgrade_ControllerUnavailable>The connected Controller must be able to perform the refit safely on the same map.</MaidnoidAdventures_LineageUpgrade_ControllerUnavailable>
+  <MaidnoidAdventures_LineageUpgrade_Research>Complete {0} research first.</MaidnoidAdventures_LineageUpgrade_Research>
+  <MaidnoidAdventures_LineageUpgrade_RecipeInvalid>Could not calculate a safe refit cost from the original gestation recipes.</MaidnoidAdventures_LineageUpgrade_RecipeInvalid>
+  <MaidnoidAdventures_LineageUpgrade_MissingMaterial>Not enough {0}. Required: {1}; available: {2}.</MaidnoidAdventures_LineageUpgrade_MissingMaterial>
+  <MaidnoidAdventures_LineageUpgrade_Confirm>Refit {0} to a {1} chassis?
+
+Additional materials: {2}
+
+The connected Controller will perform the refit in person. When the work finishes, the old chassis and materials will be consumed and the original unit's identity, relations, and control records will be transferred to the new chassis.</MaidnoidAdventures_LineageUpgrade_Confirm>
+  <MaidnoidAdventures_LineageUpgrade_Failed>The refit could not be completed. Check the requirements and materials again.</MaidnoidAdventures_LineageUpgrade_Failed>
+  <MaidnoidAdventures_LineageUpgrade_Done>{0} has been refitted to a {1} chassis.</MaidnoidAdventures_LineageUpgrade_Done>
+
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Title>The Field to Return To - A One-Tile Experiment</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Title>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>At sunset, an unauthorized plot appears in the middle of the field. Several crops share one row beneath a sign reading, “First to grow wins.”
+
+{0} sets down her watering can as though nothing unusual has happened.
+
+“I wanted to know which one would grow first. If I planted them apart, they could blame different weather.”
+
+When shown the work plan, she nods calmly.
+
+“I knew this tile was not approved. I planted it first because you might have said no if I asked.”
+
+She points to the single occupied tile. “I will pull them out if you insist. After I record which one won.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>“Why did you not ask first?”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>“If the answer were no, I could not see the result.”
+
+After seeing your expression, {0} quietly agrees to ask next time, though she reserves the right to keep asking why. She registers the test plot and signs her name beneath its restoration plan.
+
+The terminal recommends a Harvester chassis for the Mayumi line. Agriculture, medicine, and long-range fire are all packed into one design.
+
+“That would be a much larger experiment than one tile.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>“I can tolerate one tile.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>“Good. Then you are a co-observer.”
+
+{0} produces a densely prepared observation sheet. The winner will provide seed; the loser will become dinner. She adds that the first harvest goes into the Controller's meal, shape not guaranteed.
+
+When the terminal recommends the Harvester, she pages through its farming, medical, and shooting systems.
+
+“It mixes unrelated work into one chassis. I like it.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>“If this ruins the harvest, it is your responsibility.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>“Yes. If it works, I receive the credit too, right?”
+
+Without waiting for an answer, {0} signs the responsibility field and builds a root barrier around the plot.
+
+“I do not like ruining things. Following the exact plan is merely a little boring.”
+
+The terminal recommends the multifunction Harvester design.
+
+“This one carries more responsibility. That makes me more curious.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Title>The Field to Return To - More Interesting Than a Name</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Title>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>The next day, {0} reads the Harvester record from beginning to end. Her namesake was a fox-kin mercenary and doctor, and “harvest” meant surgery and even organ removal as well as crops.
+
+She does not hide the unpleasant passage. She places a question mark beside it, then opens the chassis's shooting, medical, and agricultural systems together.
+
+“It is a severe name. The chassis is stranger, though.”
+
+“It can shoot a distant enemy, treat an ally, and return to the field afterward. None of those are quiet jobs, yet someone put them all in one body.”
+
+She enlarges the targeting data, then immediately switches to the medical tools.
+
+“I am curious about the woman who had my name. But finding out what I can do with this chassis sounds more interesting than worrying whether I am the same person.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>“Organ removal is not a joke.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>“I know. I did not laugh at that part.”
+
+{0} writes, “Choose the purpose first,” beside the question mark.
+
+“If I pretend not to know, someone else may decide how it is used. I would rather read everything and choose who these functions protect.”
+
+She links the medical tools to allied records and the rifle to threats beyond the settlement.
+
+“I know which things may be jokes and which may not. Knowing the latter lets me draw the line clearly.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>“You are a different Mayumi.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>“Yes. That makes it more fun.”
+
+{0} places two lives beneath the same name: a mercenary doctor's record and an unauthorized one-tile crop experiment.
+
+“The same name can produce completely different results. She lived her way, and I can try something else here.”
+
+She enters her own name into the Harvester plan.
+
+“I will not change it to escape. Let whoever reads this later decide which Mayumi caused more trouble.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>“What do you want to try first?”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>“I want to hit the danger before it reaches us.”
+
+{0} moves shooting to the top, then places medicine and agriculture beside it.
+
+“Then I will repair anyone who was hurt. If no one was hurt, I will return to the field.”
+
+When reminded that the question asked for one thing, she smiles faintly.
+
+“There was no rule saying I had to choose only one. The Harvester did not.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Title>The Field to Return To - Because Outsiders May Not Ruin It</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Title>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>A perimeter alarm sounds at night and is soon dismissed as a sensor fault. By the time you reach the field, {0} has moved harvest carts halfway across the entrance and removed flammable supplies.
+
+“If I blocked it completely, we could not leave. You can fill the other half if someone actually comes.”
+
+Her defensive zone includes the field, the dormitory, and your workstation.
+
+“I like changing one tile without permission, planting strange things, and putting test crops in your dinner.”
+
+She watches the silent gate. “But I dislike outsiders ruining all of it. This is where I cause trouble, not where they break things.”
+
+{0} activates the Harvester's weapon and medical plans together.
+
+“If protecting you and this settlement means carrying a weapon, I will. If they enter our field first, it will not end as a joke.”
+
+“Then I will come back. I planted that experiment, so I must see the result.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>“Then we will finish it together, outside the field.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>“Good. Fighting inside would make the yield calculation troublesome.”
+
+{0} marks firing positions outside and treatment positions inside. Your assigned role reads, “Stay alive.”
+
+“It is the most important assignment. If you neglect it, I will be very angry.”
+
+Her return point is the experimental plot. “When it is over, we will check which crop won.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>“Do not enjoy the fighting too much.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>“I will try. I cannot make an absolute promise.”
+
+Under your stare, {0} limits her final shot to protecting the Controller and the route home.
+
+“Allies being hurt is not fun. Neither is a burning field. I will do only what is necessary.”
+
+She pauses. “Unless a fleeing enemy steps on my crops. One extra shot may be reasonable.”
+
+Smaller text appears beneath it: “Probably a joke.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>“More than anything, come back alive.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>“You too.”
+
+{0} immediately returns the condition and marks both of you on the route home.
+
+“If only one returns, field work becomes unfair. I plant, water, and harvest while you merely taste things.”
+
+She stores her pruning shears and confirms the weapon plan.
+
+“I will carry this when needed and take up the shears when I return. I chose both jobs, so neither one gets to replace me.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Title>The Darkened Corridor - The Last Light</MaidnoidAdventures_SideStory_SweepyStrix_S1_Title>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>Even after the settlement's lights go out one by one, {0} keeps cleaning a corridor that is already spotless. When the controller approaches, she hides the cloth behind her back as though she has been caught.
+
+“It is not that I refuse to sleep. I simply do not sleep at all.”
+
+“Once everyone goes inside, no new footprints appear. That makes cleaning easier.”
+
+“It is quiet too. …A little too quiet.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>“You can stop for today.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>“It is all right to leave work for tomorrow? That feels strange… but I will try.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>“Are you doing this because you do not want to be alone?”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>“It is not that I hate it. I am simply a little glad when someone passes by. Like now.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>“Then shall I walk one round with you?”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>“I will do the cleaning. You only need to make a few footprints, Controller.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Title>The Darkened Corridor - One Step Late</MaidnoidAdventures_SideStory_SweepyStrix_S2_Title>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>The next night, an overheat alarm sounds in the kitchen. An automatic safety cutoff shuts down the power before a fire starts. {0} drops what she is hauling and runs there, only to find it already over.
+
+“It was finished by the time I arrived.”
+
+“No one was hurt, so that is good. I do not understand why I feel so upset.”
+
+“If I had been faster, could I have done something?”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>“Coming still mattered, even if you were late.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>“Then I will come next time too. But next time, I still want to arrive a little sooner.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>“You do not need to solve everything.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>“I was not trying to solve everything… I just did not want anyone left alone.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>“I am glad it ended before you arrived.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>“Yes. I am glad. Even so, I want to be capable of more.”
+
+{0} finds the Strix specification, with its long-range jump and two defensive systems, and shows it to the controller.</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Title>The Darkened Corridor - Fast Enough to Reach You</MaidnoidAdventures_SideStory_SweepyStrix_S3_Title>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>{0} unfolds the Strix design at the hangar entrance. She has marked jump distance and protective range repeatedly, while drawing a small prohibition sign over continuous operation.
+
+“This chassis can keep moving longer and jump farther. I suppose that could also mean people give me more work.”
+
+“That part frightens me a little. No one knows what I will choose to do in that form yet.”
+
+“But I could reach someone far away quickly, and stand in front of them when I arrive.”
+
+“If I become Strix, could I be someone who reaches another person sooner, instead of someone made to work more?”
+
+“I want to choose that possibility.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>“Go wherever you wish to protect.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>“Then this is where I will return first. This is the place I want to protect.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>“The refit will not mean more night work.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>“I will record that. Shall I ask for your signature too? …That was a joke. Half of it was.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>“Call me whenever you are afraid.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>“Yes. But if you are afraid, call me too. Then I really will come quickly.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Title>The First One's Next Step - Grateful and a Little Disappointed</MaidnoidAdventures_SideStory_ConstiSisti_S1_Title>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>{0} plans to carry a heavy bundle in three trips. After the second, a stronger hauler takes everything remaining to storage at once.
+
+{0} immediately thanks her and helps check that nothing was damaged. The job ends early and nothing has gone wrong.
+
+Yet after the other hauler leaves, {0} remains before the empty floor, holding the strap meant for her final trip.
+
+“I am grateful. She was stronger than me, and the materials arrived sooner.”
+
+She points to the unfinished third box on her work plan.
+
+“But I wanted to help all the way to the end. I am not angry that my job disappeared. May I be grateful and still a little disappointed?”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>“Next time, divide the work together from the start.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>“Then neither of us waits, and I can finish my part too.”
+
+{0} redraws the plan for two workers. The stronger mech carries the largest bundle while she manages the smaller loads and straps.
+
+“Doing it alone is not what makes it my work. I only need a part that I can finish.”
+
+Before leaving to show the new plan, she adds, “I will not take back my thanks. I will not hide the disappointment either. Both were true.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>“The first two trips mattered too.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>“Even though I did not finish?”
+
+{0} records the route check and the protective cover she prepared. The final box becomes, “Completed with help.”
+
+“Next time I will say how far I got before I accept help. Then my work can remain inside my thanks.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>“You may say no when you do not want help.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>“Would saying no to someone kind make me a bad mech?”
+
+{0} considers both the other mech's kindness and her own wish to finish.
+
+“Then I will explain after I say no. I will say that I want to do the final trip myself.”
+
+She practices a sentence on the work plan: “Thank you, but I will finish this one.”
+
+“I may still thank them afterward, right? I do not have to choose only one feeling.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Title>The First One's Next Step - A Good Child's Warning Label</MaidnoidAdventures_SideStory_ConstiSisti_S2_Title>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>Days later, {0} reads the Sisti design warning. A Consti line hurt by comparisons became rebellious, abandoned hauling, and adopted a combat chassis.
+
+She studies the word “delinquent” longer than the weapons or increased power.
+
+“Sisti is stronger and can fight outside. I could use that strength to help other mechs with heavy things.”
+
+“But does becoming delinquent mean saying cruel things and ignoring someone who asks for help?”
+
+She places her practiced sentence, “I will finish this one,” beside the warning.
+
+“Is saying no the same as becoming unkind? I am a little afraid that the kind part of me will disappear if I become Sisti.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>“Being kind does not mean enduring everything.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>“I may refuse and still be kind?”
+
+{0} adds two rules: explain why, and never speak merely to hurt someone.
+
+“Then I will say no when I must, but I will not walk past someone who truly needs help.”
+
+Beside the warning she writes, “May instead learn to care for her own feelings.” The Sisti design enters her personal candidates.</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>“Sometimes you may get angry and speak harshly.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>“May I apologize afterward?”
+
+Rather than promise never to be angry, {0} writes what to do after anger: explain again, apologize for hurtful words, and finish solving the problem together.
+
+“Never being wrong may be difficult. I was the first prototype.” She smiles a little. “But I can repair a mistake after I make it. We repair walls that way too.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>“You do not have to change yet if you are worried.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>“It is reassuring to know I do not have to.”
+
+{0} leaves the design open. “If no one is pushing me to become better, I can choose when I am ready.”
+
+She marks the strength to help others and the ability to escape danger.
+
+“I want to use these to help. I will think for a few more days and make sure that wish remains mine.”
+
+The Sisti design stays at the top of her list. “I think I will choose it. Please wait until I do.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Title>The First One's Next Step - A Practice Plan for Adolescence</MaidnoidAdventures_SideStory_ConstiSisti_S3_Title>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>The next day, {0} presents a plan written in bright purple instead of her usual black. Its title is, “Practicing Adolescence After Becoming Sisti.”
+
+First: refuse once and explain why. Second: show anger without speaking solely to hurt. Third: even after an argument, help if the other person is carrying something heavy.
+
+“The records say adolescence does not follow plans. Having no plan still felt more frightening.”
+
+She opens the Sisti specification beside it.
+
+“I like this settlement now, and I want to help people who struggle. Even if I become angry or disobedient as Sisti, I do not want to throw that feeling away.”
+
+She reads the final line herself: “The Sisti chassis is chosen by Consti.”
+
+“It may be my first rebellion. I want to remain a kind child and still go through an adolescence of my own.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>“Then we will go through it together.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>“Together?”
+
+{0} adds the Controller to the participant field. She also writes one rule for you: “Consti may not always be made to yield merely because she is kind.”
+
+“Please keep this one. I think we should practice it before adolescence begins.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>“Even when you say no, I will keep calling your name.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>“Then one cruel sentence will not become all that I am.”
+
+{0} confirms that her name, memories, and relationships will enter the new chassis.
+
+“I will still be {0} as Sisti. I will take both today's gratitude and disappointment with me.”
+
+She adds a request: “If I go too far, call my name rather than my model. I think I will remember to turn around.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>“Kindness is something you choose, not something in the chassis.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>“Then I will choose it again each time.”
+
+{0} leaves the warning intact and writes her choices beneath it: help the injured even when angry, and never make someone lonely merely to punish them.
+
+“Promising perfect behavior may be a lie. Adolescence does not follow plans.”
+
+She circles the final line in purple. “But I can choose again afterward. If I choose badly, I will apologize and choose better next time.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>
+</LanguageData>

@@ -7,7 +7,11 @@
   <MaidnoidAdventures_Leisure_NotHungry>This colonist is not hungry enough to share a meal right now.</MaidnoidAdventures_Leisure_NotHungry>
   <MaidnoidAdventures_Leisure_NoFood>No suitable food could be found.</MaidnoidAdventures_Leisure_NoFood>
   <MaidnoidAdventures_Leisure_GroupTitle>Maidnoids who want to come along</MaidnoidAdventures_Leisure_GroupTitle>
-  <MaidnoidAdventures_Leisure_GroupPrompt>As {0} prepares to enjoy {2}, {1} shows interest. Invite everyone?</MaidnoidAdventures_Leisure_GroupPrompt>
+  <MaidnoidAdventures_Leisure_GroupPrompt>While the Controller and {0} were {2}, {1} showed interest. Invite everyone?</MaidnoidAdventures_Leisure_GroupPrompt>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Meal>about to share a meal</MaidnoidAdventures_Leisure_GroupInvitation_Meal>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Walk>about to take a walk</MaidnoidAdventures_Leisure_GroupInvitation_Walk>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Nap>about to rest together</MaidnoidAdventures_Leisure_GroupInvitation_Nap>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Generic>about to spend some time together</MaidnoidAdventures_Leisure_GroupInvitation_Generic>
   <MaidnoidAdventures_Leisure_Together>Go together</MaidnoidAdventures_Leisure_Together>
   <MaidnoidAdventures_Leisure_Alone>Just the two of us</MaidnoidAdventures_Leisure_Alone>
   <MaidnoidAdventures_Leisure_ResultTitle>A memory of {0}</MaidnoidAdventures_Leisure_ResultTitle>
@@ -73,6 +77,9 @@
   <MaidnoidAdventures_Leisure_Shepherdi_Meal_Story>{1} carefully checked {0}'s appetite and condition first. When she forgot her own meal while worrying, {0} returned the favor and pushed her plate closer.</MaidnoidAdventures_Leisure_Shepherdi_Meal_Story>
   <MaidnoidAdventures_Leisure_Shepherdi_Walk_Story>{1} slowed the walk by checking on every colonist they passed. At the end she said, only for {0}, "It seems I was the one cared for today."</MaidnoidAdventures_Leisure_Shepherdi_Walk_Story>
   <MaidnoidAdventures_Leisure_Shepherdi_Nap_Story>{1} covered {0} with a blanket and stayed until the breathing became even. Eventually she leaned close and closed her own eyes, and both dreamed of losing no one for once.</MaidnoidAdventures_Leisure_Shepherdi_Nap_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Meal_Story>{1} started to fill {0}'s plate, then paused to ask what was wanted. Only after hearing the answer did she serve the food. “Care should begin with a question too.”</MaidnoidAdventures_Leisure_Magellan_Meal_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Walk_Story>{1} checked each hazard along the path without walking ahead of {0}. Taking turns choosing the direction turned an ordinary walk into a tiny evacuation route the two of them had made together.</MaidnoidAdventures_Leisure_Magellan_Walk_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Nap_Story>{1} asked before pulling up the blanket. Once given permission, she sat quietly nearby, said {0}'s name once, and did not speak again until it was time to wake.</MaidnoidAdventures_Leisure_Magellan_Nap_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Meal_Story>{1} chose the quietest seat with a clear view of every entrance. Conversation was brief, but everything {0} needed appeared before the plate was empty.</MaidnoidAdventures_Leisure_DaggerRaven_Meal_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Walk_Story>{1} walked beside {0} like a shadow. Words were unnecessary; each exchanged glance loosened the constant vigilance by the smallest degree.</MaidnoidAdventures_Leisure_DaggerRaven_Walk_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Nap_Story>{1} remained awake beside {0}. "Survival probability during rest: stable." After the formal report came a quieter addition. "You can sleep a little longer."</MaidnoidAdventures_Leisure_DaggerRaven_Nap_Story>
@@ -120,4 +127,5 @@
   <MaidnoidAdventures_Leisure_Group_SortieMagna>Sortie sweetly took one of {0}'s arms while Magna guarded the other with a scowl. "You are holding too tight." "Says the one pressuring them with a smile." Their argument grew rough, yet every touch directed at the Controller remained careful.</MaidnoidAdventures_Leisure_Group_SortieMagna>
   <MaidnoidAdventures_Leisure_Group_MarinaPhantom>Marina opened a schedule while Phantom prepared food. One tried to command every moment and the other silently filled every gap, but the day with {0} flowed as naturally as a voyage shared by sisters with long practice.</MaidnoidAdventures_Leisure_Group_MarinaPhantom>
   <MaidnoidAdventures_Leisure_Group_VivianDivision>As Vivian stood beside {0}, {2} gathered one by one. Reports, complaints, snacks, and idle talk mixed together. Vivian pretended to control everyone, but sent no one away. For a while this felt less like a fleet and more like a noisy family.</MaidnoidAdventures_Leisure_Group_VivianDivision>
+  <MaidnoidAdventures_Leisure_InterruptedRetry>The time together was interrupted. Today's opportunity was not used, so you may try again.</MaidnoidAdventures_Leisure_InterruptedRetry>
 </LanguageData>

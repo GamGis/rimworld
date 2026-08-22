@@ -8,4 +8,13 @@
     <defaultLabelColor>(0.86, 0.68, 0.42)</defaultLabelColor>
     <isBad>false</isBad>
   </HediffDef>
+
+  <HediffDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_HoneywingChosenFruit</defName>
+    <label>내가 고른 열매</label>
+    <description>허니윙은 멍든 열매를 버리지 않았고, 누구에게 건넬지도 스스로 골랐습니다. 아무 능력치도 바꾸지 않지만, 작고 달콤한 선택은 허니윙의 기억에 남았습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.68, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+  </HediffDef>
 </Defs>

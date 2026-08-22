@@ -116,7 +116,16 @@ namespace MaidnoidAdventures
         MagellanReactivated = 813,
         ShepherdiTrailLocated = 814,
         ChapterFiveReportReady = 815,
-        ChapterFiveBorderHeld = 816
+        ChapterFiveBorderHeld = 816,
+
+        // 6장: 물리적 원본 코어를 빈 차체에 설치한 뒤에만 셰퍼디와
+        // 대거 레이븐의 최종 해금이 성립한다. 5-6 구버전의 조기 지급과
+        // 구분하기 위한 저장 마일스톤이다.
+        ShepherdiOriginalRestored = 817,
+
+        // 회상 임무. 기체가 과거의 한 장면으로 들어갔다 나온다.
+        // 900 번대를 회상 전용으로 비워 둔다. 아주르 회상도 여기에 들어온다.
+        SortieTraumaOvercome = 900
     }
 
     internal static class MaidnoidCampaignUtility
@@ -148,6 +157,25 @@ namespace MaidnoidAdventures
                 return false;
             }
 
+            // 솔티버스터는 코어 수집만으로 열리지 않는다. 1장 전선,
+            // 개인 코어 복구, 회상 극복이 모두 끝난 뒤에만 허용한다.
+            if (milestone == MaidnoidMilestone.SortieBusterUnlocked
+                && !MaidnoidSortieTraumaProgression.CanUnlockBuster(this))
+            {
+                return false;
+            }
+
+            // 6장 도입 전 5-6 퀘스트 인스턴스는 이 두 마일스톤을 직접
+            // 보유할 수 있다. XML을 고쳐도 이미 저장된 QuestPart는 남으므로,
+            // 원본 코어 설치가 먼저 기록되지 않은 조기 지급은 경계에서 막는다.
+            if ((milestone == MaidnoidMilestone.ShepherdiRecovered
+                    || milestone == MaidnoidMilestone.DaggerRavenUnlocked)
+                && !completedMilestones.Contains(
+                    MaidnoidMilestone.ShepherdiOriginalRestored))
+            {
+                return false;
+            }
+
             completedMilestones.Add(milestone);
             MaidnoidSortieAbilityProgression.NotifyMilestoneCompleted(
                 milestone);
@@ -156,6 +184,11 @@ namespace MaidnoidAdventures
             if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
             {
                 BeginVivianFieldAnalysisPreparation();
+            }
+            else if (milestone == MaidnoidMilestone.CampaignCompleted)
+            {
+                MaidnoidCampaignEndingUtility.DefeatLegacyFactions();
+                MaidnoidCampaignMusicUtility.PlayGeography();
             }
 
             // 사단 완결은 그 사단 기체가 전원 해금되면 자동으로 열린다.
@@ -206,7 +239,60 @@ namespace MaidnoidAdventures
                         milestone => milestone == MaidnoidMilestone.None
                             || !unique.Add(milestone));
                 }
+
+                ReconcileLegacyShepherdiUnlocks();
+                ReconcileLegacySortieUnlocks();
             }
+        }
+
+        private void ReconcileLegacySortieUnlocks()
+        {
+            if (!IsScenario
+                || completedMilestones.Contains(
+                    MaidnoidMilestone.SortieTraumaOvercome))
+            {
+                return;
+            }
+
+            // 초기 골격은 코어 열 개만으로 버스터를 지급했다. 이미 생산된
+            // 폰은 건드리지 않고, 조기 해금 기록만 정상 조건으로 되돌린다.
+            completedMilestones.Remove(
+                MaidnoidMilestone.SortieBusterUnlocked);
+            completedMilestones.Remove(
+                MaidnoidMilestone.SortieDivisionComplete);
+        }
+
+        private void ReconcileLegacyShepherdiUnlocks()
+        {
+            if (!IsScenario
+                || completedMilestones.Contains(
+                    MaidnoidMilestone.ShepherdiOriginalRestored)
+                || !completedMilestones.Contains(
+                    MaidnoidMilestone.ShepherdiTrailLocated))
+            {
+                return;
+            }
+
+            completedMilestones.Remove(
+                MaidnoidMilestone.ShepherdiRecovered);
+            completedMilestones.Remove(
+                MaidnoidMilestone.DaggerRavenUnlocked);
+            completedMilestones.Remove(
+                MaidnoidMilestone.AzurDivisionComplete);
+            ClearPrematureShepherdiOriginalSlot();
+        }
+
+        internal void RollbackShepherdiRestoration()
+        {
+            completedMilestones.Remove(
+                MaidnoidMilestone.ShepherdiOriginalRestored);
+            completedMilestones.Remove(
+                MaidnoidMilestone.ShepherdiRecovered);
+            completedMilestones.Remove(
+                MaidnoidMilestone.DaggerRavenUnlocked);
+            completedMilestones.Remove(
+                MaidnoidMilestone.AzurDivisionComplete);
+            ClearPrematureShepherdiOriginalSlot();
         }
     }
 

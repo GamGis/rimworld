@@ -115,6 +115,8 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_StormBridgeSynchronization";
         private const string SeirenBridgeSynchronizationHediffDefName =
             "MaidnoidAdventures_SeirenBridgeSynchronization";
+        private const string DecisiveSisterCoreHediffDefName =
+            "MaidnoidAdventures_DecisiveSisterCore";
         private const string PrimaryConnectionHediffDefName = "ST05connect";
 
         private static MarinaFleetProgressionDef progressionDef;
@@ -126,6 +128,7 @@ namespace MaidnoidAdventures
         private static HediffDef phantomsailAuxiliaryConnectionHediff;
         private static HediffDef stormBridgeSynchronizationHediff;
         private static HediffDef seirenBridgeSynchronizationHediff;
+        private static HediffDef decisiveSisterCoreHediff;
         private static HediffDef primaryConnectionHediff;
         public static MarinaFleetProgressionDef ProgressionDef => progressionDef
             ?? (progressionDef = DefDatabase<MarinaFleetProgressionDef>.GetNamedSilentFail(ProgressionDefName));
@@ -159,6 +162,11 @@ namespace MaidnoidAdventures
             seirenBridgeSynchronizationHediff
             ?? (seirenBridgeSynchronizationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
                 SeirenBridgeSynchronizationHediffDefName));
+
+        public static HediffDef DecisiveSisterCoreHediff =>
+            decisiveSisterCoreHediff
+            ?? (decisiveSisterCoreHediff = DefDatabase<HediffDef>
+                .GetNamedSilentFail(DecisiveSisterCoreHediffDefName));
 
         private static HediffDef PrimaryConnectionHediff => primaryConnectionHediff
             ?? (primaryConnectionHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
@@ -513,6 +521,75 @@ namespace MaidnoidAdventures
                 }
             }
         }
+
+        public static void ReconcileDecisiveSisterCore(Pawn pawn)
+        {
+            if (pawn?.health?.hediffSet == null)
+            {
+                return;
+            }
+
+            bool decisive = pawn.def?.defName == "Mech_MarinaX"
+                || pawn.def?.defName == "Mech_PhantomX";
+            if (decisive)
+            {
+                EnsureDecisiveSisterWorkTypes(pawn.def);
+            }
+            EnsureHediff(
+                pawn,
+                DecisiveSisterCoreHediff,
+                decisive,
+                1f);
+            if (!decisive)
+            {
+                return;
+            }
+
+            // 구세이브와 전환 직후에 남아 있는 서로 다른 원본 서브코어
+            // 헤디프를 하나의 자매 공용 결전 코어로 흡수한다.
+            string[] replaced = { "Hediff_Fomular", "Hediff_Hightune" };
+            for (int index = 0; index < replaced.Length; index++)
+            {
+                HediffDef oldDef = DefDatabase<HediffDef>.GetNamedSilentFail(
+                    replaced[index]);
+                Hediff old = oldDef == null
+                    ? null
+                    : pawn.health.hediffSet.GetFirstHediffOfDef(oldDef);
+                if (old != null)
+                {
+                    pawn.health.RemoveHediff(old);
+                }
+            }
+        }
+
+        private static void EnsureDecisiveSisterWorkTypes(ThingDef raceDef)
+        {
+            WorkTypeDef fishing = DefDatabase<WorkTypeDef>
+                .GetNamedSilentFail("Fishing");
+            if (raceDef?.race == null || fishing == null)
+            {
+                return;
+            }
+
+            raceDef.race.mechEnabledWorkTypes ??= new List<WorkTypeDef>();
+            if (!raceDef.race.mechEnabledWorkTypes.Contains(fishing))
+            {
+                raceDef.race.mechEnabledWorkTypes.Add(fishing);
+            }
+
+            raceDef.race.mechWorkTypePriorities ??=
+                new List<MechWorkTypePriority>();
+            if (!raceDef.race.mechWorkTypePriorities.Any(entry =>
+                    entry?.def == fishing))
+            {
+                raceDef.race.mechWorkTypePriorities.Add(
+                    new MechWorkTypePriority
+                    {
+                        def = fishing,
+                        priority = 2
+                    });
+            }
+        }
     }
 
     [StaticConstructorOnStartup]
@@ -566,6 +643,7 @@ namespace MaidnoidAdventures
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
+            MarinaFleetProgressUtility.ReconcileDecisiveSisterCore(Pawn);
             MarinaFleetProgressUtility.UpdateCompetitionHediff(Pawn);
             MarinaFleetProgressUtility.UpdateComposureHediff(Pawn);
             MarinaFleetProgressUtility.Progress?.ReconcileRewards();

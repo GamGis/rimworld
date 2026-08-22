@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef MayRequire="silversol.azur">
+    <defName>MaidnoidAdventures_ChapterSixFinale</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules><rulesStrings><li>questName->두 유산의 파국</li></rulesStrings></questNameRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->6장 1편 - 두 유산의 파국\n\n셰퍼디의 마지막 좌표에서 유니카 재건 선단과 신 셴롱 상회가 거대한 공동 거점을 세웠습니다. 양측은 봉인된 원본 코어를 서로 넘기지 않은 채, 당신이 오면 함께 막겠다고 주장합니다.\n\n거점 안에는 유니카 재건 선단의 방어 병력이 주둔하고 있으며, 신 셴롱 강하대도 주변 항로에서 합류를 기다리고 있습니다.\n\n복원한 자료에는 원본 코어의 손상을 바로잡을 절차와 새 차체 규격이 남아 있습니다. 공동 거점을 돌파해 기억과 인격이 담긴 물리적 원본 코어를 되찾은 뒤, 대형 메카노이드 배양기에서 셰퍼디를 복구해야 합니다.</li></rulesStrings></questDescriptionRules>
+    <root Class="QuestNode_Sequence"><nodes>
+      <li Class="QuestNode_Set"><name>siteDistRange</name><value>6~20</value></li>
+      <li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li>
+      <li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>2.5</factor><standardMinimum>1900</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName><storeAs>enemyFaction</storeAs></li>
+      <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_LegacyFinalStronghold</tag></li></sitePartsTags></li>
+      <li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li>
+      <li Class="QuestNode_GetDefaultSitePartsParams"><tile>$siteTile</tile><faction>$siteFaction</faction><sitePartDefs>$sitePartDefs</sitePartDefs><storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs></li>
+      <li Class="QuestNode_SubScript"><def>Util_GenerateSite</def><parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms></li>
+      <li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterSixFinale">
+        <site>$site</site><outSignalComplete>ShepherdiRestored</outSignalComplete>
+        <coreDefName>MaidnoidAdventures_ShepherdiOriginalCore</coreDefName>
+        <shepherdiKindDefName>Mech_Shepherdi</shepherdiKindDefName>
+        <awaitingBattleDescriptionKey>MaidnoidAdventures_Chapter6_AwaitingBattle</awaitingBattleDescriptionKey>
+        <engagementDescriptionKey>MaidnoidAdventures_Chapter6_Engagement</engagementDescriptionKey>
+        <battleDescriptionKey>MaidnoidAdventures_Chapter6_BattleActive</battleDescriptionKey>
+        <coreReleasedDescriptionKey>MaidnoidAdventures_Chapter6_CoreReleased</coreReleasedDescriptionKey>
+        <restoredDescriptionKey>MaidnoidAdventures_Chapter6_Restored</restoredDescriptionKey>
+        <betrayalLetterLabelKey>MaidnoidAdventures_Chapter6_Betrayal_Label</betrayalLetterLabelKey>
+        <betrayalLetterTextKey>MaidnoidAdventures_Chapter6_Betrayal_Text</betrayalLetterTextKey>
+        <coreLetterLabelKey>MaidnoidAdventures_Chapter6_Core_Label</coreLetterLabelKey>
+        <coreLetterTextKey>MaidnoidAdventures_Chapter6_Core_Text</coreLetterTextKey>
+      </li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidCharacterDialogue">
+        <inSignalEnable>ShepherdiRestored</inSignalEnable><outSignalComplete>ReunionComplete</outSignalComplete>
+        <sceneId>chapter6.shepherdi.reunion</sceneId><speakerDefName>Mech_Shepherdi</speakerDefName>
+        <titleKey>MaidnoidAdventures_Chapter6_Reunion_Title</titleKey><introKey>MaidnoidAdventures_Chapter6_Reunion_Intro</introKey>
+        <portraitPath>Things/Pawn/Mechanoid/Shepherdi/Shepherdi_south</portraitPath><replyPortraitPath>Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south</replyPortraitPath>
+        <choiceLabelKeys><li>MaidnoidAdventures_Chapter6_Reunion_Choice1</li><li>MaidnoidAdventures_Chapter6_Reunion_Choice2</li><li>MaidnoidAdventures_Chapter6_Reunion_Choice3</li></choiceLabelKeys>
+        <choiceReplyKeys><li>MaidnoidAdventures_Chapter6_Reunion_Reply1</li><li>MaidnoidAdventures_Chapter6_Reunion_Reply2</li><li>MaidnoidAdventures_Chapter6_Reunion_Reply3</li></choiceReplyKeys>
+        <choiceTones><li>Warm</li><li>Direct</li><li>Playful</li></choiceTones>
+      </li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone"><inSignalSuccess>ReunionComplete</inSignalSuccess><milestone>CampaignCompleted</milestone></li>
+      <li Class="QuestNode_Letter"><inSignal>ReunionComplete</inSignal><letterDef>PositiveEvent</letterDef><label>두 유산의 끝</label><text>신 셴롱과 유니카의 이야기는 막을 내리고... 당신은 계속해서 앞으로 나아갑니다.\n\n이 작은 이야기는 여기서 끝을 내리지만, 당신에게는 아직 수많은 목표가 남아 있습니다.\n\n그리고 우주에서 그녀들과 함께 평화롭게 지낼 수 있는 방법이 있을지도 모르겠네요.</text></li>
+      <li Class="QuestNode_End"><inSignal>ReunionComplete</inSignal><outcome>Success</outcome><sendStandardLetter>false</sendStandardLetter></li>
+    </nodes></root>
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension"><questChainDef>MaidnoidAdventures_MainCampaign</questChainDef><conditionSucceedQuests><li>MaidnoidAdventures_ChapterFiveBorder</li></conditionSucceedQuests><isRepeatable>false</isRepeatable></li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension"><requiresMechlink>true</requiresMechlink><requiredMilestone>ChapterFiveBorderHeld</requiredMilestone><blockedByMilestone>CampaignCompleted</blockedByMilestone></li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension"><number>6-1</number></li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 회상 중 비어 있는 본진에 일반 무작위 사건이 떨어지는 함정을 막는다.
+       preventIncidents는 강제 임무 사건에는 적용되지 않으므로 기존 임무를 지우거나
+       보상을 회피하는 수단이 되지 않는다. 정착지의 시간과 작업은 계속 흐른다. -->
+  <GameConditionDef>
+    <defName>MaidnoidAdventures_RecallProtection</defName>
+    <label>회상 중</label>
+    <description>통제관과 솔티라이언이 기억 속 전장에 들어가 있습니다. 돌아올 때까지 이 정착지에는 일반 사건이 새로 발생하지 않습니다.</description>
+    <conditionClass>GameCondition</conditionClass>
+    <preventIncidents>true</preventIncidents>
+    <canBePermanent>true</canBePermanent>
+    <displayOnUI>false</displayOnUI>
+  </GameConditionDef>
+</Defs>

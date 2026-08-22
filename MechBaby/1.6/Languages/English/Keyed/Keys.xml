@@ -74,4 +74,9 @@
   <MechBaby_Setting_Ovulation_Tip>On (default): conception is only possible while the ovulation window is open, and the chance is high during it.
 
 Off: no ovulation. Each lovin has a low chance of conception, the way vanilla pregnancy works. Use this if you would rather not track a cycle.</MechBaby_Setting_Ovulation_Tip>
+  <MechBaby_MenuRemoveWombPregnant>Remove womb from {0} (ends the pregnancy)</MechBaby_MenuRemoveWombPregnant>
+  <MechBaby_RemoveWombPregnantConfirm>{0} is pregnant. Removing the womb ends the pregnancy and cannot be undone.
+
+Continue?</MechBaby_RemoveWombPregnantConfirm>
+  <MechBaby_BirthFailed>Birth failed for {0}. The pregnancy is kept, and you can end it by removing the womb. Check the log for details.</MechBaby_BirthFailed>
 </LanguageData>

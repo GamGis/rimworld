@@ -206,9 +206,12 @@ namespace MaidnoidCodex
         {
             Widgets.DrawMenuSection(rect);
             Rect inner = rect.ContractedBy(12f);
+            bool allDivisions =
+                selectedDivision == MaidnoidCodexCatalog.AllDivisionId;
             List<MaidnoidCodexEntry> divisionEntries =
                 MaidnoidCodexCatalog.Entries
-                    .Where(entry => entry.DivisionId == selectedDivision)
+                    .Where(entry => allDivisions
+                        || entry.DivisionId == selectedDivision)
                     .Where(entry => CurrentResearchTierFilter
                         == MaidnoidCodexResearchTier.All
                         || MaidnoidCodexCatalog.ResearchTier(entry)
@@ -219,10 +222,23 @@ namespace MaidnoidCodex
             MaidnoidCodexSortMode sortMode = CurrentSortMode;
             bool descending = CurrentSortDescending;
             divisionEntries.Sort((left, right) =>
-                MaidnoidCodexCatalog.CompareWithinDivision(
+            {
+                int result = MaidnoidCodexCatalog.CompareWithinDivision(
                     descending ? right : left,
                     descending ? left : right,
-                    sortMode));
+                    sortMode);
+
+                // 전체 탭은 선택한 정렬을 그대로 따르되, 값이 같으면 사단 순으로 묶는다.
+                // 사단으로 먼저 묶어 버리면 "대역폭 높은 순"으로 봐도 사단별 토막이 나서
+                // 정렬 자체가 무의미해진다.
+                if (result == 0 && allDivisions)
+                {
+                    result = MaidnoidCodexCatalog.CompareDivisionOrder(
+                        left, right);
+                }
+
+                return result;
+            });
 
             Text.Font = GameFont.Small;
             Widgets.Label(

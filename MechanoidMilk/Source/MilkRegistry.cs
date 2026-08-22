@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 using RimWorld;
@@ -84,7 +84,7 @@ namespace MechanoidMilk
                 mechDefName = "TBG_Race_TheBlackGoat",
                 milkDefName = "MechMilk_TheBlackGoat",
                 thoughtDefName = "MechMilkThought_TheBlackGoat",
-                milkAmount = 2,
+                milkAmount = 3,
                 intervalTicks = 300000 // 5 days
             });
 
@@ -94,7 +94,7 @@ namespace MechanoidMilk
                 mechDefName = "Mech_Steelvivian",
                 milkDefName = "MechMilk_SteelVivian",
                 thoughtDefName = "MechMilkThought_SteelVivian",
-                milkAmount = 2,
+                milkAmount = 3,
                 intervalTicks = 300000 // 5 days
             });
 
@@ -104,7 +104,7 @@ namespace MechanoidMilk
                 mechDefName = "Mech_Marina",
                 milkDefName = "MechMilk_StormMarina",
                 thoughtDefName = "MechMilkThought_StormMarina",
-                milkAmount = 2,
+                milkAmount = 3,
                 intervalTicks = 300000 // 5 days
             });
 
@@ -114,7 +114,36 @@ namespace MechanoidMilk
                 mechDefName = "Mech_Phantomsail",
                 milkDefName = "MechMilk_PhantomSail",
                 thoughtDefName = "MechMilkThought_PhantomSail",
-                milkAmount = 2,
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            // ===== Silversol's Maidnoid - StormMarina EX =====
+            // EX 파생형은 기본형과 같은 우유를 낸다.
+            //
+            // 등록은 defName 완전 일치 사전이므로 `Mech_Marina` 항목이 `Mech_MarinaX` 를
+            // 덮어 주지 않는다. 접두사 매칭으로 바꾸지 않는 이유는 같은 모드에
+            // `Mech_Marinecrew` 처럼 파생형이 아닌 기체가 함께 있어서다.
+            //
+            // 전용 우유를 새로 만들지 않은 이유: 기본형을 EX 로 개조하면 우유가 끊기는 쪽이
+            // 가장 이상하다. 개조가 하향이 되어서는 안 되고, 우유 종류를 늘리면
+            // 저장고 관리만 번거로워진다.
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_MarinaX",
+                milkDefName = "MechMilk_StormMarina",
+                thoughtDefName = "MechMilkThought_StormMarina",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            // ===== Silversol's Maidnoid - PhantomSail EX =====
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_PhantomX",
+                milkDefName = "MechMilk_PhantomSail",
+                thoughtDefName = "MechMilkThought_PhantomSail",
+                milkAmount = 3,
                 intervalTicks = 300000 // 5 days
             });
 
@@ -124,7 +153,7 @@ namespace MechanoidMilk
                 mechDefName = "Mech_Sortie",
                 milkDefName = "MechMilk_Sortie",
                 thoughtDefName = "MechMilkThought_Sortie",
-                milkAmount = 2,
+                milkAmount = 3,
                 intervalTicks = 300000 // 5 days
             });
 

@@ -9,6 +9,7 @@
   <MaidnoidAdventures_Affinity_Conversation_SortieBuster>Talk with SortieBuster</MaidnoidAdventures_Affinity_Conversation_SortieBuster>
   <MaidnoidAdventures_Affinity_Conversation_Azur>Talk with Azurtrail</MaidnoidAdventures_Affinity_Conversation_Azur>
   <MaidnoidAdventures_Affinity_Conversation_Shepherdi>Talk with Shepherdi</MaidnoidAdventures_Affinity_Conversation_Shepherdi>
+  <MaidnoidAdventures_Affinity_Conversation_Magellan>Talk with Magellan</MaidnoidAdventures_Affinity_Conversation_Magellan>
   <MaidnoidAdventures_Affinity_Conversation_DaggerRaven>Talk with Dagger Raven</MaidnoidAdventures_Affinity_Conversation_DaggerRaven>
   <MaidnoidAdventures_Affinity_Conversation_Marina>Talk with Stormmarina</MaidnoidAdventures_Affinity_Conversation_Marina>
   <MaidnoidAdventures_Affinity_Conversation_Phantom>Talk with Phantomsail</MaidnoidAdventures_Affinity_Conversation_Phantom>
@@ -38,6 +39,7 @@
   <MaidnoidAdventures_Affinity_Name_SortieBuster>SortieBuster</MaidnoidAdventures_Affinity_Name_SortieBuster>
   <MaidnoidAdventures_Affinity_Name_Azur>Azurtrail</MaidnoidAdventures_Affinity_Name_Azur>
   <MaidnoidAdventures_Affinity_Name_Shepherdi>Shepherdi</MaidnoidAdventures_Affinity_Name_Shepherdi>
+  <MaidnoidAdventures_Affinity_Name_Magellan>Magellan</MaidnoidAdventures_Affinity_Name_Magellan>
   <MaidnoidAdventures_Affinity_Name_DaggerRaven>Dagger Raven</MaidnoidAdventures_Affinity_Name_DaggerRaven>
   <MaidnoidAdventures_Affinity_Name_Marina>Marina</MaidnoidAdventures_Affinity_Name_Marina>
   <MaidnoidAdventures_Affinity_Name_Phantom>Phantomsail</MaidnoidAdventures_Affinity_Name_Phantom>
@@ -156,9 +158,22 @@
   <MaidnoidAdventures_Affinity_Shepherdi_Work_Low>"Emergency supplies and evacuation paths are checked. Preparing for the worst protects the best days."</MaidnoidAdventures_Affinity_Shepherdi_Work_Low>
   <MaidnoidAdventures_Affinity_Shepherdi_Work_Mid>"I will check the roster again so nobody is left behind. Naturally, you are on it."</MaidnoidAdventures_Affinity_Shepherdi_Work_Mid>
   <MaidnoidAdventures_Affinity_Shepherdi_Work_High>"Stand behind me when danger comes. While you protect the others, I will protect you."</MaidnoidAdventures_Affinity_Shepherdi_Work_High>
-  <MaidnoidAdventures_Affinity_Shepherdi_Personal_Low>"My past self is almost someone from a record. I still want to carry on her heart."</MaidnoidAdventures_Affinity_Shepherdi_Personal_Low>
-  <MaidnoidAdventures_Affinity_Shepherdi_Personal_Mid>"I cannot answer whether I am truly that Shepherdi. But the concern I feel for you now is certainly mine."</MaidnoidAdventures_Affinity_Shepherdi_Personal_Mid>
-  <MaidnoidAdventures_Affinity_Shepherdi_Personal_High>"Perhaps I do not need a past identity. I have the self I am now, and you to remember her."</MaidnoidAdventures_Affinity_Shepherdi_Personal_High>
+  <MaidnoidAdventures_Affinity_Shepherdi_Personal_Low>"My last memory before closing my eyes and my first after waking are impossibly far apart. Even so, both are mine."</MaidnoidAdventures_Affinity_Shepherdi_Personal_Low>
+  <MaidnoidAdventures_Affinity_Shepherdi_Personal_Mid>"The new chassis still feels unfamiliar. But the moment I recognized Azur, I was never uncertain about who I was."</MaidnoidAdventures_Affinity_Shepherdi_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Shepherdi_Personal_High>"Someone still called my name after a thousand years, and now you were here waiting for me. I finally understand what it means to have returned."</MaidnoidAdventures_Affinity_Shepherdi_Personal_High>
+
+  <MaidnoidAdventures_Affinity_Magellan_Greeting_Low>"There you are. Are you hurt anywhere?" Magellan checks your face and hands before waiting for a greeting.</MaidnoidAdventures_Affinity_Magellan_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Magellan_Greeting_Mid>"May this mother say your name first today?" Magellan waits for your answer, then smiles warmly.</MaidnoidAdventures_Affinity_Magellan_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Magellan_Greeting_High>Magellan starts to embrace you, then stops to ask. "May I? I am truly glad you came back."</MaidnoidAdventures_Affinity_Magellan_Greeting_High>
+  <MaidnoidAdventures_Affinity_Magellan_SmallTalk_Low>"Tell me about an uneventful day. A story with no emergency in it is already a good story."</MaidnoidAdventures_Affinity_Magellan_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Magellan_SmallTalk_Mid>Magellan recalls the small habits of colonists and maidnoids without speaking ill of anyone, turning each one into an affectionate story.</MaidnoidAdventures_Affinity_Magellan_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Magellan_SmallTalk_High>"Your stories teach me more about you as someone who shares this life with me, not merely a child to protect. Please continue."</MaidnoidAdventures_Affinity_Magellan_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Magellan_Work_Low>"I checked today's supplies and evacuation routes. Preparing so nothing happens is part of this mother's work."</MaidnoidAdventures_Affinity_Magellan_Work_Low>
+  <MaidnoidAdventures_Affinity_Magellan_Work_Mid>"I will ask before helping. Do you want a solution, another pair of hands, or simply someone to listen?"</MaidnoidAdventures_Affinity_Magellan_Work_Mid>
+  <MaidnoidAdventures_Affinity_Magellan_Work_High>"When you try to carry everyone, this mother will care for you. This time, however, I will hear what you want before I act."</MaidnoidAdventures_Affinity_Magellan_Work_High>
+  <MaidnoidAdventures_Affinity_Magellan_Personal_Low>"A maternal module may have begun my feelings. Even so, I want to choose whose names I remember now."</MaidnoidAdventures_Affinity_Magellan_Personal_Low>
+  <MaidnoidAdventures_Affinity_Magellan_Personal_Mid>"I once thought care meant embracing even those who refused it. I am learning that waiting can be care too."</MaidnoidAdventures_Affinity_Magellan_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Magellan_Personal_High>"Calling everyone my children is an old habit, but it is not the only reason you are precious to me. I want you near because you are you."</MaidnoidAdventures_Affinity_Magellan_Personal_High>
 
   <MaidnoidAdventures_Affinity_DaggerRaven_Greeting_Low>"Identity confirmed." Dagger Raven looks at you once, then resumes scanning for threats.</MaidnoidAdventures_Affinity_DaggerRaven_Greeting_Low>
   <MaidnoidAdventures_Affinity_DaggerRaven_Greeting_Mid>"Your approach signal is stored. I will not aim a weapon next time." It appears to be Raven's version of a greeting.</MaidnoidAdventures_Affinity_DaggerRaven_Greeting_Mid>
@@ -211,4 +226,46 @@
   <MaidnoidAdventures_Affinity_Seiren_Personal_Low>"Those old complaints? Ah, that damned mess. I took good care of the children. Seriously."</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
   <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>"Domestic maid to co-pilot? This is much more fun. In the sky there is no time to overthink before moving forward."</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
   <MaidnoidAdventures_Affinity_Seiren_Personal_High>"If it is your proposal, I am agreeing first. That is because I trust you. I do not do this for everyone."</MaidnoidAdventures_Affinity_Seiren_Personal_High>
+  <MaidnoidAdventures_Exclusive_Status_None>Exclusive bond: none</MaidnoidAdventures_Exclusive_Status_None>
+  <MaidnoidAdventures_Exclusive_Status_Active>Exclusive Controller: {0} (active)</MaidnoidAdventures_Exclusive_Status_Active>
+  <MaidnoidAdventures_Exclusive_Status_Inactive>Exclusive Controller: {0} (separate from current overseer link)</MaidnoidAdventures_Exclusive_Status_Inactive>
+  <MaidnoidAdventures_Exclusive_Button_Confirm>Confirm an exclusive channel</MaidnoidAdventures_Exclusive_Button_Confirm>
+  <MaidnoidAdventures_Exclusive_Button_Transfer>Propose changing exclusive Controller</MaidnoidAdventures_Exclusive_Button_Transfer>
+  <MaidnoidAdventures_Exclusive_Button_Review>Reaffirm the exclusive promise</MaidnoidAdventures_Exclusive_Button_Review>
+  <MaidnoidAdventures_Exclusive_Locked>An exclusive channel can be confirmed at affinity {0}.</MaidnoidAdventures_Exclusive_Locked>
+  <MaidnoidAdventures_Exclusive_TransferWarning>This persona's current exclusive Controller is {0}. Confirming will transfer the exclusive bond to {1}. The old bond record will be replaced, while affinity records remain intact.</MaidnoidAdventures_Exclusive_TransferWarning>
+  <MaidnoidAdventures_Exclusive_Confirm>Confirm the promise</MaidnoidAdventures_Exclusive_Confirm>
+  <MaidnoidAdventures_Exclusive_Failed>The overseer link or affinity changed, so the exclusive bond could not be confirmed.</MaidnoidAdventures_Exclusive_Failed>
+  <MaidnoidAdventures_Exclusive_Unknown>unknown Controller</MaidnoidAdventures_Exclusive_Unknown>
+  <MaidnoidAdventures_Exclusive_Inspect_Active>Exclusive Controller: {0}</MaidnoidAdventures_Exclusive_Inspect_Active>
+  <MaidnoidAdventures_Exclusive_Inspect_Inactive>Exclusive Controller: {0} (inactive)</MaidnoidAdventures_Exclusive_Inspect_Inactive>
+
+  <MaidnoidAdventures_Exclusive_Prompt_Vivian>Vivian pretends to unfold a contract, then folds her empty hands on the table. "An exclusive channel is a heavier promise than paperwork. Will you say you will not give my Controller's seat to someone else, {0}?"</MaidnoidAdventures_Exclusive_Prompt_Vivian>
+  <MaidnoidAdventures_Exclusive_Confirmed_Vivian>"Good. I will register both my contractual partner and the place I return to as {0}." Vivian taps an invisible signature line with a satisfied smile.</MaidnoidAdventures_Exclusive_Confirmed_Vivian>
+  <MaidnoidAdventures_Exclusive_Prompt_Grace>Grace rehearses under her breath several times before speaking. "Does exclusive mean I may keep working beside {0} from now on? If it does, I want to choose that too."</MaidnoidAdventures_Exclusive_Prompt_Grace>
+  <MaidnoidAdventures_Exclusive_Confirmed_Grace>"Yes. Even if I lose my way, I know where to return. Beside {0}."</MaidnoidAdventures_Exclusive_Confirmed_Grace>
+  <MaidnoidAdventures_Exclusive_Prompt_CinderChariot>Cinder Chariot straightens her reporting posture. "I propose reclassifying our operational oversight as a personal exclusive bond. Not because of an order, but because you are the Controller I chose. I request {0}'s approval."</MaidnoidAdventures_Exclusive_Prompt_CinderChariot>
+  <MaidnoidAdventures_Exclusive_Confirmed_CinderChariot>"Exclusive bond confirmed. We will continue to share judgment and responsibility, Controller {0}."</MaidnoidAdventures_Exclusive_Confirmed_CinderChariot>
+  <MaidnoidAdventures_Exclusive_Prompt_TechRegina>Tech Regina closes an old deployment record. "Where the records assigned me no longer matters. May I designate {0} as my return coordinate from now on?"</MaidnoidAdventures_Exclusive_Prompt_TechRegina>
+  <MaidnoidAdventures_Exclusive_Confirmed_TechRegina>"Return coordinate fixed. I will not allow this entry to be altered by another order."</MaidnoidAdventures_Exclusive_Confirmed_TechRegina>
+  <MaidnoidAdventures_Exclusive_Prompt_Magna>Magna lowers her guns and looks down at {0}. "I will fix my fire-control system's highest-priority protection coordinate on you. Answer that you will not abandon that position either."</MaidnoidAdventures_Exclusive_Prompt_Magna>
+  <MaidnoidAdventures_Exclusive_Confirmed_Magna>"Good. I will not lose your signal in any barrage."</MaidnoidAdventures_Exclusive_Confirmed_Magna>
+  <MaidnoidAdventures_Exclusive_Prompt_Sortie>Sortie smiles playfully, then meets your eyes a moment late. "I am not planning to find another Controller now. So do not casually abandon your place as my Controller either, {0}."</MaidnoidAdventures_Exclusive_Prompt_Sortie>
+  <MaidnoidAdventures_Exclusive_Confirmed_Sortie>"That is a promise, all right? I keep mine to the end. You have to do the same, {0}."</MaidnoidAdventures_Exclusive_Confirmed_Sortie>
+  <MaidnoidAdventures_Exclusive_Prompt_SortieBuster>Sortie Buster folds away her weapons and offers a hand. "Decisive frame or ordinary days, one Controller is enough for me. I can fix that position on {0}, right?"</MaidnoidAdventures_Exclusive_Prompt_SortieBuster>
+  <MaidnoidAdventures_Exclusive_Confirmed_SortieBuster>"Exclusive channel fixed. I will keep clearing whatever stands before you first."</MaidnoidAdventures_Exclusive_Confirmed_SortieBuster>
+  <MaidnoidAdventures_Exclusive_Prompt_Azur>Azurtrail marks two points on a route chart and connects them. "No matter how far I detour, I want my final route to return to {0}. Will you be my exclusive Controller?"</MaidnoidAdventures_Exclusive_Prompt_Azur>
+  <MaidnoidAdventures_Exclusive_Confirmed_Azur>"Final destination confirmed. I will not forget the route home again."</MaidnoidAdventures_Exclusive_Confirmed_Azur>
+  <MaidnoidAdventures_Exclusive_Prompt_Shepherdi>Shepherdi takes time to choose her answer, then speaks quietly. "So that the restored me can remain myself, will {0} become my exclusive Controller?"</MaidnoidAdventures_Exclusive_Prompt_Shepherdi>
+  <MaidnoidAdventures_Exclusive_Confirmed_Shepherdi>"Thank you. I will return to the place I chose, not a coordinate from the past."</MaidnoidAdventures_Exclusive_Confirmed_Shepherdi>
+  <MaidnoidAdventures_Exclusive_Prompt_Magellan>Magellan asks in a softer voice than usual. "Not as a role caring for someone, but as my own choice to stay beside one person... this mother would choose {0}."</MaidnoidAdventures_Exclusive_Prompt_Magellan>
+  <MaidnoidAdventures_Exclusive_Confirmed_Magellan>"Then I will remain beside you for a long time. By my own heart, not by an order."</MaidnoidAdventures_Exclusive_Confirmed_Magellan>
+  <MaidnoidAdventures_Exclusive_Prompt_DaggerRaven>Dagger Raven speaks as tersely as a bridge report. "I can distinguish a chain of command from someone I trust. May I designate {0} as my exclusive Controller?"</MaidnoidAdventures_Exclusive_Prompt_DaggerRaven>
+  <MaidnoidAdventures_Exclusive_Confirmed_DaggerRaven>"Designation complete. I will prioritize this bond on every route."</MaidnoidAdventures_Exclusive_Confirmed_DaggerRaven>
+  <MaidnoidAdventures_Exclusive_Prompt_Marina>Marina taps a captain's chair with one finger. "I decide my ship's route. But the first person I check when I return... I can choose {0}, can't I?"</MaidnoidAdventures_Exclusive_Prompt_Marina>
+  <MaidnoidAdventures_Exclusive_Confirmed_Marina>"Good. I will keep the top of the passenger manifest open. I do not need to say whose place it is, do I?"</MaidnoidAdventures_Exclusive_Confirmed_Marina>
+  <MaidnoidAdventures_Exclusive_Prompt_Phantom>Phantomsail strides close as usual, but adds no joke this time. "If big sis had to choose one place to stay, I would want it beside {0}. Do you want me there too?"</MaidnoidAdventures_Exclusive_Prompt_Phantom>
+  <MaidnoidAdventures_Exclusive_Confirmed_Phantom>"Then that settles it. No matter how far I go, the place beside you belongs to big sis."</MaidnoidAdventures_Exclusive_Confirmed_Phantom>
+  <MaidnoidAdventures_Exclusive_Prompt_Seiren>Seiren shoots a hand into the air. "Exclusive Controller? Great, I vote for {0}! Wait, this is where I need your answer too, right?"</MaidnoidAdventures_Exclusive_Prompt_Seiren>
+  <MaidnoidAdventures_Exclusive_Confirmed_Seiren>"Perfect! Wherever we charge, I will look for {0} first when I come back!"</MaidnoidAdventures_Exclusive_Confirmed_Seiren>
 </LanguageData>

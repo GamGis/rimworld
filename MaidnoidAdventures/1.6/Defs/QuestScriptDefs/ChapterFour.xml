@@ -15,6 +15,7 @@
         <speakerDefName>Mech_Grace</speakerDefName>
         <titleKey>MaidnoidAdventures_Chapter4_GraceSignal_Title</titleKey>
         <introKey>MaidnoidAdventures_Chapter4_GraceSignal_Intro</introKey>
+        <continueKey>MaidnoidAdventures_Dialogue_ContinueTransmission</continueKey>
         <portraitPath>Things/Pawn/Mechanoid/Grace/Grace_south</portraitPath>
         <portraitPresentation>Silhouette</portraitPresentation>
         <replyPortraitPath>Things/Pawn/Mechanoid/Grace/Grace_south</replyPortraitPath>
@@ -49,7 +50,7 @@
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>2~12</value></li>
       <li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li>
       <li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
-      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>0.9</factor><standardMinimum>400</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.45</factor><standardMinimum>900</standardMinimum><standardCap>2600</standardCap><storeAs>points</storeAs></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_GraceWorkshop</tag></li></sitePartsTags></li>
       <li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li>
@@ -83,6 +84,7 @@
         <sceneId>chapter4.grace.formation</sceneId><speakerDefName>Mech_Grace</speakerDefName>
         <titleKey>MaidnoidAdventures_Chapter4_MediumPlan_Title</titleKey><introKey>MaidnoidAdventures_Chapter4_MediumPlan_Intro</introKey>
         <presentSpeakerIntroKey>MaidnoidAdventures_Chapter4_MediumPlan_PresentIntro</presentSpeakerIntroKey><presentSpeakerMustBeOriginal>true</presentSpeakerMustBeOriginal>
+        <continueKey>MaidnoidAdventures_Dialogue_ContinueTransmission</continueKey><presentSpeakerContinueKey>MaidnoidAdventures_Dialogue_Continue</presentSpeakerContinueKey>
         <portraitPath>Things/Pawn/Mechanoid/Grace/Grace_south</portraitPath>
         <choiceLabelKeys><li>MaidnoidAdventures_Chapter4_MediumPlan_Choice1</li><li>MaidnoidAdventures_Chapter4_MediumPlan_Choice2</li><li>MaidnoidAdventures_Chapter4_MediumPlan_Choice3</li></choiceLabelKeys>
         <choiceReplyKeys><li>MaidnoidAdventures_Chapter4_MediumPlan_Reply1</li><li>MaidnoidAdventures_Chapter4_MediumPlan_Reply2</li><li>MaidnoidAdventures_Chapter4_MediumPlan_Reply3</li></choiceReplyKeys>
@@ -103,10 +105,10 @@
     <defName>MaidnoidAdventures_ShieldTrial</defName>
     <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept><sendAvailableLetter>true</sendAvailableLetter><questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->방패의 첫 실전</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->4장 4편 - 방패의 첫 실전\n\n그레이스의 편제표에 따라 솔티라이언이 방패 분대를 첫 실전에 투입합니다.\n\n[allSitePartsDescriptions]\n\n유니카의 고정 화력을 뚫고 전초기지를 무력화하면 방패 분대 긴급 호출이 정식 운용됩니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->4장 4편 - 방패의 첫 실전\n\n목표: 유니카 전초기지의 적 전력 무력화하기\n현장 회수품: 표준 서브코어 1개, 플라스틸 50\n\n그레이스의 편제표에 따라 솔티라이언이 방패 분대를 첫 실전에 투입합니다.\n\n[allSitePartsDescriptions]\n\n유니카의 고정 화력을 뚫고 전초기지를 무력화하면 방패 분대 긴급 호출이 정식 운용됩니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>3~14</value></li><li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li><li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
-      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.15</factor><standardMinimum>550</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.65</factor><standardMinimum>1050</standardMinimum><standardCap>2800</standardCap><storeAs>points</storeAs></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_ShieldTrialOutpost</tag></li></sitePartsTags></li>
       <li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li><li Class="QuestNode_GetDefaultSitePartsParams"><tile>$siteTile</tile><faction>$siteFaction</faction><sitePartDefs>$sitePartDefs</sitePartDefs><storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs></li><li Class="QuestNode_SubScript"><def>Util_GenerateSite</def><parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms></li><li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
@@ -127,6 +129,7 @@
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidCharacterDialogue">
         <outSignalComplete>CinderLocated</outSignalComplete><sceneId>chapter4.cinder.signal</sceneId><speakerDefName>Mech_CChariot</speakerDefName>
         <titleKey>MaidnoidAdventures_Chapter4_CinderSignal_Title</titleKey><introKey>MaidnoidAdventures_Chapter4_CinderSignal_Intro</introKey>
+        <continueKey>MaidnoidAdventures_Dialogue_ContinueTransmission</continueKey>
         <portraitPath>Things/Pawn/Mechanoid/Chariot/Chariot_south</portraitPath><portraitPresentation>Silhouette</portraitPresentation><replyPortraitPath>Things/Pawn/Mechanoid/Chariot/Chariot_south</replyPortraitPath>
         <choiceLabelKeys><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice1</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice2</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Choice3</li></choiceLabelKeys>
         <choiceReplyKeys><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply1</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply2</li><li>MaidnoidAdventures_Chapter4_CinderSignal_Reply3</li></choiceReplyKeys><choiceTones><li>Direct</li><li>Warm</li><li>Playful</li></choiceTones>
@@ -142,7 +145,7 @@
     <questNameRules><rulesStrings><li>questName->경호실장의 퇴근</li></rulesStrings></questNameRules>
     <questDescriptionRules><rulesStrings><li>questDescription->4장 6편 - 경호실장의 퇴근\n\n신더 채리엇의 경호 거점이 신 셴롱 상회에 봉쇄되어 있습니다.\n\n[allSitePartsDescriptions]\n\n거점을 확보하고 오래된 당직 명령을 현재 지휘망으로 인계해야 합니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
-      <li Class="QuestNode_Set"><name>siteDistRange</name><value>3~15</value></li><li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li><li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li><li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.25</factor><standardMinimum>600</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="QuestNode_Set"><name>siteDistRange</name><value>3~15</value></li><li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li><li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li><li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>1.85</factor><standardMinimum>1200</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_NeoShenlong</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_CinderGuardPost</tag></li></sitePartsTags></li><li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li><li Class="QuestNode_GetDefaultSitePartsParams"><tile>$siteTile</tile><faction>$siteFaction</faction><sitePartDefs>$sitePartDefs</sitePartDefs><storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs></li><li Class="QuestNode_SubScript"><def>Util_GenerateSite</def><parms><hiddenSitePartsPossible>false</hiddenSitePartsPossible></parms></li><li Class="QuestNode_SpawnWorldObjects"><worldObjects>$site</worldObjects></li>
       <li Class="QuestNode_Signal"><inSignal>site.AllEnemiesDefeated</inSignal><node Class="QuestNode_Sequence"><nodes>
@@ -157,7 +160,7 @@
     <defName>MaidnoidAdventures_ChapterFourReport</defName>
     <rootSelectionWeight>0</rootSelectionWeight><autoAccept>true</autoAccept><sendAvailableLetter>true</sendAvailableLetter><questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->중형 편제 보고</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->4장 7편 - 중형 편제 보고\n\n그레이스와 신더 채리엇이 중형 편제표를 완성했습니다. 첨단 기계공학 연구를 마친 뒤, 인간 정착민을 선택하고 솔티라이언·그레이스·신더 채리엇 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 준비 완료를 승인합니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->4장 7편 - 중형 편제 보고\n\n그레이스와 신더 채리엇이 중형 편제표를 완성했습니다. 첨단 기계공학 연구를 마친 뒤, 인간 정착민을 선택하고 솔티라이언·그레이스·신더 채리엇·메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭합니다. 정착민이 대상에게 직접 이동해 준비 완료를 승인합니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidChapterReport"><outSignalComplete>ReportReady</outSignalComplete><optionLabelKey>MaidnoidAdventures_Chapter4_Report_Option</optionLabelKey><awaitingDescriptionKey>MaidnoidAdventures_Chapter4_Report_Awaiting</awaitingDescriptionKey><completedDescriptionKey>MaidnoidAdventures_Chapter4_Report_Complete</completedDescriptionKey><requiredResearchDefName>HighMechtech</requiredResearchDefName><endpointThingDefNames><li>Mech_Sortie</li><li>Mech_Grace</li><li>Mech_CChariot</li></endpointThingDefNames><completionMilestone>ChapterFourReportReady</completionMilestone></li>
       <li Class="QuestNode_End"><inSignal>ReportReady</inSignal><outcome>Success</outcome><sendStandardLetter>false</sendStandardLetter></li>
@@ -171,9 +174,9 @@
     <questNameRules><rulesStrings><li>questName->보안 유지</li></rulesStrings></questNameRules>
     <questDescriptionRules><rulesStrings><li>questDescription->4장 8편 - 보안 유지\n\n유니카는 고유 인격 인증값을 회수하려 하고, 신 셴롱은 마그나와 비비안 회선을 끊으려 합니다. 유니카 지상 타격대가 먼저 접근하고 신 셴롱 후속대는 강하 포드로 뒤따릅니다.\n\n경고 뒤 며칠 이내 첫 타격대가 도착합니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
-      <li Class="MaidnoidAdventures.QuestNode_MaidnoidJointRaid"><outSignalComplete>SecurityHeld</outSignalComplete><warningTicks>60000</warningTicks><firstWaveFactor>0.65</firstWaveFactor><secondWaveFactor>0.65</secondWaveFactor><minimumPointsPerWave>400</minimumPointsPerWave><maximumPointsPerWave>1500</maximumPointsPerWave><warningLabelKey>MaidnoidAdventures_Chapter4_Security_WarningLabel</warningLabelKey><warningTextKey>MaidnoidAdventures_Chapter4_Security_WarningText</warningTextKey><activeDescriptionKey>MaidnoidAdventures_Chapter4_Security_Active</activeDescriptionKey><completedDescriptionKey>MaidnoidAdventures_Chapter4_Security_Complete</completedDescriptionKey></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidJointRaid"><outSignalComplete>SecurityHeld</outSignalComplete><warningTicks>60000</warningTicks><firstWaveFactor>1</firstWaveFactor><secondWaveFactor>1</secondWaveFactor><minimumPointsPerWave>750</minimumPointsPerWave><maximumPointsPerWave>1800</maximumPointsPerWave><warningLabelKey>MaidnoidAdventures_Chapter4_Security_WarningLabel</warningLabelKey><warningTextKey>MaidnoidAdventures_Chapter4_Security_WarningText</warningTextKey><activeDescriptionKey>MaidnoidAdventures_Chapter4_Security_Active</activeDescriptionKey><completedDescriptionKey>MaidnoidAdventures_Chapter4_Security_Complete</completedDescriptionKey></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone"><inSignalSuccess>SecurityHeld</inSignalSuccess><milestone>ChapterFourSecurityHeld</milestone></li><li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone"><inSignalSuccess>SecurityHeld</inSignalSuccess><milestone>LieutenantChapterCompleted</milestone></li>
-      <li Class="QuestNode_Letter"><inSignal>SecurityHeld</inSignal><letterDef>PositiveEvent</letterDef><label>부관급 편제 완성</label><text>두 타격대가 모두 물러났습니다. 신더 채리엇은 손상 보고서를 정리하며 비비안 쪽 회선에도 같은 문서를 올립니다.\n\n“통제관, 이제 이 정도 전선은 부관급에서 정리할 수 있습니다. 비비안 님께서는 물론 다 들으셨겠죠. 그러니 다음 일까지 제 책상에 올려두지는 마십시오.”\n\n부관급 현지 편제가 완성되었습니다. 5장의 두 정보 거점이 열립니다.</text></li>
+      <li Class="QuestNode_Letter"><inSignal>SecurityHeld</inSignal><letterDef>PositiveEvent</letterDef><label>부관급 편제 완성</label><text>두 타격대가 모두 물러났습니다. 신더 채리엇은 손상 보고서를 정리하며 비비안 쪽 회선에도 같은 문서를 올립니다.\n\n“통제관, 이제 이 정도 전선은 부관급에서 정리할 수 있습니다. 비비안 님께서는 물론 다 들으셨겠죠. 그러니 다음 일까지 제 책상에 올려두지는 마십시오.”\n\n확대된 지휘망에서 연구·해킹·메카노이드 지휘 기체 파르바티와 초중량 전투 기체 트라이세라의 생산 규격이 복원되었습니다. 원작의 연구·배양 재료·배양기 요구는 그대로 적용됩니다.\n\n아주르트레일은 두 타격대의 회수 목록에서 오래된 002 중대 식별값을 찾아냅니다.\n\n“맏언니의 항적이 다시 이어졌어요. 유니카에는 잔해가, 신 셴롱에는 봉인 코어의 접근 절차가 남아 있어요. 이번에는 끝까지 따라가 보죠, 통제관님.”\n\n부관급 현지 편제가 완성되었습니다. 5장에서는 두 정보 거점을 병렬로 추적합니다.</text></li>
       <li Class="QuestNode_End"><inSignal>SecurityHeld</inSignal><outcome>Success</outcome><sendStandardLetter>false</sendStandardLetter></li>
     </nodes></root>
     <modExtensions><li Class="VEF.Storyteller.QuestChainExtension"><questChainDef>MaidnoidAdventures_MainCampaign</questChainDef><conditionSucceedQuests><li>MaidnoidAdventures_ChapterFourReport</li></conditionSucceedQuests><isRepeatable>false</isRepeatable></li><li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension"><requiresMechlink>true</requiresMechlink><requiredMilestone>ChapterFourReportReady</requiredMilestone><blockedByMilestone>LieutenantChapterCompleted</blockedByMilestone></li><li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension"><number>4-8</number></li></modExtensions>

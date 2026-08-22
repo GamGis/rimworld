@@ -102,18 +102,14 @@
           <Grenadier_Destructive>1</Grenadier_Destructive>
           <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
           <!-- 카피 메이드노이드 — 유니카 계열: 인양·하역·노동 기체를 개조해 소모품처럼 투입한다.
-               수적으로 밀고 오는 잡졸 위주 + 드물게 중장비. 넘버링·서사 기체와 U(커스텀) 사양은 제외
-               (열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
+               수적으로 밀고 오는 잡졸만 사용한다. 넘버링·서사·외전 진화형·고위 기체와
+               U(커스텀) 사양은 제외한다(열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
           <!-- 가중치는 배양 재료(서브코어 등급 + 레시피 등급)에 반비례한다. 원작 combatPower 는
                레이드레이븐(96)처럼 실제 위력을 크게 벗어나는 경우가 있어 척도로 쓰지 않는다. -->
           <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>  <!-- Light/Basic, 주력 양산기 -->
           <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>         <!-- Medium/Regular -->
-          <Mech_Strix MayRequire="silversol.consti">4</Mech_Strix>             <!-- Medium/Regular -->
-          <Mech_Harvester MayRequire="silversol.consti">1</Mech_Harvester>     <!-- Medium/Regular, 플라스틸 150 -->
-          <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>           <!-- Heavy/Regular -->
           <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>         <!-- Medium/High -->
-          <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>   <!-- Heavy/High + 기본코어 6 -->
-          <Mech_TriSera MayRequire="silversol.consti">1</Mech_TriSera>         <!-- SuperHeavy/High x2 + 나노구조 칩 -->
+          <MaidnoidAdventures_EnemyArtemis MayRequire="silversol.consti">3</MaidnoidAdventures_EnemyArtemis>
         </options>
       </li>
       <!-- GenStep_Outpost와 실제 세력 정착지는 Combat이 아니라 Settlement 편성을 요청한다.
@@ -130,12 +126,8 @@
           <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
           <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>
           <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>
-          <Mech_Strix MayRequire="silversol.consti">4</Mech_Strix>
-          <Mech_Harvester MayRequire="silversol.consti">1</Mech_Harvester>
-          <Mech_Seiren MayRequire="silversol.marina">2</Mech_Seiren>
           <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>
-          <Mech_Porterline MayRequire="silversol.consti">1</Mech_Porterline>
-          <Mech_TriSera MayRequire="silversol.consti">1</Mech_TriSera>
+          <MaidnoidAdventures_EnemyArtemis MayRequire="silversol.consti">3</MaidnoidAdventures_EnemyArtemis>
         </options>
       </li>
     </pawnGroupMakers>
@@ -231,22 +223,18 @@
           <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
           <Grenadier_Destructive>2</Grenadier_Destructive>
           <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
-          <!-- 카피 메이드노이드 — 셴롱 계열: 항로를 덮치는 비행체와 노획 전투 기체 위주.
-               유니카(해양·노동)와 로스터가 겹치지 않게 분리했다. U(커스텀) 사양·넘버링·서사 기체는 제외. -->
+          <!-- 카피 메이드노이드 — 셴롱 계열: 값싼 비행·채굴·양산 기체에 시판 무장을 달아 투입한다.
+               유니카(해양·노동)와 로스터가 겹치지 않게 분리했다.
+               U(커스텀) 사양·넘버링·서사·외전 진화형·고위 기체는 제외한다. -->
           <!-- 레이드레이븐은 제외한다: HE/소이/EMP 폭격 3종을 가진 광역 폭격기인데 원작 combatPower가 96뿐이라
                습격 포인트가 심하게 과소평가된다(여러 대가 동시에 뜰 수 있음). 원작 def의 수치를 우리가 고치면
                다른 모드 밸런스를 건드리므로, 적 로스터에서 빼는 쪽을 택했다.
                슈라이크(채굴)·허니윙(비행)은 비전투 능력이라 잡졸로 적정, 페닉시아는 cp 270의 정상 전투 비행체. -->
           <!-- 위 세력과 같은 기준(배양 재료 반비례). 고유 ST-06 마그나의 복제 적은 사용하지 않는다. -->
-          <Mech_Honeywing MayRequire="silversol.Azur">6</Mech_Honeywing>       <!-- Light/Basic -->
+          <MaidnoidAdventures_EnemyHoneywing MayRequire="silversol.Azur">6</MaidnoidAdventures_EnemyHoneywing>
           <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>     <!-- Light/Basic -->
-          <Mech_Shurike MayRequire="silversol.Azur">4</Mech_Shurike>           <!-- Medium/Regular -->
-          <Mech_Sisti MayRequire="silversol.consti">4</Mech_Sisti>             <!-- Medium/Regular -->
-          <Mech_Lionetta MayRequire="silversol.sortie">2</Mech_Lionetta>       <!-- Medium/High -->
-          <Mech_Iskorka MayRequire="silversol.consti">2</Mech_Iskorka>         <!-- Medium/High + 강화 총열 -->
-          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>       <!-- Heavy/High -->
-          <Mech_Thirtyfox MayRequire="silversol.sortie">1</Mech_Thirtyfox>     <!-- Heavy/High -->
-          <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>         <!-- Heavy/High + 강화 총열 2 -->
+          <MaidnoidAdventures_EnemyShurike MayRequire="silversol.Azur">4</MaidnoidAdventures_EnemyShurike>
+          <MaidnoidAdventures_EnemyIskorka MayRequire="silversol.consti">1</MaidnoidAdventures_EnemyIskorka>
         </options>
       </li>
       <!-- 위와 같은 Settlement 보강. 관리직은 무작위 정착지 편성에서도 제외하고,
@@ -260,15 +248,10 @@
           <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
           <Grenadier_Destructive>2</Grenadier_Destructive>
           <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
-          <Mech_Honeywing MayRequire="silversol.Azur">6</Mech_Honeywing>
+          <MaidnoidAdventures_EnemyHoneywing MayRequire="silversol.Azur">6</MaidnoidAdventures_EnemyHoneywing>
           <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>
-          <Mech_Shurike MayRequire="silversol.Azur">4</Mech_Shurike>
-          <Mech_Sisti MayRequire="silversol.consti">4</Mech_Sisti>
-          <Mech_Lionetta MayRequire="silversol.sortie">2</Mech_Lionetta>
-          <Mech_Iskorka MayRequire="silversol.consti">2</Mech_Iskorka>
-          <Mech_Phoenixia MayRequire="silversol.Azur">2</Mech_Phoenixia>
-          <Mech_Thirtyfox MayRequire="silversol.sortie">1</Mech_Thirtyfox>
-          <Mech_Fulmina MayRequire="silversol.consti">1</Mech_Fulmina>
+          <MaidnoidAdventures_EnemyShurike MayRequire="silversol.Azur">4</MaidnoidAdventures_EnemyShurike>
+          <MaidnoidAdventures_EnemyIskorka MayRequire="silversol.consti">1</MaidnoidAdventures_EnemyIskorka>
         </options>
       </li>
     </pawnGroupMakers>

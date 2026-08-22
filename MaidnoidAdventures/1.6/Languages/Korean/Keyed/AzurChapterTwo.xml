@@ -7,7 +7,7 @@
   <MaidnoidAdventures_AzurLink_Progress>장거리 회선 보정 중: {0}</MaidnoidAdventures_AzurLink_Progress>
   <MaidnoidAdventures_AzurLink_ArrivalRetry>아주르트레일의 도착 지점을 확보하지 못했습니다. 유효한 정착지 지도가 생기면 자동으로 다시 시도합니다.</MaidnoidAdventures_AzurLink_ArrivalRetry>
   <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 아주르트레일 합류</MaidnoidAdventures_AzurLink_ArrivalLabel>
-  <MaidnoidAdventures_AzurLink_ArrivalText>장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 통제관님.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.</MaidnoidAdventures_AzurLink_ArrivalText>
+  <MaidnoidAdventures_AzurLink_ArrivalText>장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 통제관님.”\n\n아주르트레일은 끊긴 항로표 한쪽의 002 식별값을 한동안 바라봅니다.\n\n“그리고 이 회선 끝에는 제가 찾던 맏언니의 흔적도 있어요. 셰퍼디. 하늘을 여는 동안, 그분이 어디까지 갔는지도 함께 찾아보고 싶어요.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.</MaidnoidAdventures_AzurLink_ArrivalText>
 
   <MaidnoidAdventures_AzurRoute_Complete>항로 유발기가 파괴되어 광역 방해 효과가 끝났습니다.</MaidnoidAdventures_AzurRoute_Complete>
   <MaidnoidAdventures_AzurRoute_EmiActive>광역 EMI 교란기가 작동 중입니다. 적 전멸이 아니라 장치 파괴가 목표입니다.</MaidnoidAdventures_AzurRoute_EmiActive>
@@ -15,10 +15,18 @@
 
   <MaidnoidAdventures_AzurTrace_Progress>아주르트레일이 회수한 항법 기록에서 002 중대의 항적을 복원하고 있습니다.</MaidnoidAdventures_AzurTrace_Progress>
   <MaidnoidAdventures_AzurTrace_Complete>002 중대의 항로 식별값과 피난선 좌표 일부를 복원했습니다.</MaidnoidAdventures_AzurTrace_Complete>
+  <MaidnoidAdventures_AzurShepherdiPromise_Title>맏언니의 항적</MaidnoidAdventures_AzurShepherdiPromise_Title>
+  <MaidnoidAdventures_AzurShepherdiPromise_Intro>아주르트레일은 복원된 피난선 좌표를 펼쳐 놓고도 한동안 다음 항로로 넘기지 않습니다. 평소의 점잖은 미소도 조금 흐려져 있습니다.\n\n“셰퍼디는 002 중대장이자 제 맏언니였어요. 제가 사람을 이름보다 전력값으로 먼저 보던 시절에도, 언니는 구조 명단의 이름부터 읽었죠. 그분 덕분에 저도 다른 사람과 웃으며 이야기하는 법을 배웠고요.”\n\n아주르트레일이 끊긴 좌표의 끝을 짚습니다.\n\n“어린 피난민들을 지키던 곳에 메리 유니카의 집중 포화가 쏟아졌고, 언니는 건물째 무너졌어요. 제가 도착했을 때는 잔해 아래에 무엇이 남았는지조차 확인할 수 없었죠. 복구본을 만든다 해도 정말 같은 사람인지는 누구도 장담할 수 없어요.”\n\n“그래도 언니의 마지막 기록을 저들의 장부 속에 버려두고 싶지는 않아요. 통제관님, 끝까지 함께 찾아 주시겠어요?”</MaidnoidAdventures_AzurShepherdiPromise_Intro>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice1>“끝까지 같이 찾자. 네가 혼자 따라갈 항로는 아니야.”</MaidnoidAdventures_AzurShepherdiPromise_Choice1>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice2>“복구본이 본인인지 모른다는 사실도 끝까지 숨기지 말자.”</MaidnoidAdventures_AzurShepherdiPromise_Choice2>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice3>“그 맏언니가 네 서류까지 전부 대신해 줬다던데?”</MaidnoidAdventures_AzurShepherdiPromise_Choice3>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply1>아주르트레일이 길게 숨을 내쉰 뒤 다시 항로표를 넘깁니다.\n\n“고마워요. 이번에는 너무 늦게 도착하지 않을게요. 통제관님과 함께라면 길도 놓치지 않을 테고요.”</MaidnoidAdventures_AzurShepherdiPromise_Reply1>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply2>“네. 그 답을 제가 편한 쪽으로 정해 버리면 언니가 가르쳐 준 방식과도 어긋나겠죠.”\n\n아주르트레일은 자료마다 ‘원본 여부 미확정’이라는 표식을 붙입니다.\n\n“찾는 일과 단정하는 일은 구분할게요.”</MaidnoidAdventures_AzurShepherdiPromise_Reply2>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply3>아주르트레일이 헛기침하며 흐트러진 미소를 다시 다듬습니다.\n\n“호호, 적절한 역할 분담이었다고 해 두죠. 저는 비행과 전투를 맡고, 언니는 인원 관리와 서류와 물자 확인과…… 네, 대부분을 맡았어요.”\n\n잠시 웃던 아주르트레일이 조용히 덧붙입니다.\n\n“그래도 그 일이 그리워서 찾는 건 아니랍니다. 언니가 그리운 거예요.”</MaidnoidAdventures_AzurShepherdiPromise_Reply3>
   <MaidnoidAdventures_AzurLedger_Progress>아주르트레일이 불탄 항법표의 인수 기록을 복원하고 있습니다.</MaidnoidAdventures_AzurLedger_Progress>
   <MaidnoidAdventures_AzurLedger_Complete>유니카와 신 셴롱이 서로 다른 절반의 자료를 가져갔다는 정황을 확인했습니다.</MaidnoidAdventures_AzurLedger_Complete>
 
-  <MaidnoidAdventures_AzurReport_Awaiting>인간 정착민을 선택해 아주르트레일 또는 메크링크 보유자를 우클릭하거나, 전원이 공급되는 실버테크 원격 회선 중계기를 선택해 광역 항로 준비 완료를 보고하십시오.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Awaiting>인간 정착민을 선택해 아주르트레일, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭하십시오. 정착민이 대상에게 직접 이동해 광역 항로 준비 완료를 보고합니다.</MaidnoidAdventures_AzurReport_Awaiting>
   <MaidnoidAdventures_AzurReport_Complete>광역 항로 준비 완료 보고를 마쳤습니다.</MaidnoidAdventures_AzurReport_Complete>
   <MaidnoidAdventures_AzurReport_Ready>아주르트레일이 준비 완료 보고를 접수했습니다. 적의 보복 이동이 감지됩니다.</MaidnoidAdventures_AzurReport_Ready>
   <MaidnoidAdventures_AzurReport_ToAzur>아주르트레일에게 광역 항로 준비 완료 보고</MaidnoidAdventures_AzurReport_ToAzur>

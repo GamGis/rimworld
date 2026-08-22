@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n잔해만으로는 아무것도 되살릴 수 없습니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차가 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions]\n\n중계항을 공략해 장부와 접근 절차를 회수해야 합니다. 다음 하역이 끝나면 자료는 흩어집니다.</li>
+        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n셰퍼디를 되살리려면 잔해와 인격 데이터만으로는 부족합니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차도 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions]\n\n중계항을 공략해 장부와 접근 절차를 회수해야 합니다. 다음 하역이 끝나면 자료는 흩어집니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -37,20 +37,15 @@
           <def>Util_AdjustPointsForDistantFight</def>
         </li>
 
-        <!-- 중장갑·포격 구성이라 5장 1편보다 한 단계 더 가파르게(1.75배). 하한선 대신 포인트를 키우는 이유는
-             5장 1편 주석·SitePartDef 주석 참고.
-
-             종전에는 이 1.75배를 QuestNode_EvaluateSimpleCurve 로 따로 걸었으나, 그 커브는 전 구간
-             기울기가 정확히 1.75인 선형이라 배율 노드 하나로 합쳐도 결과가 같다.
-
+        <!-- 중장갑·포격 구성이라 5장 1편보다 한 단계 더 가파르게 2.05배를 적용한다.
+             하한선 대신 포인트를 키우는 이유는 5장 1편 주석·SitePartDef 주석 참고.
              0~6장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
              현재 points에 난이도 배율을 다시 곱하지 않고 하한·상한만 환산한다. -->
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>1.75</factor>
-          <!-- 무장 상무 290 CP와 중장갑 호위대를 같은 예산 안에 배치한다.
-               전투 설계 정본의 5장 2편 하한 550과 일치. -->
-          <standardMinimum>550</standardMinimum>
+          <factor>2.05</factor>
+          <!-- 무장 상무 290 CP를 예약한 뒤에도 중장갑 호위대가 남도록 1,350점을 보장한다. -->
+          <standardMinimum>1350</standardMinimum>
           <standardCap>3000</standardCap>
           <storeAs>points</storeAs>
         </li>

@@ -8,7 +8,11 @@ namespace MaidnoidAdventures
     {
         private const int HoldExpiryTicks = 900;
 
-        public static bool HoldRecipient(Pawn recipient, Pawn giver)
+        public static bool HoldRecipient(
+            Pawn recipient,
+            Pawn giver,
+            int expiryTicks = HoldExpiryTicks,
+            bool playerForced = false)
         {
             if (recipient?.jobs == null || giver == null || recipient.Dead || !recipient.Spawned)
             {
@@ -16,7 +20,10 @@ namespace MaidnoidAdventures
             }
 
             Job wait = JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture, giver);
-            wait.expiryInterval = HoldExpiryTicks;
+            wait.expiryInterval = expiryTicks > 0
+                ? expiryTicks
+                : HoldExpiryTicks;
+            wait.playerForced = playerForced;
             recipient.jobs.StartJob(wait, JobCondition.InterruptForced);
             return recipient.CurJob == wait;
         }
@@ -34,13 +41,21 @@ namespace MaidnoidAdventures
             recipient.jobs.EndCurrentJob(JobCondition.Succeeded);
         }
 
-        public static Toil HoldRecipientToil(Pawn giver, System.Func<Pawn> recipientGetter)
+        public static Toil HoldRecipientToil(
+            Pawn giver,
+            System.Func<Pawn> recipientGetter,
+            int expiryTicks = HoldExpiryTicks,
+            bool playerForced = false)
         {
             Toil hold = ToilMaker.MakeToil("HoldMaidnoidDeliveryRecipient");
             hold.initAction = delegate
             {
                 Pawn recipient = recipientGetter();
-                if (!HoldRecipient(recipient, giver))
+                if (!HoldRecipient(
+                    recipient,
+                    giver,
+                    expiryTicks,
+                    playerForced))
                 {
                     giver.jobs.EndCurrentJob(JobCondition.Incompletable);
                 }

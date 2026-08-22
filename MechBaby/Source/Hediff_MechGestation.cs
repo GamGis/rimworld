@@ -204,9 +204,20 @@ namespace MechBaby
 
             Pawn geneticParent = GetBirthKindParent(mother, father);
 
+            // 아기에게 쓸 kind.
+            //
+            // HAR 종족이 `reproduction.childKindDef` 로 아이 전용 kind 를 선언했다면 그것을 쓴다.
+            // 부모가 습격자나 마을 주민 계열일 때 그 kind 로 신생아를 찍으면 생성이 실패하거나
+            // 무기·의복이 붙은 아기가 나온다(커뮤니티 제보: 드라고니안 혼혈 배아 출산 불가).
+            // 선언이 없거나 HAR 이 없으면 종전처럼 부모 kind 를 그대로 쓴다.
+            PawnKindDef babyKind =
+                HarReproductionBridge.ChildKindFor(geneticParent)
+                ?? geneticParent?.kindDef
+                ?? PawnKindDefOf.Colonist;
+
             // 아이 생성 (신생아)
             PawnGenerationRequest request = new PawnGenerationRequest(
-                kind: geneticParent?.kindDef ?? PawnKindDefOf.Colonist,  // biological parent race
+                kind: babyKind,  // biological parent race
                 // 세력을 반드시 넘겨야 한다. 빠지면 faction 이 null 로 생성되고,
                 // `Designator_Adopt` 가 `t.Faction != Faction.OfPlayer` 에서 통과해
                 // 자기 아이를 입양해야 하는 상태가 된다(사용자 제보).
@@ -226,46 +237,114 @@ namespace MechBaby
                 forceNoIdeo: false
             );
 
-            Pawn baby = Verse.PawnGenerator.GeneratePawn(request);
-
-            // 가족 관계 등록. 생물학적 모친은 마지막에 넣어 vanilla mother slot에서 밀리지 않게 한다.
-            AddParentRelationSafe(baby, father);
-            AddParentRelationSafe(baby, mech);
-            AddParentRelationSafe(baby, mother);
-
-            // ===== 양쪽에 표시용 Hediff 부여 (영구) =====
-            HediffDef bornDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_BornFromMech");
-            if (bornDef != null)
+            // 아기가 스폰되기 전 구간.
+            //
+            // [왜 따로 감싸는가] 타 종족 모드의 혼혈 배아처럼 예상 밖 조합에서는
+            // `GeneratePawn` 자체가 예외를 던질 수 있다(커뮤니티 제보: 드래고니안 혼혈).
+            // 여기서 실패하면 아기는 만들어지지 않았으므로 **임신 상태를 지우면 안 된다.**
+            // 지우면 임신이 조용히 사라져 플레이어가 무슨 일이 있었는지 알 수 없다.
+            // 상태를 남기고 오류만 기록해, 자궁 적출(임신 중단)로 빠져나갈 수 있게 둔다.
+            Pawn baby;
+            try
             {
-                Hediff_LinkedPawn bornHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(bornDef, baby);
-                bornHediff.AddLinkedPawn(mech);
-                baby.health.AddHediff(bornHediff);
+                baby = Verse.PawnGenerator.GeneratePawn(request);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Error(
+                    "[MechBaby] 아기 생성에 실패했다. 임신 상태는 그대로 두므로 "
+                    + "자궁 적출로 중단할 수 있다: " + exception);
+                Messages.Message(
+                    "MechBaby_BirthFailed".Translate(mech.LabelShortCap),
+                    mech,
+                    MessageTypeDefOf.NegativeEvent,
+                    false);
+                return;
             }
 
-            HediffDef parentDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_Parent");
-            if (parentDef != null)
+            if (baby == null)
             {
-                Hediff_LinkedPawn existing = mech.health.hediffSet
-                    .GetFirstHediffOfDef(parentDef) as Hediff_LinkedPawn;
-                if (existing != null)
-                {
-                    existing.AddLinkedPawn(baby);
-                }
-                else
-                {
-                    BodyPartRecord abdomen = JobDriver_InstallWomb.FindGestationSite(mech);
-                    Hediff_LinkedPawn parentHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(
-                        parentDef, mech, abdomen);
-                    parentHediff.AddLinkedPawn(baby);
-                    mech.health.AddHediff(parentHediff);
-                }
+                Log.Error(
+                    "[MechBaby] 아기 생성이 null 을 돌려주었다. 임신 상태는 유지한다.");
+                Messages.Message(
+                    "MechBaby_BirthFailed".Translate(mech.LabelShortCap),
+                    mech,
+                    MessageTypeDefOf.NegativeEvent,
+                    false);
+                return;
             }
 
-            // ===== 자궁 티어별 신생아 효과 적용 =====
-            ApplyWombTierEffects(baby, wombTierExt);
+            // 스폰 전 준비 구간. 아직 아기는 맵에 없다.
+            //
+            // 여기서 예외가 나면 아기가 세상에 나오지 않은 것이므로, 위와 같은 이유로
+            // 임신 상태를 지우지 않고 실패로 끝낸다. 만들다 만 폰은 정리한다.
+            try
+            {
+                // 가족 관계 등록. 생물학적 모친은 마지막에 넣어 vanilla mother slot에서 밀리지 않게 한다.
+                AddParentRelationSafe(baby, father);
+                AddParentRelationSafe(baby, mech);
+                AddParentRelationSafe(baby, mother);
 
-            // 출산 위치에 스폰
-            GenSpawn.Spawn(baby, mech.Position, mech.Map);
+                // ===== 양쪽에 표시용 Hediff 부여 (영구) =====
+                HediffDef bornDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_BornFromMech");
+                if (bornDef != null)
+                {
+                    Hediff_LinkedPawn bornHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(bornDef, baby);
+                    bornHediff.AddLinkedPawn(mech);
+                    baby.health.AddHediff(bornHediff);
+                }
+
+                HediffDef parentDef = DefDatabase<HediffDef>.GetNamedSilentFail("MechBaby_Parent");
+                if (parentDef != null)
+                {
+                    Hediff_LinkedPawn existing = mech.health.hediffSet
+                        .GetFirstHediffOfDef(parentDef) as Hediff_LinkedPawn;
+                    if (existing != null)
+                    {
+                        existing.AddLinkedPawn(baby);
+                    }
+                    else
+                    {
+                        BodyPartRecord abdomen = JobDriver_InstallWomb.FindGestationSite(mech);
+                        Hediff_LinkedPawn parentHediff = (Hediff_LinkedPawn)HediffMaker.MakeHediff(
+                            parentDef, mech, abdomen);
+                        parentHediff.AddLinkedPawn(baby);
+                        mech.health.AddHediff(parentHediff);
+                    }
+                }
+
+                // ===== 자궁 티어별 신생아 효과 적용 =====
+                ApplyWombTierEffects(baby, wombTierExt);
+
+                // 출산 위치에 스폰
+                GenSpawn.Spawn(baby, mech.Position, mech.Map);
+            }
+            catch (System.Exception exception)
+            {
+                Log.Error(
+                    "[MechBaby] 출산 준비 중 예외가 발생했다. 아기가 아직 나오지 않았으므로 "
+                    + "임신 상태는 유지한다. 자궁 적출로 중단할 수 있다: " + exception);
+                if (!baby.Spawned && !baby.Destroyed)
+                {
+                    baby.Destroy(DestroyMode.Vanish);
+                }
+
+                Messages.Message(
+                    "MechBaby_BirthFailed".Translate(mech.LabelShortCap),
+                    mech,
+                    MessageTypeDefOf.NegativeEvent,
+                    false);
+                return;
+            }
+
+            // 여기서부터는 아기가 이미 존재한다.
+            //
+            // [왜 finally 로 감싸는가] 아래 단계(수유, 무드, 알림) 중 하나라도 예외를 던지면
+            // 임신 hediff 가 남아 있는 채로 빠져나가고, 그 상태로 다시 출산을 시도하면
+            // **아기가 한 번 더 생성된다.** 타 종족 모드가 얽히면 여기서 예외가 날 수 있다.
+            // 아기가 나온 이상 임신은 끝난 것이므로 무슨 일이 있어도 hediff 는 지운다.
+            try
+            {
 
             // 수유. 바닐라는 `PregnancyUtility.ApplyBirthOutcome` 에서 산모에게
             // Lactating 을 붙이는데 이 경로에는 그 단계가 없어 아기가 이유식만 먹을 수 있었다.
@@ -301,10 +380,20 @@ namespace MechBaby
                 "MechBaby_BirthMessage".Translate(mech.LabelShort, baby.LabelShort),
                 baby, MessageTypeDefOf.PositiveEvent);
 
-            // 호출 측이 지정한 hediff 제거 (Gestation 또는 ReadyToBirth)
-            if (hediffToRemove != null)
+            }
+            catch (System.Exception exception)
             {
-                mech.health.RemoveHediff(hediffToRemove);
+                Log.Error(
+                    "[MechBaby] 출산 후처리 중 예외가 발생했다. 아기는 이미 태어났으므로 "
+                    + "임신 상태는 정리한다: " + exception);
+            }
+            finally
+            {
+                // 호출 측이 지정한 hediff 제거 (Gestation 또는 ReadyToBirth)
+                if (hediffToRemove != null && mech.health != null)
+                {
+                    mech.health.RemoveHediff(hediffToRemove);
+                }
             }
 
             // 배란 타이머 리셋 - 출산 직후 즉시 배란 방지

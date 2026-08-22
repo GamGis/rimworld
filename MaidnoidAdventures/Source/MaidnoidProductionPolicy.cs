@@ -102,6 +102,46 @@ namespace MaidnoidAdventures
                 "Tiki",
                 MaidnoidMilestone.CoreProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
+            // 초중반 전선이 시스티·스트릭스 둘에만 의존하지 않도록
+            // 원작의 연구·재료·대역폭 비용은 그대로 둔 채 순차 개방한다.
+            new MaidnoidProductionRule(
+                "Gestate_Mech_ALisa",
+                MaidnoidMilestone.VivianDossierTrialCompleted,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Lenoire",
+                MaidnoidMilestone.VivianDossierTrialCompleted,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Artemis",
+                MaidnoidMilestone.SortieProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Iskorka",
+                MaidnoidMilestone.AzurProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Primera",
+                MaidnoidMilestone.AzurProductionUnlocked,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "gestate_Mech_Linlin",
+                MaidnoidMilestone.MagnaChapterTwoCompleted,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "gestate_Mech_Fulmina",
+                MaidnoidMilestone.MagnaChapterTwoCompleted,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_Parvati",
+                MaidnoidMilestone.LieutenantChapterCompleted,
+                MaidnoidProductionTier.MassProduced),
+            new MaidnoidProductionRule(
+                "Gestate_Mech_TriSera",
+                MaidnoidMilestone.LieutenantChapterCompleted,
+                MaidnoidProductionTier.MassProduced),
+            // 시스티·하베스터·스트릭스와 최종형 미스티·포터라인은
+            // 외전의 1기 한정 차체 개조가 소유한다. 일반 배양식은 열지 않는다.
             new MaidnoidProductionRule(
                 "Gestate_Mech_Vivian",
                 MaidnoidMilestone.VivianProductionUnlocked,

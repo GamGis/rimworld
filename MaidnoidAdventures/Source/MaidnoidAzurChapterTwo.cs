@@ -675,19 +675,14 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            string label = (azurEndpoint
-                ? "MaidnoidAdventures_AzurReport_ToAzur"
-                : "MaidnoidAdventures_AzurReport_ViaMechlink")
-                .Translate();
-            yield return new FloatMenuOption(
-                label,
-                delegate
-                {
-                    part.TryMarkReady(clickedPawn.Map);
-                },
-                MenuOptionPriority.High,
-                null,
-                clickedPawn);
+            FloatMenuOption option =
+                MaidnoidOperationApprovalUtility.CreateOption(
+                    worker,
+                    clickedPawn);
+            if (option != null)
+            {
+                yield return option;
+            }
         }
     }
 
@@ -828,9 +823,9 @@ namespace MaidnoidAdventures
             parms.points =
                 MaidnoidCampaignThreatUtility.ApplyChapterBudget(
                     parms.points,
-                    0.9f,
-                    500f,
-                    1400f);
+                    1.15f,
+                    650f,
+                    1800f);
 
             if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
             {

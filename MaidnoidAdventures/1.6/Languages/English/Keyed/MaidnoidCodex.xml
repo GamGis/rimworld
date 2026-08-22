@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Codex_Title>Maidnoid Codex</MaidnoidAdventures_Codex_Title>
   <MaidnoidAdventures_Codex_Refresh>Refresh records</MaidnoidAdventures_Codex_Refresh>
@@ -30,7 +30,23 @@
   <MaidnoidAdventures_Codex_Division_Stormmarine>StormMarina</MaidnoidAdventures_Codex_Division_Stormmarine>
   <MaidnoidAdventures_Codex_Division_Azur>Azurtrail</MaidnoidAdventures_Codex_Division_Azur>
   <MaidnoidAdventures_Codex_Division_Magna>Magna Fortress</MaidnoidAdventures_Codex_Division_Magna>
-  <MaidnoidAdventures_Codex_SummaryWork>Work: {0}</MaidnoidAdventures_Codex_SummaryWork>
-  <MaidnoidAdventures_Codex_SummaryBandwidth>Bandwidth: {0}</MaidnoidAdventures_Codex_SummaryBandwidth>
   <MaidnoidAdventures_Codex_SummaryMaterials>Gestation materials: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
+  <MaidnoidAdventures_Codex_Division_All>All</MaidnoidAdventures_Codex_Division_All>
+  <MaidnoidAdventures_Codex_SearchHint>Search by name or tag (all words must match)</MaidnoidAdventures_Codex_SearchHint>
+  <MaidnoidAdventures_Codex_SearchEmpty>No results.</MaidnoidAdventures_Codex_SearchEmpty>
+  <MaidnoidAdventures_Codex_Empty>No units are available in this division.</MaidnoidAdventures_Codex_Empty>
+  <MaidnoidAdventures_Codex_TagHint>Add your own tag</MaidnoidAdventures_Codex_TagHint>
+  <MaidnoidAdventures_Codex_TagRemoveTip>Click to remove this tag.</MaidnoidAdventures_Codex_TagRemoveTip>
+  <MaidnoidAdventures_Codex_TagBandwidth>bandwidth {0}</MaidnoidAdventures_Codex_TagBandwidth>
+  <MaidnoidAdventures_Codex_UnlockBenefit>Unlock benefit: {0}</MaidnoidAdventures_Codex_UnlockBenefit>
+  <MaidnoidAdventures_Codex_Benefit_Linlin>A heavy chef combining dedicated cooking with thermal lance and harpoon control</MaidnoidAdventures_Codex_Benefit_Linlin>
+  <MaidnoidAdventures_Codex_Benefit_Fulmina>Mobile bombardment that reloads immediately from carried mortar shells</MaidnoidAdventures_Codex_Benefit_Fulmina>
+  <MaidnoidAdventures_Codex_Benefit_Parvati>A field lieutenant combining research, hacking, and mechanoid command</MaidnoidAdventures_Codex_Benefit_Parvati>
+  <MaidnoidAdventures_Codex_Benefit_TriSera>Frontline control through multiple miniguns and micro-mech deployment</MaidnoidAdventures_Codex_Benefit_TriSera>
+  <MaidnoidAdventures_Codex_Benefit_Aurora>A late-game production line combining assembly, smelting, and repair</MaidnoidAdventures_Codex_Benefit_Aurora>
+  <MaidnoidAdventures_Codex_Benefit_Magellan>A unique childcare role and the Honeywing side story</MaidnoidAdventures_Codex_Benefit_Magellan>
+  <MaidnoidAdventures_Codex_Benefit_Sortie>After full restoration, a Lionheart core resets Emergency Call or Shield Squad cooldown</MaidnoidAdventures_Codex_Benefit_Sortie>
+  <MaidnoidAdventures_Codex_Benefit_Vivian>At affinity 70, a Vivian core emergency-calls an SS merchant</MaidnoidAdventures_Codex_Benefit_Vivian>
+  <MaidnoidAdventures_Codex_Benefit_Azur>An Azur core resets the dispatch cooldown of one selected flying unit</MaidnoidAdventures_Codex_Benefit_Azur>
+  <MaidnoidAdventures_Codex_Benefit_Marina>A Stormmarine core resets the grav engine launch cooldown on the current map</MaidnoidAdventures_Codex_Benefit_Marina>
 </LanguageData>

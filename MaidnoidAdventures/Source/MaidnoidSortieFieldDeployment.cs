@@ -319,7 +319,6 @@ namespace MaidnoidAdventures
                         .Translate(),
                     "MaidnoidAdventures_SortieField_RaidText"
                         .Translate(faction.Name),
-                    MaidnoidRaidRosterPolicy.UnicaRecoveryTeam,
                     out List<Pawn> spawnedRaiders,
                     out Pawn spawnedForeman))
             {

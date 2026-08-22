@@ -317,6 +317,7 @@ namespace MaidnoidAdventures
         }
     }
 
+    [StaticConstructorOnStartup]
     public class Comp_AzurMissionCommand : ThingComp, IMaidnoidPersonalMissionStatus
     {
         private static Texture2D _icon;

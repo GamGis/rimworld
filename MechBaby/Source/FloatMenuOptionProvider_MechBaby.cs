@@ -46,7 +46,20 @@ namespace MechBaby
             if (isReadyToBirth)
             {
                 yield return BuildExtractBabyOption(target, worker, isOverseer);
-                yield break;  // 출산 준비 상태에선 다른 옵션 안 보임
+
+                // 자궁 적출도 함께 내보낸다.
+                //
+                // 이전에는 여기서 바로 yield break 했다. 그런데 출산 준비 상태에서
+                // 아기 꺼내기가 실패하는 조합(타 종족 혼혈 배아 등)에 걸리면
+                // **선택지가 아기 꺼내기 하나뿐이고 그것이 계속 실패해 영구 막힘이 됐다.**
+                // 적출은 자궁·배란·임신·출산준비 hediff 를 모두 지우므로 유일한 탈출구다.
+                // 다른 옵션(이식, 주입, 러빙)은 출산 직전에 어울리지 않으므로 그대로 막는다.
+                if (MechBabyValidator.HasWomb(target))
+                {
+                    yield return BuildRemoveWombOption(target, worker, isOverseer);
+                }
+
+                yield break;
             }
 
             // ===== 자궁 이식 =====
@@ -60,7 +73,14 @@ namespace MechBaby
             }
 
             // ===== 자궁 적출 =====
-            if (MechBabyValidator.HasWomb(target) && !MechBabyValidator.IsPregnant(target))
+            //
+            // 임신 중에도 보여 준다. 이전에는 임신 중이면 숨겼는데, 그 결과
+            // **출산에 도달하지 못한 임신이 영구 막힘이 됐다.** 아기 꺼내기는 출산 준비
+            // hediff 가 있어야 뜨고 자궁 적출은 임신 중이면 숨으니, 그 사이에 걸리면
+            // 빠져나갈 방법이 아예 없다(커뮤니티 제보: 타 종족 혼혈 배아로 막힘).
+            //
+            // 임신 중 적출은 되돌릴 수 없으므로 라벨에 중단임을 밝히고 확인 창을 거친다.
+            if (MechBabyValidator.HasWomb(target))
             {
                 yield return BuildRemoveWombOption(target, worker, isOverseer);
             }
@@ -289,7 +309,12 @@ namespace MechBaby
         // ============================================================
         private FloatMenuOption BuildRemoveWombOption(Pawn mech, Pawn worker, bool isOverseer)
         {
-            string label = "MechBaby_MenuRemoveWomb".Translate(mech.LabelShort);
+            // 임신 중 적출은 임신 중단이다. 라벨부터 다르게 보여 주어야
+            // 실수로 누르는 일이 없다.
+            bool pregnant = MechBabyValidator.IsPregnant(mech);
+            string label = pregnant
+                ? "MechBaby_MenuRemoveWombPregnant".Translate(mech.LabelShort)
+                : "MechBaby_MenuRemoveWomb".Translate(mech.LabelShort);
 
             if (!MechBabyValidator.IsDormant(mech))
             {
@@ -306,10 +331,26 @@ namespace MechBaby
 
             return new FloatMenuOption(label, delegate
             {
-                Job job = JobMaker.MakeJob(
-                    DefDatabase<JobDef>.GetNamed("MechBaby_DoRemoveWomb"), mech);
-                worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+                if (!pregnant)
+                {
+                    StartRemoveWomb(mech, worker);
+                    return;
+                }
+
+                Find.WindowStack.Add(
+                    Dialog_MessageBox.CreateConfirmation(
+                        "MechBaby_RemoveWombPregnantConfirm".Translate(
+                            mech.LabelShortCap),
+                        delegate { StartRemoveWomb(mech, worker); },
+                        destructive: true));
             }, MenuOptionPriority.High, null, mech);
+        }
+
+        private static void StartRemoveWomb(Pawn mech, Pawn worker)
+        {
+            Job job = JobMaker.MakeJob(
+                DefDatabase<JobDef>.GetNamed("MechBaby_DoRemoveWomb"), mech);
+            worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
         }
 
         // ============================================================

@@ -84,6 +84,9 @@ namespace MaidnoidAdventures
 
     public sealed partial class MaidnoidCampaignWorldComponent
     {
+        private const string ShepherdiOriginalLineageDefName =
+            "MaidnoidOriginal_Shepherdi";
+
         private List<MaidnoidOriginalRecord> originalRecords =
             new List<MaidnoidOriginalRecord>();
         private List<string> endingOriginalLineageDefNames =
@@ -161,6 +164,16 @@ namespace MaidnoidAdventures
                 }
 
                 // 한 번 등록된 계보는 소실돼도 다음 양산형에게 승계하지 않는다.
+                return false;
+            }
+
+            // 5-6의 임시 생산 해금으로 먼저 만든 재현 모델은 원본 코어가
+            // 아니다. 6장에서 물리적 원본 코어를 설치하기 전에는 이 계보의
+            // 오리지널 슬롯을 자동 등록하지 않는다.
+            if (lineage.defName == ShepherdiOriginalLineageDefName
+                && !HasMilestone(
+                    MaidnoidMilestone.ShepherdiOriginalRestored))
+            {
                 return false;
             }
 
@@ -355,6 +368,11 @@ namespace MaidnoidAdventures
                 }
 
                 InitializeEndingOriginalRoster();
+                if (!HasMilestone(
+                        MaidnoidMilestone.ShepherdiOriginalRestored))
+                {
+                    ClearPrematureShepherdiOriginalSlot();
+                }
 
                 // 기존 저장 이관: 기록이 없는 계보만 현재 보유 개체 중 가장 오래된 ID를 등록한다.
                 // 이미 소실 기록이 있는 계보는 절대로 다시 채우지 않는다.
@@ -390,7 +408,50 @@ namespace MaidnoidAdventures
                         }
                     }
                 }
+
+                // The original registry is now fully available. This repairs
+                // saves that completed the recall with an early prototype but
+                // did not receive the gated Buster milestone.
+                if (MaidnoidSortieTraumaProgression.CanUnlockBuster(this))
+                {
+                    TryCompleteMilestone(
+                        MaidnoidMilestone.SortieBusterUnlocked);
+                }
             });
+        }
+
+        private void ClearPrematureShepherdiOriginalSlot()
+        {
+            if (originalRecords == null)
+            {
+                return;
+            }
+
+            for (int index = originalRecords.Count - 1;
+                index >= 0;
+                index--)
+            {
+                MaidnoidOriginalRecord record = originalRecords[index];
+                if (record?.Lineage?.defName
+                    != ShepherdiOriginalLineageDefName)
+                {
+                    continue;
+                }
+
+                Pawn pawn = record.Pawn;
+                HediffDef marker = MaidnoidOriginalDefOf
+                    .MaidnoidAdventures_OriginalMaidnoid;
+                Hediff hediff = marker == null
+                    ? null
+                    : pawn?.health?.hediffSet
+                        ?.GetFirstHediffOfDef(marker);
+                if (hediff != null)
+                {
+                    pawn.health.RemoveHediff(hediff);
+                }
+
+                originalRecords.RemoveAt(index);
+            }
         }
 
         private void QueueOriginalBackup(

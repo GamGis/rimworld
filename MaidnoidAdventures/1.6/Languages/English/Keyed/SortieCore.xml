@@ -7,4 +7,5 @@
   <MaidnoidAdventures_SortieCore_Inspect>Restored Lionheart cores: {0}/{1}</MaidnoidAdventures_SortieCore_Inspect>
   <MaidnoidAdventures_SortieCore_Delivered>{0} returned a Lionheart subcore to {1}. Combat systems are restoring ({2}/{3}).</MaidnoidAdventures_SortieCore_Delivered>
   <MaidnoidAdventures_SortieCore_FullyRestored>{0}'s ten Lionheart subcores have fully synchronized.</MaidnoidAdventures_SortieCore_FullyRestored>
+  <MaidnoidAdventures_SortieCore_TraumaReady>{0} has recovered every core. She can now face the last memory together with her controller.</MaidnoidAdventures_SortieCore_TraumaReady>
 </LanguageData>

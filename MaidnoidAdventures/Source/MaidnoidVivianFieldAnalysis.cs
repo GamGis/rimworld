@@ -16,12 +16,17 @@ namespace MaidnoidAdventures
             || MaidnoidFieldAnalysisUtility.IsActive
             || MaidnoidVivianDirectLinkReviewUtility.IsActive;
 
-        public static void NotifyDossierSubmitted()
+        public static void NotifyDossiersSubmitted(int count)
         {
-            MaidnoidDossierTrialUtility.NotifyDossierSubmitted();
-            MaidnoidFieldAnalysisUtility.NotifyDossierSubmitted();
+            if (count <= 0)
+            {
+                return;
+            }
+
+            MaidnoidDossierTrialUtility.NotifyDossiersSubmitted(count);
+            MaidnoidFieldAnalysisUtility.NotifyDossiersSubmitted(count);
             MaidnoidVivianDirectLinkReviewUtility
-                .NotifyDossierSubmitted();
+                .NotifyDossiersSubmitted(count);
         }
     }
 
@@ -290,7 +295,7 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        public static void NotifyDossierSubmitted()
+        public static void NotifyDossiersSubmitted(int count)
         {
             Quest quest = FindActiveQuest();
             if (quest == null)
@@ -305,7 +310,7 @@ namespace MaidnoidAdventures
                 if (parts[index]
                     is QuestPart_MaidnoidVivianFieldAnalysis part)
                 {
-                    part.NotifyDossierSubmitted();
+                    part.NotifyDossiersSubmitted(count);
                     return;
                 }
             }
@@ -315,7 +320,7 @@ namespace MaidnoidAdventures
     public sealed class QuestPart_MaidnoidVivianFieldAnalysis
         : QuestPartActivable
     {
-        public int requiredDossiers = 3;
+        public int requiredDossiers = 10;
 
         private int submittedDossiers;
         private bool completed;
@@ -327,14 +332,16 @@ namespace MaidnoidAdventures
                     submittedDossiers,
                     requiredDossiers);
 
-        public void NotifyDossierSubmitted()
+        public void NotifyDossiersSubmitted(int count)
         {
-            if (completed)
+            if (completed || count <= 0)
             {
                 return;
             }
 
-            submittedDossiers++;
+            submittedDossiers = System.Math.Min(
+                requiredDossiers,
+                submittedDossiers + count);
             if (submittedDossiers >= requiredDossiers)
             {
                 CompleteAnalysis();
@@ -367,7 +374,7 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref requiredDossiers,
                 "requiredDossiers",
-                3);
+                10);
             Scribe_Values.Look(
                 ref submittedDossiers,
                 "submittedDossiers",
@@ -389,7 +396,7 @@ namespace MaidnoidAdventures
         : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public int requiredDossiers = 3;
+        public int requiredDossiers = 10;
 
         protected override bool TestRunInt(Slate slate)
         {

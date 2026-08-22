@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_VivianResearch_Give>Ask {0} to review a research dossier</MaidnoidAdventures_VivianResearch_Give>
-  <MaidnoidAdventures_VivianResearch_NoDossier>no reachable research dossier</MaidnoidAdventures_VivianResearch_NoDossier>
+  <MaidnoidAdventures_VivianResearch_Give>Deliver {1} research dossiers to {0}</MaidnoidAdventures_VivianResearch_Give>
+  <MaidnoidAdventures_VivianResearch_NoDossier>no reachable stack of {0} research dossiers</MaidnoidAdventures_VivianResearch_NoDossier>
   <MaidnoidAdventures_VivianResearch_Complete>the research collaboration network is already complete</MaidnoidAdventures_VivianResearch_Complete>
   <MaidnoidAdventures_VivianResearch_Unavailable>this mech cannot review research dossiers</MaidnoidAdventures_VivianResearch_Unavailable>
   <MaidnoidAdventures_VivianResearch_Inspect>Reviewed research dossiers: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
-  <MaidnoidAdventures_VivianResearch_Delivered>{0} delivered a research dossier to {1}. Her research systems are becoming more precise. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
+  <MaidnoidAdventures_VivianResearch_Delivered>{0} delivered a batch of research dossiers to {1}. Her research systems are becoming more precise. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
   <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}'s research collaboration network is complete. She can now tune three mechanoids at once.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
   <MaidnoidAdventures_VivianResearch_Milestone>{0}'s processing architecture has expanded another tier. (research dossiers: {1})</MaidnoidAdventures_VivianResearch_Milestone>
   <MaidnoidAdventures_VivianResearch_SkillBonusDesc>Every ten research dossiers raise this unit's mechanoid skill level by 1 (up to +4).</MaidnoidAdventures_VivianResearch_SkillBonusDesc>

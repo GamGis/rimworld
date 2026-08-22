@@ -533,33 +533,42 @@ namespace MaidnoidAdventures
                     new TargetInfo(targetMap.Center, targetMap));
             }
 
-            if (now < raidTick
-                || !MaidnoidCampaignThreatUtility.CanLaunch(
+            if (now < raidTick)
+            {
+                return;
+            }
+
+            Faction faction =
+                MaidnoidChapterOneUtility.FindLivingFaction(
+                    MaidnoidMagnaChapterUtility.ShenlongFactionDefName);
+            if (TryAdoptExistingRaid(faction))
+            {
+                return;
+            }
+
+            if (!MaidnoidCampaignThreatUtility.CanLaunch(
                     targetMap,
                     quest.id))
             {
                 return;
             }
 
-            if (!TryStartRaid())
+            if (!TryStartRaid(faction))
             {
                 raidTick = now + RetryTicks;
             }
         }
 
-        private bool TryStartRaid()
+        private bool TryStartRaid(Faction faction)
         {
-            Faction faction =
-                MaidnoidChapterOneUtility.FindLivingFaction(
-                    MaidnoidMagnaChapterUtility.ShenlongFactionDefName);
             if (faction == null || targetMap == null)
             {
                 return false;
             }
 
             var before = new HashSet<int>();
-            IReadOnlyList<Pawn> mapPawns =
-                targetMap.mapPawns.AllPawnsSpawned;
+            var mapPawns = new List<Pawn>();
+            CollectMapPawns(targetMap, mapPawns);
             for (int index = 0; index < mapPawns.Count; index++)
             {
                 before.Add(mapPawns[index].thingIDNumber);
@@ -577,9 +586,9 @@ namespace MaidnoidAdventures
             parms.points =
                 MaidnoidCampaignThreatUtility.ApplyChapterBudget(
                     parms.points,
-                    0.8f,
-                    450f,
-                    1200f);
+                    1.35f,
+                    850f,
+                    2200f);
 
             if (!RimWorld.IncidentDefOf.RaidEnemy.Worker.TryExecute(
                     parms))
@@ -588,12 +597,67 @@ namespace MaidnoidAdventures
             }
 
             trackedRaiders.Clear();
-            mapPawns = targetMap.mapPawns.AllPawnsSpawned;
+            CollectMapPawns(targetMap, mapPawns);
             for (int index = 0; index < mapPawns.Count; index++)
             {
                 Pawn pawn = mapPawns[index];
                 if (!before.Contains(pawn.thingIDNumber)
                     && pawn.Faction == faction)
+                {
+                    trackedRaiders.Add(pawn);
+                }
+            }
+
+            if (trackedRaiders.Count == 0)
+            {
+                return false;
+            }
+
+            stage = MaidnoidMagnaFieldTestStage.Active;
+            raidTick = -1;
+            return true;
+        }
+
+        // EdgeDropGroups는 사건 실행 직후 폰을 지도에 Spawn하지 않고
+        // DropPodIncoming의 ThingOwner 안에 둔다. 지도에 직접 스폰된 폰만 보면
+        // 성공한 강하를 실패로 오인해 같은 습격을 계속 재발주하게 된다.
+        private static void CollectMapPawns(Map map, List<Pawn> pawns)
+        {
+            pawns.Clear();
+            if (!MaidnoidMapValidity.Exists(map))
+            {
+                return;
+            }
+
+            ThingOwnerUtility.GetAllThingsRecursively(
+                map,
+                ThingRequest.ForGroup(ThingRequestGroup.Pawn),
+                pawns,
+                allowUnreal: true,
+                passCheck: null,
+                alsoGetSpawnedThings: true);
+        }
+
+        // 구버전에서 포드 내부 병력을 놓쳐 Warning 단계에 남은 저장을 회복한다.
+        // 다음 재시도 시점에 이미 지도에 도착했거나 아직 포드 안에 있는 셴롱 병력을
+        // 이 퀘스트의 단일 웨이브로 인계받아 추가 강하를 막는다.
+        private bool TryAdoptExistingRaid(Faction faction)
+        {
+            if (faction == null || targetMap == null)
+            {
+                return false;
+            }
+
+            var candidates = new List<Pawn>();
+            CollectMapPawns(targetMap, candidates);
+            trackedRaiders.Clear();
+            for (int index = 0; index < candidates.Count; index++)
+            {
+                Pawn pawn = candidates[index];
+                if (pawn?.Faction == faction
+                    && !pawn.Destroyed
+                    && !pawn.Dead
+                    && !pawn.Downed)
                 {
                     trackedRaiders.Add(pawn);
                 }
@@ -621,12 +685,17 @@ namespace MaidnoidAdventures
                  index--)
             {
                 Pawn pawn = trackedRaiders[index];
+                Map pawnMap = pawn?.MapHeld;
+                if (pawn != null && pawnMap == null)
+                {
+                    pawnMap = ThingOwnerUtility.GetRootMap(pawn);
+                }
+
                 if (pawn == null
                     || pawn.Destroyed
                     || pawn.Dead
                     || pawn.Downed
-                    || !pawn.Spawned
-                    || pawn.Map != targetMap
+                    || pawnMap != targetMap
                     || pawn.Faction == Faction.OfPlayer)
                 {
                     trackedRaiders.RemoveAt(index);

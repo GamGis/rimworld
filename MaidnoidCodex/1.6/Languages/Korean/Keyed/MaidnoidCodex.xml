@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidCodex_Title>메이드노이드 도감</MaidnoidCodex_Title>
   <MaidnoidCodex_Refresh>기록 갱신</MaidnoidCodex_Refresh>
@@ -39,4 +39,5 @@
   <MaidnoidCodex_TagBandwidth>대역폭{0}</MaidnoidCodex_TagBandwidth>
   <MaidnoidCodex_ProgressOwnedOnly>보유 {0}/{1}</MaidnoidCodex_ProgressOwnedOnly>
   <MaidnoidCodex_SearchEmpty>검색 결과가 없습니다.</MaidnoidCodex_SearchEmpty>
+  <MaidnoidCodex_Division_All>전체</MaidnoidCodex_Division_All>
 </LanguageData>

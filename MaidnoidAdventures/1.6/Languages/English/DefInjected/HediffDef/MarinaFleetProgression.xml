@@ -23,4 +23,6 @@
   <MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>basic bridge link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>
   <MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>operational record link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>
   <MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>pioneer fleet link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>
+  <MaidnoidAdventures_DecisiveSisterCore.label>sister-captain core</MaidnoidAdventures_DecisiveSisterCore.label>
+  <MaidnoidAdventures_DecisiveSisterCore.description>A decisive-form core that combines the final tuning data of ST-04 and ST-05. The two sisters now share the same specification for fire control, gravship piloting, and aquatic survey calculations.</MaidnoidAdventures_DecisiveSisterCore.description>
 </LanguageData>

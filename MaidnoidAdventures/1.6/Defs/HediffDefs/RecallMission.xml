@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 회상 임무 전용 헤디프.
+       환영 표식과 성능 감산을 하나로 묶는다. 둘을 나누면 한쪽만 붙은 개체가 생기고,
+       그러면 원작 마그나 포트리스 점수 억제가 새어 나간다. -->
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_RecallEcho</defName>
+    <label>잔상</label>
+    <description>과거의 한 장면에서 떨어져 나온 잔상입니다. 형태는 그때 그대로지만 실체가 아니며, 본래 위력의 극히 일부만 남아 있습니다.</description>
+    <hediffClass>MaidnoidAdventures.Hediff_MaidnoidRecallEcho</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <!-- 마그나 포트리스는 combatPower 1500 급이다. 그대로 두면 회상이 아니라 처형이 된다.
+             체력과 화력을 함께 깎되 완전한 무력화는 피한다. 위협이 없으면
+             통제관이 위험해지지 않고, 그러면 이 임무의 해제 트리거가 발동하지 않는다. -->
+        <statFactors>
+          <IncomingDamageFactor>1.6</IncomingDamageFactor>
+          <MoveSpeed>0.75</MoveSpeed>
+          <ShootingAccuracyPawn>0.55</ShootingAccuracyPawn>
+          <MeleeDamageFactor>0.35</MeleeDamageFactor>
+          <MeleeHitChance>0.6</MeleeHitChance>
+          <RangedWeapon_DamageMultiplier>0.35</RangedWeapon_DamageMultiplier>
+          <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 거대한 Mech_Zerosix 한 기에만 더해지는 추가 감산.
+       원본의 체력 배율 32와 장갑을 그대로 두면 2인 회상 전투로는 끝낼 수 없다. -->
+  <HediffDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_RecallCoreEcho</defName>
+    <label>무너지는 요새의 잔상</label>
+    <description>형체는 거대하지만 기억이 붙잡아 둔 외곽만 남아 있습니다.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>-1.0</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-1.2</ArmorRating_Blunt>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>3.0</IncomingDamageFactor>
+          <MoveSpeed>0.55</MoveSpeed>
+          <ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
+          <MeleeDamageFactor>0.5</MeleeDamageFactor>
+          <RangedWeapon_DamageMultiplier>0.5</RangedWeapon_DamageMultiplier>
+          <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 전열 환영이 사라질 때까지 고스트 마그나를 마지막 장면으로 묶는다. -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_RecallEchoDormant</defName>
+    <label>희미한 중심</label>
+    <description>다른 잔상들이 사라질 때까지 형체를 갖추지 못합니다.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.01</MoveSpeed>
+          <MeleeDamageFactor>0.01</MeleeDamageFactor>
+          <RangedWeapon_DamageMultiplier>0.01</RangedWeapon_DamageMultiplier>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 1막에서 솔티에게 걸리는 상태.
+       플레이어가 조작으로 푸는 것이 아니라 통제관이 위험해져야 풀린다.
+       이 트리거가 임무의 전부다. -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_RecallFrozen</defName>
+    <label>얼어붙음</label>
+    <description>눈앞의 형상이 그날과 겹쳐 몸이 말을 듣지 않습니다. 지켜야 할 것이 눈앞에서 위험해지면 풀립니다.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.4</MoveSpeed>
+          <ShootingAccuracyPawn>0.35</ShootingAccuracyPawn>
+          <MeleeHitChance>0.4</MeleeHitChance>
+          <AimingDelayFactor>2.0</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 해제 직후 짧게 붙는 상태. 그 순간을 연출로 표시한다. -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_RecallResolve</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>멈추지 않는다</label>
+    <description>지켜야 할 것이 눈앞에 있습니다. 이번에는 움직입니다.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500~7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.25</MoveSpeed>
+          <ShootingAccuracyPawn>1.2</ShootingAccuracyPawn>
+          <MeleeHitChance>1.2</MeleeHitChance>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 통제관이 피해 처리 중 사망해 귀환 로직보다 먼저 소실되는 창을 닫는다.
+       회상에서 생긴 상처와 결손은 귀환 스냅샷이 정리하므로 영구 보상이 아니다. -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_RecallParticipantProtection</defName>
+    <label>회상 보호</label>
+    <description>이곳에서 입은 손상은 기억 밖으로 따라오지 않습니다.</description>
+    <isBad>false</isBad>
+    <preventsDeath>true</preventsDeath>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.35</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

@@ -4,6 +4,8 @@
   <MaidnoidAdventures_FormSwitch_IntegrateDesc>Integrate {0}'s decisive-form performance and base-form abilities into one chassis. The chassis is upgraded only once; afterward, changing forms affects appearance only.</MaidnoidAdventures_FormSwitch_IntegrateDesc>
   <MaidnoidAdventures_FormSwitch_IntegrateConfirm>Permanently integrate {0}'s capabilities into the {1} chassis.\n\nName, relations, mission progress, and control group will carry over. Chassis damage will not be copied to the new upgraded chassis. You will then be able to choose freely between the base and decisive appearances.\n\nProceed?</MaidnoidAdventures_FormSwitch_IntegrateConfirm>
   <MaidnoidAdventures_FormSwitch_IntegrateDone>{0}'s decisive specifications have been integrated.</MaidnoidAdventures_FormSwitch_IntegrateDone>
+  <MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>{0}'s decisive specifications have been integrated. Materials consumed: {1}</MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>
+  <MaidnoidAdventures_FormSwitch_Appearance>Appearance: {0}</MaidnoidAdventures_FormSwitch_Appearance>
   <MaidnoidAdventures_FormSwitch_AppearanceBase>Use base appearance</MaidnoidAdventures_FormSwitch_AppearanceBase>
   <MaidnoidAdventures_FormSwitch_AppearanceDecisive>Use decisive appearance</MaidnoidAdventures_FormSwitch_AppearanceDecisive>
   <MaidnoidAdventures_FormSwitch_AppearanceDesc>Change only the displayed appearance while keeping all performance and abilities intact.</MaidnoidAdventures_FormSwitch_AppearanceDesc>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -182,15 +182,30 @@ namespace MaidnoidAdventures
             }
         }
 
+        // 모든 사단을 한 목록으로 보는 가상 탭.
+        //
+        // 실제 사단이 아니라 화면에만 존재한다. 어떤 entry 도 이 값을 DivisionId 로 갖지 않으므로
+        // 분류 로직(정렬, 기즈모 진입 등)은 전혀 건드리지 않아도 된다.
+        // 필터하는 쪽에서만 "이 값이면 사단으로 거르지 않는다"고 처리한다.
+        public const string AllDivisionId = "All";
+
         public static IReadOnlyList<string> InstalledDivisions
         {
             get
             {
                 EnsureBuilt();
-                return DivisionOrder
+                var installed = DivisionOrder
                     .Where(division => entries.Any(
                         entry => entry.DivisionId == division))
                     .ToList();
+
+                // 사단이 하나뿐이면 전체 탭이 그 탭과 같은 내용이라 의미가 없다.
+                if (installed.Count > 1)
+                {
+                    installed.Insert(0, AllDivisionId);
+                }
+
+                return installed;
             }
         }
 
@@ -573,16 +588,34 @@ namespace MaidnoidAdventures
             var counts = new Dictionary<string, int>(StringComparer.Ordinal);
             foreach (Pawn pawn in SnapshotOwnedPawns())
             {
-                counts.TryGetValue(pawn.def.defName, out int count);
-                MaidnoidCodexEntry entry = MaidnoidCodexCatalog.Entries
-                    .FirstOrDefault(candidate =>
-                        candidate.DefName == pawn.def.defName);
-                counts[pawn.def.defName] = entry?.Named == true
-                    ? 1
-                    : count + 1;
+                AddOwnedCount(counts, pawn.def.defName);
+
+                // 결전형은 기본형의 기억과 인격을 유지한 한 기체다. 실제 PawnDef는
+                // 결전형 하나뿐이어도 도감에서는 획득한 두 외형을 모두 보유로 표시한다.
+                MaidnoidFormPair pair = MaidnoidFormSwitchUtility.FindPair(
+                    pawn, out bool isDecisive);
+                if (isDecisive && pair != null)
+                {
+                    AddOwnedCount(counts, pair.BaseDefName);
+                }
             }
 
             return counts;
+        }
+
+        private static void AddOwnedCount(
+            Dictionary<string, int> counts,
+            string defName)
+        {
+            if (defName.NullOrEmpty())
+            {
+                return;
+            }
+
+            counts.TryGetValue(defName, out int count);
+            MaidnoidCodexEntry entry = MaidnoidCodexCatalog.Entries
+                .FirstOrDefault(candidate => candidate.DefName == defName);
+            counts[defName] = entry?.Named == true ? 1 : count + 1;
         }
 
         public static Pawn FindOwnedPawn(string defName)
@@ -670,6 +703,8 @@ namespace MaidnoidAdventures
         private Vector2 massScroll;
         private Vector2 namedScroll;
         private Vector2 detailScroll;
+        private string searchQuery = string.Empty;
+        private string tagInput = string.Empty;
         private Dictionary<string, int> ownedCounts =
             new Dictionary<string, int>();
 
@@ -843,9 +878,20 @@ namespace MaidnoidAdventures
         {
             Widgets.DrawMenuSection(rect);
             Rect inner = rect.ContractedBy(12f);
+            // 전체 탭은 사단으로 거르지 않는다. Entries 가 이미 사단 순으로 정렬되어 있어
+            // 목록에서도 사단별로 묶여 나온다.
+            bool allDivisions =
+                selectedDivision == MaidnoidCodexCatalog.AllDivisionId;
             List<MaidnoidCodexEntry> divisionEntries =
                 MaidnoidCodexCatalog.Entries
-                    .Where(entry => entry.DivisionId == selectedDivision)
+                    .Where(entry => allDivisions
+                        || entry.DivisionId == selectedDivision)
+                    .Where(entry => MaidnoidCodexTags.MatchesSearch(
+                        entry,
+                        MaidnoidCodexUtility.GetState(
+                            entry,
+                            OwnedCount(entry.DefName)),
+                        searchQuery))
                     .ToList();
             List<MaidnoidCodexEntry> massEntries = divisionEntries
                 .Where(entry => !entry.Named)
@@ -874,11 +920,32 @@ namespace MaidnoidAdventures
                     owned));
             Text.Anchor = TextAnchor.UpperLeft;
             Text.Font = GameFont.Small;
+            DrawSearchBar(
+                new Rect(inner.x, inner.y + 26f, inner.width, 26f));
+
+            if (divisionEntries.Count == 0)
+            {
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = Color.gray;
+                Widgets.Label(
+                    new Rect(
+                        inner.x,
+                        inner.y + 58f,
+                        inner.width,
+                        inner.height - 58f),
+                    searchQuery.NullOrEmpty()
+                        ? "MaidnoidAdventures_Codex_Empty".Translate()
+                        : "MaidnoidAdventures_Codex_SearchEmpty".Translate());
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
+                return;
+            }
+
             Rect massRect = new Rect(
                 inner.x,
-                inner.y + 26f,
+                inner.y + 58f,
                 inner.width,
-                Mathf.Max(120f, inner.height - NamedStripHeight - 34f));
+                Mathf.Max(120f, inner.height - NamedStripHeight - 66f));
             DrawMassGrid(massRect, massEntries);
 
             float namedY = massRect.yMax + 8f;
@@ -891,6 +958,185 @@ namespace MaidnoidAdventures
                 inner.width,
                 inner.yMax - namedY - 24f);
             DrawNamedStrip(namedRect, namedEntries);
+        }
+
+        // 이름, 일련번호, 자동 태그와 개인 태그를 한꺼번에 찾는다.
+        // 여러 낱말은 모두 만족해야 하므로 "운반 동생"처럼 좁힐 수 있다.
+        private void DrawSearchBar(Rect rect)
+        {
+            Rect clearRect = new Rect(
+                rect.xMax - 24f,
+                rect.y + 2f,
+                22f,
+                22f);
+            Rect fieldRect = new Rect(
+                rect.x,
+                rect.y,
+                rect.width - (searchQuery.NullOrEmpty() ? 0f : 28f),
+                26f);
+
+            string next = Widgets.TextField(fieldRect, searchQuery);
+            if (next != searchQuery)
+            {
+                searchQuery = next;
+                massScroll = Vector2.zero;
+                namedScroll = Vector2.zero;
+            }
+
+            if (searchQuery.NullOrEmpty())
+            {
+                Color previous = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.35f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(
+                    new Rect(
+                        fieldRect.x + 6f,
+                        fieldRect.y,
+                        fieldRect.width - 12f,
+                        26f),
+                    "MaidnoidAdventures_Codex_SearchHint".Translate());
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = previous;
+            }
+            else if (Widgets.ButtonText(clearRect, "x"))
+            {
+                searchQuery = string.Empty;
+                massScroll = Vector2.zero;
+                namedScroll = Vector2.zero;
+            }
+        }
+
+        // 자동 태그는 회색, 개인 태그는 파랑으로 표시한다. 개인 태그만
+        // 클릭해서 지울 수 있고 입력창의 엔터나 + 버튼으로 추가한다.
+        private float DrawTagSection(Rect rect, MaidnoidCodexEntry entry)
+        {
+            const float chipHeight = 22f;
+            const float chipGap = 4f;
+            const float rowGap = 3f;
+
+            float x = rect.x;
+            float y = rect.y;
+            bool drewChip = false;
+
+            void Chip(string text, bool personal)
+            {
+                float width = Mathf.Min(
+                    rect.width,
+                    Text.CalcSize(text).x + 16f);
+                if (x + width > rect.xMax && x > rect.x)
+                {
+                    x = rect.x;
+                    y += chipHeight + rowGap;
+                }
+
+                Rect chip = new Rect(x, y, width, chipHeight);
+                Color previous = GUI.color;
+                GUI.color = personal
+                    ? new Color(0.35f, 0.62f, 0.92f, 0.30f)
+                    : new Color(1f, 1f, 1f, 0.10f);
+                Widgets.DrawBoxSolid(chip, GUI.color);
+                GUI.color = previous;
+
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(chip, text);
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.UpperLeft;
+
+                if (personal)
+                {
+                    TooltipHandler.TipRegion(
+                        chip,
+                        "MaidnoidAdventures_Codex_TagRemoveTip".Translate());
+                    if (Widgets.ButtonInvisible(chip))
+                    {
+                        MaidnoidCodexTags.RemovePersonalTag(
+                            entry.DefName,
+                            text);
+                    }
+                }
+
+                x += width + chipGap;
+                drewChip = true;
+            }
+
+            foreach (string tag in MaidnoidCodexTags.AutoTags(entry))
+            {
+                Chip(tag, false);
+            }
+            foreach (string tag in
+                     MaidnoidCodexTags.PersonalTags(entry.DefName).ToList())
+            {
+                Chip(tag, true);
+            }
+
+            if (drewChip)
+            {
+                y += chipHeight + rowGap;
+            }
+
+            Rect inputRect = new Rect(rect.x, y, rect.width - 56f, 24f);
+            Rect addRect = new Rect(rect.xMax - 52f, y, 24f, 24f);
+            Rect pickRect = new Rect(rect.xMax - 24f, y, 24f, 24f);
+
+            GUI.SetNextControlName("MaidnoidAdventuresCodexTagInput");
+            tagInput = Widgets.TextField(inputRect, tagInput);
+            if (tagInput.NullOrEmpty())
+            {
+                Color previous = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.35f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Text.Font = GameFont.Tiny;
+                Widgets.Label(
+                    new Rect(
+                        inputRect.x + 6f,
+                        inputRect.y,
+                        inputRect.width - 12f,
+                        24f),
+                    "MaidnoidAdventures_Codex_TagHint".Translate());
+                Text.Font = GameFont.Small;
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = previous;
+            }
+
+            bool submit = Event.current.type == EventType.KeyDown
+                && (Event.current.keyCode == KeyCode.Return
+                    || Event.current.keyCode == KeyCode.KeypadEnter)
+                && GUI.GetNameOfFocusedControl()
+                    == "MaidnoidAdventuresCodexTagInput";
+            if (Widgets.ButtonText(addRect, "+") || submit)
+            {
+                if (MaidnoidCodexTags.AddPersonalTag(
+                    entry.DefName,
+                    tagInput))
+                {
+                    tagInput = string.Empty;
+                }
+
+                if (submit)
+                {
+                    Event.current.Use();
+                }
+            }
+
+            List<string> known = MaidnoidCodexTags.AllPersonalTags();
+            if (Widgets.ButtonText(pickRect, "▾") && known.Count > 0)
+            {
+                var options = new List<FloatMenuOption>();
+                foreach (string tag in known)
+                {
+                    string captured = tag;
+                    options.Add(new FloatMenuOption(
+                        captured,
+                        () => MaidnoidCodexTags.AddPersonalTag(
+                            entry.DefName,
+                            captured)));
+                }
+
+                Find.WindowStack.Add(new FloatMenu(options));
+            }
+
+            return y + 24f + 8f - rect.y;
         }
 
         private void DrawMassGrid(
@@ -1060,20 +1306,36 @@ namespace MaidnoidAdventures
             Text.Font = GameFont.Small;
             textY += 34f;
 
+            float tagHeight = DrawTagSection(
+                new Rect(inner.x, textY, inner.width, 0f),
+                selectedEntry);
+            textY += tagHeight;
+
             string status = StateLabel(selectedEntry, state, owned);
             string production = ProductionLabel(selectedEntry);
             string description = state == MaidnoidCodexState.Unknown
                 ? "MaidnoidAdventures_Codex_UnknownDescription".Translate()
                 : selectedEntry.Description;
+            string unlockBenefit = state == MaidnoidCodexState.Unknown
+                ? null
+                : MaidnoidLateRoleRewards.For(selectedEntry);
 
             // 미조우 기체는 정체를 감춰야 하므로 요약도 보여 주지 않는다.
             string summary = state == MaidnoidCodexState.Unknown
                 ? null
                 : SummaryBlock(selectedEntry);
-            string body = summary.NullOrEmpty()
-                ? status + "\n" + production + "\n\n" + description
-                : status + "\n" + production + "\n\n" + summary
-                    + "\n\n" + description;
+            string body = status + "\n" + production;
+            if (!unlockBenefit.NullOrEmpty())
+            {
+                body += "\n" + unlockBenefit;
+            }
+
+            if (!summary.NullOrEmpty())
+            {
+                body += "\n\n" + summary;
+            }
+
+            body += "\n\n" + description;
             const float infoButtonHeight = 34f;
             const float infoButtonGap = 8f;
             float scrollHeight = inner.yMax - textY;
@@ -1081,6 +1343,21 @@ namespace MaidnoidAdventures
             if (canInspect)
             {
                 scrollHeight -= infoButtonHeight + infoButtonGap;
+            }
+
+            // 완료한 외전 다시 보기. 미조우 기체는 정체를 감춰야 하므로 제외.
+            // 완료 처리와 보상은 다시 주지 않는다(워커의 replay 경로).
+            List<MaidnoidSideStoryDef> replayStories =
+                canInspect
+                    ? MaidnoidSideStoryUtility.CompletedStoriesForDef(
+                        selectedEntry.DefName)
+                    : new List<MaidnoidSideStoryDef>();
+            const float replayButtonHeight = 30f;
+            const float replayButtonGap = 4f;
+            if (replayStories.Count > 0)
+            {
+                scrollHeight -= replayStories.Count
+                    * (replayButtonHeight + replayButtonGap);
             }
 
             float viewHeight = Mathf.Max(
@@ -1095,6 +1372,25 @@ namespace MaidnoidAdventures
             Widgets.BeginScrollView(scrollRect, ref detailScroll, viewRect);
             Widgets.Label(viewRect, body);
             Widgets.EndScrollView();
+
+            float replayY = inner.yMax - infoButtonHeight
+                - replayStories.Count * (replayButtonHeight + replayButtonGap);
+            for (int index = 0; index < replayStories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = replayStories[index];
+                Rect replayRect = new Rect(
+                    inner.x,
+                    replayY + index * (replayButtonHeight + replayButtonGap),
+                    inner.width,
+                    replayButtonHeight);
+                if (Widgets.ButtonText(
+                        replayRect,
+                        "MaidnoidAdventures_Codex_ReplayStory".Translate(
+                            story.LabelCap)))
+                {
+                    story.Worker?.Replay(story);
+                }
+            }
 
             if (canInspect
                 && Widgets.ButtonImageWithBG(
@@ -1305,8 +1601,8 @@ namespace MaidnoidAdventures
                     entry.ProductionRecipe.LabelCap);
         }
 
-        // 한눈에 보는 요약 세 줄. 스탯 전체는 아래 `기체 정보 열기`가 담당하므로 여기서는
-        // 도감에서 실제로 비교하게 되는 값만 남긴다. 값이 없는 줄은 아예 빼서 빈 항목을 만들지 않는다.
+        // 작업과 대역폭은 자동 태그가 담당한다. 같은 값을 본문에도 반복하면
+        // 화면만 길어지므로 태그로 만들기 어려운 배양 재료만 남긴다.
         private static string SummaryBlock(MaidnoidCodexEntry entry)
         {
             ThingDef def = entry?.ThingDef;
@@ -1316,24 +1612,6 @@ namespace MaidnoidAdventures
             }
 
             var lines = new List<string>();
-
-            List<WorkTypeDef> works = def.race?.mechEnabledWorkTypes;
-            if (!works.NullOrEmpty())
-            {
-                lines.Add("MaidnoidAdventures_Codex_SummaryWork".Translate(
-                    works
-                        .Select(work => (work.labelShort.NullOrEmpty()
-                            ? work.label
-                            : work.labelShort).CapitalizeFirst())
-                        .ToCommaList()));
-            }
-
-            float bandwidth = def.GetStatValueAbstract(StatDefOf.BandwidthCost);
-            if (bandwidth > 0f)
-            {
-                lines.Add("MaidnoidAdventures_Codex_SummaryBandwidth".Translate(
-                    bandwidth.ToString("0.##")));
-            }
 
             List<IngredientCount> ingredients =
                 entry.ProductionRecipe?.ingredients;

@@ -7,7 +7,11 @@
   <MaidnoidAdventures_Leisure_NotHungry>지금은 함께 식사할 만큼 배가 고프지 않습니다.</MaidnoidAdventures_Leisure_NotHungry>
   <MaidnoidAdventures_Leisure_NoFood>먹을 수 있는 식사를 찾지 못했습니다.</MaidnoidAdventures_Leisure_NoFood>
   <MaidnoidAdventures_Leisure_GroupTitle>따라나선 메이드노이드들</MaidnoidAdventures_Leisure_GroupTitle>
-  <MaidnoidAdventures_Leisure_GroupPrompt>{0}(와)과 {2}(을)를 하려던 참에 {1}(이)가 관심을 보입니다. 모두 함께 갈까요?</MaidnoidAdventures_Leisure_GroupPrompt>
+  <MaidnoidAdventures_Leisure_GroupPrompt>{0}(와)과 {2}, {1}(이)가 관심을 보입니다. 모두 함께 갈까요?</MaidnoidAdventures_Leisure_GroupPrompt>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Meal>함께 식사하려던 도중</MaidnoidAdventures_Leisure_GroupInvitation_Meal>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Walk>함께 산책하려던 도중</MaidnoidAdventures_Leisure_GroupInvitation_Walk>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Nap>곁에서 잠시 쉬려던 도중</MaidnoidAdventures_Leisure_GroupInvitation_Nap>
+  <MaidnoidAdventures_Leisure_GroupInvitation_Generic>함께 시간을 보내려던 도중</MaidnoidAdventures_Leisure_GroupInvitation_Generic>
   <MaidnoidAdventures_Leisure_Together>다 같이 간다</MaidnoidAdventures_Leisure_Together>
   <MaidnoidAdventures_Leisure_Alone>둘만 간다</MaidnoidAdventures_Leisure_Alone>
   <MaidnoidAdventures_Leisure_ResultTitle>{0}의 기록</MaidnoidAdventures_Leisure_ResultTitle>
@@ -73,6 +77,9 @@
   <MaidnoidAdventures_Leisure_Shepherdi_Meal_Story>{1}(은)는 {0}의 식사량과 컨디션부터 세심하게 살폈습니다. 걱정만 하다 자기 몫을 잊자, 이번에는 {0}(이)가 접시를 밀어 주었습니다.</MaidnoidAdventures_Leisure_Shepherdi_Meal_Story>
   <MaidnoidAdventures_Leisure_Shepherdi_Walk_Story>{1}(은)는 지나치는 정착민마다 건강을 묻느라 산책 속도가 느렸습니다. 그래도 마지막에는 {0}에게만 들릴 목소리로 “오늘은 제가 돌봄을 받았네요.”라고 말했습니다.</MaidnoidAdventures_Leisure_Shepherdi_Walk_Story>
   <MaidnoidAdventures_Leisure_Shepherdi_Nap_Story>{1}(은)는 {0}에게 담요를 덮어 주고 호흡이 고르게 될 때까지 곁에 있었습니다. 한참 뒤 자신도 기대어 눈을 감았고, 둘 다 오랜만에 아무도 잃지 않는 꿈을 꾸었습니다.</MaidnoidAdventures_Leisure_Shepherdi_Nap_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Meal_Story>{1}(은)는 {0}의 접시를 살피다 손을 멈추고 무엇을 더 먹고 싶은지 먼저 물었습니다. 대답을 들은 뒤에야 음식을 덜어 주며, “돌봄도 물어보는 데서 시작해야겠지.”라고 웃었습니다.</MaidnoidAdventures_Leisure_Magellan_Meal_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Walk_Story>{1}(은)는 길의 위험한 곳을 먼저 살피면서도 {0}의 걸음보다 앞서가지 않았습니다. 가고 싶은 방향을 번갈아 고르자 평범한 산책길이 두 사람이 함께 만든 작은 피난 항로가 되었습니다.</MaidnoidAdventures_Leisure_Magellan_Walk_Story>
+  <MaidnoidAdventures_Leisure_Magellan_Nap_Story>{1}(은)는 이불을 덮어 주기 전에 괜찮은지 먼저 물었습니다. 허락을 받은 뒤 조용히 곁에 앉아 이름을 한 번 불러 주었고, 그 뒤로는 깰 때까지 아무 말도 하지 않았습니다.</MaidnoidAdventures_Leisure_Magellan_Nap_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Meal_Story>{1}(은)는 가장 조용한 자리를 고르고 출입구가 보이는 방향에 앉았습니다. 대화는 짧았지만 {0}의 접시가 비기 전에 필요한 것이 정확히 놓였습니다.</MaidnoidAdventures_Leisure_DaggerRaven_Meal_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Walk_Story>{1}(은)는 그림자처럼 {0} 곁을 따라 걸었습니다. 말 대신 가끔 시선이 마주쳤고, 그때마다 주변을 살피던 긴장이 아주 조금 풀렸습니다.</MaidnoidAdventures_Leisure_DaggerRaven_Walk_Story>
   <MaidnoidAdventures_Leisure_DaggerRaven_Nap_Story>{1}(은)는 잠들지 않고 {0}의 곁을 지켰습니다. “휴식 중 생존 확률, 안정.” 단정한 보고 뒤에 “그러니 조금 더 자도 돼.”라는 낮은 말이 이어졌습니다.</MaidnoidAdventures_Leisure_DaggerRaven_Nap_Story>
@@ -120,4 +127,5 @@
   <MaidnoidAdventures_Leisure_Group_SortieMagna>솔티는 상냥하게 {0}의 팔을 잡았고, 마그나는 험상궂게 반대편을 지켰습니다. “너무 세게 잡으면 불편하잖아.” “웃으면서 압박하는 네가 할 말이냐?” 둘의 말싸움은 거칠어졌지만, 정작 {0}에게 향한 손길은 끝까지 조심스러웠습니다.</MaidnoidAdventures_Leisure_Group_SortieMagna>
   <MaidnoidAdventures_Leisure_Group_MarinaPhantom>마리나는 계획표를 펼치고 팬텀은 먹을 것을 챙겼습니다. 한쪽은 모든 일정을 지휘하려 들고 다른 쪽은 말없이 빈틈을 메웠지만, {0}이 끼어든 하루는 오래 호흡을 맞춘 자매의 항해처럼 자연스럽게 흘렀습니다.</MaidnoidAdventures_Leisure_Group_MarinaPhantom>
   <MaidnoidAdventures_Leisure_Group_VivianDivision>비비안이 {0}의 옆에 서자 {2}도 하나둘 모여들었습니다. 보고와 잔소리, 간식과 잡담이 뒤섞이는 동안 비비안은 모두를 통제하는 척했지만, 누구도 떠나보내지는 않았습니다. 잠시나마 이곳은 함대가 아니라 시끄러운 가족 같았습니다.</MaidnoidAdventures_Leisure_Group_VivianDivision>
+  <MaidnoidAdventures_Leisure_InterruptedRetry>함께 보내던 시간이 중단되었습니다. 오늘의 기회는 사용되지 않았으므로 다시 시도할 수 있습니다.</MaidnoidAdventures_Leisure_InterruptedRetry>
 </LanguageData>

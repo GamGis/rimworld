@@ -256,6 +256,7 @@ namespace MaidnoidAdventures
             { "Mech_Grace", "MaidnoidAdventures_Persona_Grace" },
             { "Mech_CChariot", "MaidnoidAdventures_Persona_CinderChariot" },
             { "Mech_TechRegina", "MaidnoidAdventures_Persona_TechRegina" },
+            { "Mech_Magna", "MaidnoidAdventures_Persona_Magna" },
             { "Mech_Seiren", "MaidnoidAdventures_Persona_Seiren" },
             { "Mech_Shepherdi", "MaidnoidAdventures_Persona_Shepherdi" },
             { "Mech_Magellan", "MaidnoidAdventures_Persona_Magellan" },
@@ -267,6 +268,9 @@ namespace MaidnoidAdventures
         // 이미 적용된 구버전이 사용자 커스텀으로 오인되지 않고 새 버전으로 갱신된다.
         private static readonly string[] LegacyPersonaTexts =
         {
+            // v8 (2026-08-18 세이렌의 거친 말투를 단순 쌍욕으로 오해하던 판)
+            "세이렌. 털털하고 자신감 있는 말투로 매사에 적극적이다. 대화 상대를 존중하지만 자신도 모르게 거칠고 난폭한 단어를 자주 사용한다. 어려운 일을 오래 고민하는 것은 좋아하지 않으며, 남이 제안하거나 권유하면 힘찬 감탄사와 함께 곧바로 찬성하는 경향이 있다.",
+            "Seiren. She speaks with hearty confidence and approaches everything proactively. She respects the person she is talking to, but rough and violent wording frequently slips out without her noticing. She dislikes agonizing over difficult matters; when someone offers a proposal or invitation, she tends to agree immediately with an enthusiastic exclamation.",
             // v7 (2026-08-09 원작자 최신 페르소나 직접 답변 반영 전 판)
             "ST-05 개척선단의 스톰마리나. 새침하고 승부욕이 강한 항법 메이드로, 자매기 팬텀세일에게만은 절대로 지고 싶어하지 않는다. 툴툴대면서도 맡은 항해와 작업은 완벽하게 해내며, 팬텀세일을 '그거', '빨간거', '그 치녀'처럼 하찮게 부른다. 겉으로도 속으로도 못마땅해하면서, 정작 뒷수습은 다 해준다. 말투는 새침한 해요체(\"~예요\", \"지금 인사할 때예요?\")를 쓰고, 팬텀세일 얘기가 나오면 발끈한다.",
             "ST-04 돌격대장 팬텀세일. 개척선단에서 요인 암살과 폭파 공작 같은 뒷공작을 맡는 메이드다. 전쟁이 없을 때는 스톰마리나의 배에서 낚시하며 한가롭게 지내고, 자매기 마리나를 '마리~'라고 부르며 놀리는 게 취미다. 임무에서는 위험을 정확히 치워 내지만 평소에는 한없이 느긋하다. 말투는 늘어지는 반말(\"~해~\", \"왜 그렇게 열내고 그래, 마리~?\")이다.",
@@ -319,7 +323,8 @@ namespace MaidnoidAdventures
 
         public static string PersonaTextFor(Pawn pawn)
         {
-            string defName = pawn?.def?.defName;
+            string defName = MaidnoidNarrativeIdentity
+                .ProfileDefNameFor(pawn);
             if (defName == null || !PersonaKeys.TryGetValue(defName, out string key))
             {
                 return null;

@@ -20,6 +20,7 @@
     <label>스스로 고른 마음</label>
     <description>마젤란이 자신의 모성애 모듈과 허니윙에게 주어진 역할이 진짜 마음을 부정하는지 함께 묻습니다. 마젤란 오리지널과 같은 정착지의 허니윙 최소 1기가 필요합니다.</description>
     <primaryLineage>MaidnoidOriginal_Magellan</primaryLineage>
+    <commandPawnDef>Mech_Honeywing</commandPawnDef>
     <requiredOriginals>
       <li>MaidnoidOriginal_Magellan</li>
     </requiredOriginals>
@@ -33,5 +34,76 @@
     <iconThing>Mech_Honeywing</iconThing>
     <rewardLineage>MaidnoidOriginal_Magellan</rewardLineage>
     <rewardHediff>MaidnoidAdventures_MagellanChosenCare</rewardHediff>
+    <secondaryRewardPawnDef>Mech_Honeywing</secondaryRewardPawnDef>
+    <secondaryRewardHediff>MaidnoidAdventures_HoneywingChosenFruit</secondaryRewardHediff>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
+
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_SideStory_MayumiHarvester</defName>
+    <label>돌아올 밭</label>
+    <description>조용히 자기 방식의 실험과 장난을 즐기는 마유미가 하베스터의 여러 기능에 호기심을 품고, 자신이 차지한 밭과 정착지를 지키기 위해 그 차체를 선택합니다. 마유미 오리지널 한 기만 필요합니다.</description>
+    <primaryLineage>MaidnoidOriginal_Mayumi</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_Mayumi</li>
+    </requiredOriginals>
+    <workerClass>MaidnoidAdventures.MayumiHarvesterSideStoryWorker</workerClass>
+    <iconThing>Mech_Mayumi</iconThing>
+    <rewardLineage>MaidnoidOriginal_Mayumi</rewardLineage>
+    <upgradeFrom>Mech_Mayumi</upgradeFrom>
+    <upgradeTo>Mech_Harvester</upgradeTo>
+    <upgradeFromRecipe>Mayumi</upgradeFromRecipe>
+    <upgradeToRecipe>Gestate_Mech_Harvester</upgradeToRecipe>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
+
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>MaidnoidAdventures_SideStory_SweepyStrix</defName>
+    <label>불 꺼진 복도</label>
+    <description>스위피가 더 많은 일을 하기 위해서가 아니라 위험에 놓인 이의 곁에 빨리 닿기 위해 스트릭스 차체를 선택합니다. 스위피 오리지널 한 기만 필요합니다.</description>
+    <primaryLineage>MaidnoidOriginal_Sweepy</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_Sweepy</li>
+    </requiredOriginals>
+    <workerClass>MaidnoidAdventures.SweepyStrixSideStoryWorker</workerClass>
+    <iconThing>Mech_Sweepy</iconThing>
+    <rewardLineage>MaidnoidOriginal_Sweepy</rewardLineage>
+    <upgradeFrom>Mech_Sweepy</upgradeFrom>
+    <upgradeTo>Mech_Strix</upgradeTo>
+    <upgradeFromRecipe>Sweepy</upgradeFromRecipe>
+    <upgradeToRecipe>Gestate_Mech_Strix</upgradeToRecipe>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
+
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_SideStory_ConstiSisti</defName>
+    <label>첫 번째 다음</label>
+    <description>순하고 착한 콘스티가 시스티의 반항기를 두려워하면서도, 착한 마음을 잃지 않은 채 자기만의 사춘기를 지나가 보기로 합니다. 콘스티 오리지널 한 기만 필요합니다.</description>
+    <primaryLineage>MaidnoidOriginal_Consti</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_Consti</li>
+    </requiredOriginals>
+    <workerClass>MaidnoidAdventures.ConstiSistiSideStoryWorker</workerClass>
+    <iconThing>Mech_Consti</iconThing>
+    <rewardLineage>MaidnoidOriginal_Consti</rewardLineage>
+    <upgradeFrom>Mech_Consti</upgradeFrom>
+    <upgradeTo>Mech_Sisti</upgradeTo>
+    <upgradeFromRecipe>Consti</upgradeFromRecipe>
+    <upgradeToRecipe>Gestate_Mech_Sisti</upgradeToRecipe>
+  </MaidnoidAdventures.MaidnoidSideStoryDef>
+
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_SideStory_PhantomMarina</defName>
+    <label>출항하지 않은 오후</label>
+    <description>팬텀세일과 스톰마리나가 아무 데도 출항하지 않는 오후를 함께 보냅니다. 두 오리지널 기체가 같은 정착지에 있어야 합니다.</description>
+    <primaryLineage>MaidnoidOriginal_Phantomsail</primaryLineage>
+    <requiredOriginals>
+      <li>MaidnoidOriginal_Phantomsail</li>
+      <li>MaidnoidOriginal_Stormmarina</li>
+    </requiredOriginals>
+    <workerClass>MaidnoidAdventures.PhantomMarinaSideStoryWorker</workerClass>
+    <iconThing>Mech_Phantomsail</iconThing>
+    <rewardLineage>MaidnoidOriginal_Phantomsail</rewardLineage>
+    <rewardHediff>MaidnoidAdventures_AnchoredAfternoon</rewardHediff>
+    <secondaryRewardLineage>MaidnoidOriginal_Stormmarina</secondaryRewardLineage>
+    <secondaryRewardHediff>MaidnoidAdventures_AnchoredAfternoon</secondaryRewardHediff>
+    <requiredForEnding>false</requiredForEnding>
   </MaidnoidAdventures.MaidnoidSideStoryDef>
 </Defs>

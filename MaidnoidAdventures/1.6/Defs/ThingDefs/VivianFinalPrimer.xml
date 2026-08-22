@@ -3,7 +3,7 @@
   <ThingDef ParentName="ResourceBase" MayRequire="silversol.steelvivian">
     <defName>MaidnoidAdventures_ST01CommandArchive</defName>
     <label>ST-01 지휘 기록 장치</label>
-    <description>폐쇄된 실버테크 전선 중계소에서 회수한 지휘 기록 장치입니다. 암호화된 명령 기록과 라이언하트 부대의 생체 정보가 남아 있습니다.</description>
+    <description>폐쇄된 실버테크 전선 중계소에서 회수한 지휘 기록 장치입니다. 암호화된 명령 기록과 라이언하트 부대의 지휘·편제 정보가 남아 있습니다.</description>
     <graphicData>
       <texPath>Things/Item/Special/MechanitorComplexMap</texPath>
       <graphicClass>Graphic_Single</graphicClass>

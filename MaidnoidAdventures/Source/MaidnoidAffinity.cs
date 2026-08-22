@@ -16,6 +16,13 @@ namespace MaidnoidAdventures
         Personal = 3
     }
 
+    internal enum MaidnoidExclusiveStatus
+    {
+        None = 0,
+        Active = 1,
+        Inactive = 2
+    }
+
     internal sealed class MaidnoidAffinityProfile
     {
         public readonly string IdentityKey;
@@ -117,6 +124,13 @@ namespace MaidnoidAdventures
                         "Things/Pawn/Mechanoid/Shepherdi/Shepherdi_south")
                 },
                 {
+                    "Mech_Magellan",
+                    new MaidnoidAffinityProfile(
+                        "Magellan",
+                        "Magellan",
+                        "Things/Pawn/Mechanoid/Magellan/Magellan_south")
+                },
+                {
                     "Mech_DARaven",
                     new MaidnoidAffinityProfile(
                         "Azurtrail",
@@ -165,7 +179,8 @@ namespace MaidnoidAdventures
             out MaidnoidAffinityProfile profile)
         {
             profile = null;
-            string defName = pawn?.def?.defName;
+            string defName = MaidnoidNarrativeIdentity
+                .ProfileDefNameFor(pawn);
             return !defName.NullOrEmpty()
                 && Profiles.TryGetValue(defName, out profile);
         }
@@ -207,6 +222,28 @@ namespace MaidnoidAdventures
         }
     }
 
+    public sealed class MaidnoidExclusiveBondRecord : IExposable
+    {
+        public string IdentityKey;
+        public int ColonistThingId = -1;
+        public string ColonistLabel;
+        public int EstablishedTick;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref IdentityKey, "identityKey");
+            Scribe_Values.Look(
+                ref ColonistThingId,
+                "colonistThingId",
+                -1);
+            Scribe_Values.Look(ref ColonistLabel, "colonistLabel");
+            Scribe_Values.Look(
+                ref EstablishedTick,
+                "establishedTick",
+                0);
+        }
+    }
+
     internal sealed class MaidnoidAffinityConversation
     {
         public readonly int Affinity;
@@ -230,6 +267,8 @@ namespace MaidnoidAdventures
 
         private List<MaidnoidAffinityRecord> records =
             new List<MaidnoidAffinityRecord>();
+        private List<MaidnoidExclusiveBondRecord> exclusiveBonds =
+            new List<MaidnoidExclusiveBondRecord>();
 
         public MaidnoidAffinityWorldComponent(World world) : base(world)
         {
@@ -373,6 +412,72 @@ namespace MaidnoidAdventures
             return gain;
         }
 
+        internal MaidnoidExclusiveBondRecord GetExclusiveBond(
+            MaidnoidAffinityProfile profile)
+        {
+            return profile == null
+                ? null
+                : exclusiveBonds.Find(
+                    record => record?.IdentityKey
+                        == profile.IdentityKey);
+        }
+
+        internal MaidnoidExclusiveStatus GetExclusiveStatus(
+            MaidnoidAffinityProfile profile,
+            Pawn namedMaidnoid,
+            Pawn colonist)
+        {
+            MaidnoidExclusiveBondRecord record =
+                GetExclusiveBond(profile);
+            if (record == null)
+            {
+                return MaidnoidExclusiveStatus.None;
+            }
+
+            return colonist != null
+                    && record.ColonistThingId
+                        == colonist.thingIDNumber
+                    && MaidnoidAffinityUtility.IsControllerOf(
+                        colonist,
+                        namedMaidnoid)
+                ? MaidnoidExclusiveStatus.Active
+                : MaidnoidExclusiveStatus.Inactive;
+        }
+
+        internal bool TryConfirmExclusiveBond(
+            MaidnoidAffinityProfile profile,
+            Pawn namedMaidnoid,
+            Pawn colonist)
+        {
+            if (profile == null
+                || namedMaidnoid == null
+                || colonist == null
+                || GetAffinity(profile, colonist) < 70
+                || !MaidnoidAffinityUtility.IsControllerOf(
+                    colonist,
+                    namedMaidnoid))
+            {
+                return false;
+            }
+
+            MaidnoidExclusiveBondRecord record =
+                GetExclusiveBond(profile);
+            if (record == null)
+            {
+                record = new MaidnoidExclusiveBondRecord
+                {
+                    IdentityKey = profile.IdentityKey
+                };
+                exclusiveBonds.Add(record);
+            }
+
+            record.ColonistThingId = colonist.thingIDNumber;
+            record.ColonistLabel = colonist.LabelShortCap;
+            record.EstablishedTick =
+                Find.TickManager?.TicksGame ?? 0;
+            return true;
+        }
+
         private MaidnoidAffinityRecord GetOrCreate(
             MaidnoidAffinityProfile profile,
             Pawn colonist)
@@ -433,6 +538,10 @@ namespace MaidnoidAdventures
                 ref records,
                 "maidnoidAffinityRecords",
                 LookMode.Deep);
+            Scribe_Collections.Look(
+                ref exclusiveBonds,
+                "maidnoidExclusiveBonds",
+                LookMode.Deep);
 
             if (Scribe.mode != LoadSaveMode.PostLoadInit)
             {
@@ -440,10 +549,28 @@ namespace MaidnoidAdventures
             }
 
             records ??= new List<MaidnoidAffinityRecord>();
+            exclusiveBonds ??=
+                new List<MaidnoidExclusiveBondRecord>();
             records.RemoveAll(
                 record => record == null
                     || record.IdentityKey.NullOrEmpty()
                     || record.ColonistThingId < 0);
+            exclusiveBonds.RemoveAll(
+                record => record == null
+                    || record.IdentityKey.NullOrEmpty()
+                    || record.ColonistThingId < 0);
+            var seenExclusiveIdentities = new HashSet<string>();
+            for (int index = exclusiveBonds.Count - 1;
+                index >= 0;
+                index--)
+            {
+                MaidnoidExclusiveBondRecord record =
+                    exclusiveBonds[index];
+                if (!seenExclusiveIdentities.Add(record.IdentityKey))
+                {
+                    exclusiveBonds.RemoveAt(index);
+                }
+            }
             MigrateLegacyDaggerRavenIdentity();
             foreach (MaidnoidAffinityRecord record in records)
             {
@@ -519,6 +646,7 @@ namespace MaidnoidAdventures
         private const float PortraitWidth = 250f;
         private const float TopicHeight = 46f;
         private const int PersonalAffinityRequired = 30;
+        private const int ExclusiveAffinityRequired = 70;
 
         private static readonly Color AffinityFill =
             new Color(0.72f, 0.38f, 0.50f);
@@ -532,6 +660,8 @@ namespace MaidnoidAdventures
         private Texture2D portrait;
         private string response;
         private int lastGain;
+        private bool showAffinityGain = true;
+        private bool confirmingExclusiveBond;
         private Vector2 scrollPosition;
 
         public override Vector2 InitialSize => new Vector2(900f, 700f);
@@ -594,18 +724,18 @@ namespace MaidnoidAdventures
                 DrawTopics(
                     new Rect(
                         inner.x,
-                        inner.y + 126f,
+                        inner.y + 154f,
                         inner.width,
-                        inner.height - 126f));
+                        inner.height - 154f));
             }
             else
             {
                 DrawResponse(
                     new Rect(
                         inner.x,
-                        inner.y + 126f,
+                        inner.y + 154f,
                         inner.width,
-                        inner.height - 126f));
+                        inner.height - 154f));
             }
         }
 
@@ -649,8 +779,35 @@ namespace MaidnoidAdventures
                 ? "MaidnoidAdventures_Affinity_DailyAvailable"
                 : "MaidnoidAdventures_Affinity_DailyUsed";
             Widgets.Label(
-                new Rect(rect.x, rect.y + 70f, rect.width, 48f),
+                new Rect(rect.x, rect.y + 70f, rect.width, 36f),
                 statusKey.Translate());
+
+            MaidnoidAffinityWorldComponent progress =
+                MaidnoidAffinityUtility.Progress;
+            MaidnoidExclusiveBondRecord bond =
+                progress?.GetExclusiveBond(profile);
+            MaidnoidExclusiveStatus exclusiveStatus =
+                progress?.GetExclusiveStatus(
+                    profile,
+                    namedMaidnoid,
+                    colonist) ?? MaidnoidExclusiveStatus.None;
+            string exclusiveText = exclusiveStatus switch
+            {
+                MaidnoidExclusiveStatus.Active =>
+                    "MaidnoidAdventures_Exclusive_Status_Active"
+                        .Translate(colonist.LabelShortCap),
+                MaidnoidExclusiveStatus.Inactive =>
+                    "MaidnoidAdventures_Exclusive_Status_Inactive"
+                        .Translate(
+                            bond?.ColonistLabel
+                                ?? "MaidnoidAdventures_Exclusive_Unknown"
+                                    .Translate()),
+                _ => "MaidnoidAdventures_Exclusive_Status_None"
+                    .Translate()
+            };
+            Widgets.Label(
+                new Rect(rect.x, rect.y + 112f, rect.width, 30f),
+                exclusiveText);
         }
 
         private void DrawTopics(Rect rect)
@@ -708,6 +865,85 @@ namespace MaidnoidAdventures
                     profile);
                 Close(false);
             }
+
+            y += TopicHeight + 9f;
+            DrawExclusiveButton(rect, y, affinity);
+        }
+
+        private void DrawExclusiveButton(
+            Rect rect,
+            float y,
+            int affinity)
+        {
+            MaidnoidAffinityWorldComponent progress =
+                MaidnoidAffinityUtility.Progress;
+            MaidnoidExclusiveStatus status =
+                progress?.GetExclusiveStatus(
+                    profile,
+                    namedMaidnoid,
+                    colonist) ?? MaidnoidExclusiveStatus.None;
+            bool enabled = status == MaidnoidExclusiveStatus.Active
+                || affinity >= ExclusiveAffinityRequired;
+            string label = status switch
+            {
+                MaidnoidExclusiveStatus.Active =>
+                    "MaidnoidAdventures_Exclusive_Button_Review"
+                        .Translate(),
+                MaidnoidExclusiveStatus.Inactive =>
+                    "MaidnoidAdventures_Exclusive_Button_Transfer"
+                        .Translate(),
+                _ => "MaidnoidAdventures_Exclusive_Button_Confirm"
+                    .Translate()
+            };
+            Rect buttonRect = new Rect(
+                rect.x,
+                y,
+                rect.width,
+                TopicHeight);
+            if (!enabled)
+            {
+                TooltipHandler.TipRegion(
+                    buttonRect,
+                    "MaidnoidAdventures_Exclusive_Locked"
+                        .Translate(ExclusiveAffinityRequired));
+            }
+
+            if (!Widgets.ButtonText(
+                    buttonRect,
+                    label,
+                    active: enabled))
+            {
+                return;
+            }
+
+            showAffinityGain = false;
+            lastGain = 0;
+            scrollPosition = Vector2.zero;
+            if (status == MaidnoidExclusiveStatus.Active)
+            {
+                confirmingExclusiveBond = false;
+                response = ("MaidnoidAdventures_Exclusive_Confirmed_"
+                    + profile.DialogueKey).Translate(
+                        colonist.LabelShortCap);
+                return;
+            }
+
+            confirmingExclusiveBond = true;
+            response = ("MaidnoidAdventures_Exclusive_Prompt_"
+                + profile.DialogueKey).Translate(
+                    colonist.LabelShortCap);
+            if (status == MaidnoidExclusiveStatus.Inactive)
+            {
+                MaidnoidExclusiveBondRecord bond =
+                    progress?.GetExclusiveBond(profile);
+                response += "\n\n"
+                    + "MaidnoidAdventures_Exclusive_TransferWarning"
+                        .Translate(
+                            bond?.ColonistLabel
+                                ?? "MaidnoidAdventures_Exclusive_Unknown"
+                                    .Translate(),
+                            colonist.LabelShortCap);
+            }
         }
 
         private void DrawTopicButton(
@@ -746,6 +982,8 @@ namespace MaidnoidAdventures
                 {
                     response = outcome.Response;
                     lastGain = outcome.Gain;
+                    showAffinityGain = true;
+                    confirmingExclusiveBond = false;
                     scrollPosition = Vector2.zero;
                 }
             }
@@ -759,7 +997,9 @@ namespace MaidnoidAdventures
                 ? "MaidnoidAdventures_Affinity_Gained".Translate(
                     lastGain)
                 : "MaidnoidAdventures_Affinity_NoGain".Translate();
-            string body = response + "\n\n" + gainText;
+            string body = showAffinityGain
+                ? response + "\n\n" + gainText
+                : response;
             float footerHeight = 46f;
             Rect bodyRect = new Rect(
                 rect.x,
@@ -789,12 +1029,51 @@ namespace MaidnoidAdventures
                 rect.yMax - footerHeight,
                 220f,
                 footerHeight);
+            if (confirmingExclusiveBond)
+            {
+                if (Widgets.ButtonText(
+                    moreRect,
+                    "MaidnoidAdventures_Exclusive_Confirm".Translate()))
+                {
+                    bool confirmed = MaidnoidAffinityUtility.Progress
+                        ?.TryConfirmExclusiveBond(
+                            profile,
+                            namedMaidnoid,
+                            colonist) == true;
+                    confirmingExclusiveBond = false;
+                    response = confirmed
+                        ? ("MaidnoidAdventures_Exclusive_Confirmed_"
+                            + profile.DialogueKey).Translate(
+                                colonist.LabelShortCap)
+                        : "MaidnoidAdventures_Exclusive_Failed"
+                            .Translate();
+                    scrollPosition = Vector2.zero;
+                }
+
+                Rect cancelRect = new Rect(
+                    rect.xMax - 220f,
+                    rect.yMax - footerHeight,
+                    220f,
+                    footerHeight);
+                if (Widgets.ButtonText(
+                    cancelRect,
+                    "CancelButton".Translate()))
+                {
+                    response = null;
+                    confirmingExclusiveBond = false;
+                    scrollPosition = Vector2.zero;
+                }
+
+                return;
+            }
+
             if (Widgets.ButtonText(
                 moreRect,
                 "MaidnoidAdventures_Affinity_More".Translate()))
             {
                 response = null;
                 lastGain = 0;
+                showAffinityGain = true;
                 scrollPosition = Vector2.zero;
             }
 

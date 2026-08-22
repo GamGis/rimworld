@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Marina_Title>Pioneer fleet approaching!</MaidnoidAdventures_Marina_Title>
   <MaidnoidAdventures_Marina_BothRequirement>A free colonist with Social skill {0} or higher could persuade both Stormmarina and Phantomsail.</MaidnoidAdventures_Marina_BothRequirement>
@@ -7,7 +7,9 @@
   <MaidnoidAdventures_Marina_VivianResponse>SteelVivian: "You want both? Greedy. But I do like that kind of ambition~"</MaidnoidAdventures_Marina_VivianResponse>
   <MaidnoidAdventures_Marina_BothSucceeded>Stormmarina and Phantomsail have joined the colony.</MaidnoidAdventures_Marina_BothSucceeded>
 
-  <MaidnoidAdventures_Dialogue_Continue>Continue the transmission</MaidnoidAdventures_Dialogue_Continue>
+  <MaidnoidAdventures_Dialogue_Continue>Continue the conversation</MaidnoidAdventures_Dialogue_Continue>
+  <MaidnoidAdventures_Dialogue_ContinueTransmission>Continue the transmission</MaidnoidAdventures_Dialogue_ContinueTransmission>
+  <MaidnoidAdventures_Dialogue_ContinueRecord>Continue reviewing the record</MaidnoidAdventures_Dialogue_ContinueRecord>
   <MaidnoidAdventures_ChapterP_NoNegotiator>No negotiator available</MaidnoidAdventures_ChapterP_NoNegotiator>
   <MaidnoidAdventures_ChapterP_GrantFailed>The gravship link is stable, but the unit could not be transmitted. The system will try again shortly.</MaidnoidAdventures_ChapterP_GrantFailed>
 

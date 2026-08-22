@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -21,6 +22,17 @@ namespace MaidnoidAdventures
         public MaidnoidCampaignMode newGameMode = MaidnoidCampaignMode.General;
         public bool showCodexMainButton;
 
+        // 개인 도감 태그는 세이브 진행도가 아니라 플레이어의 분류 취향이다.
+        // 새 게임에서도 유지되도록 월드 컴포넌트가 아닌 모드 설정에 저장한다.
+        internal Dictionary<string, List<string>> personalCodexTags =
+            new Dictionary<string, List<string>>();
+
+        private Dictionary<string, string> personalCodexTagsSerialized;
+
+        internal const string CodexTagSeparator = "|";
+
+        internal const char CodexTagSeparatorChar = '|';
+
         public override void ExposeData()
         {
             Scribe_Values.Look(
@@ -31,6 +43,55 @@ namespace MaidnoidAdventures
                 ref showCodexMainButton,
                 "showCodexMainButton",
                 false);
+
+            // 중첩 컬렉션은 Scribe가 직접 저장할 수 없으므로 기체별 태그를
+            // 충돌하지 않는 구분자로 합쳐 값 사전 하나로 기록한다.
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                personalCodexTagsSerialized =
+                    new Dictionary<string, string>();
+                foreach (KeyValuePair<string, List<string>> pair
+                         in personalCodexTags)
+                {
+                    if (pair.Value == null || pair.Value.Count == 0)
+                    {
+                        continue;
+                    }
+
+                    personalCodexTagsSerialized[pair.Key] =
+                        string.Join(CodexTagSeparator, pair.Value.ToArray());
+                }
+            }
+
+            Scribe_Collections.Look(
+                ref personalCodexTagsSerialized,
+                "personalCodexTags",
+                LookMode.Value,
+                LookMode.Value);
+
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                personalCodexTags =
+                    new Dictionary<string, List<string>>();
+                if (personalCodexTagsSerialized != null)
+                {
+                    foreach (KeyValuePair<string, string> pair
+                             in personalCodexTagsSerialized)
+                    {
+                        if (pair.Key.NullOrEmpty()
+                            || pair.Value.NullOrEmpty())
+                        {
+                            continue;
+                        }
+
+                        personalCodexTags[pair.Key] = pair.Value
+                            .Split(CodexTagSeparatorChar)
+                            .Select(tag => tag.Trim())
+                            .Where(tag => tag.Length > 0)
+                            .ToList();
+                    }
+                }
+            }
 
             if (newGameMode == MaidnoidCampaignMode.Unset)
             {
@@ -46,6 +107,12 @@ namespace MaidnoidAdventures
         public MaidnoidAdventuresMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<MaidnoidAdventuresSettings>();
+        }
+
+        // 태그 편집은 설정 창 밖의 도감에서 일어나므로 즉시 저장한다.
+        internal static void SaveSettings()
+        {
+            LoadedModManager.GetMod<MaidnoidAdventuresMod>()?.WriteSettings();
         }
 
         public override string SettingsCategory()

@@ -1,9 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace MaidnoidAdventures
 {
@@ -242,6 +243,24 @@ namespace MaidnoidAdventures
                 return false;
             }
 
+            if (!overseer.Spawned
+                || overseer.Map != pawn.Map
+                || overseer.Dead
+                || overseer.Downed
+                || overseer.Drafted
+                || overseer.InMentalState
+                || overseer.health?.capacities?.CapableOf(
+                    PawnCapacityDefOf.Manipulation) != true
+                || !overseer.CanReserveAndReach(
+                    pawn,
+                    PathEndMode.Touch,
+                    Danger.Some))
+            {
+                return new AcceptanceReport(
+                    "MaidnoidAdventures_LineageUpgrade_ControllerUnavailable"
+                        .Translate());
+            }
+
             int current = Mathf.RoundToInt(
                 pawn.GetStatValue(StatDefOf.BandwidthCost));
             int wanted = Mathf.RoundToInt(
@@ -255,7 +274,120 @@ namespace MaidnoidAdventures
                         delta, free));
             }
 
+            // 결단 차체 연구와 재료. 이미 결단형이면 외형 전환뿐이므로 받지 않는다.
+            if (pawn.def.defName != pair.DecisiveDefName)
+            {
+                RecipeDef targetRecipe = DecisiveTargetRecipe(pair);
+                if (targetRecipe != null
+                    && !MaidnoidLineageUpgradeUtility.ResearchFinished(
+                        targetRecipe,
+                        out string missingResearch))
+                {
+                    return new AcceptanceReport(
+                        "MaidnoidAdventures_LineageUpgrade_Research".Translate(
+                            missingResearch));
+                }
+
+                Dictionary<ThingDef, int> materials = MaterialCostFor(pair);
+                foreach (KeyValuePair<ThingDef, int> requirement in materials)
+                {
+                    int available = MaidnoidLineageUpgradeUtility
+                        .CountAvailable(pawn.Map, requirement.Key);
+                    if (available < requirement.Value)
+                    {
+                        return new AcceptanceReport(
+                            "MaidnoidAdventures_LineageUpgrade_MissingMaterial"
+                                .Translate(
+                                    requirement.Key.LabelCap,
+                                    requirement.Value,
+                                    available));
+                    }
+                }
+            }
+
             return true;
+        }
+
+        // 결단 차체의 추가 재료.
+        //
+        // [왜 필요한가] 결단 개조는 대역폭만 검사하고 재료를 전혀 받지 않았다(사용자 제보).
+        // 계보 개조(마유미->하베스터)는 배양 레시피 차액을 제대로 받는데 이쪽만 빠져 있었다.
+        //
+        // [왜 하드코딩하지 않는가] 결단형에도 배양 레시피가 있다.
+        //   Gestate_Mech_Sortie   -> Gestate_Mech_SortieBuster
+        //   Gestate_Mech_Azurtrail -> Gestate_Mech_DARaven
+        // 그러므로 계보 개조와 같은 차액 방식을 쓴다. 원작자가 정한 균형을 그대로 따르고,
+        // 원작이 수치를 조정하면 우리 쪽도 자동으로 따라간다.
+        //
+        // [비비안/마리나/팬텀이 없는 이유] 그 셋은 업그레이드 재료 자체가 없다(사용자 확인).
+        // 원본 경로가 전용 서브코어 아이템 하나를 소비하는 것이 전부이며 그것으로 충분하다.
+        //
+        // [연구도 함께 요구한다] 배양 레시피의 연구 조건을 그대로 검사한다.
+        // 마일스톤이 "이 개조를 할 자격"이라면 연구는 "이 차체를 만들 기술"이라 층이 다르다.
+        // 재료만 받고 기술을 묻지 않으면 정규 배양보다 개조가 싼 우회로가 된다.
+        //   버스터 = 최첨단 기계공학(레시피에 명시)
+        //   레이븐 = 표준 기계공학(MediumMechanoidRecipe 상속)
+        // 상속된 값도 런타임에는 해석되어 있으므로 recipe 를 그대로 보면 된다.
+        private static readonly Dictionary<string, string[]>
+            DecisiveRecipePairs =
+                new Dictionary<string, string[]>
+                {
+                    // [0] = 개조 후 레시피, [1] = 개조 전 레시피
+                    ["Mech_SortieBuster"] = new[]
+                    {
+                        "Gestate_Mech_SortieBuster",
+                        "Gestate_Mech_Sortie",
+                    },
+                    ["Mech_DARaven"] = new[]
+                    {
+                        "Gestate_Mech_DARaven",
+                        "Gestate_Mech_Azurtrail",
+                    },
+                };
+
+        // 개조 후 차체의 배양 레시피. 연구 조건과 재료 차액이 모두 여기서 나온다.
+        internal static RecipeDef DecisiveTargetRecipe(MaidnoidFormPair pair)
+        {
+            if (pair == null
+                || !DecisiveRecipePairs.TryGetValue(
+                    pair.DecisiveDefName,
+                    out string[] recipeNames))
+            {
+                return null;
+            }
+
+            return DefDatabase<RecipeDef>.GetNamedSilentFail(recipeNames[0]);
+        }
+
+        internal static Dictionary<ThingDef, int> MaterialCostFor(
+            MaidnoidFormPair pair)
+        {
+            var empty = new Dictionary<ThingDef, int>();
+            if (pair == null
+                || !DecisiveRecipePairs.TryGetValue(
+                    pair.DecisiveDefName,
+                    out string[] recipeNames))
+            {
+                return empty;
+            }
+
+            RecipeDef toRecipe =
+                DefDatabase<RecipeDef>.GetNamedSilentFail(recipeNames[0]);
+            RecipeDef fromRecipe =
+                DefDatabase<RecipeDef>.GetNamedSilentFail(recipeNames[1]);
+            if (toRecipe == null || fromRecipe == null)
+            {
+                // 원본 모드가 레시피 이름을 바꿨다. 재료 없이 진행시킨다.
+                // 여기서 막으면 이야기로 얻은 개조가 통째로 잠긴다.
+                return empty;
+            }
+
+            return MaidnoidLineageUpgradeUtility.TryBuildRecipeDiff(
+                toRecipe,
+                fromRecipe,
+                out Dictionary<ThingDef, int> requirements)
+                ? requirements
+                : empty;
         }
 
         // 최초 한 번만 강화 차체로 교체한다. 이후에는 외형 bool만 바뀐다.
@@ -276,50 +408,90 @@ namespace MaidnoidAdventures
             }
 
             ThingDef targetDef = ResolveDecisive(pair);
-            PawnKindDef targetKind = FindKindFor(targetDef);
-            if (targetKind == null)
-            {
-                Log.Warning(
-                    "[MaidnoidAdventures] No PawnKindDef produces "
-                    + pair.DecisiveDefName
-                    + "; decisive upgrade aborted.");
-                return null;
-            }
-
-            Pawn overseer = pawn.GetOverseer();
-            MechanitorControlGroup group = pawn.GetMechControlGroup();
-            IntVec3 position = pawn.Position;
-            Map map = pawn.Map;
-            Rot4 rotation = pawn.Rotation;
-            Pawn replacement = PawnGenerator.GeneratePawn(
-                new PawnGenerationRequest(
-                    targetKind,
-                    pawn.Faction,
-                    PawnGenerationContext.NonPlayer,
-                    forceGenerateNewPawn: true,
-                    canGeneratePawnRelations: false,
-                    colonistRelationChanceFactor: 0f));
+            Map payMap = pawn.Map;
+            Dictionary<ThingDef, int> materials = MaterialCostFor(pair);
+            Pawn replacement = MaidnoidPawnReplacementService.Replace(
+                pawn,
+                targetDef,
+                beforeCommit: () =>
+                    materials.Count == 0
+                    || MaidnoidLineageUpgradeUtility.TryConsume(
+                        payMap, materials),
+                prepareReplacement: generated =>
+                    EnsureMergedAbilities(generated, pair));
             if (replacement == null)
             {
                 return null;
             }
 
-            EnsureMergedAbilities(replacement, pair);
-            MaidnoidFormIdentity.Transfer(pawn, replacement);
-            MechanitorUtility.ForceDisconnectMechFromOverseer(pawn);
-            pawn.Destroy();
-            GenSpawn.Spawn(replacement, position, map, rotation);
+            GetState(replacement)?.MarkUnlocked(showBaseAppearance);
+            return replacement;
+        }
 
-            if (overseer?.relations != null)
+        public static bool StartUpgradeJob(
+            Pawn pawn,
+            MaidnoidFormPair pair)
+        {
+            AcceptanceReport report = CanUpgrade(pawn, pair);
+            Pawn overseer = pawn?.GetOverseer();
+            JobDef jobDef = MaidnoidAdventuresDefOf
+                .MaidnoidAdventures_RefitMaidnoidDecisive;
+            if (!report.Accepted
+                || overseer?.jobs == null
+                || jobDef == null)
             {
-                overseer.relations.AddDirectRelation(
-                    PawnRelationDefOf.Overseer, replacement);
+                Messages.Message(
+                    report.Accepted
+                        ? "MaidnoidAdventures_LineageUpgrade_Failed".Translate()
+                        : report.Reason,
+                    pawn,
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return false;
             }
 
-            group?.Assign(replacement);
-            GetState(replacement)?.MarkUnlocked(showBaseAppearance);
-            PlayUpgradeEffects(replacement);
-            return replacement;
+            Job job = JobMaker.MakeJob(jobDef, pawn);
+            job.playerForced = true;
+            return overseer.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+        }
+
+        public static bool ExecuteUpgrade(Pawn pawn)
+        {
+            MaidnoidFormPair pair = FindPair(pawn, out bool isDecisive);
+            if (pair == null || isDecisive)
+            {
+                return false;
+            }
+
+            Dictionary<ThingDef, int> materials = MaterialCostFor(pair);
+            Pawn result = Upgrade(
+                pawn,
+                pair,
+                showBaseAppearance: pair.BaseDefName != "Mech_Sortie");
+            if (result == null)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_LineageUpgrade_Failed".Translate(),
+                    pawn,
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return false;
+            }
+
+            TaggedString message = materials.Count > 0
+                ? "MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials"
+                    .Translate(
+                        result.LabelShortCap,
+                        MaidnoidLineageUpgradeUtility
+                            .FormatRequirements(materials))
+                : "MaidnoidAdventures_FormSwitch_IntegrateDone"
+                    .Translate(result.LabelShortCap);
+            Messages.Message(
+                message,
+                result,
+                MessageTypeDefOf.PositiveEvent,
+                false);
+            return true;
         }
 
         public static Comp_MaidnoidDecisiveFormState GetState(Pawn pawn)
@@ -344,6 +516,20 @@ namespace MaidnoidAdventures
 
             AddKindAbilities(pawn, FindKindForName(pair.BaseDefName));
             AddKindAbilities(pawn, FindKindForName(pair.DecisiveDefName));
+
+            // 중대 강하는 어느 PawnKind에도 직접 들어 있지 않고 원본 ST-01
+            // 연결 헤디프가 별도로 부여한다. 차체 교체 뒤에도 5장 해금 권한을
+            // 잃지 않도록 솔티 계보에만 명시적으로 합친다.
+            if (pair.BaseDefName == "Mech_Sortie")
+            {
+                AbilityDef companyDrop = DefDatabase<AbilityDef>
+                    .GetNamedSilentFail("Sortiecallthree");
+                if (companyDrop != null
+                    && pawn.abilities.GetAbility(companyDrop) == null)
+                {
+                    pawn.abilities.GainAbility(companyDrop);
+                }
+            }
         }
 
         public static PawnKindDef FindKindForName(string raceDefName)
@@ -380,23 +566,6 @@ namespace MaidnoidAdventures
                 .FirstOrDefault(kind => kind?.race == raceDef);
         }
 
-        private static void PlayUpgradeEffects(Pawn pawn)
-        {
-            if (pawn?.Map == null)
-            {
-                return;
-            }
-
-            EffecterDef effect = DefDatabase<EffecterDef>.GetNamedSilentFail(
-                "Skip_ExitNoDelay");
-            if (effect != null)
-            {
-                Effecter spawned = effect.Spawn();
-                var target = new TargetInfo(pawn.Position, pawn.Map);
-                spawned.Trigger(target, target);
-                spawned.Cleanup();
-            }
-        }
     }
 
     internal static class MaidnoidDecisiveFormSystem
@@ -486,7 +655,7 @@ namespace MaidnoidAdventures
             Pawn pawn,
             ref Graphic __result)
         {
-            if (!(__instance is PawnRenderNode_AnimalPart_Body)
+            if (__instance?.Props?.tagDef != PawnRenderNodeTagDefOf.Body
                 || pawn == null
                 || pawn.Drawer?.renderer?.CurRotDrawMode != RotDrawMode.Fresh)
             {

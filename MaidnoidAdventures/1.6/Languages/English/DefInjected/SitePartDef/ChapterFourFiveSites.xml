@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ShieldTrialOutpost.label>Unica medium outpost</MaidnoidAdventures_ShieldTrialOutpost.label>
+  <MaidnoidAdventures_ShieldTrialOutpost.description>An outpost used to test the recovery fleet's medium firepower and fixed firing positions. Two field commanders divide its troops between separate control links.</MaidnoidAdventures_ShieldTrialOutpost.description>
+  <MaidnoidAdventures_ShieldTrialOutpost.approachOrderString>Attack {0}</MaidnoidAdventures_ShieldTrialOutpost.approachOrderString>
+  <MaidnoidAdventures_ShieldTrialOutpost.approachingReportString>Attacking {0}</MaidnoidAdventures_ShieldTrialOutpost.approachingReportString>
+  <MaidnoidAdventures_ShieldTrialOutpost.arrivedLetter>You have reached the Unica medium outpost. Two field commanders split control of its troops; bringing down one will not stop the other formation.</MaidnoidAdventures_ShieldTrialOutpost.arrivedLetter>
+  <MaidnoidAdventures_SeniorArchive.label>advanced chassis specification archive</MaidnoidAdventures_SeniorArchive.label>
+  <MaidnoidAdventures_SeniorArchive.description>An advanced chassis archive alternately used by both hostile factions. Old maidnoid production licenses and PA-02 navigation specifications are split between different ledgers. Degraded guard copies modeled after impounded Sisti and Harvester patterns protect the archive.</MaidnoidAdventures_SeniorArchive.description>
+  <MaidnoidAdventures_SeniorArchive.approachOrderString>Attack {0}</MaidnoidAdventures_SeniorArchive.approachOrderString>
+  <MaidnoidAdventures_SeniorArchive.approachingReportString>Attacking {0}</MaidnoidAdventures_SeniorArchive.approachingReportString>
+  <MaidnoidAdventures_SeniorArchive.arrivedLetter>You have reached the advanced chassis specification archive. An appraisal officer's guard force and Sisti and Harvester copies made from impounded specifications block access to the records.</MaidnoidAdventures_SeniorArchive.arrivedLetter>
+  <MaidnoidAdventures_ShepherdiTrail.label>002 trail observatory</MaidnoidAdventures_ShepherdiTrail.label>
+  <MaidnoidAdventures_ShepherdiTrail.description>An observatory at the end of the route restored by PA-02 Magellan. Shepherdi's final evacuation trail overlaps here with the approach records of both hostile factions. Even after the field commander falls, hostile mechanoids will not retreat until the tactical command relay is destroyed or hacked.</MaidnoidAdventures_ShepherdiTrail.description>
+  <MaidnoidAdventures_ShepherdiTrail.approachOrderString>Attack {0}</MaidnoidAdventures_ShepherdiTrail.approachOrderString>
+  <MaidnoidAdventures_ShepherdiTrail.approachingReportString>Attacking {0}</MaidnoidAdventures_ShepherdiTrail.approachingReportString>
+  <MaidnoidAdventures_ShepherdiTrail.arrivedLetter>You have reached the 002 trail observatory. Neo Shenlong troops are trying to erase the final coordinates. Neutralize both the commander and the tactical command relay to sever the mechanoid control link.</MaidnoidAdventures_ShepherdiTrail.arrivedLetter>
+</LanguageData>

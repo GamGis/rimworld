@@ -199,16 +199,40 @@ namespace MaidnoidCodex
             }
         }
 
+        // 모든 사단을 한 목록으로 보는 가상 탭.
+        //
+        // 실제 사단이 아니라 화면에만 존재한다. 어떤 entry 도 이 값을 DivisionId 로 갖지 않으므로
+        // 분류 로직(IsSpecial, 정렬, 기즈모 진입 등)은 전혀 건드리지 않아도 된다.
+        // 필터하는 쪽에서만 "이 값이면 사단으로 거르지 않는다"고 처리한다.
+        public const string AllDivisionId = "All";
+
         public static IReadOnlyList<string> InstalledDivisions
         {
             get
             {
                 EnsureBuilt();
-                return DivisionOrder
+                var installed = DivisionOrder
                     .Where(division => entries.Any(
                         entry => entry.DivisionId == division))
                     .ToList();
+
+                // 사단이 하나뿐이면 전체 탭이 그 탭과 같은 내용이라 의미가 없다.
+                if (installed.Count > 1)
+                {
+                    installed.Insert(0, AllDivisionId);
+                }
+
+                return installed;
             }
+        }
+
+        // 전체 탭에서 쓰는 사단 순서 비교. 정렬 기준이 같을 때만 갈라 준다.
+        public static int CompareDivisionOrder(
+            MaidnoidCodexEntry left,
+            MaidnoidCodexEntry right)
+        {
+            return Array.IndexOf(DivisionOrder, left?.DivisionId)
+                .CompareTo(Array.IndexOf(DivisionOrder, right?.DivisionId));
         }
 
         public static bool Contains(string thingDefName)

@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <MaidnoidAdventures_SortieTrauma_Label>Face it</MaidnoidAdventures_SortieTrauma_Label>
+  <MaidnoidAdventures_SortieTrauma_Desc>Sortielion steps into a scene she has put off for a long time. Only the controller and Sortielion go in, and the home settlement is protected from ordinary incidents until they return.</MaidnoidAdventures_SortieTrauma_Desc>
+  <MaidnoidAdventures_SortieTrauma_Confirm>{0} and {1} step into that day.\n\nOnly those two go in; no other unit can come along. No new ordinary incident will start at the settlement until they return, but time and work continue. Forced threats from quests already in progress are not blocked.\n\nIf either participant goes down, the mission ends in failure and both return at once. Damage suffered in the memory is restored on return, and you can try again.</MaidnoidAdventures_SortieTrauma_Confirm>
+  <MaidnoidAdventures_SortieTrauma_NoOverseer>No linked controller.</MaidnoidAdventures_SortieTrauma_NoOverseer>
+  <MaidnoidAdventures_SortieTrauma_Apart>Must be on the same map as the controller.</MaidnoidAdventures_SortieTrauma_Apart>
+  <MaidnoidAdventures_SortieTrauma_NeedFront>Complete the Lionheart division's field deployment mission first.</MaidnoidAdventures_SortieTrauma_NeedFront>
+  <MaidnoidAdventures_SortieTrauma_NeedCores>Restore every Lionheart subcore first. ({0}/{1})</MaidnoidAdventures_SortieTrauma_NeedCores>
+
+  <MaidnoidAdventures_SortieTrauma_Frozen>{0} stops where she stands. The shapes ahead line up with that day.</MaidnoidAdventures_SortieTrauma_Frozen>
+  <MaidnoidAdventures_SortieTrauma_CoreAwakens>As the battle-line echoes scatter, the Magna Fortress shape behind them comes into focus.</MaidnoidAdventures_SortieTrauma_CoreAwakens>
+
+  <MaidnoidAdventures_SortieTrauma_Victory_DialogueTitle>The end of that day</MaidnoidAdventures_SortieTrauma_Victory_DialogueTitle>
+  <MaidnoidAdventures_SortieTrauma_Victory_Intro>The vast shape of Magna Fortress comes apart from the edges. Even after the last afterglow fades, {0} keeps her weapon raised for a long moment.
+
+“That day I froze, and the others fell in my place. Ever since, I only thought about making myself move again. But this time I understood.”
+
+Sortielion looks directly at the controller.
+
+“When I knew who I had to protect, I could move even while I was afraid. This time I kept moving to the end.”</MaidnoidAdventures_SortieTrauma_Victory_Intro>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice1>You did well.</MaidnoidAdventures_SortieTrauma_Victory_Choice1>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply1>Sortielion finally lowers her weapon and smiles the way she usually does.
+
+“Thanks. I wasn't alone this time.”</MaidnoidAdventures_SortieTrauma_Victory_Reply1>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice2>You protected me this time.</MaidnoidAdventures_SortieTrauma_Victory_Choice2>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply2>“Yeah. Because I knew who I had to protect.”
+
+After the short answer, Sortielion looks once more at the place where the fortress vanished. There is no hesitation left in her gaze.</MaidnoidAdventures_SortieTrauma_Victory_Reply2>
+  <MaidnoidAdventures_SortieTrauma_Victory_Choice3>Let's go home.</MaidnoidAdventures_SortieTrauma_Victory_Choice3>
+  <MaidnoidAdventures_SortieTrauma_Victory_Reply3>“Good. Not back to that day. Back to the place we're going home to.”
+
+Sortielion steps beside the controller. As they move together, the memory slowly goes dark.</MaidnoidAdventures_SortieTrauma_Victory_Reply3>
+
+  <MaidnoidAdventures_SortieTrauma_Release_Label>Not this time</MaidnoidAdventures_SortieTrauma_Release_Label>
+  <MaidnoidAdventures_SortieTrauma_Release>The moment she sees {1} in danger, {0} moves.\n\nWhat she lost that day was a comrade beside her, and the line held even after she froze. This is different. There is only one thing to protect and it is right in front of her.\n\n"Not this time. I'm not stepping aside."</MaidnoidAdventures_SortieTrauma_Release>
+
+  <MaidnoidAdventures_SortieTrauma_Victory_Label>That day's ground</MaidnoidAdventures_SortieTrauma_Victory_Label>
+  <MaidnoidAdventures_SortieTrauma_Victory>The controller and Sortielion have returned to the settlement. Sortielion no longer turns away from that battlefield.</MaidnoidAdventures_SortieTrauma_Victory>
+
+  <MaidnoidAdventures_SortieTrauma_Defeat_Label>That ground again</MaidnoidAdventures_SortieTrauma_Defeat_Label>
+  <MaidnoidAdventures_SortieTrauma_Defeat>The controller goes down and the ground collapses. When they come to, both are back at the settlement.\n\nSortielion says nothing. You can try again.</MaidnoidAdventures_SortieTrauma_Defeat>
+
+  <MaidnoidAdventures_Recall_AlreadyActive>A recall is already running.</MaidnoidAdventures_Recall_AlreadyActive>
+  <MaidnoidAdventures_Recall_NoComponent>Could not load the recall record.</MaidnoidAdventures_Recall_NoComponent>
+  <MaidnoidAdventures_Recall_NotSpawned>Both must be on the map.</MaidnoidAdventures_Recall_NotSpawned>
+  <MaidnoidAdventures_Recall_NoGenerator>Could not find the recall terrain definition.</MaidnoidAdventures_Recall_NoGenerator>
+  <MaidnoidAdventures_Recall_NoMap>Could not create the recall space.</MaidnoidAdventures_Recall_NoMap>
+  <MaidnoidAdventures_Recall_NeedHome>This can only begin from a player home settlement.</MaidnoidAdventures_Recall_NeedHome>
+  <MaidnoidAdventures_Recall_NeedStable>The controller and Sortielion must have no untreated injuries.</MaidnoidAdventures_Recall_NeedStable>
+  <MaidnoidAdventures_Recall_HomeThreat>No active hostile threat can remain at the home settlement.</MaidnoidAdventures_Recall_HomeThreat>
+  <MaidnoidAdventures_Recall_MoveFailed>Could not move both participants into the memory safely.</MaidnoidAdventures_Recall_MoveFailed>
+
+</LanguageData>

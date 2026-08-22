@@ -110,7 +110,7 @@
         <blockedByMilestone>MarinaStormRecoverySiteCleared</blockedByMilestone>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
-        <iconPath>Things/Item/SubcoreMarina</iconPath>
+        <iconPath>Things/Item/SubcoreFormula</iconPath>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
         <number>P-5A</number>
@@ -228,7 +228,7 @@
         <blockedByMilestone>MarinaPhantomsailRecoverySiteCleared</blockedByMilestone>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
-        <iconPath>Things/Item/SubcoreMarina</iconPath>
+        <iconPath>Things/Item/SubcoreHightune</iconPath>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
         <number>P-5B</number>

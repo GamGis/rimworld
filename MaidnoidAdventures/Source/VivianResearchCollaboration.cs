@@ -85,6 +85,7 @@ namespace MaidnoidAdventures
     public class Comp_VivianResearchProgress : ThingComp, IMaidnoidPersonalMissionStatus
     {
         public const int MaxSubmittedDossiers = 50;
+        public const int SubmissionBatchSize = 10;
 
         // 메이드단 프로토콜 해금 시점은 종전과 같은 10권을 유지한다.
         public const int ProtocolUnlockDossiers = 10;
@@ -117,16 +118,20 @@ namespace MaidnoidAdventures
             }
         }
 
-        public bool TrySubmitDossier()
+        public bool TrySubmitDossiers(int requestedCount, out int acceptedCount)
         {
-            if (FullyCollaborating)
+            acceptedCount = System.Math.Min(
+                System.Math.Max(0, requestedCount),
+                MaxSubmittedDossiers - submittedDossiers);
+            if (acceptedCount <= 0)
             {
                 return false;
             }
 
-            submittedDossiers++;
+            submittedDossiers += acceptedCount;
             EnsureCollaborationHediff();
-            MaidnoidResearchSubmissionRouter.NotifyDossierSubmitted();
+            MaidnoidResearchSubmissionRouter.NotifyDossiersSubmitted(
+                acceptedCount);
             if (submittedDossiers >= ProtocolUnlockDossiers)
             {
                 MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
@@ -228,6 +233,13 @@ namespace MaidnoidAdventures
 
         public static Thing FindReachableDossier(Pawn worker)
         {
+            return FindReachableDossier(
+                worker,
+                Comp_VivianResearchProgress.SubmissionBatchSize);
+        }
+
+        public static Thing FindReachableDossier(Pawn worker, int requiredCount)
+        {
             if (worker?.Map == null)
             {
                 return null;
@@ -243,7 +255,10 @@ namespace MaidnoidAdventures
             for (int i = 0; i < dossiers.Count; i++)
             {
                 Thing dossier = dossiers[i];
-                if (dossier == null || dossier.Destroyed || dossier.IsForbidden(worker))
+                if (dossier == null
+                    || dossier.Destroyed
+                    || dossier.stackCount < requiredCount
+                    || dossier.IsForbidden(worker))
                 {
                     continue;
                 }
@@ -259,21 +274,44 @@ namespace MaidnoidAdventures
 
         public static JobDef GiveDossierJob => giveDossierJob ?? (giveDossierJob = DefDatabase<JobDef>.GetNamedSilentFail(JobDefName));
 
-        public static bool TrySubmitOrbitalDossier(
+        public static int RequiredSubmissionCount(
+            Comp_VivianResearchProgress progress)
+        {
+            return progress == null
+                ? Comp_VivianResearchProgress.SubmissionBatchSize
+                : System.Math.Min(
+                    Comp_VivianResearchProgress.SubmissionBatchSize,
+                    Comp_VivianResearchProgress.MaxSubmittedDossiers
+                        - progress.SubmittedDossiers);
+        }
+
+        public static int RequiredOrbitalSubmissionCount(Map preferredMap)
+        {
+            return RequiredSubmissionCount(
+                GetProgress(FindOrbitalSubmissionRecipient(preferredMap)));
+        }
+
+        public static bool TrySubmitOrbitalDossiers(
             Map preferredMap,
+            int requestedCount,
+            out int acceptedCount,
             out Pawn creditedVivian,
             out Comp_VivianResearchProgress creditedProgress)
         {
             creditedVivian = FindOrbitalSubmissionRecipient(preferredMap);
             creditedProgress = GetProgress(creditedVivian);
-            if (creditedProgress?.TrySubmitDossier() == true)
+            if (creditedProgress?.TrySubmitDossiers(
+                    requestedCount,
+                    out acceptedCount) == true)
             {
                 return true;
             }
 
             creditedVivian = null;
             creditedProgress = null;
-            MaidnoidResearchSubmissionRouter.NotifyDossierSubmitted();
+            acceptedCount = System.Math.Max(0, requestedCount);
+            MaidnoidResearchSubmissionRouter.NotifyDossiersSubmitted(
+                acceptedCount);
             return false;
         }
 
@@ -369,7 +407,12 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            string label = "MaidnoidAdventures_VivianResearch_Give".Translate(clickedPawn.LabelShort);
+            Comp_VivianResearchProgress progress =
+                VivianResearchUtility.GetProgress(clickedPawn);
+            int requiredCount =
+                VivianResearchUtility.RequiredSubmissionCount(progress);
+            string label = "MaidnoidAdventures_VivianResearch_Give"
+                .Translate(clickedPawn.LabelShort, requiredCount);
             AcceptanceReport report = VivianResearchUtility.CanReceiveDossier(clickedPawn);
             if (!report.Accepted)
             {
@@ -377,15 +420,25 @@ namespace MaidnoidAdventures
                 yield break;
             }
 
-            if (VivianResearchUtility.FindReachableDossier(worker) == null)
+            if (VivianResearchUtility.FindReachableDossier(
+                    worker,
+                    requiredCount) == null)
             {
-                yield return new FloatMenuOption(label + " (" + "MaidnoidAdventures_VivianResearch_NoDossier".Translate() + ")", null);
+                yield return new FloatMenuOption(
+                    label
+                        + " ("
+                        + "MaidnoidAdventures_VivianResearch_NoDossier"
+                            .Translate(requiredCount)
+                        + ")",
+                    null);
                 yield break;
             }
 
             yield return new FloatMenuOption(label, delegate
             {
-                Thing dossier = VivianResearchUtility.FindReachableDossier(worker);
+                Thing dossier = VivianResearchUtility.FindReachableDossier(
+                    worker,
+                    requiredCount);
                 JobDef jobDef = VivianResearchUtility.GiveDossierJob;
                 if (dossier == null || jobDef == null)
                 {
@@ -393,7 +446,7 @@ namespace MaidnoidAdventures
                 }
 
                 Job job = JobMaker.MakeJob(jobDef, dossier, clickedPawn);
-                job.count = 1;
+                job.count = requiredCount;
                 worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }, MenuOptionPriority.High, null, clickedPawn);
         }
@@ -408,7 +461,13 @@ namespace MaidnoidAdventures
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            return pawn.Reserve(Dossier, job, 1, 1, null, errorOnFailed);
+            return pawn.Reserve(
+                Dossier,
+                job,
+                1,
+                job.count,
+                null,
+                errorOnFailed);
         }
 
         protected override IEnumerable<Toil> MakeNewToils()
@@ -444,13 +503,18 @@ namespace MaidnoidAdventures
             {
                 Thing carried = pawn.carryTracker.CarriedThing;
                 Comp_VivianResearchProgress progress = VivianResearchUtility.GetProgress(Vivian);
-                if (carried == null || carried.Destroyed || progress == null || !progress.TrySubmitDossier())
+                if (carried == null
+                    || carried.Destroyed
+                    || progress == null
+                    || !progress.TrySubmitDossiers(
+                        System.Math.Min(job.count, carried.stackCount),
+                        out int acceptedCount))
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;
                 }
 
-                Thing consumed = carried.SplitOff(1);
+                Thing consumed = carried.SplitOff(acceptedCount);
                 consumed.Destroy(DestroyMode.Vanish);
                 FleckMaker.ThrowMetaIcon(Vivian.Position, Vivian.Map, FleckDefOf.Heart);
 

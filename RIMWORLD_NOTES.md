@@ -56,6 +56,36 @@ Odyssey의 `MapPortal.GeneratePocketMap()`은 포켓맵을 만들기 직전에
 `currentlyGeneratingPortal.Map.Parent`의 SitePart를 찾아 물품을 `Building_Crate`의 ThingOwner로
 직접 transfer한다. 포켓맵의 원래 사이트는 `PocketMapParent.sourceMap.Parent`로 역추적한다.
 
+### 독립 포켓맵은 생물군계·타일 공유·실패 회수를 함께 설계한다
+
+`PocketMapUtility.GeneratePocketMap`이 만드는 `PocketMapParent.Tile`은 기본적으로
+`PlanetTile.Invalid`다. `Map.FinalizeInit()`의 `MapPlantGrowthRateCalculator.BuildFor(map)`는
+생물군계의 `AllWildPlants` 중 방목 동물이 먹을 수 있는 식물을 모은 뒤에만 각 식물의 60일치 온도와
+일조량을 계산한다(1.6 DLL 디컴파일 확인). 따라서 일반 야외 생물군계를 넣으면 무효 타일이
+`TileTemperaturesComp.RetrieveCachedData`까지 내려가 `IndexOutOfRangeException`이 난다.
+
+**해법 A**: 실제 월드 기후를 재현해야 하는 독립 지도는 유효한 별도 타일 정책을 설계한다.
+**해법 B**: 기억·시뮬레이션처럼 실제 기후가 필요 없는 포켓맵은 야생 식물과 동물이 전혀 없는 전용
+`BiomeDef`를 써서 온도 샘플링 자체가 생기지 않게 하고, 부모 타일은 `Invalid`로 유지한다.
+
+출발 지도와 같은 `sourceMap.Tile`을 빌리는 방식은 범용 해법이 아니다. Dubs Bad Hygiene처럼 같은
+월드 타일의 모든 맵을 하나의 네트워크 후보로 묶는 모드는 출발 지도와 포켓맵을 같은 배관망으로
+오인해 초기화 NRE를 낼 수 있다. 선택적 호환 패치는 무효 타일에 대한 그 모드의 교차 지도 갱신만
+건너뛰고, 실제 타일의 배관 계산은 그대로 두어야 한다.
+
+직접 만든 부모는 일반 월드 오브젝트 목록에 등록하지 않고, 생성 성공 뒤에만
+`Find.World.pocketMaps`에 넣는다.
+
+생성 예외도 별도로 회수해야 한다. `GenerateMap`은 `Current.Game.AddMap(map)`을 콘텐츠 생성보다 먼저
+호출하므로, 메서드가 값을 반환하기 전에 예외가 나면 호출자의 `Map` 변수는 null인데 반쯤 생성된 맵은
+`Find.Maps`에 남는다. 그러면 `MapDrawer`, `GlowGrid`, `FishShadowComponent` 같은 미완성 컴포넌트가
+계속 틱하며 연쇄 NRE를 낸다. 호출 전에 `Find.Maps`를 스냅샷하고 실패 시 새 맵을
+`DeinitAndRemoveMap`으로 제거하되, 미완성 deinit까지 실패하면 목록에서라도 반드시 떼어 낸다.
+
+또한 `GenStep_RockChunks`를 패치하는 외부 모드는 `MapGenerator.PlayerStartSpot`이 이미 유효하다고
+가정할 수 있다. 독립 generator에 RockChunks를 넣는다면 `FindPlayerStartSpot`도 포함해 더 낮은 order에서
+먼저 실행되게 한다.
+
 ---
 
 ## 2. 메카노이드에 사람 기능 붙이기
@@ -250,6 +280,33 @@ FindMod 는 모드 **이름**으로 찾는데 Biotech 의 About.xml 에는 `<nam
 여러 단계 동안 동행을 유지해야 하면 활동 잡의 생존 여부를 직접 확인하는 전용 동행 JobDriver가
 소유해야 한다. 일정 간격으로 거리를 보정하되, 대상이 멈췄다는 이유만으로 성공 처리하지 않는다.
 
+### 그룹 활동은 목적지 이동과 실제 참가 판정을 별도로 가져야 한다
+
+동행자에게만 목적지 이동 toil을 주고 주최자의 JobDriver가 곧바로 `Wait`에 들어가면, 동행자는 체스판이나
+작업대에 모이지만 주최자는 잡을 받은 자리 또는 문 앞에 남는다. 종료 시 저장된 참가자 목록만 보고 보상을
+주면 실제로 만나지 않은 폰도 참여한 것으로 처리된다.
+
+정적 그룹 활동은 주최자도 먼저 목적지로 이동하고, 각 동행자에게 그 폰이 실제로 도달할 수 있는 고유 칸을
+배정한 뒤 합류 단계를 따로 둔다. 완료 판정은 저장된 초대 명단이 아니라 같은 지도·근거리·시야 안에서 전용
+참가 잡을 여전히 수행하는 폰으로 다시 만든다. 핵심 상대가 이탈하면 활동을 취소하고, 추가 참가자 이탈은
+그 참가자만 제외해야 한 사람의 작업 변경이 전체 약속을 취소하지 않는다. 동행 잡의 `expiryInterval`에는
+활동 시간뿐 아니라 먼 거리에서 오는 합류 유예도 포함한다.
+
+주최 잡에는 `AddFinishAction`으로 참가 잡 정리를 등록한다. 그래야 허가구역 위반, 경로 실패,
+`TryTakeOrderedJob` 예약 행동, 소집처럼 어느 toil에서 끝났는지 알 수 없는 종료도 같은 경계에서 정리된다.
+일일 사용 틱과 보상은 완료 toil에서만 기록하고 finish action에서는 절대 갱신하지 않아야, 중단 직후의
+재시도가 저장 상태와 실제 UI 모두에서 일치한다.
+
+### `TryTakeOrderedJob`을 자동 행동에 쓰면 `casualInterruptible`을 우회한다
+
+`Pawn_JobTracker.TryTakeOrderedJob`은 호출자가 넘긴 값과 관계없이 시작할 잡의 `playerForced`를 true로
+바꾼다. 따라서 자동 충전 comp처럼 이 API로 다른 폰에게 `Wait_Combat`를 발급하면, 그 폰의 현재 JobDef가
+`casualInterruptible=false`여도 플레이어 명령처럼 처리되어 약속·의식·동행 잡을 끊을 수 있다.
+
+선택 모드 호환에서는 전역으로 `TryTakeOrderedJob`을 막지 않는다. 문제를 일으키는 자동 잡 Def와 현재
+소유 잡을 함께 확인해 좁게 거절하고, 실제 소집·직접 작업 명령은 통과시킨다. 일반 WorkGiver는 `forced=false`
+일 때만 활동 중 후보에서 빠지게 하고 `forced=true`인 수동 우선 작업은 허용한다.
+
 ### 동행 속도는 `locomotionUrgencySameAs`로 맞출 수 있다
 
 `Pawn_PathFollower.CostToMoveIntoCell`은 현재 JobDriver의 `locomotionUrgencySameAs`가 가리키는 폰이
@@ -269,6 +326,16 @@ FindMod 는 모드 **이름**으로 찾는데 Biotech 의 About.xml 에는 `<nam
 ---
 
 ## 4. Def 와 번역
+
+### 필수 기술 보철은 시작 헤디프를 대체하지 않는다
+
+`PawnKindDef.techHediffsRequired`와 `startingHediffs`는 서로 독립적으로 적용된다. 진짜 메크링크를
+`techHediffsRequired`에 넣은 PawnKind가 일반 지휘관 부모를 흉내 내며 폐쇄형 지휘 임플란트도
+`startingHediffs`에 적으면, 생성된 폰의 뇌에 두 장치가 모두 붙는다.
+
+역할이 대체 관계인 보철은 특수 PawnKind에서 불필요한 `startingHediffs`를 명시적으로 빼야 한다. 이미
+생성된 저장은 두 Hediff가 실제로 함께 있을 때만 열등한 쪽을 로드 후 제거한다. UI 라벨만 숨기면 시체에서
+두 보상을 모두 추출하거나 지휘 판정이 중복되는 실제 상태가 남으므로 해결이 아니다.
 
 ### 커스텀 인물 이름 풀은 짧은 이름 기준으로 고갈된다
 
@@ -357,6 +424,20 @@ DefInjected 폴더 이름에 네임스페이스를 포함해야 한다. 예: `VE
 `CompProperties_ThingContainer` 와 반드시 짝으로 붙여야 한다. 한쪽만 붙이면
 `WorkGiver_EmptyWasteContainer` 가 `ArgumentNullException(source)` 을 던진다.
 ML 충전 침대에서 한쪽만 붙였다가 한 번, 나중에 짝을 채웠다가 위의 세이브 문제로 또 한 번 터졌다.
+
+### 한 책의 독서 효과들은 서로 다른 Scribe 라벨을 소유해야 한다
+
+`CompReadable.PostExposeData` 는 책의 `outcomeDoers`를 같은 XML 부모 아래에서 차례로 저장하고
+불러온다. 그런데 바닐라 `ReadingOutcomeDoerGainResearch`와
+`BookOutcomeDoerGainSkillExp`는 내부 사전을 둘 다 `"values"`라는 라벨로 저장한다.
+두 효과를 한 책에 그대로 조합하면 저장 파일에 `<values>`가 두 번 생기고, 로드할 때 뒤의 기술
+효과도 먼저 나온 연구 사전을 읽는다. 그 결과 연구 `defName`을 `SkillDef`로 해석해
+`Could not load reference to RimWorld.SkillDef`와 `Null key while loading dictionary`가 함께 나온다.
+
+서로 다른 효과가 같은 부모에서 직렬화되는 구조라면 각 효과가 소유하는 라벨을 먼저 확인한다.
+충돌한다면 전역 Harmony 패치로 바닐라 책 전체를 바꾸지 말고, 우리 책의 한 효과만 전용 doer로
+교체해 고유 라벨을 쓴다. 기존 저장 호환이 필요하면 먼저 저장된 효과의 순서는 유지하고, 고정 기술
+효과처럼 원래 값을 품질에서 재계산할 수 있는 값은 새 노드가 없는 구세이브에서 안전하게 복원한다.
 
 ### `Corpse` 를 상속하면 시체 def 를 가정하는 추상 조회를 전부 방어해야 한다
 
@@ -547,6 +628,25 @@ PlayerCanSell => tradeability == Sellable || All
 장비·의복 이동 자체가 생성 중에도 필요한 동작이면 그 기능을 차단하지 않는다. 화면 효과만
 `pawn.Spawned && pawn.Map != null`일 때 허용한다. 선택 모드 호환 패치는 타입과 정확한 메서드
 시그니처를 런타임에 확인하고, 대상 모드가 없을 때는 아무 일도 하지 않아야 한다.
+
+### 강하 포드 생성 성공은 폰의 지도 도착이 아니다
+
+`PawnsArrivalModeWorker_EdgeDropGroups.Arrive`는 폰을 즉시 지도에 Spawn하지 않는다.
+`DropPodUtility.DropThingsNear`에 넘겨 강하 포드의 `ThingOwner` 안으로 옮기며, 포드가 착지하고
+열린 뒤에야 폰의 `Spawned`가 true가 된다. 바닐라 습격은 이 비동기 구간과 무관한 습격 편지를
+즉시 보내지만, 실제 등장과 맞물린 퀘스트 대사·세력 관계·승리 판정은 같은 방식으로 처리하면
+병력이 보이기 전에 발생한다.
+
+강하 자체의 성공과 서사 단계의 시작을 분리한다. 강하 대상 폰 참조와 중간 단계를 저장하고,
+필수 폰이 `Spawned && pawn.Map == targetMap`이 된 뒤에만 관계 전환, 편지, 전투 종료 유예를
+시작한다. 중간 enum 단계는 기존 세이브의 정수값을 보존하도록 enum 끝에 추가한다.
+
+강하 직후 해당 웨이브를 식별해야 한다면 `map.mapPawns.AllPawnsSpawned`의 전후 차집합을 쓰지
+않는다. 포드 안의 폰까지 포함하도록 `ThingOwnerUtility.GetAllThingsRecursively`로 지도와 지도 자식
+보관함을 함께 훑어야 한다. 사건 실행은 성공했는데 새 `Spawned` 폰이 0명이라는 이유로 실패·재시도를
+예약하면, 포드가 열리기도 전에 같은 습격을 일정 간격으로 무한 재발주하게 된다. 추적한 폰의 생존
+판정도 `pawn.Spawned`만 보지 말고 `MapHeld` 또는 `ThingOwnerUtility.GetRootMap`으로 포드 안에서
+여전히 목표 지도에 있는지 확인한다.
 
 ---
 
