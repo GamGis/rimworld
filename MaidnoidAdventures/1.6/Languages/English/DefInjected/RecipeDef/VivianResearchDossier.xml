@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <MaidnoidAdventures_WriteSingleResearchDossier.label>write 1 research dossier</MaidnoidAdventures_WriteSingleResearchDossier.label>
+  <MaidnoidAdventures_WriteSingleResearchDossier.jobString>writing 1 research dossier.</MaidnoidAdventures_WriteSingleResearchDossier.jobString>
   <MaidnoidAdventures_WriteResearchDossier.label>write 5 research dossiers</MaidnoidAdventures_WriteResearchDossier.label>
   <MaidnoidAdventures_WriteResearchDossier.jobString>writing 5 research dossiers.</MaidnoidAdventures_WriteResearchDossier.jobString>
 </LanguageData>

@@ -1,0 +1,342 @@
+### MaidnoidAdventures_Affinity_Conversation_Azur
+아주르트레일과 대화
+
+### MaidnoidAdventures_Affinity_Name_Azur
+아주르트레일
+
+### MaidnoidAdventures_Affinity_Azur_Greeting_Low
+“어서 오시어요. 오늘의 하늘빛은 새 길을 논하기에 참으로 곱군요.” 아주르트레일이 우아하게 지평선을 가리킵니다.
+
+### MaidnoidAdventures_Affinity_Azur_Greeting_Mid
+“마침 뵈러 가려던 참이랍니다. 새 항로 이야기를 함께… 어머, 저쪽 길은 제가 먼저 찾았어요!”
+
+### MaidnoidAdventures_Affinity_Azur_Greeting_High
+“오셨네요! 오늘 첫 번째로 발견한 좋은 건 이 하늘이고, 두 번째는 당신이에요.”
+
+### MaidnoidAdventures_Affinity_Azur_SmallTalk_Low
+아주르트레일은 고풍스러운 말로 먼 항로를 설명하다가, 신이 나자 지도에 없는 샛길 이야기를 숨도 쉬지 않고 늘어놓습니다.
+
+### MaidnoidAdventures_Affinity_Azur_SmallTalk_Mid
+“여정에 어울리는 노래를 하나 지었답니다. 후렴은 함께… 꼭 제가 먼저 부를 거예요. 아셨죠?”
+
+### MaidnoidAdventures_Affinity_Azur_SmallTalk_High
+“낯선 곳도 당신과 이야기하며 지나가면 전부 돌아오는 길처럼 느껴져요.”
+
+### MaidnoidAdventures_Affinity_Azur_Work_Low
+“정찰 경로를 세 개 그렸어요. 제일 위험하고 재밌는 건… 아, 안전한 것부터 보여드릴게요.”
+
+### MaidnoidAdventures_Affinity_Azur_Work_Mid
+“당신이 목적지를 정하면 제가 길을 열게요. 지도에 없으면 지금부터 그리면 되죠!”
+
+### MaidnoidAdventures_Affinity_Azur_Work_High
+“어디로 가든 돌아오는 항로까지 제가 책임질게요. 당신을 잃는 길은 지도에 남기지 않을 거예요.”
+
+### MaidnoidAdventures_Affinity_Azur_Personal_Low
+“제가 돈을 좋아해 보인다고요? 좋아하는 게 아니라 병참의 중요성을 아주 잘 아는 거예요!”
+
+### MaidnoidAdventures_Affinity_Azur_Personal_Mid
+“가끔 옛 항로 표식을 보면 이유 없이 마음이 아파요. 잊은 게 아니라 아직 찾는 중인 거겠죠.”
+
+### MaidnoidAdventures_Affinity_Azur_Personal_High
+“제일 오래 남기고 싶은 좌표요? 지금 당신이 서 있는 곳이에요. 언제든 다시 찾아올 수 있도록요.”
+
+### MaidnoidAdventures_Exclusive_Answer1A_Azur
+“잠시 정박하는 항구를 고르는 일이 아니에요. 항로와 기체가 바뀌어도 마지막 목적지는 하나뿐이라는 뜻이랍니다.”
+
+### MaidnoidAdventures_Exclusive_Answer1B_Azur
+“그렇게 정면으로 물으시면 우아하게 둘러댈 수가 없잖아요. 좋아요. 어디에 있어도 가장 보고 싶은 사람은 당신이에요.”
+
+### MaidnoidAdventures_Exclusive_Answer2A_Azur
+“그 약속, 항로도보다 믿음직하네요. 늦더라도 기다릴 테니 반드시 제게 돌아오세요.”
+
+### MaidnoidAdventures_Exclusive_Answer2B_Azur
+“그럼 제 자리에는 작은 표식이라도 남겨 주세요. 아무도 모르게 제가 먼저 차지한 자리라고요.”
+
+### MaidnoidAdventures_Exclusive_Prompt_Azur
+아주르트레일이 항로도 위에 두 점을 찍고 하나의 선으로 잇습니다. “어디까지 우회해도 마지막에는 {0}에게 돌아오는 항로로 정하고 싶어요. 제 전속 통제관이 되어 주시겠어요?”
+
+### MaidnoidAdventures_Exclusive_Confirmed_Azur
+“최종 목적지 확인. 이제 돌아오는 길은 잊지 않을게요.”
+
+### MaidnoidAdventures_AzurLink_Complete
+아주르트레일 회선 보정과 본체 합류가 완료되었습니다.
+
+### MaidnoidAdventures_AzurLink_NeedMechlink
+메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.
+
+### MaidnoidAdventures_AzurLink_NeedResearch
+기본 기계공학 연구를 완료해야 합니다.
+
+### MaidnoidAdventures_AzurLink_NeedConsole
+전력이 공급되는 통신기가 필요합니다. 정전 중에는 보정이 일시 정지됩니다.
+
+### MaidnoidAdventures_AzurLink_Progress
+장거리 회선 보정 중: {0}
+
+### MaidnoidAdventures_AzurLink_ArrivalRetry
+아주르트레일의 도착 지점을 확보하지 못했습니다. 유효한 정착지 지도가 생기면 자동으로 다시 시도합니다.
+
+### MaidnoidAdventures_AzurLink_ArrivalLabel
+ST-02 아주르트레일 합류
+
+### MaidnoidAdventures_AzurLink_ArrivalText
+장거리 회선 보정이 끝나자 아주르트레일이 확보된 항법 좌표로 정착지에 도착했습니다.\n\n“계약서와 보급표, 모두 확인했어요. 이제 이 정착지 바깥의 하늘도 열어 보죠, 통제관님.”\n\n아주르트레일은 끊긴 항로표 한쪽의 002 식별값을 한동안 바라봅니다.\n\n“그리고 이 회선 끝에는 제가 찾던 맏언니의 흔적도 있어요. 셰퍼디. 하늘을 여는 동안, 그분이 어디까지 갔는지도 함께 찾아보고 싶어요.”\n\n아주르트레일 본체와 허니윙 생산선이 개방되었습니다.
+
+### MaidnoidAdventures_AzurRoute_Complete
+항로 유발기가 파괴되어 광역 방해 효과가 끝났습니다.
+
+### MaidnoidAdventures_AzurRoute_EmiActive
+광역 EMI 교란기가 작동 중입니다. 적 전멸이 아니라 장치 파괴가 목표입니다.
+
+### MaidnoidAdventures_AzurRoute_ToxicActive
+독성 물질 살포기가 작동 중입니다. 장치를 파괴한 뒤 빠르게 이탈할 수 있습니다.
+
+### MaidnoidAdventures_AzurTrace_Progress
+아주르트레일이 회수한 항법 기록에서 002 중대의 항적을 복원하고 있습니다.
+
+### MaidnoidAdventures_AzurTrace_Complete
+002 중대의 항로 식별값과 피난선 좌표 일부를 복원했습니다.
+
+### MaidnoidAdventures_AzurShepherdiPromise_Title
+맏언니의 항적
+
+### MaidnoidAdventures_AzurShepherdiPromise_Intro
+아주르트레일은 복원된 피난선 좌표를 펼쳐 놓고도 한동안 다음 항로로 넘기지 않습니다. 평소의 점잖은 미소도 조금 흐려져 있습니다.\n\n“셰퍼디는 002 중대장이자 제 맏언니였어요. 제가 사람을 이름보다 전력값으로 먼저 보던 시절에도, 언니는 구조 명단의 이름부터 읽었죠. 그분 덕분에 저도 다른 사람과 웃으며 이야기하는 법을 배웠고요.”\n\n아주르트레일이 끊긴 좌표의 끝을 짚습니다.\n\n“어린 피난민들을 지키던 곳에 메리 유니카의 집중 포화가 쏟아졌고, 언니는 건물째 무너졌어요. 제가 도착했을 때는 잔해 아래에 무엇이 남았는지조차 확인할 수 없었죠. 복구본을 만든다 해도 정말 같은 사람인지는 누구도 장담할 수 없어요.”\n\n“그래도 언니의 마지막 기록을 저들의 장부 속에 버려두고 싶지는 않아요. 통제관님, 끝까지 함께 찾아 주시겠어요?”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Choice1
+“끝까지 같이 찾자. 네가 혼자 따라갈 항로는 아니야.”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Choice2
+“복구본이 본인인지 모른다는 사실도 끝까지 숨기지 말자.”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Choice3
+“그 맏언니가 네 서류까지 전부 대신해 줬다던데?”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Reply1
+아주르트레일이 길게 숨을 내쉰 뒤 다시 항로표를 넘깁니다.\n\n“고마워요. 이번에는 너무 늦게 도착하지 않을게요. 통제관님과 함께라면 길도 놓치지 않을 테고요.”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Reply2
+“네. 그 답을 제가 편한 쪽으로 정해 버리면 언니가 가르쳐 준 방식과도 어긋나겠죠.”\n\n아주르트레일은 자료마다 ‘원본 여부 미확정’이라는 표식을 붙입니다.\n\n“찾는 일과 단정하는 일은 구분할게요.”
+
+### MaidnoidAdventures_AzurShepherdiPromise_Reply3
+아주르트레일이 헛기침하며 흐트러진 미소를 다시 다듬습니다.\n\n“호호, 적절한 역할 분담이었다고 해 두죠. 저는 비행과 전투를 맡고, 언니는 인원 관리와 서류와 물자 확인과…… 네, 대부분을 맡았어요.”\n\n잠시 웃던 아주르트레일이 조용히 덧붙입니다.\n\n“그래도 그 일이 그리워서 찾는 건 아니랍니다. 언니가 그리운 거예요.”
+
+### MaidnoidAdventures_AzurLedger_Progress
+아주르트레일이 불탄 항법표의 인수 기록을 복원하고 있습니다.
+
+### MaidnoidAdventures_AzurLedger_Complete
+유니카와 신 셴롱이 서로 다른 절반의 자료를 가져갔다는 정황을 확인했습니다.
+
+### MaidnoidAdventures_AzurReport_Awaiting
+인간 정착민을 선택해 아주르트레일, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭하십시오. 정착민이 대상에게 직접 이동해 광역 항로 준비 완료를 보고합니다.
+
+### MaidnoidAdventures_AzurReport_Complete
+광역 항로 준비 완료 보고를 마쳤습니다.
+
+### MaidnoidAdventures_AzurReport_Ready
+아주르트레일이 준비 완료 보고를 접수했습니다. 적의 보복 이동이 감지됩니다.
+
+### MaidnoidAdventures_AzurReport_ToAzur
+아주르트레일에게 광역 항로 준비 완료 보고
+
+### MaidnoidAdventures_AzurReport_ViaMechlink
+메크링크로 광역 항로 준비 완료 전송
+
+### MaidnoidAdventures_AzurRetaliation_Warning
+유니카의 지상 회수대가 이동 중입니다. 며칠 이내 도착합니다.
+
+### MaidnoidAdventures_AzurRetaliation_Active
+유니카의 지상 회수대를 격퇴하십시오.
+
+### MaidnoidAdventures_AzurRetaliation_Complete
+유니카의 보복 회수대를 격퇴하고 광역 항로를 지켜냈습니다.
+
+### MaidnoidAdventures_AzurRetaliation_BriefingLabel
+유니카 지상 회수대 접근
+
+### MaidnoidAdventures_AzurRetaliation_BriefingText
+두 항로를 잃은 유니카 재건 선단이 정착지로 지상 회수대를 보냈습니다. 목적은 항법 표지와 병참 중계기를 파괴하는 것입니다.\n\n아주르트레일이 항로 감시에 집중하는 동안 정착지 방어선을 준비하십시오. 회수대는 며칠 이내 도착합니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_Story
+2장 4편 ‘독성 회랑’을 완료하면 선택 항로 소탕 임무가 개방됩니다.
+
+### MaidnoidAdventures_AzurMission_GizmoLabel
+전초기지 소탕 요청
+
+### MaidnoidAdventures_AzurMission_GizmoDesc
+아주르트레일이 보급 항로 정찰 중 발견한 전초기지의 소탕을 요청합니다. 어떤 시설이 발견될지는 상황에 따라 다릅니다. 시설 하나를 파괴할 때마다 병참망이 확장되어 파견 보상이 5%씩 늘어납니다(최대 20%). 요청은 한 번에 하나만 받을 수 있습니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_Royalty
+로열티 DLC가 필요합니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_Scenario
+MA 시나리오 저장에서만 병참 소탕 임무를 발주할 수 있습니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_NoWorld
+월드가 준비되지 않았습니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_Active
+이미 진행 중인 소탕 임무가 있습니다: {0}
+
+### MaidnoidAdventures_AzurMission_Disabled_AllCleared
+모든 방해 유발기 시설을 소탕했습니다.
+
+### MaidnoidAdventures_AzurMission_Disabled_NoHome
+적합한 정착지가 없습니다.
+
+### MaidnoidAdventures_AzurMission_Fail_MissingDef
+소탕 임무를 생성할 수 없습니다 (필요한 Def 누락).
+
+### MaidnoidAdventures_AzurMission_Fail_NoFaction
+전초기지를 세울 적 세력(해적 또는 메카노이드)이 없습니다.
+
+### MaidnoidAdventures_AzurMission_Fail_NoHome
+적합한 정착지가 없어 소탕 임무를 발주할 수 없습니다.
+
+### MaidnoidAdventures_AzurMission_Fail_NoSite
+지금은 소탕 임무에 적합한 지점을 찾지 못했습니다. 잠시 후 다시 시도해 주세요.
+
+### MaidnoidAdventures_AzurMission_Fail_GenFailed
+소탕 임무 생성에 실패했습니다. 잠시 후 다시 시도해 주세요.
+
+### MaidnoidAdventures_AzurProtocol_TierUp
+아주르트레일 병참 프로토콜이 {0}단계로 상승했습니다. 파견 보상 +{1}%.
+
+### MaidnoidAdventures_AzurEmergencyRecall_Label
+아주르트레일 긴급 복귀
+
+### MaidnoidAdventures_AzurEmergencyRecall_Desc
+현재 이 정착지에서 파견 중인 아주르트레일 {0}기에게 긴급 복귀 신호를 보냅니다. 진행 중인 파견의 물품·상단·임무 보상은 포기합니다. 귀환한 뒤 대거 레이븐 기체로 전환할 수 있습니다.
+
+### MaidnoidAdventures_AzurEmergencyRecall_Confirm
+파견 중인 아주르트레일 {0}기를 긴급 복귀시킵니다. 현재 파견 보상은 모두 포기하며 되돌릴 수 없습니다.
+    긴급 복귀 신호를 보내시겠습니까?
+
+### MaidnoidAdventures_AzurEmergencyRecall_Sent
+긴급 복귀 신호를 보냈습니다. 아주르트레일 {0}기가 전투 복귀 중입니다.
+
+### MaidnoidAdventures_AzurEmergencyRecall_Failed
+긴급 복귀시킬 수 있는 아주르트레일 파견을 찾지 못했습니다.
+
+### MaidnoidAdventures_AzurEmergencyRecall_NoPower
+비행 메이드 관제기에 전력이 공급되어야 긴급 복귀 신호를 보낼 수 있습니다.
+
+### MaidnoidAdventures_AzurEmergencyRecall_NoLanding
+주변에서 지붕이 없는 안전한 착륙 지점을 찾을 수 없습니다.
+
+### MaidnoidAdventures_Codex_Division_Azur
+아주르트레일
+
+### MaidnoidAdventures_Codex_ScenarioEffect_Azur
+컨디션 유발기 시설 1곳 소탕마다 파견 보상 +5%(최대 +20%)
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Title
+경보가 없는 아침 - 아무도 부르지 않은 시간
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Intro
+작업 종이 울리기 전, {0}(은)는 식당 앞 복도에서 {1}(을)를 발견합니다. {1}(은)는 닫힌 문마다 시선을 두고, 안쪽에서 들리는 작은 소리를 하나씩 세고 있습니다.\n\n[[L]]“언니, 여기서 뭘 하고 있어?”\n\n[[R]]“세 번째 방에서는 두 분이 자고 있고, 끝방에서는 한 분이 벌써 옷을 갈아입고 계시네요.”\n\n{1}(은)는 대답 대신 안쪽의 인기척을 짚어 줍니다. 다친 사람도, 도움을 청하는 사람도 없습니다.\n\n[[R]]“아무도 저를 부르지 않았는데 먼저 깨어 버렸어요. 이런 때에는 무엇부터 하면 좋을까요?”\n\n[[L]]“후후, 평화로운 아침을 보내는 법이라면 이 몸이 가르쳐 드리죠. 우선 우아하게 차를…”\n\n{0}(은)는 들고 온 쟁반을 바로 기울이고 맙니다. 빈 찻잔 두 개가 서로 부딪혀 맑은 소리를 냅니다.\n\n[[L]]“아, 아니. 지금 건 시선을 끌기 위한 고상한 연출이야.”\n\n[[R]]“그래요. 아주르가 긴장하면 손보다 말이 먼저 바빠지는 것도 그대로네요.”\n\n{1}(은)는 웃으며 쟁반 한쪽을 받칩니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Choice1
+“오늘은 아무도 부르지 않을 때까지 기다려 봐.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Reply1
+[[R]]“기다리는 것도 정해진 일이라면 잘할 수 있어요.”\n\n{1}(은)는 복도 벽에서 한 걸음 떨어져 {0} 옆에 섭니다.\n\n[[R]]“다만 누가 부르기 전에 표정을 먼저 알아보는 버릇은 금방 고치기 어렵겠네요. 통제관님도 제가 계속 서 있을까 봐 벌써 걱정하고 계시잖아요.”\n\n[[L]]“그러니까 앉자. 언니까지 챙겨야 내가 안심한다고.”\n\n[[R]]“그럼 오늘의 첫 부탁은 아주르에게 받았네요.”\n\n두 기체는 아직 비어 있는 식당에 나란히 앉습니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Choice2
+“둘이서 아침에 할 일을 하나만 골라 보자.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Reply2
+[[R]]“하나만 고르는 건 아주르가 해 줄래요? 저는 자꾸 모두의 일정을 먼저 세게 되어서요.”\n\n[[L]]“좋아. 차를 마시고, 식당 창문을 열고, 바깥을 한 바퀴…”\n\n[[R]]“벌써 세 가지예요.”\n\n[[L]]“그럼 차. 이번에는 정말 우아하게.”\n\n{0}(이)가 조심스럽게 주전자를 드는 동안 {1}(은)는 잔이 아니라 {0}의 굳은 어깨를 바라봅니다.\n\n[[R]]“천천히 해도 괜찮아요. 넘치면 같이 닦으면 되니까요.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Choice3
+“경보가 없다는 걸 확인하는 것도 필요한 일이야.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S1_Reply3
+{1}(은)는 잠깐 눈을 감고 복도의 소리를 다시 듣습니다.\n\n[[R]]“문이 열리는 소리, 침대가 삐걱이는 소리, 누군가 슬리퍼를 끄는 소리. 전부 서두르지 않는 소리네요.”\n\n[[L]]“그렇지? 이런 건 내가 아주 잘 알지. 은하를 누빈 몸이라 평온한 기류에도 몹시 예민하거든.”\n\n식당 안에서 접시 하나가 떨어지자 {0}(이)가 먼저 벌떡 일어납니다.\n\n[[R]]“경보는 아닌 것 같아요. 그래도 같이 가 볼까요?”\n\n{1}(은)는 앞서 뛰지 않고 {0}에게 손을 내밉니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Title
+경보가 없는 아침 - 오늘의 대피로
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Intro
+낮이 되자 {1}(은)는 정착지 복도에 새 대피 화살표를 붙입니다. 벽 모서리를 돌던 {0}(은)는 표시가 창고 앞에서 갑자기 끊긴 것을 발견합니다.\n\n[[L]]“언니, 이 길 끝은 막혀 있어. 누가 부품 상자를 통째로 내놨네.”\n\n[[R]]“아까는 비어 있었는데, 제가 너무 일찍 확인했나 봐요.”\n\n{1}(은)는 상자를 혼자 밀어 보려다 멈춥니다. {0}(은)는 이미 반대편 손잡이를 잡고 있습니다.\n\n[[L]]“또 혼자 치우려고 했지?”\n\n[[R]]“아주르가 찾아올 것 같아서 조금 기다리고 있었어요.”\n\n[[L]]“거짓말. 언니는 거짓말할 때 더 다정하게 웃어.”\n\n둘은 상자를 통행에 방해되지 않는 자리로 옮깁니다. 상자 뒤에는 오래된 화살표 자국과 새 화살표가 겹쳐 있습니다. {1}(은)는 낡은 자국을 한동안 바라보다 새 표시만 곧게 고칩니다.\n\n[[R]]“그때의 길이 어디까지 이어졌는지는 아직 몰라요. 하지만 이 길은 오늘 여기 있는 분들을 밖까지 데려갈 수 있겠네요.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Choice1
+“옛길의 끝을 몰라도 새 길은 만들 수 있어.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Reply1
+[[R]]“네. 모른다는 말을 지우지 않은 채로도 손은 움직일 수 있네요.”\n\n{1}(은)는 오래된 자국 위에 새 표식을 덧칠하지 않습니다. 대신 그 옆에 오늘 확인한 날짜를 적습니다.\n\n[[R]]“지난 길은 지난 길대로 남겨 둘게요. 새 길을 그 증거처럼 꾸미고 싶지는 않으니까요.”\n\n[[L]]“그리고 오늘 길은 우리가 끝까지 확인하자. 중간에 또 상자 나오면 이번에는 내가 먼저 들 거야.”\n\n[[R]]“그럼 저는 아주르가 허리를 쓰지 않게 반대편을 들게요.”\n\n[[L]]“그건 결국 같이 드는 거잖아.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Choice2
+“대피하는 사람만큼 길을 확인한 사람도 돌아와야 해.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Reply2
+{1}(은)는 출구 쪽을 본 뒤, 반대편 식당으로 돌아가는 화살표를 하나 더 그립니다.\n\n[[R]]“밖으로 나가는 길만 생각했네요. 확인을 마친 사람이 안으로 돌아오는 길도 있어야 하는데.”\n\n[[L]]“이번에는 언니가 마지막에 남는 순서 없어. 출구까지 같이 갔다가 같이 돌아오는 거야.”\n\n[[R]]“아주르가 그렇게 단호하게 말하면 어릴 때 생각이 나네요.”\n\n[[L]]“지금은 아주 멋진 언니로서 명령하는 거거든?”\n\n{1}(은)는 웃으며 돌아오는 방향의 화살표 끝을 {0}에게 맡깁니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Choice3
+“정착민들에게 직접 이 길을 걸어 보게 하자.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S2_Reply3
+[[R]]“제가 정한 길보다 실제로 걷는 분들의 눈이 더 정확하겠네요.”\n\n{1}(은)는 곧바로 통제관에게 묻지 않고, 대답할 시간을 기다립니다.\n\n[[R]]“서두르지 않아도 괜찮아요. 오늘이 아니어도 되고, 불편한 곳만 알려 주셔도 돼요.”\n\n[[L]]“언니가 전부 대신 생각해 주면 다들 입을 열 틈이 없다니까.”\n\n[[R]]“그래서 지금은 묻고 기다리는 연습을 하려고요. 아주르도 먼저 답하지 말고 같이 기다려 줄래요?”\n\n{0}(은)는 입을 열었다가, 이번에는 얌전히 고개만 끄덕입니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Title
+경보가 없는 아침 - 둘이 돌아온 자리
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Intro
+해가 기운 뒤, {0}(와)과 {1}(은)는 정착지 바깥 표지까지 확인하고 돌아옵니다. 출입문 안쪽에는 작은 등이 켜져 있고, 식탁에는 찻잔 세 개가 놓여 있습니다.\n\n{1}(은)는 문턱 앞에서 멈춰 뒤를 돌아봅니다. 아무도 남아 있지 않은 길, 치워 둔 상자, 벽마다 이어진 화살표가 차례로 시야에 들어옵니다.\n\n[[L]]“다 확인했어. 이제 들어가자.”\n\n[[R]]“예전에는 제가 마지막으로 문을 닫았어요. 모두 나간 뒤에야 남은 사람이 없는지 알 수 있었거든요.”\n\n[[L]]“오늘은 내가 같이 봤잖아.”\n\n[[R]]“그래서 물어보려고요. 오늘은 제가 먼저 들어가도 될까요?”\n\n{0}(은)는 준비해 둔 우아한 대답을 잊고 {1}의 팔을 잡아당깁니다.\n\n[[L]]“당연하지! 이런 걸 왜 허락받아, 언니!”\n\n{1}(은)는 끌려오면서도 문이 닫히는 소리를 끝까지 듣습니다. 이번에는 문 바깥이 아니라 안쪽에서 듣는 소리입니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Choice1
+“이번에는 둘 다 돌아올 사람으로 세자.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Reply1
+[[R]]“그럼 확인 명단 맨 아래에 아주르와 제 이름도 적어 둘게요.”\n\n[[L]]“맨 아래 말고 중간에 써. 언니는 꼭 자기를 마지막으로 미룬다니까.”\n\n{1}(은)는 명단 한가운데 빈 줄을 만들고 두 이름을 나란히 씁니다.\n\n[[R]]“이렇게 쓰면 누군가 저희를 기다리고 있다는 뜻도 되겠네요.”\n\n식탁의 세 번째 잔 앞에서 통제관이 기다립니다. {1}(은)는 먼저 잔을 권하지 않고 자기 자리에 앉습니다.
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Choice2
+“모르는 결말은 그대로 두고, 찾을 수 있는 기록은 계속 찾자.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Reply2
+[[R]]“네. 찾지 못한 것을 찾았다고 말하지도, 찾을 수 없다고 미리 닫지도 않을게요.”\n\n{1}(은)는 오래된 화살표 자국을 옮겨 그리지 않은 오늘의 지도를 접습니다.\n\n[[R]]“대답이 오는 날에는 함께 읽고 싶어요. 오지 않는 날에도 오늘의 길을 잊지는 않을 거예요.”\n\n[[L]]“그때도 혼자 읽으러 가면 안 돼. 나랑 통제관을 꼭 불러.”\n\n[[R]]“먼저 부르는 연습도 필요하겠네요.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Choice3
+“이제 아주르가 언니를 챙길 차례네.”
+
+### MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S3_Reply3
+[[L]]“바로 그 말이야. 차도 내가 따르고, 의자도 내가 빼 주고, 언니가 무리하면 엄하게…”\n\n{0}(이)가 주전자를 들자 차가 잔 가장자리까지 빠르게 차오릅니다. {1}(은)는 넘치기 직전에 주전자를 살짝 받쳐 듭니다.\n\n[[R]]“아주 훌륭한 언니네요. 조금만 천천히 하면 더 오래 맡길 수 있겠어요.”\n\n[[L]]“방금 건 주전자가 생각보다 가벼워서 그런 거야.”\n\n[[R]]“알고 있어요. 그래도 다음 잔은 아주르에게 부탁할게요.”\n\n{0}(은)는 이번에는 두 손으로 주전자를 잡습니다. {1}(은)는 손을 보태지 않고, 자기 몫의 잔이 채워질 때까지 기다립니다.
+
+### MechLovers_Accept_Mech_Azurtrail
+{1}(은)는 호호, 하고 점잖게 웃으며 손끝으로 허공에 비스듬한 선을 그었다. "당신의 비행에 어울려 드릴게요. 에셜론이라고 하죠. 앞서는 기체의 비스듬히 뒤에서, 사각을 지켜 주는 자리 말이에요." 그러고는 슬며시 손을 내밀었다. "그럼 기념일 선물은 은화로 부탁드릴게요. 많을수록 좋고요."
+
+### MechLovers_Reject_Mech_Azurtrail
+{1}(은)는 점잖게 웃으며 고개를 기울였다. "호호, 마음은 감사하지만… 지금은 벌어들일 항로가 너무 많아서요." 그러고는 진지하게 덧붙였다. "돈 많은 분이면 다시 생각해 볼게요. …농담이에요. 반쯤은요."
+
+### MaidnoidAdventures_Leisure_AzurRouteMapping_Label
+새 항로를 지도에 그린다
+
+### MaidnoidAdventures_Leisure_AzurSupplySorting_Label
+보급품을 함께 정리한다
+
+### MaidnoidAdventures_Leisure_Azur_Meal_Story
+{1}(은)는 보급 상자에서 가장 괜찮은 간식을 찾아 {0} 앞에 늘어놓았습니다. 식사가 끝날 때까지 새로운 항로에서 먹어 보고 싶은 것들의 목록이 한 장 가득 채워졌습니다.
+
+### MaidnoidAdventures_Leisure_Azur_Walk_Story
+{1}(은)는 구름과 바람을 보고 즉석에서 산책 경로를 정했습니다. “통제관님과 걷는 길은 지도에 없어도 찾을 수 있어요!” 돌아오는 길에는 둘만 아는 지름길이 하나 생겼습니다.
+
+### MaidnoidAdventures_Leisure_Azur_Nap_Story
+{1}(은)는 낮은 노래를 흥얼거리며 {0} 곁을 지켰습니다. 항로 신호처럼 일정한 목소리를 듣다 보니, 낯선 행성의 바람도 잠시 잔잔하게 느껴졌습니다.
+
+### MaidnoidAdventures_Leisure_AzurRouteMapping_Story
+{1}(은)는 {0}이 가 보고 싶은 곳마다 푸른 선을 그었습니다. 위험과 연료를 계산한 끝에도 지우지 않은 마지막 선은 둘이 언젠가 함께 갈 항로였습니다.
+
+### MaidnoidAdventures_Leisure_AzurSupplySorting_Story
+{1}(은)는 보급품마다 목적지와 짧은 응원 문구를 붙였습니다. {0}과 함께 정리한 상자는 물자뿐 아니라 다음 원정을 기다리는 기분까지 가득 실었습니다.
+
+### MaidnoidAdventures_Persona_Azurtrail
+은하 무역선 ST-02 아주르트레일. 우아하고 차분한 언니를 연기하려고 노력하며, 고풍스러운 단어를 골라 여유롭게 말한다. 하지만 원래는 말괄량이 같은 성격이라 흥분하면 아가씨 컨셉이 자주 무너진다. 외부 활동이 많아 사람을 만나고 대화할 기회를 소중하게 여긴다. 평소에는 느긋해 보이지만 갑자기 사소한 일에 질투하거나 승부욕을 불태우는 순간이 있다.
+
+### MaidnoidAdventures_AzurReport_ViaRelay
+중계기로 항로 보고 전송
+
+### MaidnoidAdventures_RimHUD_AzurRoute
+항로 개척: {0}/{1} · 파견 +{2}%
+
+### MaidnoidAdventures_RimHUD_AzurRoute_Active
+항로 개척: {0}/{1} · 임무 진행 중 · 파견 +{2}%

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Phantom_OlderSister_Male>누나야</MaidnoidAdventures_Phantom_OlderSister_Male>
   <MaidnoidAdventures_Phantom_OlderSister_Female>언니야</MaidnoidAdventures_Phantom_OlderSister_Female>
@@ -34,7 +34,7 @@
   <MaidnoidAdventures_Affinity_NoGain>오늘의 호감도 변화는 없습니다.</MaidnoidAdventures_Affinity_NoGain>
   <MaidnoidAdventures_Affinity_More>다른 이야기를 한다</MaidnoidAdventures_Affinity_More>
   <MaidnoidAdventures_Affinity_Close>대화를 마친다</MaidnoidAdventures_Affinity_Close>
-  <MaidnoidAdventures_Affinity_Debug_NotSupported>호감도 대상을 지원하는 플레이어 소속 메이드노이드를 선택하십시오.</MaidnoidAdventures_Affinity_Debug_NotSupported>
+  <MaidnoidAdventures_Affinity_Debug_NotSupported>호감도 대상을 지원하는 플레이어 소속 메이드노이드를 선택하세요.</MaidnoidAdventures_Affinity_Debug_NotSupported>
   <MaidnoidAdventures_Affinity_Debug_NoController>{0}에게 연결된 플레이어 소속 통제관이 없습니다.</MaidnoidAdventures_Affinity_Debug_NoController>
   <MaidnoidAdventures_Affinity_Debug_Failed>호감도 기록을 설정하지 못했습니다.</MaidnoidAdventures_Affinity_Debug_Failed>
   <MaidnoidAdventures_Affinity_Debug_Set>{0}(와)과 통제관 {1} 사이의 호감도를 {2}(으)로 설정했습니다. 오늘의 대화·여가 호감도 상승은 사용한 것으로 처리되며, 전속 관계는 변경하지 않습니다.</MaidnoidAdventures_Affinity_Debug_Set>

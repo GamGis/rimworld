@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_LevitationCommandRelay</defName>
+    <label>초능력 부양 지휘 중계기</label>
+    <description>메크링크의 정신 연결망에 부양장을 중계하는 실버테크 이식물입니다. 장착한 메카나이터가 직접 감독하는 메카노이드들은 지형과 통과 가능한 건물의 이동 지연을 무시하고, 그 효과를 고려해 경로를 선택합니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_LevitationCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2600</MarketValue>
+      <WorkToMake>30000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <Plasteel>150</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>655</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>부양 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_LevitationCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>MaidnoidAdventures_LevitationCommandRelayImplant</defName>
+    <label>초능력 부양 지휘 중계기</label>
+    <description>메크링크의 정신 연결망을 통해 부양장을 중계하는 이식물입니다. 현재 직접 감독 중인 메카노이드들은 지형과 통과 가능한 건물의 이동 지연을 무시하고, 그 효과를 고려해 경로를 선택합니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_LevitationCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+    <descriptionShort>직접 감독 중인 메카노이드에게 부양 이동을 중계합니다.</descriptionShort>
+    <defaultLabelColor>(0.55,0.85,1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_LevitationCommandLink</defName>
+    <label>부양 지휘 회선</label>
+    <description>현재 감독자의 초능력 부양 지휘 중계기가 이 메카노이드에 부양장을 공급하고 있습니다. 지형과 통과 가능한 건물의 이동 지연을 무시하며 함정에 걸리지 않습니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.</description>
+    <descriptionShort>감독자의 중계기로부터 부양장을 공급받고 있습니다.</descriptionShort>
+    <defaultLabelColor>(0.55,0.85,1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <duplicationAllowed>false</duplicationAllowed>
+    <stages>
+      <li>
+        <statFactors>
+          <TrapSpringChance>0</TrapSpringChance>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="VEF.AnimalBehaviours.HediffCompProperties_Floating" />
+    </comps>
+  </HediffDef>
+</Defs>

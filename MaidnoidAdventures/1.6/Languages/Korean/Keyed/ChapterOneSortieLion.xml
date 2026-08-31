@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_ChapterOne_AwaitingArchive>회수한 ST-01 지휘 기록을 현지 스틸비비안에게 직접 보여 주거나, 전원이 공급되는 통신기에서 ST-00 회선으로 전송하십시오.</MaidnoidAdventures_ChapterOne_AwaitingArchive>
+  <MaidnoidAdventures_ChapterOne_AwaitingArchive>회수한 ST-01 지휘 기록을 현지 스틸비비안에게 직접 보여 주거나, 전원이 공급되는 통신기에서 ST-00 회선으로 전송하세요.</MaidnoidAdventures_ChapterOne_AwaitingArchive>
   <MaidnoidAdventures_ChapterOne_ContactPending>ST-01 솔티라이언과의 암호화 교신이 열리고 있습니다.</MaidnoidAdventures_ChapterOne_ContactPending>
-  <MaidnoidAdventures_ChapterOne_FirstRaidPending>솔티라이언의 경고에 따라 유니카 재건 선단의 접근에 대비하십시오.</MaidnoidAdventures_ChapterOne_FirstRaidPending>
-  <MaidnoidAdventures_ChapterOne_FirstRaidActive>유니카 재건 선단의 회수대를 격퇴하십시오.</MaidnoidAdventures_ChapterOne_FirstRaidActive>
-  <MaidnoidAdventures_ChapterOne_SecondRaidPending>후속 신호가 포착되었습니다. 신 셴롱 상회의 공격에 대비하십시오.</MaidnoidAdventures_ChapterOne_SecondRaidPending>
-  <MaidnoidAdventures_ChapterOne_SecondRaidActive>신 셴롱 상회의 후속대를 격퇴하십시오.</MaidnoidAdventures_ChapterOne_SecondRaidActive>
+  <MaidnoidAdventures_ChapterOne_FirstRaidPending>솔티라이언의 경고에 따라 유니카 재건 선단의 접근에 대비하세요.</MaidnoidAdventures_ChapterOne_FirstRaidPending>
+  <MaidnoidAdventures_ChapterOne_FirstRaidActive>유니카 재건 선단의 회수대를 격퇴하세요.</MaidnoidAdventures_ChapterOne_FirstRaidActive>
+  <MaidnoidAdventures_ChapterOne_SecondRaidPending>후속 신호가 포착되었습니다. 신 셴롱 상회의 공격에 대비하세요.</MaidnoidAdventures_ChapterOne_SecondRaidPending>
+  <MaidnoidAdventures_ChapterOne_SecondRaidActive>신 셴롱 상회의 후속대를 격퇴하세요.</MaidnoidAdventures_ChapterOne_SecondRaidActive>
   <MaidnoidAdventures_ChapterOne_Complete>ST-01 지휘 기록을 돌려주고 솔티라이언이 현지 지휘관으로 합류했습니다.</MaidnoidAdventures_ChapterOne_Complete>
 
   <MaidnoidAdventures_ChapterOne_NoPower>전력 없음</MaidnoidAdventures_ChapterOne_NoPower>
@@ -28,14 +28,14 @@
   <MaidnoidAdventures_ChapterOne_JoinRetry>솔티라이언의 강하 지점을 확보하지 못했습니다. 교신을 다시 연결합니다.</MaidnoidAdventures_ChapterOne_JoinRetry>
 
   <MaidnoidAdventures_ChapterOne_FirstRaidLabel>유니카 회수대 접근</MaidnoidAdventures_ChapterOne_FirstRaidLabel>
-  <MaidnoidAdventures_ChapterOne_FirstRaidText>{0} 소속 회수대가 정착지를 향해 진입하고 있습니다. 이들은 ST-01 지휘 기록과 실버테크 기체를 압류 자산으로 지정했습니다.\n\n솔티라이언은 수가 많지만 지휘가 엉성한 편성이라고 분석했습니다. 각개격파하십시오.</MaidnoidAdventures_ChapterOne_FirstRaidText>
+  <MaidnoidAdventures_ChapterOne_FirstRaidText>{0} 소속 회수대가 정착지를 향해 진입하고 있습니다. 이들은 ST-01 지휘 기록과 실버테크 기체를 압류 자산으로 지정했습니다.\n\n솔티라이언은 수가 많지만 지휘가 엉성한 편성이라고 분석했습니다. 각개격파하세요.</MaidnoidAdventures_ChapterOne_FirstRaidText>
   <MaidnoidAdventures_ChapterOne_SecondWarningLabel>중장갑 신호 접근</MaidnoidAdventures_ChapterOne_SecondWarningLabel>
-  <MaidnoidAdventures_ChapterOne_SecondWarningText>유니카 회수대가 무너지자 멀리 떨어져 있던 신호가 속도를 올렸습니다. 신 셴롱 상회가 첫 전투의 결과를 지켜본 뒤 후속대를 투입한 것입니다.\n\n솔티라이언의 경고대로 진형을 유지하십시오.</MaidnoidAdventures_ChapterOne_SecondWarningText>
+  <MaidnoidAdventures_ChapterOne_SecondWarningText>유니카 회수대가 무너지자 멀리 떨어져 있던 신호가 속도를 올렸습니다. 신 셴롱 상회가 첫 전투의 결과를 지켜본 뒤 후속대를 투입한 것입니다.\n\n솔티라이언의 경고대로 진형을 유지하세요.</MaidnoidAdventures_ChapterOne_SecondWarningText>
   <MaidnoidAdventures_ChapterOne_SecondRaidLabel>신 셴롱 후속대 접근</MaidnoidAdventures_ChapterOne_SecondRaidLabel>
   <MaidnoidAdventures_ChapterOne_SecondRaidText>{0} 소속 후속대가 정착지를 공격합니다. 수는 앞선 회수대보다 적지만 더 무겁고 단단한 기체가 중심입니다.\n\n이들을 격퇴하면 솔티라이언이 안전하게 강하할 수 있습니다.</MaidnoidAdventures_ChapterOne_SecondRaidText>
 
   <MaidnoidAdventures_ChapterOne_DebugIssued>1장 솔티라이언 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterOne_DebugIssued>
-  <MaidnoidAdventures_ChapterOne_DebugIssueFailed>1장 임무를 발행할 수 없습니다. 시나리오 모드, 0장 완료 상태, 진행 중인 동일 임무를 확인하십시오.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterOne_DebugIssueFailed>1장 임무를 발행할 수 없습니다. 시나리오 모드, 0장 완료 상태, 진행 중인 동일 임무를 확인하세요.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
 
   <MaidnoidAdventures_SortieAbility_ShieldLocked>4장 부관급 전선에서 첫 거점을 소탕해야 방패 분대 호출 권한이 열립니다.</MaidnoidAdventures_SortieAbility_ShieldLocked>
   <MaidnoidAdventures_SortieAbility_CompanyLocked>5장 전초기지에서 적의 배치 자료를 회수해야 중대 강하 권한이 열립니다.</MaidnoidAdventures_SortieAbility_CompanyLocked>

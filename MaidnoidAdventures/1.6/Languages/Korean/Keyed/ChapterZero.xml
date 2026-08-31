@@ -3,9 +3,9 @@
   <MaidnoidAdventures_ChapterZero_NeedMechlink>회선 상태: 지도에 메크링크를 보유한 정착민이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedMechlink>
   <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
   <MaidnoidAdventures_ChapterZero_Progress>ST-00 회선 동기화: {0}%</MaidnoidAdventures_ChapterZero_Progress>
-  <MaidnoidAdventures_ChapterZero_AwaitingResponse>회선 상태: 연결 완료. 스틸비비안의 협력 제안에 응답하십시오.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
+  <MaidnoidAdventures_ChapterZero_AwaitingResponse>회선 상태: 연결 완료. 스틸비비안의 협력 제안에 응답하세요.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
   <MaidnoidAdventures_ChapterZero_DebugIssued>0장 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterZero_DebugIssued>
-  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>0장을 발행할 수 없습니다. 시나리오 모드, 메크링크, 활성 임무 상태를 확인하십시오.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
+  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>0장을 발행할 수 없습니다. 시나리오 모드, 메크링크, 활성 임무 상태를 확인하세요.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
   <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 회선 동기화를 즉시 완료했습니다.</MaidnoidAdventures_ChapterZero_DebugCompleted>
   <MaidnoidAdventures_ChapterZero_DebugNoQuest>진행 중인 0장 임무가 없습니다.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
   <MaidnoidAdventures_ChapterZero_NoNegotiator>교섭 담당자 없음</MaidnoidAdventures_ChapterZero_NoNegotiator>
@@ -33,7 +33,7 @@
   <MaidnoidAdventures_ProductionCalibration_Progress>현지 생산 공정 검증: {0}%</MaidnoidAdventures_ProductionCalibration_Progress>
   <MaidnoidAdventures_ProductionCalibration_Complete>공정 상태: 검증 완료. 현지 생산 승인을 처리하고 있습니다.</MaidnoidAdventures_ProductionCalibration_Complete>
   <MaidnoidAdventures_ProductionCalibration_DebugIssued>현지 생산 인증 임무 발행을 요청했습니다.</MaidnoidAdventures_ProductionCalibration_DebugIssued>
-  <MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>현지 생산 인증 임무를 발행할 수 없습니다. 시나리오 모드와 0장 완료 상태를 확인하십시오.</MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>
+  <MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>현지 생산 인증 임무를 발행할 수 없습니다. 시나리오 모드와 0장 완료 상태를 확인하세요.</MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>
   <MaidnoidAdventures_ProductionCalibration_DebugCompleted>현지 생산 공정 검증을 즉시 완료했습니다.</MaidnoidAdventures_ProductionCalibration_DebugCompleted>
   <MaidnoidAdventures_ProductionCalibration_DebugNoQuest>진행 중인 현지 생산 인증 임무가 없습니다.</MaidnoidAdventures_ProductionCalibration_DebugNoQuest>
 
@@ -42,8 +42,8 @@
   <MaidnoidAdventures_DossierTrial_NeedDesk>협력 상태: 연구 기록 작성대를 건설해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDesk>
   <MaidnoidAdventures_DossierTrial_NeedDossier>협력 상태: 정착민이 연구 협력 기록 10권을 준비해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDossier>
   <MaidnoidAdventures_DossierTrial_NeedTradeBeacon>협력 상태: 궤도 전송에는 전원이 공급되는 궤도 무역 송신기가 필요합니다.</MaidnoidAdventures_DossierTrial_NeedTradeBeacon>
-  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>협력 상태: 연구 협력 기록 10권을 궤도 무역 송신기 범위의 저장구역에 보관하십시오.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
-  <MaidnoidAdventures_DossierTrial_Ready>협력 상태: 기록 10권 준비 완료. 스틸비비안에게 직접 전달하거나 통신기로 궤도 전송하십시오.</MaidnoidAdventures_DossierTrial_Ready>
+  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>협력 상태: 연구 협력 기록 10권을 궤도 무역 송신기 범위의 저장구역에 보관하세요.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
+  <MaidnoidAdventures_DossierTrial_Ready>협력 상태: 기록 10권 준비 완료. 스틸비비안에게 직접 전달하거나 통신기로 궤도 전송하세요.</MaidnoidAdventures_DossierTrial_Ready>
   <MaidnoidAdventures_DossierTrial_Complete>협력 상태: 첫 연구 기록 묶음 검토 완료.</MaidnoidAdventures_DossierTrial_Complete>
   <MaidnoidAdventures_DossierTrial_Transmit>연구 협력 기록 {0}권을 ST-00 회선으로 전송</MaidnoidAdventures_DossierTrial_Transmit>
   <MaidnoidAdventures_DossierTrial_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_DossierTrial_NoPower>
@@ -52,7 +52,7 @@
   <MaidnoidAdventures_DossierTrial_Transmitted>{0}(이)가 연구 협력 기록 {1}권을 ST-00 회선으로 전송했습니다.</MaidnoidAdventures_DossierTrial_Transmitted>
   <MaidnoidAdventures_DossierTrial_TransmittedCredited>{0}(이)가 연구 협력 기록 {4}권을 ST-00 회선으로 전송했습니다. {1} 연구 협력: {2}/{3}</MaidnoidAdventures_DossierTrial_TransmittedCredited>
   <MaidnoidAdventures_DossierTrial_DebugIssued>연구 협력 시험 임무 발행을 요청했습니다.</MaidnoidAdventures_DossierTrial_DebugIssued>
-  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>연구 협력 시험 임무를 발행할 수 없습니다. 시나리오 모드와 현지 생산 인증 완료 상태를 확인하십시오.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
+  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>연구 협력 시험 임무를 발행할 수 없습니다. 시나리오 모드와 현지 생산 인증 완료 상태를 확인하세요.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
   <MaidnoidAdventures_DossierTrial_DebugCompleted>연구 협력 시험을 즉시 완료했습니다.</MaidnoidAdventures_DossierTrial_DebugCompleted>
   <MaidnoidAdventures_DossierTrial_DebugNoQuest>진행 중인 연구 협력 시험 임무가 없습니다.</MaidnoidAdventures_DossierTrial_DebugNoQuest>
 
@@ -69,7 +69,7 @@
   <MaidnoidAdventures_FieldAnalysis_Submitted>전선 기록 재구성 자료를 제출했습니다. ({0}/{1})</MaidnoidAdventures_FieldAnalysis_Submitted>
   <MaidnoidAdventures_FieldAnalysis_Complete>전선 기록 재구성 완료. ST-01 지휘 서명을 확인했습니다.</MaidnoidAdventures_FieldAnalysis_Complete>
   <MaidnoidAdventures_FieldAnalysis_DebugIssued>현장 분석 임무 발행을 요청했습니다.</MaidnoidAdventures_FieldAnalysis_DebugIssued>
-  <MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>현장 분석 임무를 발행할 수 없습니다. 시나리오 모드와 연구 협력 기준 통과 상태를 확인하십시오.</MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>
+  <MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>현장 분석 임무를 발행할 수 없습니다. 시나리오 모드와 연구 협력 기준 통과 상태를 확인하세요.</MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>
   <MaidnoidAdventures_FieldAnalysis_DebugCompleted>현장 분석 임무를 즉시 완료했습니다.</MaidnoidAdventures_FieldAnalysis_DebugCompleted>
   <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>진행 중인 현장 분석 임무가 없습니다.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
 
@@ -78,18 +78,18 @@
   <MaidnoidAdventures_FinalPrimer_Complete>ST-01 지휘 기록 장치 회수 완료.</MaidnoidAdventures_FinalPrimer_Complete>
   <MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>지휘 기록 장치를 챙기십시오</MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>
   <MaidnoidAdventures_FinalPrimer_DepartureWarningText>ST-01 지휘 기록 장치는 이 임무의 핵심 회수품입니다. 철수하기 전에 정착민의 소지품이나 귀환 화물에 반드시 실으십시오. 일반 캐러밴으로 재편할 때 장치를 싣지 않았다면 출발이 중단됩니다.</MaidnoidAdventures_FinalPrimer_DepartureWarningText>
-  <MaidnoidAdventures_FinalPrimer_CaravanBlocked>ST-01 지휘 기록 장치를 싣지 않아 철수를 중단했습니다. 물품 목록에서 장치를 선택하십시오.</MaidnoidAdventures_FinalPrimer_CaravanBlocked>
+  <MaidnoidAdventures_FinalPrimer_CaravanBlocked>ST-01 지휘 기록 장치를 싣지 않아 철수를 중단했습니다. 물품 목록에서 장치를 선택하세요.</MaidnoidAdventures_FinalPrimer_CaravanBlocked>
   <MaidnoidAdventures_FinalPrimer_RecoveryLabel>지휘 기록 장치 재포착</MaidnoidAdventures_FinalPrimer_RecoveryLabel>
   <MaidnoidAdventures_FinalPrimer_RecoverySiteText>ST-00이 지휘 기록 장치의 비상 회수 표식을 다시 포착했습니다. 장치가 임무 지역에 재배치되었습니다. 이번에는 귀환 화물에 꼭 실으십시오.</MaidnoidAdventures_FinalPrimer_RecoverySiteText>
   <MaidnoidAdventures_FinalPrimer_RecoveryHomeText>임무 지역을 떠난 뒤 ST-00의 회수기가 지휘 기록 장치의 비상 캡슐을 찾아냈습니다. 장치가 정착지로 돌아왔습니다. 안전한 저장공간으로 옮기면 회수가 완료됩니다.</MaidnoidAdventures_FinalPrimer_RecoveryHomeText>
   <MaidnoidAdventures_FinalPrimer_DebugIssued>마지막 초심자 임무 발행을 요청했습니다.</MaidnoidAdventures_FinalPrimer_DebugIssued>
-  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>마지막 초심자 임무를 발행할 수 없습니다. 시나리오 모드와 전선 기록 회수 완료 상태를 확인하십시오.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
+  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>마지막 초심자 임무를 발행할 수 없습니다. 시나리오 모드와 전선 기록 회수 완료 상태를 확인하세요.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
   <MaidnoidAdventures_FinalPrimer_DebugCompleted>마지막 초심자 임무를 즉시 완료했습니다.</MaidnoidAdventures_FinalPrimer_DebugCompleted>
   <MaidnoidAdventures_FinalPrimer_DebugNoQuest>진행 중인 마지막 초심자 임무가 없습니다.</MaidnoidAdventures_FinalPrimer_DebugNoQuest>
 
   <!-- 0장 외전 1편: 비비안의 재심사 -->
   <MaidnoidAdventures_VivianReview_AvailableLabel>ST-00 재심사 회선</MaidnoidAdventures_VivianReview_AvailableLabel>
-  <MaidnoidAdventures_VivianReview_AvailableText>ST-01 지휘 기록 회수와 첨단 기계공학 연구를 확인한 스틸비비안이 짧은 재심사 통지를 보내왔습니다.\n\n처음 협상에서 서브코어를 받지 못했더라도, 이제는 정착지의 연구 능력과 직접 연결 배양 기반을 증명해 비비안 서브코어를 한 번 요청할 수 있습니다.\n\n자유로운 정착민을 선택한 뒤 비비안스폰 또는 전원이 공급되는 통신기를 우클릭하여 ‘ST-00 직접 연결 재심사 요청’을 선택하십시오.</MaidnoidAdventures_VivianReview_AvailableText>
+  <MaidnoidAdventures_VivianReview_AvailableText>ST-01 지휘 기록 회수와 첨단 기계공학 연구를 확인한 스틸비비안이 짧은 재심사 통지를 보내왔습니다.\n\n처음 협상에서 서브코어를 받지 못했더라도, 이제는 정착지의 연구 능력과 직접 연결 배양 기반을 증명해 비비안 서브코어를 한 번 요청할 수 있습니다.\n\n자유로운 정착민을 선택한 뒤 비비안스폰 또는 전원이 공급되는 통신기를 우클릭하여 ‘ST-00 직접 연결 재심사 요청’을 선택하세요.</MaidnoidAdventures_VivianReview_AvailableText>
   <MaidnoidAdventures_VivianReview_Request>ST-00 직접 연결 재심사 요청</MaidnoidAdventures_VivianReview_Request>
   <MaidnoidAdventures_VivianReview_RequestSpawn>{0}(을)를 통해 ST-00 직접 연결 재심사 요청</MaidnoidAdventures_VivianReview_RequestSpawn>
   <MaidnoidAdventures_VivianReview_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_VivianReview_NoPower>
@@ -117,7 +117,7 @@
   <MaidnoidAdventures_VivianReview_CompleteChoiceWarm>“믿어준 걸 후회하지 않게 할게.”</MaidnoidAdventures_VivianReview_CompleteChoiceWarm>
   <MaidnoidAdventures_VivianReview_CompleteReplyWarm>비비안은 잠깐 말을 멈췄다가, 평소보다 덜 계산적인 미소를 보입니다.\n\n“그런 말은 검증표에 적을 수 없어서 곤란한데요.”\n\n그녀는 회선을 닫기 직전 작은 목소리로 덧붙입니다.\n\n“그래도 기억은 해두죠. 당신들이 그 약속을 어떻게 지키는지, 이번에는 조금 가까이서 볼 수 있을 테니까요.”</MaidnoidAdventures_VivianReview_CompleteReplyWarm>
   <MaidnoidAdventures_VivianReview_DebugIssued>비비안 직접 연결 재심사 발행을 요청했습니다.</MaidnoidAdventures_VivianReview_DebugIssued>
-  <MaidnoidAdventures_VivianReview_DebugIssueFailed>재심사를 발행할 수 없습니다. 최초 합류 선택, 0장 완료, 첨단 기계공학, 보유 코어를 확인하십시오.</MaidnoidAdventures_VivianReview_DebugIssueFailed>
+  <MaidnoidAdventures_VivianReview_DebugIssueFailed>재심사를 발행할 수 없습니다. 최초 합류 선택, 0장 완료, 첨단 기계공학, 보유 코어를 확인하세요.</MaidnoidAdventures_VivianReview_DebugIssueFailed>
   <MaidnoidAdventures_VivianReview_DebugCompleted>비비안 직접 연결 재심사를 즉시 완료했습니다.</MaidnoidAdventures_VivianReview_DebugCompleted>
   <MaidnoidAdventures_VivianReview_DebugNoQuest>진행 중인 비비안 직접 연결 재심사가 없습니다.</MaidnoidAdventures_VivianReview_DebugNoQuest>
 </LanguageData>

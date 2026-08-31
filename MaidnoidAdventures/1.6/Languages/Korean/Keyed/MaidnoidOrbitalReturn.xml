@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_Return_Status_Button>궤도 귀환</MaidnoidAdventures_Return_Status_Button>
   <MaidnoidAdventures_Return_Status_Title>귀환 명단의 마지막 이름</MaidnoidAdventures_Return_Status_Title>
@@ -45,7 +45,7 @@
   <MaidnoidAdventures_Return_Act2_Reply3>셰퍼디: “그러면 통제관님 이름은 저희가 확인할게요. 혼자 밖에 남아서 명단만 세면 안 되잖아요.”\n\n점호가 끝나자 화면의 미확인 숫자가 `1`로 줄어듭니다. 남은 것은 통제관의 이름뿐입니다.</MaidnoidAdventures_Return_Act2_Reply3>
 
   <MaidnoidAdventures_Return_Act3_Title>마지막 이름</MaidnoidAdventures_Return_Act3_Title>
-  <MaidnoidAdventures_Return_Act3_Intro>수송정이 대기권을 벗어나는 순간 구름 아래로 지붕과 밭, 여러 번 고쳐 쓴 방어선이 작아집니다. 출항을 취소하는 경보도, 뒤쫓아오는 포격도 없습니다.\n\n궤도에는 여러 본체 함선의 식별등이 켜져 있습니다. 도킹이 끝나자 통신 회선이 한꺼번에 열립니다.\n\n비비안: “접속 승인. 이제야 제 관리 범위 안으로 들어오셨군요. 쉽게 말하면, 어서 오십시오.”\n\n솔티: “왔네! 진짜 전부 데리고 왔어. 고생 많았어, 통제관.”\n\n아주르: “참으로 긴 귀환 항로였사옵니다. 이제부터는 우아하게… 아, 됐어. 다 왔는데 품위가 뭐가 중요해.”\n\n마리나: “귀환 인원 확인. 이번에는 저도 명단에 있어요.”\n\n도킹 갑판의 단말에는 지상에서 올린 명단이 그대로 떠 있습니다. 맨 아래 빈칸 하나가 깜박입니다.\n\n셰퍼디: “통제관님 이름은 누가 확인해 드릴까요?”</MaidnoidAdventures_Return_Act3_Intro>
+  <MaidnoidAdventures_Return_Act3_Intro>수송정이 대기권을 벗어나는 순간 구름 아래로 지붕과 밭, 여러 번 고쳐 쓴 방어선이 작아집니다. 출항을 취소하는 경보도, 뒤쫓아오는 포격도 없습니다.\n\n궤도에는 여러 본체 함선의 식별등이 켜져 있습니다. 도킹이 끝나자 통신 회선이 한꺼번에 열립니다.\n\n비비안: “접속 승인. 이제야 제 관리 범위 안으로 들어오셨군요. 쉽게 말하면, 어서 오십시오.”\n\n솔티: “왔네! 진짜 전부 데리고 왔어. 고생 많았어, 통제관.”\n\n아주르: “참으로 긴 귀환 항로였답니다. 이제부터는 우아하게… 아, 됐어. 다 왔는데 품위가 뭐가 중요해.”\n\n마리나: “귀환 인원 확인. 이번에는 저도 명단에 있어요.”\n\n도킹 갑판의 단말에는 지상에서 올린 명단이 그대로 떠 있습니다. 맨 아래 빈칸 하나가 깜박입니다.\n\n셰퍼디: “통제관님 이름은 누가 확인해 드릴까요?”</MaidnoidAdventures_Return_Act3_Intro>
   <MaidnoidAdventures_Return_Act3_ExclusiveHome>도킹 갑판 너머에서는 오래 비어 있던 거주구에 하나씩 불이 들어옵니다. 전속 서약을 나눈 메이드노이드들은 귀환 명단에서 각자의 서약자 이름을 찾아 같은 거주구 번호를 적습니다.\n\n돌아올 자리라는 말은 오늘부터 함께 살아갈 집이라는 뜻이 됩니다.</MaidnoidAdventures_Return_Act3_ExclusiveHome>
   <MaidnoidAdventures_Return_Act3_Choice1>“내 이름은 내가 적을게.”</MaidnoidAdventures_Return_Act3_Choice1>
   <MaidnoidAdventures_Return_Act3_Reply1>통제관이 마지막 칸을 채웁니다. 채리엇이 철자와 식별 번호를 확인하고 승인 표시를 붙입니다.\n\n채리엇: “확인했습니다. 이번 명단에는 누락이 없습니다.”\n\n`귀환 인원: 전원`</MaidnoidAdventures_Return_Act3_Reply1>

@@ -587,7 +587,9 @@ namespace MaidnoidAdventures
             // 현재 원작 기준으로 마리나 EX에는 채굴, 팬텀 EX에는 낚시가 복원된다.
             // 원작이 기본형 작업 목록을 갱신해도 Def를 다시 하드코딩하지 않고 따라간다.
             ThingDef baseDef = DefDatabase<ThingDef>.GetNamedSilentFail(baseDefName);
-            CopyMissingWorkTypes(baseDef, raceDef);
+            MaidnoidWorkTypeInheritanceUtility.CopyMissingWorkTypes(
+                baseDef,
+                raceDef);
 
             // 자매 함장 코어의 공용 수역 탐사 기능은 두 결전형 모두에게 적용한다.
             WorkTypeDef fishing = DefDatabase<WorkTypeDef>
@@ -597,71 +599,10 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            EnsureWorkType(raceDef, fishing, 2);
-        }
-
-        private static void CopyMissingWorkTypes(ThingDef source, ThingDef target)
-        {
-            if (source?.race?.mechEnabledWorkTypes == null || target?.race == null)
-            {
-                return;
-            }
-
-            foreach (WorkTypeDef workType in source.race.mechEnabledWorkTypes)
-            {
-                EnsureWorkType(target, workType, null);
-            }
-
-            if (source.race.mechWorkTypePriorities == null)
-            {
-                return;
-            }
-
-            foreach (MechWorkTypePriority sourcePriority in
-                     source.race.mechWorkTypePriorities)
-            {
-                if (sourcePriority?.def == null)
-                {
-                    continue;
-                }
-
-                EnsureWorkType(target, sourcePriority.def, sourcePriority.priority);
-            }
-        }
-
-        private static void EnsureWorkType(
-            ThingDef raceDef,
-            WorkTypeDef workType,
-            int? priority)
-        {
-            if (raceDef?.race == null || workType == null)
-            {
-                return;
-            }
-
-            raceDef.race.mechEnabledWorkTypes ??= new List<WorkTypeDef>();
-            if (!raceDef.race.mechEnabledWorkTypes.Contains(workType))
-            {
-                raceDef.race.mechEnabledWorkTypes.Add(workType);
-            }
-
-            if (!priority.HasValue)
-            {
-                return;
-            }
-
-            raceDef.race.mechWorkTypePriorities ??=
-                new List<MechWorkTypePriority>();
-            if (!raceDef.race.mechWorkTypePriorities.Any(entry =>
-                    entry?.def == workType))
-            {
-                raceDef.race.mechWorkTypePriorities.Add(
-                    new MechWorkTypePriority
-                    {
-                        def = workType,
-                        priority = priority.Value
-                    });
-            }
+            MaidnoidWorkTypeInheritanceUtility.EnsureWorkType(
+                raceDef,
+                fishing,
+                2);
         }
     }
 

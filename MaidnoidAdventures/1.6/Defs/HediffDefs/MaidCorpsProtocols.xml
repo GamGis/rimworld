@@ -3,30 +3,30 @@
   <HediffDef>
     <defName>MaidnoidAdventures_MaidCorpsEnergyRoutine</defName>
     <label>메이드단 충전 순환</label>
-    <description>수집 규모가 커지는 메이드노이드 모험 시나리오에 맞춰 충전 시간과 정비 순서를 분산한 공동 운용 계획입니다. 플레이어가 보유한 메이드노이드 1기마다 전력 소모가 1%씩 감소하며, 20기부터 최대 20% 감소합니다.</description>
+    <description>수집 규모가 커지는 메이드노이드 모험 시나리오에 맞춰 충전 시간과 정비 순서, 연산 부담을 분산한 공동 운용 계획입니다. 플레이어가 보유한 메이드노이드 1기마다 전력 소모가 1%씩 감소하고 데이터 처리가 1%씩 증가하며, 20기부터 최대 20%까지 적용됩니다.</description>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <stages>
-      <li><minSeverity>1</minSeverity><label>1기 순환</label><statFactors><MechEnergyUsageFactor>0.99</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>2</minSeverity><label>2기 순환</label><statFactors><MechEnergyUsageFactor>0.98</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>3</minSeverity><label>3기 순환</label><statFactors><MechEnergyUsageFactor>0.97</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>4</minSeverity><label>4기 순환</label><statFactors><MechEnergyUsageFactor>0.96</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>5</minSeverity><label>5기 순환</label><statFactors><MechEnergyUsageFactor>0.95</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>6</minSeverity><label>6기 순환</label><statFactors><MechEnergyUsageFactor>0.94</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>7</minSeverity><label>7기 순환</label><statFactors><MechEnergyUsageFactor>0.93</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>8</minSeverity><label>8기 순환</label><statFactors><MechEnergyUsageFactor>0.92</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>9</minSeverity><label>9기 순환</label><statFactors><MechEnergyUsageFactor>0.91</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>10</minSeverity><label>10기 순환</label><statFactors><MechEnergyUsageFactor>0.90</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>11</minSeverity><label>11기 순환</label><statFactors><MechEnergyUsageFactor>0.89</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>12</minSeverity><label>12기 순환</label><statFactors><MechEnergyUsageFactor>0.88</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>13</minSeverity><label>13기 순환</label><statFactors><MechEnergyUsageFactor>0.87</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>14</minSeverity><label>14기 순환</label><statFactors><MechEnergyUsageFactor>0.86</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>15</minSeverity><label>15기 순환</label><statFactors><MechEnergyUsageFactor>0.85</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>16</minSeverity><label>16기 순환</label><statFactors><MechEnergyUsageFactor>0.84</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>17</minSeverity><label>17기 순환</label><statFactors><MechEnergyUsageFactor>0.83</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>18</minSeverity><label>18기 순환</label><statFactors><MechEnergyUsageFactor>0.82</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>19</minSeverity><label>19기 순환</label><statFactors><MechEnergyUsageFactor>0.81</MechEnergyUsageFactor></statFactors></li>
-      <li><minSeverity>20</minSeverity><label>완전 순환</label><statFactors><MechEnergyUsageFactor>0.80</MechEnergyUsageFactor></statFactors></li>
+      <li><minSeverity>1</minSeverity><label>1기 순환</label><statFactors><MechEnergyUsageFactor>0.99</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.01</offset></li></capMods></li>
+      <li><minSeverity>2</minSeverity><label>2기 순환</label><statFactors><MechEnergyUsageFactor>0.98</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.02</offset></li></capMods></li>
+      <li><minSeverity>3</minSeverity><label>3기 순환</label><statFactors><MechEnergyUsageFactor>0.97</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.03</offset></li></capMods></li>
+      <li><minSeverity>4</minSeverity><label>4기 순환</label><statFactors><MechEnergyUsageFactor>0.96</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.04</offset></li></capMods></li>
+      <li><minSeverity>5</minSeverity><label>5기 순환</label><statFactors><MechEnergyUsageFactor>0.95</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.05</offset></li></capMods></li>
+      <li><minSeverity>6</minSeverity><label>6기 순환</label><statFactors><MechEnergyUsageFactor>0.94</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.06</offset></li></capMods></li>
+      <li><minSeverity>7</minSeverity><label>7기 순환</label><statFactors><MechEnergyUsageFactor>0.93</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.07</offset></li></capMods></li>
+      <li><minSeverity>8</minSeverity><label>8기 순환</label><statFactors><MechEnergyUsageFactor>0.92</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.08</offset></li></capMods></li>
+      <li><minSeverity>9</minSeverity><label>9기 순환</label><statFactors><MechEnergyUsageFactor>0.91</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.09</offset></li></capMods></li>
+      <li><minSeverity>10</minSeverity><label>10기 순환</label><statFactors><MechEnergyUsageFactor>0.90</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.10</offset></li></capMods></li>
+      <li><minSeverity>11</minSeverity><label>11기 순환</label><statFactors><MechEnergyUsageFactor>0.89</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.11</offset></li></capMods></li>
+      <li><minSeverity>12</minSeverity><label>12기 순환</label><statFactors><MechEnergyUsageFactor>0.88</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.12</offset></li></capMods></li>
+      <li><minSeverity>13</minSeverity><label>13기 순환</label><statFactors><MechEnergyUsageFactor>0.87</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.13</offset></li></capMods></li>
+      <li><minSeverity>14</minSeverity><label>14기 순환</label><statFactors><MechEnergyUsageFactor>0.86</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.14</offset></li></capMods></li>
+      <li><minSeverity>15</minSeverity><label>15기 순환</label><statFactors><MechEnergyUsageFactor>0.85</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.15</offset></li></capMods></li>
+      <li><minSeverity>16</minSeverity><label>16기 순환</label><statFactors><MechEnergyUsageFactor>0.84</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.16</offset></li></capMods></li>
+      <li><minSeverity>17</minSeverity><label>17기 순환</label><statFactors><MechEnergyUsageFactor>0.83</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.17</offset></li></capMods></li>
+      <li><minSeverity>18</minSeverity><label>18기 순환</label><statFactors><MechEnergyUsageFactor>0.82</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.18</offset></li></capMods></li>
+      <li><minSeverity>19</minSeverity><label>19기 순환</label><statFactors><MechEnergyUsageFactor>0.81</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.19</offset></li></capMods></li>
+      <li><minSeverity>20</minSeverity><label>완전 순환</label><statFactors><MechEnergyUsageFactor>0.80</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.20</offset></li></capMods></li>
     </stages>
   </HediffDef>
 

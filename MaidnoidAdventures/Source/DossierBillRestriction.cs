@@ -9,7 +9,10 @@ namespace MaidnoidAdventures
     // WorkGiver_DoBill이 Bill.PawnAllowedToStartAnew로 작업자를 거르므로 이 지점 하나면 충분하다.
     internal static class DossierBillRestriction
     {
-        private const string DossierRecipeDefName = "MaidnoidAdventures_WriteResearchDossier";
+        private const string SingleDossierRecipeDefName =
+            "MaidnoidAdventures_WriteSingleResearchDossier";
+        private const string BatchDossierRecipeDefName =
+            "MaidnoidAdventures_WriteResearchDossier";
 
         public static void TryInstall(Harmony harmony)
         {
@@ -25,7 +28,9 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            if (__instance?.recipe != null && __instance.recipe.defName == DossierRecipeDefName)
+            string recipeDefName = __instance?.recipe?.defName;
+            if (recipeDefName == SingleDossierRecipeDefName
+                || recipeDefName == BatchDossierRecipeDefName)
             {
                 __result = false;
             }

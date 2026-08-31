@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.QuestGen;
@@ -126,6 +126,15 @@ namespace MaidnoidAdventures
         protected abstract MaidnoidMilestone RequiredMilestone { get; }
         protected abstract MaidnoidMilestone BlockingMilestone { get; }
 
+        /// <summary>
+        /// 이 편의 시점이 이미 지났다고 볼 마일스톤.
+        ///
+        /// 이 축은 다음 장을 막지 않으려고 병렬로 열린다. 그 대가로, 아무 제약이 없으면
+        /// 캠페인을 이미 끝낸 저장에도 1장 이야기가 뜬다(사용자 제보로 확인). 장면이
+        /// 가리키는 순간이 지난 저장에서는 열지 않는다.
+        /// </summary>
+        protected abstract MaidnoidMilestone ExpiredMilestone { get; }
+
         protected override bool TestRunInt(Slate slate)
         {
             MaidnoidCampaignWorldComponent progress =
@@ -133,6 +142,7 @@ namespace MaidnoidAdventures
             return progress?.IsScenario == true
                 && progress.HasMilestone(RequiredMilestone)
                 && !progress.HasMilestone(BlockingMilestone)
+                && !progress.HasMilestone(ExpiredMilestone)
                 && Find.AnyPlayerHomeMap != null;
         }
 
@@ -167,6 +177,12 @@ namespace MaidnoidAdventures
             MaidnoidMilestone.SortieFieldDeploymentCompleted;
         protected override MaidnoidMilestone BlockingMilestone =>
             MaidnoidMilestone.ReturnRosterOpened;
+
+        // 2장을 끝낸 저장에는 열지 않는다. 1장 9편 직후의 장면이기 때문이다.
+        // 2장 1편(AzurLinkEstablished)이 아니라 2장 완료를 기준으로 삼아,
+        // 두 임무가 같이 떠 있는 동안 어느 것을 먼저 해도 놓치지 않게 한다.
+        protected override MaidnoidMilestone ExpiredMilestone =>
+            MaidnoidMilestone.AzurChapterTwoCompleted;
     }
 
     /// <summary>3장 6편 - ST-06의 소유권. 마그나가 직접 잔류 의사를 밝힌다.</summary>
@@ -182,5 +198,9 @@ namespace MaidnoidAdventures
             MaidnoidMilestone.MagnaChapterTwoCompleted;
         protected override MaidnoidMilestone BlockingMilestone =>
             MaidnoidMilestone.MagnaOwnershipDeclared;
+
+        // 4장 부관 편제가 갖춰진 저장에는 열지 않는다. 3장 5편 직후의 장면이다.
+        protected override MaidnoidMilestone ExpiredMilestone =>
+            MaidnoidMilestone.SortieShieldSquadUnlocked;
     }
 }

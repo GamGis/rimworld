@@ -20,6 +20,41 @@
   </ThingDef>
 
   <RecipeDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_WriteSingleResearchDossier</defName>
+    <label>연구 협력 기록 1권 작성</label>
+    <jobString>연구 협력 기록 1권을 작성하는 중.</jobString>
+    <workAmount>3000</workAmount>
+    <workSpeedStat>ResearchSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <workSkillLearnFactor>1</workSkillLearnFactor>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <MaidnoidAdventures_ResearchDossier>1</MaidnoidAdventures_ResearchDossier>
+    </products>
+    <recipeUsers>
+      <li>MaidnoidAdventures_ResearchDossierDesk</li>
+    </recipeUsers>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef MayRequire="silversol.steelvivian">
     <defName>MaidnoidAdventures_WriteResearchDossier</defName>
     <label>연구 협력 기록 5권 작성</label>
     <jobString>연구 협력 기록 5권을 작성하는 중.</jobString>

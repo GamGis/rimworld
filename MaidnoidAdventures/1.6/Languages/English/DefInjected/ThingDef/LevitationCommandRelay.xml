@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_LevitationCommandRelay.label>psychic levitation command relay</MaidnoidAdventures_LevitationCommandRelay.label>
+  <MaidnoidAdventures_LevitationCommandRelay.description>A SilverTech implant that relays a levitation field through a mechlink's psychic network. Mechanoids directly overseen by the implanted mechanitor ignore movement delays from terrain and passable buildings, and plan their paths with that effect in mind. It does not let them cross impassable terrain or walls.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_LevitationCommandRelay.description>
+  <MaidnoidAdventures_LevitationCommandRelay.comps.CompUsableImplant.useLabel>Implant levitation command relay</MaidnoidAdventures_LevitationCommandRelay.comps.CompUsableImplant.useLabel>
+</LanguageData>

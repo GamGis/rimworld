@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_ChapterTwo_RaidPending>솔티라이언의 경고에 따라 며칠 이내 도착할 신 셴롱 비행 편대에 대비하십시오.</MaidnoidAdventures_ChapterTwo_RaidPending>
-  <MaidnoidAdventures_ChapterTwo_RaidActive>신 셴롱 상회의 비행 편대를 격퇴하십시오.</MaidnoidAdventures_ChapterTwo_RaidActive>
+  <MaidnoidAdventures_ChapterTwo_RaidPending>솔티라이언의 경고에 따라 며칠 이내 도착할 신 셴롱 비행 편대에 대비하세요.</MaidnoidAdventures_ChapterTwo_RaidPending>
+  <MaidnoidAdventures_ChapterTwo_RaidActive>신 셴롱 상회의 비행 편대를 격퇴하세요.</MaidnoidAdventures_ChapterTwo_RaidActive>
   <MaidnoidAdventures_ChapterTwo_ContactPending>솔티라이언이 비행 편대의 지휘 로그에서 ST-02 장거리 회선을 복원하고 있습니다.</MaidnoidAdventures_ChapterTwo_ContactPending>
   <MaidnoidAdventures_ChapterTwo_Complete>비행 편대를 격퇴했고 ST-02 장거리 회선을 복원했습니다.</MaidnoidAdventures_ChapterTwo_Complete>
 

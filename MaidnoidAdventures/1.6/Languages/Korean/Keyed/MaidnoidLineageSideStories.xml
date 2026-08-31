@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_LineageUpgrade_Command>{0} 기체로 개조</MaidnoidAdventures_LineageUpgrade_Command>
   <MaidnoidAdventures_LineageUpgrade_Desc>외전 ‘{0}’에서 내린 선택에 따라 이 오리지널 기체를 {1} 기체로 개조합니다. 이름·나이·관계·통제관·통제 그룹과 개인 기록은 유지되고 기존 기체의 손상은 이어지지 않습니다.</MaidnoidAdventures_LineageUpgrade_Desc>
@@ -117,7 +117,7 @@
   <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>잠깐의 침묵 뒤 {0}(이)가 먼저 웃습니다.\n\n[[L]]“저는 그 대목이 제일 마음에 들었어요.”\n\n[[R]]“통제관님. 지금 필요한 것은 사고 경위서가 아니라 안전 점검이랍니다.”\n\n{1}(은)는 얼굴을 돌리면서도 공동 운용 시험 항목을 지우지는 않습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>
 
   <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>한 기체, 두 목소리 - 물 한 줄</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>안전 모의 시험 첫날, 화면 속 체이서는 무장 대신 물통을 들고 가상 밭의 가장자리를 걷습니다. {0}(이)가 손을 움직이면 물줄기가 조금 삐뚤고, {1}(이)가 조종권을 받으면 지나치게 반듯해집니다.\n\n[[L]]“언니는 작물 사이 간격까지 비행 편대처럼 맞추네요.”\n\n[[R]]“너는 물을 주면서 어째서 세 번째 작물만 두 번 적시는 거야?”\n\n[[L]]“어느 쪽이 더 빨리 자라는지 보려고요.”\n\n두 목소리는 하나의 모의 기체 안에서 부딪히지만, 조종권은 약속한 순서대로 오갑니다. 시험이 끝난 뒤 물통은 비었고 다친 가상 작물은 하나도 없습니다.\n\n[[R]]“참으로 고요하네. 네가 내 감각을 앗아 가는 것도, 내가 네 기억을 덮는 것도 아니야.”\n\n[[L]]“같이 있어도 둘 다 말할 자리가 있네요.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>안전 모의 시험 첫날, 화면 속 체이서는 무장 대신 물통을 들고 가상 밭의 가장자리를 걷습니다. {0}(이)가 손을 움직이면 물줄기가 조금 삐뚤고, {1}(이)가 조종권을 받으면 지나치게 반듯해집니다.\n\n[[L]]“언니는 작물 사이 간격까지 비행 편대처럼 맞추네요.”\n\n[[R]]“너는 물을 주면서 어째서 세 번째 작물만 두 번 적시는 거야?”\n\n[[L]]“어느 쪽이 더 빨리 자라는지 보려고요.”\n\n두 목소리는 하나의 모의 기체 안에서 부딪히지만, 조종권은 약속한 순서대로 오갑니다. 시험이 끝난 뒤 물통은 비었고 다친 가상 작물은 하나도 없습니다.\n\n[[R]]“정말로 고요하네. 네가 내 감각을 앗아 가는 것도, 내가 네 기억을 덮는 것도 아니야.”\n\n[[L]]“같이 있어도 둘 다 말할 자리가 있네요.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>
   <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>“조종권을 넘길 때마다 서로 이름을 불러.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>
   <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>[[R]]“좋아. 누가 앞에 서 있는지 흐리지 않겠다는 신호로 삼자.”\n\n[[L]]“그럼 급할 때도 잊지 않게 연습할게요. 아주르 언니, 다음 줄 부탁해요.”\n\n[[R]]“확인했어, {0}. 조종권 인수.”\n\n짧은 호명이 통합 절차의 첫 안전 규칙이 됩니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>
   <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>“의견이 다르면 기체를 세우고 둘 다 말해.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>

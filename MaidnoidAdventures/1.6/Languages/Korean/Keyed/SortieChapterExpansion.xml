@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieLocalFront_Progress>솔티라이언이 원정에서 생긴 손상과 다음 정비 순서를 확인하고 있습니다.</MaidnoidAdventures_SortieLocalFront_Progress>
   <MaidnoidAdventures_SortieLocalFront_Complete>라이언하트 첫 현지 전선 편제가 완성되었습니다.</MaidnoidAdventures_SortieLocalFront_Complete>
@@ -10,7 +10,7 @@
   <MaidnoidAdventures_SortieAftermath_WreckageLabel>회수대 잔해 분석 결과</MaidnoidAdventures_SortieAftermath_WreckageLabel>
   <MaidnoidAdventures_SortieAftermath_WreckageText>반장의 장비와 파손된 통신기를 복원한 결과, 유니카는 서브코어로 열화 라이언하트 기체를 만들거나 솔티라이언의 지휘망에 가짜 인증을 끼워 넣으려 했던 것으로 보입니다. 잔해에는 신 셴롱 상회의 소규모 비행 편대 식별값도 남아 있습니다.\n\n솔티라이언이 복원된 목록 끝을 손가락으로 두드립니다.\n\n“우리 애들 흉내를 내는 것도 모자라 문까지 열 생각이었네. 이 비행 신호는 아직 건드리지 말자. 준비 다 되면 그때 답해.”</MaidnoidAdventures_SortieAftermath_WreckageText>
 
-  <MaidnoidAdventures_SortieFrontReport_Awaiting>인간 정착민을 선택해 솔티라이언, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭하십시오. 정착민이 대상에게 직접 이동해 현지 전선 보고를 승인합니다.</MaidnoidAdventures_SortieFrontReport_Awaiting>
+  <MaidnoidAdventures_SortieFrontReport_Awaiting>인간 정착민을 선택해 솔티라이언, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기를 우클릭하세요. 정착민이 대상에게 직접 이동해 현지 전선 보고를 승인합니다.</MaidnoidAdventures_SortieFrontReport_Awaiting>
   <MaidnoidAdventures_SortieFrontReport_Complete>현지 전선 준비 완료가 승인되었습니다.</MaidnoidAdventures_SortieFrontReport_Complete>
   <MaidnoidAdventures_SortieFrontReport_ToSortie>솔티라이언에게 현지 전선 보고 받기</MaidnoidAdventures_SortieFrontReport_ToSortie>
   <MaidnoidAdventures_SortieFrontReport_ViaMechlink>메크링크로 현지 전선 준비 완료 전송</MaidnoidAdventures_SortieFrontReport_ViaMechlink>

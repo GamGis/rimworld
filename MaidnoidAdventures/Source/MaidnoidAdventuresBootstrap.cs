@@ -154,6 +154,9 @@ namespace MaidnoidAdventures
             TryInstall(
                 "side story skill bonus",
                 MaidnoidSideStorySkillBonusInjector.Apply);
+            TryInstall(
+                "levitation command relay pathing",
+                () => MaidnoidLevitationCommandPathing.TryInstall(harmony));
         }
 
         private static void TryInstall(

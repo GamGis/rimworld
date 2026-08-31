@@ -227,8 +227,9 @@ namespace MaidnoidAdventures
             bool playerOwned = pawn.Faction == Faction.OfPlayer && !pawn.Dead;
 
             // 수집 규모가 커지는 MA 시나리오의 기본 정비 지원. 현재 보유한
-            // 메이드노이드 1기마다 최종 소모량을 1%씩 낮추며 20기에서 20%로
-            // 멈춘다. 원작의 개별 전력 특성과 임신·수유 비용은 그대로 둔다.
+            // 메이드노이드 1기마다 최종 소모량을 1%씩 낮추고 데이터 처리를
+            // 1%씩 높이며, 둘 다 20기에서 20%로 멈춘다. 원작의 개별 전력
+            // 특성과 임신·수유 비용은 그대로 둔다.
             EnsureHediff(pawn, EnergyRoutineHediff,
                 playerOwned && MaidnoidRaceUtil.IsMaidnoid(pawn),
                 Mathf.Clamp(maidnoidCount, 1, 20));
