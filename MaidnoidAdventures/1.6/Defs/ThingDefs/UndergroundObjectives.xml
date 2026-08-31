@@ -61,6 +61,6 @@
   <ThingDef ParentName="AncientSealedCrateBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>MaidnoidAdventures_ST01ArchiveCrate</defName>
     <label>ST-01 기록 봉인 상자</label>
-    <description>ST-01 지휘 기록 장치를 보관하는 봉인 상자입니다.</description>
+    <description>ST-01 지휘 기록 장치와 압류된 라이언하트 코어를 보관하는 봉인 상자입니다.</description>
   </ThingDef>
 </Defs>

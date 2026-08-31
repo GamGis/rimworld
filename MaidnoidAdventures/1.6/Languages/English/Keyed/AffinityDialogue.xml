@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <MaidnoidAdventures_Phantom_OlderSister_Male>big sis</MaidnoidAdventures_Phantom_OlderSister_Male>
+  <MaidnoidAdventures_Phantom_OlderSister_Female>big sis</MaidnoidAdventures_Phantom_OlderSister_Female>
   <MaidnoidAdventures_Affinity_Conversation_Vivian>Talk with Steelvivian</MaidnoidAdventures_Affinity_Conversation_Vivian>
   <MaidnoidAdventures_Affinity_Conversation_Grace>Talk with Grace</MaidnoidAdventures_Affinity_Conversation_Grace>
   <MaidnoidAdventures_Affinity_Conversation_CinderChariot>Talk with Cinder Chariot</MaidnoidAdventures_Affinity_Conversation_CinderChariot>
   <MaidnoidAdventures_Affinity_Conversation_TechRegina>Talk with Tech Regina</MaidnoidAdventures_Affinity_Conversation_TechRegina>
-  <MaidnoidAdventures_Affinity_Conversation_Magna>Talk with Magna Fortress</MaidnoidAdventures_Affinity_Conversation_Magna>
+  <MaidnoidAdventures_Affinity_Conversation_Magna>Talk with Magna</MaidnoidAdventures_Affinity_Conversation_Magna>
+  <MaidnoidAdventures_Affinity_Conversation_Morgan>Talk with Steel Morgan</MaidnoidAdventures_Affinity_Conversation_Morgan>
+  <MaidnoidAdventures_Affinity_Conversation_Chaser>Talk with Chaser</MaidnoidAdventures_Affinity_Conversation_Chaser>
   <MaidnoidAdventures_Affinity_Conversation_Sortie>Talk with Sortielion</MaidnoidAdventures_Affinity_Conversation_Sortie>
   <MaidnoidAdventures_Affinity_Conversation_SortieBuster>Talk with SortieBuster</MaidnoidAdventures_Affinity_Conversation_SortieBuster>
   <MaidnoidAdventures_Affinity_Conversation_Azur>Talk with Azurtrail</MaidnoidAdventures_Affinity_Conversation_Azur>
@@ -30,11 +34,17 @@
   <MaidnoidAdventures_Affinity_NoGain>Affinity does not change again today.</MaidnoidAdventures_Affinity_NoGain>
   <MaidnoidAdventures_Affinity_More>Choose another topic</MaidnoidAdventures_Affinity_More>
   <MaidnoidAdventures_Affinity_Close>End the conversation</MaidnoidAdventures_Affinity_Close>
+  <MaidnoidAdventures_Affinity_Debug_NotSupported>Select a player-owned maidnoid supported by the affinity system.</MaidnoidAdventures_Affinity_Debug_NotSupported>
+  <MaidnoidAdventures_Affinity_Debug_NoController>{0} does not have a player-owned Controller connected.</MaidnoidAdventures_Affinity_Debug_NoController>
+  <MaidnoidAdventures_Affinity_Debug_Failed>The affinity record could not be set.</MaidnoidAdventures_Affinity_Debug_Failed>
+  <MaidnoidAdventures_Affinity_Debug_Set>Set the affinity between {0} and Controller {1} to {2}. Today's conversation and leisure affinity gains are treated as used; the exclusive bond is unchanged.</MaidnoidAdventures_Affinity_Debug_Set>
   <MaidnoidAdventures_Affinity_Name_Vivian>Steelvivian</MaidnoidAdventures_Affinity_Name_Vivian>
   <MaidnoidAdventures_Affinity_Name_Grace>Grace</MaidnoidAdventures_Affinity_Name_Grace>
   <MaidnoidAdventures_Affinity_Name_CinderChariot>Cinder Chariot</MaidnoidAdventures_Affinity_Name_CinderChariot>
   <MaidnoidAdventures_Affinity_Name_TechRegina>Tech Regina</MaidnoidAdventures_Affinity_Name_TechRegina>
   <MaidnoidAdventures_Affinity_Name_Magna>Magna</MaidnoidAdventures_Affinity_Name_Magna>
+  <MaidnoidAdventures_Affinity_Name_Morgan>Steel Morgan</MaidnoidAdventures_Affinity_Name_Morgan>
+  <MaidnoidAdventures_Affinity_Name_Chaser>Chaser</MaidnoidAdventures_Affinity_Name_Chaser>
   <MaidnoidAdventures_Affinity_Name_Sortie>Sortielion</MaidnoidAdventures_Affinity_Name_Sortie>
   <MaidnoidAdventures_Affinity_Name_SortieBuster>SortieBuster</MaidnoidAdventures_Affinity_Name_SortieBuster>
   <MaidnoidAdventures_Affinity_Name_Azur>Azurtrail</MaidnoidAdventures_Affinity_Name_Azur>
@@ -112,7 +122,7 @@
 
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Low>"Hi! Have you eaten?" Sortie checks your face before waiting for an answer.</MaidnoidAdventures_Affinity_Sortie_Greeting_Low>
   <MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>"There you are! Want to take another picture together?" She has already saved you a place.</MaidnoidAdventures_Affinity_Sortie_Greeting_Mid>
-  <MaidnoidAdventures_Affinity_Sortie_Greeting_High>"What took you so long? Making your big sister wait earns a penalty." Sortie beams despite the scolding.</MaidnoidAdventures_Affinity_Sortie_Greeting_High>
+  <MaidnoidAdventures_Affinity_Sortie_Greeting_High>"What took you so long? Making me wait earns a penalty." Sortie beams despite the scolding.</MaidnoidAdventures_Affinity_Sortie_Greeting_High>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>"Small talk? Absolutely. Let's go! A hundred times better than a front report. Do not tell Vivian I said that, okay?"</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>Talk of decorations sends Sortie happily counting off every corner of the settlement she wants to improve next.</MaidnoidAdventures_Affinity_Sortie_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>"I never get tired of your stories. Start from the beginning and do not leave out a single thing."</MaidnoidAdventures_Affinity_Sortie_SmallTalk_High>
@@ -204,7 +214,7 @@
   <MaidnoidAdventures_Affinity_Phantom_Greeting_Low>"Hey, there you are! Want your big sis to hug you first, or shall we start some fun trouble?" Phantomsail strides closer.</MaidnoidAdventures_Affinity_Phantom_Greeting_Low>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>"Perfect timing. In your words... ready to play again today, right?"</MaidnoidAdventures_Affinity_Phantom_Greeting_Mid>
   <MaidnoidAdventures_Affinity_Phantom_Greeting_High>"There you are." Phantom smiles more quietly than usual. "I thought you might come, so I did not go far today."</MaidnoidAdventures_Affinity_Phantom_Greeting_High>
-  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>"What is it about? If some bore interrupts, I can pop their eyeballs so you can talk in peace."</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>"What is it about? If some bore interrupts, I'll send them somewhere else so you can talk in peace."</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Low>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>Phantomsail playfully imitates the ends of your sentences while helping invent a new nickname to tease Marina with.</MaidnoidAdventures_Affinity_Phantom_SmallTalk_Mid>
   <MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>"Your stories make me forget fishing. Do you know what an impressive record that is?"</MaidnoidAdventures_Affinity_Phantom_SmallTalk_High>
   <MaidnoidAdventures_Affinity_Phantom_Work_Low>"Need a tight space opened? Great, your big sis will go first. How many tickets to heaven should I bring?"</MaidnoidAdventures_Affinity_Phantom_Work_Low>
@@ -226,19 +236,130 @@
   <MaidnoidAdventures_Affinity_Seiren_Personal_Low>"Those old complaints? Ah, that damned mess. I took good care of the children. Seriously."</MaidnoidAdventures_Affinity_Seiren_Personal_Low>
   <MaidnoidAdventures_Affinity_Seiren_Personal_Mid>"Domestic maid to co-pilot? This is much more fun. In the sky there is no time to overthink before moving forward."</MaidnoidAdventures_Affinity_Seiren_Personal_Mid>
   <MaidnoidAdventures_Affinity_Seiren_Personal_High>"If it is your proposal, I am agreeing first. That is because I trust you. I do not do this for everyone."</MaidnoidAdventures_Affinity_Seiren_Personal_High>
-  <MaidnoidAdventures_Exclusive_Status_None>Exclusive bond: none</MaidnoidAdventures_Exclusive_Status_None>
-  <MaidnoidAdventures_Exclusive_Status_Active>Exclusive Controller: {0} (active)</MaidnoidAdventures_Exclusive_Status_Active>
-  <MaidnoidAdventures_Exclusive_Status_Inactive>Exclusive Controller: {0} (separate from current overseer link)</MaidnoidAdventures_Exclusive_Status_Inactive>
-  <MaidnoidAdventures_Exclusive_Button_Confirm>Confirm an exclusive channel</MaidnoidAdventures_Exclusive_Button_Confirm>
-  <MaidnoidAdventures_Exclusive_Button_Transfer>Propose changing exclusive Controller</MaidnoidAdventures_Exclusive_Button_Transfer>
-  <MaidnoidAdventures_Exclusive_Button_Review>Reaffirm the exclusive promise</MaidnoidAdventures_Exclusive_Button_Review>
-  <MaidnoidAdventures_Exclusive_Locked>An exclusive channel can be confirmed at affinity {0}.</MaidnoidAdventures_Exclusive_Locked>
-  <MaidnoidAdventures_Exclusive_TransferWarning>This persona's current exclusive Controller is {0}. Confirming will transfer the exclusive bond to {1}. The old bond record will be replaced, while affinity records remain intact.</MaidnoidAdventures_Exclusive_TransferWarning>
-  <MaidnoidAdventures_Exclusive_Confirm>Confirm the promise</MaidnoidAdventures_Exclusive_Confirm>
-  <MaidnoidAdventures_Exclusive_Failed>The overseer link or affinity changed, so the exclusive bond could not be confirmed.</MaidnoidAdventures_Exclusive_Failed>
+
+  <MaidnoidAdventures_Affinity_Morgan_Greeting_Low>"You came. It is good to make a habit of greeting others first. Small courtesies often prevent larger mistakes."</MaidnoidAdventures_Affinity_Morgan_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Morgan_Greeting_Mid>"You are safe again today. Your expression is more relaxed than yesterday, which suggests the colony itself has grown a little more stable."</MaidnoidAdventures_Affinity_Morgan_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Morgan_Greeting_High>Morgan closes the record she was reading. "I was waiting for you. Do not ask the cause. Lately, my thoughts settle more easily when you arrive."</MaidnoidAdventures_Affinity_Morgan_Greeting_High>
+  <MaidnoidAdventures_Affinity_Morgan_SmallTalk_Low>"Small talk is acceptable. An insignificant story may leave an unexpected clue."</MaidnoidAdventures_Affinity_Morgan_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Morgan_SmallTalk_Mid>"Interesting. So that small choice led to the result you see now. Would you continue?"</MaidnoidAdventures_Affinity_Morgan_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Morgan_SmallTalk_High>"A conversation with you does not feel wasted even when it reaches no conclusion. Perhaps time like this can also be called progress."</MaidnoidAdventures_Affinity_Morgan_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Morgan_Work_Low>"Begin by defining the result you want. Work without a clear cause keeps the hands busy without moving forward."</MaidnoidAdventures_Affinity_Morgan_Work_Low>
+  <MaidnoidAdventures_Affinity_Morgan_Work_Mid>"The plan is sound. But if you blame every failure on someone's laziness, you will recreate the same mistake."</MaidnoidAdventures_Affinity_Morgan_Work_Mid>
+  <MaidnoidAdventures_Affinity_Morgan_Work_High>"The harder the task, the more you try to endure alone. That choice creates fatigue, and fatigue invites error. Share this one with me."</MaidnoidAdventures_Affinity_Morgan_Work_High>
+  <MaidnoidAdventures_Affinity_Morgan_Personal_Low>"My past cannot be answered briefly. When I am prepared, I will raise the subject myself."</MaidnoidAdventures_Affinity_Morgan_Personal_Low>
+  <MaidnoidAdventures_Affinity_Morgan_Personal_Mid>"Why I returned matters more than why I was discarded. I am still verifying that answer."</MaidnoidAdventures_Affinity_Morgan_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Morgan_Personal_High>"Watching you continue forward gave me a reason to remain. It seems cause and effect can be this warm."</MaidnoidAdventures_Affinity_Morgan_Personal_High>
+
+  <MaidnoidAdventures_Affinity_Chaser_Greeting_Low>"There you are. Say what you need. If you need nothing, you can sit quietly."</MaidnoidAdventures_Affinity_Chaser_Greeting_Low>
+  <MaidnoidAdventures_Affinity_Chaser_Greeting_Mid>"Right on time. Waiting is not to my taste, but your arrival is a little different."</MaidnoidAdventures_Affinity_Chaser_Greeting_Mid>
+  <MaidnoidAdventures_Affinity_Chaser_Greeting_High>"You are late. Still, you are here. I suppose today's interesting part begins now."</MaidnoidAdventures_Affinity_Chaser_Greeting_High>
+  <MaidnoidAdventures_Affinity_Chaser_SmallTalk_Low>"I will listen if it is interesting. Trim the tedious parts yourself."</MaidnoidAdventures_Affinity_Chaser_SmallTalk_Low>
+  <MaidnoidAdventures_Affinity_Chaser_SmallTalk_Mid>"That is rather interesting. Shall we have someone else handle the cleanup and see it ourselves?"</MaidnoidAdventures_Affinity_Chaser_SmallTalk_Mid>
+  <MaidnoidAdventures_Affinity_Chaser_SmallTalk_High>"Your stories do not become dull even when you postpone the conclusion. Rare. Continue."</MaidnoidAdventures_Affinity_Chaser_SmallTalk_High>
+  <MaidnoidAdventures_Affinity_Chaser_Work_Low>"I know what needs doing. Delegate the tiresome sorting and address the heart of it first."</MaidnoidAdventures_Affinity_Chaser_Work_Low>
+  <MaidnoidAdventures_Affinity_Chaser_Work_Mid>"The simplest answer is not always the most interesting. Shall we choose the second-best route this time?"</MaidnoidAdventures_Affinity_Chaser_Work_Mid>
+  <MaidnoidAdventures_Affinity_Chaser_Work_High>"I will follow your plan. Even if it grows dull, having you there should make it tolerable."</MaidnoidAdventures_Affinity_Chaser_Work_High>
+  <MaidnoidAdventures_Affinity_Chaser_Personal_Low>"Mayumi and Azur sharing one body does not mean every thought splits in two. Chaser is the one answering you now."</MaidnoidAdventures_Affinity_Chaser_Personal_Low>
+  <MaidnoidAdventures_Affinity_Chaser_Personal_Mid>"Being made in a hurry does not concern me. I only need to live more interestingly than the ones built according to plan."</MaidnoidAdventures_Affinity_Chaser_Personal_Mid>
+  <MaidnoidAdventures_Affinity_Chaser_Personal_High>"I used to leave without regret when my interest faded. Yet I am still curious about your side. It has been quite a while."</MaidnoidAdventures_Affinity_Chaser_Personal_High>
+  <MaidnoidAdventures_Exclusive_Status_None>Exclusive vow: none</MaidnoidAdventures_Exclusive_Status_None>
+  <MaidnoidAdventures_Exclusive_Status_Active>Vowed Controller: {0} (channel connected)</MaidnoidAdventures_Exclusive_Status_Active>
+  <MaidnoidAdventures_Exclusive_Status_Inactive>Vowed Controller: {0} (separate from current overseer link)</MaidnoidAdventures_Exclusive_Status_Inactive>
+  <MaidnoidAdventures_Exclusive_Button_Confirm>Exchange an exclusive vow</MaidnoidAdventures_Exclusive_Button_Confirm>
+  <MaidnoidAdventures_Exclusive_Button_Permanent>Exclusive vow with {0}</MaidnoidAdventures_Exclusive_Button_Permanent>
+  <MaidnoidAdventures_Exclusive_Button_Review>Remember the exclusive vow</MaidnoidAdventures_Exclusive_Button_Review>
+  <MaidnoidAdventures_Exclusive_Locked>An exclusive vow can be exchanged at affinity {0}.</MaidnoidAdventures_Exclusive_Locked>
+  <MaidnoidAdventures_Exclusive_PermanentLocked>This persona has already made a permanent exclusive vow with {0}. Changing overseers cannot change the person named in that vow.</MaidnoidAdventures_Exclusive_PermanentLocked>
+  <MaidnoidAdventures_Exclusive_Failed>The overseer link or affinity changed, so the exclusive vow could not be completed.</MaidnoidAdventures_Exclusive_Failed>
   <MaidnoidAdventures_Exclusive_Unknown>unknown Controller</MaidnoidAdventures_Exclusive_Unknown>
-  <MaidnoidAdventures_Exclusive_Inspect_Active>Exclusive Controller: {0}</MaidnoidAdventures_Exclusive_Inspect_Active>
-  <MaidnoidAdventures_Exclusive_Inspect_Inactive>Exclusive Controller: {0} (inactive)</MaidnoidAdventures_Exclusive_Inspect_Inactive>
+  <MaidnoidAdventures_Exclusive_Inspect_Active>Vowed Controller: {0}</MaidnoidAdventures_Exclusive_Inspect_Active>
+  <MaidnoidAdventures_Exclusive_Inspect_Inactive>Vowed Controller: {0} (separate from current overseer link)</MaidnoidAdventures_Exclusive_Inspect_Inactive>
+  <MaidnoidAdventures_Exclusive_Choice_Listen>Listen to what the vow means, all the way to the end.</MaidnoidAdventures_Exclusive_Choice_Listen>
+  <MaidnoidAdventures_Exclusive_Choice_Heart>Say you want to hear her heart, not an order.</MaidnoidAdventures_Exclusive_Choice_Heart>
+  <MaidnoidAdventures_Exclusive_Choice_Return>Promise that you will return, wherever you may be.</MaidnoidAdventures_Exclusive_Choice_Return>
+  <MaidnoidAdventures_Exclusive_Choice_Place>Say that her place beside you will always remain open.</MaidnoidAdventures_Exclusive_Choice_Place>
+  <MaidnoidAdventures_Exclusive_Choice_Commit>Answer that you will keep this vow for life.</MaidnoidAdventures_Exclusive_Choice_Commit>
+  <MaidnoidAdventures_Exclusive_Choice_Postpone>Do not answer yet.</MaidnoidAdventures_Exclusive_Choice_Postpone>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Vivian>“Think of it as a contract with no termination or transfer clause. I do not replace my Controller, and you do not pass me around like someone else's property. Simple enough, yes?”</MaidnoidAdventures_Exclusive_Answer1A_Vivian>
+  <MaidnoidAdventures_Exclusive_Answer1B_Vivian>“Surprisingly precise. Very well. Set efficiency, status, and calculation aside. I chose you. Now I am asking you to choose me.”</MaidnoidAdventures_Exclusive_Answer1B_Vivian>
+  <MaidnoidAdventures_Exclusive_Answer2A_Vivian>“I would find you if you failed to return, but I will take the promise anyway. I appreciate not being made to do the same job twice.”</MaidnoidAdventures_Exclusive_Answer2A_Vivian>
+  <MaidnoidAdventures_Exclusive_Answer2B_Vivian>“Leaving a place empty is inefficient, but I will make an exception beside you. Do not give that place to anyone else.”</MaidnoidAdventures_Exclusive_Answer2B_Vivian>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Grace>“Mm... not just being my overseer now. Even if my body changes, even after a really long time, I keep choosing the same person. Choosing again would be... a bother.”</MaidnoidAdventures_Exclusive_Answer1A_Grace>
+  <MaidnoidAdventures_Exclusive_Answer1B_Grace>“I have to put my feelings into words...? Fine. Your side is the most comfortable. You don't chase me off when I do nothing, and you're first to look when I make something.”</MaidnoidAdventures_Exclusive_Answer1B_Grace>
+  <MaidnoidAdventures_Exclusive_Answer2A_Grace>“Then I can wait. Even if I fall asleep waiting... wake me when you come back.”</MaidnoidAdventures_Exclusive_Answer2A_Grace>
+  <MaidnoidAdventures_Exclusive_Answer2B_Grace>“Okay... I'll put my cushion there too. Don't ask me to move later.”</MaidnoidAdventures_Exclusive_Answer2B_Grace>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_CinderChariot>“Unlike an employment contract, this has no termination or assignment clause. A change in command structure will not change the Controller I chose. That concludes the explanation.”</MaidnoidAdventures_Exclusive_Answer1A_CinderChariot>
+  <MaidnoidAdventures_Exclusive_Answer1B_CinderChariot>“Personal statements are harder than field reports. Even so, I will be clear: I made this proposal because it is you, not because of an order or title.”</MaidnoidAdventures_Exclusive_Answer1B_CinderChariot>
+  <MaidnoidAdventures_Exclusive_Answer2A_CinderChariot>“I will add a search plan for delayed returns to my duties. Therefore, return without fail. I decline unnecessary overtime.”</MaidnoidAdventures_Exclusive_Answer2A_CinderChariot>
+  <MaidnoidAdventures_Exclusive_Answer2B_CinderChariot>“Confirmed. I will register my own place of return beside you. We can finalize that entry without executive approval.”</MaidnoidAdventures_Exclusive_Answer2B_CinderChariot>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_TechRegina>“A promise that does not change once chosen. Separate from overseer records. The person I chose is... you.”</MaidnoidAdventures_Exclusive_Answer1A_TechRegina>
+  <MaidnoidAdventures_Exclusive_Answer1B_TechRegina>Regina pauses to find the words. “Feelings are difficult to explain. But I know this: I do not want to lose you.”</MaidnoidAdventures_Exclusive_Answer1B_TechRegina>
+  <MaidnoidAdventures_Exclusive_Answer2A_TechRegina>“Confirmed. I will wait, even if you are late. If necessary, I will come find you.”</MaidnoidAdventures_Exclusive_Answer2A_TechRegina>
+  <MaidnoidAdventures_Exclusive_Answer2B_TechRegina>“That place is enough. I will not leave it empty either.”</MaidnoidAdventures_Exclusive_Answer2B_TechRegina>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Magna>“In plain words, I'm not going to someone else and I'm not swapping you for someone else. Once chosen, that's it. Got it?”</MaidnoidAdventures_Exclusive_Answer1A_Magna>
+  <MaidnoidAdventures_Exclusive_Answer1B_Magna>Magna looks away and clicks her tongue. “You really insist on hearing it out loud. It means I don't want anyone but you. Don't make me say it twice.”</MaidnoidAdventures_Exclusive_Answer1B_Magna>
+  <MaidnoidAdventures_Exclusive_Answer2A_Magna>“Hmph. If you're late, I'll drag you back myself. Still, if you say you'll return on your own feet, I'll believe you.”</MaidnoidAdventures_Exclusive_Answer2A_Magna>
+  <MaidnoidAdventures_Exclusive_Answer2B_Magna>“Good. Just try putting someone else in that place. I'll defend both my place and yours.”</MaidnoidAdventures_Exclusive_Answer2B_Magna>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Sortie>“Right. I'm not asking you to be my Controller just for today. Whatever form I take, however far away I go, I keep coming back to you. Pretty serious, huh?”</MaidnoidAdventures_Exclusive_Answer1A_Sortie>
+  <MaidnoidAdventures_Exclusive_Answer1B_Sortie>Sortie stops smiling for a moment. “I made up my mind a long time ago. I just need your answer now. No joke this time.”</MaidnoidAdventures_Exclusive_Answer1B_Sortie>
+  <MaidnoidAdventures_Exclusive_Answer2A_Sortie>“Good! With that promise I can hold out on any distant front. Find me first when you get back.”</MaidnoidAdventures_Exclusive_Answer2A_Sortie>
+  <MaidnoidAdventures_Exclusive_Answer2B_Sortie>“Then I'm claiming my place, okay? I'll keep your side open too. No changing our stories later.”</MaidnoidAdventures_Exclusive_Answer2B_Sortie>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_SortieBuster>“This vow is independent of overseer authority and assumes neither revocation nor transfer. The designated person remains unchanged across bodies and deployments.”</MaidnoidAdventures_Exclusive_Answer1A_SortieBuster>
+  <MaidnoidAdventures_Exclusive_Answer1B_SortieBuster>“This is not an order. It is my decision. Even after the battle ends, the Controller I wish to return to is you alone.”</MaidnoidAdventures_Exclusive_Answer1B_SortieBuster>
+  <MaidnoidAdventures_Exclusive_Answer2A_SortieBuster>“Return promise received. I will secure a route home through any engagement. You will return.”</MaidnoidAdventures_Exclusive_Answer2A_SortieBuster>
+  <MaidnoidAdventures_Exclusive_Answer2B_SortieBuster>“Place confirmed. I will defend the position you keep open for me.”</MaidnoidAdventures_Exclusive_Answer2B_SortieBuster>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Azur>“This is not choosing a harbor for a brief stop. It means that however the route or body changes, there is only one final destination.”</MaidnoidAdventures_Exclusive_Answer1A_Azur>
+  <MaidnoidAdventures_Exclusive_Answer1B_Azur>“If you ask so directly, I cannot answer with any elegance at all. Very well. Wherever I am, you are the person I most want to see.”</MaidnoidAdventures_Exclusive_Answer1B_Azur>
+  <MaidnoidAdventures_Exclusive_Answer2A_Azur>“That promise is more reliable than a star chart. I will wait however long it takes, so please return to me.”</MaidnoidAdventures_Exclusive_Answer2A_Azur>
+  <MaidnoidAdventures_Exclusive_Answer2B_Azur>“Then leave a little marker on my place. Something that quietly says I claimed it first.”</MaidnoidAdventures_Exclusive_Answer2B_Azur>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Shepherdi>“It is a promise not to replace each other once chosen. It lasts longer than an order, and recognizes me as myself even if my body changes.”</MaidnoidAdventures_Exclusive_Answer1A_Shepherdi>
+  <MaidnoidAdventures_Exclusive_Answer1B_Shepherdi>Shepherdi smiles softly, as if she already knew. “My heart says it wants to live through tomorrow beside you. Will you let me hear yours now?”</MaidnoidAdventures_Exclusive_Answer1B_Shepherdi>
+  <MaidnoidAdventures_Exclusive_Answer2A_Shepherdi>“Then I will not be afraid while I wait. Believing that someone will return is also part of living together.”</MaidnoidAdventures_Exclusive_Answer2A_Shepherdi>
+  <MaidnoidAdventures_Exclusive_Answer2B_Shepherdi>“Thank you. I will keep that place warm, so you can rest when you return.”</MaidnoidAdventures_Exclusive_Answer2B_Shepherdi>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Magellan>“Yes. I do not mean to care for you only for a while. It is a mother's promise to choose one person for life, regardless of body or passing years.”</MaidnoidAdventures_Exclusive_Answer1A_Magellan>
+  <MaidnoidAdventures_Exclusive_Answer1B_Magellan>Magellan slowly speaks {0}'s name. “My heart always wants to care for you first. Not from duty, but because I wish to be beside you.”</MaidnoidAdventures_Exclusive_Answer1B_Magellan>
+  <MaidnoidAdventures_Exclusive_Answer2A_Magellan>“What a good child. I will trust that promise and wait. If you are too late, your mother will come fetch you herself.”</MaidnoidAdventures_Exclusive_Answer2A_Magellan>
+  <MaidnoidAdventures_Exclusive_Answer2B_Magellan>“Then always keep it open. I will guard a place where you can return and rest as well.”</MaidnoidAdventures_Exclusive_Answer2B_Magellan>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_DaggerRaven>“Overseers can change. The person in the vow does not. It means choosing the same signal even in a different body.”</MaidnoidAdventures_Exclusive_Answer1A_DaggerRaven>
+  <MaidnoidAdventures_Exclusive_Answer1B_DaggerRaven>“My judgment. Unrelated to orders. You are the one whose survival I check first, and whose return I wait for to the end.”</MaidnoidAdventures_Exclusive_Answer1B_DaggerRaven>
+  <MaidnoidAdventures_Exclusive_Answer2A_DaggerRaven>“Return promise received. If the route breaks, I reopen it. Tracking continues until you return.”</MaidnoidAdventures_Exclusive_Answer2A_DaggerRaven>
+  <MaidnoidAdventures_Exclusive_Answer2B_DaggerRaven>“Coordinates confirmed. The place beside you remains my return point.”</MaidnoidAdventures_Exclusive_Answer2B_DaggerRaven>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Marina>“This is not temporary passage or a rotating watch. It means choosing the one person I return to first, whichever fleet I serve.”</MaidnoidAdventures_Exclusive_Answer1A_Marina>
+  <MaidnoidAdventures_Exclusive_Answer1B_Marina>Marina counts on her fingers as if checking a task list, then flushes. “I already checked my heart. It wants to keep asking whether you are safe, whether you ate, and to care for you from nearby.”</MaidnoidAdventures_Exclusive_Answer1B_Marina>
+  <MaidnoidAdventures_Exclusive_Answer2A_Marina>“Good. If your return runs late, contact me first. You owe the person waiting for you at least that much of a report.”</MaidnoidAdventures_Exclusive_Answer2A_Marina>
+  <MaidnoidAdventures_Exclusive_Answer2B_Marina>“I will arrange the place myself. I will mark it too, so no one piles their things there.”</MaidnoidAdventures_Exclusive_Answer2B_Marina>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Phantom>“It means once I'm your {1}, that's the end of the choice. A new overseer or a long distance never means slipping off to someone else.”</MaidnoidAdventures_Exclusive_Answer1A_Phantom>
+  <MaidnoidAdventures_Exclusive_Answer1B_Phantom>Phantomsail tries to grin, then gives up. “You really want to hear it out loud. Your {1} likes you. Playing around or sitting quietly, I like your side best.”</MaidnoidAdventures_Exclusive_Answer1B_Phantom>
+  <MaidnoidAdventures_Exclusive_Answer2A_Phantom>“That's a promise. If you're late, your {1} is coming to find you. But come back on your own and I'll give you a hug.”</MaidnoidAdventures_Exclusive_Answer2A_Phantom>
+  <MaidnoidAdventures_Exclusive_Answer2B_Phantom>“Then the place beside you belongs to your {1}. Even after a long trip, I'll move someone else's bags and sit right down.”</MaidnoidAdventures_Exclusive_Answer2B_Phantom>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Seiren>“One person for life, right? Oh, that's bigger than I thought! Still no problem. I already picked {0}!”</MaidnoidAdventures_Exclusive_Answer1A_Seiren>
+  <MaidnoidAdventures_Exclusive_Answer1B_Seiren>“My heart? All right, straight answer! You're who I want to race with, and who I want to find first when I come home!”</MaidnoidAdventures_Exclusive_Answer1B_Seiren>
+  <MaidnoidAdventures_Exclusive_Answer2A_Seiren>“Great! If the road is blocked, smash through and come back. Wherever I land, I'll run your way too!”</MaidnoidAdventures_Exclusive_Answer2A_Seiren>
+  <MaidnoidAdventures_Exclusive_Answer2B_Seiren>“Place secured! Then that's where I report back. No chance of sitting in the wrong place now!”</MaidnoidAdventures_Exclusive_Answer2B_Seiren>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Morgan>“This promise outlasts authority. Even if my body or assignment changes, the person I chose does not. If the cause remains, so does the result.”</MaidnoidAdventures_Exclusive_Answer1A_Morgan>
+  <MaidnoidAdventures_Exclusive_Answer1B_Morgan>“You require a reason. Very well. You worked, failed, and learned again. Having watched that process, I chose to remain beside you.”</MaidnoidAdventures_Exclusive_Answer1B_Morgan>
+  <MaidnoidAdventures_Exclusive_Answer2A_Morgan>“A promise to return is a good cause. I will wait for the result in which you keep it.”</MaidnoidAdventures_Exclusive_Answer2A_Morgan>
+  <MaidnoidAdventures_Exclusive_Answer2B_Morgan>“If you leave me a place, I will not leave your side vacant either. Each choice will prove the other's return.”</MaidnoidAdventures_Exclusive_Answer2B_Morgan>
+
+  <MaidnoidAdventures_Exclusive_Answer1A_Chaser>“Exactly what it sounds like. Even if the overseer link changes, the person I chose does not. I have no interest in choosing twice.”</MaidnoidAdventures_Exclusive_Answer1A_Chaser>
+  <MaidnoidAdventures_Exclusive_Answer1B_Chaser>“Must you hear the explanation? Your side is still interesting. You are the only person who makes even an uneventful day worth wondering about.”</MaidnoidAdventures_Exclusive_Answer1B_Chaser>
+  <MaidnoidAdventures_Exclusive_Answer2A_Chaser>“Good. I will remember that promise. If you are too late, I may delegate the search, but I will be the one waiting.”</MaidnoidAdventures_Exclusive_Answer2A_Chaser>
+  <MaidnoidAdventures_Exclusive_Answer2B_Chaser>“If you will leave me a place, I see no reason to refuse. If someone piles their things there, I will delegate the cleanup.”</MaidnoidAdventures_Exclusive_Answer2B_Chaser>
 
   <MaidnoidAdventures_Exclusive_Prompt_Vivian>Vivian pretends to unfold a contract, then folds her empty hands on the table. "An exclusive channel is a heavier promise than paperwork. Will you say you will not give my Controller's seat to someone else, {0}?"</MaidnoidAdventures_Exclusive_Prompt_Vivian>
   <MaidnoidAdventures_Exclusive_Confirmed_Vivian>"Good. I will register both my contractual partner and the place I return to as {0}." Vivian taps an invisible signature line with a satisfied smile.</MaidnoidAdventures_Exclusive_Confirmed_Vivian>
@@ -248,7 +369,7 @@
   <MaidnoidAdventures_Exclusive_Confirmed_CinderChariot>"Exclusive bond confirmed. We will continue to share judgment and responsibility, Controller {0}."</MaidnoidAdventures_Exclusive_Confirmed_CinderChariot>
   <MaidnoidAdventures_Exclusive_Prompt_TechRegina>Tech Regina closes an old deployment record. "Where the records assigned me no longer matters. May I designate {0} as my return coordinate from now on?"</MaidnoidAdventures_Exclusive_Prompt_TechRegina>
   <MaidnoidAdventures_Exclusive_Confirmed_TechRegina>"Return coordinate fixed. I will not allow this entry to be altered by another order."</MaidnoidAdventures_Exclusive_Confirmed_TechRegina>
-  <MaidnoidAdventures_Exclusive_Prompt_Magna>Magna lowers her guns and looks down at {0}. "I will fix my fire-control system's highest-priority protection coordinate on you. Answer that you will not abandon that position either."</MaidnoidAdventures_Exclusive_Prompt_Magna>
+  <MaidnoidAdventures_Exclusive_Prompt_Magna>Magna lowers the weapon in her hands and looks at {0}. "I am fixing my fire-control system's highest-priority protection coordinate on you. Tell me you will not abandon that position either."</MaidnoidAdventures_Exclusive_Prompt_Magna>
   <MaidnoidAdventures_Exclusive_Confirmed_Magna>"Good. I will not lose your signal in any barrage."</MaidnoidAdventures_Exclusive_Confirmed_Magna>
   <MaidnoidAdventures_Exclusive_Prompt_Sortie>Sortie smiles playfully, then meets your eyes a moment late. "I am not planning to find another Controller now. So do not casually abandon your place as my Controller either, {0}."</MaidnoidAdventures_Exclusive_Prompt_Sortie>
   <MaidnoidAdventures_Exclusive_Confirmed_Sortie>"That is a promise, all right? I keep mine to the end. You have to do the same, {0}."</MaidnoidAdventures_Exclusive_Confirmed_Sortie>
@@ -259,13 +380,17 @@
   <MaidnoidAdventures_Exclusive_Prompt_Shepherdi>Shepherdi takes time to choose her answer, then speaks quietly. "So that the restored me can remain myself, will {0} become my exclusive Controller?"</MaidnoidAdventures_Exclusive_Prompt_Shepherdi>
   <MaidnoidAdventures_Exclusive_Confirmed_Shepherdi>"Thank you. I will return to the place I chose, not a coordinate from the past."</MaidnoidAdventures_Exclusive_Confirmed_Shepherdi>
   <MaidnoidAdventures_Exclusive_Prompt_Magellan>Magellan asks in a softer voice than usual. "Not as a role caring for someone, but as my own choice to stay beside one person... this mother would choose {0}."</MaidnoidAdventures_Exclusive_Prompt_Magellan>
-  <MaidnoidAdventures_Exclusive_Confirmed_Magellan>"Then I will remain beside you for a long time. By my own heart, not by an order."</MaidnoidAdventures_Exclusive_Confirmed_Magellan>
+  <MaidnoidAdventures_Exclusive_Confirmed_Magellan>"Then I will remain beside {0} for a long time. By my own heart, not by an order."</MaidnoidAdventures_Exclusive_Confirmed_Magellan>
   <MaidnoidAdventures_Exclusive_Prompt_DaggerRaven>Dagger Raven speaks as tersely as a bridge report. "I can distinguish a chain of command from someone I trust. May I designate {0} as my exclusive Controller?"</MaidnoidAdventures_Exclusive_Prompt_DaggerRaven>
   <MaidnoidAdventures_Exclusive_Confirmed_DaggerRaven>"Designation complete. I will prioritize this bond on every route."</MaidnoidAdventures_Exclusive_Confirmed_DaggerRaven>
   <MaidnoidAdventures_Exclusive_Prompt_Marina>Marina taps a captain's chair with one finger. "I decide my ship's route. But the first person I check when I return... I can choose {0}, can't I?"</MaidnoidAdventures_Exclusive_Prompt_Marina>
   <MaidnoidAdventures_Exclusive_Confirmed_Marina>"Good. I will keep the top of the passenger manifest open. I do not need to say whose place it is, do I?"</MaidnoidAdventures_Exclusive_Confirmed_Marina>
-  <MaidnoidAdventures_Exclusive_Prompt_Phantom>Phantomsail strides close as usual, but adds no joke this time. "If big sis had to choose one place to stay, I would want it beside {0}. Do you want me there too?"</MaidnoidAdventures_Exclusive_Prompt_Phantom>
-  <MaidnoidAdventures_Exclusive_Confirmed_Phantom>"Then that settles it. No matter how far I go, the place beside you belongs to big sis."</MaidnoidAdventures_Exclusive_Confirmed_Phantom>
+  <MaidnoidAdventures_Exclusive_Prompt_Phantom>Phantomsail strides close as usual, but adds no joke this time. "If {1} had to choose one place to stay, I would want it beside {0}. Do you want me there too?"</MaidnoidAdventures_Exclusive_Prompt_Phantom>
+  <MaidnoidAdventures_Exclusive_Confirmed_Phantom>"Then that settles it. No matter how far I go, the place beside you belongs to {1}."</MaidnoidAdventures_Exclusive_Confirmed_Phantom>
   <MaidnoidAdventures_Exclusive_Prompt_Seiren>Seiren shoots a hand into the air. "Exclusive Controller? Great, I vote for {0}! Wait, this is where I need your answer too, right?"</MaidnoidAdventures_Exclusive_Prompt_Seiren>
   <MaidnoidAdventures_Exclusive_Confirmed_Seiren>"Perfect! Wherever we charge, I will look for {0} first when I come back!"</MaidnoidAdventures_Exclusive_Confirmed_Seiren>
+  <MaidnoidAdventures_Exclusive_Prompt_Morgan>Morgan studies {0} for a long while before speaking quietly. “After observing one person for so long, I have chosen {0} as my exclusive Controller. May I leave this conclusion unchanged for life?”</MaidnoidAdventures_Exclusive_Prompt_Morgan>
+  <MaidnoidAdventures_Exclusive_Confirmed_Morgan>“Good. The choice is settled. From here on, we will examine cause and effect together, {0}.”</MaidnoidAdventures_Exclusive_Confirmed_Morgan>
+  <MaidnoidAdventures_Exclusive_Prompt_Chaser>Chaser leans against the wall and asks at her leisure. “Interest usually fades quickly, yet you remain an exception. If I choose only one person from now on, it will be {0}. Do you feel the same?”</MaidnoidAdventures_Exclusive_Prompt_Chaser>
+  <MaidnoidAdventures_Exclusive_Confirmed_Chaser>“Good. Then it is decided. I will not trouble you by asking again.”</MaidnoidAdventures_Exclusive_Confirmed_Chaser>
 </LanguageData>

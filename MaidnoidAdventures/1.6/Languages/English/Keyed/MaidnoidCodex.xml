@@ -17,6 +17,7 @@
   <MaidnoidAdventures_Codex_StateOwned>Status: colony owns {0}</MaidnoidAdventures_Codex_StateOwned>
   <MaidnoidAdventures_Codex_NoProductionRecipe>Production: cannot be gestated directly</MaidnoidAdventures_Codex_NoProductionRecipe>
   <MaidnoidAdventures_Codex_UniqueNoProduction>Production: unique personality units cannot be gestated directly</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_TransformationOnly>Production: obtainable only by upgrading the original unique-personality unit into its decisive form</MaidnoidAdventures_Codex_TransformationOnly>
   <MaidnoidAdventures_Codex_UniqueProductionReady>Production: unique personality pattern secured ({0}, limit one)</MaidnoidAdventures_Codex_UniqueProductionReady>
   <MaidnoidAdventures_Codex_UniqueProductionResearchPending>Production: unique personality gestation authorized · research pending ({0}, required research: {1}, limit one)</MaidnoidAdventures_Codex_UniqueProductionResearchPending>
   <MaidnoidAdventures_Codex_UniqueProductionLocked>Production: pattern unlocked through story progress ({0}, one unique identity)</MaidnoidAdventures_Codex_UniqueProductionLocked>
@@ -38,15 +39,12 @@
   <MaidnoidAdventures_Codex_TagHint>Add your own tag</MaidnoidAdventures_Codex_TagHint>
   <MaidnoidAdventures_Codex_TagRemoveTip>Click to remove this tag.</MaidnoidAdventures_Codex_TagRemoveTip>
   <MaidnoidAdventures_Codex_TagBandwidth>bandwidth {0}</MaidnoidAdventures_Codex_TagBandwidth>
-  <MaidnoidAdventures_Codex_UnlockBenefit>Unlock benefit: {0}</MaidnoidAdventures_Codex_UnlockBenefit>
-  <MaidnoidAdventures_Codex_Benefit_Linlin>A heavy chef combining dedicated cooking with thermal lance and harpoon control</MaidnoidAdventures_Codex_Benefit_Linlin>
-  <MaidnoidAdventures_Codex_Benefit_Fulmina>Mobile bombardment that reloads immediately from carried mortar shells</MaidnoidAdventures_Codex_Benefit_Fulmina>
-  <MaidnoidAdventures_Codex_Benefit_Parvati>A field lieutenant combining research, hacking, and mechanoid command</MaidnoidAdventures_Codex_Benefit_Parvati>
-  <MaidnoidAdventures_Codex_Benefit_TriSera>Frontline control through multiple miniguns and micro-mech deployment</MaidnoidAdventures_Codex_Benefit_TriSera>
-  <MaidnoidAdventures_Codex_Benefit_Aurora>A late-game production line combining assembly, smelting, and repair</MaidnoidAdventures_Codex_Benefit_Aurora>
-  <MaidnoidAdventures_Codex_Benefit_Magellan>A unique childcare role and the Honeywing side story</MaidnoidAdventures_Codex_Benefit_Magellan>
-  <MaidnoidAdventures_Codex_Benefit_Sortie>After full restoration, a Lionheart core resets Emergency Call or Shield Squad cooldown</MaidnoidAdventures_Codex_Benefit_Sortie>
-  <MaidnoidAdventures_Codex_Benefit_Vivian>At affinity 70, a Vivian core emergency-calls an SS merchant</MaidnoidAdventures_Codex_Benefit_Vivian>
-  <MaidnoidAdventures_Codex_Benefit_Azur>An Azur core resets the dispatch cooldown of one selected flying unit</MaidnoidAdventures_Codex_Benefit_Azur>
-  <MaidnoidAdventures_Codex_Benefit_Marina>A Stormmarine core resets the grav engine launch cooldown on the current map</MaidnoidAdventures_Codex_Benefit_Marina>
+  <MaidnoidAdventures_Codex_ScenarioEffect>Scenario-only effect: {0}</MaidnoidAdventures_Codex_ScenarioEffect>
+  <MaidnoidAdventures_Codex_AdditionalEffect>Additional MA effect: {0}</MaidnoidAdventures_Codex_AdditionalEffect>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Tiki>Completing “The Last Screw” reduces the original Tiki's power use by 15%</MaidnoidAdventures_Codex_ScenarioEffect_Tiki>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>Completing “Before the Countdown” prevents 35% of the original Nilokesis's problem-behavior attempts</MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Sortie>Each Lionheart core reduces incoming damage to direct subordinates by 1% (up to 10%); full restoration extends it to the whole Maid Corps. Up to 6 are guaranteed at scenario mission sites; collect the rest through SS merchants, general quest rewards, and trade</MaidnoidAdventures_Codex_ScenarioEffect_Sortie>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Vivian>Every 10 research-cooperation records grant +2% work speed to the whole Maid Corps (up to +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Vivian>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Azur>Each condition-causer facility cleared grants +5% dispatch rewards (up to +20%)</MaidnoidAdventures_Codex_ScenarioEffect_Azur>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Storm>Each fleet-navigation certification or privateer commission grants +5% move speed to the pioneer-fleet line (up to +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Storm>
 </LanguageData>

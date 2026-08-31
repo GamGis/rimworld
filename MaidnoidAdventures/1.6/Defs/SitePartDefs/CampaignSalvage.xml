@@ -119,4 +119,17 @@
       <minSpacing>4</minSpacing>
     </genStep>
   </GenStepDef>
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SeniorArchiveLionheartCore</defName>
+    <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
+    <order>404</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Subcorelion</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
 </Defs>

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Setting_Personalities>메카 성격 시스템 사용</MechLovers_Setting_Personalities>
-  <MechLovers_Setting_Personalities_Tip>메카가 개체별로 랜덤 성격을 가집니다. 고백 성공률과 연인 버프에 영향을 줍니다. 끄면 효과만 비활성화되며, 이미 배정된 성격은 저장되어 다시 켤 때 그대로 유지됩니다.</MechLovers_Setting_Personalities_Tip>
+  <MechLovers_Setting_Personalities_Tip>켜짐(기본): 성격 주입기로 메카에게 성격을 부여할 수 있습니다. 성격은 고백 수락 확률, 연인 버프, 통제관 대역폭에 영향을 줍니다. 성격이 없는 기체에게는 고백할 수 없습니다.\n\n꺼짐: 성격 개념을 쓰지 않습니다. 성격의 효과가 모두 사라지는 대신, 성격이 없어도 어떤 메카에게든 고백할 수 있습니다.\n\n어느 쪽이든 이미 부여된 성격은 저장되며, 다시 켜면 그대로 돌아옵니다.</MechLovers_Setting_Personalities_Tip>
 </LanguageData>

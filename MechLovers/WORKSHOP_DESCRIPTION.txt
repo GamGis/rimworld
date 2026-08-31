@@ -1,0 +1,166 @@
+[h1]Mechanoid Lovers[/h1]
+메카노이드를 단순한 도구가 아닌, 정착민과 관계를 맺을 수 있는 존재로 만드는 모드입니다.
+성격을 부여하고, 유대를 쌓고, 고백하고, 반지를 나누고, 결혼까지 할 수 있습니다.
+이 모드는 Opus 4.8, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+
+[h2]성격[/h2]
+성격 주입기로 메카에게 7가지 성격 중 하나를 부여할 수 있습니다. [b]충성스러움, 새침함, 응석받이, 우아함, 상냥함, 성실함, 덜렁댐[/b]이 있습니다.
+[list]
+[*]무작위로 성격을 다시 뽑는 주입기와, 원하는 성격을 지정하는 전용 주입기
+[*]성격은 건강 탭에 표시되며, 작업 속도 같은 능력치나 보호 격노, 고백 수락 확률에 영향을 줍니다
+[*](선택) [b]RimTalk[/b] 연동 시, 성격에 맞는 말투로 대사를 생성합니다
+[/list]
+
+[h2]관계와 결혼[/h2]
+고백부터 결혼식까지 이어지는 흐름을 갖추고 있습니다.
+[list]
+[*]정착민이 마음에 든 메카에게 고백합니다. 짧은 고백 연출이 있고, 거절당할 수도 있습니다
+[*]연인이 되면 반지를 끼워줄 수 있습니다. 은, 금, 비취옥 반지와 청혼 반지함을 제작합니다
+[*]반지를 나눈 뒤 청혼하면 약혼하고, 하객이 모인 예식을 거쳐 부부가 됩니다
+[*]메카노이드가 사회 탭에서 관계와 의견을 표시합니다
+[/list]
+
+[h2]충전 침대[/h2]
+메카노이드가 충전기 대신 정착민 옆에서 충전하는 2인용 침대입니다.
+[list]
+[*]배정된 기체는 충전할 때 이곳으로 돌아와 정착민과 나란히 눕습니다
+[*]충전 중에는 몸을 따라 전류가 흐르는 표시가 보입니다
+[*]충전 속도는 충전기와 같지만 독성 폐기물이 나오지 않습니다. 대신 전력을 더 씁니다
+[*]기본 기계공학 연구가 필요하며, 경량과 중량 기체가 누울 수 있습니다
+[/list]
+
+[h2]특징[/h2]
+[list]
+[*]메카노이드와 연인, 약혼, 결혼 관계 형성
+[*]성격 기반 유대 시스템
+[*]사회 탭 관계와 의견 표시
+[*]충전 침대
+[*]청혼 반지와 반지함
+[*]기계 애정 수기 (읽을 수 있는 책)
+[*]한국어 / 영어 번역(AI) 포함
+[/list]
+
+[h2]요구 모드[/h2]
+[list]
+[*]Harmony
+[*]Biotech DLC
+[/list]
+
+[h2]추천 모드[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] 함께 사용하면 메카가 낳은 아이에게 부모 관계가 등록됩니다.
+[/list]
+원래는 이 모드를 구상하면서 만들고 싶은 내용이었으나 한번 실패한 이후에 다시 가능하다는 것을 깨달아 제작하게 되었습니다.
+
+[h1]Mechanoid Lovers[/h1]
+A mod that turns mechanoids from mere tools into beings that can form relationships with your colonists.
+Give them a personality, build a bond, confess your feelings, share a ring, and marry.
+This mod was developed with help from Opus 4.8, Opus 5, and GPT 5.5.
+
+[h2]Personalities[/h2]
+Use a personality injector to give a mech one of seven personalities: [b]Loyal, Prim, Clingy, Elegant, Kind, Diligent, or Clumsy[/b].
+[list]
+[*]A random-reroll injector, plus dedicated injectors for each specific personality
+[*]Personalities show in the health tab and affect stats like work speed, along with protective rage and the chance of accepting a confession
+[*](Optional) with [b]RimTalk[/b] installed, mechs speak in a tone that matches their personality
+[/list]
+
+[h2]Relationships and marriage[/h2]
+A full path from confession to wedding.
+[list]
+[*]A colonist confesses to a mech they have grown fond of. There is a short confession scene, and they can be turned down
+[*]Once they are lovers you can give a ring. Craft silver, gold, and jade rings along with a proposal ring box
+[*]After the rings are shared, proposing leads to an engagement, then a wedding with guests
+[*]Mechs display relationship and opinion in their Social tab
+[/list]
+
+[h2]Charging bed[/h2]
+A double bed that lets a mechanoid charge beside a colonist instead of at a charger.
+[list]
+[*]An assigned mech returns here to charge and lies alongside the colonist
+[*]While charging you can see current running along its body
+[*]It charges as fast as a charger but produces no toxic waste, drawing more power instead
+[*]Needs basic mechtech; light and medium mechs fit
+[/list]
+
+[h2]Features[/h2]
+[list]
+[*]Lover, fiance, and spouse relationships with mechanoids
+[*]Personality-based bonding system
+[*]Social tab relationship and opinion display
+[*]Charging bed
+[*]Proposal rings and ring boxes
+[*]A readable book of mechanoid love memoirs
+[*]Korean / English translation (AI) included
+[/list]
+
+[h2]Required Mods[/h2]
+[list]
+[*]Harmony
+[*]Biotech DLC
+[/list]
+
+[h2]Recommended / Compatible Mods[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] used together, a child born from a mech is registered with parent relations.
+[/list]
+
+[h1]Mechanoid Lovers (机械族恋人)[/h1]
+
+一个让机械族不再只是工具，而能与你的殖民者建立感情的Mod。
+赋予它性格、培养羁绊、向它告白、交换戒指，直至步入婚姻。
+
+本Mod在 Opus 4.8、Opus 5 与 GPT 5.5 的协助下开发完成。
+
+虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3769513345]Mod[/url]！
+
+[h2]性格系统[/h2]
+
+使用性格注入器，可为机械族赋予七种性格之一：[b]忠诚、高冷、黏人、优雅、温柔、勤勉、迷糊[/b]。
+[list]
+[*]提供随机重掷的注入器，以及对应每种性格的专属注入器
+[*]性格会显示在健康标签页中，并影响工作速度等属性，以及护主狂怒与接受告白的几率
+[*]（可选）安装 [b]RimTalk[/b] 后，机械族会以符合其性格的语气说话
+[/list]
+
+[h2]关系与婚姻[/h2]
+
+从告白到婚礼的完整流程。
+[list]
+[*]殖民者可以向日久生情的机械族告白，附有一段简短的告白场景，也可能遭到拒绝
+[*]成为恋人后即可赠送戒指。可制作银、金、玉制的戒指与求婚戒指盒
+[*]交换戒指后即可求婚订婚，再经过宾客到场的婚礼结为夫妻
+[*]机械族会在社交标签页中显示关系与好感
+[/list]
+
+[h2]充电床[/h2]
+
+让机械族不必回到充电器，而是躺在殖民者身旁充电的双人床。
+[list]
+[*]被指派的机体充电时会回到这里，与殖民者并排躺下
+[*]充电过程中可以看到电流沿着机体流动
+[*]充电速度与充电器相同，且不产生毒性废料，代价是耗电更高
+[*]需要基础机械科技研究，轻型与中型机体可以使用
+[/list]
+
+[h2]Mod特色[/h2]
+[list]
+[*]与机械族结为恋人、未婚夫妻乃至夫妻
+[*]基于性格的羁绊系统
+[*]社交标签页关系与好感显示
+[*]充电床
+[*]求婚戒指与戒指盒
+[*]可阅读的机械恋情手记
+[*]内置韩语 / 英语（AI翻译）支持
+[/list]
+
+[h2]前置核心Mod[/h2]
+[list]
+[*]Harmony
+[*]Biotech (生物科技 DLC)
+[/list]
+
+[h2]推荐 / 兼容Mod[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] 同时使用时，机械族所生的孩子会登记亲子关系。
+[/list]

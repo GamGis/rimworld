@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 종족 모드가 없어도 안전하도록 raceDefName은 문자열로 해석한다. -->
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_TailEar" Abstract="True">
+    <groomingTypes><li>Tail</li><li>Ear</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_Wing" Abstract="True">
+    <groomingTypes><li>Wing</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_ScaleTail" Abstract="True">
+    <groomingTypes><li>Scale</li><li>Tail</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_ManeEar" Abstract="True">
+    <groomingTypes><li>Mane</li><li>Ear</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_Surface" Abstract="True">
+    <groomingTypes><li>Surface</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_Mechanical" Abstract="True">
+    <groomingTypes><li>Mechanical</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_Ritual" Abstract="True">
+    <groomingTypes><li>Ritual</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_General" Abstract="True">
+    <groomingTypes><li>General</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_GeneralEar" Abstract="True">
+    <groomingTypes><li>General</li><li>Ear</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_WingMechanical" Abstract="True">
+    <groomingTypes><li>Wing</li><li>Mechanical</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef Name="SpeciesDiversity_Profile_Web" Abstract="True">
+    <groomingTypes><li>Web</li></groomingTypes>
+  </SpeciesDiversity.GroomingProfileDef>
+
+  <!-- 꼬리와 귀 -->
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Alien_Miho</defName><raceDefName>Alien_Miho</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Horan</defName><raceDefName>Horan</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_MeowKurin</defName><raceDefName>MeowKurin</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Kiiro_Race</defName><raceDefName>Kiiro_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Alien_Nyaron</defName><raceDefName>Alien_Nyaron</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Alien_Bori</defName><raceDefName>Alien_Bori</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Wolfein_Race</defName><raceDefName>Wolfein_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Korossa</defName><raceDefName>Korossa</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Yuran_Race</defName><raceDefName>Yuran_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Maru</defName><raceDefName>Maru</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Ratkin</defName><raceDefName>Ratkin</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Rabbie</defName><raceDefName>Rabbie</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_SR_BasePawn</defName><raceDefName>SR_BasePawn</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_TailEar"><defName>SpeciesDiversity_Profile_Lapin</defName><raceDefName>Lapin</raceDefName></SpeciesDiversity.GroomingProfileDef>
+
+  <!-- 날개, 비늘, 갈기, 표면, 기계 -->
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Wing"><defName>SpeciesDiversity_Profile_Milira_Race</defName><raceDefName>Milira_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Wing"><defName>SpeciesDiversity_Profile_VV_Vivi</defName><raceDefName>VV_Vivi</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_ScaleTail"><defName>SpeciesDiversity_Profile_Alien_Heyra</defName><raceDefName>Alien_Heyra</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_ScaleTail"><defName>SpeciesDiversity_Profile_Alien_Heyra_Rong</defName><raceDefName>Alien_Heyra_Rong</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_ScaleTail"><defName>SpeciesDiversity_Profile_Dragonian_Race</defName><raceDefName>Dragonian_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_ManeEar"><defName>SpeciesDiversity_Profile_Alien_Epona</defName><raceDefName>Alien_Epona</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Surface"><defName>SpeciesDiversity_Profile_MimicSlimeRace</defName><raceDefName>MimicSlimeRace</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Surface"><defName>SpeciesDiversity_Profile_MinchoWitch</defName><raceDefName>MinchoWitch</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Surface"><defName>SpeciesDiversity_Profile_Alien_Moyo</defName><raceDefName>Alien_Moyo</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Mechanical"><defName>SpeciesDiversity_Profile_LG_Legion</defName><raceDefName>LG_Legion</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Mechanical"><defName>SpeciesDiversity_Profile_Paniel_Race</defName><raceDefName>Paniel_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Ritual"><defName>SpeciesDiversity_Profile_MNRace</defName><raceDefName>MNRace</raceDefName></SpeciesDiversity.GroomingProfileDef>
+
+  <!-- 일반 손질 -->
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_AS_WAE_Race</defName><raceDefName>AS_WAE_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_AS_WHE_Race</defName><raceDefName>AS_WHE_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_HY_Fresh_Race</defName><raceDefName>HY_Fresh_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_HY_Saline_Race</defName><raceDefName>HY_Saline_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_Alien_Cinder</defName><raceDefName>Alien_Cinder</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_Tinimar_Race</defName><raceDefName>Tinimar_Race</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_Tinimar_Race_grey</defName><raceDefName>Tinimar_Race_grey</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_AOC</defName><raceDefName>AOC</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_General"><defName>SpeciesDiversity_Profile_Alien_Roren</defName><raceDefName>Alien_Roren</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_GeneralEar"><defName>SpeciesDiversity_Profile_MooGirl</defName><raceDefName>MooGirl</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_GeneralEar"><defName>SpeciesDiversity_Profile_Alien_SP</defName><raceDefName>Alien_SP</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_WingMechanical"><defName>SpeciesDiversity_Profile_MP_Mariponica</defName><raceDefName>MP_Mariponica</raceDefName></SpeciesDiversity.GroomingProfileDef>
+
+  <!-- Arachnae Swarm 2: 사회 상호작용이 가능한 인간형 7종만 지원한다. -->
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_Myrmecocystus</defName><raceDefName>ArachnaeNode_Race_Myrmecocystus</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_ShieldHead</defName><raceDefName>ArachnaeNode_Race_ShieldHead</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_WeaponSmith</defName><raceDefName>ArachnaeNode_Race_WeaponSmith</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_Fighter</defName><raceDefName>ArachnaeNode_Race_Fighter</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_NeuroSwarm</defName><raceDefName>ArachnaeNode_Race_NeuroSwarm</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeNode_Overlord</defName><raceDefName>ArachnaeNode_Race_Overlord</raceDefName></SpeciesDiversity.GroomingProfileDef>
+  <SpeciesDiversity.GroomingProfileDef ParentName="SpeciesDiversity_Profile_Web"><defName>SpeciesDiversity_Profile_ArachnaeQueen_Titan</defName><raceDefName>ArachnaeQueen_Race_Titan</raceDefName></SpeciesDiversity.GroomingProfileDef>
+</Defs>

@@ -1,0 +1,7 @@
+구버전 마유미 1장 「오늘의 수확」                      없음
+V2  마유미 1장 「한 칸의 실험」                     MaidnoidLineageSideStories.xml
+구버전 콘스티 1장 「세 번의 계획」                     없음
+V2  콘스티 1장 「고맙고 조금 아쉬운 일」                MaidnoidLineageSideStories.xml
+V2  콘스티 3장 「사춘기 연습표」                     MaidnoidLineageSideStories.xml
+구버전 마유미 3장 「돌아올 곳」                       AffinityDialogue.xml, ChapterSix.xml, MaidnoidLineageSideStories.xml
+V2  마유미 3장 「남이 망치는 건 싫어서」                MaidnoidLineageSideStories.xml

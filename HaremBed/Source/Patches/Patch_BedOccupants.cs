@@ -104,6 +104,7 @@ namespace HaremBed.Patches
         public static void Forget(Building_Bed bed)
         {
             HaremBedOccupancyCache.Forget(bed);
+            HaremBedUtil.ForgetPhysicalSlots(bed);
         }
     }
 

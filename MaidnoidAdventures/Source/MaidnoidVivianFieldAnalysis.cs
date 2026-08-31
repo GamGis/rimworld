@@ -129,6 +129,7 @@ namespace MaidnoidAdventures
             TickOriginalBackups();
             TickChapterZeroNegotiation();
             TickVivianDirectLinkReview();
+            TickOrbitalReturnEnding();
 
             if (vivianFieldAnalysisReadyNotified
                 || !ShouldShowVivianFieldAnalysisRequest

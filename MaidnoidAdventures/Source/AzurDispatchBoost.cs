@@ -49,6 +49,11 @@ namespace MaidnoidAdventures
         {
             get
             {
+                if (!MaidCorpsProtocolUtility.ScenarioActive)
+                {
+                    return 0f;
+                }
+
                 int tier = MaidCorpsProtocolUtility.Progress?.AzurProtocolTier ?? 0;
                 return tier * PerTier;
             }

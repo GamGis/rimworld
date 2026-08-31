@@ -31,7 +31,7 @@ namespace HaremBed.Patches
             Building_Bed bed = HaremBedUtil.GetCurrentHaremBed(p);
             if (bed == null) return;
 
-            sleepingSlot = HaremBedUtil.NormalizePhysicalSlot(bed, p.thingIDNumber);
+            sleepingSlot = HaremBedUtil.GetPhysicalSlotFor(bed, p);
             __result = bed;
         }
     }

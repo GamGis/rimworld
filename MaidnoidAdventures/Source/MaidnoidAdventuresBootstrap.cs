@@ -75,6 +75,10 @@ namespace MaidnoidAdventures
                 "recall echo score suppression",
                 () => Patch_MorganScoreEchoSuppress.TryInstall(harmony));
             TryInstall(
+                "Morgan Chaser authorization purchase",
+                () => MorganChaserAuthorizationCompatibility
+                    .TryInstall(harmony));
+            TryInstall(
                 "recall echo tint",
                 () => Patch_PawnRenderNode_RecallEchoTint.TryInstall(harmony));
             TryInstall(
@@ -105,6 +109,12 @@ namespace MaidnoidAdventures
                 "Sortie ability progression",
                 () => MaidnoidSortieAbilityPatches.TryInstall(harmony));
             TryInstall(
+                "Sortie special dispatch order",
+                () => MaidnoidSortieSpecialDispatch.TryInstall(harmony));
+            TryInstall(
+                "hostile faction goodwill reward guard",
+                () => MaidnoidHostileFactionGoodwill.TryInstall(harmony));
+            TryInstall(
                 "campaign threat coordination",
                 () => MaidnoidCampaignThreatPatches.TryInstall(harmony));
             TryInstall(
@@ -116,6 +126,12 @@ namespace MaidnoidAdventures
             TryInstall(
                 "maidnoid side stories",
                 () => MaidnoidSideStoryPatches.TryInstall(harmony));
+            TryInstall(
+                "orbital return ending",
+                () => MaidnoidOrbitalReturnGizmoPatch.TryInstall(harmony));
+            TryInstall(
+                "Nilokesis stabilization adapter",
+                () => NilokesisStabilizationAdapter.TryInstall(harmony));
             TryInstall(
                 "maidnoid leisure interruption guard",
                 () => MaidnoidLeisureInterruptionGuard
@@ -130,8 +146,14 @@ namespace MaidnoidAdventures
                 "Auto Drop Shield Belts pawn-generation compatibility",
                 () => AutoDropShieldBeltsCompatibility.TryInstall(harmony));
             TryInstall(
+                "Bill Ingredient Source autonomous gestator compatibility",
+                () => BillIngredientSourceCompatibility.TryInstall(harmony));
+            TryInstall(
                 "Mechcrate scenario maidnoid drop guard",
                 () => MechcrateDropCompatibility.TryInstall(harmony));
+            TryInstall(
+                "side story skill bonus",
+                MaidnoidSideStorySkillBonusInjector.Apply);
         }
 
         private static void TryInstall(

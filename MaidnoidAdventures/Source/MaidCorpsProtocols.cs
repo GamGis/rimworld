@@ -53,6 +53,7 @@ namespace MaidnoidAdventures
     internal static class MaidCorpsProtocolUtility
     {
         private const string ConfigDefName = "MaidnoidAdventures_MaidCorpsProtocols";
+        private const string EnergyRoutineHediffDefName = "MaidnoidAdventures_MaidCorpsEnergyRoutine";
         private const string SortieProtocolHediffDefName = "MaidnoidAdventures_SortieFrontlineProtocol";
         private const string VivianProtocolHediffDefName = "MaidnoidAdventures_VivianOptimizationProtocol";
         private const string StormProtocolHediffDefName = "MaidnoidAdventures_StormRouteNetworkProtocol";
@@ -69,6 +70,7 @@ namespace MaidnoidAdventures
         private static HashSet<string> stormFamily;
         private static HashSet<string> azurFamily;
         private static bool familiesResolved;
+        private static HediffDef energyRoutineHediff;
         private static HediffDef sortieProtocolHediff;
         private static HediffDef vivianProtocolHediff;
         private static HediffDef stormProtocolHediff;
@@ -80,6 +82,12 @@ namespace MaidnoidAdventures
 
         public static MaidCorpsProtocolWorldComponent Progress =>
             Find.World?.GetComponent<MaidCorpsProtocolWorldComponent>();
+
+        public static bool ScenarioActive =>
+            MaidnoidCampaignUtility.Progress?.IsScenario == true;
+
+        private static HediffDef EnergyRoutineHediff => energyRoutineHediff
+            ?? (energyRoutineHediff = DefDatabase<HediffDef>.GetNamedSilentFail(EnergyRoutineHediffDefName));
 
         private static HediffDef SortieProtocolHediff => sortieProtocolHediff
             ?? (sortieProtocolHediff = DefDatabase<HediffDef>.GetNamedSilentFail(SortieProtocolHediffDefName));
@@ -197,12 +205,33 @@ namespace MaidnoidAdventures
 
         public static void ReconcilePawn(Pawn pawn)
         {
+            ReconcilePawn(pawn, CountPlayerMaidnoids());
+        }
+
+        private static void ReconcilePawn(Pawn pawn, int maidnoidCount)
+        {
             if (pawn == null)
             {
                 return;
             }
 
+            // 군단 지원 효과는 MA 시나리오의 장기 진행 보상이다. 일반 모드에서
+            // 원작 기체를 운용하거나 같은 수집품을 얻었다고 붙지 않으며, 이전
+            // 버전에서 새어 들어간 헤디프도 로드 뒤 한 번 정리한다.
+            if (!ScenarioActive)
+            {
+                RemoveProtocolHediffs(pawn);
+                return;
+            }
+
             bool playerOwned = pawn.Faction == Faction.OfPlayer && !pawn.Dead;
+
+            // 수집 규모가 커지는 MA 시나리오의 기본 정비 지원. 현재 보유한
+            // 메이드노이드 1기마다 최종 소모량을 1%씩 낮추며 20기에서 20%로
+            // 멈춘다. 원작의 개별 전력 특성과 임신·수유 비용은 그대로 둔다.
+            EnsureHediff(pawn, EnergyRoutineHediff,
+                playerOwned && MaidnoidRaceUtil.IsMaidnoid(pawn),
+                Mathf.Clamp(maidnoidCount, 1, 20));
 
             // 아주르 병참 프로토콜 — 아주르트레일 본체에만 정보용 헤디프를 표시(스탯 효과 없음).
             // 다른 계열과 달리 효과가 하위 기체 스탯 버프가 아니라 파견 보상 부스트라, 하위 기체 판정과 별개로 처리한다.
@@ -243,12 +272,42 @@ namespace MaidnoidAdventures
             EnsureHediff(pawn, LegacyAzurProtocolHediff, false);
         }
 
+        private static void RemoveProtocolHediffs(Pawn pawn)
+        {
+            EnsureHediff(pawn, EnergyRoutineHediff, false);
+            EnsureHediff(pawn, SortieProtocolHediff, false);
+            EnsureHediff(pawn, VivianProtocolHediff, false);
+            EnsureHediff(pawn, StormProtocolHediff, false);
+            EnsureHediff(pawn, AzurNetworkProtocolHediff, false);
+            EnsureHediff(pawn, LegacyAzurProtocolHediff, false);
+        }
+
         public static void ReconcileAll()
         {
-            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
+            List<Pawn> pawns = PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            int maidnoidCount = CountPlayerMaidnoids(pawns);
+            for (int index = 0; index < pawns.Count; index++)
             {
-                ReconcilePawn(pawn);
+                ReconcilePawn(pawns[index], maidnoidCount);
             }
+        }
+
+        private static int CountPlayerMaidnoids(List<Pawn> pawns = null)
+        {
+            pawns ??= PawnsFinder.AllMapsWorldAndTemporary_Alive;
+            int count = 0;
+            for (int index = 0; index < pawns.Count; index++)
+            {
+                Pawn pawn = pawns[index];
+                if (pawn?.Faction == Faction.OfPlayer
+                    && !pawn.Dead
+                    && MaidnoidRaceUtil.IsMaidnoid(pawn))
+                {
+                    count++;
+                }
+            }
+
+            return Mathf.Min(count, 20);
         }
 
         private static void EnsureHediff(Pawn pawn, HediffDef hediffDef, bool shouldHave, int severity = 1)
@@ -286,16 +345,9 @@ namespace MaidnoidAdventures
     {
         static MaidCorpsProtocolCompInjector()
         {
-            MaidCorpsProtocolDef config = MaidCorpsProtocolUtility.Config;
-            if (config?.subordinateDefNames == null)
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
-                return;
-            }
-
-            for (int i = 0; i < config.subordinateDefNames.Count; i++)
-            {
-                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(config.subordinateDefNames[i]);
-                if (def?.race == null || !def.race.IsMechanoid)
+                if (!MaidnoidRaceUtil.IsMaidnoid(def))
                 {
                     continue;
                 }
@@ -440,6 +492,16 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                if (needsInitialReconcile)
+                {
+                    needsInitialReconcile = false;
+                    MaidCorpsProtocolUtility.ReconcileAll();
+                }
+                return;
+            }
+
             if (needsInitialReconcile)
             {
                 needsInitialReconcile = false;
@@ -472,7 +534,7 @@ namespace MaidnoidAdventures
 
         public void BeginAzurMission(int facility, Quest quest)
         {
-            if (quest == null)
+            if (!MaidCorpsProtocolUtility.ScenarioActive || quest == null)
             {
                 return;
             }
@@ -553,17 +615,29 @@ namespace MaidnoidAdventures
 
         public void SetSortieProtocolTier(int tier)
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
             RaiseTier(ref sortieProtocolTier, tier, MaxSortieProtocolTier);
         }
 
         public void UnlockVivianProtocol()
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
             Unlock(ref vivianProtocolUnlocked);
         }
 
         // 기록 수가 늘어날 때마다 호출. 단계가 실제로 오를 때만 재적용한다.
         public void SetVivianProtocolTier(int tier)
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
             tier = Mathf.Clamp(tier, 1, MaxVivianProtocolTier);
             if (tier <= vivianProtocolTier)
             {
@@ -579,6 +653,10 @@ namespace MaidnoidAdventures
 
         public void SetStormProtocolTier(int tier)
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
             RaiseTier(ref stormProtocolTier, tier, MaxStormProtocolTier);
         }
 
@@ -586,6 +664,10 @@ namespace MaidnoidAdventures
         // 따라서 ReconcileAll이 필수는 아니지만, 일관성을 위해 RaiseTier를 함께 쓴다.
         public void SetAzurProtocolTier(int tier)
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
             RaiseTier(ref azurProtocolTier, tier, MaxAzurProtocolTier);
         }
 
@@ -614,6 +696,11 @@ namespace MaidnoidAdventures
 
         private void DiscoverExistingCompletions()
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
+
             // 각 계열의 모든 플레이어 기체에서 가장 높은 진행도를 찾는다.
             // 전역 단계는 영구 진행도이므로 더 낮은 개별 기체나 소스 누락으로 감소시키지 않는다.
             if (sortieProtocolTier < MaxSortieProtocolTier

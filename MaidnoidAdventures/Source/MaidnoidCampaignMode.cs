@@ -556,6 +556,7 @@ namespace MaidnoidAdventures
             ExposeMaidnoidCodex();
             ExposeOriginalRegistry();
             ExposeSideStories();
+            ExposeOrbitalReturnEnding();
         }
 
         public override void FinalizeInit(bool fromLoad)

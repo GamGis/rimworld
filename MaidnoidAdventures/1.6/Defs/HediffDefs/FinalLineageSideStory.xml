@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.consti,silversol.magna">
+    <defName>MaidnoidAdventures_NextNameNotNeeded</defName>
+    <label>다음 이름이 없어도</label>
+    <description>미스티, 포터라인, 체이서와 티키가 기체 규격의 화살표만으로는 한 사람의 다음을 모두 설명할 수 없다는 사실을 함께 확인했습니다. 이름이 그대로여도 겪은 일과 다음 선택은 계속 쌓입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.64, 0.72, 0.82)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>

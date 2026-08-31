@@ -3,4 +3,5 @@
   <MaidnoidAdventures_Production_LineLocked>{0} 생산선은 아직 해금되지 않았습니다. 해당 사단의 생산선 임무를 완료해야 합니다.</MaidnoidAdventures_Production_LineLocked>
   <MaidnoidAdventures_Production_MissionLocked>{0} 생산선은 해당 고유 기체의 전용 임무를 완료한 뒤 해금됩니다.</MaidnoidAdventures_Production_MissionLocked>
   <MaidnoidAdventures_Production_DuplicateIdentity>{0} 인격은 이미 정착지가 운용 중이거나 복구 가능한 상태입니다. 시나리오 모드에서는 같은 고유 인격을 한 기만 운용할 수 있습니다.</MaidnoidAdventures_Production_DuplicateIdentity>
+  <MaidnoidAdventures_Production_TransformationOnly>{0}(은)는 시나리오 모드에서 직접 배양할 수 없습니다. 원본 고유 인격 기체를 결전형으로 개조해야 합니다.</MaidnoidAdventures_Production_TransformationOnly>
 </LanguageData>

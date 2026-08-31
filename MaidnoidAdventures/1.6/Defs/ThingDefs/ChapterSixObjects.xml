@@ -26,8 +26,8 @@
 
   <ThingDef ParentName="BuildingBase" MayRequire="silversol.azur">
     <defName>MaidnoidAdventures_DormantShepherdiChassis</defName>
-    <label>미가동 셰퍼디 차체</label>
-    <description>복원한 보호 구조와 차체 규격으로 조립한 빈 차체입니다. 아직 인격도 의식도 없으며, 셰퍼디의 물리적 원본 코어를 설치하는 순간에만 처음 기동합니다.</description>
+    <label>미가동 셰퍼디 기체</label>
+    <description>복원한 보호 구조와 기체 규격으로 조립한 빈 기체입니다. 아직 인격도 의식도 없으며, 셰퍼디의 물리적 원본 코어를 설치하는 순간에만 처음 기동합니다.</description>
     <thingClass>MaidnoidAdventures.Building_ShepherdiDormantChassis</thingClass>
     <graphicData>
       <texPath>Things/Pawn/Mechanoid/Shepherdi/Shepherdi_south</texPath>

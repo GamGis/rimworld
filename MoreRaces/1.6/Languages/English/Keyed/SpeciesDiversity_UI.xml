@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <SpeciesDiversity_Status_Label>Species diversity: {0}</SpeciesDiversity_Status_Label>
+  <SpeciesDiversity_Status_DescNext>Current tier: {0}
+The colony currently has {1} species. The next tier begins at {2}.</SpeciesDiversity_Status_DescNext>
+  <SpeciesDiversity_Status_DescMaximum>Current tier: {0}
+The colony currently has {1} species and has reached the highest tier.</SpeciesDiversity_Status_DescMaximum>
+  <SpeciesDiversity_Status_Current>{0}
+Current diversity: {1} species</SpeciesDiversity_Status_Current>
+  <SpeciesDiversity_Status_Next>Next tier: {0} species</SpeciesDiversity_Status_Next>
+  <SpeciesDiversity_Status_Maximum>The highest tier is currently active.</SpeciesDiversity_Status_Maximum>
+  <SpeciesDiversity_Status_ListHeader>Counted species and xenotypes</SpeciesDiversity_Status_ListHeader>
+  <SpeciesDiversity_GroomCommand_Label>Groom companion</SpeciesDiversity_GroomCommand_Label>
+  <SpeciesDiversity_GroomCommand_Desc>Choose a companion who needs care and groom them directly. A companion already benefiting from grooming cannot be groomed again yet.</SpeciesDiversity_GroomCommand_Desc>
+  <SpeciesDiversity_GroomCommand_Drafted>Undraft this pawn first.</SpeciesDiversity_GroomCommand_Drafted>
+  <SpeciesDiversity_GroomCommand_Unavailable>This pawn cannot groom a companion right now.</SpeciesDiversity_GroomCommand_Unavailable>
+  <SpeciesDiversity_GroomCommand_Select>Select a companion to groom.</SpeciesDiversity_GroomCommand_Select>
+  <SpeciesDiversity_GroomCommand_NoLongerAvailable>The selected companion can no longer be groomed.</SpeciesDiversity_GroomCommand_NoLongerAvailable>
+  <SpeciesDiversity_GroomType_Tail>Brush tail</SpeciesDiversity_GroomType_Tail>
+  <SpeciesDiversity_GroomType_Ear>Groom ears</SpeciesDiversity_GroomType_Ear>
+  <SpeciesDiversity_GroomType_Wing>Groom wings</SpeciesDiversity_GroomType_Wing>
+  <SpeciesDiversity_GroomType_Scale>Polish scales</SpeciesDiversity_GroomType_Scale>
+  <SpeciesDiversity_GroomType_Mane>Brush mane</SpeciesDiversity_GroomType_Mane>
+  <SpeciesDiversity_GroomType_Surface>Clean surface</SpeciesDiversity_GroomType_Surface>
+  <SpeciesDiversity_GroomType_Mechanical>Maintain parts</SpeciesDiversity_GroomType_Mechanical>
+  <SpeciesDiversity_GroomType_Web>Tidy webbing</SpeciesDiversity_GroomType_Web>
+  <SpeciesDiversity_GroomType_Ritual>Purification ritual</SpeciesDiversity_GroomType_Ritual>
+  <SpeciesDiversity_GroomType_General>General grooming</SpeciesDiversity_GroomType_General>
+</LanguageData>

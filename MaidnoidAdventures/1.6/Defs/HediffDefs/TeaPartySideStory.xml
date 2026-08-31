@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.steelvivian,silversol.sortie,silversol.Azur">
+    <defName>MaidnoidAdventures_TodaysTeaParty</defName>
+    <label>오늘의 다과회</label>
+    <description>정착지를 지키는 일에는 차를 따르고, 의자를 고치고, 엎질러진 홍차를 함께 닦는 오후도 포함됩니다. 적어도 다음 다과회에는 더 큰 찻주전자를 쓰지 않기로 했습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.84, 0.67, 0.58)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>

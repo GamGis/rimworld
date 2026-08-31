@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_TikiPlasteelScrews</defName>
+    <label>플라스틸 나사</label>
+    <description>테크레기나가 티키의 원래 설계와 인격을 그대로 유지하면서, 전력 손실이 가장 컸던 결합부만 플라스틸 나사로 보완했습니다. 티키는 다른 기체가 된 것이 아니라 조금 덜 지치게 되었습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.70, 0.78)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statFactors>
+          <MechEnergyUsageFactor>0.85</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+               그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_MagellanChosenCare</defName>
+    <label>스스로 고른 돌봄</label>
+    <description>마젤란은 모성애 모듈이 마음의 출발점일 수는 있어도, 지금 누구를 어떻게 돌볼지는 스스로 묻고 선택할 수 있다는 답을 얻었습니다. 이것은 새로운 성능 규격이 아니라 마젤란이 직접 고른 태도의 기록입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.86, 0.68, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+               그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_HoneywingChosenFruit</defName>
+    <label>내가 고른 열매</label>
+    <description>허니윙은 멍든 열매를 버리지 않았고, 누구에게 건넬지도 스스로 골랐습니다. 아무 능력치도 바꾸지 않지만, 작고 달콤한 선택은 허니윙의 기억에 남았습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.92, 0.68, 0.42)</defaultLabelColor>
+    <isBad>false</isBad>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.consti,silversol.magna">
+    <defName>MaidnoidAdventures_TwoPortionDinner</defName>
+    <label>두 사람 몫의 저녁</label>
+    <description>당주와 주방장이 쉬었던 저녁. 그날 식탁에는 자매 두 사람의 자리가 있었습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+               그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef>
+    <defName>MaidnoidAdventures_AnchoredAfternoon</defName>
+    <label>출항하지 않은 오후</label>
+    <description>아무 일도 일어나지 않아 기록할 것이 없었던 날. 두 자매는 그 평범한 정박 시간을 같은 기억으로 남겼습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+               그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+</Defs>

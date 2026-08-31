@@ -8,9 +8,40 @@
   </supportedVersions>
   <modDependencies>
     <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>ludeon.rimworld.ideology</packageId>
+      <displayName>Ideology</displayName>
+    </li>
+    <li>
       <packageId>erdelf.HumanoidAlienRaces</packageId>
       <displayName>Humanoid Alien Races</displayName>
     </li>
   </modDependencies>
-  <description>정착지 내 종족 및 제노타입의 다양성에 따라 무드 보너스를 주는 규율을 추가합니다.</description>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>lts.I</li>
+    <li>Tourswen.arachnaeswarm2</li>
+  </loadAfter>
+  <description>
+정착지의 종족 및 제노타입 다양성을 존중하는 규율을 추가합니다.
+
+- 함께 생활하는 종족과 제노타입 수에 따른 단계별 무드 변화
+- 현재 다양성 단계, 다음 기준, 집계 목록을 보여 주는 기즈모
+- 종족의 귀·꼬리·날개·비늘·거미줄 등에 맞춘 동료 손질 상호작용
+- 원하는 동료를 직접 돌볼 수 있는 손질 명령
+- 지원 종족 모드가 없을 때도 오류 없이 건너뛰는 선택 호환
+
+---
+
+Adds a precept that values the diversity of species and xenotypes in the colony.
+
+- Tiered mood effects based on the number of represented species and xenotypes
+- A gizmo showing the current tier, next threshold, and counted groups
+- Race-aware social grooming for ears, tails, wings, scales, webbing, and more
+- A direct command for choosing a companion to groom
+- Safe optional compatibility that skips races from mods that are not installed</description>
 </ModMetaData>

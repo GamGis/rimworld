@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <JobDef>
+    <defName>SpeciesDiversity_GroomPawn</defName>
+    <driverClass>SpeciesDiversity.JobDriver_GroomPawn</driverClass>
+    <label>동료 손질하기</label>
+    <reportString>TargetA(을)를 손질하는 중.</reportString>
+    <playerInterruptible>true</playerInterruptible>
+    <checkOverrideOnDamage>true</checkOverrideOnDamage>
+  </JobDef>
+</Defs>

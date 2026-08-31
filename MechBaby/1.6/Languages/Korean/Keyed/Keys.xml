@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechBaby_ModName>메카노이드 아기</MechBaby_ModName>
   <MechBaby_SettingsTitle>메카노이드 아기 설정</MechBaby_SettingsTitle>
@@ -61,6 +61,7 @@
   <MechBaby_EmbryoImplantViaMenu>배아 이식은 메카 우클릭 메뉴에서 진행하세요.</MechBaby_EmbryoImplantViaMenu>
   <MechBaby_UseEmbryoTransferProcedure>이 메카노이드에는 전용 배아 이식 절차를 사용하세요.</MechBaby_UseEmbryoTransferProcedure>
   <MechBaby_CannotReceiveHumanEmbryo>이 대상에게는 인간 배아를 이식할 수 없습니다.</MechBaby_CannotReceiveHumanEmbryo>
+  <MechBaby_HarSurrogateRaceMismatch>대리모의 종족이 배아의 종족과 다릅니다.</MechBaby_HarSurrogateRaceMismatch>
   <MechBaby_NoDoubleBed>2인용 침대가 필요합니다</MechBaby_NoDoubleBed>
   <MechBaby_SelectWombItem>이식할 인공 자궁을 선택하세요.</MechBaby_SelectWombItem>
   <MechBaby_SelectSpermItem>주입할 정자를 선택하세요.</MechBaby_SelectSpermItem>
@@ -79,4 +80,9 @@
 
 계속하시겠습니까?</MechBaby_RemoveWombPregnantConfirm>
   <MechBaby_BirthFailed>{0}의 출산에 실패했습니다. 임신 상태는 유지되며, 자궁 적출로 중단할 수 있습니다. 자세한 원인은 로그를 확인하세요.</MechBaby_BirthFailed>
+  <MechBaby_Dev_ForceOvulation>배란 시작</MechBaby_Dev_ForceOvulation>
+  <MechBaby_Dev_ForceOvulation_Desc>배란 주기를 지금으로 당겨 배란 창을 엽니다. 개발자 모드에서만 보입니다.
+
+배란 상태는 이 모드가 따로 관리하므로, 개발자 도구로 배란 상태를 직접 붙이면 몇 초 뒤 사라집니다. 강제로 열려면 이 명령을 쓰세요.</MechBaby_Dev_ForceOvulation_Desc>
+  <MechBaby_Dev_ForceOvulationFailed>{0}의 배란 추적기를 찾을 수 없습니다.</MechBaby_Dev_ForceOvulationFailed>
 </LanguageData>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -50,6 +51,11 @@ namespace MaidnoidAdventures
         // 자체 트랜스파일러가 원본의 RaceProps.mechFixedSkillLevel 읽기를 이 호출로 치환한다.
         public static int EffectiveLevel(Pawn pawn)
         {
+            if (pawn?.RaceProps == null)
+            {
+                return 0;
+            }
+
             int level = pawn.RaceProps.mechFixedSkillLevel;
             StatDef stat = ActiveStat;
             if (stat != null)
@@ -57,7 +63,7 @@ namespace MaidnoidAdventures
                 level += Mathf.RoundToInt(pawn.GetStatValue(stat));
             }
 
-            return level;
+            return Mathf.Clamp(level, 0, 20);
         }
     }
 
@@ -71,30 +77,112 @@ namespace MaidnoidAdventures
 
         public static void TryInstall(Harmony harmony)
         {
-            // Gege 모드가 있으면 그쪽 패치가 이미 스탯을 반영하므로 건드리지 않는다.
+            bool foreignLevelPatched = false;
+
+            // Gege 모드가 있으면 그쪽 패치가 이미 스탯을 반영한다. 같은 바닐라
+            // 호출부를 다시 패치하지 않고, Gege의 단일 계산 진입점에 0~20 상한만
+            // 적용한다.
             if (DefDatabase<StatDef>.GetNamedSilentFail(MechSkillLevelUtility.ForeignStatDefName) != null)
+            {
+                Type handlerType = AccessTools.TypeByName(
+                    "MechanoidModificationsLW.SkillsHandler");
+                MethodInfo levelMethod = handlerType == null
+                    ? null
+                    : AccessTools.Method(
+                        handlerType,
+                        "Level",
+                        new[] { typeof(Pawn) });
+                if (levelMethod == null)
+                {
+                    Log.Warning(
+                        "[MaidnoidAdventures] MechAdditionalSkillLevel exists "
+                        + "but its Level(Pawn) calculation entry point was not found. "
+                        + "Using the local vanilla-callsite fallback.");
+                }
+                else
+                {
+                    harmony.Patch(
+                        levelMethod,
+                        postfix: new HarmonyMethod(
+                            typeof(MechSkillPatches),
+                            nameof(ClampForeignLevel)));
+                    foreignLevelPatched = true;
+                }
+            }
+
+            if (!foreignLevelPatched)
+            {
+                // 바닐라에서 폰 단위로 mechFixedSkillLevel을 읽는 게임플레이 지점 전부
+                // (전체 어셈블리 디컴파일로 전수 확인).
+                MethodBase[] targets =
+                {
+                    AccessTools.Method(
+                        typeof(QualityUtility),
+                        nameof(QualityUtility.GenerateQualityCreatedByPawn),
+                        new[] { typeof(Pawn), typeof(SkillDef), typeof(bool) }),
+                    AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
+                    AccessTools.Method(typeof(SkillRequirement), nameof(SkillRequirement.PawnSatisfies)),
+                    AccessTools.Method(typeof(MechanitorUtility), nameof(MechanitorUtility.AnyPlayerMechCanDoWork)),
+                    AccessTools.Method(typeof(Alert_NeedMiner), nameof(Alert_NeedMiner.GetReport)),
+                    AccessTools.Method(
+                        typeof(GenConstruct),
+                        nameof(GenConstruct.CanConstruct),
+                        new[] { typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool), typeof(JobDef) }),
+                    AccessTools.Method(typeof(WorkGiver_GrowerSow), nameof(WorkGiver_GrowerSow.JobOnCell)),
+                    AccessTools.Method(
+                        typeof(CaravanTendUtility),
+                        "IsValidDoctorFor"),
+                };
+
+                HarmonyMethod transpiler = new HarmonyMethod(
+                    typeof(MechSkillPatches), nameof(ReplaceMechSkillRead));
+                foreach (MethodBase target in targets)
+                {
+                    if (target == null)
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        harmony.Patch(target, transpiler: transpiler);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Warning(
+                            $"[MaidnoidAdventures] Failed to patch mech skill read in {target?.DeclaringType?.Name}.{target?.Name}: {ex.Message}");
+                    }
+                }
+            }
+
+            TryInstallMechWorkTabCompatibility(harmony);
+        }
+
+        private static void TryInstallMechWorkTabCompatibility(Harmony harmony)
+        {
+            Type widgetType = AccessTools.TypeByName("SM_MechTab.WidgetMechWork");
+            if (widgetType == null)
             {
                 return;
             }
 
-            // 바닐라에서 폰 단위로 mechFixedSkillLevel을 읽는 게임플레이 지점 전부
-            // (전체 어셈블리 디컴파일로 전수 확인). 서드파티 작업 탭 모드의 표시는
-            // 각자 자체 계산이므로 여기서 다루지 않는다.
+            // Mech Work Tab은 바닐라 계산을 호출하지 않고 고정 스킬값을 세 곳에서
+            // 직접 읽는다. 숫자 툴팁뿐 아니라 칸 색과 저숙련 경고도 같은 개체별
+            // 유효 레벨을 보도록 세 자리 모두 좁게 치환한다.
             MethodBase[] targets =
             {
                 AccessTools.Method(
-                    typeof(QualityUtility),
-                    nameof(QualityUtility.GenerateQualityCreatedByPawn),
-                    new[] { typeof(Pawn), typeof(SkillDef), typeof(bool) }),
-                AccessTools.Method(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew)),
-                AccessTools.Method(typeof(SkillRequirement), nameof(SkillRequirement.PawnSatisfies)),
-                AccessTools.Method(typeof(MechanitorUtility), nameof(MechanitorUtility.AnyPlayerMechCanDoWork)),
-                AccessTools.Method(typeof(Alert_NeedMiner), nameof(Alert_NeedMiner.GetReport)),
+                    widgetType,
+                    "TipForPawnWorker",
+                    new[] { typeof(Pawn), typeof(WorkTypeDef), typeof(bool) }),
                 AccessTools.Method(
-                    typeof(GenConstruct),
-                    nameof(GenConstruct.CanConstruct),
-                    new[] { typeof(Thing), typeof(Pawn), typeof(bool), typeof(bool), typeof(JobDef) }),
-                AccessTools.Method(typeof(WorkGiver_GrowerSow), nameof(WorkGiver_GrowerSow.JobOnCell)),
+                    widgetType,
+                    "DrawMechWorkBoxBackground",
+                    new[] { typeof(Rect), typeof(Pawn), typeof(WorkTypeDef) }),
+                AccessTools.Method(
+                    widgetType,
+                    "DrawMechWorkBoxFor",
+                    new[] { typeof(float), typeof(float), typeof(Pawn), typeof(WorkTypeDef), typeof(bool) })
             };
 
             HarmonyMethod transpiler = new HarmonyMethod(
@@ -103,6 +191,8 @@ namespace MaidnoidAdventures
             {
                 if (target == null)
                 {
+                    Log.Warning(
+                        "[MaidnoidAdventures] Mech Work Tab was found, but one of its skill display methods was missing. Remaining compatibility patches will still be attempted.");
                     continue;
                 }
 
@@ -113,9 +203,14 @@ namespace MaidnoidAdventures
                 catch (Exception ex)
                 {
                     Log.Warning(
-                        $"[MaidnoidAdventures] Failed to patch mech skill read in {target?.DeclaringType?.Name}.{target?.Name}: {ex.Message}");
+                        $"[MaidnoidAdventures] Failed to patch Mech Work Tab skill display in {target.Name}: {ex.Message}");
                 }
             }
+        }
+
+        private static void ClampForeignLevel(ref int __result)
+        {
+            __result = Mathf.Clamp(__result, 0, 20);
         }
 
         public static IEnumerable<CodeInstruction> ReplaceMechSkillRead(

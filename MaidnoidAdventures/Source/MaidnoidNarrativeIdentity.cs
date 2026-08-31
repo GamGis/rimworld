@@ -14,20 +14,28 @@ namespace MaidnoidAdventures
     {
         private const string SortieLionDefName = "Mech_Sortie";
         private const string SortieBusterDefName = "Mech_SortieBuster";
+        private const string AzurtrailDefName = "Mech_Azurtrail";
+        private const string DaggerRavenDefName = "Mech_DARaven";
 
         public static string ProfileDefNameFor(Pawn pawn)
         {
             string defName = pawn?.def?.defName;
-            if (defName != SortieBusterDefName)
+            if (defName != SortieBusterDefName
+                && defName != DaggerRavenDefName)
             {
                 return defName;
             }
 
             MaidnoidCampaignWorldComponent progress =
                 MaidnoidCampaignUtility.Progress;
-            return progress?.IsScenario == true && progress.IsOriginal(pawn)
+            if (progress?.IsScenario != true || !progress.IsOriginal(pawn))
+            {
+                return defName;
+            }
+
+            return defName == SortieBusterDefName
                 ? SortieLionDefName
-                : defName;
+                : AzurtrailDefName;
         }
     }
 }

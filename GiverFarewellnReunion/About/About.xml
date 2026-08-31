@@ -30,5 +30,7 @@
 
   <loadAfter>
     <li>WindChime.GiverTheColonyHelper</li>
+    <li>fxz.myafufu</li>
+    <li>VanillaExpanded.VFEProduction</li>
   </loadAfter>
 </ModMetaData>

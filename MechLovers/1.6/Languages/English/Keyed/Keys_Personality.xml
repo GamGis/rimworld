@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Setting_Personalities>Enable mech personalities</MechLovers_Setting_Personalities>
-  <MechLovers_Setting_Personalities_Tip>Each mech gets a random personality affecting confession odds and lover buffs. Turning this off only disables the effects; already-assigned personalities are saved and persist when re-enabled.</MechLovers_Setting_Personalities_Tip>
+  <MechLovers_Setting_Personalities_Tip>On (default): a personality injector gives a mech its personality. Personalities affect the chance of accepting a confession, lover buffs, and mechanitor bandwidth. A mech with no personality cannot be confessed to.\n\nOff: personalities are not used. Their effects all go away, but in exchange you can confess to any mech whether it has one or not.\n\nEither way, personalities already given are saved and come back if you turn this on again.</MechLovers_Setting_Personalities_Tip>
 </LanguageData>

@@ -98,7 +98,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>유니카 측 자료 회수</label>
-                <text>해체장이 정리되었습니다. 적치대 사이에서 감정 대기표가 붙은 코어 보호 케이스 파편과, 천 년 전 배치·오류 정정 기록이 남은 구조재가 회수되었습니다.\n\n스틸비비안은 원본 코어가 이곳에 없다고 확인했습니다. 대신 이 자료라면 코어의 손상 구역을 검증하고 인격 없는 빈 차체를 준비할 수 있습니다. 봉인을 열려면 신 셴롱 측의 접근 절차와 항로 좌표가 더 필요합니다.</text>
+                <text>해체장이 정리되었습니다. 적치대 사이에서 감정 대기표가 붙은 코어 보호 케이스 파편과, 천 년 전 배치·오류 정정 기록이 남은 구조재가 회수되었습니다.\n\n스틸비비안은 원본 코어가 이곳에 없다고 확인했습니다. 대신 이 자료라면 코어의 손상 구역을 검증하고 인격 없는 빈 기체를 준비할 수 있습니다. 봉인을 열려면 신 셴롱 측의 접근 절차와 항로 좌표가 더 필요합니다.</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
                 <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>

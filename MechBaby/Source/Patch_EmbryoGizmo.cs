@@ -88,18 +88,23 @@ namespace MechBaby
 
             List<FloatMenuOption> options = new List<FloatMenuOption>();
 
-            // 바닐라와 같은 후보 집합을 쓴다.
-            //
-            // [버그 이력] 여기서 `FreeColonistsSpawned` 를 쓰는 바람에 **수감자가 통째로 빠졌다.**
-            // 바닐라 `HumanEmbryo.GetGizmos` 는 `FreeColonistsAndPrisonersSpawned` 를 순회하므로
-            // 이 모드를 켜면 수감자 대리모 이식이 불가능해졌다(커뮤니티 제보).
-            // 우리는 이 메뉴의 동작만 바꿔 끼우는 입장이므로 후보 집합은 바닐라를 그대로 따라야 한다.
-            List<Pawn> candidates = map.mapPawns.FreeColonistsAndPrisonersSpawned;
+            List<Pawn> candidates = CollectBiologicalCandidates(map);
             for (int i = 0; i < candidates.Count; i++)
             {
+                Pawn candidate = candidates[i];
                 FloatMenuOption option = VanillaImplantOption.Invoke(
                     embryo,
-                    new object[] { candidates[i], true }) as FloatMenuOption;
+                    new object[] { candidate, true }) as FloatMenuOption;
+
+                // HAR deliberately returns a bare rejection when the embryo's source race
+                // differs from the surrogate. Preserve that restriction, but show its reason.
+                if (option == null && HasHarSurrogateRaceMismatch(embryo, candidate))
+                {
+                    string reason = "MechBaby_HarSurrogateRaceMismatch".Translate();
+                    string label = "DisabledOption".Translate(candidate.LabelShort, reason);
+                    option = new FloatMenuOption(label, null, candidate, UnityEngine.Color.white);
+                }
+
                 if (option != null)
                     options.Add(option);
             }
@@ -114,6 +119,62 @@ namespace MechBaby
             }
 
             Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private static List<Pawn> CollectBiologicalCandidates(Map map)
+        {
+            // 자유 정착민은 바닐라 목록을 유지한다. 수감자는 현재 맵의 실제 guest 상태로 다시 모은다.
+            //
+            // [버그 이력] `FreeColonistsAndPrisonersSpawned` 는 MapPawns의 수감자 캐시에 의존한다.
+            // 모드로 생성·전환된 일부 정식 수감자는 저장 데이터상 Prisoner이고 침대도 배정되어 있는데
+            // 이 캐시에서 빠져 배아 이식 메뉴에 아예 나타나지 않았다. 후보만 복구하며, 실제 이식
+            // 가능 여부는 호출자가 계속 바닐라 `CanImplantFloatOption`에 맡긴다.
+            List<Pawn> candidates = new List<Pawn>();
+            HashSet<Pawn> seen = new HashSet<Pawn>();
+
+            List<Pawn> freeColonists = map.mapPawns.FreeColonistsSpawned;
+            for (int i = 0; i < freeColonists.Count; i++)
+            {
+                Pawn pawn = freeColonists[i];
+                if (pawn != null && seen.Add(pawn))
+                    candidates.Add(pawn);
+            }
+
+            // AllPawnsSpawned도 MapPawns.pawnsSpawned를 그대로 돌려주므로 같은 등록 누락을 공유한다.
+            // ListerThings는 지도에 실제 Spawn된 Thing을 기준으로 하므로 그 장부를 완전히 우회한다.
+            List<Thing> spawnedPawnThings = map.listerThings.ThingsInGroup(ThingRequestGroup.Pawn);
+            for (int i = 0; i < spawnedPawnThings.Count; i++)
+            {
+                Pawn pawn = spawnedPawnThings[i] as Pawn;
+                if (pawn != null
+                    && pawn.Spawned
+                    && pawn.Map == map
+                    && pawn.IsPrisonerOfColony
+                    && seen.Add(pawn))
+                {
+                    candidates.Add(pawn);
+                }
+            }
+
+            return candidates;
+        }
+
+        private static bool HasHarSurrogateRaceMismatch(HumanEmbryo embryo, Pawn candidate)
+        {
+            if (embryo == null
+                || candidate == null
+                || candidate.gender != Gender.Female
+                || candidate.IsQuestLodger()
+                || !ModsConfig.IsActive("erdelf.HumanoidAlienRaces"))
+                return false;
+
+            // HAR reuses vanilla's RimWorld.CompHasPawnSources; it does not define an
+            // AlienRace-namespaced comp. Match HAR's FirstOrDefault() semantics exactly.
+            CompHasPawnSources sourcesComp = embryo.TryGetComp<CompHasPawnSources>();
+            Pawn source = sourcesComp?.pawnSources != null && sourcesComp.pawnSources.Count > 0
+                ? sourcesComp.pawnSources[0]
+                : null;
+            return source != null && source.def != candidate.def;
         }
 
         private static bool IsEligibleMech(Pawn pawn)

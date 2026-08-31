@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ST01ArchiveHatch.label>ST-01 archive hatch</MaidnoidAdventures_ST01ArchiveHatch.label>
+  <MaidnoidAdventures_ST01ArchiveHatch.description>A hatch leading to a buried SilverTech archive. Hack its lock to enter the underground facility.</MaidnoidAdventures_ST01ArchiveHatch.description>
+  <MaidnoidAdventures_ST01ArchiveCrate.label>sealed ST-01 archive crate</MaidnoidAdventures_ST01ArchiveCrate.label>
+  <MaidnoidAdventures_ST01ArchiveCrate.description>A sealed crate containing the ST-01 command archive and one seized Lionheart core.</MaidnoidAdventures_ST01ArchiveCrate.description>
+</LanguageData>

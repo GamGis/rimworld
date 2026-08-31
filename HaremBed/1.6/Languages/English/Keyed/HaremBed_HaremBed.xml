@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <HaremBed_ToggleLabel>Harem bed</HaremBed_ToggleLabel>
   <HaremBed_ToggleDesc>Designate this as a harem bed with up to {0} actual owners. Only lovers of the first owner may be assigned; occupants pile together when physical sleeping slots run out.</HaremBed_ToggleDesc>
@@ -10,4 +10,10 @@
   <HaremBed_CapacityDesc>The maximum number of pawns that can be assigned to and sleep in one harem bed. To avoid reservation conflicts, a bed already in use fully adopts a changed value after its current sleepers get up.</HaremBed_CapacityDesc>
   <HaremBed_HideOccupantLabelsLabel>Hide map labels for sleeping occupants</HaremBed_HideOccupantLabelsLabel>
   <HaremBed_HideOccupantLabelsDesc>Hides overlapping map labels for pawns sleeping in a harem bed. Names in other beds and information windows are unaffected.</HaremBed_HideOccupantLabelsDesc>
+  <HaremBed_SuppressSharedBedLabel>No shared bed penalty in harem beds</HaremBed_SuppressSharedBedLabel>
+  <HaremBed_SuppressSharedBedDesc>On (default): sleeping in a harem bed never gives the "sharing bed" mood penalty, even alongside someone who is not a lover. Sharing is the point of this bed, so adding occupants should not penalise everyone in it.
+
+Off: the penalty applies per non-lover occupant, the same as vanilla.
+
+Ordinary beds are unaffected either way.</HaremBed_SuppressSharedBedDesc>
 </LanguageData>

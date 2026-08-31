@@ -136,6 +136,7 @@ namespace HaremBed
 
         private void Enable()
         {
+            HaremBedUtil.ForgetPhysicalSlots(Bed);
             isHaremBed = true;
             primaryOwner = null;
             EnsurePrimaryOwner();
@@ -155,6 +156,7 @@ namespace HaremBed
         private void DisableAndTrimAssignments()
         {
             Building_Bed bed = Bed;
+            HaremBedUtil.ForgetPhysicalSlots(bed);
             isHaremBed = false;
             primaryOwner = null;
             if (bed == null) return;

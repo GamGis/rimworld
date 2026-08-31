@@ -13,6 +13,11 @@
         <label>정상</label>
       </li>
     </stages>
+    <comps>
+      <!-- 개발자 모드에서만 보이는 강제 배란 기즈모. 배란 주기의 정본은
+           MapComponent_MechOvulationTracker 이고, 이 기즈모는 그 시작 시각만 옮긴다. -->
+      <li Class="MechBaby.HediffCompProperties_ForceOvulation" />
+    </comps>
   </HediffDef>
 
   <HediffDef ParentName="MechBaby_WombInstalledBase">

@@ -305,4 +305,222 @@ She adds a request: “If I go too far, call my name rather than my model. I thi
 “Promising perfect behavior may be a lie. Adolescence does not follow plans.”
 
 She circles the final line in purple. “But I can choose again afterward. If I choose badly, I will apologize and choose better next time.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>
+  <MaidnoidAdventures_LineageIntegration_Command>Refit to {0} specification</MaidnoidAdventures_LineageIntegration_Command>
+  <MaidnoidAdventures_LineageIntegration_Desc>Refit this unit into the {1} specification as agreed in “{0}.” Its operating rights must first be secured through Morgan's tactical dispatch. Any other required original remains unchanged.</MaidnoidAdventures_LineageIntegration_Desc>
+  <MaidnoidAdventures_LineageIntegration_Unavailable>This integration refit cannot be performed right now.</MaidnoidAdventures_LineageIntegration_Unavailable>
+  <MaidnoidAdventures_LineageIntegration_SourceUnavailable>A living, active source original must be present at a player settlement.</MaidnoidAdventures_LineageIntegration_SourceUnavailable>
+  <MaidnoidAdventures_LineageIntegration_PurchaseRequired>Purchase the operating rights for this advanced specification through Morgan's tactical dispatch first.</MaidnoidAdventures_LineageIntegration_PurchaseRequired>
+  <MaidnoidAdventures_LineageIntegration_TargetUnavailable>The registered {0} original chassis must be active at the same settlement.</MaidnoidAdventures_LineageIntegration_TargetUnavailable>
+  <MaidnoidAdventures_LineageIntegration_RequiredOriginal>The {0} original must be active at the same settlement.</MaidnoidAdventures_LineageIntegration_RequiredOriginal>
+  <MaidnoidAdventures_LineageIntegration_SameController>Both units must be connected to the same Controller.</MaidnoidAdventures_LineageIntegration_SameController>
+  <MaidnoidAdventures_LineageIntegration_Confirm>Refit {0} to the {2} specification authorized by {1}?
+
+Their connected Controller will perform the work in person. When complete, {0}'s old chassis becomes a {2} chassis while her name, age, relations, and personal records continue. The purchased reference unit and any catalyst remain unchanged.</MaidnoidAdventures_LineageIntegration_Confirm>
+  <MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>Refit {0} to the purchased {1} specification?
+
+Their connected Controller will perform the work in person. When complete, {0}'s old chassis becomes a {1} chassis while her name, age, relations, and personal records continue. Any other required original remains unchanged.</MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>
+  <MaidnoidAdventures_LineageIntegration_Failed>The integration could not be completed. Check the unit and her Controller again.</MaidnoidAdventures_LineageIntegration_Failed>
+  <MaidnoidAdventures_LineageIntegration_Done>{0} has been reconnected in the integrated {1} chassis.</MaidnoidAdventures_LineageIntegration_Done>
+  <MaidnoidAdventures_ChaserAuthorization_Acquired>Chaser specification operating rights secured. No separate unit will be delivered; the rights can be used for Harvester's side story and integration refit.</MaidnoidAdventures_ChaserAuthorization_Acquired>
+  <MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>Chaser specification operating rights have already been secured.</MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>
+
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>One Chassis, Two Voices - The Empty Seat</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>The Chaser specification purchased through Morgan's tactical dispatch is spread across the workbench. The purchase opens its design and integration procedure, but {0}'s personal inheritance plan remains empty.
+
+[[L]]“It can fly far, treat people, and tend fields. Someone packed in far too many things I would enjoy.”
+
+As {0} leans closer to the design display, {1} catches her sleeve.
+
+[[R]]“Ask before opening it. Morgan turned a design I rushed into a formal specification.”
+
+[[L]]“So it has room for your voice and mine.”
+
+[[R]]“Do not call me big sister while getting straight to the embarrassing part.”
+
+They study the same wiring diagram across the empty auxiliary space.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>“Nothing happens unless both of you want it.”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>[[R]]“That comes first. An unlocked specification does not give anyone the right to push a person into it.”
+
+[[L]]“I agree. Something looking interesting does not make it mine.”
+
+{0} steps away from the display while {1} changes integration to require both approvals.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>“First test whether you can share it safely.”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>[[L]]“Good. You only learn which crop grows first by putting them in the same row.”
+
+[[R]]“We are not crops. But we can test sensory input and control transfer with every weapon locked.”
+
+They prepare a safe trial that cannot become a combat deployment.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>“Did this design really begin because Azur was jealous?”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>After a brief silence, {0} laughs first.
+
+[[L]]“That was my favorite part of the report.”
+
+[[R]]“Controller. We need a safety inspection, not another incident report.”
+
+{1} looks away but does not delete the shared trial.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>One Chassis, Two Voices - One Row of Water</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>On the first safe simulation, the Chaser on screen carries a watering can instead of weapons. The line bends when {0} moves the hand and becomes almost unnaturally straight when {1} takes control.
+
+[[L]]“You space crops like a flight formation.”
+
+[[R]]“Why did you water the third plant twice?”
+
+[[L]]“I wanted to see whether it grows faster.”
+
+Their voices collide inside one simulated chassis, but control passes in the agreed order. When the can is empty, not one virtual plant is hurt.
+
+[[R]]“Quieter than I expected. You did not steal my senses, and I did not overwrite your memories.”
+
+[[L]]“There is room for both of us to speak.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>“Say each other's name whenever control changes.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>[[R]]“Good. It makes clear who is at the front.”
+
+[[L]]“Azur, the next row is yours.”
+
+[[R]]“Confirmed, {0}. Taking control.”
+
+The brief call becomes their first integration safety rule.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>“If you disagree, stop the chassis and let both speak.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>[[L]]“Making stopping a choice too. I like that.”
+
+[[R]]“A fast chassis needs it most. Speed must not let one voice monopolize a decision.”
+
+They add a joint stop request that locks movement and weapons.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>“First explain the third plant.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>[[L]]“A test group. I even put up a sign.”
+
+[[R]]“It was not in the approved trial.”
+
+[[L]]“That is why I am reporting it now.”
+
+{1} adds “share Mayumi's side experiments in advance.” {0} signs, then adds a space for results.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Title>One Chassis, Two Voices - The Route Home</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Title>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>The final Chaser simulation record appears above the workbench. {0}'s aim and medical judgment and {1}'s flight sense completed the same route without erasing either voice.
+
+[[R]]“The operating rights secured through tactical dispatch are now legal colony property. The purchase does not decide who becomes that chassis.”
+
+[[L]]“I will decide. I can remain Harvester, or become Chaser and speak beside you.”
+
+{0} marks her field, the settlement, and the Controller as return priorities.
+
+[[L]]“Going far sounds fun. It is no fun without somewhere to return.”
+
+[[R]]“I will hold the route home.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>“Begin with both names and voices preserved.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>[[L]]“Whichever of us is forward, we will not pretend the other is gone.”
+
+[[R]]“Keep both lineages in the integration record. Sharing one chassis does not make our past one.”
+
+Both approvals and the return rule are saved. The Controller can now perform the integration.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>“Fix the return rules before combat rules.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>[[R]]“Agreed. Return conditions come before launch orders.”
+
+[[L]]“My field, the injured, and the Controller. Three things to check when we return.”
+
+Chaser's first rule becomes a list of people and places to return to.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>“Who explains this to Raven?”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>[[R]]“I will. She is my sister.”
+
+[[L]]“I can stand beside you. If she runs, we can test who is faster.”
+
+[[R]]“Remove that sentence.”
+
+Both voices are already speaking together in the simulation record when the approval lights.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>The Next Work of the Same Hands - Two Medical Kits</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>The Red Knight purchased through Morgan's tactical dispatch sorts supplies outside the infirmary. {0} performs the same task opposite her, dividing bandages into two identical kits.
+
+[[L]]“That chassis sorts them in the same order I do.”
+
+[[R]]“We began from the same design. I was made to enter danger and bring the wounded back as well.”
+
+{0} studies Red Knight's armor and rescue equipment.
+
+[[L]]“Then overlap is no reason for one of us to disappear. Two hands can care for more people.”
+
+[[R]]“If we integrate, it should carry your work farther, not merely reduce our number.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>“For now, sort the infirmary together.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>They empty one kit and divide its purpose. {0} handles daily treatment; Red Knight packs field-rescue supplies.
+
+[[L]]“The same hands need different tools in different places.”
+
+[[R]]“But the patient still comes first.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>“Record every difference before integrating.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>[[R]]“Agreed. Calling one chassis stronger could hide what would be lost.”
+
+[[L]]“I will record my tailoring and childcare too. A missing function does not erase work already done.”
+
+Their differences become an inheritance list, not a ranking.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>“Do two medical kits carry twice the snacks?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>{0} opens a lower compartment containing emergency rations.
+
+[[L]]“For patients. If you are not hurt, you cannot have them.”
+
+[[R]]“If you hurt yourself on purpose, you will receive twice the scolding.”
+
+One shared role has already been proven.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>The Next Work of the Same Hands - Front and Back of the Stretcher</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>They begin a rescue drill with an empty stretcher. {0} checks the patient and route while Red Knight enters the danger zone and lifts the front.
+
+The first run is fast but rough. The second is safe but late. Only on the third do they move in the same rhythm.
+
+[[R]]“Even when I enter first, treatment is steadier when your sequence continues it.”
+
+[[L]]“If I can remember that sequence inside your chassis.”
+
+[[R]]“Then the integration must inherit, never overwrite.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>“Whoever can best see the patient leads.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>[[L]]“Then it changes by place. I can lead in the infirmary; Red Knight can lead through fire.”
+
+[[R]]“Command follows the clearest view of danger, not a fixed name.”
+
+They make the patient's condition their shared standard.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>“Confirm the handoff before speed.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>At the infirmary line, both speak the patient's state aloud.
+
+[[R]]“Breathing confirmed, bleeding controlled, treatment handed over.”
+
+[[L]]“Confirmed. You may let go now.”
+
+The short exchange prevents their role from breaking inside one chassis.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>“Is this not too serious for an empty stretcher?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>[[L]]“We should make mistakes while it is empty.”
+
+[[R]]“The Controller may lie down for the next drill. We can test weight distribution.”
+
+When both turn toward the stretcher, the person who joked retreats first.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>The Next Work of the Same Hands - A Hand Beyond the Door</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>After the final drill, {0} places her treatment sequence and old domestic records in a new Red Knight inheritance plan. Meals cooked, clothes mended, and names of children and patients remain beside combat records.
+
+[[L]]“Becoming Red Knight is not abandoning my work for a battlefield.”
+
+[[R]]“It is closer to extending the same hand beyond the infirmary door.”
+
+[[L]]“Then I want to continue. When the Controller or anyone here falls, I do not want only to wait.”
+
+Both sign that a purchase proves ownership of the chassis, while integration requires the person's own approval.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>“Carry everything you have done with you.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>[[L]]“Yes. Combat functions are added; my former self is not erased.”
+
+[[R]]“The Red Knight chassis is ready to receive that record.”
+
+The procedure preserving name, relations, and medical history is approved.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>“Saving a life comes first in every chassis.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>[[R]]“Fixed as the highest rule.”
+
+[[L]]“And after returning, I will refill meals and bandages. Preparing for the next person is part of treatment.”
+
+Primera's domestic rules and Red Knight's rescue rules become one list.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>“Do not forget the snack compartment.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>[[L]]“I said those are for patients.”
+
+[[R]]“A Controller returning safely from a rescue may qualify as one.”
+
+[[L]]“I will decide that.”
+
+Their voices divide roles naturally as the integration approval lights.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>
 </LanguageData>

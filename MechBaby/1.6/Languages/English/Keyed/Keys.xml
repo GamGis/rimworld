@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechBaby_ModName>Mechanoid Baby</MechBaby_ModName>
   <MechBaby_SettingsTitle>Mechanoid Baby Settings</MechBaby_SettingsTitle>
@@ -61,6 +61,7 @@
   <MechBaby_EmbryoImplantViaMenu>Use the mech's right-click menu to implant an embryo.</MechBaby_EmbryoImplantViaMenu>
   <MechBaby_UseEmbryoTransferProcedure>Use MechBaby's embryo-transfer procedure for this mechanoid.</MechBaby_UseEmbryoTransferProcedure>
   <MechBaby_CannotReceiveHumanEmbryo>This pawn cannot receive a human embryo.</MechBaby_CannotReceiveHumanEmbryo>
+  <MechBaby_HarSurrogateRaceMismatch>The surrogate's species does not match the embryo's species.</MechBaby_HarSurrogateRaceMismatch>
   <MechBaby_NoDoubleBed>requires a double bed</MechBaby_NoDoubleBed>
   <MechBaby_SelectWombItem>Select the artificial womb to install.</MechBaby_SelectWombItem>
   <MechBaby_SelectSpermItem>Select the sperm to inject.</MechBaby_SelectSpermItem>
@@ -79,4 +80,9 @@ Off: no ovulation. Each lovin has a low chance of conception, the way vanilla pr
 
 Continue?</MechBaby_RemoveWombPregnantConfirm>
   <MechBaby_BirthFailed>Birth failed for {0}. The pregnancy is kept, and you can end it by removing the womb. Check the log for details.</MechBaby_BirthFailed>
+  <MechBaby_Dev_ForceOvulation>Start ovulation</MechBaby_Dev_ForceOvulation>
+  <MechBaby_Dev_ForceOvulation_Desc>Moves the ovulation cycle to now, opening the fertile window. Dev mode only.
+
+Ovulation is tracked by this mod rather than by the hediff, so adding the ovulating hediff with dev tools is removed again within a few seconds. Use this to force it open instead.</MechBaby_Dev_ForceOvulation_Desc>
+  <MechBaby_Dev_ForceOvulationFailed>Could not find {0}'s ovulation tracker.</MechBaby_Dev_ForceOvulationFailed>
 </LanguageData>

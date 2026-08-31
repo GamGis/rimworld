@@ -225,9 +225,40 @@ namespace MaidnoidAdventures
             outExtraDescriptionConstants.Add("sitePart", part.def.defName);
 
             Thing archive = ThingMaker.MakeThing(archiveDef);
-            var contents = new List<Thing> { archive };
+            var contents = new List<Thing>();
             part.things = new ThingOwner<Thing>(part, false);
-            part.things.TryAdd(archive);
+            if (!part.things.TryAdd(archive))
+            {
+                archive.Destroy(DestroyMode.Vanish);
+                Log.Error(
+                    "[MaidnoidAdventures] Failed to place the ST-01 "
+                    + "command archive in its quest stash.");
+                return;
+            }
+
+            contents.Add(archive);
+
+            // This is the first of six deterministic Lionheart cores in the
+            // campaign. Keep it in the same ThingOwner as the archive so the
+            // normal stash and the Odyssey underground crate each receive one
+            // physical item without a second map-generation owner.
+            ThingDef lionheartCoreDef =
+                DefDatabase<ThingDef>.GetNamedSilentFail("Subcorelion");
+            if (lionheartCoreDef != null)
+            {
+                Thing lionheartCore = ThingMaker.MakeThing(lionheartCoreDef);
+                if (part.things.TryAdd(lionheartCore))
+                {
+                    contents.Add(lionheartCore);
+                }
+                else
+                {
+                    lionheartCore.Destroy(DestroyMode.Vanish);
+                    Log.Warning(
+                        "[MaidnoidAdventures] Failed to place the "
+                        + "Lionheart core in the ST-01 archive stash.");
+                }
+            }
 
             slate.Set("generatedItemStashThings", contents);
             slate.Set("generatedST01Archive", archive);

@@ -15,12 +15,22 @@ namespace MaidnoidAdventures
         public int count = 1;
     }
 
+    public sealed class MaidnoidSideStoryOriginalFormRequirement
+    {
+        public MaidnoidOriginalLineageDef lineage;
+        public ThingDef pawnDef;
+    }
+
     public sealed class MaidnoidSideStoryDef : Def
     {
         public MaidnoidOriginalLineageDef primaryLineage;
         public List<MaidnoidOriginalLineageDef> requiredOriginals;
+        public List<MaidnoidSideStoryOriginalFormRequirement>
+            requiredOriginalForms;
+        public List<MaidnoidSideStoryDef> requiredCompletedStories;
         public List<MaidnoidSideStoryPawnRequirement> requiredPawns;
         public ThingDef commandPawnDef;
+        public List<MaidnoidOriginalLineageDef> commandOriginals;
         public Type workerClass;
         public ThingDef iconThing;
         public MaidnoidOriginalLineageDef rewardLineage;
@@ -28,10 +38,19 @@ namespace MaidnoidAdventures
         public ThingDef secondaryRewardPawnDef;
         public MaidnoidOriginalLineageDef secondaryRewardLineage;
         public HediffDef secondaryRewardHediff;
+        public HediffDef sharedOriginalRewardHediff;
         public ThingDef upgradeFrom;
         public ThingDef upgradeTo;
         public RecipeDef upgradeFromRecipe;
         public RecipeDef upgradeToRecipe;
+        public ThingDef integrationFrom;
+        // 일부 통합은 구매 기체를 재료로 쓰고, 일부는 구매한 규격 권한만 쓴다.
+        // 목적지 ThingDef를 별도로 두어 두 계약을 같은 필드로 흉내 내지 않는다.
+        public ThingDef integrationTo;
+        public MaidnoidOriginalLineageDef integrationTargetLineage;
+        public string requiredMorganGrantField;
+        public MaidnoidMilestone requiredMilestone;
+        public bool hideUntilUnlocked;
         public bool requiredForEnding = true;
 
         private MaidnoidSideStoryWorker workerInt;
@@ -127,6 +146,109 @@ namespace MaidnoidAdventures
                 }
             }
 
+            if (!requiredOriginalForms.NullOrEmpty())
+            {
+                var seenFormLineages =
+                    new HashSet<MaidnoidOriginalLineageDef>();
+                for (int index = 0;
+                    index < requiredOriginalForms.Count;
+                    index++)
+                {
+                    MaidnoidSideStoryOriginalFormRequirement requirement =
+                        requiredOriginalForms[index];
+                    if (requirement?.lineage == null
+                        || requirement.pawnDef == null)
+                    {
+                        yield return defName
+                            + " contains an incomplete original form requirement.";
+                    }
+                    else if (!seenFormLineages.Add(requirement.lineage))
+                    {
+                        yield return defName
+                            + " contains duplicate original form lineage "
+                            + requirement.lineage.defName
+                            + ".";
+                    }
+                    else if (requiredOriginals?.Contains(
+                            requirement.lineage) != true)
+                    {
+                        yield return defName
+                            + " requires a form for a non-required lineage "
+                            + requirement.lineage.defName
+                            + ".";
+                    }
+                    else if (!requirement.lineage.AcceptsForm(
+                            requirement.pawnDef))
+                    {
+                        yield return defName
+                            + " requires form "
+                            + requirement.pawnDef.defName
+                            + " outside lineage "
+                            + requirement.lineage.defName
+                            + ".";
+                    }
+                }
+            }
+
+            if (!requiredCompletedStories.NullOrEmpty())
+            {
+                var seenStories = new HashSet<MaidnoidSideStoryDef>();
+                for (int index = 0;
+                    index < requiredCompletedStories.Count;
+                    index++)
+                {
+                    MaidnoidSideStoryDef prerequisite =
+                        requiredCompletedStories[index];
+                    if (prerequisite == null)
+                    {
+                        yield return defName
+                            + " contains a null prerequisite story.";
+                    }
+                    else if (prerequisite == this)
+                    {
+                        yield return defName
+                            + " requires itself as a prerequisite.";
+                    }
+                    else if (!seenStories.Add(prerequisite))
+                    {
+                        yield return defName
+                            + " contains duplicate prerequisite story "
+                            + prerequisite.defName
+                            + ".";
+                    }
+                }
+            }
+
+            if (!commandOriginals.NullOrEmpty())
+            {
+                var seenCommandOriginals =
+                    new HashSet<MaidnoidOriginalLineageDef>();
+                for (int index = 0; index < commandOriginals.Count; index++)
+                {
+                    MaidnoidOriginalLineageDef lineage =
+                        commandOriginals[index];
+                    if (lineage == null)
+                    {
+                        yield return defName
+                            + " contains a null commandOriginal.";
+                    }
+                    else if (!seenCommandOriginals.Add(lineage))
+                    {
+                        yield return defName
+                            + " contains duplicate command original "
+                            + lineage.defName
+                            + ".";
+                    }
+                    else if (requiredOriginals?.Contains(lineage) != true)
+                    {
+                        yield return defName
+                            + " command original "
+                            + lineage.defName
+                            + " is not required by the story.";
+                    }
+                }
+            }
+
             if (workerClass == null
                 || !typeof(MaidnoidSideStoryWorker)
                     .IsAssignableFrom(workerClass)
@@ -157,6 +279,14 @@ namespace MaidnoidAdventures
                     + " defines secondaryRewardHediff without a target.";
             }
 
+            if (sharedOriginalRewardHediff != null
+                && (requiredOriginals == null
+                    || requiredOriginals.Count < 2))
+            {
+                yield return defName
+                    + " defines a shared original reward for fewer than two originals.";
+            }
+
             bool hasAnyUpgradeField = upgradeFrom != null
                 || upgradeTo != null
                 || upgradeFromRecipe != null
@@ -183,6 +313,53 @@ namespace MaidnoidAdventures
             {
                 yield return defName
                     + " upgradeTo is not in primaryLineage forms.";
+            }
+
+            bool hasAnyIntegrationField = integrationFrom != null
+                || integrationTo != null
+                || integrationTargetLineage != null
+                || !requiredMorganGrantField.NullOrEmpty();
+            if (hasAnyIntegrationField
+                && (integrationFrom == null
+                    || (integrationTo == null
+                        && integrationTargetLineage == null)
+                    || requiredMorganGrantField.NullOrEmpty()))
+            {
+                yield return defName
+                    + " must define an integration source, destination, and authorization.";
+            }
+
+            if (integrationTo != null && integrationTargetLineage != null)
+            {
+                yield return defName
+                    + " cannot define both integrationTo and integrationTargetLineage.";
+            }
+
+            if (hasAnyIntegrationField && hasAnyUpgradeField)
+            {
+                yield return defName
+                    + " cannot define both upgrade and integration fields.";
+            }
+
+            if (integrationFrom != null
+                && primaryLineage?.forms?.Contains(integrationFrom) != true)
+            {
+                yield return defName
+                    + " integrationFrom is not in primaryLineage forms.";
+            }
+
+            if (integrationTo != null
+                && primaryLineage?.AcceptsForm(integrationTo) != true)
+            {
+                yield return defName
+                    + " integrationTo is not in primaryLineage forms.";
+            }
+
+            if (integrationTargetLineage != null
+                && requiredOriginals?.Contains(integrationTargetLineage) != true)
+            {
+                yield return defName
+                    + " integrationTargetLineage is not required.";
             }
         }
     }
@@ -536,6 +713,9 @@ namespace MaidnoidAdventures
             List<MaidnoidSideStoryDef>> storiesByPrimary;
         private static Dictionary<ThingDef, List<MaidnoidSideStoryDef>>
             storiesByCommandPawn;
+        private static Dictionary<
+            MaidnoidOriginalLineageDef,
+            List<MaidnoidSideStoryDef>> storiesByCommandOriginal;
 
         internal static IEnumerable<MaidnoidSideStoryDef> StoriesFor(
             Pawn pawn)
@@ -549,21 +729,46 @@ namespace MaidnoidAdventures
             }
 
             EnsureIndex();
-            List<MaidnoidSideStoryDef> stories = null;
-            bool requestedByCommandPawn = false;
+            var stories = new List<MaidnoidSideStoryDef>();
+            var requestedByCommandTarget =
+                new HashSet<MaidnoidSideStoryDef>();
             if (storiesByCommandPawn.TryGetValue(pawn.def, out var commanded))
             {
-                stories = commanded;
-                requestedByCommandPawn = true;
+                AddUniqueStories(
+                    stories,
+                    requestedByCommandTarget,
+                    commanded,
+                    explicitCommand: true);
             }
-            else if (record?.Pawn == pawn
+
+            if (record?.Pawn == pawn
                 && record.State == MaidnoidOriginalState.Active
                 && record.Lineage != null)
             {
-                storiesByPrimary.TryGetValue(record.Lineage, out stories);
+                if (storiesByCommandOriginal.TryGetValue(
+                        record.Lineage,
+                        out var originalCommands))
+                {
+                    AddUniqueStories(
+                        stories,
+                        requestedByCommandTarget,
+                        originalCommands,
+                        explicitCommand: true);
+                }
+
+                if (storiesByPrimary.TryGetValue(
+                        record.Lineage,
+                        out var primaryStories))
+                {
+                    AddUniqueStories(
+                        stories,
+                        requestedByCommandTarget,
+                        primaryStories,
+                        explicitCommand: false);
+                }
             }
 
-            if (stories == null)
+            if (stories.Count == 0)
             {
                 yield break;
             }
@@ -572,10 +777,98 @@ namespace MaidnoidAdventures
             {
                 MaidnoidSideStoryDef story = stories[index];
                 if (!progress.HasCompletedSideStory(story)
-                    && (requestedByCommandPawn
-                        || story.commandPawnDef == null))
+                    && (requestedByCommandTarget.Contains(story)
+                        || story.commandPawnDef == null)
+                    && (!story.hideUntilUnlocked
+                        || UnlockPrerequisitesMet(story, progress)))
                 {
                     yield return story;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 숨김 외전의 영구적인 해금 조건만 확인한다. 징집·부상·지도 이탈처럼
+        /// 잠깐 바뀌는 상태는 기존 비활성 사유로 보여 주고, 아직 오지 않은 이야기만
+        /// 기즈모에서 감춘다.
+        /// </summary>
+        private static bool UnlockPrerequisitesMet(
+            MaidnoidSideStoryDef story,
+            MaidnoidCampaignWorldComponent progress)
+        {
+            if (!story.requiredCompletedStories.NullOrEmpty())
+            {
+                for (int index = 0;
+                    index < story.requiredCompletedStories.Count;
+                    index++)
+                {
+                    MaidnoidSideStoryDef prerequisite =
+                        story.requiredCompletedStories[index];
+                    if (prerequisite == null
+                        || !progress.HasCompletedSideStory(prerequisite))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (story.requiredMilestone != MaidnoidMilestone.None
+                && !progress.HasMilestone(story.requiredMilestone))
+            {
+                return false;
+            }
+
+            if (!story.requiredMorganGrantField.NullOrEmpty()
+                && !MorganTacticalDispatchAuthorization.HasPurchased(
+                    story.requiredMorganGrantField))
+            {
+                return false;
+            }
+
+            if (!story.requiredOriginalForms.NullOrEmpty())
+            {
+                for (int index = 0;
+                    index < story.requiredOriginalForms.Count;
+                    index++)
+                {
+                    MaidnoidSideStoryOriginalFormRequirement requirement =
+                        story.requiredOriginalForms[index];
+                    MaidnoidOriginalRecord record = requirement == null
+                        ? null
+                        : FindRecord(progress, requirement.lineage);
+                    if (record?.State != MaidnoidOriginalState.Active
+                        || record.Pawn?.def != requirement.pawnDef)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        private static void AddUniqueStories(
+            List<MaidnoidSideStoryDef> destination,
+            HashSet<MaidnoidSideStoryDef> explicitCommands,
+            List<MaidnoidSideStoryDef> source,
+            bool explicitCommand)
+        {
+            if (source == null)
+            {
+                return;
+            }
+
+            for (int index = 0; index < source.Count; index++)
+            {
+                MaidnoidSideStoryDef story = source[index];
+                if (story != null && !destination.Contains(story))
+                {
+                    destination.Add(story);
+                }
+
+                if (explicitCommand && story != null)
+                {
+                    explicitCommands.Add(story);
                 }
             }
         }
@@ -618,16 +911,9 @@ namespace MaidnoidAdventures
             MaidnoidSideStoryDef story,
             string defName)
         {
-            List<ThingDef> forms = story.primaryLineage?.forms;
-            if (forms != null)
+            if (LineageInvolves(story.primaryLineage, defName))
             {
-                for (int index = 0; index < forms.Count; index++)
-                {
-                    if (forms[index]?.defName == defName)
-                    {
-                        return true;
-                    }
-                }
+                return true;
             }
 
             if (story.requiredOriginals != null)
@@ -636,11 +922,9 @@ namespace MaidnoidAdventures
                     index < story.requiredOriginals.Count;
                     index++)
                 {
-                    List<ThingDef> requiredForms =
-                        story.requiredOriginals[index]?.forms;
-                    if (requiredForms != null
-                        && requiredForms.Any(
-                            form => form?.defName == defName))
+                    if (LineageInvolves(
+                            story.requiredOriginals[index],
+                            defName))
                     {
                         return true;
                     }
@@ -659,6 +943,16 @@ namespace MaidnoidAdventures
             }
 
             return false;
+        }
+
+        private static bool LineageInvolves(
+            MaidnoidOriginalLineageDef lineage,
+            string defName)
+        {
+            return lineage?.forms?.Any(
+                    form => form?.defName == defName) == true
+                || lineage?.integrationForms?.Any(
+                    form => form?.defName == defName) == true;
         }
 
         internal static IEnumerable<MaidnoidSideStoryDef>
@@ -686,8 +980,12 @@ namespace MaidnoidAdventures
             for (int index = 0; index < stories.Count; index++)
             {
                 MaidnoidSideStoryDef story = stories[index];
-                if (story?.upgradeFrom == pawn.def
-                    && story.upgradeTo != null
+                bool isStandard = story?.upgradeFrom == pawn.def
+                    && story.upgradeTo != null;
+                bool isIntegration = story?.integrationFrom == pawn.def
+                    && (story.integrationTo != null
+                        || story.integrationTargetLineage != null);
+                if ((isStandard || isIntegration)
                     && progress.HasCompletedSideStory(story))
                 {
                     yield return story;
@@ -727,28 +1025,77 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            if (story.commandPawnDef != null)
+            if (story.integrationFrom != null
+                && primary.def != story.integrationFrom)
             {
-                if (primary.def != story.commandPawnDef)
-                {
-                    disabledReason =
-                        "MaidnoidAdventures_SideStory_NeedPawnCount"
-                            .Translate(story.commandPawnDef.LabelCap, 1);
-                    return false;
-                }
+                disabledReason =
+                    "MaidnoidAdventures_LineageIntegration_SourceUnavailable"
+                        .Translate();
+                return false;
+            }
 
+            if (!story.requiredMorganGrantField.NullOrEmpty()
+                && !MorganTacticalDispatchAuthorization.HasPurchased(
+                    story.requiredMorganGrantField))
+            {
+                disabledReason =
+                    "MaidnoidAdventures_LineageIntegration_PurchaseRequired"
+                        .Translate();
+                return false;
+            }
+
+            if (!story.requiredCompletedStories.NullOrEmpty())
+            {
+                for (int index = 0;
+                    index < story.requiredCompletedStories.Count;
+                    index++)
+                {
+                    MaidnoidSideStoryDef prerequisite =
+                        story.requiredCompletedStories[index];
+                    if (prerequisite == null
+                        || !progress.HasCompletedSideStory(prerequisite))
+                    {
+                        disabledReason =
+                            "MaidnoidAdventures_SideStory_Prerequisite"
+                                .Translate(prerequisite?.LabelCap ?? "?");
+                        return false;
+                    }
+                }
+            }
+
+            if (story.requiredMilestone != MaidnoidMilestone.None
+                && !progress.HasMilestone(story.requiredMilestone))
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_MilestoneRequired"
+                        .Translate();
+                return false;
+            }
+
+            bool isCommandPawn = story.commandPawnDef != null
+                && primary.def == story.commandPawnDef;
+            if (isCommandPawn)
+            {
                 participants.Add(primary);
             }
             else
             {
                 MaidnoidOriginalRecord primaryRecord =
                     progress.FindOriginal(primary);
-                if (primaryRecord?.Lineage != story.primaryLineage
+                bool acceptsOriginal = story.commandOriginals.NullOrEmpty()
+                    ? story.commandPawnDef == null
+                        && primaryRecord?.Lineage == story.primaryLineage
+                    : story.commandOriginals.Contains(
+                        primaryRecord?.Lineage);
+                if (!acceptsOriginal
+                    || primaryRecord?.Pawn != primary
                     || primaryRecord.State != MaidnoidOriginalState.Active)
                 {
                     disabledReason =
                         "MaidnoidAdventures_SideStory_NeedOriginal"
-                            .Translate(story.primaryLineage?.LabelCap ?? "?");
+                            .Translate(primaryRecord?.Lineage?.LabelCap
+                                ?? story.primaryLineage?.LabelCap
+                                ?? "?");
                     return false;
                 }
             }
@@ -780,6 +1127,20 @@ namespace MaidnoidAdventures
                         "MaidnoidAdventures_SideStory_OriginalUnavailable"
                             .Translate(record.LastKnownLabel
                                 ?? lineage.LabelCap);
+                    return false;
+                }
+
+                MaidnoidSideStoryOriginalFormRequirement formRequirement =
+                    story.requiredOriginalForms?.FirstOrDefault(
+                        requirement => requirement?.lineage == lineage);
+                if (formRequirement?.pawnDef != null
+                    && participant.def != formRequirement.pawnDef)
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_RequiredForm"
+                            .Translate(
+                                participant.LabelShortCap,
+                                formRequirement.pawnDef.LabelCap);
                     return false;
                 }
 
@@ -916,6 +1277,14 @@ namespace MaidnoidAdventures
                     ? null
                     : participants.FirstOrDefault(
                         pawn => pawn?.def == story.secondaryRewardPawnDef);
+            List<Pawn> sharedRewardPawns =
+                story.sharedOriginalRewardHediff == null
+                    ? null
+                    : story.requiredOriginals
+                        .Select(lineage => FindParticipant(
+                            lineage,
+                            participants))
+                        .ToList();
             if (story.rewardHediff != null
                 && rewardPawn?.health?.hediffSet == null)
             {
@@ -933,6 +1302,17 @@ namespace MaidnoidAdventures
                     "[MaidnoidAdventures] Side story "
                     + story.defName
                     + " could not find its secondary reward pawn.");
+                return false;
+            }
+
+            if (story.sharedOriginalRewardHediff != null
+                && sharedRewardPawns.Any(
+                    pawn => pawn?.health?.hediffSet == null))
+            {
+                Log.Error(
+                    "[MaidnoidAdventures] Side story "
+                    + story.defName
+                    + " could not find every shared reward pawn.");
                 return false;
             }
 
@@ -976,15 +1356,43 @@ namespace MaidnoidAdventures
                 }
             }
 
+            if (story.sharedOriginalRewardHediff != null)
+            {
+                for (int index = 0; index < sharedRewardPawns.Count; index++)
+                {
+                    Pawn pawn = sharedRewardPawns[index];
+                    if (pawn.health.hediffSet.HasHediff(
+                            story.sharedOriginalRewardHediff))
+                    {
+                        continue;
+                    }
+
+                    Hediff added = pawn.health.AddHediff(
+                        story.sharedOriginalRewardHediff);
+                    if (added == null)
+                    {
+                        Log.Error(
+                            "[MaidnoidAdventures] Side story "
+                            + story.defName
+                            + " could not apply shared reward "
+                            + story.sharedOriginalRewardHediff.defName
+                            + ".");
+                        return false;
+                    }
+                }
+            }
+
             if (!progress.TryCompleteSideStory(story))
             {
                 return false;
             }
-            Thing lookTarget = rewardPawn;
+            Pawn messagePawn = rewardPawn
+                ?? sharedRewardPawns?.FirstOrDefault();
+            Thing lookTarget = messagePawn;
             Messages.Message(
                 "MaidnoidAdventures_SideStory_Completed".Translate(
                     story.LabelCap,
-                    rewardPawn?.LabelShortCap ?? string.Empty),
+                    messagePawn?.LabelShortCap ?? string.Empty),
                 lookTarget,
                 MessageTypeDefOf.PositiveEvent,
                 false);
@@ -1040,6 +1448,9 @@ namespace MaidnoidAdventures
             storiesByCommandPawn = new Dictionary<
                 ThingDef,
                 List<MaidnoidSideStoryDef>>();
+            storiesByCommandOriginal = new Dictionary<
+                MaidnoidOriginalLineageDef,
+                List<MaidnoidSideStoryDef>>();
             List<MaidnoidSideStoryDef> stories =
                 DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
             for (int index = 0; index < stories.Count; index++)
@@ -1074,6 +1485,35 @@ namespace MaidnoidAdventures
 
                     commandList.Add(story);
                 }
+
+                if (!story.commandOriginals.NullOrEmpty())
+                {
+                    for (int commandIndex = 0;
+                        commandIndex < story.commandOriginals.Count;
+                        commandIndex++)
+                    {
+                        MaidnoidOriginalLineageDef commandOriginal =
+                            story.commandOriginals[commandIndex];
+                        if (commandOriginal == null)
+                        {
+                            continue;
+                        }
+
+                        if (!storiesByCommandOriginal.TryGetValue(
+                                commandOriginal,
+                                out List<MaidnoidSideStoryDef>
+                                    originalCommandList))
+                        {
+                            originalCommandList =
+                                new List<MaidnoidSideStoryDef>();
+                            storiesByCommandOriginal.Add(
+                                commandOriginal,
+                                originalCommandList);
+                        }
+
+                        originalCommandList.Add(story);
+                    }
+                }
             }
         }
     }
@@ -1102,6 +1542,50 @@ namespace MaidnoidAdventures
             return scene == 2;
         }
 
+        protected virtual string SecondDefNameForScene(int scene)
+        {
+            return SecondDefName;
+        }
+
+        protected virtual string FirstDefNameForScene(int scene)
+        {
+            return FirstDefName;
+        }
+
+        protected virtual string SecondPortraitForScene(int scene)
+        {
+            return SecondPortrait;
+        }
+
+        protected virtual string FirstPortraitForScene(int scene)
+        {
+            return FirstPortrait;
+        }
+
+        protected virtual string FirstPortraitForPawn(Pawn pawn, int scene)
+        {
+            return FirstPortraitForScene(scene);
+        }
+
+        protected virtual string SecondPortraitForPawn(Pawn pawn, int scene)
+        {
+            return SecondPortraitForScene(scene);
+        }
+
+        protected virtual bool IsFirstForScene(Pawn pawn, int scene)
+        {
+            return FirstDefNameForScene(scene) == FirstDefName
+                ? IsFirst(pawn)
+                : pawn?.def?.defName == FirstDefNameForScene(scene);
+        }
+
+        protected virtual bool IsSecondForScene(Pawn pawn, int scene)
+        {
+            return SecondDefNameForScene(scene) == SecondDefName
+                ? IsSecond(pawn)
+                : pawn?.def?.defName == SecondDefNameForScene(scene);
+        }
+
         protected virtual bool IsFirst(Pawn pawn)
         {
             return pawn?.def?.defName == FirstDefName;
@@ -1117,8 +1601,14 @@ namespace MaidnoidAdventures
             Pawn primary,
             IReadOnlyList<Pawn> participants)
         {
-            Pawn first = FindParticipant(participants, IsFirst);
-            Pawn second = FindParticipant(participants, IsSecond);
+            int scene = MaidnoidCampaignUtility.Progress
+                ?.NextSideStoryScene(story) ?? 1;
+            Pawn first = FindParticipant(
+                participants,
+                pawn => IsFirstForScene(pawn, scene));
+            Pawn second = FindParticipant(
+                participants,
+                pawn => IsSecondForScene(pawn, scene));
             if (story == null
                 || first == null
                 || second == null
@@ -1127,15 +1617,15 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            int scene = MaidnoidCampaignUtility.Progress
-                ?.NextSideStoryScene(story) ?? 1;
             ShowScene(
                 story,
                 first.LabelShortCap,
                 second.LabelShortCap,
                 participants,
                 scene,
-                replay: false);
+                false,
+                first,
+                second);
         }
 
         public override bool SupportsReplay => true;
@@ -1147,12 +1637,14 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            string firstLabel = ResolveLabel(FirstDefName);
-            string secondLabel = ResolveLabel(SecondDefName);
             var options = new List<FloatMenuOption>();
             for (int scene = 1; scene <= 3; scene++)
             {
                 int capturedScene = scene;
+                string firstLabel = ResolveLabel(
+                    FirstDefNameForScene(capturedScene));
+                string secondLabel = ResolveLabel(
+                    SecondDefNameForScene(capturedScene));
                 string prefix = DialogueKeyPrefix + capturedScene;
                 options.Add(
                     new FloatMenuOption(
@@ -1167,7 +1659,9 @@ namespace MaidnoidAdventures
                                 secondLabel,
                                 null,
                                 capturedScene,
-                                replay: true);
+                                true,
+                                null,
+                                null);
                         }));
             }
 
@@ -1180,18 +1674,24 @@ namespace MaidnoidAdventures
             string secondLabel,
             IReadOnlyList<Pawn> participants,
             int scene,
-            bool replay)
+            bool replay,
+            Pawn firstPawn,
+            Pawn secondPawn)
         {
             string prefix = DialogueKeyPrefix + scene;
             bool secondLeads = SecondLeads(scene);
+            string firstDefName = FirstDefNameForScene(scene);
+            string secondDefName = SecondDefNameForScene(scene);
+            string firstPortrait = FirstPortraitForPawn(firstPawn, scene);
+            string secondPortrait = SecondPortraitForPawn(secondPawn, scene);
             Find.WindowStack.Add(
                 new Dialog_MaidnoidSideStoryDialogue(
                     DialogueIdPrefix + scene,
-                    secondLeads ? SecondDefName : FirstDefName,
+                    secondLeads ? secondDefName : firstDefName,
                     (prefix + "_Title").Translate(firstLabel, secondLabel),
                     (prefix + "_Intro").Translate(firstLabel, secondLabel),
                     SecondPortraitOnLeft ? secondLabel : firstLabel,
-                    SecondPortraitOnLeft ? SecondPortrait : FirstPortrait,
+                    SecondPortraitOnLeft ? secondPortrait : firstPortrait,
                     BuildChoices(prefix, firstLabel, secondLabel),
                     delegate(int _)
                     {
@@ -1213,7 +1713,7 @@ namespace MaidnoidAdventures
                         }
                     },
                     SecondPortraitOnLeft ? firstLabel : secondLabel,
-                    SecondPortraitOnLeft ? FirstPortrait : SecondPortrait));
+                    SecondPortraitOnLeft ? firstPortrait : secondPortrait));
         }
 
         private static IReadOnlyList<MaidnoidDialogueChoice> BuildChoices(
@@ -1322,6 +1822,398 @@ namespace MaidnoidAdventures
         }
     }
 
+    public sealed class LinlinLinfeiSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Linlin";
+        protected override string SecondDefName => "Mech_Linfei";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Linlin/Linlin_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Linfei/Linfei_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_LinlinLinfei_S";
+        protected override string DialogueIdPrefix =>
+            "side.linlin_linfei.";
+
+        protected override bool SecondLeads(int scene)
+        {
+            return scene == 1;
+        }
+    }
+
+    public sealed class HarvesterChaserSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Harvester";
+        protected override string SecondDefName => "Mech_Azurtrail";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Harvester/Harvester_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_HarvesterChaser_S";
+        protected override string DialogueIdPrefix =>
+            "side.harvester_chaser.";
+    }
+
+    public sealed class PrimeraRedKnightSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Primera";
+        protected override string SecondDefName => "Mech_RedKnight";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Primera/Primera_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/RedKnight/RedKnight_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_PrimeraRedKnight_S";
+        protected override string DialogueIdPrefix =>
+            "side.primera_redknight.";
+    }
+
+    public sealed class TikiFinalLineagesSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Tiki";
+        protected override string SecondDefName => "Mech_Misti";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Tiki/Tiki_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Misti/Misti_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_TikiFinalLineages_S";
+        protected override string DialogueIdPrefix =>
+            "side.tiki_final_lineages.";
+
+        protected override string SecondDefNameForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Mech_Porterline";
+                case 3:
+                    return "Mech_Chaser";
+                default:
+                    return "Mech_Misti";
+            }
+        }
+
+        protected override string SecondPortraitForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Things/Pawn/Mechanoid/Porterline/Porterline_south";
+                case 3:
+                    return "Things/Pawn/Mechanoid/Chaser/Chaser_south";
+                default:
+                    return SecondPortrait;
+            }
+        }
+
+        protected override bool IsSecondForScene(Pawn pawn, int scene)
+        {
+            return pawn?.def?.defName == SecondDefNameForScene(scene);
+        }
+
+        protected override bool SecondLeads(int scene)
+        {
+            return false;
+        }
+    }
+
+    public sealed class VivianChariotPastSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_CChariot";
+        protected override string SecondDefName => "Mech_Steelvivian";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Chariot/Chariot_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_VivianChariotPast_S";
+        protected override string DialogueIdPrefix =>
+            "side.vivian_chariot_past.";
+    }
+
+    // 솔티의 결전형 통합은 같은 오리지널이 차체만 바꾸는 전환이다.
+    // 관계 외전마다 두 defName과 초상 경로를 따로 적으면 새 외전을 추가할 때
+    // 한쪽만 빠뜨리기 쉬우므로, 참가 판정과 현재 차체 초상을 한곳에서 관리한다.
+    internal static class MaidnoidSideStorySortieForms
+    {
+        private const string EverydayDefName = "Mech_Sortie";
+        private const string DecisiveDefName = "Mech_SortieBuster";
+        private const string EverydayPortrait =
+            "Things/Pawn/Mechanoid/Sortie/Sortie_south";
+
+        internal static bool Accepts(Pawn pawn)
+        {
+            string defName = pawn?.def?.defName;
+            return defName == EverydayDefName || defName == DecisiveDefName;
+        }
+
+        internal static string PortraitFor(Pawn pawn)
+        {
+            pawn ??= PawnsFinder.AllMapsWorldAndTemporary_Alive
+                .FirstOrDefault(candidate =>
+                    Accepts(candidate)
+                    && MaidnoidCampaignUtility.Progress
+                        ?.IsOriginal(candidate) == true);
+            return MaidnoidAffinityProfiles.TryGet(
+                    pawn,
+                    out MaidnoidAffinityProfile profile)
+                ? profile.PortraitPath
+                : EverydayPortrait;
+        }
+    }
+
+    public sealed class MaidnoidTeaPartySideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_CChariot";
+        protected override string SecondDefName => "Mech_Steelvivian";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Chariot/Chariot_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_TeaParty_S";
+        protected override string DialogueIdPrefix =>
+            "side.tea_party.";
+
+        protected override string FirstDefNameForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Mech_Sortie";
+                case 3:
+                    return "Mech_TechRegina";
+                default:
+                    return FirstDefName;
+            }
+        }
+
+        protected override string SecondDefNameForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Mech_Azurtrail";
+                case 3:
+                    return "Mech_Grace";
+                default:
+                    return SecondDefName;
+            }
+        }
+
+        protected override string FirstPortraitForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Things/Pawn/Mechanoid/Sortie/Sortie_south";
+                case 3:
+                    return "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
+                default:
+                    return FirstPortrait;
+            }
+        }
+
+        protected override string SecondPortraitForScene(int scene)
+        {
+            switch (scene)
+            {
+                case 2:
+                    return "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south";
+                case 3:
+                    return "Things/Pawn/Mechanoid/Grace/Grace_south";
+                default:
+                    return SecondPortrait;
+            }
+        }
+
+        protected override bool IsFirstForScene(Pawn pawn, int scene)
+        {
+            return scene == 2
+                ? MaidnoidSideStorySortieForms.Accepts(pawn)
+                : base.IsFirstForScene(pawn, scene);
+        }
+
+        protected override string FirstPortraitForPawn(Pawn pawn, int scene)
+        {
+            return scene == 2
+                ? MaidnoidSideStorySortieForms.PortraitFor(pawn)
+                : base.FirstPortraitForPawn(pawn, scene);
+        }
+
+        protected override bool SecondLeads(int scene)
+        {
+            return false;
+        }
+    }
+
+    public sealed class SortieMagnaSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Sortie";
+        protected override string SecondDefName => "Mech_Magna";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Sortie/Sortie_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Magna/Magna_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_SortieMagna_S";
+        protected override string DialogueIdPrefix =>
+            "side.sortie_magna.";
+
+        protected override bool IsFirst(Pawn pawn)
+        {
+            return MaidnoidSideStorySortieForms.Accepts(pawn);
+        }
+
+        protected override string FirstPortraitForPawn(Pawn pawn, int scene)
+        {
+            return MaidnoidSideStorySortieForms.PortraitFor(pawn);
+        }
+    }
+
+    public sealed class VivianMorganSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Morgan";
+        protected override string SecondDefName => "Mech_Steelvivian";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Morgan/Morgan_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_VivianMorgan_S";
+        protected override string DialogueIdPrefix =>
+            "side.vivian_morgan.";
+    }
+
+    public sealed class VivianSortieSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Steelvivian";
+        protected override string SecondDefName => "Mech_Sortie";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Steelvivian/Steelvivian_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Sortie/Sortie_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_VivianSortie_S";
+        protected override string DialogueIdPrefix =>
+            "side.vivian_sortie.";
+
+        protected override bool IsSecond(Pawn pawn)
+        {
+            return MaidnoidSideStorySortieForms.Accepts(pawn);
+        }
+
+        protected override string SecondPortraitForPawn(Pawn pawn, int scene)
+        {
+            return MaidnoidSideStorySortieForms.PortraitFor(pawn);
+        }
+    }
+
+    public sealed class TechReginaMagnaSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_TechRegina";
+        protected override string SecondDefName => "Mech_Magna";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Magna/Magna_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_TechReginaMagna_S";
+        protected override string DialogueIdPrefix =>
+            "side.techregina_magna.";
+    }
+
+    public sealed class MarinaFleetSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        protected override string FirstDefName => "Mech_Marina";
+        protected override string SecondDefName => "Mech_Seiren";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Marina/Marina_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Seiren/Seiren_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_MarinaFleet_S";
+        protected override string DialogueIdPrefix =>
+            "side.marina_fleet.";
+
+        protected override bool IsFirst(Pawn pawn)
+        {
+            return MaidnoidFormSwitchUtility.MatchesFamily(
+                pawn,
+                "Mech_Marina");
+        }
+    }
+
+    public sealed class AzurShepherdiEpilogueSideStoryWorker
+        : ThreeSceneMaidnoidSideStoryWorker
+    {
+        private const string AzurLineageDefName =
+            "MaidnoidOriginal_Azurtrail";
+
+        protected override string FirstDefName => "Mech_Azurtrail";
+        protected override string SecondDefName => "Mech_Shepherdi";
+        protected override string FirstPortrait =>
+            "Things/Pawn/Mechanoid/Azurtrail/Azurtrail_south";
+        protected override string SecondPortrait =>
+            "Things/Pawn/Mechanoid/Shepherdi/Shepherdi_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_AzurShepherdiEpilogue_S";
+        protected override string DialogueIdPrefix =>
+            "side.azur_shepherdi_epilogue.";
+
+        protected override bool IsFirst(Pawn pawn)
+        {
+            return MaidnoidFormSwitchUtility.MatchesFamily(
+                pawn,
+                FirstDefName);
+        }
+
+        protected override string FirstPortraitForPawn(Pawn pawn, int scene)
+        {
+            Pawn currentAzur = pawn ?? FindCurrentAzurOriginal();
+            return currentAzur?.def?.defName == "Mech_DARaven"
+                ? "Things/Pawn/Mechanoid/DARaven/DARaven_south"
+                : FirstPortrait;
+        }
+
+        private static Pawn FindCurrentAzurOriginal()
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (progress == null)
+            {
+                return null;
+            }
+
+            MaidnoidOriginalLineageDef lineage = DefDatabase<
+                MaidnoidOriginalLineageDef>.GetNamedSilentFail(
+                    AzurLineageDefName);
+            if (lineage == null)
+            {
+                return null;
+            }
+
+            MaidnoidOriginalRecord record = progress.OriginalRecords
+                .FirstOrDefault(candidate => candidate?.Lineage == lineage);
+            return record?.State == MaidnoidOriginalState.Active
+                ? record.Pawn
+                : null;
+        }
+    }
+
     internal static class MaidnoidSideStoryPatches
     {
         public static void TryInstall(Harmony harmony)
@@ -1360,9 +2252,13 @@ namespace MaidnoidAdventures
             foreach (MaidnoidSideStoryDef story
                 in MaidnoidSideStoryUtility.CompletedUpgradesFor(__instance))
             {
-                yield return MaidnoidLineageUpgradeUtility.BuildCommand(
-                    story,
-                    __instance);
+                yield return story.integrationFrom != null
+                    ? MaidnoidLineageIntegrationUtility.BuildCommand(
+                        story,
+                        __instance)
+                    : MaidnoidLineageUpgradeUtility.BuildCommand(
+                        story,
+                        __instance);
             }
         }
 

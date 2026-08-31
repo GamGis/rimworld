@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    Mya's fufu 재봉틀의 원래 배치 규칙은 유지하고,
+    VFE Production의 대형 재봉 작업대만 허용 대상에 추가한다.
+    두 모드가 함께 활성화된 경우에만 적용하며 중복 항목은 만들지 않는다.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Mya's fufu</li>
+    </mods>
+    <match Class="PatchOperationFindMod">
+      <mods>
+        <li>Vanilla Furniture Expanded - Production</li>
+      </mods>
+      <match Class="PatchOperationConditional">
+        <xpath>/Defs/ThingDef[defName="Fufu_TailoringBench"]/modExtensions/li[@Class="Fufu.ModExtension_CanPlaceOn"]/things/li[text()="VFE_TableTailorLarge"]</xpath>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>/Defs/ThingDef[defName="Fufu_TailoringBench"]/modExtensions/li[@Class="Fufu.ModExtension_CanPlaceOn"]/things</xpath>
+          <value>
+            <li>VFE_TableTailorLarge</li>
+          </value>
+        </nomatch>
+      </match>
+    </match>
+  </Operation>
+
+</Patch>

@@ -3,7 +3,7 @@
   <SitePartDef>
     <defName>MaidnoidAdventures_GraceWorkshop</defName>
     <label>유휴 핸들러 중계소</label>
-    <description>유니카 재건 선단이 접수한 실버테크 중계소입니다. 정지 상태인 ST-07 핸들러의 작업 기록과 인격 인증값이 내부 보관고에 남아 있습니다.</description>
+    <description>유니카 재건 선단이 접수한 실버테크 중계소입니다. 정지 상태인 ST-07 핸들러의 작업 기록과 인격 인증값, 압류된 라이언하트 코어 하나가 내부 보관고에 남아 있습니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
@@ -40,6 +40,19 @@
     <order>402</order>
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidMissionTerminal">
       <terminalDef>MaidnoidAdventures_EncryptedFieldTerminal</terminalDef>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_GraceWorkshopLionheartCore</defName>
+    <linkWithSite>MaidnoidAdventures_GraceWorkshop</linkWithSite>
+    <order>403</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Subcorelion</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
     </genStep>
   </GenStepDef>
 
@@ -117,7 +130,7 @@
   <SitePartDef>
     <defName>MaidnoidAdventures_SeniorArchive</defName>
     <label>고위 기체 규격 보관소</label>
-    <description>양 세력이 번갈아 사용한 고위 기체 규격 보관소입니다. 오래된 메이드노이드 생산 인가와 PA-02 항법 규격이 서로 다른 장부에 나뉘어 있습니다. 압류된 시스티·하베스터 규격을 본뜬 열화 경비 카피가 보관소를 지킵니다.</description>
+    <description>양 세력이 번갈아 사용한 고위 기체 규격 보관소입니다. 오래된 메이드노이드 생산 인가와 PA-02 항법 규격, 분류가 끝나지 않은 라이언하트 코어 하나가 서로 다른 보관함에 나뉘어 있습니다. 유니카가 플레이어 측 시스티·하베스터의 운용 기록을 몰래 수집하고 ‘전장 벤치마크’라 이름 붙인 열화형 경비 카피가 보관소를 지킵니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
@@ -126,7 +139,7 @@
     <requiresFaction>true</requiresFaction>
     <approachOrderString>{0} 공격</approachOrderString>
     <approachingReportString>{0}(을)를 공격하는 중</approachingReportString>
-    <arrivedLetter>고위 기체 규격 보관소에 도착했습니다. 감정 책임자의 경비대와 압류 규격으로 만든 시스티·하베스터 카피가 자료 반출을 막고 있습니다.</arrivedLetter>
+    <arrivedLetter>고위 기체 규격 보관소에 도착했습니다. 감정 책임자의 경비대와 플레이어 측 기체를 본떠 만든 전장 벤치마크형 시스티·하베스터가 자료 반출을 막고 있습니다.</arrivedLetter>
     <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
     <wantsThreatPoints>true</wantsThreatPoints>
     <gravShipsCanLandOn>true</gravShipsCanLandOn>

@@ -52,7 +52,10 @@ namespace MaidnoidAdventures
             "VocalLinkImplant",
         };
 
-        public static void Transfer(Pawn from, Pawn to)
+        public static void Transfer(
+            Pawn from,
+            Pawn to,
+            bool transferOriginal = true)
         {
             if (from == null || to == null)
             {
@@ -68,7 +71,10 @@ namespace MaidnoidAdventures
             TransferPlayerSettings(from, to);
             // 남의 모드가 폰에 붙여 둔 것 중, 사용자가 직접 적어 둔 값은 옮긴다.
             MaidnoidRimTalkPersonaCarry.Transfer(from, to);
-            MaidnoidCampaignUtility.Progress?.TransferOriginal(from, to);
+            if (transferOriginal)
+            {
+                MaidnoidCampaignUtility.Progress?.TransferOriginal(from, to);
+            }
         }
 
         // 통합을 쿨다운·충전량 초기화 수단으로 쓸 수 없게 같은 능력의

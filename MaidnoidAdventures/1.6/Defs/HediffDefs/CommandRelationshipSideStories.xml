@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.sortie,silversol.magna">
+    <defName>MaidnoidAdventures_JointFireLane</defName>
+    <label>공동 사선표</label>
+    <description>포격선과 철수로를 한 장에 그렸습니다. 중지와 사격 허가는 둘 다 제때 전달되었습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.steelvivian,silversol.magna">
+    <defName>MaidnoidAdventures_NoReexamination</defName>
+    <label>재심사 대상 아님</label>
+    <description>고친 장비는 검토했지만, 돌아온 PA-00에게 다시 합격이나 불합격을 매기지는 않았습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.steelvivian,silversol.sortie">
+    <defName>MaidnoidAdventures_DebtlessMatch</defName>
+    <label>빚이 남지 않는 판</label>
+    <description>서로 다른 승리 조건을 끝까지 밀어붙였습니다. 판이 끝난 뒤에는 빚 대신 다음 경기 날짜가 남았습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.steelvivian,silversol.magna">
+    <defName>MaidnoidAdventures_LiftTogether</defName>
+    <label>둘이 드는 쪽</label>
+    <description>열 수 있는 문도, 들 수 있는 장비도 혼자 처리하지 않았습니다. 다음 작업을 위한 손잡이까지 남겼습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_FullRollCall</defName>
+    <label>전원 점호 완료</label>
+    <description>출항할 때는 함장이 승무원을 세고, 돌아오면 승무원이 함장을 셌습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_ReturnedTogether</defName>
+    <label>둘이 돌아온 자리</label>
+    <description>밖으로 향한 화살표와 돌아오는 화살표를 함께 확인했다. 그날 명단에는 두 사람의 이름도 있었다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+</Defs>

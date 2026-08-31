@@ -6,6 +6,7 @@
     <defName>SpeciesDiversity_Interact_GroomTail</defName>
     <label>꼬리 빗질하기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomTail</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Tail</recipientThought>
     <logRulesInitiator>
@@ -21,6 +22,7 @@
     <defName>SpeciesDiversity_Interact_GroomEar</defName>
     <label>귀 만져주기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomEar</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Ear</recipientThought>
     <logRulesInitiator>
@@ -36,6 +38,7 @@
     <defName>SpeciesDiversity_Interact_GroomWing</defName>
     <label>날개 다듬기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomWing</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Wing</recipientThought>
     <logRulesInitiator>
@@ -51,6 +54,7 @@
     <defName>SpeciesDiversity_Interact_GroomScale</defName>
     <label>비늘 닦기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomScale</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Scale</recipientThought>
     <logRulesInitiator>
@@ -66,6 +70,7 @@
     <defName>SpeciesDiversity_Interact_GroomMane</defName>
     <label>갈기 빗질하기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomMane</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Mane</recipientThought>
     <logRulesInitiator>
@@ -81,6 +86,7 @@
     <defName>SpeciesDiversity_Interact_GroomSurface</defName>
     <label>표면 닦아주기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomSurface</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Surface</recipientThought>
     <logRulesInitiator>
@@ -96,6 +102,7 @@
     <defName>SpeciesDiversity_Interact_GroomMechanical</defName>
     <label>부품 정비하기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomMechanical</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Mechanical</recipientThought>
     <logRulesInitiator>
@@ -111,6 +118,7 @@
     <defName>SpeciesDiversity_Interact_GroomWeb</defName>
     <label>거미줄 정리하기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomWeb</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Web</recipientThought>
     <logRulesInitiator>
@@ -126,6 +134,7 @@
     <defName>SpeciesDiversity_Interact_GroomRitual</defName>
     <label>정화 의식</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomRitual</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_Ritual</recipientThought>
     <logRulesInitiator>
@@ -141,6 +150,7 @@
     <defName>SpeciesDiversity_Interact_GroomGeneral</defName>
     <label>손질하기</label>
     <workerClass>SpeciesDiversity.InteractionWorker_GroomGeneral</workerClass>
+    <ignoreTimeSinceLastInteraction>true</ignoreTimeSinceLastInteraction>
     <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
     <recipientThought>SpeciesDiversity_Opinion_Groomed_General</recipientThought>
     <logRulesInitiator>

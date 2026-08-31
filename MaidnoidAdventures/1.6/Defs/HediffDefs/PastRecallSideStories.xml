@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ReginaWorkSheet</defName>
+    <label>레기나의 작업표</label>
+    <description>서기 2900년의 파워로더 작업표와 현재의 정비표에 같은 이름이 남았습니다. 몸과 도구가 바뀌어도 전원 귀환을 먼저 확인하는 작업 원칙은 이어집니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+             그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_ReasonedVerdict</defName>
+    <label>사유가 적힌 판정</label>
+    <description>이유 없이 실패 도장만 남은 PA 통지서를 보존했습니다. 현재의 판정에는 관찰한 사실과 이유, 다시 검토할 조건을 함께 기록합니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+             그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_FirstCopy</defName>
+    <label>첫 번째 복사본</label>
+    <description>오른쪽 끝이 잘린 단말 1호의 첫 복사본입니다. 가장 단순했던 단말과 그 단말을 계속 고쳐 곁에 둔 상사가 함께 보존했습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+             그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>2</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+  <HediffDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_LatestSignature</defName>
+    <label>가장 최신의 서명</label>
+    <description>수천 년 된 작업표를 정리하는 작은 전용 장치에 HANDLER 서명이 남았습니다. 오래된 조직에서도 지금 필요한 물건은 새로 만들 수 있습니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSkillBonusExtension">
+        <!-- 외전을 마친 개체만 받는다. 작업 종류를 한정하지 않으므로
+             그 기체가 할 수 있는 일 전부에 적용된다. -->
+        <offset>3</offset>
+      </li>
+    </modExtensions>
+  </HediffDef>
+</Defs>

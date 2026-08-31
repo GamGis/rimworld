@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Verse;
 using RimWorld;
@@ -11,51 +11,22 @@ namespace CozyCompanions
     // ========================================================================
 
     // ========================================================================
-    // 패치 2: 트레이더 짐꾼 동물에서 마스코트 제외
+    // 패치 2 제거됨 (2026-08-25)
     // ========================================================================
-    [HarmonyPatch(typeof(PawnGroupMakerUtility), nameof(PawnGroupMakerUtility.GeneratePawns))]
-    public static class Patch_PawnGroupMakerUtility_GeneratePawns
-    {
-        public static IEnumerable<Pawn> Postfix(IEnumerable<Pawn> __result, PawnGroupMakerParms parms)
-        {
-            if (__result == null) yield break;
-
-            CozyTameHistory history = Current.Game?.GetComponent<CozyTameHistory>();
-
-            foreach (Pawn p in __result)
-            {
-                if (p?.def != null && CozyMascotRegistry.IsMascot(p.def))
-                {
-                    bool block = false;
-
-                    // 영구 기록 확인
-                    if (history != null && history.ShouldBlockSpawn(p.def.defName))
-                    {
-                        block = true;
-                    }
-                    // 현재 맵에 있는지 확인
-                    else if (p.kindDef != null && CozyMascotRegistry.ShouldBlockForAnyPlayerMap(p.kindDef))
-                    {
-                        block = true;
-                    }
-
-                    if (block)
-                    {
-                        try
-                        {
-                            p.Discard(true);
-                        }
-                        catch (Exception e)
-                        {
-                            Log.Warning($"[CozyCompanions] Failed to discard blocked mascot pawn: {e.Message}");
-                        }
-                        continue;
-                    }
-                }
-                yield return p;
-            }
-        }
-    }
+    //
+    // 종전에는 PawnGroupMakerUtility.GeneratePawns 를 전역 후처리해, 결과에 섞인
+    // 마스코트를 p.Discard(true) 로 걷어냈다. 두 가지 이유로 걷어낸다.
+    //
+    // 1. 지금 Def 구조에서는 거의 할 일이 없다. 마스코트는 어떤 바이옴 야생 목록에도
+    //    없고, 무리 이주·농장 동물 경로는 아래 개별 패치가 막는다. 즉 이 후처리가
+    //    실제로 동작하는 경우는 다른 모드가 마스코트를 폰 그룹에 섞었을 때뿐이다.
+    // 2. 그 드문 경우에 치르는 비용이 크다. 이미 생성을 마친 폰을 Discard 로 되돌리는
+    //    것은 TaleManager·WorldPawns·각종 참조 정리를 모두 타는 무거운 경로다.
+    //    상단이나 습격 구성원을 뒤늦게 빼는 구조 자체도 좋지 않다.
+    //
+    // 반환만 생략하는 방식으로는 바꿀 수 없다. 이미 만들어진 폰을 아무도 회수하지 않아
+    // 소유자 없는 폰과 참조가 남는다. 그래서 후처리 자체를 없앤다.
+    // ========================================================================
 
     // ========================================================================
     // 패치 3: 마스코트의 성별·나이 고정
@@ -103,31 +74,19 @@ namespace CozyCompanions
     }
 
     // ========================================================================
-    // 패치 4: 길들이기 완료 감지 → 영구 기록
+    // 패치 4 제거됨 (2026-08-25)
     // ========================================================================
     //
-    // Pawn이 플레이어 파벌로 편입되는 순간을 잡아서
-    // 마스코트이면 CozyTameHistory에 기록.
+    // 종전에는 Pawn.SetFaction 을 전역 후처리해 마스코트가 플레이어 소속이 되는 순간을
+    // CozyTameHistory 에 기록했다. 그 기록의 유일한 소비처가 위에서 제거한 패치 2였다.
     //
-    // SetFaction은 길들이기, 자가 길들이기, 구매 등 모든 경로의 종착지.
+    // 게다가 기록에 해제 경로가 없어, 한 번 길들이면 그 개체가 죽거나 도주한 뒤에도
+    // 종 전체가 영구히 차단됐다. 그 결과 등장 사건 말고는 다시 만날 방법이 없어졌다.
+    // 의도한 설계가 아니었다.
+    //
+    // CozyTameHistory 클래스 자체는 기존 저장과의 호환을 위해 남긴다. 다만 더 이상
+    // 어떤 판단의 기준으로도 쓰지 않는다.
     // ========================================================================
-    [HarmonyPatch(typeof(Pawn), nameof(Pawn.SetFaction))]
-    public static class Patch_Pawn_SetFaction_RecordTame
-    {
-        public static void Postfix(Pawn __instance, Faction newFaction)
-        {
-            if (__instance == null || newFaction == null) return;
-            if (!newFaction.IsPlayer) return;
-            if (__instance.def == null) return;
-            if (!CozyMascotRegistry.IsMascot(__instance.def)) return;
-
-            CozyTameHistory history = Current.Game?.GetComponent<CozyTameHistory>();
-            if (history != null)
-            {
-                history.RecordTamed(__instance.def.defName);
-            }
-        }
-    }
 
     // ========================================================================
     // 패치 10: 동물 무리 이주(HerdMigration) + 무리 도착에서 마스코트 제외

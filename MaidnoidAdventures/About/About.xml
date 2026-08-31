@@ -34,21 +34,24 @@
     <li>silversol.azur</li>
     <li>silversol.magna</li>
     <li>Veltaris.Mechcrate</li>
+    <li>Spacemoth.MechTab</li>
   </loadAfter>
   <incompatibleWith>
     <li>gg.maidnoidcodex</li>
   </incompatibleWith>
   <description><![CDATA[
-A fan-made, permission-based addon for Silversol's Maidnoid mods.
+A permission-based story and relationship expansion for Silversol's Maidnoid series.
 
-Current modules:
-- Sortielion's Lost Cores: return Lionheart subcores to an individual Sortielion or SortieBuster to restore up to ten personal combat upgrades.
-- SteelVivian's Research Collaboration: have a colony researcher write and deliver research dossiers to an individual SteelVivian, improving her research speed by up to 30%.
-- Stormmarina / Phantomsail: a colony negotiator with Social 12 or higher can persuade both during the original arrival choice. Verified gravship operations and combat records unlock fleet navigation and special-operations rewards; fielding both units gives Stormmarina a small competitive work-speed bonus.
+Scenario mode adds a complete Chapter 0-6 campaign with two hostile factions,
+field missions, recoveries, production authorizations, side stories, lineage
+upgrades, and a restored Shepherdi. It requires a new world and all five
+Silversol character add-ons.
 
-Other character modules activate only when their original mod is installed.
+General mode preserves the original add-ons' arrival and production flow while
+keeping the codex, affinity conversations, leisure activities, character growth,
+research collaboration, core recovery, and fleet progression available.
 
-Scenario mode uses Vanilla Expanded Framework quest chains. General mode keeps
-the original Maidnoid addon arrival and production flow.
+Side stories follow original Maidnoids through daily life and new chassis choices.
+Optional character integrations activate only when their source mod is installed.
 ]]></description>
 </ModMetaData>

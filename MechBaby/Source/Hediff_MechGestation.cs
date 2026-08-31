@@ -209,11 +209,22 @@ namespace MechBaby
             // HAR 종족이 `reproduction.childKindDef` 로 아이 전용 kind 를 선언했다면 그것을 쓴다.
             // 부모가 습격자나 마을 주민 계열일 때 그 kind 로 신생아를 찍으면 생성이 실패하거나
             // 무기·의복이 붙은 아기가 나온다(커뮤니티 제보: 드라고니안 혼혈 배아 출산 불가).
-            // 선언이 없거나 HAR 이 없으면 종전처럼 부모 kind 를 그대로 쓴다.
+            //
+            // 바닐라 인간이면 부모 kind 를 물려주지 않고 정착민으로 고정한다.
+            //
+            // [왜 바닐라와 다르게 가는가] 바닐라 `PregnancyUtility.ApplyBirthOutcome` 은
+            // `geneticMother?.kindDef ?? Colonist` 로 어머니 kind 를 그대로 물려준다. 그래서
+            // 해적 어머니의 아기는 해적 kind 로 태어나고 그 라벨이 직업 자리에 뜬다.
+            // 이 모드는 배아와 정자를 수감자에게서 얻는 흐름이 표준이라 그 경우가 바닐라보다
+            // 훨씬 잦다. 정착지에서 태어나 정착지에서 자라는 아이가 해적으로 표시되는 쪽이
+            // 더 어색하므로 여기서는 정착민으로 고정한다(사용자 제보).
+            //
+            // 모드 종족은 kind 가 종족 렌더링·백스토리와 묶여 있으므로 종전대로 부모 kind 를 쓴다.
             PawnKindDef babyKind =
                 HarReproductionBridge.ChildKindFor(geneticParent)
-                ?? geneticParent?.kindDef
-                ?? PawnKindDefOf.Colonist;
+                ?? (geneticParent != null && geneticParent.def != ThingDefOf.Human
+                        ? geneticParent.kindDef
+                        : PawnKindDefOf.Colonist);
 
             // 아이 생성 (신생아)
             PawnGenerationRequest request = new PawnGenerationRequest(
@@ -280,7 +291,15 @@ namespace MechBaby
             // 임신 상태를 지우지 않고 실패로 끝낸다. 만들다 만 폰은 정리한다.
             try
             {
-                // 가족 관계 등록. 생물학적 모친은 마지막에 넣어 vanilla mother slot에서 밀리지 않게 한다.
+                // 가족 관계 등록.
+                //
+                // `ParentRelationUtility.GetParent` 는 Parent 관계 중 성별이 정확히 일치하는
+                // **첫 번째** 폰을 돌려준다. 메카노이드 종족은 hasGenders=false 라 성별이 None
+                // 이므로 어머니 칸에도 아버지 칸에도 잡히지 않고 일반 부모로만 남는다. 따라서
+                // 아래 순서는 어느 칸에도 영향을 주지 않으며, 유전 부모가 각자 제 칸을 가져간다.
+                //
+                // 캐릭터 에디터 같은 외부 도구가 성별 없는 부모를 아버지 칸에 밀어넣는 경우가
+                // 있으나 그쪽 동작이며, 게임 내 표시는 정상이다.
                 AddParentRelationSafe(baby, father);
                 AddParentRelationSafe(baby, mech);
                 AddParentRelationSafe(baby, mother);

@@ -151,7 +151,7 @@ namespace HaremBed.Patches
             ref int? assignedSleepingSlot)
         {
             if (__result && assignedSleepingSlot.HasValue && Comp_HaremBed.IsHaremBed(__instance))
-                assignedSleepingSlot = HaremBedUtil.NormalizePhysicalSlot(__instance, p.thingIDNumber);
+                assignedSleepingSlot = HaremBedUtil.GetPhysicalSlotFor(__instance, p);
         }
     }
 

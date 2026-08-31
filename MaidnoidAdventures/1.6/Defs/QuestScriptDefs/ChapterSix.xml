@@ -7,7 +7,7 @@
     <sendAvailableLetter>true</sendAvailableLetter>
     <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->두 유산의 파국</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->6장 1편 - 두 유산의 파국\n\n셰퍼디의 마지막 좌표에서 유니카 재건 선단과 신 셴롱 상회가 거대한 공동 거점을 세웠습니다. 양측은 봉인된 원본 코어를 서로 넘기지 않은 채, 당신이 오면 함께 막겠다고 주장합니다.\n\n거점 안에는 유니카 재건 선단의 방어 병력이 주둔하고 있으며, 신 셴롱 강하대도 주변 항로에서 합류를 기다리고 있습니다.\n\n복원한 자료에는 원본 코어의 손상을 바로잡을 절차와 새 차체 규격이 남아 있습니다. 공동 거점을 돌파해 기억과 인격이 담긴 물리적 원본 코어를 되찾은 뒤, 대형 메카노이드 배양기에서 셰퍼디를 복구해야 합니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->6장 1편 - 두 유산의 파국\n\n셰퍼디의 마지막 좌표에서 유니카 재건 선단과 신 셴롱 상회가 거대한 공동 거점을 세웠습니다. 양측은 봉인된 원본 코어를 서로 넘기지 않은 채, 당신이 오면 함께 막겠다고 주장합니다.\n\n거점 안에는 유니카 재건 선단의 방어 병력이 주둔하고 있으며, 신 셴롱 강하대도 주변 항로에서 합류를 기다리고 있습니다.\n\n복원한 자료에는 원본 코어의 손상을 바로잡을 절차와 새 기체 규격이 남아 있습니다. 공동 거점을 돌파해 기억과 인격이 담긴 물리적 원본 코어를 되찾은 뒤, 대형 메카노이드 배양기에서 셰퍼디를 복구해야 합니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>6~20</value></li>
       <li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li>

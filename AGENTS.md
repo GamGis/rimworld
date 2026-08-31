@@ -49,6 +49,7 @@ This directory is the shared source workspace for Codex and Claude Code. Read th
 - This workspace uses Korean as the default Def text unless a mod already establishes a different convention. Keep English in `Languages/English` and avoid misleading English-only base text.
 - Move user-visible C# strings to Keyed translations when practical. Do not leave new Korean literals embedded in shared logic.
 - Korean particle syntax must use `(이)가`, `(은)는`, `(을)를`, `(와)과`, `(아)야`, `(이)어`, `(으)로` where RimWorld grammar resolution is intended.
+- Korean manuscripts and player-facing text must write exact time quantities with Arabic numerals attached to the unit: `5초`, `5분`, `10분`, `1시간`. Do not spell them out as `다섯 초`, `오 분`, or `십 분`.
 - Keep `About.xml` dependencies, load order, workshop description, and actual DLC/mod requirements aligned.
 
 ## Verification Standard
@@ -67,6 +68,7 @@ For a review, lead with real bugs or risks, cite the exact file and line where p
 - MechLovers, MechBaby, CozyCompanions, and MaidnoidAdventures have active cross-mod work. Check their current `Source` and `archive/CHANGES.log` entry before editing.
 - MaidnoidAdventures uses optional Silversol mods. Character-specific integrations must remain soft dependencies and preserve the original workshop mods unchanged.
 - Before writing MaidnoidAdventures lore, dialogue, rewards, or quests, check `MAdocuments/SILVERSOL_SOURCE_LORE.md`; it indexes the five original mods' Korean ThingDef lore plus related recipes, abilities, hediffs, and Keyed dialogue.
+- Before writing dialogue for a MaidnoidAdventures character, also check `MaidnoidAdventures/1.6/Languages/Korean/Keyed/MaidnoidPersonas.xml`. When that character has a persona entry, it is the authoritative voice guide; technical expertise may change what they discuss, but must not erase their established cadence, formality, or habits.
 - MoreRaces and CozyAura cache work are queued. Do not start them incidentally while changing another mod.
 - Silversol maidnoid workshop folders (read-only reference, `C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\<id>`): 3565656194 maidnoid base `silversol.consti`, 3666728559 Stormmarina `silversol.marina`, 3630900013 Steelvivian `silversol.steelvivian`, 3578749821 SortieLion `silversol.sortie`, 3582470804 Azurtrail `silversol.Azur`.
 - QOL-001 reference workshop folders (read-only): 3367195720 Map-Wide Range Psychic Harmonizer `OceanicOxen.MapWideRangeHarmonizer`, 3718099460 Psychic Emanator - Improvements `HyouSol.PsychicEmanatorChanges`.

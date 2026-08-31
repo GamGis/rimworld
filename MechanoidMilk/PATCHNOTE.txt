@@ -1,0 +1,93 @@
+[h1]지속 시간 표시와 우유량 통일[/h1]
+
+[b]한국어[/b]
+
+[h2]버프에 남은 시간이 보입니다[/h2]
+
+특수 우유를 마셨을 때 효과가 언제 끝나는지 알 수 없었습니다. 이제 건강 탭에 남은 시간이 표시됩니다.
+
+지속 시간과 효과는 종전과 같은 하루입니다. 내부적으로 만료를 처리하던 방식만 바꿨습니다.
+
+[h2]기본 우유량을 3개로 맞췄습니다[/h2]
+
+마젤란만 3개였고 나머지는 2개였습니다. 이제 전부 3개입니다.
+
+[list]
+[*]스틸비비안, 스톰마리나, 팬텀세일, 솔티라이언, 블랙고트가 2개에서 3개로 늘었습니다.
+[*]마젤란은 종전과 같습니다.
+[*]설정의 우유량 배수는 그대로 곱해집니다.
+[/list]
+
+[h2]EX 파생형도 우유를 냅니다[/h2]
+
+[b]스톰마리나 EX[/b]와 [b]팬텀세일 EX[/b]가 착유 대상에 추가됩니다. 각각 기본형과 같은 우유를 냅니다.
+
+기본형을 EX로 개조하면 우유가 끊기던 문제를 고친 것입니다. 개조가 손해가 되어서는 안 되고, 우유 종류를 늘리면 저장고 관리만 번거로워지기 때문에 같은 우유로 두었습니다.
+
+[h2]RimHUD 연동[/h2]
+
+[b]RimHUD[/b]를 함께 쓰면 폰 정보 창에서 착유 상태를 바로 볼 수 있습니다. [b]착유 가능[/b] 또는 [b]다음 착유까지: 1.4일[/b]처럼 표시되어, 기체를 하나씩 눌러 확인하지 않아도 됩니다.
+
+RimHUD는 위젯을 자동으로 붙이지 않습니다. 원하는 자리에 직접 넣어야 합니다.
+
+[list]
+[*]설정에서 [b]RimHUD[/b]를 엽니다.
+[*][b]Layout[/b] 탭으로 갑니다.
+[*]위젯을 넣을 자리를 고른 뒤 목록에서 [b]착유 상태[/b]를 선택해 추가합니다.
+[*]저장하면 바로 적용됩니다.
+[/list]
+
+착유 대상이 아닌 폰에게는 아무것도 그리지 않으므로, 정착민이나 일반 메카에 붙여 두어도 자리를 차지하지 않습니다. RimHUD가 없으면 이 항목은 그냥 없는 것으로 취급되며, 착유 상태는 종전처럼 기체 정보 칸에서도 볼 수 있습니다.
+
+[h2]그 밖에[/h2]
+
+[list]
+[*]영문 환경에서 RimHUD 위젯 이름이 한국어로 나오던 것을 고쳤습니다.
+[/list]
+
+[hr][/hr]
+
+[b]English[/b]
+
+[h2]Buffs show their remaining time[/h2]
+
+There was no way to tell when a special milk effect would wear off. The health tab now shows the time left.
+
+The duration and the effect are the same one day as before. Only the way expiry is handled internally changed.
+
+[h2]Base milk yield is now 3 everywhere[/h2]
+
+Magellan gave 3 while everyone else gave 2. All of them give 3 now.
+
+[list]
+[*]SteelVivian, Stormmarina, Phantomsail, Sortielion, and the Black Goat went from 2 to 3.
+[*]Magellan is unchanged.
+[*]The milk amount multiplier in settings still applies on top.
+[/list]
+
+[h2]EX variants can be milked[/h2]
+
+[b]Stormmarina EX[/b] and [b]Phantomsail EX[/b] are now milkable, each giving the same milk as its base form.
+
+This fixes upgrading a base unit to EX cutting off its milk. An upgrade should not be a downgrade, and adding more milk types would only make storage messier, so they share the same milk.
+
+[h2]RimHUD integration[/h2]
+
+With [b]RimHUD[/b] installed, milking status can be read straight from the pawn info panel. It shows [b]Ready to milk[/b] or [b]Next milking: 1.4 days[/b], so you do not have to click through your mechs one at a time.
+
+RimHUD does not place the widget for you. You add it where you want it.
+
+[list]
+[*]Open [b]RimHUD[/b] in the mod settings.
+[*]Go to the [b]Layout[/b] tab.
+[*]Pick the spot you want, then add [b]milking status[/b] from the list.
+[*]Save, and it applies right away.
+[/list]
+
+It draws nothing for pawns that cannot be milked, so it costs no space on colonists or ordinary mechs. Without RimHUD the entry simply does not exist, and milking status is still visible in the mech's inspect panel as before.
+
+[h2]Also[/h2]
+
+[list]
+[*]Fixed the RimHUD widget's name showing in Korean on English installs.
+[/list]

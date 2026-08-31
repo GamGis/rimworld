@@ -3,14 +3,13 @@
 
   <!-- ===================================================================
        Gravship Garden 핵심 패치
-       바닐라 토양/물 지형을 "건설 가능 + 겹쳐깔기(layerable)"로 변환한다.
+       바닐라 토양/물 지형을 중력선 하부구조 위에 건설 가능하게 만든다.
 
-       [왜 layerable=true 인가 — 중력선 안전 + 제거 안전, 코드로 검증됨]
+       [왜 layerable을 쓰지 않는가 — 중력선 안전 + 제거 안전, 코드로 검증됨]
        TerrainGrid 는 top/under/foundation 3개 배열을 따로 둔다.
-       중력선 엔진은 FoundationAt(=foundationGrid)로 Substructure 를 검사하고,
-       layerable 지형은 SetTerrain 에서 topGrid 에만 얹힌다 → Substructure 보존.
-       또한 layerable 이면 underGrid 가 채워져, 바닥 제거 시 RemoveFoundation
-       (=substructure 파괴) 경로를 타지 않는다. 그래서 모든 지형 layerable 필수.
+       자연 토양을 layerable로 바꾸면 하부구조 건설 전에 제거 대상으로 잡혀 자원 누출이 생긴다.
+       따라서 Def에는 layerable을 넣지 않고, C# 어댑터가 하부구조 위 시공 때 기존 topGrid를
+       underGrid에 보존한다. 바닥 제거는 원래 지면을 되돌리고, 하부구조는 별도로 남는다.
 
        [연구 단계]
        1단계 GG_GravshipAgronomy   : 토양(나무)

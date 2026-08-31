@@ -24,7 +24,17 @@ namespace MaidnoidAdventures
     public sealed class MaidnoidOriginalLineageDef : Def
     {
         public List<ThingDef> forms;
+        // 다른 계보의 고급 차체와 통합된 뒤에도 이 계보의 인격 기록이
+        // 그 폰을 계속 가리킬 수 있게 한다. 자동 원본 등록에는 쓰지 않는다.
+        public List<ThingDef> integrationForms;
         public bool requiredForEnding = true;
+
+        internal bool AcceptsForm(ThingDef form)
+        {
+            return form != null
+                && (forms?.Contains(form) == true
+                    || integrationForms?.Contains(form) == true);
+        }
 
         public override IEnumerable<string> ConfigErrors()
         {
@@ -55,6 +65,30 @@ namespace MaidnoidAdventures
                 else if (form.race?.IsMechanoid != true)
                 {
                     yield return defName + " form " + form.defName
+                        + " is not a mechanoid race.";
+                }
+            }
+
+            if (integrationForms == null)
+            {
+                yield break;
+            }
+
+            for (int index = 0; index < integrationForms.Count; index++)
+            {
+                ThingDef form = integrationForms[index];
+                if (form == null)
+                {
+                    yield return defName + " contains a null integration form.";
+                }
+                else if (!seen.Add(form))
+                {
+                    yield return defName + " contains duplicate form "
+                        + form.defName + ".";
+                }
+                else if (form.race?.IsMechanoid != true)
+                {
+                    yield return defName + " integration form " + form.defName
                         + " is not a mechanoid race.";
                 }
             }
@@ -141,6 +175,15 @@ namespace MaidnoidAdventures
                 : originalRecords.Find(record => record?.Pawn == pawn);
         }
 
+        internal bool HasActiveOriginal(
+            Pawn pawn,
+            MaidnoidOriginalLineageDef lineage)
+        {
+            MaidnoidOriginalRecord record = FindOriginal(pawn);
+            return record?.Lineage == lineage
+                && record.State == MaidnoidOriginalState.Active;
+        }
+
         internal bool TryRegisterOriginal(Pawn pawn)
         {
             if (!IsScenario
@@ -200,6 +243,36 @@ namespace MaidnoidAdventures
             if (record == null
                 || !TryFindLineage(to.def, out MaidnoidOriginalLineageDef target)
                 || target != record.Lineage)
+            {
+                return false;
+            }
+
+            record.Pawn = to;
+            record.State = to.Dead
+                ? MaidnoidOriginalState.Dead
+                : MaidnoidOriginalState.Active;
+            UpdateLastKnown(record, to);
+            EnsureOriginalMarker(to);
+            return true;
+        }
+
+        internal bool TransferOriginalForIntegration(
+            Pawn from,
+            Pawn to,
+            MaidnoidOriginalLineageDef lineage)
+        {
+            if (from == null
+                || to == null
+                || lineage == null
+                || !lineage.AcceptsForm(to.def))
+            {
+                return false;
+            }
+
+            MaidnoidOriginalRecord record = originalRecords.Find(
+                candidate => candidate?.Pawn == from
+                    && candidate.Lineage == lineage);
+            if (record == null)
             {
                 return false;
             }
@@ -538,18 +611,38 @@ namespace MaidnoidAdventures
 
         private void InitializeEndingOriginalRoster()
         {
-            if (endingOriginalRosterInitialized)
-            {
-                return;
-            }
-
-            endingOriginalLineageDefNames = DefDatabase<
+            List<string> requiredLineages = DefDatabase<
                     MaidnoidOriginalLineageDef>
                 .AllDefsListForReading
                 .Where(lineage => lineage.requiredForEnding)
                 .Select(lineage => lineage.defName)
                 .OrderBy(defName => defName, StringComparer.Ordinal)
                 .ToList();
+
+            if (!endingOriginalRosterInitialized)
+            {
+                endingOriginalLineageDefNames = requiredLineages;
+                endingOriginalRosterInitialized = true;
+                return;
+            }
+
+            // 엔딩 구현 전 저장도 현재 로드된 전 외전을 완주할 수 있다.
+            // 그 외전의 필수 참가자(프리메라·모르건)를 명단에서만 면제하면
+            // "전 오리지널 귀환" 조건과 실제 진행표가 어긋나므로 누락된
+            // requiredForEnding 계보만 멱등적으로 보충한다.
+            var known = new HashSet<string>(
+                endingOriginalLineageDefNames,
+                StringComparer.Ordinal);
+            for (int index = 0; index < requiredLineages.Count; index++)
+            {
+                string defName = requiredLineages[index];
+                if (known.Add(defName))
+                {
+                    endingOriginalLineageDefNames.Add(defName);
+                }
+            }
+
+            endingOriginalLineageDefNames.Sort(StringComparer.Ordinal);
             endingOriginalRosterInitialized = true;
         }
 

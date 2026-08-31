@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_Chapter6_AwaitingBattle>두 유산의 공동 거점으로 이동해야 합니다. 셰퍼디의 차체 규격과 손상 정정 절차는 확보했지만, 기억과 인격이 담긴 원본 코어를 되찾아야 복구 배양을 시작할 수 있습니다.</MaidnoidAdventures_Chapter6_AwaitingBattle>
+  <MaidnoidAdventures_Chapter6_AwaitingBattle>두 유산의 공동 거점으로 이동해야 합니다. 셰퍼디의 기체 규격과 손상 정정 절차는 확보했지만, 기억과 인격이 담긴 원본 코어를 되찾아야 복구 배양을 시작할 수 있습니다.</MaidnoidAdventures_Chapter6_AwaitingBattle>
   <MaidnoidAdventures_Chapter6_Engagement>유니카 방어 병력이 공동 거점을 지키고 있습니다. 전열에 충분한 피해를 입혀 퇴각 직전까지 몰아붙이십시오.</MaidnoidAdventures_Chapter6_Engagement>
   <MaidnoidAdventures_Chapter6_BattleActive>유니카와 신 셴롱의 동맹이 무너졌습니다. 양측 지휘부와 남은 전투원을 모두 제압해야 봉인된 원본 코어를 회수할 수 있습니다.</MaidnoidAdventures_Chapter6_BattleActive>
-  <MaidnoidAdventures_Chapter6_CoreReleased>셰퍼디 원본 코어를 정착지로 운반하십시오. 대형 메카노이드 배양기에서 ‘원본 셰퍼디를 배양한다’를 지정하면 일반 서브코어 대신 이 코어가 사용됩니다. 메크링크와 충분한 대역폭이 필요합니다.</MaidnoidAdventures_Chapter6_CoreReleased>
+  <MaidnoidAdventures_Chapter6_CoreReleased>셰퍼디 원본 코어를 정착지로 운반하십시오. 대형 메카노이드 배양기에서 ‘셰퍼디 배양’을 지정하면 일반 서브코어 대신 이 코어가 사용됩니다. 메크링크와 충분한 대역폭이 필요합니다.</MaidnoidAdventures_Chapter6_CoreReleased>
   <MaidnoidAdventures_Chapter6_Restored>셰퍼디가 원본 코어에서 완전히 복구되었습니다.</MaidnoidAdventures_Chapter6_Restored>
   <MaidnoidAdventures_Chapter6_Betrayal_Label>두 유산의 파국</MaidnoidAdventures_Chapter6_Betrayal_Label>
   <MaidnoidAdventures_Chapter6_Betrayal_Text>유니카 방어선이 무너지기 시작하자 지휘부가 셰퍼디 코어를 반출하려 합니다. 같은 거점을 지키던 신 셴롱 지휘부도 퇴각 명령을 거부하고 코어 보관 구역을 향해 무기를 돌립니다.\n\n양측이 서로를 먼저 배신하려 숨겨 둔 명령이 동시에 실행되었습니다. 그러나 어느 쪽도 코어를 포기하지 않았고, 살아남는 병력은 당신까지 함께 제거하려 합니다.\n\n내분이 전장을 갈라놓았지만 대신 싸움을 끝내 주지는 않습니다.</MaidnoidAdventures_Chapter6_Betrayal_Text>
   <MaidnoidAdventures_Chapter6_Core_Label>셰퍼디 원본 코어</MaidnoidAdventures_Chapter6_Core_Label>
-  <MaidnoidAdventures_Chapter6_Core_Text>마지막 저항이 멈추자 봉인 장치가 열립니다. 내부에는 재현용 인격 조각이 아니라, 붕괴 현장에서 발굴되어 천 년 동안 이어져 온 물리적 원본 코어가 있습니다.\n\n코어를 정착지로 가져가십시오. 대형 메카노이드 배양기의 전용 복구 배양식은 일반 서브코어 대신 이 코어를 사용합니다. 차체는 새로 만들어지지만 그 안에서 깨어나는 기억과 인격은 원본 코어의 것입니다.</MaidnoidAdventures_Chapter6_Core_Text>
+  <MaidnoidAdventures_Chapter6_Core_Text>마지막 저항이 멈추자 봉인 장치가 열립니다. 내부에는 재현용 인격 조각이 아니라, 붕괴 현장에서 발굴되어 천 년 동안 이어져 온 물리적 원본 코어가 있습니다.\n\n코어를 정착지로 가져가십시오. 대형 메카노이드 배양기의 전용 복구 배양식은 일반 서브코어 대신 이 코어를 사용합니다. 기체는 새로 만들어지지만 그 안에서 깨어나는 기억과 인격은 원본 코어의 것입니다.</MaidnoidAdventures_Chapter6_Core_Text>
 
   <MaidnoidAdventures_Chapter6_Chassis_Inspect>인격 없음. 셰퍼디 원본 코어 설치 대기 중.</MaidnoidAdventures_Chapter6_Chassis_Inspect>
-  <MaidnoidAdventures_Chapter6_AssembleChassis_Label>미가동 셰퍼디 차체 조립</MaidnoidAdventures_Chapter6_AssembleChassis_Label>
-  <MaidnoidAdventures_Chapter6_AssembleChassis_Desc>원본 셰퍼디가 처음 기동할 빈 차체를 건설합니다. 원작 셰퍼디 배양 비용에서 원본 코어가 대신하는 서브코어를 제외한 재료가 필요합니다.</MaidnoidAdventures_Chapter6_AssembleChassis_Desc>
+  <MaidnoidAdventures_Chapter6_AssembleChassis_Label>미가동 셰퍼디 기체 조립</MaidnoidAdventures_Chapter6_AssembleChassis_Label>
+  <MaidnoidAdventures_Chapter6_AssembleChassis_Desc>원본 셰퍼디가 처음 기동할 빈 기체를 건설합니다. 원본 모드의 셰퍼디 배양 비용에서 원본 코어가 대신하는 서브코어를 제외한 재료가 필요합니다.</MaidnoidAdventures_Chapter6_AssembleChassis_Desc>
   <MaidnoidAdventures_Chapter6_AssembleChassis_Home>원본 코어를 플레이어 정착지 바닥에 놓아야 함</MaidnoidAdventures_Chapter6_AssembleChassis_Home>
   <MaidnoidAdventures_Chapter6_AssembleChassis_Inactive>셰퍼디 원본 코어를 회수한 진행 중 임무가 필요함</MaidnoidAdventures_Chapter6_AssembleChassis_Inactive>
-  <MaidnoidAdventures_Chapter6_AssembleChassis_Exists>이미 조립했거나 건설 중인 미가동 차체가 있음</MaidnoidAdventures_Chapter6_AssembleChassis_Exists>
-  <MaidnoidAdventures_Chapter6_AssembleChassis_Migrated>구버전에서 자동 지급된 미가동 셰퍼디 차체를 정리했습니다. 원본 코어를 선택해 새 차체를 직접 조립할 수 있습니다.</MaidnoidAdventures_Chapter6_AssembleChassis_Migrated>
-  <MaidnoidAdventures_Chapter6_Gestation_Migrated>이전 방식의 미가동 셰퍼디 차체를 정리했습니다. 직접 건설한 차체였다면 재료를 반환했습니다. 이제 원본 코어를 대형 메카노이드 배양기의 전용 배양식에 사용합니다.</MaidnoidAdventures_Chapter6_Gestation_Migrated>
+  <MaidnoidAdventures_Chapter6_AssembleChassis_Exists>이미 조립했거나 건설 중인 미가동 기체가 있음</MaidnoidAdventures_Chapter6_AssembleChassis_Exists>
+  <MaidnoidAdventures_Chapter6_AssembleChassis_Migrated>구버전에서 자동 지급된 미가동 셰퍼디 기체를 정리했습니다. 원본 코어를 선택해 새 기체를 직접 조립할 수 있습니다.</MaidnoidAdventures_Chapter6_AssembleChassis_Migrated>
+  <MaidnoidAdventures_Chapter6_Gestation_Migrated>이전 방식의 미가동 셰퍼디 기체를 정리했습니다. 직접 건설한 기체였다면 재료를 반환했습니다. 이제 원본 코어를 대형 메카노이드 배양기의 전용 배양식에 사용합니다.</MaidnoidAdventures_Chapter6_Gestation_Migrated>
   <MaidnoidAdventures_Chapter6_Restore_Option>셰퍼디 원본 코어를 설치한다</MaidnoidAdventures_Chapter6_Restore_Option>
   <MaidnoidAdventures_Chapter6_Restore_NeedCore>같은 지도에 회수한 원본 코어가 필요함</MaidnoidAdventures_Chapter6_Restore_NeedCore>
   <MaidnoidAdventures_Chapter6_Restore_Invalid>셰퍼디 복구 절차를 시작할 수 없습니다.</MaidnoidAdventures_Chapter6_Restore_Invalid>
   <MaidnoidAdventures_Chapter6_Restore_NoKind>셰퍼디 기체 규격을 찾을 수 없습니다.</MaidnoidAdventures_Chapter6_Restore_NoKind>
-  <MaidnoidAdventures_Chapter6_Restore_NoSpace>차체 주변에 셰퍼디가 기동할 공간이 없습니다.</MaidnoidAdventures_Chapter6_Restore_NoSpace>
-  <MaidnoidAdventures_Chapter6_Restore_Failed>원본 코어 설치 중 오류가 발생했습니다. 코어와 차체는 소비되지 않았습니다.</MaidnoidAdventures_Chapter6_Restore_Failed>
+  <MaidnoidAdventures_Chapter6_Restore_NoSpace>기체 주변에 셰퍼디가 기동할 공간이 없습니다.</MaidnoidAdventures_Chapter6_Restore_NoSpace>
+  <MaidnoidAdventures_Chapter6_Restore_Failed>원본 코어 설치 중 오류가 발생했습니다. 코어와 기체는 소비되지 않았습니다.</MaidnoidAdventures_Chapter6_Restore_Failed>
   <MaidnoidAdventures_Chapter6_Restore_NeedMechanitor>메크링크를 지닌 통제관이 직접 설치해야 함</MaidnoidAdventures_Chapter6_Restore_NeedMechanitor>
   <MaidnoidAdventures_Chapter6_Restore_Bandwidth>셰퍼디를 제어하려면 가용 대역폭 {0}이 필요함</MaidnoidAdventures_Chapter6_Restore_Bandwidth>
 
   <MaidnoidAdventures_Chapter6_Reunion_Title>002 중대장의 귀환</MaidnoidAdventures_Chapter6_Reunion_Title>
-  <MaidnoidAdventures_Chapter6_Reunion_Intro>복원한 정정 정보가 원본 코어의 손상 구역을 하나씩 열어 갑니다. 새 인격을 써 넣는 과정은 없습니다. 빈 차체에 처음으로 불이 들어오고, 셰퍼디는 아주 천천히 눈을 뜹니다.\n\n“피난 항로… 마지막 후송선은 출발했나요? 아이들은 다 탔고요?”\n\n셰퍼디는 천 년 전 마지막 임무를 어제의 일처럼 이어 묻습니다. 아주르트레일은 대답하려다 몇 번이나 입을 다뭅니다.\n\n“언니. 건물이 무너진 뒤 기록이 끊겼어. 내가 잔해 아래를 확인하지도 못했고, 아이들이 어디까지 갔는지도 몰라. 미안해.”\n\n셰퍼디는 한동안 아주르를 바라보다가 손을 내밉니다.\n\n“괜찮아, 아주르. 네가 아직도 모르는 것을 모른다고 말해 주는구나. 그때도 네가 가장 어려워하던 일이었는데, 정말 많이 자랐네.”\n\n아주르는 그제야 셰퍼디의 손을 잡습니다. 기록이 가르쳐 줄 수 없는 버릇과, 마지막으로 기억한 동생의 표정이 두 사람 사이에서 이어집니다. 돌아온 이는 재현 모델이 아니라 그녀가 맞습니다.</MaidnoidAdventures_Chapter6_Reunion_Intro>
+  <MaidnoidAdventures_Chapter6_Reunion_Intro>복원한 정정 정보가 원본 코어의 손상 구역을 하나씩 열어 갑니다. 새 인격을 써 넣는 과정은 없습니다. 빈 기체에 처음으로 불이 들어오고, 셰퍼디는 아주 천천히 눈을 뜹니다.\n\n“피난 항로… 마지막 후송선은 출발했나요? 아이들은 다 탔고요?”\n\n셰퍼디는 천 년 전 마지막 임무를 어제의 일처럼 이어 묻습니다. 아주르트레일은 대답하려다 몇 번이나 입을 다뭅니다.\n\n“언니. 건물이 무너진 뒤 기록이 끊겼어. 내가 잔해 아래를 확인하지도 못했고, 아이들이 어디까지 갔는지도 몰라. 미안해.”\n\n셰퍼디는 한동안 아주르를 바라보다가 손을 내밉니다.\n\n“괜찮아, 아주르. 네가 아직도 모르는 것을 모른다고 말해 주는구나. 그때도 네가 가장 어려워하던 일이었는데, 정말 많이 자랐네.”\n\n아주르는 그제야 셰퍼디의 손을 잡습니다. 기록이 가르쳐 줄 수 없는 버릇과, 마지막으로 기억한 동생의 표정이 두 사람 사이에서 이어집니다. 돌아온 이는 재현 모델이 아니라 그녀가 맞습니다.</MaidnoidAdventures_Chapter6_Reunion_Intro>
   <MaidnoidAdventures_Chapter6_Reunion_Choice1>“어서 와, 셰퍼디. 아주르와 모두가 기다렸어.”</MaidnoidAdventures_Chapter6_Reunion_Choice1>
   <MaidnoidAdventures_Chapter6_Reunion_Choice2>“아이들의 기록은 계속 찾자. 이번에는 혼자가 아니야.”</MaidnoidAdventures_Chapter6_Reunion_Choice2>
   <MaidnoidAdventures_Chapter6_Reunion_Choice3>“동생이 많이 자란 건 맞는데, 가끔 컨셉이 무너지더라.”</MaidnoidAdventures_Chapter6_Reunion_Choice3>

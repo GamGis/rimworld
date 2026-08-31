@@ -5,7 +5,7 @@
   <SitePartDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaScoutCamp</defName>
     <label>유니카 정찰 캠프</label>
-    <description>유니카 재건 선단이 현지 메크 신호와 이동로를 기록하는 소형 정찰 캠프입니다. 임시 안테나와 얕은 방어선만 갖춘 전초 지점입니다.</description>
+    <description>유니카 재건 선단이 현지 메크 신호와 이동로를 기록하는 소형 정찰 캠프입니다. 임시 안테나와 얕은 방어선만 갖췄으며, 압류 목록을 대조하던 라이언하트 코어 하나가 단말기 근처에 남아 있습니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
@@ -53,10 +53,25 @@
     </genStep>
   </GenStepDef>
 
+  <!-- 압류 목록을 확인하던 정찰 단말 옆에 보관된 라이언하트 코어. -->
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaScoutCampLionheartCore</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
+    <order>405</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Subcorelion</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
   <SitePartDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaSupplyRelay</defName>
     <label>유니카 보급 중계 거점</label>
-    <description>회수대가 정착지로 향하기 전 탄약과 감정 장비를 넘겨받는 임시 보급 거점입니다. 하역표에는 라이언하트 생산선을 겨냥한 압류 물자 목록이 남아 있습니다.</description>
+    <description>회수대가 정착지로 향하기 전 탄약과 감정 장비를 넘겨받는 임시 보급 거점입니다. 하역표에는 라이언하트 생산선을 겨냥한 압류 물자와 인계 대기 중인 코어 하나가 기록되어 있습니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
@@ -188,6 +203,21 @@
       <thingDef>Plasteel</thingDef>
       <count>40</count>
       <clusterSize>4</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 회수대에 넘기기 직전의 압류 화물. -->
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_UnicaSupplyRelayLionheartCore</defName>
+    <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
+    <order>406</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Subcorelion</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
       <nearMapCenter>true</nearMapCenter>
       <spotMustBeStandable>true</spotMustBeStandable>
       <minSpacing>4</minSpacing>

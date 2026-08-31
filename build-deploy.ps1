@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   모드를 Release로 빌드하고 워크스페이스와 게임 Mods 폴더에 배포한다.
 
@@ -131,8 +131,12 @@ foreach ($name in $Mod) {
                 $rel = $file.FullName.Substring($modDir.Length).TrimStart('\')
                 $relDir = '\' + $rel
                 if ($skipDirs | Where-Object { $relDir -like "*$_*" }) { continue }
-                # 작업 메모는 배포 대상이 아니다
+                # 작업 메모와 배포용 문서는 배포 대상이 아니다.
+                # 확장자만으로 거르면 .md 를 .txt 로 바꾼 순간 새어 나간다(실제로 겪음).
+                # 파일 이름으로도 함께 막는다.
+                $leafName = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
                 if ($rel -like '*.md') { continue }
+                if ($leafName -in @('PATCHNOTE', 'WORKSHOP_DESCRIPTION', 'CHANGES', 'README', 'AGENTS', 'CLAUDE')) { continue }
 
                 $target = Join-Path $depRoot $rel
                 if (Test-Path $target) {

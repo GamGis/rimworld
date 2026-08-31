@@ -72,19 +72,22 @@ namespace GravshipGarden
             //   · 행성: 돌/토양(VolcanicRock, GrasslandSoil 등) → 제거 시 원래 바닥 복원
             //   · 궤도: 우주 Space(exposesToVacuum=true, Impassable) → 제거 시 진공 복원
             //     (빈 중력선 칸도 SetFoundation 이 topGrid 를 안 건드려 top=Space 로 남아 있다)
-            //   foundation 자체이거나 자기 자신(같은 지형 재설치)일 때만 Sand 로 둔다.
+            //   새 지형과 oldTop 이 같은 Def 여도 반드시 보존한다. 예를 들어 자연 Soil 위에
+            //   하부구조를 지은 뒤 GG Soil 을 시공하면 둘 다 Soil 이지만, oldTop 은 철거 뒤
+            //   돌려줘야 할 원래 지면이고 newTerr 는 새로 시공한 층이다.
+            //   원래 바닥을 전혀 얻지 못했거나 foundation 자체일 때만 지도 기본 지형으로 둔다.
             //
             //   ※ 진공 노출은 effective terrain(TerrainAt = topGrid 의 흙)을 기준으로 판정되므로,
             //     underGrid 에 Space 가 있어도 흙이 덮인 칸은 진공이 되지 않는다(인게임 확인 권장).
             TerrainDef oldTop = __state;
             TerrainDef preserve;
-            if (oldTop != null && oldTop != newTerr && !oldTop.isFoundation)
+            if (oldTop != null && !oldTop.isFoundation)
             {
                 preserve = oldTop;
             }
             else
             {
-                preserve = TerrainDefOf.Sand;
+                preserve = ___map.generatorDef?.defaultUnderGridTerrain ?? TerrainDefOf.Sand;
             }
 
             grid.SetUnderTerrain(c, preserve);

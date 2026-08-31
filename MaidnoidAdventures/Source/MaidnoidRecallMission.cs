@@ -538,8 +538,10 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            string portrait = companion.def?.defName == "Mech_SortieBuster"
-                ? "Things/Pawn/Mechanoid/SortieBuster/SortieBuster_south"
+            string portrait = MaidnoidAffinityProfiles.TryGet(
+                    companion,
+                    out MaidnoidAffinityProfile profile)
+                ? profile.PortraitPath
                 : "Things/Pawn/Mechanoid/Sortie/Sortie_south";
             var choices = new List<MaidnoidDialogueChoice>
             {

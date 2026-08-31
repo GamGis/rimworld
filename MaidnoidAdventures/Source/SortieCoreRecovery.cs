@@ -16,6 +16,7 @@ namespace MaidnoidAdventures
         public static JobDef MaidnoidAdventures_TalkToMaidnoid;
         public static JobDef MaidnoidAdventures_ExtractBioAuthCommandImplant;
         public static JobDef MaidnoidAdventures_RefitMaidnoidLineage;
+        public static JobDef MaidnoidAdventures_IntegrateMaidnoidLineage;
         public static JobDef MaidnoidAdventures_RefitMaidnoidDecisive;
         public static HediffDef MaidnoidAdventures_ReauthorizedCommandImplant;
         public static ThingDef MaidnoidAdventures_RecoveredBioAuthCommandImplant;

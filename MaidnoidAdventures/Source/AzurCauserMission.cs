@@ -147,6 +147,12 @@ namespace MaidnoidAdventures
         // 기즈모 비활성 사유. null 이면 발주 가능.
         public static string DisabledReason()
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return "MaidnoidAdventures_AzurMission_Disabled_Scenario"
+                    .Translate();
+            }
+
             if (!ModsConfig.RoyaltyActive)
             {
                 return "MaidnoidAdventures_AzurMission_Disabled_Royalty".Translate();
@@ -200,6 +206,11 @@ namespace MaidnoidAdventures
         // 소탕해 달라고 요청하는 서사 — 어떤 시설이 걸릴지는 상황에 달렸다).
         public static void LaunchRandomMission()
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
+
             MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
             if (progress == null)
             {
@@ -225,6 +236,11 @@ namespace MaidnoidAdventures
 
         public static void TryLaunchMission(int facility)
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return;
+            }
+
             MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
             if (progress == null || progress.HasActiveAzurMission || progress.IsAzurFacilityCleared(facility))
             {
@@ -350,6 +366,11 @@ namespace MaidnoidAdventures
 
         public string GetCompactPersonalMissionStatus()
         {
+            if (!MaidCorpsProtocolUtility.ScenarioActive)
+            {
+                return null;
+            }
+
             MaidCorpsProtocolWorldComponent progress = MaidCorpsProtocolUtility.Progress;
             if (progress == null)
             {
@@ -372,7 +393,10 @@ namespace MaidnoidAdventures
                 yield return gizmo;
             }
 
-            if (!(parent is Pawn pawn) || pawn.Faction == null || !pawn.Faction.IsPlayer)
+            if (!MaidCorpsProtocolUtility.ScenarioActive
+                || !(parent is Pawn pawn)
+                || pawn.Faction == null
+                || !pawn.Faction.IsPlayer)
             {
                 yield break;
             }

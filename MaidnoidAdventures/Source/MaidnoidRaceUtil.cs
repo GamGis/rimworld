@@ -19,7 +19,16 @@ namespace MaidnoidAdventures
             }
 
             return IsMaidnoid(pawn.kindDef)
-                || IsMaidnoidPackage(pawn.def?.modContentPack?.PackageId);
+                || IsMaidnoid(pawn.def);
+        }
+
+        // 종족 Def만 있는 초기화 시점에도 같은 판정을 재사용한다. 군단 지원
+        // 수신 컴포넌트가 특정 defName 목록에 묶이면 새 실버솔 기체가 추가될
+        // 때마다 충전 지원만 빠지므로 패키지를 정본으로 삼는다.
+        public static bool IsMaidnoid(ThingDef race)
+        {
+            return race?.race?.IsMechanoid == true
+                && IsMaidnoidPackage(race.modContentPack?.PackageId);
         }
 
         // 다른 모드가 실버솔의 종족 Def를 자기 PawnKind로 감싸도 메이드노이드다.

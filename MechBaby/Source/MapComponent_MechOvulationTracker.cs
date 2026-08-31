@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
@@ -38,6 +38,17 @@ namespace MechBaby
         public void RegisterFreshInstall(Pawn mech)
         {
             BeginNewCycle(mech);
+        }
+
+        // 개발자 기즈모에서 호출 — 주기를 지금으로 당겨 배란 창을 연다.
+        //
+        // Hediff 를 직접 붙이지 않는 이유: 이 추적기가 배란 상태의 정본이고, 자기 주기와
+        // 어긋나는 Hediff 는 다음 검사(5초)에서 걷어낸다. 시작 시각만 옮기면 추적기가
+        // 스스로 Hediff 를 붙이므로 정본이 한 군데로 유지된다.
+        public void ForceOvulationNow(Pawn mech)
+        {
+            if (mech == null) return;
+            lastOvulationStartTick[mech] = Find.TickManager.TicksGame;
         }
 
         private static int GetCycleTicks(Pawn mech)

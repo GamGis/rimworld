@@ -8,7 +8,7 @@ using Verse.AI;
 
 namespace MaidnoidAdventures
 {
-    public abstract class SoloLineageUpgradeSideStoryWorker
+    public abstract class SoloMaidnoidSideStoryWorker
         : MaidnoidSideStoryWorker
     {
         private static readonly MaidnoidDialogueTone[] Tones =
@@ -135,7 +135,7 @@ namespace MaidnoidAdventures
     }
 
     public sealed class MayumiHarvesterSideStoryWorker
-        : SoloLineageUpgradeSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
     {
         protected override string PawnDefName => "Mech_Mayumi";
         protected override string PortraitPath =>
@@ -147,7 +147,7 @@ namespace MaidnoidAdventures
     }
 
     public sealed class SweepyStrixSideStoryWorker
-        : SoloLineageUpgradeSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
     {
         protected override string PawnDefName => "Mech_Sweepy";
         protected override string PortraitPath =>
@@ -159,7 +159,7 @@ namespace MaidnoidAdventures
     }
 
     public sealed class ConstiSistiSideStoryWorker
-        : SoloLineageUpgradeSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
     {
         protected override string PawnDefName => "Mech_Consti";
         protected override string PortraitPath =>
@@ -168,6 +168,78 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_SideStory_ConstiSisti_S";
         protected override string DialogueIdPrefix =>
             "side.consti_sisti.";
+    }
+
+    public sealed class SistiMistiSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_Sisti";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/Sisti/Sisti_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_SistiMisti_S";
+        protected override string DialogueIdPrefix =>
+            "side.sisti_misti.";
+    }
+
+    public sealed class StrixPorterlineSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_Strix";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/Strix/Strix_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_StrixPorterline_S";
+        protected override string DialogueIdPrefix =>
+            "side.strix_porterline.";
+    }
+
+    public sealed class NilokesisSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_Nilokesis";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/Nilokesis/Nilokesis_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_Nilokesis_S";
+        protected override string DialogueIdPrefix =>
+            "side.nilokesis.";
+    }
+
+    public sealed class TechReginaPastSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_TechRegina";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/TechRegina/TechRegina_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_TechReginaPast_S";
+        protected override string DialogueIdPrefix =>
+            "side.techregina_past.";
+    }
+
+    public sealed class MorganPastSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_Morgan";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/Morgan/Morgan_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_MorganPast_S";
+        protected override string DialogueIdPrefix =>
+            "side.morgan_past.";
+    }
+
+    public sealed class GracePastSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
+    {
+        protected override string PawnDefName => "Mech_Grace";
+        protected override string PortraitPath =>
+            "Things/Pawn/Mechanoid/Grace/Grace_south";
+        protected override string DialogueKeyPrefix =>
+            "MaidnoidAdventures_SideStory_GracePast_S";
+        protected override string DialogueIdPrefix =>
+            "side.grace_past.";
     }
 
     internal sealed class Dialog_MaidnoidSideStoryDialogue : Window
@@ -518,6 +590,16 @@ namespace MaidnoidAdventures
                 story,
                 pawn,
                 out Dictionary<ThingDef, int> requirements);
+            if (requirements.Count > 0)
+            {
+                // 보유 재료가 하나라도 부족해 명령이 비활성화되더라도
+                // 개조에 드는 전체 차액은 계속 보여 준다. 부족 사유만
+                // 표시하면 이미 보유한 재료가 비용에서 빠진 것처럼 보인다.
+                command.defaultDesc += "\n\n"
+                    + "MaidnoidAdventures_LineageUpgrade_Materials".Translate(
+                        FormatRequirements(requirements));
+            }
+
             if (!report.Accepted)
             {
                 command.Disable(
@@ -525,12 +607,6 @@ namespace MaidnoidAdventures
                         ? "MaidnoidAdventures_LineageUpgrade_Unavailable"
                             .Translate()
                         : report.Reason);
-            }
-            else
-            {
-                command.defaultDesc += "\n\n"
-                    + "MaidnoidAdventures_LineageUpgrade_Materials".Translate(
-                        FormatRequirements(requirements));
             }
 
             return command;
@@ -1029,6 +1105,94 @@ namespace MaidnoidAdventures
 
     internal static class MaidnoidPawnReplacementService
     {
+        internal static Pawn ReplaceIntegrated(
+            Pawn source,
+            ThingDef targetDef,
+            MaidnoidOriginalLineageDef sourceLineage)
+        {
+            if (source?.Spawned != true
+                || targetDef?.race?.IsMechanoid != true
+                || source.Faction != Faction.OfPlayer
+                || sourceLineage == null)
+            {
+                return null;
+            }
+
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (progress?.HasActiveOriginal(source, sourceLineage) != true
+                || !sourceLineage.AcceptsForm(targetDef))
+            {
+                return null;
+            }
+
+            PawnKindDef targetKind =
+                MaidnoidFormSwitchUtility.FindKindForName(targetDef.defName);
+            if (targetKind == null)
+            {
+                Log.Warning(
+                    "[MaidnoidAdventures] No PawnKindDef produces "
+                    + targetDef.defName
+                    + "; integrated replacement aborted.");
+                return null;
+            }
+
+            Pawn replacement = PawnGenerator.GeneratePawn(
+                new PawnGenerationRequest(
+                    targetKind,
+                    source.Faction,
+                    PawnGenerationContext.NonPlayer,
+                    forceGenerateNewPawn: true,
+                    canGeneratePawnRelations: false,
+                    colonistRelationChanceFactor: 0f));
+            if (replacement == null)
+            {
+                return null;
+            }
+
+            Pawn overseer = source.GetOverseer();
+            MechanitorControlGroup group = source.GetMechControlGroup();
+            IntVec3 position = source.Position;
+            Map map = source.Map;
+            Rot4 rotation = source.Rotation;
+
+            MaidnoidFormIdentity.Transfer(
+                source,
+                replacement,
+                transferOriginal: false);
+            if (!progress.TransferOriginalForIntegration(
+                    source,
+                    replacement,
+                    sourceLineage))
+            {
+                replacement.Destroy(DestroyMode.Vanish);
+                return null;
+            }
+
+            if (overseer != null
+                && overseer.relations?.TryRemoveDirectRelation(
+                    PawnRelationDefOf.Overseer,
+                    source) == true)
+            {
+                source.OverseerSubject?.Notify_DisconnectedFromOverseer();
+            }
+
+            source.Destroy();
+            GenSpawn.Spawn(replacement, position, map, rotation);
+            MaidnoidRimTalkPersonaCarry.NotifyReplacementSpawned(replacement);
+            if (overseer?.relations != null)
+            {
+                overseer.relations.AddDirectRelation(
+                    PawnRelationDefOf.Overseer,
+                    replacement);
+            }
+
+            group?.Assign(replacement);
+            progress.NotifyOriginalResurrected(replacement);
+            PlayUpgradeEffects(replacement);
+            return replacement;
+        }
+
         internal static Pawn Replace(
             Pawn pawn,
             ThingDef targetDef,

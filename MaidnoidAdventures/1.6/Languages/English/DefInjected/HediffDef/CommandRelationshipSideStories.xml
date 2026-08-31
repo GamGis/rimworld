@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_JointFireLane.label>shared firing-line chart</MaidnoidAdventures_JointFireLane.label>
+  <MaidnoidAdventures_JointFireLane.description>They drew the firing line and withdrawal route on one chart. Both the cease-fire order and permission to fire arrived on time.</MaidnoidAdventures_JointFireLane.description>
+  <MaidnoidAdventures_NoReexamination.label>not subject to reexamination</MaidnoidAdventures_NoReexamination.label>
+  <MaidnoidAdventures_NoReexamination.description>They reviewed the repaired machine, but did not pass or fail the returned PA-00 again.</MaidnoidAdventures_NoReexamination.description>
+  <MaidnoidAdventures_DebtlessMatch.label>a match without debt</MaidnoidAdventures_DebtlessMatch.label>
+  <MaidnoidAdventures_DebtlessMatch.description>They pursued different victory conditions to the end. When the match was over, the date of the next one remained instead of a debt.</MaidnoidAdventures_DebtlessMatch.description>
+  <MaidnoidAdventures_LiftTogether.label>the way they lift together</MaidnoidAdventures_LiftTogether.label>
+  <MaidnoidAdventures_LiftTogether.description>They handled neither a door they could open nor equipment they could lift alone. They even left handles for the next job.</MaidnoidAdventures_LiftTogether.description>
+  <MaidnoidAdventures_FullRollCall.label>full roll call complete</MaidnoidAdventures_FullRollCall.label>
+  <MaidnoidAdventures_FullRollCall.description>The captain counted the crew at departure, and the crew counted the captain when they returned.</MaidnoidAdventures_FullRollCall.description>
+
+<MaidnoidAdventures_ReturnedTogether.label>A Place Both Returned To</MaidnoidAdventures_ReturnedTogether.label>
+  <MaidnoidAdventures_ReturnedTogether.description>They checked the arrows leading out and the arrows leading home together. That day, both their names were on the roll.</MaidnoidAdventures_ReturnedTogether.description>
+</LanguageData>

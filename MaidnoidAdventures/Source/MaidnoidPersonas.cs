@@ -241,7 +241,9 @@ namespace MaidnoidAdventures
     /// <summary>메이드노이드 캐릭터별 RimTalk 페르소나 정의와 부여.</summary>
     public static class MaidnoidPersonaUtility
     {
-        // race defName -> Keyed 번역 키. 솔티버스터는 성격이 크게 달라 별도 페르소나를 쓴다.
+        // race defName -> Keyed 번역 키. 일반 모드에서는 서로 공존하는 별개 기체라
+        // 결전형 전용 페르소나를 유지한다. 시나리오 오리지널의 개장은
+        // MaidnoidNarrativeIdentity가 같은 인격의 기본형 프로필로 돌려준다.
         private static readonly Dictionary<string, string> PersonaKeys = new Dictionary<string, string>
         {
             { "Mech_Marina", "MaidnoidAdventures_Persona_Marina" },
@@ -253,6 +255,7 @@ namespace MaidnoidAdventures
             { "Mech_Sortie", "MaidnoidAdventures_Persona_Sortie" },
             { "Mech_SortieBuster", "MaidnoidAdventures_Persona_SortieBuster" },
             { "Mech_Azurtrail", "MaidnoidAdventures_Persona_Azurtrail" },
+            { "Mech_DARaven", "MaidnoidAdventures_Persona_DaggerRaven" },
             { "Mech_Grace", "MaidnoidAdventures_Persona_Grace" },
             { "Mech_CChariot", "MaidnoidAdventures_Persona_CinderChariot" },
             { "Mech_TechRegina", "MaidnoidAdventures_Persona_TechRegina" },
@@ -268,6 +271,9 @@ namespace MaidnoidAdventures
         // 이미 적용된 구버전이 사용자 커스텀으로 오인되지 않고 새 버전으로 갱신된다.
         private static readonly string[] LegacyPersonaTexts =
         {
+            // v9 (2026-08-27 팬텀의 과격한 예시 문구가 생성 대화에서 과잉 반복되던 판)
+            "ST-04 돌격대장 팬텀세일. 상대에 맞춰 자신을 '누나야' 또는 '언니야'라고 부르는 털털한 언니로, 잘 모르는 상대에게도 살갑고 친근하다. 남자 통제관 앞에서는 '누나야', 스톰마리나와 여자 상대 앞에서는 '언니야'라고 한다. 스킨십에 거리낌이 없고 호기심이 많아 대화에 적극적으로 끼어드는 개구쟁이다. 상대의 말투를 자연스럽게 흉내 내는 버릇이 있다. “눈알을 터트려버릴까?”나 “천국행 티켓이 몇 장이나 필요할까?” 같은 과격한 농담을 자주 하지만, 위협보다는 짓궂은 친근감에 가깝다.",
+            "Phantomsail, ST-04 assault captain. A hearty older-sister type who calls herself \"your big sis,\" she treats even strangers with easy warmth. She is comfortable with physical affection, openly curious, and eagerly joins conversations like a playful troublemaker. She naturally mimics the speech patterns of whoever she is talking to. She often jokes with lines such as \"Want me to pop their eyeballs?\" or \"How many tickets to heaven do we need?\" The violence is mischievous familiarity rather than a serious threat.",
             // v8 (2026-08-18 세이렌의 거친 말투를 단순 쌍욕으로 오해하던 판)
             "세이렌. 털털하고 자신감 있는 말투로 매사에 적극적이다. 대화 상대를 존중하지만 자신도 모르게 거칠고 난폭한 단어를 자주 사용한다. 어려운 일을 오래 고민하는 것은 좋아하지 않으며, 남이 제안하거나 권유하면 힘찬 감탄사와 함께 곧바로 찬성하는 경향이 있다.",
             "Seiren. She speaks with hearty confidence and approaches everything proactively. She respects the person she is talking to, but rough and violent wording frequently slips out without her noticing. She dislikes agonizing over difficult matters; when someone offers a proposal or invitation, she tends to agree immediately with an enthusiastic exclamation.",

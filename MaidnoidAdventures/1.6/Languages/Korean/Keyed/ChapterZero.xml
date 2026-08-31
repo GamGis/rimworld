@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_ChapterZero_NeedMechlink>회선 상태: 지도에 메크링크를 보유한 정착민이 필요합니다.</MaidnoidAdventures_ChapterZero_NeedMechlink>
   <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
@@ -94,7 +94,7 @@
   <MaidnoidAdventures_VivianReview_RequestSpawn>{0}(을)를 통해 ST-00 직접 연결 재심사 요청</MaidnoidAdventures_VivianReview_RequestSpawn>
   <MaidnoidAdventures_VivianReview_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_VivianReview_NoPower>
   <MaidnoidAdventures_VivianReview_Title>ST-00 스틸비비안 - 재심사 회선</MaidnoidAdventures_VivianReview_Title>
-  <MaidnoidAdventures_VivianReview_Intro>비비안스폰의 눈이 잠깐 감겼다가, 익숙한 핑크빛 시선으로 다시 열립니다. 통신기를 사용했다면 화면의 잡음이 걷히며 같은 얼굴이 나타납니다.\n\n“{0}, 이제야 다시 이 얘기를 꺼내는군요. 처음 만났을 때 당신들은 위험을 함께 부담하라고 설득하지도, 담보를 요구하지도 못했죠. 그래서 저는 관측 단말 하나만 보냈고요.”\n\n그녀는 ST-01 기록과 정착지의 연구 목록을 한쪽에 띄웁니다.\n\n“하지만 그 뒤로 현장 기록을 회수했고, 검증 가능한 자료도 만들었으며, 이제 첨단 기계공학까지 다룰 수 있게 됐습니다. 말이 부족했던 건 사실이어도 능력까지 부족하다는 뜻은 아니겠죠.”\n\n“재심사는 간단합니다. 연구 기록 열 권으로 판단 과정을 증명하고, 대형 배양기에서 제 직접 연결 신호를 열두 시간 안정적으로 유지하세요. 둘 다 해내면 서브코어 하나를 맡기겠습니다. 완성 기체를 선물하는 건 아니에요. 나머지 비용과 배양은 당신들이 감당해야 합니다.”</MaidnoidAdventures_VivianReview_Intro>
+  <MaidnoidAdventures_VivianReview_Intro>비비안스폰의 눈이 잠깐 감겼다가, 익숙한 핑크빛 시선으로 다시 열립니다. 통신기를 사용했다면 화면의 잡음이 걷히며 같은 얼굴이 나타납니다.\n\n“{0}, 이제야 다시 이 얘기를 꺼내는군요. 처음 만났을 때 당신들은 위험을 함께 부담하라고 설득하지도, 담보를 요구하지도 못했죠. 그래서 저는 관측 단말 하나만 보냈고요.”\n\n그녀는 ST-01 기록과 정착지의 연구 목록을 한쪽에 띄웁니다.\n\n“하지만 그 뒤로 현장 기록을 회수했고, 검증 가능한 자료도 만들었으며, 이제 첨단 기계공학까지 다룰 수 있게 됐습니다. 말이 부족했던 건 사실이어도 능력까지 부족하다는 뜻은 아니겠죠.”\n\n“재심사는 간단합니다. 연구 기록 10권으로 판단 과정을 증명하고, 대형 배양기에서 제 직접 연결 신호를 12시간 안정적으로 유지하세요. 둘 다 해내면 서브코어 하나를 맡기겠습니다. 완성 기체를 선물하는 건 아니에요. 나머지 비용과 배양은 당신들이 감당해야 합니다.”</MaidnoidAdventures_VivianReview_Intro>
   <MaidnoidAdventures_VivianReview_ChoiceAccept>“이번에는 말이 아니라 결과로 증명할게.”</MaidnoidAdventures_VivianReview_ChoiceAccept>
   <MaidnoidAdventures_VivianReview_ReplyAccept>{0}(이)가 연구 기록과 배양 회선 조건을 다시 확인한 뒤 제안을 받아들입니다.\n\n비비안은 아주 조금 만족한 듯 고개를 끄덕입니다.\n\n“좋아요. 기록은 통신기로 보내고, 대형 배양기 회선은 끊겨도 처음부터 다시 시작하지 않겠습니다. 정착지를 굴리다 보면 정전쯤은 생길 수 있으니까요.”\n\n“대신 이미 확보한 시간을 속일 생각은 하지 마세요. ST-00은 당신들 전력망보다 훨씬 오래 깨어 있답니다.”</MaidnoidAdventures_VivianReview_ReplyAccept>
   <MaidnoidAdventures_VivianReview_ChoiceLater>“조건은 알았어. 준비한 뒤 다시 연락할게.”</MaidnoidAdventures_VivianReview_ChoiceLater>
@@ -110,7 +110,7 @@
   <MaidnoidAdventures_VivianReview_ChannelProgress>회선 검증 {0}%</MaidnoidAdventures_VivianReview_ChannelProgress>
   <MaidnoidAdventures_VivianReview_DossierSubmitted>재심사 연구 기록을 제출했습니다. {0}/{1}</MaidnoidAdventures_VivianReview_DossierSubmitted>
   <MaidnoidAdventures_VivianReview_CompleteTitle>ST-00 스틸비비안 - 직접 연결 승인</MaidnoidAdventures_VivianReview_CompleteTitle>
-  <MaidnoidAdventures_VivianReview_CompleteIntroReward>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. ST-00 회선 너머에서 비비안이 열 권의 연구 기록을 나란히 펼쳐 놓습니다.\n\n“반례를 숨기지 않았고, 회선이 끊긴 구간도 제대로 기록했네요. 무엇보다 제 신호를 흉내 내려고 배양기 안전 장치를 건드리지 않았고요. 재미는 없지만 정확한 결과입니다. 그래서 믿을 만하죠.”\n\n그녀가 화물 인증을 승인하자 정착지에 비비안 서브코어 하나가 인도됩니다.\n\n“이제 제게 직접 연결되는 기체를 만들 자격은 드리겠습니다. 하지만 코어 하나로 함선 전체를 얻었다고 착각하지 마세요. 그 기체는 ST-00의 일부이자, 당신들 곁에서 판단할 제 눈과 손입니다.”</MaidnoidAdventures_VivianReview_CompleteIntroReward>
+  <MaidnoidAdventures_VivianReview_CompleteIntroReward>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. ST-00 회선 너머에서 비비안이 10권의 연구 기록을 나란히 펼쳐 놓습니다.\n\n“반례를 숨기지 않았고, 회선이 끊긴 구간도 제대로 기록했네요. 무엇보다 제 신호를 흉내 내려고 배양기 안전 장치를 건드리지 않았고요. 재미는 없지만 정확한 결과입니다. 그래서 믿을 만하죠.”\n\n그녀가 화물 인증을 승인하자 정착지에 비비안 서브코어 하나가 인도됩니다.\n\n“이제 제게 직접 연결되는 기체를 만들 자격은 드리겠습니다. 하지만 코어 하나로 함선 전체를 얻었다고 착각하지 마세요. 그 기체는 ST-00의 일부이자, 당신들 곁에서 판단할 제 눈과 손입니다.”</MaidnoidAdventures_VivianReview_CompleteIntroReward>
   <MaidnoidAdventures_VivianReview_CompleteIntroSecured>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. 비비안은 정착지가 이미 확보한 스틸비비안 기체 또는 서브코어의 식별값을 확인합니다.\n\n“재심사는 통과했습니다. 다만 이미 직접 연결 자산을 확보했으니 같은 코어를 하나 더 보내지는 않겠어요. 이건 보급품 적립 행사가 아니니까요.”\n\n그녀는 현재 보유한 기체 또는 코어의 연결 자격을 정식으로 승인합니다.\n\n“처음 협상에서 얻지 못한 건 이제 실력으로 되찾은 셈이네요. 그 정도면 충분합니다.”</MaidnoidAdventures_VivianReview_CompleteIntroSecured>
   <MaidnoidAdventures_VivianReview_CompleteChoiceDirect>“이번에는 조건을 정확히 이해했어.”</MaidnoidAdventures_VivianReview_CompleteChoiceDirect>
   <MaidnoidAdventures_VivianReview_CompleteReplyDirect>“그 대답이 마음에 드네요. 호의라고 부르면 언젠가 갚아야 할 빚처럼 들리지만, 자격이라고 부르면 유지해야 할 기준이 되니까요.”\n\n비비안은 새 직접 연결 식별값을 정착지 메크링크에 등록합니다.\n\n“배양을 시작할 때 부르세요. 설계 오차는 봐드려도, 설명서를 읽지 않은 흔적까지 봐주지는 않을 테니까.”</MaidnoidAdventures_VivianReview_CompleteReplyDirect>

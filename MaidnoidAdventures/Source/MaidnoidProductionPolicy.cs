@@ -80,6 +80,18 @@ namespace MaidnoidAdventures
                 "silversol.azur"
             };
 
+        // 결전형은 원작의 별도 배양 레시피가 있더라도 MA 시나리오에서는
+        // 원본 고유 인격 기체를 개조해서만 얻는다. 일반 모드에서는 원작
+        // 레시피를 그대로 보존한다.
+        private static readonly HashSet<string> TransformationOnlyRecipeDefNames =
+            new HashSet<string>(StringComparer.Ordinal)
+            {
+                "Gestate_Mech_SortieBuster",
+                "Gestate_Mech_DARaven",
+                "Gestate_Mech_Misti",
+                "Gestate_Mech_Porterline"
+            };
+
         private static readonly MaidnoidProductionRule[] Rules =
         {
             new MaidnoidProductionRule(
@@ -140,8 +152,9 @@ namespace MaidnoidAdventures
                 "Gestate_Mech_TriSera",
                 MaidnoidMilestone.LieutenantChapterCompleted,
                 MaidnoidProductionTier.MassProduced),
-            // 시스티·하베스터·스트릭스와 최종형 미스티·포터라인은
-            // 외전의 1기 한정 차체 개조가 소유한다. 일반 배양식은 열지 않는다.
+            // 시스티·하베스터·스트릭스는 외전 개조 뒤 Def 기반 공통 규칙이
+            // 일반 배양도 허용한다. 최종형 미스티·포터라인은 위의
+            // TransformationOnlyRecipeDefNames가 계속 1기 한정 개조로 묶는다.
             new MaidnoidProductionRule(
                 "Gestate_Mech_Vivian",
                 MaidnoidMilestone.VivianProductionUnlocked,
@@ -172,12 +185,6 @@ namespace MaidnoidAdventures
                 "Mech_Sortie",
                 "Mech_SortieBuster"),
             new MaidnoidProductionRule(
-                "Gestate_Mech_SortieBuster",
-                MaidnoidMilestone.SortieBusterUnlocked,
-                MaidnoidProductionTier.UniqueIdentity,
-                "Mech_Sortie",
-                "Mech_SortieBuster"),
-            new MaidnoidProductionRule(
                 "gestate_Mech_LionSpawn",
                 MaidnoidMilestone.SortieDandylionProductionUnlocked,
                 MaidnoidProductionTier.MassProduced),
@@ -189,7 +196,8 @@ namespace MaidnoidAdventures
                 "Gestate_Mech_Azurtrail",
                 MaidnoidMilestone.AzurCorpsUnlocked,
                 MaidnoidProductionTier.UniqueIdentity,
-                "Mech_Azurtrail"),
+                "Mech_Azurtrail",
+                "Mech_DARaven"),
             new MaidnoidProductionRule(
                 "Honeywing",
                 MaidnoidMilestone.AzurProductionUnlocked,
@@ -216,11 +224,6 @@ namespace MaidnoidAdventures
                 MaidnoidMilestone.MagellanProductionUnlocked,
                 MaidnoidProductionTier.UniqueIdentity,
                 "Mech_Magellan"),
-            new MaidnoidProductionRule(
-                "Gestate_Mech_DARaven",
-                MaidnoidMilestone.DaggerRavenUnlocked,
-                MaidnoidProductionTier.UniqueIdentity,
-                "Mech_DARaven"),
             new MaidnoidProductionRule(
                 "Gestate_Mech_Thirtyfox",
                 MaidnoidMilestone.SortieThirtyfoxProductionUnlocked,
@@ -289,8 +292,25 @@ namespace MaidnoidAdventures
                 return true;
             }
 
+            if (IsTransformationOnlyRecipe(recipe))
+            {
+                rejectionReason =
+                    "MaidnoidAdventures_Production_TransformationOnly"
+                    .Translate(ProductLabel(recipe));
+                return false;
+            }
+
             if (!TryGetRule(recipe, out MaidnoidProductionRule rule))
             {
+                // 계보 외전으로 한 번 개조할 자격을 얻었다면, 그 뒤에는
+                // 이미 거친 차체를 잃지 않고 함께 운용할 수 있어야 한다.
+                // 외전 Def가 이미 개조 후 배양식을 소유하므로 별도
+                // 마일스톤/기체명 목록을 중복해서 만들지 않는다.
+                if (IsCompletedLineageUpgradeRecipe(campaign, recipe))
+                {
+                    return true;
+                }
+
                 rejectionReason =
                     "MaidnoidAdventures_Production_LineLocked"
                     .Translate(ProductLabel(recipe));
@@ -409,6 +429,20 @@ namespace MaidnoidAdventures
             return IsManagedRecipe(recipe);
         }
 
+        internal bool IsTransformationOnlyRecipe(RecipeDef recipe)
+        {
+            return recipe != null
+                && TransformationOnlyRecipeDefNames.Contains(recipe.defName);
+        }
+
+        internal bool IsLineageProductionUnlocked(RecipeDef recipe)
+        {
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+            return campaign?.IsScenario == true
+                && IsCompletedLineageUpgradeRecipe(campaign, recipe);
+        }
+
         private static bool IsManagedRecipe(RecipeDef recipe)
         {
             string packageId = recipe?.modContentPack?.PackageId;
@@ -433,6 +467,30 @@ namespace MaidnoidAdventures
             }
 
             rule = null;
+            return false;
+        }
+
+        private static bool IsCompletedLineageUpgradeRecipe(
+            MaidnoidCampaignWorldComponent campaign,
+            RecipeDef recipe)
+        {
+            if (campaign == null || recipe == null)
+            {
+                return false;
+            }
+
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (story?.upgradeToRecipe == recipe
+                    && campaign.HasCompletedSideStory(story))
+                {
+                    return true;
+                }
+            }
+
             return false;
         }
 
@@ -666,6 +724,16 @@ namespace MaidnoidAdventures
         public static bool ManagesRecipe(RecipeDef recipe)
         {
             return ScenarioPolicy.ManagesRecipe(recipe);
+        }
+
+        public static bool IsTransformationOnlyRecipe(RecipeDef recipe)
+        {
+            return ScenarioPolicy.IsTransformationOnlyRecipe(recipe);
+        }
+
+        public static bool IsLineageProductionUnlocked(RecipeDef recipe)
+        {
+            return ScenarioPolicy.IsLineageProductionUnlocked(recipe);
         }
     }
 

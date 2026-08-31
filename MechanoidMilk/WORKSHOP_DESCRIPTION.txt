@@ -1,0 +1,141 @@
+[h1]메카노이드 우유[/h1]
+
+메카노이드를 위한 착유 시스템을 추가하는 프레임워크 모드입니다.
+
+지원되는 메카노이드 모드가 설치되어 있으면 특정 메카노이드들은 각자 고유한 효과를 가진 특수 우유를 생산합니다. 일부 우유는 강력한 버프를 제공하며, 메카노이드의 개성과 테마를 반영한 효과를 지니고 있습니다.
+
+Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는 Opus 4.7, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+
+[h2]지원 모드[/h2]
+
+[list]
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 마젤란이 모성의 따스함이 담긴 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 스틸비비안이 분석 능력을 강화하는 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 스톰마리나가 항해 우유, 팬텀세일이 바닷내음 우유를 생산합니다. EX 파생형도 기본형과 같은 우유를 냅니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 솔티라이언이 사자의 용맹이 깃든 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] 검은 염소가 칠흑빛 우유를 생산합니다.
+[*]더 많은 모드 지원 예정!
+[/list]
+
+[h2]특징[/h2]
+
+[list]
+[*]확장형 프레임워크 구조: 새로운 메카노이드 모드에 쉽게 확장 가능
+[*]메카노이드마다 고유한 버프 우유 생산. 버프가 강력하기 때문에 주로 상위 티어 메카에게 적용됩니다.
+[*]우유를 마시면 건강 탭에 효과가 언제 끝나는지 남은 시간이 표시됩니다.
+[*]메카나이터들이 직접 착유 작업을 수행하며, 조련이 아닌 제작 스킬에 영향을 받습니다.
+[*]모드 설정에서 착유 주기와 생산량을 조정할 수 있습니다.
+[*]한국어 / 영어 번역(AI) 포함
+[/list]
+
+[h2]RimHUD 연동[/h2]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027]RimHUD[/url]을 함께 쓰면 착유 상태를 폰 정보 창에서 바로 볼 수 있습니다. 착유 가능인지, 다음 착유까지 며칠 남았는지 표시됩니다.
+
+위젯은 자동으로 붙지 않습니다. RimHUD 설정의 Layout 탭에서 원하는 자리에 [b]착유 상태[/b]를 추가하세요. 착유 대상이 아닌 폰에게는 아무것도 그리지 않으므로 자리를 차지하지 않습니다.
+
+[h2][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] 호환[/h2]
+
+Mechanoid Baby 모드가 함께 설치되어 있으면 모드 설정에서 [b]"임신 또는 출산 경험이 있는 메카만 착유 가능"[/b] 옵션을 활성화할 수 있습니다. 이 옵션이 켜지면 임신 중이거나 출산한 메카만 착유 정보를 표시하고 착유가 가능해집니다.
+
+[h2]요구 모드[/h2]
+
+- Harmony
+
+오류가 발생하면 댓글로 알려주시면 감사하겠습니다. 추가할 메카노이드도 추천 받습니다.
+
+[h1]Mechanoid Milk[/h1]
+
+A framework mod that adds a milking system for mechanoids.
+
+When supported mechanoid mods are installed, certain mechanoids produce their own special milk with unique effects. Some milks provide powerful buffs that reflect each mechanoid's personality and theme.
+
+Inspired by the Equal Milking mod. This mod was developed with help from Claude Opus 4.7, Opus 5, and GPT 5.5.
+
+[h2]Supported Mods[/h2]
+
+[list]
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] Magellan produces milk carrying motherly warmth.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] SteelVivian produces milk that enhances analytical ability.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] StormMarina's voyage milk and PhantomSail's sea-breeze milk. Their EX variants give the same milk as the base forms.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] Sortie produces milk imbued with a lion's valor.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] The Black Goat produces pitch-black milk.
+[*]More mods supported soon!
+[/list]
+
+[h2]Features[/h2]
+
+[list]
+[*]Extensible framework design: easy to extend to new mechanoid mods
+[*]Each mechanoid produces unique buff milk. Since the buffs can be powerful, only higher-tier mechs tend to qualify.
+[*]Drinking milk now shows the remaining time on the effect in the health tab.
+[*]Mechanitors perform the milking work themselves. Skill is based on Crafting, not Animals.
+[*]Adjustable milking interval and yield in mod settings.
+[*]Korean / English translation (AI) included
+[/list]
+
+[h2]RimHUD integration[/h2]
+
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027]RimHUD[/url] installed, milking status can be read straight from the pawn info panel. It shows whether the mech is ready to milk, or how many days remain until the next milking.
+
+The widget is not placed for you. Add [b]milking status[/b] where you want it from the Layout tab in RimHUD's settings. It draws nothing for pawns that cannot be milked, so it costs no space.
+
+[h2][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] Compatibility[/h2]
+
+If Mechanoid Baby is also installed, you can enable [b]"Only mechs with motherhood can be milked"[/b] in this mod's settings. When enabled, milking info and the milking option are only available for mechs that are currently pregnant or have given birth.
+
+[h2]Required Mods[/h2]
+
+- Harmony
+
+If you encounter any errors, please let me know in the comments. Mechanoid suggestions are welcome too.
+
+[h1]Mechanoid Milk (机械族产奶 / 机械产乳框架)[/h1]
+
+这是一个为机械族加入产奶（榨乳）系统的框架类Mod。
+
+当安装了受支持的机械族Mod时，特定的机械族将会产出各自具有独特效果的特殊乳汁。部分乳汁能提供强力的 Buff，且其效果均完美契合该机械族的个性和主题。
+
+本Mod的设计灵感源自 Equal Milking Mod。并在 Claude 4.7 Opus、Opus 5 与 GPT 5.5 的协助下开发完成。
+
+虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737877891]Mod[/url]！
+
+[h2]已支持的Mod[/h2]
+
+[list]
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 麦哲伦（Magellan）会产出蕴含母性温暖的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 钢铁薇薇安（Steelvivian）会产出能增强分析能力的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 风暴玛丽娜（Stormmarina）会产出航海之乳，幽灵风帆（Phantomsail）会产出海风之乳。其 EX 衍生型产出与基础型相同的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 突击雄狮（SortieLion）会产出注入了雄狮勇猛精神的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] 黑山羊（The Black Goat）会产出漆黑之乳。
+[*]未来将支持更多Mod！
+[/list]
+
+[h2]Mod特色[/h2]
+
+[list]
+[*][b]可扩展的框架结构：[/b] 能够轻松为新的机械族Mod进行扩展支持。
+[*][b]专属Buff乳汁：[/b] 不同的机械族会产出不同Buff的乳汁。由于效果较为强力，目前主要应用于中高级别的机械族。
+[*][b]剩余时间显示：[/b] 饮用乳汁后，可在健康标签页中查看效果的剩余时间。
+[*][b]机械师专属工作：[/b] 机械师将亲自执行挤奶工作。该工作受手工技能影响，而非驯服技能。
+[*][b]高度自定义：[/b] 可在Mod选项中自由调整产奶周期与产奶量。
+[*]内置韩语 / 英语（AI翻译）支持。
+[/list]
+
+[h2]RimHUD 联动[/h2]
+
+安装 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1508850027]RimHUD[/url] 后，可直接在角色信息面板中查看产奶状态，显示当前是否可挤奶，或距离下次挤奶还剩几天。
+
+该组件不会自动添加。请在 RimHUD 设置的 Layout 标签页中，将[b]产奶状态[/b]添加到你希望的位置。对于不可挤奶的角色不会绘制任何内容，因此不会占用空间。
+
+[h2]与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992]Mechanoid Baby[/url] 联动兼容[/h2]
+
+当同时安装了 Mechanoid Baby Mod 时，可在设置中开启 [b]“仅限有妊娠或生育经验的机械族才能被挤奶”[/b] 的选项。开启此选项后，只有处于怀孕状态或经历过分娩的机械族才会显示产奶信息并允许被挤奶。
+
+[h2]前置核心Mod[/h2]
+
+- Harmony
+
+[h2]反馈与建议[/h2]
+
+如果您在游玩过程中遇到任何红字报错，欢迎在评论区反馈。也非常欢迎向我推荐希望后续能加入产奶支持的其他机械族Mod！

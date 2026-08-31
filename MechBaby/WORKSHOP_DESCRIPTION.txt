@@ -1,0 +1,217 @@
+[h1]Mechanoid Baby[/h1]
+
+메카노이드에게 인공 자궁을 이식해 인간 아이를 잉태시키는 시스템을 추가하는 프레임워크 모드입니다.
+
+메카나이터 솔로 플레이를 위해 설계되었습니다. 인공 자궁을 연구한 뒤 직접 제작하여 호환 메카노이드에 이식하면, 그 메카는 주기적으로 배란합니다. 정자를 주입하거나 침대 공유를 통해 임신이 가능하고, 임신 기간이 지나면 친부의 유전자를 물려받은 인간 아이가 태어납니다.
+
+이 모드는 Opus 4.7, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+
+[h2]자궁 3종[/h2]
+
+[b]인공 자궁 (산업)[/b]
+연구 후 강철과 부품으로 제작. 배란 24일 / 임신 18일. 일정 확률로 신생아가 약하게 태어날 수 있습니다.
+
+[b]생체공학 인공 자궁 (우주)[/b]
+플라스틸과 고급 부품으로 제작. 배란 20일 / 임신 15일. 일정 확률로 메카나이트 강화 아이를 출산합니다.
+
+[b]초월공학 메카노이드 자궁 (초월공학)[/b]
+제작 불가, 희귀품 상인이나 보상으로만 획득. 배란/임신 모두 10일. 어떤 결함도 없는 메카나이트 강화 아이를 안정적으로 출산하며, 사랑 시 추가 무드 보너스를 제공합니다.
+
+[h2]메카나이트 강화 아이[/h2]
+
+특별한 자궁에서 태어난 아이는 혈관에 메카나이트 입자가 통합되어 신체 능력이 강화됩니다.
+
+- 혈액여과 / 혈액순환 / 이동 / 청각 / 시력 +25%
+- 어떤 학습이든 본능적으로 빨리 익히는 유년기 백스토리
+- 자신이 어딘가 특별하다는 것을 본능적으로 아는 특성
+
+[h2]배아 이식[/h2]
+
+채취한 배아를 메카노이드에게 이식할 수 있습니다. 이 경우 아이는 배아를 제공한 부모의 유전자를 물려받으며, 메카는 대리모 역할만 합니다.
+
+바닐라 배아 이식 목록도 함께 손봤습니다. 정착민뿐 아니라 수감자도 대리모로 고를 수 있고, 이식할 수 없는 상대는 사라지는 대신 그 이유가 표시됩니다. 종족 모드를 쓸 때 배아와 대리모의 종족이 다르면 왜 안 되는지도 알려 줍니다.
+
+[h2]임신과 출산[/h2]
+
+[list]
+[*]세 가지 임신 방식: 정자 주입 수술 / 임신을 의도한 사랑 나누기 / 평범한 사랑 나누기. 의도한 쪽의 확률이 더 높습니다
+[*]배란 주기는 설정에서 끌 수 있습니다. 끄면 주기를 챙기지 않아도 되고 바닐라 임신처럼 동작합니다
+[*]메카노이드도 사회 탭에서 임신 방식을 지정할 수 있습니다
+[*]임신 중에도 자궁을 적출할 수 있습니다. 되돌릴 수 없으므로 확인 창을 거칩니다
+[*]출산 추출 시스템: 임신 만료 후 메카나이터가 직접 아기를 꺼내는 작업
+[*]출산한 메카는 수유할 수 있습니다
+[/list]
+
+[h2]특징[/h2]
+
+[list]
+[*]프레임워크 구조: 모든 메카노이드 자동 호환. 모드 메카까지 지원.
+[*]자궁 적출 및 재이식 지원. 한 자궁을 여러 메카에 옮겨가며 사용 가능
+[*]친부 유전자 및 제노타입 상속. 아이는 친부의 유전자를 물려받습니다
+[*]임상 기록 (읽을 수 있는 책)
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3722129693]Mechanoid Milk[/url] 호환: 임신/출산 경험 있는 메카만 착유 가능 옵션 지원
+[*]한국어 / 영어 번역(AI) 포함
+[/list]
+
+[h2]요구 모드[/h2]
+
+- Harmony
+- Biotech DLC
+
+[h2]호환[/h2]
+
+대부분의 메카노이드 모드와 호환됩니다. 인간형 메카노이드 모드 다수에 자체 body 패치 포함.
+
+[list]
+[*][b]Humanoid Alien Races[/b] 종족 모드에서 태어나는 아이는 그 종족이 지정한 유형으로 만들어집니다
+[*][b]Intimacy - Friends n' Lovers[/b] 와 함께 쓰면, 설정에서 그쪽의 메카노이드 경로를 끌 수 있습니다. 같은 기체에 두 모드의 메뉴가 겹쳐 보이는 것을 막습니다
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3761101124]Mechanoid Lovers[/url][/b] 와 함께 쓰면 메카가 낳은 아이에게 부모 관계가 등록됩니다
+[/list]
+
+오류가 발생하면 댓글로 알려주시면 감사하겠습니다. 호환 추가할 메카노이드 추천도 받습니다.
+
+[h1]Mechanoid Baby[/h1]
+
+A framework mod that adds a system for implanting artificial wombs into mechanoids to conceive human children.
+
+Designed for solo mechanitor playthroughs. Research and craft an artificial womb, then implant it into a compatible mechanoid, and that mech will begin to ovulate periodically. You can induce pregnancy through sperm injection or by sharing a bed, and after the gestation period a human child carrying the biological father's genes is born.
+
+This mod was developed with help from Claude Opus 4.7, Opus 5, and GPT 5.5.
+
+[h2]Three Womb Tiers[/h2]
+
+[b]Artificial Womb (Industrial)[/b]
+Crafted from steel and components after research. Ovulation 24 days / gestation 18 days. Newborns may occasionally be born frail.
+
+[b]Bionic Artificial Womb (Spacer)[/b]
+Crafted from plasteel and advanced components. Ovulation 20 days / gestation 15 days. Has a chance to produce mechanite-enhanced children.
+
+[b]Archotech Mechanoid Womb (Archotech)[/b]
+Cannot be crafted, and is obtainable only from exotic traders or rewards. Both ovulation and gestation are 10 days. Reliably produces flawless mechanite-enhanced children, and grants an additional mood bonus during intimacy.
+
+[h2]Mechanite-Enhanced Children[/h2]
+
+Children born from special wombs have mechanite particles integrated into their blood vessels, enhancing their physical capabilities.
+
+- Blood Filtration / Blood Pumping / Moving / Hearing / Sight all +25%
+- A childhood backstory granting instinctive ease with any learning
+- A trait that lets them feel they are somehow special
+
+[h2]Embryo Implanting[/h2]
+
+Harvested embryos can be implanted into a mechanoid. The child then inherits the genes of the embryo's own parents, and the mech serves only as a surrogate.
+
+Vanilla's embryo implant list is improved as well. Prisoners can be chosen as surrogates alongside colonists, and a pawn who cannot receive the embryo is listed with the reason instead of silently disappearing. With race mods, a species mismatch between the embryo and the surrogate is explained rather than hidden.
+
+[h2]Pregnancy and Birth[/h2]
+
+[list]
+[*]Three ways to conceive: sperm injection surgery, intimate time with intent, and ordinary intimate time. Trying for a baby has better odds
+[*]The ovulation cycle can be turned off in settings. With it off you never track the fertile window and it behaves like vanilla pregnancy
+[*]Mechanoids can set a pregnancy approach in the Social tab
+[*]The womb can be removed during a pregnancy. It cannot be undone, so a confirmation follows
+[*]Birth extraction system: after gestation ends, the mechanitor must personally extract the baby
+[*]A mech that has given birth can breastfeed
+[/list]
+
+[h2]Features[/h2]
+
+[list]
+[*]Framework design: All mechanoids automatically compatible, including modded ones.
+[*]Womb extraction and re-implantation: one womb can be moved between mechs
+[*]Biological father's genes and xenotype are inherited
+[*]A readable clinical record book
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3722129693]Mechanoid Milk[/url] compatibility: optional "only mechs with motherhood can be milked" setting
+[*]Korean / English translation (AI) included
+[/list]
+
+[h2]Required Mods[/h2]
+
+- Harmony
+- Biotech DLC
+
+[h2]Compatibility[/h2]
+
+Compatible with most mechanoid mods. Includes body patches for popular modded mechs.
+
+[list]
+[*][b]Humanoid Alien Races[/b] children of a modded race are generated using the pawn kind that race declares for its own children
+[*][b]Intimacy - Friends n' Lovers[/b] a setting turns off that mod's mechanoid paths, so the two mods do not stack menus on the same mech
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3761101124]Mechanoid Lovers[/url][/b] a child born from a mech is registered with parent relations
+[/list]
+
+If you encounter any errors, please let me know in the comments. Mechanoid compatibility suggestions are welcome too.
+
+[h1]Mechanoid Baby (机械族之子 / 机械育婴舱)[/h1]
+
+这是一个框架类Mod，为机械族加入了植入“人造子宫”以孕育人类婴儿的系统。
+
+专为独狼机械师（Solo Mechanitor）玩法设计。通过研究和制作人造子宫，将其植入到兼容的机械族体内，该机械族便会开始定期排卵。你可以通过注射精子或共枕眠来使其受孕。经过妊娠期后，带有生父基因的人类婴儿便会诞生。
+
+本Mod在 Claude 4.7 Opus、Opus 5 与 GPT 5.5 的协助下开发完成。
+
+虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3732071268]Mod[/url]！
+
+[h2]三档子宫级别[/h2]
+
+[b]人造子宫（工业级 / Industrial）[/b]
+研究完成后可使用钢铁和零部件制作。排卵周期24天 / 妊娠期18天。新生儿偶尔可能会带有“体弱多病”的特质。
+
+[b]仿生人造子宫（闪耀世界级 / Spacer）[/b]
+使用玻璃钢和高级零部件制作。排卵周期20天 / 妊娠期15天。有一定概率产下“机械液强化儿童”。
+
+[b]超凡机械子宫（超凡级 / Archotech）[/b]
+无法制作，仅能通过奇珍贸易商或任务奖励获得。排卵周期与妊娠期均为10天。必定产下完美的“机械液强化儿童”，并在亲密接触时提供额外的亲密心情加成。
+
+[h2]机械液强化儿童[/h2]
+
+由高级/超凡子宫诞生的孩子，其血管中融入了机械液微粒，身体机能得到了全面提升。
+
+- 血液过滤 / 血液泵送 / 移动 / 听觉 / 视觉 全部 +25%
+- 专属童年背景：天生聪颖，能轻松掌握各种学习内容
+- 专属特性：坚信自己与众不同、天命不凡
+
+[h2]胚胎移植[/h2]
+
+可以将采集到的胚胎移植到机械族体内。此时孩子继承的是胚胎本身父母的基因，机械族仅担任代孕者。
+
+原版的胚胎移植名单也一并做了改善。除殖民者外，囚犯同样可以被选为代孕者；无法接受移植的角色不再直接从名单中消失，而是会显示无法移植的原因。使用种族Mod时，若胚胎与代孕者的种族不同，也会明确说明。
+
+[h2]妊娠与生育[/h2]
+
+[list]
+[*]三种受孕方式：精子注射手术 / 带有意图的亲密接触 / 顺其自然的亲密接触。带有意图的一方概率更高
+[*]可在设置中关闭排卵周期。关闭后无需再留意排卵窗口，行为与原版怀孕一致
+[*]机械族同样可以在社交标签页中设置生育倾向
+[*]妊娠期间也可以摘除子宫。此操作无法撤销，因此会有确认提示
+[*]接生系统：妊娠期结束后，机械师必须亲自将婴儿取出
+[*]生育过的机械族可以进行哺乳
+[/list]
+
+[h2]Mod特色[/h2]
+
+[list]
+[*]框架式设计：自动兼容所有机械族，包括其他Mod添加的机械族
+[*]子宫摘除与再植入：同一个子宫可以在不同的机械族之间拆卸并重新移植
+[*]遗传系统：婴儿将完美继承生父的基因与异种分类（Xenotype）
+[*]可阅读的临床记录书籍
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3722129693]Mechanoid Milk[/url] 联动兼容：可开启可选设置，“仅有母亲身份的机械族才能被挤奶”
+[*]内置韩语 / 英语（AI翻译）支持
+[/list]
+
+[h2]前置核心Mod[/h2]
+
+- Harmony
+- Biotech (生物科技 DLC)
+
+[h2]兼容性[/h2]
+
+兼容绝大多数机械族相关Mod。已内置针对几款热门机械族Mod的身体部位补丁（Body Patches）。
+
+[list]
+[*][b]Humanoid Alien Races[/b] 种族Mod的孩子会按照该种族自行声明的幼体类型生成
+[*][b]Intimacy - Friends n' Lovers[/b] 可在设置中关闭该Mod的机械族相关功能，避免同一机体上出现两套重复菜单
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3761101124]Mechanoid Lovers[/url][/b] 同时使用时，机械族所生的孩子会登记亲子关系
+[/list]
+
+如果您在游玩过程中遇到任何报错，欢迎在评论区反馈。也非常欢迎提出关于其他机械族Mod的兼容性建议！

@@ -3,12 +3,12 @@
   <SitePartDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>MaidnoidAdventures_ST01UndergroundArchive</defName>
     <label>매몰된 ST-01 기록 보관고</label>
-    <description>폐쇄된 중계소 아래에 숨겨진 실버테크 기록 보관고입니다. 지상 해치를 열고 지하 시설로 내려가 봉인 상자 속 지휘 기록 장치를 회수해야 합니다.</description>
+    <description>폐쇄된 중계소 아래에 숨겨진 실버테크 기록 보관고입니다. 지상 해치를 열고 지하 시설로 내려가 봉인 상자 속 지휘 기록 장치와 압류된 라이언하트 코어를 회수할 수 있습니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidST01Archive</workerClass>
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <gravShipsCanLandOn>true</gravShipsCanLandOn>
-    <arrivedLetter>중계소 지상부에는 매몰된 보관고로 이어지는 오래된 해치가 남아 있습니다. 해치를 열고 지하로 내려가 ST-01 지휘 기록 장치를 찾아야 합니다.</arrivedLetter>
+    <arrivedLetter>중계소 지상부에는 매몰된 보관고로 이어지는 오래된 해치가 남아 있습니다. 해치를 열고 지하로 내려가 ST-01 지휘 기록 장치와 압류된 라이언하트 코어를 찾아야 합니다.</arrivedLetter>
     <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
   </SitePartDef>
 

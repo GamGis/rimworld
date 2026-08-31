@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 원본 작업 기체는 건드리지 않는다. 적 세력이 값싼 카피 차체에
+  <!-- 원본 작업 기체는 건드리지 않는다. 적 세력이 값싼 카피 기체에
        시판 산탄총을 달았다는 설정의 MA 전용 전투 PawnKind다. -->
   <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.Azur">
     <defName>MaidnoidAdventures_EnemyHoneywing</defName>
@@ -108,11 +108,12 @@
     </lifeStages>
   </PawnKindDef>
 
-  <!-- 5-4 보관소에만 배치되는 압류 규격 카피. 플레이어의 콘스티/마유미가
-       성장한 원본과 구분되도록 무작위 로스터에는 절대 넣지 않는다. -->
+  <!-- 5-4 보관소에만 배치되는 전장 벤치마크형 카피. 유니카가 플레이어 측
+       시스티/하베스터의 운용 기록을 몰래 수집해 본뜬 열화판이며,
+       성장한 오리지널과 구분되도록 무작위 로스터에는 절대 넣지 않는다. -->
   <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
     <defName>MaidnoidAdventures_ArchiveSistiCopy</defName>
-    <label>압류 규격 시스티 카피</label>
+    <label>전장 벤치마크형 시스티</label>
     <race>Mech_Sisti</race>
     <allowInMechClusters>false</allowInMechClusters>
     <combatPower>120</combatPower>
@@ -129,7 +130,7 @@
 
   <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
     <defName>MaidnoidAdventures_ArchiveHarvesterCopy</defName>
-    <label>압류 규격 하베스터 카피</label>
+    <label>전장 벤치마크형 하베스터</label>
     <race>Mech_Harvester</race>
     <allowInMechClusters>false</allowInMechClusters>
     <combatPower>135</combatPower>

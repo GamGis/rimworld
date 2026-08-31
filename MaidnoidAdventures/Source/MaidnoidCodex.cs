@@ -138,7 +138,11 @@ namespace MaidnoidAdventures
                 "Mech_SlagC",
                 "Mech_SlagD",
                 "Mech_Magdrone",
-                "Mech_MagdroneB"
+                "Mech_MagdroneB",
+                // 원작자 요청에 따라 인격체 마그나(Mech_Magna)는 남기고,
+                // 결전병기 본체만 도감에서 제외한다. 독립 MaidnoidCodex와
+                // 같은 기준을 사용해 일반/시나리오 모드에서 다르게 새지 않게 한다.
+                "Mech_Zerosix"
             };
 
         private static readonly HashSet<string> NamedDefNames =
@@ -161,7 +165,6 @@ namespace MaidnoidAdventures
                 "Mech_PhantomX",
                 "Mech_Seiren",
                 "Mech_Magna",
-                "Mech_Zerosix",
                 "Mech_Morgan",
                 "Mech_VivianX",
                 "Mech_Chaser",
@@ -511,12 +514,24 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (campaign?.IsScenario == true)
             {
+                if (MaidnoidProductionPolicy
+                    .IsTransformationOnlyRecipe(recipe))
+                {
+                    return false;
+                }
+
                 if (MaidnoidProductionPolicy.TryGetRequiredMilestone(
                         entry.ThingDef,
                         out MaidnoidMilestone milestone))
                 {
                     return campaign.HasMilestone(milestone)
                         && recipe.AvailableNow;
+                }
+
+                if (MaidnoidProductionPolicy
+                    .IsLineageProductionUnlocked(recipe))
+                {
+                    return recipe.AvailableNow;
                 }
 
                 if (entry.Named && entry.DefName != "Mech_Seiren")
@@ -540,10 +555,15 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             return campaign?.IsScenario == true
                 && entry?.ProductionRecipe != null
-                && MaidnoidProductionPolicy.TryGetRequiredMilestone(
-                    entry.ThingDef,
-                    out MaidnoidMilestone milestone)
-                && campaign.HasMilestone(milestone);
+                && !MaidnoidProductionPolicy.IsTransformationOnlyRecipe(
+                    entry.ProductionRecipe)
+                && ((MaidnoidProductionPolicy.TryGetRequiredMilestone(
+                        entry.ThingDef,
+                        out MaidnoidMilestone milestone)
+                    && campaign.HasMilestone(milestone))
+                    || MaidnoidProductionPolicy
+                        .IsLineageProductionUnlocked(
+                            entry.ProductionRecipe));
         }
 
         public static string RequiredResearchLabel(
@@ -795,9 +815,30 @@ namespace MaidnoidAdventures
         public override void DoWindowContents(Rect inRect)
         {
             Text.Font = GameFont.Medium;
+            float returnButtonWidth =
+                MaidnoidCampaignUtility.Progress?.IsScenario == true
+                    ? 190f
+                    : 0f;
             Widgets.Label(
-                new Rect(inRect.x, inRect.y, inRect.width, 32f),
+                new Rect(
+                    inRect.x,
+                    inRect.y,
+                    inRect.width - returnButtonWidth - 8f,
+                    32f),
                 "MaidnoidAdventures_Codex_Title".Translate());
+
+            if (returnButtonWidth > 0f
+                && Widgets.ButtonText(
+                    new Rect(
+                        inRect.xMax - returnButtonWidth,
+                        inRect.y,
+                        returnButtonWidth,
+                        32f),
+                    "MaidnoidAdventures_Return_Status_Button".Translate()))
+            {
+                MaidnoidCampaignUtility.Progress
+                    ?.OpenOrbitalReturnStatus();
+            }
 
             DrawDivisionTabs(
                 new Rect(inRect.x, inRect.y + 38f, inRect.width, 36f));
@@ -1316,18 +1357,18 @@ namespace MaidnoidAdventures
             string description = state == MaidnoidCodexState.Unknown
                 ? "MaidnoidAdventures_Codex_UnknownDescription".Translate()
                 : selectedEntry.Description;
-            string unlockBenefit = state == MaidnoidCodexState.Unknown
+            string scenarioEffect = state == MaidnoidCodexState.Unknown
                 ? null
-                : MaidnoidLateRoleRewards.For(selectedEntry);
+                : MaidnoidCodexScenarioEffects.For(selectedEntry);
 
             // 미조우 기체는 정체를 감춰야 하므로 요약도 보여 주지 않는다.
             string summary = state == MaidnoidCodexState.Unknown
                 ? null
                 : SummaryBlock(selectedEntry);
             string body = status + "\n" + production;
-            if (!unlockBenefit.NullOrEmpty())
+            if (!scenarioEffect.NullOrEmpty())
             {
-                body += "\n" + unlockBenefit;
+                body += "\n" + scenarioEffect;
             }
 
             if (!summary.NullOrEmpty())
@@ -1544,12 +1585,26 @@ namespace MaidnoidAdventures
         {
             MaidnoidCampaignWorldComponent campaign =
                 MaidnoidCampaignUtility.Progress;
+            if (entry.ProductionRecipe != null
+                && campaign?.IsScenario == true
+                && MaidnoidProductionPolicy.IsTransformationOnlyRecipe(
+                    entry.ProductionRecipe))
+            {
+                return "MaidnoidAdventures_Codex_TransformationOnly"
+                    .Translate();
+            }
+
             MaidnoidMilestone milestone = MaidnoidMilestone.None;
             bool hasScenarioRule = entry.ProductionRecipe != null
                 && campaign?.IsScenario == true
                 && MaidnoidProductionPolicy.TryGetRequiredMilestone(
                     entry.ThingDef,
                     out milestone);
+            bool lineageProductionUnlocked =
+                entry.ProductionRecipe != null
+                && campaign?.IsScenario == true
+                && MaidnoidProductionPolicy.IsLineageProductionUnlocked(
+                    entry.ProductionRecipe);
             if (entry.Named && hasScenarioRule)
             {
                 if (!campaign.HasMilestone(milestone))
@@ -1566,6 +1621,17 @@ namespace MaidnoidAdventures
                             entry.ProductionRecipe.LabelCap,
                             MaidnoidCodexUtility
                                 .RequiredResearchLabel(entry));
+            }
+
+            if (lineageProductionUnlocked)
+            {
+                return entry.ProductionRecipe.AvailableNow
+                    ? "MaidnoidAdventures_Codex_ProductionReady".Translate(
+                        entry.ProductionRecipe.LabelCap)
+                    : "MaidnoidAdventures_Codex_ProductionResearchPending"
+                        .Translate(
+                            entry.ProductionRecipe.LabelCap,
+                            MaidnoidCodexUtility.RequiredResearchLabel(entry));
             }
 
             // 스토리 해금 규칙이 없는 고유 인격 기체만 직접 배양 불가로 표시한다.

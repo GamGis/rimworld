@@ -11,6 +11,7 @@ namespace HaremBed
 
         public int capacity = DefaultCapacity;
         public bool hideSleepingOccupantLabels = true;
+        public bool suppressSharedBedThought = true;
 
         public int Capacity => Mathf.Clamp(capacity, MinCapacity, MaxCapacity);
 
@@ -20,6 +21,10 @@ namespace HaremBed
             Scribe_Values.Look(
                 ref hideSleepingOccupantLabels,
                 "hideSleepingOccupantLabels",
+                true);
+            Scribe_Values.Look(
+                ref suppressSharedBedThought,
+                "suppressSharedBedThought",
                 true);
             capacity = Mathf.Clamp(capacity, MinCapacity, MaxCapacity);
         }
@@ -31,6 +36,9 @@ namespace HaremBed
 
         public static bool HideSleepingOccupantLabels =>
             Settings?.hideSleepingOccupantLabels ?? true;
+
+        public static bool SuppressSharedBedThought =>
+            Settings?.suppressSharedBedThought ?? true;
 
         public HaremBedSettingsMod(ModContentPack content) : base(content)
         {
@@ -58,6 +66,11 @@ namespace HaremBed
                 "HaremBed_HideOccupantLabelsLabel".Translate(),
                 ref Settings.hideSleepingOccupantLabels,
                 "HaremBed_HideOccupantLabelsDesc".Translate());
+            listing.Gap(12f);
+            listing.CheckboxLabeled(
+                "HaremBed_SuppressSharedBedLabel".Translate(),
+                ref Settings.suppressSharedBedThought,
+                "HaremBed_SuppressSharedBedDesc".Translate());
 
             listing.End();
         }

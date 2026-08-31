@@ -5,6 +5,7 @@
   <MaidnoidAdventures_AzurMission_GizmoDesc>Azurtrail asks you to clear out an enemy outpost she spotted while scouting supply routes. Which facility turns up depends on the situation. Each facility you destroy extends her logistics network, raising dispatch rewards by 5% (up to 20%). Only one request can be active at a time.</MaidnoidAdventures_AzurMission_GizmoDesc>
 
   <MaidnoidAdventures_AzurMission_Disabled_Royalty>Requires the Royalty DLC.</MaidnoidAdventures_AzurMission_Disabled_Royalty>
+  <MaidnoidAdventures_AzurMission_Disabled_Scenario>Logistics sweep missions are available only in an MA scenario save.</MaidnoidAdventures_AzurMission_Disabled_Scenario>
   <MaidnoidAdventures_AzurMission_Disabled_NoWorld>The world is not ready yet.</MaidnoidAdventures_AzurMission_Disabled_NoWorld>
   <MaidnoidAdventures_AzurMission_Disabled_Active>A sweep mission is already in progress: {0}</MaidnoidAdventures_AzurMission_Disabled_Active>
   <MaidnoidAdventures_AzurMission_Disabled_AllCleared>All obstructing causer facilities have been swept.</MaidnoidAdventures_AzurMission_Disabled_AllCleared>

@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    전속 회선망.
+
+    단계(severity)는 MaidnoidExclusiveNetwork 가 활성 전속 수에서 계산해 직접 넣는다.
+    severity 1 = 1단계이므로 minSeverity 와 1:1 로 맞춘다.
+
+    수치는 MA 의 누적형 버프 관례를 따른다. 전투·작업 계열은 +10% 에서 끊는다
+    (전선 단결 -10%, 비비안 최적화 +10%, 라이언하트 코어 +10%).
+    조준 지연을 고른 이유: IncomingDamageFactor 는 전선 단결이 이미 -10% 까지 쓰고 있어
+    겹치면 계산이 헷갈린다. AimingDelayFactor 는 팬텀세일 보조 채널(x0.95)만 쓰고 있다.
+  -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_ExclusiveNetworkMaidnoid</defName>
+    <label>전속 회선</label>
+    <description>전속 통제관과 이어진 회선입니다. 같은 통제관에게 이어진 기체가 늘수록 회선이 안정되어 작업 속도가 오르고 조준과 근접 공격 후 회복이 빨라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.38, 0.50)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li>
+        <label>돌아올 이름 하나</label>
+        <minSeverity>1</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.01</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.99</AimingDelayFactor><MeleeCooldownFactor>0.99</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>돌아올 이름 하나</label>
+        <minSeverity>2</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.02</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.98</AimingDelayFactor><MeleeCooldownFactor>0.98</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>이어진 회선</label>
+        <minSeverity>3</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.03</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.97</AimingDelayFactor><MeleeCooldownFactor>0.97</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>이어진 회선</label>
+        <minSeverity>4</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.04</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.96</AimingDelayFactor><MeleeCooldownFactor>0.96</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>기다리는 목소리들</label>
+        <minSeverity>5</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.05</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.95</AimingDelayFactor><MeleeCooldownFactor>0.95</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>기다리는 목소리들</label>
+        <minSeverity>6</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.06</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.94</AimingDelayFactor><MeleeCooldownFactor>0.94</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>기다리는 목소리들</label>
+        <minSeverity>7</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.07</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.93</AimingDelayFactor><MeleeCooldownFactor>0.93</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>가득 찬 귀환 명단</label>
+        <minSeverity>8</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.08</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.92</AimingDelayFactor><MeleeCooldownFactor>0.92</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>가득 찬 귀환 명단</label>
+        <minSeverity>9</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.09</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.91</AimingDelayFactor><MeleeCooldownFactor>0.91</MeleeCooldownFactor></statFactors>
+      </li>
+      <li>
+        <label>모두가 돌아올 자리</label>
+        <minSeverity>10</minSeverity>
+        <statOffsets><WorkSpeedGlobal>0.10</WorkSpeedGlobal></statOffsets>
+        <statFactors><AimingDelayFactor>0.90</AimingDelayFactor><MeleeCooldownFactor>0.90</MeleeCooldownFactor></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!--
+    통제관 쪽. 대역폭은 3/7/12 에서 +1/+2/+3.
+    메크링크 지휘 증폭기(최대 +12)와 중첩을 허용하므로 합계 상한은 +15 다(사용자 결정).
+  -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_ExclusiveNetworkController</defName>
+    <label>전속 회선망</label>
+    <description>전속 관계를 맺은 메이드노이드들이 같은 회선으로 이어져 있습니다. 회선이 늘수록 통제관이 감당할 수 있는 대역폭이 늘어납니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.38, 0.50)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <label>이어진 회선</label>
+        <minSeverity>1</minSeverity>
+        <statOffsets><MechBandwidth>1</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <label>넓어진 회선</label>
+        <minSeverity>2</minSeverity>
+        <statOffsets><MechBandwidth>2</MechBandwidth></statOffsets>
+      </li>
+      <li>
+        <label>가득 찬 회선</label>
+        <minSeverity>3</minSeverity>
+        <statOffsets><MechBandwidth>3</MechBandwidth></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

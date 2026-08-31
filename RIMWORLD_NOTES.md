@@ -112,6 +112,34 @@ Odyssey의 `MapPortal.GeneratePocketMap()`은 포켓맵을 만들기 직전에
 `race.lifeStageAges` 첫 단계가 0부터 시작하는지도 확인해야 한다. 이미 저장된 폰을 일괄 보정하지 말고,
 새 차체를 실제로 생성한 경로에서만 적용하면 기존 서사와 다른 생성 경로의 연령을 보존할 수 있다.
 
+### HAR의 기본 이념 나이 곡선은 인간형 생애 단계를 전제한다
+
+HAR 1.6의 `HarmonyPatches.IdeoCertaintyChangeFactorHelper(Pawn)`는 `ThingDef_AlienRace`에 전용 곡선이
+없으면 `Pawn_AgeTracker.LifeStageMinAge(HumanlikeChild)`와 `HumanlikeAdult`를 바로 조회한다.
+`LifeStageMinAge`는 대상 종족에 단계가 없을 때 오류를 남기고 0을 반환한다.
+
+네미·큐렌처럼 사람처럼 이념을 가지지만 `AnimalAdult` 단계 하나만 쓰는 동물형 정착민은 이 경로에서
+이념 갱신마다 오류가 반복된다. 종족 XML에 인간형 단계를 추가하면 현재 생애 단계와 행동을 바꿀 수 있으므로,
+호환 모드에서 확인된 종족만 좁게 가로채 나이 보정 없는 성인 곡선 `(0, 1)`을 반환한다. 원본이나 HAR이
+아동·성인 단계를 모두 제공하기 시작하면 호환 패치는 즉시 원본 계산으로 물러나야 한다.
+
+### 종족별 기억 치환은 원본의 강제 단계가 새 Def 범위를 벗어날 수 있다
+
+`PreceptComp_KnowsMemoryThought.Notify_MemberWitnessedAction`은 처형 사건의
+`ExecutionThoughtStage`를 원본 ThoughtDef의 마지막 단계까지만 낮춘 뒤 기억에 저장한다. HAR과 RPEF의
+`MemoryThoughtHandler.TryGainMemory` Prefix는 이후 종족별 ThoughtDef로 기억을 치환하면서 기존
+`CurStageIndex`를 보존한다. 치환 Def의 단계 수가 원본보다 적으면 이 번호가 새 범위를 벗어난다.
+
+실제 사례로 립스캔 처형은 4단계를 요청하고 바닐라 `KnowGuestExecuted`는 0~4의 다섯 단계지만,
+AOC의 `KnowGuestExecuted_AOC`는 0~3의 네 단계뿐이다. AOC 폰에게 치환된 기억이 4단계를 유지하면
+VEF의 `TryGainMemory` Postfix가 곧바로 `CurStage`를 읽다가 예외를 내고, 이미 저장된 기억은 이후 모든
+기분 계산과 Euphoria 간격 처리에서도 같은 예외를 반복한다.
+
+**해법**: 전역 `Thought.CurStage` 계산을 패치하지 않는다. 다른 기억 치환 Prefix가 끝난 뒤 원본
+`TryGainMemory`에 들어가기 직전, 그리고 `PostLoadInit`에 저장 기억을 복원한 직후에만
+`CurStageIndex < 0 || CurStageIndex >= stages.Count`인 기억을 검사한다. 깨진 경우 가장 가까운 유효
+단계로 제한하면 정상 기억은 전혀 바뀌지 않고, 립스캔 단계 4는 AOC의 마지막 대응 단계 3으로 보존된다.
+
 ### 메카의 `relations` 는 감독관에 연결돼 있을 때만 존재한다
 
 `PawnComponentsUtility` 가 관계 추적기를 만드는 조건은 둘뿐이다.
@@ -581,6 +609,22 @@ PlayerCanSell => tradeability == Sellable || All
 `Bill_Autonomous`는 이미 확정된 생산 실행으로 보고 끝까지 허용한다. 단순히 모든 `currentBill`을
 허용하면 대기열의 두 번째 고유 개체 빌까지 열리므로 활성 빌 소유권도 함께 확인한다.
 
+### 자율 작업대 재료 검색은 내부 컨테이너를 후보에 포함해야 한다
+
+`Bill_Autonomous.AppendCurrentIngredientCount`가 표시하는 `투입량 / 필요량`의 첫 값은
+`Building_WorkTableAutonomous.innerContainer.TotalStackCountOfDef`다. 바닐라
+`WorkGiver_DoBill.TryFindBestIngredientsHelper`는 자율 작업대의 `innerContainer`에 이미 들어간
+물건을 후보에 먼저 넣고 재료 충족 여부를 검사한다. 따라서 운반 작업이 끊겨도 이미 투입한 양을
+다시 가져오지 않는다.
+
+Bill Ingredient Source (Storage) 1.4.2 (`Lk.billingredientsource`)는 저장소 출처를 선택했을 때
+`TryFindBestBillIngredients`를 Prefix로 대체하지만, 저장소 물건만 후보에 넣고 자율 작업대의
+`innerContainer`를 누락한다. 배양 재료 운반이 중단되어 재검색되면 이미 들어간 양을 보지 못해 전체
+요구량을 다시 운반할 수 있다. 저장소 출처를 미선택 상태로 두어 바닐라 반경 검색을 사용하면 우회된다.
+호환 패치를 만들 때는 외부 DLL을 수정하지 않고, 자율 작업대에서 내부 컨테이너를 후보에 합치는 좁은
+어댑터만 둔다. MA의 `BillIngredientSourceCompatibility`는 해당 모드의 최종 바닐라 선택기 호출
+직전에만 이 목록을 보충하며, 선택 저장소의 범위·거리·예약 판정은 바꾸지 않는다.
+
 ### 다인 사랑나누기는 원래 Lovin 한 쌍을 교체하지 않는다
 
 바닐라 `JobDriver_Lovin`은 첫 폰이 시작될 때 상대에게 두 번째 `JobDefOf.Lovin` 잡을 직접 시작한다.
@@ -648,7 +692,78 @@ PlayerCanSell => tradeability == Sellable || All
 판정도 `pawn.Spawned`만 보지 말고 `MapHeld` 또는 `ThingOwnerUtility.GetRootMap`으로 포드 안에서
 여전히 목표 지도에 있는지 확인한다.
 
+### `MapPawns.AllPawnsSpawned`는 지도 Thing 전수 검색이 아니다
+
+`MapPawns.AllPawnsSpawned`는 이름과 달리 지도에 Spawn된 Pawn Thing을 매번 다시 찾지 않는다.
+내부의 `pawnsSpawned` 등록 목록을 그대로 반환한다. `MapPawns.RegisterPawn`은 스폰 당시
+`pawn.mindState.Active == false`면 등록 자체를 건너뛰므로, 외부 생성·비활성화·생포 경로가 얽힌 폰은
+지도에 실제로 있고 `pawn.Spawned == true`여도 `AllPawnsSpawned`와
+`PrisonersOfColonySpawned` 양쪽에서 모두 빠질 수 있다.
+
+실제 지도 위 Pawn의 존재가 기준인 복구성 UI나 진단 경로에서는
+`map.listerThings.ThingsInGroup(ThingRequestGroup.Pawn)`을 훑고 `thing is Pawn`, `pawn.Spawned`,
+`pawn.Map == map`을 다시 확인한다. 전투·틱 로직의 빈번한 전수 검색에는 이 우회를 남용하지 말고,
+가능하면 폰 생성·상태 전환 시 `map.mapPawns.UpdateRegistryForPawn(pawn)`으로 등록 생명주기를 고친다.
+
 ---
+
+### 하부구조 위 같은 지형을 다시 깔아도 원래 지면은 별도 층이다
+
+`TerrainGrid.SetFoundation`은 `topGrid`를 바꾸지 않는다. 따라서 자연 `Soil` 위에
+`Substructure`를 지은 뒤 다시 `Soil`을 시공할 때, `TopTerrainAt`으로 읽은 이전 지형과 새 지형의
+Def가 둘 다 `Soil`이어도 의미는 다르다. 이전 것은 철거 뒤 돌려줘야 할 자연 지면이고 새 것은
+새로 시공한 층이다. 두 Def가 같다는 이유로 이전 지형 보존을 생략하거나 `Sand`로 대체하지 않는다.
+
+하부구조 위의 비-layerable 지형을 별도 시공층처럼 다룰 때는 시공 직전 `topGrid`를
+`underGrid`에 보존한다. 그러면 `RemoveTopLayer`가 먼저 원래 지면을 `topGrid`로 되돌리고
+`underGrid`를 비우며, 이후 `RemoveFoundation`은 하부구조만 지워 원래 지면을 그대로 노출한다.
+원래 지형을 정말 얻지 못한 예외 경로의 대체값은 `Sand` 고정보다
+`MapGeneratorDef.defaultUnderGridTerrain`을 우선한다.
+
+### 메카 작업 종류는 Pawn이 아니라 종족 ThingDef에 저장된다
+
+메카가 수행할 수 있는 작업은 개별 Pawn 상태가 아니라 `ThingDef.race.mechEnabledWorkTypes`에 있고,
+기본 우선순위도 `ThingDef.race.mechWorkTypePriorities`에 있다. 런타임에 이 목록을 바꾸면 같은 종족 Def를
+쓰는 모든 기체에 적용된다. 특정 오리지널 한 기체만 작업을 되돌리는 용도로는 쓸 수 없다.
+
+기본형에서 결전형으로 바뀔 때 기존 역할을 보존하려면 결전형 작업을 고정 목록으로 덮어쓰지 않는다.
+Def 로드 뒤 기본형 목록에서 빠진 항목만 결전형에 합치고, 결전형이 새로 얻은 작업은 그대로 둔다.
+작업 탭·도감이 첫 기체 스폰보다 먼저 열릴 수 있으므로 이 합치기는 Pawn 스폰 조정보다 Def 초기화
+시점에 한 번 수행하는 편이 안전하다. 원본 기본 우선순위가 따로 있는 작업만 그 우선순위도 복사한다.
+
+### 깨진 Tale은 제작 완료와 난수 상태를 함께 끊을 수 있다
+
+`TaleTextGenerator.GenerateTextFromTale`은 시작하자마자 `Rand.PushState()`를 호출하지만,
+이후 이야기 규칙 열거와 문법 해석을 `try/finally`로 감싸지 않고 마지막에만 `Rand.PopState()`를 호출한다.
+저장에서 `Tale_SinglePawn.pawnData`나 `Tale_DoublePawn.firstPawnData`가 복원되지 않은 기록이 선택되면
+`SpecialTextGenerationRules`에서 널 참조가 나고 `PopState`까지 도달하지 못한다.
+
+이 예외가 `CompQuality.SetQuality` → `CompArt.InitializeArt` 경로에서 나면 재료와 미완성품은 이미
+소비됐지만 완성품을 바닥이나 저장소에 넘기기 전이라 제작품이 사라진다. 품질이 붙는 건설물도 같은
+예술명 생성 경로를 타면 완성 처리가 중단될 수 있다. 직후의 `Random state stack is not empty` 경고는
+원인이 아니라 `Root.Update`가 남은 난수 상태를 발견해 정리하면서 내는 후속 경고다.
+
+보호할 때 완성품 생성 전체나 품질 계산을 삼키지 않는다. 원본이 `PushState`를 호출하기 전에 Tale의
+텍스트 규칙을 별도 열거하고, 자료 손상으로 널 참조가 나는 기록만 같은 시드와 추가 규칙을 사용한
+taleless 생성으로 보낸다. 그러면 정상 Tale은 원래 경로를 그대로 타고, 깨진 기록만 바닐라 무기록
+작품 이름·설명으로 대체되며 원본의 `PushState`/`PopState` 쌍도 정상적으로 닫힌다.
+
+### 실제 한 칸 이동 비용과 경로 탐색 비용은 별도다
+
+`Pawn_PathFollower.CostToMoveIntoCell`은 이미 선택된 다음 칸으로 이동할 때 걸리는 시간을 계산한다.
+여기를 사후 패치해 늪·강·건물 비용을 없애도, `PathFinder`는 앞서 `PathGridJob`이 만든 비용 격자로
+경로를 선택하므로 원래 비용을 피해 우회할 수 있다. VEF의 `HediffComp_Floating`이 이 경우다.
+
+폰별로 경로 선택까지 바꾸려면 `PathGridJob.pathGridDirect`에 별도 비용 격자를 제공한다. 이때
+`PathFinder.MapGridRequest`의 캐시 키도 일반 폰과 분리해야 한다. 같은 키를 쓰면 한 틱에 예약된
+일반 폰과 특수 폰이 먼저 만들어진 격자를 공유해 서로의 경로 규칙이 섞인다. `PathRequest`의
+`IPathGridCustomizer`를 안정적인 표식 겸 캐시 키로 사용할 수 있으며, 원래 customizer가 있으면
+그 offset grid를 전달하는 래퍼로 보존한다.
+
+1.6의 경로 탐색은 비동기 작업이다. 지도 변경 알림에서 `NativeArray`를 즉시 고치지 말고 관리형 dirty
+목록만 기록한 뒤, 다음 `ParameterizeGridJob`에서 이전 작업이 정리된 시점에 갱신한다. 허가 구역,
+avoid grid, 화재·지속 위험, 진영 비용과 문·충돌 비용은 `pathGridDirect`와 별도 입력이므로, 이동 비용만
+없앨 목적이라면 이 입력들을 그대로 둔다.
 
 ## 5. 텍스처
 
@@ -689,3 +804,24 @@ PlayerCanSell => tradeability == Sellable || All
   성격 자동 부여 건에서 이걸 안 해서 원인을 한 번 잘못 짚었다.
 - Def 를 늘렸으면 짝이 맞는지 스크립트로 교차 대조한다.
   성격 7종 중 4종에 hediff 가 없어 "성격이 없는 기체"로 보인 일이 있다.
+## 하렘 침대 물리 슬롯
+
+- A many-owner bed cannot map physical sleeping slots with `pawn.thingIDNumber % SleepingSlotsCount`. Pawn IDs are stable, but several owners can share the same remainder and all pile onto one side.
+- Use the pawn's index in `Building_Bed.OwnersForReading`, normalized by the physical slot count. This distributes the first two owners across the two visible sides and only begins intentional stacking with the third owner. Keep pawn ID only as a short fallback while assignment lists are being updated.
+
+## 크레딧 엔딩과 재개 지점
+
+- RimWorld 1.6의 `GameVictoryUtility.ShowCredits(string, SongDef, bool, float)`는 사용자 정의 크레딧과
+  엔딩 음악을 받아 크레딧 화면을 열 수 있다. 세 번째 인수를 `true`로 주면 종료 뒤 메인 메뉴로 돌아간다.
+- 엔딩 직전 재개 지점은 `Current.Game.autosaver.DoAutosave()`로 남길 수 있다. 완료 상태를 저장하기 전에
+  호출해 마지막 확인 장면 상태를 저장하면, 크레딧 뒤 자동 저장을 불러와 마지막 장면부터 다시 선택할 수 있다.
+
+## 예외 목록형 영구 적대와 퀘스트 우호도 보상
+
+- `FactionDef.permanentEnemyToEveryoneExcept`는 `Faction.GetInitialGoodwill`과
+  `Faction.CanChangeGoodwillFor`에서 정상적으로 영구 적대를 만든다. 따라서 상대 악역 세력 하나만 예외로
+  두면 플레이어와는 화해 불가, 악역끼리는 임시 동맹인 관계를 만들 수 있다.
+- 그러나 `Faction.CanEverGiveGoodwillRewards`와 `QuestGen_Rewards.GiveRewards`의 사전 필터는
+  `permanentEnemy`만 보고 예외 목록을 확인하지 않는다. 이 상태에서는 실제 우호도 변경은 실패하면서도
+  퀘스트 보상 선택지에 우호도가 생성될 수 있다. 예외 목록형 영구 적대 세력은 보상 생성 진입점에서
+  `allowGoodwill=false`로 제한하고, 공용 보상 생성용 속성도 해당 세력에 한해서 false로 보정한다.
