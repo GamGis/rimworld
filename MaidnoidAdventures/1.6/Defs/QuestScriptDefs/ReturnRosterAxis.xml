@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    본편 연결축 `회수 목록에 없는 이름`.
+
+    원고는 MAdocuments/MA_SCENARIO_BEATS.md 1.8절이 정본이다.
+
+    [왜 다음 장을 열지 않는가]
+    이 축의 편들은 각 장의 마지막 본편 뒤에 **병렬로** 열린다. 다음 장의 첫 편은
+    종전과 똑같은 마일스톤을 그대로 요구하므로, 이 축을 건너뛰거나 놓쳐도 캠페인이
+    막히지 않는다. 본편의 척추를 건드리지 않고 살만 붙이는 구조다.
+
+    처음에는 각 장의 완료 조건을 이 편으로 옮기는 안이었으나, 그러면 진행 중인 저장에서
+    이미 끝낸 장이 다시 열린 것처럼 보이거나 새 편을 영영 못 보는 상태가 된다.
+    병렬로 두면 그 문제가 사라지고, 신규 저장과 진행 중인 저장 모두에서 안전하게 나타난다.
+  -->
+
+  <!-- ===== 1장 10편 - 명단의 첫 줄 ===== -->
+  <QuestScriptDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_ReturnRoster_FirstLine</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->명단의 첫 줄</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->1장 10편 - 명단의 첫 줄\n\n해야 할 일\n- 솔티라이언과 함께 귀환 명단 작성하기\n\n신 셴롱 비행 편대가 물러난 뒤, 솔티라이언은 격파 기록보다 먼저 출동 인원과 귀환 인원을 맞춰 봅니다. 충전대에 돌아온 댄디라이언들의 이름과 호출명이 하나씩 채워지는 동안, 유니카 수석 감정관 명의의 회수 고지가 도착합니다. 고지서에는 솔티라이언이 `원본 자산`, 현지에서 배양한 기체들은 `반환 가치 없음`으로 분류되어 있습니다.\n\n“신 셴롱 쪽은 잃은 애들을 운송 손실이라고 적었고, 유니카는 현지에서 만든 애들은 재산도 아니래. 말은 다른데 계산하는 건 똑같네.”\n\n솔티라이언은 고지서를 한쪽으로 밀고 새 문서의 제목을 `귀환 명단`으로 바꿉니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidReturnRoster">
+          <outSignalComplete>RosterWritten</outSignalComplete>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>RosterWritten</inSignalSuccess>
+          <milestone>ReturnRosterOpened</milestone>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>RosterWritten</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_ChapterTwo_FrontlineUnity</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>SortieFieldDeploymentCompleted</requiredMilestone>
+        <blockedByMilestone>ReturnRosterOpened</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/Subcorelion</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>1-10</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- ===== 3장 6편 - ST-06의 소유권 ===== -->
+  <QuestScriptDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_ReturnRoster_MagnaOwnership</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->ST-06의 소유권</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->3장 6편 - ST-06의 소유권\n\n해야 할 일\n- 두 세력의 요구에 마그나가 직접 답하게 하기\n\n첫 포격선의 잔해를 정리하던 중 신 셴롱 무장 상무가 공개 회선으로 ST-06 반환을 요구합니다. 자신들이 셴롱 중공의 이름과 항로를 계승했으므로 마그나 포트리스 역시 신 셴롱의 요새 자산이라는 주장입니다.\n\n회선에 끼어든 유니카 수석 감정관은 파손과 개조 이력을 감안한 매입가를 제시합니다. 한쪽은 마그나를 돌려받을 병기로, 다른 한쪽은 사들일 물건으로 취급합니다.\n\n스틸모르건은 두 문서를 읽고도 대신 답하지 않습니다.\n\n“두 문서는 마그나가 어디에서 왔는지는 설명합니다. 하지만 지금 어디에 남을지는 설명하지 못하는군요. 그 결론은 당사자가 말씀해야겠지요.”</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidMagnaOwnership">
+          <outSignalComplete>OwnershipAnswered</outSignalComplete>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>OwnershipAnswered</inSignalSuccess>
+          <milestone>MagnaOwnershipDeclared</milestone>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>OwnershipAnswered</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_MagnaFieldTest</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MagnaChapterTwoCompleted</requiredMilestone>
+        <blockedByMilestone>MagnaOwnershipDeclared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/MorganStageChip</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>3-6</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

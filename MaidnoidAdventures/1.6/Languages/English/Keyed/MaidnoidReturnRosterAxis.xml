@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Chapter 1, part 10 - The first line of the roster ===== -->
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Pending>Waiting for a moment to write the return roster</MaidnoidAdventures_ReturnRoster_FirstLine_Pending>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Waiting>Sortie is waiting for an answer</MaidnoidAdventures_ReturnRoster_FirstLine_Waiting>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Title>The first line of the roster</MaidnoidAdventures_ReturnRoster_FirstLine_Title>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Intro>"Neo Shenlong wrote the ones they lost down as shipping losses, and Unica says the ones we grew here aren't property at all. Different words, same arithmetic."\n\nSortie leaves the empty roster open and looks back toward the chargers.\n\n"Let's write it the other way round. Before how many we broke, who came back."</MaidnoidAdventures_ReturnRoster_FirstLine_Intro>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice1>"Count the ones who came back before the kills."</MaidnoidAdventures_ReturnRoster_FirstLine_Choice1>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply1>"Right. Once an operation ends, that comes first. Hurt ones to the repair bay, whole ones to the chargers. I just need to know where each of them is."\n\nSortie closes the kill report and moves the return column to the top.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply1>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice2>"If they have no names, write down every call sign at least."</MaidnoidAdventures_ReturnRoster_FirstLine_Choice2>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply2>"Good. Even at the same spec, each one should have something to be called by. Easier to find them that way."\n\nSortie adds the call signs used around the colony beside the production numbers. Lines that held only digits grow a little longer.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply2>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice3>"Don't close the report until the last one is on a charger."</MaidnoidAdventures_ReturnRoster_FirstLine_Choice3>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply3>"I like that. Finishing properly matters more than finishing fast."\n\nSortie takes her hand off the confirm button and leaves the last row of the roster open for whoever is still on the way back.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply3>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_CompleteLabel>Return roster</MaidnoidAdventures_ReturnRoster_FirstLine_CompleteLabel>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_CompleteText>With the last return signal confirmed, Sortie saves the roster. She does not delete Unica's recovery notice; she pins it alongside. So that no one forgets what was counted as property, and what was not counted at all.\n\n"This roster is full. Next time we go further out, but there too, we count the names that came back first."</MaidnoidAdventures_ReturnRoster_FirstLine_CompleteText>
+
+  <!-- ===== Chapter 3, part 6 - Who owns ST-06 ===== -->
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Pending>Waiting for a moment to answer the two demands</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Pending>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Waiting>Magna is waiting for an answer</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Waiting>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Title>Who owns ST-06</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Title>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Intro>Armaments Director: "ST-06 is a fortress weapon built by Shenlong Heavy Industries. Return the field-operating unit and any remaining access rights."\n\nChief Appraiser: "A drawn-out ownership dispute only lowers the value. Unica will take it as it stands. Losses to the armament will be excluded from the appraisal."\n\nSteelmorgan: "Both documents explain where Magna came from. Neither explains where she will remain. That conclusion has to come from her."\n\nMagna glares at the two titles on the screen in turn, then looks over at the handler.</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Intro>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice1>"Magna will answer for herself."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice1>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply1>"Yeah. It's about me. Nobody else needs to talk for me."\n\nMagna steps up to the channel.\n\n"Both of you listen. I'm staying here. I don't stop existing because I fell off your ledger, and I don't become your property again because you picked up the name."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply1>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice2>"Nobody here goes on a sale list."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice2>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply2>"You say it so grandly. Makes me itch."\n\nMagna looks away, then glares back at the channel.\n\n"You're right though. I'm not for sale and I'm not going back. Tear the appraisal up between yourselves."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply2>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice3>"If they want her that badly, tell them to come collect her."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice3>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply3>"Ha. That one I like. They already have the coordinates, so no excuses."\n\nMagna laughs roughly and closes the firing solution.\n\n"But if you come and get beaten again, there are no returns. Don't make me say it twice."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply3>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteLabel>Appraisal withheld</MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteLabel>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteText>The armaments director cuts the channel without withdrawing the demand, and the chief appraiser leaves only a short note: appraisal withheld. Magna files both documents under her own combat record. Not because she accepts the claim, but to keep a record that she refused it herself.\n\nMagna finds her own name on the return roster, leaves the affiliation column as it is, and re-registers only her current coordinates to the colony.\n\nSteelmorgan: "You separated origin from choice. A good answer does not come from someone deciding for you. It comes from a conclusion you can carry."\n\nMagna: "Class over? Then let's rest. I ran plenty today, even in the small frame."</MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteText>
+
+</LanguageData>

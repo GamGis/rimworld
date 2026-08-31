@@ -125,7 +125,16 @@ namespace MaidnoidAdventures
 
         // 회상 임무. 기체가 과거의 한 장면으로 들어갔다 나온다.
         // 900 번대를 회상 전용으로 비워 둔다. 아주르 회상도 여기에 들어온다.
-        SortieTraumaOvercome = 900
+        SortieTraumaOvercome = 900,
+
+        // 본편 연결축 `회수 목록에 없는 이름`. 1,000 번대를 이 축 전용으로 둔다.
+        //
+        // 이 축의 편들은 다음 장을 열지 않는다. 각 장의 마지막 본편 뒤에 병렬로
+        // 열리고, 아무 편도 이 마일스톤을 선행 조건으로 요구하지 않는다. 그래서
+        // 이 축을 건너뛰어도 캠페인 진행이 막히지 않는다. 진행 중인 저장에서도
+        // 안전하게 나타난다.
+        ReturnRosterOpened = 1000,
+        MagnaOwnershipDeclared = 1001
     }
 
     internal static class MaidnoidCampaignUtility

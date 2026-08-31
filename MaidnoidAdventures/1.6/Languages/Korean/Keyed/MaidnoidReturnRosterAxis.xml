@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 1장 10편 - 명단의 첫 줄 ===== -->
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Pending>귀환 명단을 작성할 시간을 기다리는 중</MaidnoidAdventures_ReturnRoster_FirstLine_Pending>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Waiting>솔티라이언이 답을 기다리는 중</MaidnoidAdventures_ReturnRoster_FirstLine_Waiting>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Title>명단의 첫 줄</MaidnoidAdventures_ReturnRoster_FirstLine_Title>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Intro>“신 셴롱 쪽은 잃은 애들을 운송 손실이라고 적었고, 유니카는 현지에서 만든 애들은 재산도 아니래. 말은 다른데 계산하는 건 똑같네.”\n\n솔티는 빈 명단을 띄워 놓고 충전대 쪽을 다시 바라봅니다.\n\n“우리는 반대로 적자. 몇 기를 부쉈는지보다, 누가 돌아왔는지부터.”</MaidnoidAdventures_ReturnRoster_FirstLine_Intro>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice1>“격파 수보다 돌아온 수부터 적자.”</MaidnoidAdventures_ReturnRoster_FirstLine_Choice1>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply1>“응. 작전이 끝났으면 그게 먼저지. 다친 애는 정비실, 멀쩡한 애는 충전대. 어디에 있는지만 확인되면 돼.”\n\n솔티는 전과 보고서를 닫고 귀환 확인란을 맨 위로 옮깁니다.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply1>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice2>“이름이 없으면 호출명이라도 전부 남겨 두자.”</MaidnoidAdventures_ReturnRoster_FirstLine_Choice2>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply2>“좋아. 같은 규격이어도 부를 이름은 하나씩 있어야 찾기 쉽잖아.”\n\n솔티는 생산 번호 옆에 정착지에서 쓰던 호출명을 덧붙입니다. 숫자뿐이던 줄이 조금씩 길어집니다.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply2>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Choice3>“마지막 기체가 충전대에 들어올 때까지 보고를 닫지 말자.”</MaidnoidAdventures_ReturnRoster_FirstLine_Choice3>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_Reply3>“그거 좋다. 빨리 끝내는 것보다 제대로 끝내는 게 중요하니까.”\n\n솔티는 완료 버튼에서 손을 떼고, 늦게 돌아오는 기체를 위해 명단의 마지막 칸을 비워 둡니다.</MaidnoidAdventures_ReturnRoster_FirstLine_Reply3>
+
+  <MaidnoidAdventures_ReturnRoster_FirstLine_CompleteLabel>귀환 명단</MaidnoidAdventures_ReturnRoster_FirstLine_CompleteLabel>
+  <MaidnoidAdventures_ReturnRoster_FirstLine_CompleteText>마지막 귀환 신호가 확인되자 솔티라이언은 명단을 저장합니다. 유니카의 회수 고지는 삭제하지 않고 그 옆에 붙여 둡니다. 무엇을 재산으로 셌는지, 무엇을 세지도 않았는지 잊지 않기 위해서입니다.\n\n“이번 명단은 다 찼어. 다음에는 더 멀리 나가야겠지만, 거기서도 돌아온 이름부터 세자.”</MaidnoidAdventures_ReturnRoster_FirstLine_CompleteText>
+
+  <!-- ===== 3장 6편 - ST-06의 소유권 ===== -->
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Pending>두 세력의 요구에 답할 시간을 기다리는 중</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Pending>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Waiting>마그나가 답을 기다리는 중</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Waiting>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Title>ST-06의 소유권</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Title>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Intro>무장 상무: “ST-06은 셴롱 중공이 건조한 요새병기다. 현지 운용 기체와 남은 접속 권한을 반환하라.”\n\n수석 감정관: “반환 분쟁이 길어지면 가치만 떨어집니다. 유니카가 현 상태로 인수하죠. 무장 손실분은 감정가에서 제외하겠습니다.”\n\n스틸모르건: “두 문서는 마그나가 어디에서 왔는지는 설명합니다. 하지만 지금 어디에 남을지는 설명하지 못하는군요. 그 결론은 당사자가 말씀해야겠지요.”\n\n마그나는 화면 속 두 직함을 번갈아 노려보다가 통제관 쪽으로 고개를 돌립니다.</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Intro>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice1>“대답은 마그나가 직접 할 거야.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice1>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply1>“그래. 내 얘긴데 남이 대신 떠들 필요 없지.”\n\n마그나는 회선 앞으로 한 걸음 나섭니다.\n\n“둘 다 잘 들어. 난 여기 남아. 네들 장부에서 빠졌다고 내가 사라지는 것도 아니고, 이름을 주워 갔다고 다시 네들 물건이 되는 것도 아니야.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply1>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice2>“여기서는 누구도 매매 목록에 올리지 않아.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice2>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply2>“거창하게 말하네. 괜히 낯간지럽게.”\n\n마그나는 시선을 피했다가 다시 회선을 노려봅니다.\n\n“그래도 맞는 말이야. 팔 생각도, 돌아갈 생각도 없어. 감정표는 네들끼리 찢어 먹어.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply2>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice3>“그렇게 탐나면 직접 데리러 와 보라고 해.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Choice3>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply3>“하, 그건 마음에 드네. 좌표는 이미 알 테니까 핑계도 없겠지.”\n\n마그나는 거칠게 웃고 포격 계산창을 닫습니다.\n\n“대신 와서 또 두들겨 맞아도 반품은 없다. 두 번 말하게 하지 마.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_Reply3>
+
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteLabel>감정 보류</MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteLabel>
+  <MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteText>무장 상무는 반환 요구를 철회하지 않은 채 회선을 끊고, 수석 감정관은 감정 보류라는 짧은 문구만 남깁니다. 마그나는 두 문서를 모두 자기 전투 기록 아래에 보관합니다. 소유권을 인정해서가 아니라, 자신이 직접 거절했다는 기록을 남기기 위해서입니다.\n\n마그나는 귀환 명단에서 자기 이름을 찾아 소속란은 그대로 두고, 현재 좌표만 정착지로 다시 등록합니다.\n\n스틸모르건: “출처와 선택을 구분하셨군요. 좋은 답은 누가 대신 정해 주는 것이 아니라, 자신이 책임질 수 있는 결론에서 나옵니다.”\n\n마그나: “수업 끝났으면 쉬자. 오늘은 작은 기체로도 충분히 많이 뛰었어.”</MaidnoidAdventures_ReturnRoster_MagnaOwnership_CompleteText>
+
+</LanguageData>
