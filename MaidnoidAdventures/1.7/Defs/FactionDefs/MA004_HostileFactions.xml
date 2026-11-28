@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004: 몰락한 셴롱·메리 유니카의 후계를 자칭하는 두 변방 세력.
+       실버테크와 정면으로 붙으면 상대가 안 되지만, 변방계에서는 시판 카피 메이드노이드와 사병으로 설친다.
+       둘 다 영구 적대(화해 불가). 겉으로는 협력하지만 서로 뒤통수를 노리며, 엔딩 무렵 내분으로 자멸한다(후속 이벤트).
+       라벨/설명은 한국어 기본, 영어는 DefInjected. 세력 아이콘은 임시로 바닐라 텍스처 재사용.
+       카피 메이드노이드 PawnKind는 원작 캐릭터 모드에 MayRequire 소프트 참조 — 미로드 시 인간 구성만 남는다. -->
+
+  <!-- ============ 유니카 재건 선단 (메리 유니카 후계) ============ -->
+  <FactionDef>
+    <defName>MaidnoidAdventures_UnicaReclamation</defName>
+    <label>유니카 재건 선단</label>
+    <description>도산한 행성개척기업 메리 유니카의 잔당과 유산 회수업자들이 뭉친 변방 선단입니다. 파괴된 셰퍼디를 십자포화로 지워 버린 옛 회사의 후계를 자칭하며, 시중에서 사들인 구버전 카피 메이드노이드를 도구처럼 부립니다. 돈과 장비만 맞으면 출신 종족을 묻지 않고 현지 용병도 받아들입니다. 실버테크와 정면으로 맞설 힘은 없지만, 변방계에서는 회수한 잔해와 열화 복제품으로 그럭저럭 위세를 부립니다.\n\n원래의 메리 유니카도 태생부터 반듯한 기업은 아니었습니다. 여기저기서 흘러든 우주 해적 잡탕에 셈이 밝은 자 하나가 섞여 들어, 정식 간판을 걸고 법을 어길랑 말랑 하는 선에서 돈을 벌던 조직이었습니다. 후계를 자칭하는 이들이 물려받은 것도 기술이 아니라 그 방식입니다. 서류와 감정서를 앞세우지만, 결국 하는 일은 남의 것을 뜯어내는 것입니다.</description>
+    <pawnSingular>선단원</pawnSingular>
+    <pawnsPlural>선단원들</pawnsPlural>
+    <listOrderPriority>12</listOrderPriority>
+    <settlementGenerationWeight>0.5</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>62</configurationListOrderPriority>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>선단장</leaderTitle>
+    <!-- fixedLeaderKinds는 세력 지도자 생성에만 쓰이며 일반 습격 옵션에는 들어가지 않는다. -->
+    <fixedLeaderKinds>
+      <li>MaidnoidAdventures_UnicaFleetDirector</li>
+    </fixedLeaderKinds>
+    <!-- permanentEnemy(true)는 플레이어뿐 아니라 "모든" 세력에 -100을 주므로 두 후계 세력이 서로도 적대가 된다
+         (Faction.GetInitialGoodwill 확인). 겉으로는 협력하는 잠정 동맹이어야 하므로, 상대 세력만 예외로 둔
+         permanentEnemyToEveryoneExcept 를 쓴다. 목록에 없는 플레이어에게는 여전히 -100 영구 적대이고
+         우호도 변경도 차단된다(Faction.TryAffectGoodwillWith). 엔딩 내분 이벤트에서 이 관계를 적대로 뒤집는다. -->
+    <permanentEnemyToEveryoneExcept>
+      <li>MaidnoidAdventures_NeoShenlong</li>
+    </permanentEnemyToEveryoneExcept>
+    <techLevel>Spacer</techLevel>
+    <!-- 메리 유니카 잔당은 출신을 가리지 않는 변방 해적 잡탕이다.
+         아래 합계의 나머지는 베이스라이너로 자동 배정된다. -->
+    <xenotypeSet>
+      <xenotypeChances>
+        <Waster>0.12</Waster>
+        <Impid>0.12</Impid>
+        <Pigskin>0.12</Pigskin>
+        <Yttakin>0.06</Yttakin>
+        <Dirtmole>0.05</Dirtmole>
+        <Genie>0.04</Genie>
+        <Neanderthal>0.04</Neanderthal>
+        <Hussar>0.03</Hussar>
+        <Highmate>0.01</Highmate>
+        <Starjack MayRequire="Ludeon.RimWorld.Odyssey">0.02</Starjack>
+      </xenotypeChances>
+    </xenotypeSet>
+    <!-- 전용 문화: 인물 이름(성 우선)과 지도자 칭호를 세력 컨셉에 맞춘다. -->
+    <allowedCultures><li>MaidnoidAdventures_CultureUnica</li></allowedCultures>
+    <factionIconPath>World/WorldObjects/Expanding/Salvagers</factionIconPath>
+    <!-- settlementTexturePath 는 기본값이 null 이라 반드시 명시해야 한다. 없으면 월드 렌더에서
+         Settlement.Material 이 매 프레임 ArgumentNullException 을 던져 정상 진행이 불가능하다. -->
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionNameMaker>MaidnoidAdventures_NamerFactionUnica</factionNameMaker>
+    <settlementNameMaker>MaidnoidAdventures_NamerSettlementUnica</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.20, 0.42, 0.40)</li>
+      <li>(0.45, 0.70, 0.66)</li>
+    </colorSpectrum>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Pirate</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <raidLootMaker>PirateRaidLootMaker</raidLootMaker>
+    <raidLootValueFromPointsCurve>
+      <points>
+        <li>(35, 15)</li>
+        <li>(100, 120)</li>
+        <li>(1000, 500)</li>
+        <li>(2000, 800)</li>
+        <li>(4000, 1000)</li>
+      </points>
+    </raidLootValueFromPointsCurve>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0,35)</li>
+        <li>(70, 50)</li>
+        <li>(700, 100)</li>
+        <li>(1300, 150)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <!-- 전용 인간 편제. 수가 많은 회수 인력 + 드문 현장 간부.
+               수석 감정관과 선단장은 퀘스트/지도자 전용이므로 이 목록에 넣지 않는다. -->
+          <MaidnoidAdventures_UnicaSalvageGunner>20</MaidnoidAdventures_UnicaSalvageGunner>
+          <MaidnoidAdventures_UnicaSeizureEnforcer>5</MaidnoidAdventures_UnicaSeizureEnforcer>
+          <MaidnoidAdventures_UnicaFleetMarksman>3</MaidnoidAdventures_UnicaFleetMarksman>
+          <Grenadier_Destructive>1</Grenadier_Destructive>
+          <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
+          <!-- 카피 메이드노이드 — 유니카 계열: 인양·하역·노동 기체를 개조해 소모품처럼 투입한다.
+               수적으로 밀고 오는 잡졸만 사용한다. 넘버링·서사·외전 진화형·고위 기체와
+               U(커스텀) 사양은 제외한다(열화 구버전 카피 컨셉). 각 캐릭터 모드에 소프트 참조. -->
+          <!-- 가중치는 배양 재료(서브코어 등급 + 레시피 등급)에 반비례한다. 원작 combatPower 는
+               레이드레이븐(96)처럼 실제 위력을 크게 벗어나는 경우가 있어 척도로 쓰지 않는다. -->
+          <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>  <!-- Light/Basic, 주력 양산기 -->
+          <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>         <!-- Medium/Regular -->
+          <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>         <!-- Medium/High -->
+          <MaidnoidAdventures_EnemyArtemis MayRequire="silversol.consti">3</MaidnoidAdventures_EnemyArtemis>
+        </options>
+      </li>
+      <!-- GenStep_Outpost와 실제 세력 정착지는 Combat이 아니라 Settlement 편성을 요청한다.
+           일반 습격과 같은 전투 정체성을 유지한다. 관리직은 이 무작위 목록에서도 제외하고,
+           4장 전용 해체장의 GenStep이 수석 감정관 한 명을 포인트 안에서 확정 배치한다. -->
+      <li>
+        <kindDef>Settlement</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MaidnoidAdventures_UnicaSalvageGunner>20</MaidnoidAdventures_UnicaSalvageGunner>
+          <MaidnoidAdventures_UnicaSeizureEnforcer>5</MaidnoidAdventures_UnicaSeizureEnforcer>
+          <MaidnoidAdventures_UnicaFleetMarksman>3</MaidnoidAdventures_UnicaFleetMarksman>
+          <Grenadier_Destructive>1</Grenadier_Destructive>
+          <MaidnoidAdventures_UnicaRecoveryForeman>2</MaidnoidAdventures_UnicaRecoveryForeman>
+          <Mech_Marinecrew MayRequire="silversol.marina">12</Mech_Marinecrew>
+          <Mech_Lenoire MayRequire="silversol.consti">4</Mech_Lenoire>
+          <Mech_Primera MayRequire="silversol.consti">2</Mech_Primera>
+          <MaidnoidAdventures_EnemyArtemis MayRequire="silversol.consti">3</MaidnoidAdventures_EnemyArtemis>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <!-- ============ 신 셴롱 상회 (셴롱 중공 후계) ============ -->
+  <FactionDef>
+    <defName>MaidnoidAdventures_NeoShenlong</defName>
+    <label>신 셴롱 상회</label>
+    <description>우주전함째 증발한 셴롱 중공의 이름을 주워 든 변방 무장 상회입니다. 옛 셴롱의 중공업 기술은 흉내조차 내지 못하지만, 노획한 병기와 시판 카피 메이드노이드를 앞세워 변방 항로를 뜯어먹습니다. 유니카 재건 선단과 겉으로는 손을 잡았지만, 서로가 서로의 유산을 노리는 잠정 동맹일 뿐입니다.\n\n옛 셴롱 중공은 느리지만 압도적인 중장갑 병기를 주력으로 삼던 회사였습니다. 그러다 질량을 가리지 않고 공간도약을 시키는 기술을 우연히 손에 넣자, 검증도 마치지 않고 그대로 꽂아 실버테크에 시비를 걸었고, 결국 함대째 증발했습니다. 후계를 자칭하는 이들이 물려받은 것은 그 중장갑 취향뿐입니다. 정작 손에 쥔 것은 시중에서 사들인 값싼 카피 기체뿐이라, 적당히 무겁고 대포가 달려 있으면 무엇이든 끌고 나옵니다.\n\n이들이 가장 목소리를 높이는 대목은 마그나 포트리스입니다. 그 차원포격 병기는 분명 옛 셴롱이 만든 것이니 정당한 소유주는 자기들이며, 실버테크가 가로챈 것을 돌려받아야 한다는 주장입니다. 실제 목적은 반환이 아니라 역설계입니다. 한 대만 손에 넣으면 옛 중공업의 영광을 되찾을 수 있다고 믿으며, 그 한 대를 위해서라면 무엇이든 할 자들입니다.</description>
+    <pawnSingular>상회원</pawnSingular>
+    <pawnsPlural>상회원들</pawnsPlural>
+    <listOrderPriority>11</listOrderPriority>
+    <settlementGenerationWeight>0.5</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxCountAtGameStart>1</maxCountAtGameStart>
+    <maxConfigurableAtWorldCreation>9999</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>61</configurationListOrderPriority>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>회주</leaderTitle>
+    <!-- 회주는 실제 세계 세력 지도자 한 명으로 생성하며 일반 습격에서는 뽑지 않는다. -->
+    <fixedLeaderKinds>
+      <li>MaidnoidAdventures_ShenlongGuildmaster</li>
+    </fixedLeaderKinds>
+    <!-- 위 세력 주석 참고. 유니카 재건 선단만 예외로 두어 서로는 중립(잠정 동맹), 플레이어에게는 영구 적대. -->
+    <permanentEnemyToEveryoneExcept>
+      <li>MaidnoidAdventures_UnicaReclamation</li>
+    </permanentEnemyToEveryoneExcept>
+    <techLevel>Spacer</techLevel>
+    <!-- 상회도 여러 인간 제노타입을 고용하지만, 유니카보다 보수적으로 운용한다.
+         아래 합계의 나머지는 베이스라이너로 자동 배정된다. -->
+    <xenotypeSet>
+      <xenotypeChances>
+        <Pigskin>0.18</Pigskin>
+        <Waster>0.10</Waster>
+        <Impid>0.10</Impid>
+        <Yttakin>0.06</Yttakin>
+        <Neanderthal>0.05</Neanderthal>
+        <Dirtmole>0.04</Dirtmole>
+        <Hussar>0.03</Hussar>
+        <Genie>0.02</Genie>
+        <Starjack MayRequire="Ludeon.RimWorld.Odyssey">0.02</Starjack>
+      </xenotypeChances>
+    </xenotypeSet>
+    <!-- 전용 문화: 상단 직함 + 거친 별칭. -->
+    <allowedCultures><li>MaidnoidAdventures_CultureShenlong</li></allowedCultures>
+    <factionIconPath>World/WorldObjects/Expanding/PirateOutpost</factionIconPath>
+    <!-- settlementTexturePath 미지정 시 월드 렌더 크래시(위 세력 주석 참고). -->
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionNameMaker>MaidnoidAdventures_NamerFactionShenlong</factionNameMaker>
+    <settlementNameMaker>MaidnoidAdventures_NamerSettlementShenlong</settlementNameMaker>
+    <colorSpectrum>
+      <li>(0.62, 0.16, 0.12)</li>
+      <li>(0.90, 0.52, 0.30)</li>
+    </colorSpectrum>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Pirate</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <raidLootMaker>PirateRaidLootMaker</raidLootMaker>
+    <raidLootValueFromPointsCurve>
+      <points>
+        <li>(35, 15)</li>
+        <li>(100, 120)</li>
+        <li>(1000, 500)</li>
+        <li>(2000, 800)</li>
+        <li>(4000, 1000)</li>
+      </points>
+    </raidLootValueFromPointsCurve>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0,35)</li>
+        <li>(70, 50)</li>
+        <li>(700, 100)</li>
+        <li>(1300, 150)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <!-- 전용 인간 편제. 유니카보다 적지만 기본 방어구와 화력이 무겁다.
+               무장 상무와 회주는 거점/지도자 전용이므로 일반 습격에서 제외한다. -->
+          <MaidnoidAdventures_ShenlongRouteGuard>8</MaidnoidAdventures_ShenlongRouteGuard>
+          <MaidnoidAdventures_ShenlongDeckBoarder>8</MaidnoidAdventures_ShenlongDeckBoarder>
+          <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
+          <Grenadier_Destructive>2</Grenadier_Destructive>
+          <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
+          <!-- 카피 메이드노이드 — 셴롱 계열: 값싼 비행·채굴·양산 기체에 시판 무장을 달아 투입한다.
+               유니카(해양·노동)와 로스터가 겹치지 않게 분리했다.
+               U(커스텀) 사양·넘버링·서사·외전 진화형·고위 기체는 제외한다. -->
+          <!-- 레이드레이븐은 제외한다: HE/소이/EMP 폭격 3종을 가진 광역 폭격기인데 원작 combatPower가 96뿐이라
+               습격 포인트가 심하게 과소평가된다(여러 대가 동시에 뜰 수 있음). 원작 def의 수치를 우리가 고치면
+               다른 모드 밸런스를 건드리므로, 적 로스터에서 빼는 쪽을 택했다.
+               슈라이크(채굴)·허니윙(비행)은 비전투 능력이라 잡졸로 적정, 페닉시아는 cp 270의 정상 전투 비행체. -->
+          <!-- 위 세력과 같은 기준(배양 재료 반비례). 고유 ST-06 마그나의 복제 적은 사용하지 않는다. -->
+          <MaidnoidAdventures_EnemyHoneywing MayRequire="silversol.Azur">6</MaidnoidAdventures_EnemyHoneywing>
+          <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>     <!-- Light/Basic -->
+          <MaidnoidAdventures_EnemyShurike MayRequire="silversol.Azur">4</MaidnoidAdventures_EnemyShurike>
+          <MaidnoidAdventures_EnemyIskorka MayRequire="silversol.consti">1</MaidnoidAdventures_EnemyIskorka>
+        </options>
+      </li>
+      <!-- 위와 같은 Settlement 보강. 관리직은 무작위 정착지 편성에서도 제외하고,
+           4장 중계항의 GenStep이 무장 상무 한 명을 포인트 안에서 확정 배치한다. -->
+      <li>
+        <kindDef>Settlement</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <MaidnoidAdventures_ShenlongRouteGuard>8</MaidnoidAdventures_ShenlongRouteGuard>
+          <MaidnoidAdventures_ShenlongDeckBoarder>8</MaidnoidAdventures_ShenlongDeckBoarder>
+          <MaidnoidAdventures_ShenlongHeavyGunner>6</MaidnoidAdventures_ShenlongHeavyGunner>
+          <Grenadier_Destructive>2</Grenadier_Destructive>
+          <MaidnoidAdventures_ShenlongRouteOverseer>2</MaidnoidAdventures_ShenlongRouteOverseer>
+          <MaidnoidAdventures_EnemyHoneywing MayRequire="silversol.Azur">6</MaidnoidAdventures_EnemyHoneywing>
+          <Mech_LionSpawn MayRequire="silversol.sortie">5</Mech_LionSpawn>
+          <MaidnoidAdventures_EnemyShurike MayRequire="silversol.Azur">4</MaidnoidAdventures_EnemyShurike>
+          <MaidnoidAdventures_EnemyIskorka MayRequire="silversol.consti">1</MaidnoidAdventures_EnemyIskorka>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+</Defs>

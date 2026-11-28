@@ -189,8 +189,26 @@ namespace MaidnoidAdventures
             if (!IsScenario
                 || pawn == null
                 || pawn.Dead
-                || pawn.Faction != Faction.OfPlayer
-                || !TryFindLineage(pawn.def, out MaidnoidOriginalLineageDef lineage))
+                || pawn.Faction != Faction.OfPlayer)
+            {
+                return false;
+            }
+
+            // 통합 개조는 원본 기록을 새 기체로 먼저 옮긴 뒤 스폰한다.
+            // 그 기체가 구버전의 별도 계보에도 등록돼 있더라도 같은 Pawn을
+            // 두 번째 오리지널로 다시 등록하지 않는다.
+            MaidnoidOriginalRecord pawnRecord = FindOriginal(pawn);
+            if (pawnRecord != null)
+            {
+                pawnRecord.State = MaidnoidOriginalState.Active;
+                UpdateLastKnown(pawnRecord, pawn);
+                EnsureOriginalMarker(pawn);
+                return false;
+            }
+
+            if (!TryFindLineage(
+                    pawn.def,
+                    out MaidnoidOriginalLineageDef lineage))
             {
                 return false;
             }
@@ -625,6 +643,15 @@ namespace MaidnoidAdventures
                 endingOriginalRosterInitialized = true;
                 return;
             }
+
+            // 현재 Def에서 더는 엔딩 필수가 아닌 구형 계보를 기존 저장의
+            // 귀환 명단에서도 제거한다. 레드나이트처럼 별도 기체 전제를
+            // 철회한 계보가 소실 상태로 남아 엔딩을 영구 봉쇄하면 안 된다.
+            var requiredSet = new HashSet<string>(
+                requiredLineages,
+                StringComparer.Ordinal);
+            endingOriginalLineageDefNames.RemoveAll(
+                defName => !requiredSet.Contains(defName));
 
             // 엔딩 구현 전 저장도 현재 로드된 전 외전을 완주할 수 있다.
             // 그 외전의 필수 참가자(프리메라·모르건)를 명단에서만 면제하면

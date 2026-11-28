@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 무효 월드 타일을 가진 포켓맵 전용 생물군계.
+       야생 식물이 하나도 없으므로 FinalizeInit이 월드 기후 캐시를 조회하지 않는다.
+       원래 지도와 같은 실제 타일을 빌리면 Dubs Bad Hygiene가 두 지도를 같은 배관망으로
+       오인하므로, 회상 지도는 끝까지 PlanetTile.Invalid를 유지한다. -->
+  <BiomeDef>
+    <defName>MaidnoidAdventures_RecallBiome</defName>
+    <label>회상의 자리</label>
+    <description>실재하는 장소가 아니라 한 기체의 기억이 재구성한 황량한 전장입니다.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildAnimalsCanWanderInto>false</wildAnimalsCanWanderInto>
+    <movementDifficulty>1</movementDifficulty>
+    <terrainsByFertility>
+      <li><terrain>Sand</terrain><min>-999</min><max>0.45</max></li>
+      <li><terrain>Soil</terrain><min>0.45</min><max>0.90</max></li>
+      <li><terrain>SoilRich</terrain><min>0.90</min><max>999</max></li>
+    </terrainsByFertility>
+    <baseWeatherCommonalities>
+      <Clear>1</Clear>
+    </baseWeatherCommonalities>
+  </BiomeDef>
+
+  <!-- 회상 임무 전용 포켓맵.
+       바닐라 `MapCommonBase` 를 상속하지 않는다. 그쪽은 도로, 간헐천, 동물, 시나리오 파트까지
+       올려 두어 회상 장면에 어울리지 않는 것들이 함께 나온다.
+       여기서는 지형과 잔해만 남기고 나머지를 걷어 낸다.
+
+       DLC 젠스텝은 쓰지 않는다. 확장팩이 없는 사용자에게도 이 임무는 열려야 한다.
+
+       Fog 를 넣지 않는다. 이 임무의 1막은 환영이 통제관에게 걸어오는 것을 플레이어가
+       보고 있어야 성립한다. 안개가 있으면 그 접근이 보이지 않아 연출이 죽는다. -->
+  <MapGeneratorDef>
+    <defName>MaidnoidAdventures_RecallMap</defName>
+    <label>회상</label>
+    <isUnderground>false</isUnderground>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <pocketMapProperties>
+      <biome>MaidnoidAdventures_RecallBiome</biome>
+      <temperature>18</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>ElevationFertility</li>
+      <li>Terrain</li>
+      <li>RocksFromGrid_NoMinerals</li>
+      <!-- 일부 지형 모드는 RockChunks 후처리에서 시작 지점이 이미 정해졌다고 가정한다. -->
+      <li>FindPlayerStartSpot</li>
+      <li>RockChunks</li>
+      <li>ScatterRuinsSimple</li>
+      <li>MaidnoidAdventures_RecallEchoes</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_RecallEchoes</defName>
+    <order>800</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRecallEchoes" />
+  </GenStepDef>
+
+</Defs>

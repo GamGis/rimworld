@@ -2,9 +2,8 @@
 <Defs>
   <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Biotech">
     <defName>MaidnoidAdventures_MechlinkRelay</defName>
-    <label>실버테크 원격 회선 중계기</label>
-    <description>여분의 메크링크를 고정식 인증 회선으로 전환한 실버테크 중계기입니다. 전력이 공급되는 동안 같은 정착지에서 메이드노이드 모험 시나리오의 임무 통신, 생산 인증, 전선 보고를 처리합니다. 메카나이터 능력이나 대역폭, 메카노이드 통제권은 제공하지 않습니다.</description>
-    <thingClass>MaidnoidAdventures.Building_MaidnoidMechlinkRelay</thingClass>
+    <label>폐기된 원격 회선 중계기</label>
+    <description>이전 규격의 원격 회선 중계기입니다. 현재는 임무 통신이나 생산 인증을 처리하지 않습니다. 기존 저장의 건물을 안전하게 정리하기 위한 잔재이며, 새로 건설할 수 없습니다.</description>
     <graphicData>
       <texPath>Things/Building/Misc/MechbandAntenna</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -22,11 +21,6 @@
     <thingCategories>
       <li>BuildingsMisc</li>
     </thingCategories>
-    <placeWorkers>
-      <li>MaidnoidAdventures.PlaceWorker_MaidnoidMechlinkRelay</li>
-    </placeWorkers>
-    <designationCategory>Biotech</designationCategory>
-    <uiOrder>2451</uiOrder>
     <building>
       <ai_chillDestination>false</ai_chillDestination>
       <buildingTags>
@@ -44,16 +38,5 @@
       <Steel>100</Steel>
       <ComponentIndustrial>4</ComponentIndustrial>
     </costList>
-    <researchPrerequisites>
-      <li>StandardMechtech</li>
-    </researchPrerequisites>
-    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
-    <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <basePowerConsumption>200</basePowerConsumption>
-      </li>
-      <li Class="CompProperties_Flickable" />
-    </comps>
   </ThingDef>
 </Defs>

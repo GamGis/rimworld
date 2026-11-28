@@ -4,11 +4,41 @@
     <defName>MechLovers_Affection</defName>
     <label>&#xB2E4;&#xC815;&#xD55C; &#xC190;&#xAE38;</label>
     <workerClass>MechLovers.InteractionWorker_MechAffection</workerClass>
-    <symbol>Things/Mote/SpeechSymbols/Love</symbol>
+    <symbol>Things/Mote/SpeechSymbols/Romance</symbol>
     <logRulesInitiator>
       <rulesStrings>
         <li>r_logentry->[INITIATOR_nameDef](&#xC774;)&#xAC00; [RECIPIENT_nameDef]&#xC5D0;&#xAC8C; &#xB2E4;&#xC815;&#xD558;&#xAC8C; &#xB2E4;&#xAC00;&#xC130;&#xB2E4;.</li>
         <li>r_logentry->[INITIATOR_nameDef](&#xC774;)&#xAC00; [RECIPIENT_nameDef]&#xC758; &#xC190;&#xC744; &#xAC00;&#xB9CC;&#xD788; &#xC7A1;&#xC558;&#xB2E4;.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+  <InteractionDef>
+    <defName>MechLovers_MechGreeting</defName>
+    <label>메카의 인사</label>
+    <symbol>Things/Mote/SpeechSymbols/Chitchat</symbol>
+    <recipientThought>Chitchat</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]에게 짧은 신호음으로 인사했다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef] 쪽으로 몸을 돌려 말을 걸었다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]에게 오늘의 작업 기록을 들려주었다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef] 곁으로 다가와 안부를 물었다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 상태를 살피고 조용히 말을 붙였다.</li>
+      </rulesStrings>
+    </logRulesInitiator>
+  </InteractionDef>
+  <InteractionDef>
+    <defName>MechLovers_MechLoverGreeting</defName>
+    <label>연인의 인사</label>
+    <symbol>Things/Mote/SpeechSymbols/Romance</symbol>
+    <recipientThought>MechLovers_LoverGreeting</recipientThought>
+    <logRulesInitiator>
+      <rulesStrings>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef] 곁으로 다가와 살며시 몸을 기댔다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]에게만 들리는 낮은 신호음을 보냈다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 곁에 바짝 붙어 오늘 하루를 물었다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef]의 이름을 조용히 불렀다.</li>
+        <li>r_logentry->[INITIATOR_nameDef](이)가 [RECIPIENT_nameDef](을)를 향해 다정한 신호를 보냈다.</li>
       </rulesStrings>
     </logRulesInitiator>
   </InteractionDef>

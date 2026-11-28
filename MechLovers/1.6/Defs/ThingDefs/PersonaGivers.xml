@@ -20,8 +20,9 @@
       `Buyable` 이나 `All` 일 때만 true 를 반환한다. 그래서 All 로 바꿨다.
       이 한 줄이 빠지면 태그를 붙여도 상점에 뜨지 않는다.
 
-      ExoticMisc 는 변방 정착지, 변방 상단, 외래품 궤도 상선, 제국 상인이 모두 취급한다
-      (게임 Data 의 TraderKindDef 4개에서 확인). 특정 상인만 오길 기다리지 않아도 된다.
+      ExoticMisc 는 외지인 정착지(Base_Outlander_Standard), 희귀품 상인(Caravan_Outlander_Exotic),
+      희귀품 상선(Orbital_Exotic), 제국 정착지(Base_Empire_Standard)가 취급한다
+      (게임 Data 의 TraderKindDef 4개에서 확인). 일반 외지인 상단과 제국 상단·상선은 팔지 않는다.
     -->
     <tradeability>All</tradeability>
     <tradeTags>

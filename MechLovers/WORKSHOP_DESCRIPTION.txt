@@ -1,12 +1,14 @@
 [h1]Mechanoid Lovers[/h1]
 메카노이드를 단순한 도구가 아닌, 정착민과 관계를 맺을 수 있는 존재로 만드는 모드입니다.
 성격을 부여하고, 유대를 쌓고, 고백하고, 반지를 나누고, 결혼까지 할 수 있습니다.
-이 모드는 Opus 4.8, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
 
 [h2]성격[/h2]
 성격 주입기로 메카에게 7가지 성격 중 하나를 부여할 수 있습니다. [b]충성스러움, 새침함, 응석받이, 우아함, 상냥함, 성실함, 덜렁댐[/b]이 있습니다.
 [list]
-[*]무작위로 성격을 다시 뽑는 주입기와, 원하는 성격을 지정하는 전용 주입기
+[*][b]성격 재부여기[/b]: 성격을 무작위로 다시 뽑습니다. 정밀 조립 연구 후 조립 작업대에서 고급 부품 2개와 플라스틸 30으로 제작합니다
+[*][b]성격 부여기[/b]: 원하는 성격을 지정합니다. 제작할 수 없으며 외지인 정착지, 제국 정착지, 희귀품 상인, 희귀품 상선에서 구매할 수 있습니다
+[*]성격 시스템이 켜져 있으면 성격이 없는 메카에게는 고백할 수 없습니다. 설정에서 성격 시스템을 끄면 어떤 메카에게든 고백할 수 있습니다
 [*]성격은 건강 탭에 표시되며, 작업 속도 같은 능력치나 보호 격노, 고백 수락 확률에 영향을 줍니다
 [*](선택) [b]RimTalk[/b] 연동 시, 성격에 맞는 말투로 대사를 생성합니다
 [/list]
@@ -26,7 +28,8 @@
 [*]배정된 기체는 충전할 때 이곳으로 돌아와 정착민과 나란히 눕습니다
 [*]충전 중에는 몸을 따라 전류가 흐르는 표시가 보입니다
 [*]충전 속도는 충전기와 같지만 독성 폐기물이 나오지 않습니다. 대신 전력을 더 씁니다
-[*]기본 기계공학 연구가 필요하며, 경량과 중량 기체가 누울 수 있습니다
+[*]기본 기계공학 연구가 필요하며, 기본값으로 경량과 중형 기체가 누울 수 있습니다
+[*]설정에서 대형·초대형 기체도 사용할 수 있게 허용할 수 있습니다
 [/list]
 
 [h2]특징[/h2]
@@ -55,12 +58,14 @@
 [h1]Mechanoid Lovers[/h1]
 A mod that turns mechanoids from mere tools into beings that can form relationships with your colonists.
 Give them a personality, build a bond, confess your feelings, share a ring, and marry.
-This mod was developed with help from Opus 4.8, Opus 5, and GPT 5.5.
+This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
 
 [h2]Personalities[/h2]
 Use a personality injector to give a mech one of seven personalities: [b]Loyal, Prim, Clingy, Elegant, Kind, Diligent, or Clumsy[/b].
 [list]
-[*]A random-reroll injector, plus dedicated injectors for each specific personality
+[*][b]Persona reformatter[/b]: rerolls a random personality. Craft it at a fabrication bench after researching Fabrication, using 2 advanced components and 30 plasteel
+[*][b]Persona injectors[/b]: set the personality you choose. They can't be crafted. Buy them at outlander and Empire settlements, or from exotic goods traders, both caravans and orbital
+[*]While the personality system is on, a mech without a personality can't be confessed to. Turn it off in the mod settings to confess to any mech
 [*]Personalities show in the health tab and affect stats like work speed, along with protective rage and the chance of accepting a confession
 [*](Optional) with [b]RimTalk[/b] installed, mechs speak in a tone that matches their personality
 [/list]
@@ -80,7 +85,8 @@ A double bed that lets a mechanoid charge beside a colonist instead of at a char
 [*]An assigned mech returns here to charge and lies alongside the colonist
 [*]While charging you can see current running along its body
 [*]It charges as fast as a charger but produces no toxic waste, drawing more power instead
-[*]Needs basic mechtech; light and medium mechs fit
+[*]Needs basic mechtech; Light and Medium mechs fit by default
+[*]An optional setting allows Heavy and UltraHeavy mechs to use it as well
 [/list]
 
 [h2]Features[/h2]
@@ -110,7 +116,7 @@ A double bed that lets a mechanoid charge beside a colonist instead of at a char
 一个让机械族不再只是工具，而能与你的殖民者建立感情的Mod。
 赋予它性格、培养羁绊、向它告白、交换戒指，直至步入婚姻。
 
-本Mod在 Opus 4.8、Opus 5 与 GPT 5.5 的协助下开发完成。
+本Mod在 Claude Opus 5.5、Claude Fable 5.1、GPT Sol 6.1 与 GPT Astra 6 的协助下开发完成。
 
 虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3769513345]Mod[/url]！
 
@@ -118,7 +124,9 @@ A double bed that lets a mechanoid charge beside a colonist instead of at a char
 
 使用性格注入器，可为机械族赋予七种性格之一：[b]忠诚、高冷、黏人、优雅、温柔、勤勉、迷糊[/b]。
 [list]
-[*]提供随机重掷的注入器，以及对应每种性格的专属注入器
+[*]随机重掷性格的注入器：完成精密装配研究后，在精密装配台使用 2 个高级零部件和 30 玻璃钢制作
+[*]指定性格的专属注入器：无法制作，可在外来者定居点、帝国定居点，以及稀有品贸易商（商队与轨道商船）处购买
+[*]开启性格系统时，无法向没有性格的机械族告白。在Mod设置中关闭性格系统后，即可向任何机械族告白
 [*]性格会显示在健康标签页中，并影响工作速度等属性，以及护主狂怒与接受告白的几率
 [*]（可选）安装 [b]RimTalk[/b] 后，机械族会以符合其性格的语气说话
 [/list]

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- MA faction doctrine changes the battlefield architecture while retaining
+       the previous GenStep_Outpost threat budget and rewards. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaScoutCamp"]/genStep</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaScoutCamp"]/genStep</xpath>
+      <value>
+        <genStep Class="MaidnoidAdventures.GenStep_MaidnoidStructuredOutpost">
+          <layoutDef>MaidnoidAdventures_Layout_UnicaRelay</layoutDef>
+        </genStep>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaSupplyRelay"]/genStep</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaSupplyRelay"]/genStep</xpath>
+      <value>
+        <genStep Class="MaidnoidAdventures.GenStep_MaidnoidStructuredOutpost">
+          <layoutDef>MaidnoidAdventures_Layout_UnicaDepot</layoutDef>
+        </genStep>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_MagnaSignalRelaySite"]/genStep</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_MagnaSignalRelaySite"]/genStep</xpath>
+      <value>
+        <genStep Class="MaidnoidAdventures.GenStep_MaidnoidStructuredOutpost">
+          <layoutDef>MaidnoidAdventures_Layout_ShenlongRelay</layoutDef>
+        </genStep>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- Ranked campaign sites retain their required officers and specialist
+       reservation logic; the field below only selects their architecture. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_GraceWorkshop"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_GraceWorkshop"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_UnicaRelay</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShieldTrialOutpost"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShieldTrialOutpost"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_UnicaDepot</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_CinderGuardPost"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_CinderGuardPost"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_ShenlongRelay</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_SeniorArchive"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_SeniorArchive"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_ContestedArchive</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShepherdiTrail"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShepherdiTrail"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_ShenlongDepot</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaBreakingYard"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_UnicaBreakingYard"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_UnicaDepot</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShenlongTransitDepot"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_ShenlongTransitDepot"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_ShenlongDepot</layoutDef></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_LegacyFinalStronghold"]/genStep[not(layoutDef)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/GenStepDef[defName="MaidnoidAdventures_LegacyFinalStronghold"]/genStep</xpath>
+      <value><layoutDef>MaidnoidAdventures_Layout_JointStronghold</layoutDef></value>
+    </match>
+  </Operation>
+</Patch>

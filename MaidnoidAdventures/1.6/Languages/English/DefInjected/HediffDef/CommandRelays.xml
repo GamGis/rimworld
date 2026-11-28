@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.label>field maintenance command relay</MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.label>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.description>While recharging, directly overseen mechanoids repair 1 point of their most severe ordinary injury every 10 seconds with one implant, or every 5 seconds with two. It does not repair permanent injuries or restore missing parts.</MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.description>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.descriptionShort>Assists directly overseen mechanoids with repairs while recharging.</MaidnoidAdventures_FieldMaintenanceCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_FieldMaintenanceCommandLink.label>field maintenance command link</MaidnoidAdventures_FieldMaintenanceCommandLink.label>
+  <MaidnoidAdventures_FieldMaintenanceCommandLink.description>While recharging, this mech repairs 1 point of its most severe ordinary injury every 10 seconds with one relay in its overseer, or every 5 seconds with two. It does not repair permanent injuries or restore missing parts.</MaidnoidAdventures_FieldMaintenanceCommandLink.description>
+  <MaidnoidAdventures_FieldMaintenanceCommandLink.descriptionShort>Receiving self-maintenance routines from the overseer's relay.</MaidnoidAdventures_FieldMaintenanceCommandLink.descriptionShort>
+  <MaidnoidAdventures_FieldMaintenanceCommandLink.stages.0.label>10-second cycle</MaidnoidAdventures_FieldMaintenanceCommandLink.stages.0.label>
+  <MaidnoidAdventures_FieldMaintenanceCommandLink.stages.1.label>5-second cycle</MaidnoidAdventures_FieldMaintenanceCommandLink.stages.1.label>
+
+  <MaidnoidAdventures_ReturnRouteCommandRelayImplant.label>return route command relay</MaidnoidAdventures_ReturnRouteCommandRelayImplant.label>
+  <MaidnoidAdventures_ReturnRouteCommandRelayImplant.description>Directly overseen mechanoids move 20% faster while returning to a recharger or their overseer. It does not operate while drafted or fighting.</MaidnoidAdventures_ReturnRouteCommandRelayImplant.description>
+  <MaidnoidAdventures_ReturnRouteCommandRelayImplant.descriptionShort>Accelerates the return of directly overseen mechanoids.</MaidnoidAdventures_ReturnRouteCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_ReturnRouteCommandLink.label>return route command link</MaidnoidAdventures_ReturnRouteCommandLink.label>
+  <MaidnoidAdventures_ReturnRouteCommandLink.description>Movement speed is increased by 20% while returning to a recharger or overseer.</MaidnoidAdventures_ReturnRouteCommandLink.description>
+  <MaidnoidAdventures_ReturnRouteCommandLink.descriptionShort>The overseer's relay is accelerating this mech's return route.</MaidnoidAdventures_ReturnRouteCommandLink.descriptionShort>
+
+  <MaidnoidAdventures_TacticalSharingCommandRelayImplant.label>tactical sharing command relay</MaidnoidAdventures_TacticalSharingCommandRelayImplant.label>
+  <MaidnoidAdventures_TacticalSharingCommandRelayImplant.description>When directly overseen mechanoids attack the same enemy, each other mech attacking that target reduces their aiming delay and melee cooldown by 3%, up to 15%.</MaidnoidAdventures_TacticalSharingCommandRelayImplant.description>
+  <MaidnoidAdventures_TacticalSharingCommandRelayImplant.descriptionShort>Shares combat data between mechanoids attacking the same target.</MaidnoidAdventures_TacticalSharingCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_TacticalSharingCommandLink.label>tactical sharing command link</MaidnoidAdventures_TacticalSharingCommandLink.label>
+  <MaidnoidAdventures_TacticalSharingCommandLink.description>Combat data shared with other mechanoids attacking the same enemy reduces aiming delay and melee cooldown.</MaidnoidAdventures_TacticalSharingCommandLink.description>
+  <MaidnoidAdventures_TacticalSharingCommandLink.descriptionShort>Sharing combat data with other mechs attacking the same target.</MaidnoidAdventures_TacticalSharingCommandLink.descriptionShort>
+
+  <MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.label>emergency cutoff command relay</MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.label>
+  <MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.description>When a directly overseen mechanoid takes damage and falls to 20% health or less, it is incapacitated for 10 seconds so enemies abandon it as a target. This neither prevents damage nor repairs the mech, and can trigger only once per day for each mechanoid.</MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.description>
+  <MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.descriptionShort>Briefly incapacitates critically damaged mechanoids.</MaidnoidAdventures_EmergencyCutoffCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_EmergencyCutoffCommandLink.label>emergency cutoff command link</MaidnoidAdventures_EmergencyCutoffCommandLink.label>
+  <MaidnoidAdventures_EmergencyCutoffCommandLink.description>Taking damage that leaves this mech at 20% health or less incapacitates it for 10 seconds. This can trigger only once per day.</MaidnoidAdventures_EmergencyCutoffCommandLink.description>
+  <MaidnoidAdventures_EmergencyCutoffCommandLink.descriptionShort>Receiving emergency cutoff orders from the overseer's relay.</MaidnoidAdventures_EmergencyCutoffCommandLink.descriptionShort>
+  <MaidnoidAdventures_EmergencyCutoffShutdown.label>emergency cutoff</MaidnoidAdventures_EmergencyCutoffShutdown.label>
+  <MaidnoidAdventures_EmergencyCutoffShutdown.description>The command link and all locomotion systems have been shut down to avoid further targeted fire. This does not prevent damage or repair the mech.</MaidnoidAdventures_EmergencyCutoffShutdown.description>
+  <MaidnoidAdventures_EmergencyCutoffShutdown.descriptionShort>Locomotion systems are shut down to leave combat.</MaidnoidAdventures_EmergencyCutoffShutdown.descriptionShort>
+  <MaidnoidAdventures_EmergencyCutoffCooldown.label>emergency cutoff cooldown</MaidnoidAdventures_EmergencyCutoffCooldown.label>
+  <MaidnoidAdventures_EmergencyCutoffCooldown.description>The emergency cutoff capacitor is recharging before it can protect this mech again.</MaidnoidAdventures_EmergencyCutoffCooldown.description>
+  <MaidnoidAdventures_EmergencyCutoffCooldown.descriptionShort>Recharging the emergency cutoff capacitor.</MaidnoidAdventures_EmergencyCutoffCooldown.descriptionShort>
+
+  <MaidnoidAdventures_LevitationCommandRelayImplant.label>psychic levitation command relay</MaidnoidAdventures_LevitationCommandRelayImplant.label>
+  <MaidnoidAdventures_LevitationCommandRelayImplant.description>An implant that relays a levitation field through a mechlink's psychic network. Mechanoids directly overseen by the wearer ignore movement delays from terrain and passable buildings, and plan their paths with that effect in mind. It does not let them cross impassable terrain or walls.</MaidnoidAdventures_LevitationCommandRelayImplant.description>
+  <MaidnoidAdventures_LevitationCommandRelayImplant.descriptionShort>Relays levitation movement to directly overseen mechanoids.</MaidnoidAdventures_LevitationCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_LevitationCommandLink.label>levitation command link</MaidnoidAdventures_LevitationCommandLink.label>
+  <MaidnoidAdventures_LevitationCommandLink.description>The current overseer's psychic levitation command relay is supplying this mechanoid with a levitation field. It ignores movement delays from terrain and passable buildings and does not trigger traps. It cannot cross impassable terrain or walls.</MaidnoidAdventures_LevitationCommandLink.description>
+  <MaidnoidAdventures_LevitationCommandLink.descriptionShort>Receiving a levitation field from the overseer's relay.</MaidnoidAdventures_LevitationCommandLink.descriptionShort>
+
+  <MaidnoidAdventures_TrustLineCommandRelayImplant.label>trust line command relay</MaidnoidAdventures_TrustLineCommandRelayImplant.label>
+  <MaidnoidAdventures_TrustLineCommandRelayImplant.description>Reduces damage taken by eligible maidnoids according to the affinity they have built with this mechanitor. 3% at affinity 30, 6% at 70, and 10% at 100, with no effect below 30. In the scenario it operates only on registered original units; in a normal game it operates only on units with a unique name.</MaidnoidAdventures_TrustLineCommandRelayImplant.description>
+  <MaidnoidAdventures_TrustLineCommandRelayImplant.descriptionShort>Toughens maidnoids who trust their overseer.</MaidnoidAdventures_TrustLineCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_TrustLineCommandLink.label>trust line</MaidnoidAdventures_TrustLineCommandLink.label>
+  <MaidnoidAdventures_TrustLineCommandLink.description>Trust built with the overseer passes the command network's personal authentication layer, letting this mech anticipate and shed damage.</MaidnoidAdventures_TrustLineCommandLink.description>
+  <MaidnoidAdventures_TrustLineCommandLink.descriptionShort>Toughened in proportion to affinity with the overseer.</MaidnoidAdventures_TrustLineCommandLink.descriptionShort>
+  <MaidnoidAdventures_TrustLineCommandLink.stages.0.label>affinity 30</MaidnoidAdventures_TrustLineCommandLink.stages.0.label>
+  <MaidnoidAdventures_TrustLineCommandLink.stages.1.label>affinity 70</MaidnoidAdventures_TrustLineCommandLink.stages.1.label>
+  <MaidnoidAdventures_TrustLineCommandLink.stages.2.label>affinity 100</MaidnoidAdventures_TrustLineCommandLink.stages.2.label>
+
+  <MaidnoidAdventures_ProxyCommandRelayImplant.label>proxy command relay</MaidnoidAdventures_ProxyCommandRelayImplant.label>
+  <MaidnoidAdventures_ProxyCommandRelayImplant.description>When this mechanitor is downed and an overseen Shepherdi is ready, she first retrieves them with Operation: Rescue and then carries them to a bed. If that ability cannot be used, another mechanoid performs an ordinary rescue instead. The remaining mechanoids guard the downed mechanitor for 3 hours. Overseer status and bandwidth are not transferred. It can trigger only once per day.</MaidnoidAdventures_ProxyCommandRelayImplant.description>
+  <MaidnoidAdventures_ProxyCommandRelayImplant.descriptionShort>Holds the last command intent after the mechanitor falls.</MaidnoidAdventures_ProxyCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_ProxyCommandLink.label>proxy command link</MaidnoidAdventures_ProxyCommandLink.label>
+  <MaidnoidAdventures_ProxyCommandLink.description>Holding the procedure to run if the overseer goes down. It has no effect until that happens.</MaidnoidAdventures_ProxyCommandLink.description>
+  <MaidnoidAdventures_ProxyCommandLink.descriptionShort>Receiving the overseer's proxy command procedure.</MaidnoidAdventures_ProxyCommandLink.descriptionShort>
+  <MaidnoidAdventures_ProxyCommandGuard.label>proxy command</MaidnoidAdventures_ProxyCommandGuard.label>
+  <MaidnoidAdventures_ProxyCommandGuard.description>The overseer is down, and this mech is running on their last command intent alone. It guards the downed overseer while one mech retrieves them and carries them to a bed.</MaidnoidAdventures_ProxyCommandGuard.description>
+  <MaidnoidAdventures_ProxyCommandGuard.descriptionShort>Guarding a downed overseer.</MaidnoidAdventures_ProxyCommandGuard.descriptionShort>
+  <MaidnoidAdventures_ProxyCommandCooldown.label>proxy command cooldown</MaidnoidAdventures_ProxyCommandCooldown.label>
+  <MaidnoidAdventures_ProxyCommandCooldown.description>The relay is rebuilding its command record so the proxy procedure can be sent again.</MaidnoidAdventures_ProxyCommandCooldown.description>
+  <MaidnoidAdventures_ProxyCommandCooldown.descriptionShort>Rebuilding the proxy command procedure.</MaidnoidAdventures_ProxyCommandCooldown.descriptionShort>
+  <MaidnoidAdventures_ProxyAirRescuePending.label>air rescue follow-up</MaidnoidAdventures_ProxyAirRescuePending.label>
+  <MaidnoidAdventures_ProxyAirRescuePending.description>Internal state that continues an air rescue into bed transport.</MaidnoidAdventures_ProxyAirRescuePending.description>
+  <MaidnoidAdventures_ProxyAirRescuePending.descriptionShort>Waiting to continue the air rescue procedure.</MaidnoidAdventures_ProxyAirRescuePending.descriptionShort>
+
+  <MaidnoidAdventures_CreativityCommandRelayImplant.label>creative inspiration command relay</MaidnoidAdventures_CreativityCommandRelayImplant.label>
+  <MaidnoidAdventures_CreativityCommandRelayImplant.description>While inspired by creativity, this mechanitor can pass that inspiration to one directly overseen mech capable of construction, crafting, or art. The next quality-bearing result completed by that mech gains two quality levels. The mechanitor's inspiration ends when the transfer is completed.</MaidnoidAdventures_CreativityCommandRelayImplant.description>
+  <MaidnoidAdventures_CreativityCommandRelayImplant.descriptionShort>Allows creative inspiration to be passed to an overseen working mech.</MaidnoidAdventures_CreativityCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_BorrowedCreativity.label>borrowed creative inspiration</MaidnoidAdventures_BorrowedCreativity.label>
+  <MaidnoidAdventures_BorrowedCreativity.description>An idea passed down by the controller remains in this mech's work channel. Its next quality-bearing construction, crafting, or art result gains two quality levels.</MaidnoidAdventures_BorrowedCreativity.description>
+  <MaidnoidAdventures_BorrowedCreativity.descriptionShort>Inspired creativity will affect the next quality-bearing result.</MaidnoidAdventures_BorrowedCreativity.descriptionShort>
+
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.label>electromagnetic insulation command relay</MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.label>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.description>Forms a shock-dispersal field around directly overseen mechanoids, increasing their EMP resistance by 80%. This stacks with their innate resistance and does not prevent the EMP hit or explosion itself.</MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.description>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.descriptionShort>Reduces EMP incapacitation time for directly overseen mechanoids.</MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant.descriptionShort>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandLink.label>electromagnetic insulation command link</MaidnoidAdventures_ElectromagneticInsulationCommandLink.label>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandLink.description>The overseer's relay forms a shock-dispersal field around this mech's electronics, increasing its EMP resistance by 80%. This stacks with its innate resistance and does not prevent the EMP hit or explosion itself.</MaidnoidAdventures_ElectromagneticInsulationCommandLink.description>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandLink.descriptionShort>EMP resistance is increased by 80%.</MaidnoidAdventures_ElectromagneticInsulationCommandLink.descriptionShort>
+</LanguageData>

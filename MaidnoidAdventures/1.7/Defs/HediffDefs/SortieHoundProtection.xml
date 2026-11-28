@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 1-6 네임드가 치명상을 입어도 탈출 연출까지 생존하게 한다. -->
+  <HediffDef>
+    <defName>MaidnoidAdventures_SortieHoundProtection</defName>
+    <hediffClass>MaidnoidAdventures.Hediff_SortieHoundProtection</hediffClass>
+    <label>하운드의 생존 본능</label>
+    <description>쓰러져도 죽은 척하며 빠져나갈 기회를 노립니다.</description>
+    <isBad>false</isBad>
+    <preventsDeath>true</preventsDeath>
+    <everCurableByItem>false</everCurableByItem>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

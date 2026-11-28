@@ -72,6 +72,7 @@ namespace MechLovers
                 && Find.TickManager.TicksGame % HeartCheckInterval == 0)
             {
                 TryThrowLoverHearts();
+                MechInitiatedSocial.Tick(HeartCheckInterval);
             }
 
             // ~1000틱마다 연인 버프 동기화 (고백/이별/사망/로드 전부 커버)

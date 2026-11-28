@@ -5,11 +5,14 @@
   <packageId>GG.GravshipGarden</packageId>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>중력부양선 내부에 진짜 자연 토양과 물을 깔고, 특수나무로 우주 정원을 꾸밀 수 있게 해주는 모드입니다.
 
 [토양/물]
-바닐라의 지형을 그대로 건설 가능하게 만들어 줍니다. 중력부양선의 하부구조를 보존하므로 깔아도 배가 깨지지 않습니다. 나무를 통해 토양을 건설하고, 2단계 연구로는 화학연료를 통해 비옥한 토양과 얕은 물을 건설할 수 있습니다. 
+바닐라의 지형을 그대로 건설 가능하게 만들어 줍니다. 코어에 연결된 유효 하부구조 구역 안에서만 조성할 수 있으며, 두꺼운 바위 지붕 아래에서는 조성할 수 없습니다. 중력부양선의 하부구조는 보존됩니다. 나무를 통해 토양을 건설하고, 2단계 연구로는 화학연료를 통해 비옥한 토양과 얕은 물을 건설할 수 있습니다.
+
+폐쇄 수계 양식 연구의 작은 수역 지원과 어군 상한 2배 효과는 코어의 유효 구역 안에 완전히 포함된 수역에만 적용됩니다. 자연 호수나 강은 강화하지 않습니다.
 
 [특수나무: 진공 내성]
 영혼나무와 같이 특수한 나무들과 드라이어드가 우주(진공)에서도 죽지 않습니다.
@@ -32,5 +35,10 @@
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>ludeon.rimworld.odyssey</li>
+    <li>Nebulae.SimplyMoreRoofs</li>
+    <li>Dubwise.DubsSkylights</li>
+    <li>Mlie.ExpandedRoofing</li>
+    <li>Mlie.RaiseTheRoof</li>
+    <li>SolarWeb.Stratum</li>
   </loadAfter>
 </ModMetaData>

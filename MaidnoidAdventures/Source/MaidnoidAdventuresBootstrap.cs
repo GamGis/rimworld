@@ -47,6 +47,9 @@ namespace MaidnoidAdventures
                 () => Patch_ThingWithComps_GetGizmos_AzurEmergencyRecall
                     .TryInstall(harmony));
             TryInstall(
+                "Shepherdi fly-through roof compatibility",
+                () => MaidnoidShepherdiRoofCompatibility.TryInstall(harmony));
+            TryInstall(
                 "scenario quest gate",
                 () => MaidnoidScenarioQuestGate.TryInstall(harmony));
             TryInstall(
@@ -75,8 +78,8 @@ namespace MaidnoidAdventures
                 "recall echo score suppression",
                 () => Patch_MorganScoreEchoSuppress.TryInstall(harmony));
             TryInstall(
-                "Morgan Chaser authorization purchase",
-                () => MorganChaserAuthorizationCompatibility
+                "Morgan lineage authorization purchase",
+                () => MorganLineageAuthorizationCompatibility
                     .TryInstall(harmony));
             TryInstall(
                 "recall echo tint",
@@ -91,6 +94,9 @@ namespace MaidnoidAdventures
                 "enemy command network",
                 () => MaidnoidEnemyCommandPatches.TryInstall(harmony));
             TryInstall(
+                "Sortie Hound escape",
+                () => MaidnoidSortieHoundEscape.TryInstall(harmony));
+            TryInstall(
                 "mechlink command amplifier label",
                 () => MechlinkCommandAmplifierLabelPatch.TryInstall(harmony));
             TryInstall(
@@ -99,6 +105,9 @@ namespace MaidnoidAdventures
             TryInstall(
                 "production gate",
                 () => MaidnoidProductionGate.TryInstall(harmony));
+            TryInstall(
+                "original Shepherdi gestation completion",
+                () => Patch_BuildingMechGestator_ShepherdiOriginal.TryInstall(harmony));
             TryInstall(
                 "quest icon override",
                 () => MaidnoidQuestIconOverride.TryInstall(harmony));
@@ -155,8 +164,26 @@ namespace MaidnoidAdventures
                 "side story skill bonus",
                 MaidnoidSideStorySkillBonusInjector.Apply);
             TryInstall(
+                "maidnoid status ledger",
+                () => MaidnoidStatusLedgerPatches.TryInstall(harmony));
+            TryInstall(
                 "levitation command relay pathing",
                 () => MaidnoidLevitationCommandPathing.TryInstall(harmony));
+            TryInstall(
+                "emergency cutoff command relay",
+                () => MaidnoidEmergencyCutoffPatches.TryInstall(harmony));
+            TryInstall(
+                "creative inspiration command relay",
+                () => MaidnoidCreativityRelayPatches.TryInstall(harmony));
+            TryInstall(
+                "Raidraven antigrain strike",
+                () => RaidravenAntigrainStrikePatches.TryInstall(harmony));
+            TryInstall(
+                "post-campaign remnant settlement rewards",
+                () => MaidnoidRemnantSettlementRewards.TryInstall(harmony));
+            TryInstall(
+                "research unlock spoiler mask",
+                () => MaidnoidResearchSpoilerMask.TryInstall(harmony));
         }
 
         private static void TryInstall(

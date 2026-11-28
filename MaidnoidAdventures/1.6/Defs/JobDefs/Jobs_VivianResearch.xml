@@ -39,4 +39,11 @@
     <casualInterruptible>false</casualInterruptible>
     <playerInterruptible>true</playerInterruptible>
   </JobDef>
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ExchangeVivianResearchDossiers</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_GiveVivianResearchDossier</driverClass>
+    <reportString>연구 협력 기록을 비비안 서브코어와 교환하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
 </Defs>

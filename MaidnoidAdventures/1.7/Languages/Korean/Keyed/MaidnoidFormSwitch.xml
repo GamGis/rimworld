@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FormSwitch_Integrate>결전 성능 통합</MaidnoidAdventures_FormSwitch_Integrate>
+  <MaidnoidAdventures_FormSwitch_IntegrateDesc>{0}의 결전 사양 성능과 기본 사양 능력을 하나의 기체에 통합합니다. 최초 한 번만 기체를 강화하며, 이후에는 성능 변화 없이 외형만 선택합니다.</MaidnoidAdventures_FormSwitch_IntegrateDesc>
+  <MaidnoidAdventures_FormSwitch_IntegrateConfirm>{0}의 성능을 {1} 기체에 영구 통합합니다.\n\n이름, 관계, 임무 진척, 통제 그룹은 이어집니다. 기체 손상은 새 강화 기체로 옮기지 않습니다. 이후 기본형과 결전형 외형을 자유롭게 선택할 수 있습니다.\n\n진행할까요?</MaidnoidAdventures_FormSwitch_IntegrateConfirm>
+  <MaidnoidAdventures_FormSwitch_IntegrateDone>{0}의 결전 성능 통합이 끝났습니다.</MaidnoidAdventures_FormSwitch_IntegrateDone>
+  <MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>{0}의 결전 성능 통합이 끝났습니다. 사용한 재료: {1}</MaidnoidAdventures_FormSwitch_IntegrateDoneMaterials>
+  <MaidnoidAdventures_FormSwitch_Appearance>외형: {0}</MaidnoidAdventures_FormSwitch_Appearance>
+  <MaidnoidAdventures_FormSwitch_AppearanceBase>평상형 외형으로</MaidnoidAdventures_FormSwitch_AppearanceBase>
+  <MaidnoidAdventures_FormSwitch_AppearanceDecisive>결전형 외형으로</MaidnoidAdventures_FormSwitch_AppearanceDecisive>
+  <MaidnoidAdventures_FormSwitch_AppearanceDesc>성능과 능력은 그대로 유지하고 표시 외형만 바꿉니다.</MaidnoidAdventures_FormSwitch_AppearanceDesc>
+  <MaidnoidAdventures_FormSwitch_AppearanceDone>{0}의 외형 설정을 바꿨습니다.</MaidnoidAdventures_FormSwitch_AppearanceDone>
+  <MaidnoidAdventures_FormSwitch_NoOverseer>통제관과 연결돼 있어야 성능을 통합할 수 있습니다.</MaidnoidAdventures_FormSwitch_NoOverseer>
+  <MaidnoidAdventures_FormSwitch_NoBandwidth>강화 기체에 대역폭이 {0} 더 필요합니다. 현재 남은 대역폭은 {1}입니다.</MaidnoidAdventures_FormSwitch_NoBandwidth>
+  <MaidnoidAdventures_FormSwitch_Unavailable>지금은 결전 성능을 통합할 수 없습니다.</MaidnoidAdventures_FormSwitch_Unavailable>
+  <MaidnoidAdventures_FormSwitch_VivianQuestRequired>스틸비비안의 초심자 과정 임무를 먼저 완료해야 합니다.</MaidnoidAdventures_FormSwitch_VivianQuestRequired>
+</LanguageData>

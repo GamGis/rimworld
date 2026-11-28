@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Hidden carrier work type for maid-exclusive bills. Vanilla DoBill givers skip recipes that
+       require it, and its givers only run for the maids listed in their extension. -->
+  <WorkTypeDef>
+    <defName>MW_MaidSpecialty</defName>
+    <label>전용 작업</label>
+    <labelShort>전용</labelShort>
+    <pawnLabel>전용 담당</pawnLabel>
+    <gerundLabel>전용 작업</gerundLabel>
+    <description>특정 메이드노이드만 수행하는 전용 제작 작업입니다.</description>
+    <verb>전용 작업</verb>
+    <naturalPriority>950</naturalPriority>
+    <visible>false</visible>
+    <workTags>
+      <li>ManualSkilled</li>
+    </workTags>
+  </WorkTypeDef>
+
+  <WorkGiverDef>
+    <defName>MW_DoBillsSpecialtyCook</defName>
+    <label>전용 요리 조리</label>
+    <giverClass>MaidnoidWorks.WorkGiver_MaidSpecialtyBill</giverClass>
+    <workType>MW_MaidSpecialty</workType>
+    <priorityInType>100</priorityInType>
+    <fixedBillGiverDefs>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </fixedBillGiverDefs>
+    <verb>조리</verb>
+    <gerund>조리 중</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidWorkGiverExtension">
+        <pawns>
+          <li>MW_Elma</li>
+          <li>MW_Camilla</li>
+        </pawns>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MW_DoBillsSpecialtyTailor</defName>
+    <label>전용 수선</label>
+    <giverClass>MaidnoidWorks.WorkGiver_MaidSpecialtyBill</giverClass>
+    <workType>MW_MaidSpecialty</workType>
+    <priorityInType>90</priorityInType>
+    <fixedBillGiverDefs>
+      <li>ElectricTailoringBench</li>
+      <li>HandTailoringBench</li>
+    </fixedBillGiverDefs>
+    <verb>수선</verb>
+    <gerund>수선 중</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidWorkGiverExtension">
+        <pawns>
+          <li>MW_Nephra</li>
+        </pawns>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MW_TendBedding</defName>
+    <label>침구 손질</label>
+    <giverClass>MaidnoidWorks.WorkGiver_TendBedding</giverClass>
+    <workType>Tailoring</workType>
+    <priorityInType>120</priorityInType>
+    <verb>손질</verb>
+    <gerund>손질 중</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidWorkGiverExtension">
+        <pawns>
+          <li>MW_Lunette</li>
+        </pawns>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>MW_RestockSupplyPoint</defName>
+    <label>보급 지점 보충</label>
+    <giverClass>MaidnoidWorks.WorkGiver_MaidRestock</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>120</priorityInType>
+    <verb>보충</verb>
+    <gerund>보충 중</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidWorkGiverExtension">
+        <pawns>
+          <li>MW_Cordelia</li>
+        </pawns>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>MW_TendBedding</defName>
+    <driverClass>MaidnoidWorks.JobDriver_TendBedding</driverClass>
+    <reportString>TargetA 침구 손질 중.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <!-- Rose -->
+  <ThoughtDef>
+    <defName>MW_MaidCompanionChat</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메이드노이드와 잡담</label>
+        <description>잠깐 이야기를 나눴을 뿐인데 기분이 조금 가벼워졌다.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- Elma -->
+  <ThoughtDef>
+    <defName>MW_AteHeartfeltMeal</defName>
+    <durationDays>1</durationDays>
+    <stages>
+      <li>
+        <label>정성스러운 한 끼를 먹음</label>
+        <description>먹는 사람을 생각하며 공들여 만든 요리였다. 속까지 든든하다.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+    <replaceThoughts>
+      <li>AteFineMeal</li>
+      <li>AteLavishMeal</li>
+    </replaceThoughts>
+  </ThoughtDef>
+
+  <ThingDef ParentName="MealFineBase">
+    <defName>MW_MealHeartfelt</defName>
+    <label>정성스러운 한 끼</label>
+    <description>엘마가 재료와 시간을 더 들여 공들여 만든 식사입니다. 고급 식사보다 든든하고, 먹은 사람의 기분을 더 좋게 합니다.</description>
+    <statBases>
+      <MarketValue>28</MarketValue>
+      <WorkToMake>900</WorkToMake>
+      <Nutrition>1</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Meal/Fine</texPath>
+      <graphicClass>Graphic_MealVariants</graphicClass>
+    </graphicData>
+    <ingestible>
+      <tasteThought>MW_AteHeartfeltMeal</tasteThought>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Ingredients">
+        <splitTransferableFoodKind>true</splitTransferableFoodKind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <RecipeDef ParentName="CookMealFineBase">
+    <defName>MW_CookHeartfeltMeal</defName>
+    <label>정성스러운 한 끼 조리</label>
+    <description>고기와 채소를 넉넉히 써서 정성스러운 한 끼를 만듭니다. 엘마만 조리할 수 있습니다.</description>
+    <jobString>정성스러운 한 끼 조리 중.</jobString>
+    <requiredGiverWorkType>MW_MaidSpecialty</requiredGiverWorkType>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>단백질</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+            <li>AnimalProductRaw</li>
+          </categories>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.4</count>
+      </li>
+    </ingredients>
+    <products>
+      <MW_MealHeartfelt>1</MW_MealHeartfelt>
+    </products>
+    <displayPriority>205</displayPriority>
+  </RecipeDef>
+
+  <!-- Nephra: the worker returns the garment at full hit points instead of consuming it. -->
+  <RecipeDef>
+    <defName>MW_MendApparel</defName>
+    <label>의류 보존 수선</label>
+    <description>낡은 옷 한 벌을 직물로 기워 내구도를 끝까지 되돌립니다. 품질과 종류는 그대로 유지됩니다. 네프라만 수선할 수 있으며, 내구도가 95% 이하인 옷만 맡습니다.</description>
+    <jobString>의류 수선 중.</jobString>
+    <workerClass>MaidnoidWorks.RecipeWorker_MendApparel</workerClass>
+    <requiredGiverWorkType>MW_MaidSpecialty</requiredGiverWorkType>
+    <workAmount>1500</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Tailor</effectWorking>
+    <soundWorking>Recipe_Tailor</soundWorking>
+    <recipeUsers>
+      <li>ElectricTailoringBench</li>
+      <li>HandTailoringBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>낡은 옷</customSummary>
+          <categories>
+            <li>Apparel</li>
+          </categories>
+          <allowedHitPointsPercents>0~0.95</allowedHitPointsPercents>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Textiles</li>
+          </categories>
+        </filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Apparel</li>
+        <li>Textiles</li>
+      </categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>Apparel</li>
+        <li>Textiles</li>
+      </categories>
+    </defaultIngredientFilter>
+  </RecipeDef>
+
+  <!-- Morta -->
+  <HediffDef>
+    <defName>MW_EmergencyRepair</defName>
+    <label>응급 복구 구동</label>
+    <description>추가 전력을 끌어와 수리 속도를 끌어올린 상태입니다. 전력 소모가 크게 늘어납니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.55, 0.85, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <ConstructionSpeed>1.8</ConstructionSpeed>
+          <MechEnergyUsageFactor>2.5</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <AbilityDef>
+    <defName>MW_EmergencyRepair</defName>
+    <label>응급 복구</label>
+    <description>1시간 동안 건설 속도가 80% 오릅니다. 수리에도 그대로 적용되지만, 그동안 전력 소모가 2.5배가 됩니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/EmergencyRepair</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <warmupTime>0.5</warmupTime>
+      <violent>false</violent>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>MW_EmergencyRepair</hediffDef>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <replaceExisting>true</replaceExisting>
+        <durationSecondsOverride>41.67~41.67</durationSecondsOverride>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- Lucia -->
+  <HediffDef>
+    <defName>MW_BedsideCare</defName>
+    <label>병상 간호</label>
+    <description>곁에서 자세를 고쳐 주고 상처 부위를 살펴 준 덕분에 통증이 누그러졌습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75, 0.9, 0.75)</defaultLabelColor>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <AbilityDef>
+    <defName>MW_BedsideCare</defName>
+    <label>병상 간호</label>
+    <description>침대에 누워 있는 환자 한 명을 간호해 12시간 동안 통증을 절반으로 줄입니다. 적대적인 대상에게는 쓸 수 없습니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/BedsideCare</iconPath>
+    <jobDef>CastAbilityOnThingWithoutWeapon</jobDef>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <violent>false</violent>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>false</canTargetMechs>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityBedsideCare">
+        <hediffDef>MW_BedsideCare</hediffDef>
+        <replaceExisting>true</replaceExisting>
+        <durationSecondsOverride>500~500</durationSecondsOverride>
+      </li>
+    </comps>
+  </AbilityDef>
+  <!-- Corvina -->
+  <HediffDef>
+    <defName>MW_PlaguePrescription</defName>
+    <label>역병 처방</label>
+    <description>코르비나가 내린 처방을 따르는 중입니다. 병에 맞서는 면역이 더 빨리 길러집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.6, 0.8, 0.55)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <ImmunityGainSpeed>1.5</ImmunityGainSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <AbilityDef>
+    <defName>MW_PlaguePrescription</defName>
+    <label>역병 처방</label>
+    <description>면역을 길러야 하는 병에 걸린 환자 한 명에게 처방을 내려 1일 동안 면역 획득 속도를 50% 높입니다. 적대적인 대상에게는 쓸 수 없습니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/PlaguePrescription</iconPath>
+    <jobDef>CastAbilityOnThingWithoutWeapon</jobDef>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>1.5</warmupTime>
+      <range>1.9</range>
+      <violent>false</violent>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>false</canTargetMechs>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityPlaguePrescription">
+        <hediffDef>MW_PlaguePrescription</hediffDef>
+        <replaceExisting>true</replaceExisting>
+        <durationSecondsOverride>1000~1000</durationSecondsOverride>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

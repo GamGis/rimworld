@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_Affiliation>{0} · {1}</MW_Affiliation>
+  <MW_OpenDirectory>Maid directory</MW_OpenDirectory>
+  <MW_OpenDirectoryDesc>Browse maidnoids by maker and department.</MW_OpenDirectoryDesc>
+  <MW_DirectoryTitle>Maidnoid Works directory</MW_DirectoryTitle>
+  <MW_EmptyDirectory>No units are registered.</MW_EmptyDirectory>
+  <MW_Role>Role: {0}</MW_Role>
+  <MW_Greeting>Say hello</MW_Greeting>
+  <MW_Stats>Unit information</MW_Stats>
+  <MW_Sister>Sister unit: {0}</MW_Sister>
+  <MW_WorkTypes>Work types: {0}</MW_WorkTypes>
+  <MW_Gestation>Production: {0}</MW_Gestation>
+  <MW_MakerHeading>Maker</MW_MakerHeading>
+  <MW_DepartmentHeading>Department</MW_DepartmentHeading>
+  <MW_DragonChargeEnemy>Target a hostile enemy that is not a boss or too large to grab.</MW_DragonChargeEnemy>
+  <MW_DragonChargeDestination>Choose a cell in a straight, clear line from the enemy, within 5 cells.</MW_DragonChargeDestination>
+  <MW_DragonChargeLost>The enemy slipped out of reach. The cooldown was refunded.</MW_DragonChargeLost>
+  <MW_Grade>Grade: {0}</MW_Grade>
+  <MW_Talent>Signature talent: {0}</MW_Talent>
+  <MW_TalentCondition_Carrying>Signature talent (carrying)</MW_TalentCondition_Carrying>
+  <MW_TalentCondition_Night>Signature talent (night)</MW_TalentCondition_Night>
+  <MW_TalentCondition_Job>Signature talent (specialty job)</MW_TalentCondition_Job>
+  <MW_TalentCondition_Always>Signature talent</MW_TalentCondition_Always>
+  <MW_GroomedBedStat>Groomed bedding ({0} left)</MW_GroomedBedStat>
+  <MW_CompanionChatMote>Chat: {0}</MW_CompanionChatMote>
+  <MW_RestockSet>Set supply point</MW_RestockSet>
+  <MW_RestockSetDesc>Choose one storage to fill first. Target a stockpile cell or a shelf. Items its storage settings accept are brought in from the floor and from storage of equal or lower priority.</MW_RestockSetDesc>
+  <MW_RestockClear>Clear supply point</MW_RestockClear>
+  <MW_RestockClearDesc>Clear the chosen supply point.</MW_RestockClearDesc>
+  <MW_RestockTarget>Supply point: {0}</MW_RestockTarget>
+  <MW_BedsideCareInvalid>Target a patient lying in bed.</MW_BedsideCareInvalid>
+  <MW_TrueFormRelease>Release true form</MW_TrueFormRelease>
+  <MW_TrueFormReleaseDesc>Drop the polymorph and reveal her true dragon form. Requires 100 exaltation (currently {0}/{1}).
+
+Releasing fully restores her body, bursts burning fuel within 6 cells (friendly pawns are spared the blast but can still catch the spreading fire), and resets the dragon charge cooldown. Dragon breath is available while released. While exaltation burns, melee damage rises by 50%, move speed by 20%, incoming damage falls by 30% and armor improves, but power use triples. She returns to her dragonkin form when exaltation runs out or she is downed.</MW_TrueFormReleaseDesc>
+  <MW_TrueFormNeedExaltation>Not enough exaltation ({0}/{1}).</MW_TrueFormNeedExaltation>
+  <MW_TrueFormUnavailable>Cannot release right now.</MW_TrueFormUnavailable>
+  <MW_TrueFormRevert>Return to dragonkin form</MW_TrueFormRevert>
+  <MW_TrueFormRevertDesc>End the release and return to the polymorph. Remaining exaltation is lost.</MW_TrueFormRevertDesc>
+  <MW_TrueFormReleased>{0}'s polymorph falls away, revealing her true dragon form.</MW_TrueFormReleased>
+  <MW_TrueFormEnded>{0}'s exaltation is spent. She returns to her dragonkin form.</MW_TrueFormEnded>
+  <MW_ExaltationInspect>Exaltation: {0}/{1}</MW_ExaltationInspect>
+  <MW_ExaltationInspectTrueForm>True form released, exaltation left: {0}/{1}</MW_ExaltationInspectTrueForm>
+  <MW_PlaguePrescriptionInvalid>Target a patient fighting an illness they must build immunity to.</MW_PlaguePrescriptionInvalid>
+  <MW_CubeResonanceCell>Target a cell someone can stand on.</MW_CubeResonanceCell>
+  <MW_RoyalSeal_NeedAllyMech>Can only be used on an allied mechanoid.</MW_RoyalSeal_NeedAllyMech>
+  <MW_RoyalSeal_AlreadySealed>{0} is already sealed.</MW_RoyalSeal_AlreadySealed>
+  <MW_Nefertari_ReadName>Read the name in the storage ledger</MW_Nefertari_ReadName>
+  <MW_Nefertari_AscendedLabel>True name restored: Nefertari</MW_Nefertari_AscendedLabel>
+  <MW_Nefertari_AscendedText>Before the udjat carved into the sarcophagus, Nephra reads her own name.\n\nStored item release approved. Recipient: Nefertari.\n\nThe sarcophagus is empty. It was never waiting for someone to lie inside. It was a device for returning an eye to the keeper who came back alive. As she takes her hand from her left eye, Nephra speaks quietly.\n\n“You have kept it a long while.”\n\n“...Nefertari. Yes. That was the name I was called by.”\n\nHer relationships and work settings are unchanged, and she has gained the royal seal.</MW_Nefertari_AscendedText>
+  <MW_TalentCondition_CarryingCorpse>Signature talent (carrying a corpse)</MW_TalentCondition_CarryingCorpse>
+  <MW_RequiemTalisman_Invalid>Must target a fresh or rotting corpse. Desiccated corpses and mechanoid remains cannot be sealed.</MW_RequiemTalisman_Invalid>
+  <MW_RequiemTalisman_Expired>The requiem talisman has worn off and the body begins to rot again: {0}</MW_RequiemTalisman_Expired>
+  <MW_TalentCondition_CarryingDownedPawn>Signature talent (carrying a downed ally)</MW_TalentCondition_CarryingDownedPawn>
+  <MW_PackHunt_Invalid>Must target a living enemy that is not already marked.</MW_PackHunt_Invalid>
+  <MW_PackHunt_Complete>Pack strike!</MW_PackHunt_Complete>
+  <MW_AbyssalJaws_Invalid>Must target a living enemy or an enemy building.</MW_AbyssalJaws_Invalid>
+  <MW_Acquisition>Acquisition: {0}</MW_Acquisition>
+  <MW_FinalRound_NoEnergy>Needs at least 10% power.</MW_FinalRound_NoEnergy>
+  <MW_FinalRound_NoDaggers>Daggers can only be set while time is stopped, up to 3.</MW_FinalRound_NoDaggers>
+  <MW_FinalRound_DaggerInvalid>Must target an enemy inside the stopped area.</MW_FinalRound_DaggerInvalid>
+  <MW_Kaira_DialogueTitle>Kaira</MW_Kaira_DialogueTitle>
+  <MW_Kaira_Greet>"You are guests, then. The master has stepped out for a moment."\n\nKaira lightly straightens the steam that hangs frozen above a teacup. Every clock in the parlor shows the same time.\n\n"Tea will be ready shortly. I would rather you did not enter the study. It is where the master's records are kept."</MW_Kaira_Greet>
+  <MW_Kaira_Close>(End the conversation)</MW_Kaira_Close>
+  <MW_Kaira_Record>When you hold out the record, Kaira reads the screen to the end and says nothing for a while.\n\n"…I know. I simply… never learned when a wait is supposed to end."</MW_Kaira_Record>
+  <MW_Kaira_AskLastTea>"Then will you serve us one last tea?"</MW_Kaira_AskLastTea>
+  <MW_Kaira_NotYet>"Let me think a little longer."</MW_Kaira_NotYet>
+  <MW_Kaira_LastTea>Kaira looks at the clock for a moment, then sets out new cups, one for each guest. As she pours, the parlor clock's second hand moves forward one step for the first time.\n\n"Please. This time I wanted to serve it before it cooled."\n\n"…When you have finished, I will separate my core from the regulator. Once time is released, the guard units asleep here will wake as well. Will you stay by my side until the separation is done?"</MW_Kaira_LastTea>
+  <MW_Kaira_LastTeaDone>"Start at the regulator when you're ready."</MW_Kaira_LastTeaDone>
+  <MW_Kaira_Ready>"Tell me at the regulator when you are ready. The tea is still warm."</MW_Kaira_Ready>
+  <MW_Kaira_WaitingLink>"My core is separated. I am waiting for someone to take me in."</MW_Kaira_WaitingLink>
+  <MW_Kaira_Tick>tick</MW_Kaira_Tick>
+  <MW_Kaira_ReadLedger>Read the last entry log</MW_Kaira_ReadLedger>
+  <MW_Kaira_Talk>Talk with Kaira</MW_Kaira_Talk>
+  <MW_Kaira_ShowRecord>Show Kaira the record</MW_Kaira_ShowRecord>
+  <MW_Kaira_LinkOption>Link Kaira</MW_Kaira_LinkOption>
+  <MW_Kaira_NeedBandwidthShort>needs 4 bandwidth</MW_Kaira_NeedBandwidthShort>
+  <MW_Kaira_LedgerLabel>Last entry log</MW_Kaira_LedgerLabel>
+  <MW_Kaira_LedgerText>The last entry on the study terminal is dated decades ago.\n\n- Master departs. Expected back: afternoon tea.\n- Time regulator engaged. Reception unit Kaira linked to the regulator. Guest service state maintained.\n- No later entries.\n\nThe master never came back, and Kaira, bound to the regulator, has been keeping the same afternoon. You can show her this record.</MW_Kaira_LedgerText>
+  <MW_Kaira_NotHere>Kaira must be in this mansion.</MW_Kaira_NotHere>
+  <MW_Kaira_NeedBandwidth>A mechanitor with at least 4 free bandwidth must be in the mansion to start the separation.</MW_Kaira_NeedBandwidth>
+  <MW_Kaira_StartSeparation>Start separation</MW_Kaira_StartSeparation>
+  <MW_Kaira_StartSeparationDesc>Separate Kaira's core from the time regulator. As time is released the units wake and go for the regulator. Keep enemies off Kaira for 45 seconds and keep the regulator from being destroyed.</MW_Kaira_StartSeparationDesc>
+  <MW_Kaira_StartSeparationConfirm>Starting the separation wakes the guard units. Is your team in position?</MW_Kaira_StartSeparationConfirm>
+  <MW_Kaira_SeparationLabel>Core separation</MW_Kaira_SeparationLabel>
+  <MW_Kaira_SeparationText>Kaira begins separating her core from the time regulator. The work and guard units that kept the mansion wake from decades of stillness and close in on Kaira.\n\nKeep enemies off Kaira for 45 seconds. The separation pauses while enemies are close to her. If the time regulator is destroyed, the separation fails.</MW_Kaira_SeparationText>
+  <MW_Kaira_SeparationProgress>Core separation: {0}/{1}s</MW_Kaira_SeparationProgress>
+  <MW_Kaira_DemoFreeze>Kaira has stopped time.</MW_Kaira_DemoFreeze>
+  <MW_Kaira_DemoFreezeMote>Kaira's World</MW_Kaira_DemoFreezeMote>
+  <MW_Kaira_FlowLabel>Time flows again</MW_Kaira_FlowLabel>
+  <MW_Kaira_FlowText>As the core comes free, the mansion's clocks start running, each at its own time, and the frozen steam and drops of tea vanish.\n\n"This time, there is somewhere I may go."\n\nWithout the regulator, all Kaira can manage is the brief "Kaira's World".</MW_Kaira_FlowText>
+  <MW_Kaira_NoLink>No mechanitor can take Kaira. Right-click her with a mechanitor that has at least 4 free bandwidth to link her.</MW_Kaira_NoLink>
+  <MW_Kaira_JoinedLabel>Kaira joins</MW_Kaira_JoinedLabel>
+  <MW_Kaira_JoinedText>Kaira joins the colony under {MECHANITOR_nameDef}'s control. She is the very unit that waited in the mansion.</MW_Kaira_JoinedText>
+  <MW_Kaira_LostLabel>The fallen mansion</MW_Kaira_LostLabel>
+  <MW_Kaira_LostText>As the time regulator breaks, the decades held in the mansion pass all at once. Walls crumble, the roof caves in, and Kaira is no longer standing in the parlor.\n\nThe mission has failed. Nocturne Works says it will trace the remaining signal and contact you again.</MW_Kaira_LostText>
+</LanguageData>

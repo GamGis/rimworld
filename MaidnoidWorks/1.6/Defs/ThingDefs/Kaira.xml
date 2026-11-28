@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Kaira: medium special (Hospitality). Never gestated: recovered from the stopped mansion.
+       Kaira's World freezes everyone but her (and projectiles, via MW's Harmony patch) for 3 seconds. -->
+  <ThingDef ParentName="MW_WorkerBase">
+    <defName>MW_Kaira</defName>
+    <label>카이라</label>
+    <description>카이라는 노크턴 웍스 접객부의 의전 메이드노이드입니다. 주인이 돌아올 때까지 차가 식지 않도록, 저택의 시간을 붙잡고 기다리던 기체입니다. 이름은 결정적인 순간을 뜻하는 말에서 따왔습니다.\n\n차를 빨리 내는 것보다 손님이 원하기 직전에 내놓는 정확함을 자랑합니다. 침착하고 빈틈없지만, 주인과 보내는 시간에는 유난히 인색해집니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Kaira/Kaira_east</uiIconPath>
+    <statBases>
+      <MechEnergyUsageFactor>1.4</MechEnergyUsageFactor>
+      <BandwidthCost>4</BandwidthCost>
+      <MoveSpeed>3.7</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1.4</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.85</baseBodySize>
+      <mechFixedSkillLevel>16</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Cooking</li>
+        <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Cooking>1</Cooking>
+        <Cleaning>2</Cleaning>
+      </mechWorkTypePriorities>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>단검</label>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>13</power>
+        <cooldownTime>1.6</cooldownTime>
+      </li>
+      <li>
+        <label>머리</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>6</power>
+        <cooldownTime>2.4</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.3</chanceFactor>
+      </li>
+    </tools>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileKaira</profile>
+        <innateAbility>MW_FinalRound</innateAbility>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>MW_Kaira</defName>
+    <label>카이라</label>
+    <race>MW_Kaira</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>150</combatPower>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Kaira/Kaira</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Kaira/Kaira</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileKaira</defName>
+    <label>카이라</label>
+    <description>카이라는 노크턴 웍스 접객부의 의전 메이드노이드입니다. 본체와 인격, 의전 모듈은 노크턴이 설계했지만, 시간을 다루는 핵은 외부에서 회수한 단 하나뿐인 부품입니다. 노크턴은 그 핵을 복원하고 안정시킬 수만 있을 뿐 같은 핵을 만들지는 못합니다.\n\n약속한 시각을 반드시 지키고, 손님이 원하기 직전에 차를 내놓습니다. 침착하고 빈틈없지만, 주인과 보내는 시간만큼은 1초도 남에게 나눠 주지 않으려 합니다.</description>
+    <department>MW_Hospitality</department>
+    <pawnKind>MW_Kaira</pawnKind>
+    <acquisition>특수 임무 "멈춰 버린 저택"에서 회수 (배양 불가)</acquisition>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Kaira/Kaira_south</portraitPath>
+    <role>의전·일정 대응 기체</role>
+    <greeting>시간은 충분합니다. 제가 조금 남겨 두었으니까요.</greeting>
+    <grade>중형 특수형</grade>
+    <talent>카이라의 세계</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/FinalRound</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 카이라를 중심으로 반경 8칸의 시간을 3초 동안 멈춥니다. 범위 안의 아군과 적은 모두 멈추고, 날아오던 탄환도 공중에 멈춥니다. 카이라만 움직일 수 있습니다. 멈춘 동안 단검을 최대 3개 배치할 수 있고, 시간이 다시 흐르면 동시에 날아갑니다. 배치하지 않은 단검은 범위 안의 가까운 적에게 날아갑니다. 전력을 10% 쓰며 재사용 대기시간은 90초입니다. 아군의 공격도 멈추므로 쓰는 때가 중요합니다.</talentDescription>
+    <sortOrder>50</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <AbilityDef>
+    <defName>MW_FinalRound</defName>
+    <label>카이라의 세계</label>
+    <description>카이라를 중심으로 반경 8칸의 시간을 3초 동안 멈춥니다. 범위 안의 아군과 적, 탄환이 모두 멈추고 카이라만 움직입니다. 멈춘 동안 단검을 최대 3개 배치할 수 있습니다. 전력을 10% 씁니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/FinalRound</iconPath>
+    <cooldownTicksRange>5400</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>false</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <warmupTime>0.2</warmupTime>
+      <violent>false</violent>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityFinalRound">
+        <radius>8</radius>
+        <durationTicks>180</durationTicks>
+        <energyCost>0.1</energyCost>
+        <maxDaggers>3</maxDaggers>
+        <daggerDef>MW_KairaDagger</daggerDef>
+        <daggerAbility>MW_FinalRoundDagger</daggerAbility>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- Granted only while Kaira's zone is up, removed when time flows again. -->
+  <AbilityDef>
+    <defName>MW_FinalRoundDagger</defName>
+    <label>단검 배치</label>
+    <description>멈춘 범위 안의 적 하나에 단검을 겨눕니다. 시간이 다시 흐르면 배치한 단검이 동시에 날아갑니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/FinalRound</iconPath>
+    <hostile>true</hostile>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>12</range>
+      <warmupTime>0</warmupTime>
+      <violent>false</violent>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityPlaceDagger" />
+    </comps>
+  </AbilityDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>MW_KairaDagger</defName>
+    <label>카이라의 단검</label>
+    <graphicData>
+      <texPath>Things/Projectile/Arrow_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Stab</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.4</armorPenetrationBase>
+      <stoppingPower>1</stoppingPower>
+      <speed>80</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

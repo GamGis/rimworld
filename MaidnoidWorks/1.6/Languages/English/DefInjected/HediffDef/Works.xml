@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_EmergencyRepair.label>emergency repair drive</MW_EmergencyRepair.label>
+  <MW_EmergencyRepair.description>Drawing extra power to push repair speed. Power use is greatly increased.</MW_EmergencyRepair.description>
+  <MW_BedsideCare.label>bedside care</MW_BedsideCare.label>
+  <MW_BedsideCare.description>Someone adjusted the bedding and checked the wounds. The pain has eased.</MW_BedsideCare.description>
+  <MW_DragonExaltation.label>battle exaltation</MW_DragonExaltation.label>
+  <MW_DragonExaltation.description>Exaltation that builds as her circuits accelerate through a fight. Like a surge of adrenaline it lifts her melee and movement, and at 100 she can release her true dragon form. It fades slowly once a fight has been over for 10 seconds.</MW_DragonExaltation.description>
+  <MW_DragonExaltation.stages.0.label>calm</MW_DragonExaltation.stages.0.label>
+  <MW_DragonExaltation.stages.1.label>quickened</MW_DragonExaltation.stages.1.label>
+  <MW_DragonExaltation.stages.2.label>exalted</MW_DragonExaltation.stages.2.label>
+  <MW_DragonExaltation.stages.3.label>raging</MW_DragonExaltation.stages.3.label>
+  <MW_DragonExaltation.stages.4.label>peak</MW_DragonExaltation.stages.4.label>
+  <MW_DragonTrueForm.label>true form released</MW_DragonTrueForm.label>
+  <MW_DragonTrueForm.description>The polymorph is dropped and her true dragon form revealed. She burns exaltation for overwhelming strength and drains power quickly. She returns to her dragonkin form when exaltation runs out or she is downed.</MW_DragonTrueForm.description>
+  <MW_PlaguePrescription.label>plague prescription</MW_PlaguePrescription.label>
+  <MW_PlaguePrescription.description>Following the prescription Corvina gave. Immunity against illness builds faster.</MW_PlaguePrescription.description>
+  <MW_CubeResonancePulled.label>cube resonance</MW_CubeResonancePulled.label>
+  <MW_CubeResonancePulled.description>Drawn by a golden cube echo, forgetting everything else and walking toward it.</MW_CubeResonancePulled.description>
+  <MW_RoyalSealed.label>royal seal</MW_RoyalSealed.label>
+  <MW_RoyalSealed.description>Sealed inside a lapis sarcophagus. Takes no damage, but cannot move or attack. When the seal lifts, every remaining injury is half healed.</MW_RoyalSealed.description>
+  <MW_NefertariAwakened.label>true name awakening</MW_NefertariAwakened.label>
+  <MW_NefertariAwakened.description>The royal keeper's frame, revived when she recovered her true name, Nefertari. It draws more bandwidth and power, but the plating is sturdier and the hands more precise.</MW_NefertariAwakened.description>
+  <MW_FrostVeil.label>frost veil</MW_FrostVeil.label>
+  <MW_FrostVeil.description>A cold field is spread around the body. It puts out nearby fires, keeps those close by from catching fire and lowers the indoor temperature. Energy use is higher meanwhile.</MW_FrostVeil.description>
+  <MW_FrostGuarded.label>frost guard</MW_FrostGuarded.label>
+  <MW_FrostGuarded.description>Inside Isolde's frost veil, so the body cannot catch fire. Fades soon after leaving the veil.</MW_FrostGuarded.description>
+  <MW_ParasolShade.label>parasol shade</MW_ParasolShade.label>
+  <MW_ParasolShade.description>In the shade of Camilla's parasol, so the sunlight neither slows nor bothers this body. Fades soon after leaving the shade.</MW_ParasolShade.description>
+  <MW_PackHuntMark.label>pack hunt quarry</MW_PackHuntMark.label>
+  <MW_PackHuntMark.description>Marked by Orcina's pack hunt. Damaged by Orcina and two different allies, it takes a pack strike. The number in brackets counts the hunters who have landed a hit.</MW_PackHuntMark.description>
+  <MW_DeepSeaEmbrace.label>deep sea embrace</MW_DeepSeaEmbrace.label>
+  <MW_DeepSeaEmbrace.description>Taking part of the damage nearby allies receive. The numbers in brackets are the damage taken so far and the cap.</MW_DeepSeaEmbrace.description>
+  <MW_EmbraceGuarded.label>sea's embrace</MW_EmbraceGuarded.label>
+  <MW_EmbraceGuarded.description>Inside Thalassa's embrace, so incoming damage is reduced; she takes the difference. Fades soon after leaving the embrace.</MW_EmbraceGuarded.description>
+  <MW_HeldInTime.label>held in time</MW_HeldInTime.label>
+  <MW_HeldInTime.description>Linked to the time regulator, so time is held still for this body. It takes no damage of any kind.</MW_HeldInTime.description>
+</LanguageData>

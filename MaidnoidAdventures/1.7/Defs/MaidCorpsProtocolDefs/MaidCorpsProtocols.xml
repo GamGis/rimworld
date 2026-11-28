@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MaidnoidAdventures.MaidCorpsProtocolDef>
+    <defName>MaidnoidAdventures_MaidCorpsProtocols</defName>
+    <reconcileIntervalTicks>600</reconcileIntervalTicks>
+
+    <!--
+      2026-07-21: 계열(부서)별로 분리. 각 프로토콜은 자기 계열 하위 기체에게만
+      적용된다. 예전에는 통합 목록 하나여서 비비안 프로토콜이 아주르 소대에도
+      붙는 등 해금할수록 버프가 전 부대에 중첩됐다.
+      (구버전 호환: 아래 네 목록이 모두 비어 있으면 subordinateDefNames를 사용해
+       종전처럼 전 계열에 적용된다)
+    -->
+
+    <!-- 솔티라이언 계열 (제1 메이드장 직속) -->
+    <sortieSubordinates>
+      <li>Mech_Lionetta</li>
+      <li>Mech_LionettaU</li>
+      <li>Mech_LionSpawn</li>
+      <li>Mech_LionSpawnU</li>
+      <li>Mech_Thirtyfox</li>
+      <li>Mech_ThirtyfoxU</li>
+    </sortieSubordinates>
+
+    <!-- 스틸비비안 계열 (비비안 사단) -->
+    <vivianSubordinates>
+      <li>Mech_Vivianspawn</li>
+      <li>Mech_Aurora</li>
+      <li>Mech_Grace</li>
+      <li>Mech_CChariot</li>
+      <li>Mech_TechRegina</li>
+    </vivianSubordinates>
+
+    <!-- 스톰마리나 계열 (개척 함대) -->
+    <stormSubordinates>
+      <li>Mech_Marinecrew</li>
+      <li>Mech_Seiren</li>
+    </stormSubordinates>
+
+    <!-- 아주르트레일 계열 (제2 메이드장 직속, 공군) -->
+    <azurSubordinates>
+      <li>Mech_DARaven</li>
+      <li>Mech_Honeywing</li>
+      <li>Mech_Magellan</li>
+      <li>Mech_Phoenixia</li>
+      <li>Mech_Raidraven</li>
+      <li>Mech_Shepherdi</li>
+      <li>Mech_Shurike</li>
+    </azurSubordinates>
+
+    <!-- 넘버링 대표 기체(양산형이 아닌 본체). 계열 하위 목록과 합쳐 "플레이어 소유 메이드노이드 전체"를
+         이루며, 전역 프로토콜(비비안 해금 시 / 버스터 10단계) 대상에 포함된다. 계열 목록에 이미 들어 있는
+         넘버링(대거레이븐·마젤란·그레이스·채리엇 등)은 여기 중복 기재하지 않아도 IsEligibleSubordinate로 판정됨. -->
+    <numberedUnits>
+      <li>Mech_Sortie</li>
+      <li>Mech_SortieBuster</li>
+      <li>Mech_Steelvivian</li>
+      <li MayRequire="silversol.magna">Mech_VivianX</li>
+      <li>Mech_Marina</li>
+      <li>Mech_MarinaX</li>
+      <li>Mech_Phantomsail</li>
+      <li>Mech_PhantomX</li>
+      <li>Mech_Azurtrail</li>
+    </numberedUnits>
+  </MaidnoidAdventures.MaidCorpsProtocolDef>
+</Defs>

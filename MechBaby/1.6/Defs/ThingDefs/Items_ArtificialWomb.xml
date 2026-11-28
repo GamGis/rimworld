@@ -38,7 +38,7 @@
     <recipeMaker>
       <researchPrerequisite>MechBaby_ArtificialWombResearch</researchPrerequisite>
       <recipeUsers>
-        <li>FabricationBench</li>
+        <li>TableMachining</li>
       </recipeUsers>
       <skillRequirements>
         <Crafting>6</Crafting>

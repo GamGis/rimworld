@@ -7,7 +7,7 @@ namespace HaremBed
     {
         public const int DefaultCapacity = 8;
         public const int MinCapacity = 2;
-        public const int MaxCapacity = 20;
+        public const int MaxCapacity = 50;
 
         public int capacity = DefaultCapacity;
         public bool hideSleepingOccupantLabels = true;

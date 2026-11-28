@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_CreativityRelay_Transfer>{0}에게 창작 영감 전하기</MaidnoidAdventures_CreativityRelay_Transfer>
+  <MaidnoidAdventures_CreativityRelay_NoInspiration>통제관에게 창작 영감이 없음</MaidnoidAdventures_CreativityRelay_NoInspiration>
+  <MaidnoidAdventures_CreativityRelay_NoQualityWork>건설·제작·예술 작업을 할 수 없음</MaidnoidAdventures_CreativityRelay_NoQualityWork>
+  <MaidnoidAdventures_CreativityRelay_AlreadyInspired>이미 창작 영감을 전달받음</MaidnoidAdventures_CreativityRelay_AlreadyInspired>
+  <MaidnoidAdventures_CreativityRelay_Unavailable>지금은 영감을 전달할 수 없음</MaidnoidAdventures_CreativityRelay_Unavailable>
+  <MaidnoidAdventures_CreativityRelay_Transferring>{0}에게 창작 영감을 전하는 중.</MaidnoidAdventures_CreativityRelay_Transferring>
+  <MaidnoidAdventures_CreativityRelay_Transferred>{0}(이)가 떠오른 발상을 {1}에게 차근차근 설명했습니다. 다음 작품에는 그 영감이 함께합니다.</MaidnoidAdventures_CreativityRelay_Transferred>
+  <MaidnoidAdventures_CreativityRelay_QualityApplied>{0}(이)가 전달받은 창작 영감으로 {1} 품질의 결과물을 완성했습니다.</MaidnoidAdventures_CreativityRelay_QualityApplied>
+</LanguageData>

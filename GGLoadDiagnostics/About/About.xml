@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>GG Load Diagnostics (로컬 진단·보정)</name>
+  <author>GamGis</author>
+  <packageId>GG.LoadDiagnostics</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>개인 환경용 로컬 모드입니다. 워크샵에 올리지 않습니다.
+
+1. 진단: 세이브 로드 도중 다른 파일 불러오기가 시작되면 호출 스택을 로그에 남깁니다.
+2. 보정: Quality And Durability 처럼 설정을 처음 쓸 때 읽는 모드의 설정을 게임 시작 시점에 미리 읽어 둡니다. 그 첫 읽기가 세이브 로드 마무리 단계에 걸리면 로드 전체가 실패하기 때문입니다.
+3. 보정: 폰 렌더 노드 하나가 예외를 내면 그 노드만 빼고 나머지를 계속 그립니다. 빠진 노드는 로그에 한 번씩 남깁니다.
+4. 보정: Ideology: More Precepts 가 맵을 정리할 때 폰 목록을 복사해서 돌게 합니다. 원본은 정리 도중 목록이 바뀌면 실패해 폰들이 사라진 맵에 묶인 채 남습니다.
+5. 진단: 복층 로드 중 가구 환급, 벽 앞 이동 정지와 잘못된 이동 비용 갱신을 제한적으로 기록합니다. 진단 자체는 이동이나 가구 배치를 바꾸지 않습니다.
+6. 선택 호환: RimNeighbors에서 분리한 개인용 오류 보완을 담당합니다. 깨진 이야기·기억 단계, 일부 종족·연애·향기·포식귀·부양 보철물 호환, 복층 로드·조명 및 고래 소녀의 Intimacy 연동을 포함합니다.
+7. 선택 호환: Elder Dragon Maid의 연인 보호가 관계 정보 없는 메카를 검사하지 않도록 합니다. 정상적인 연인 보호와 피해 처리는 원본을 유지합니다.
+8. 선택 호환: KURO_yukiyukiMonsters의 KARA·KURO 상시 판단 트리가 바닐라 동물 상시 판단을 통째로 불러오다 1.7에서 해석에 실패하는 문제를 막습니다. 그 한 칸을 바닐라와 같은 노드로 직접 바꿔, 생각할 때마다 나던 오류를 없앱니다.
+9. 선택 호환: Vanilla Quests Expanded - The Generator와 Even More Linkables Reupload를 함께 쓸 때 Genetron에 연결 시설을 붙이고 출력 배율을 적용합니다. Reupload와 맞지 않아 매 틱 오류를 내던 Icey의 호환 모드를 대신하므로, 그 모드는 끄십시오.
+
+각 호환 모드가 없으면 관련 보완은 적용하지 않습니다. 1.6과 1.7은 각 엔진에 맞춘 별도 추가 DLL을 사용합니다. 개인용이며 Steam 업로드 대상이 아닙니다.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>GG.SpeciesDiversity</li>
+    <li>Minaduk1.ElderDragonMaid</li>
+    <li>local.deepseek.whale</li>
+    <li>LovelyDovey.Sex.WithEuterpe</li>
+  </loadAfter>
+</ModMetaData>

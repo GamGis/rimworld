@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_UnicaRemnantCache.label>sealed Unica remnant vault</MaidnoidAdventures_UnicaRemnantCache.label>
+  <MaidnoidAdventures_UnicaRemnantCache.description>A sealed vault recovered from a Unica Reclamation remnant base. Carry it home to choose one of the assets left inside.</MaidnoidAdventures_UnicaRemnantCache.description>
+  <MaidnoidAdventures_ShenlongRemnantCache.label>sealed Neo Shenlong ordnance case</MaidnoidAdventures_ShenlongRemnantCache.label>
+  <MaidnoidAdventures_ShenlongRemnantCache.description>A sealed ordnance case recovered from a Neo Shenlong remnant base. Carry it home to choose one of the military assets left inside.</MaidnoidAdventures_ShenlongRemnantCache.description>
+  <MaidnoidAdventures_UnicaRemnantTrophy.label>crossed-out depreciation ledger</MaidnoidAdventures_UnicaRemnantTrophy.label>
+  <MaidnoidAdventures_UnicaRemnantTrophy.description>A ledger recovered from the first Unica remnant base you destroyed. A red line crosses out the final table that reduced troops and maidnoids to numbers.</MaidnoidAdventures_UnicaRemnantTrophy.description>
+  <MaidnoidAdventures_ShenlongRemnantTrophy.label>silenced firing-coordinate plate</MaidnoidAdventures_ShenlongRemnantTrophy.label>
+  <MaidnoidAdventures_ShenlongRemnantTrophy.description>A firing-coordinate plate recovered from the first Neo Shenlong remnant base you destroyed. Its final target has been erased.</MaidnoidAdventures_ShenlongRemnantTrophy.description>
+</LanguageData>

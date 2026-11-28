@@ -15,7 +15,7 @@
       <li>MaidnoidAdventures_ResearchDossierDesk</li>
     </fixedBillGiverDefs>
     <verb>작성</verb>
-    <gerund>연구 협력 기록 작성 중:</gerund>
+    <gerund>에서 연구 협력 기록 작성하기</gerund>
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>

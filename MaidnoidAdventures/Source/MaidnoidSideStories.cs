@@ -423,16 +423,20 @@ namespace MaidnoidAdventures
         }
     }
 
-    // 외전 장면 간격은 월드 전체가 아니라 오리지널 기체 계보별로 둔다.
-    // 개조로 폰 Def가 바뀌어도 같은 인격의 하루 간격이 이어지도록 ThingDef가
-    // 아니라 MaidnoidOriginalLineageDef의 defName을 저장한다.
+    // 외전 장면 간격은 이야기별로 둔다. 같은 기체가 여러 외전에 등장해도
+    // 서로의 다음 장면을 막지 않으며, 한 외전 안의 1일 간격만 유지한다.
     public sealed class MaidnoidSideStoryCooldown : IExposable
     {
+        public string storyDefName;
+
+        // 2026-09-03 이전 저장은 주역 계보 이름으로 대기시간을 저장했다.
+        // 읽기 키를 유지해 진행 중인 한 외전으로 안전하게 이관한다.
         public string lineageDefName;
         public int lastSceneTick = -1;
 
         public void ExposeData()
         {
+            Scribe_Values.Look(ref storyDefName, "storyDefName");
             Scribe_Values.Look(ref lineageDefName, "lineageDefName");
             Scribe_Values.Look(ref lastSceneTick, "lastSceneTick", -1);
         }
@@ -442,6 +446,15 @@ namespace MaidnoidAdventures
     {
         private List<string> completedSideStoryDefNames =
             new List<string>();
+
+        // Lineage refits the player actually carried out. Gestation of the upgraded
+        // form opens only after this, not merely after the side story is finished.
+        private List<string> performedLineageUpgradeDefNames =
+            new List<string>();
+
+        // Saves made before the refit record existed: once per load, a story whose
+        // upgraded form the colony already owns counts as performed. Not saved.
+        private bool lineageUpgradeBackfillDone;
 
         private List<MaidnoidSideStoryProgress> sideStoryProgress =
             new List<MaidnoidSideStoryProgress>();
@@ -457,15 +470,15 @@ namespace MaidnoidAdventures
 
         internal int SideStoryCooldownLeft(MaidnoidSideStoryDef story)
         {
-            string lineageDefName = story?.primaryLineage?.defName;
-            if (lineageDefName.NullOrEmpty())
+            string storyDefName = story?.defName;
+            if (storyDefName.NullOrEmpty())
             {
                 return 0;
             }
 
             MaidnoidSideStoryCooldown entry = sideStoryCooldowns
-                .FirstOrDefault(item => item?.lineageDefName
-                    == lineageDefName);
+                .FirstOrDefault(item => item?.storyDefName
+                    == storyDefName);
             if (entry == null || entry.lastSceneTick < 0)
             {
                 return 0;
@@ -477,20 +490,20 @@ namespace MaidnoidAdventures
 
         private void MarkSideStoryScene(MaidnoidSideStoryDef story)
         {
-            string lineageDefName = story?.primaryLineage?.defName;
-            if (lineageDefName.NullOrEmpty())
+            string storyDefName = story?.defName;
+            if (storyDefName.NullOrEmpty())
             {
                 return;
             }
 
             MaidnoidSideStoryCooldown entry = sideStoryCooldowns
-                .FirstOrDefault(item => item?.lineageDefName
-                    == lineageDefName);
+                .FirstOrDefault(item => item?.storyDefName
+                    == storyDefName);
             if (entry == null)
             {
                 entry = new MaidnoidSideStoryCooldown
                 {
-                    lineageDefName = lineageDefName
+                    storyDefName = storyDefName
                 };
                 sideStoryCooldowns.Add(entry);
             }
@@ -512,14 +525,17 @@ namespace MaidnoidAdventures
 
         internal bool TryAdvanceSideStoryScene(
             MaidnoidSideStoryDef story,
-            int completedScene)
+            int completedScene,
+            IReadOnlyList<Pawn> participants)
         {
             if (!IsScenario
                 || story == null
                 || completedScene < 1
                 || completedScene >= 3
                 || HasCompletedSideStory(story)
-                || NextSideStoryScene(story) != completedScene)
+                || NextSideStoryScene(story) != completedScene
+                || !MaidnoidSideStoryUtility.RequirePoweredParticipants(
+                    participants))
             {
                 return false;
             }
@@ -544,6 +560,59 @@ namespace MaidnoidAdventures
         {
             return story != null
                 && completedSideStoryDefNames.Contains(story.defName);
+        }
+
+        internal bool HasPerformedLineageUpgrade(MaidnoidSideStoryDef story)
+        {
+            if (story == null)
+            {
+                return false;
+            }
+
+            BackfillLineageUpgradesOnce();
+            return performedLineageUpgradeDefNames.Contains(story.defName);
+        }
+
+        internal void RecordLineageUpgrade(MaidnoidSideStoryDef story)
+        {
+            if (story != null
+                && !performedLineageUpgradeDefNames.Contains(story.defName))
+            {
+                performedLineageUpgradeDefNames.Add(story.defName);
+            }
+        }
+
+        private void BackfillLineageUpgradesOnce()
+        {
+            if (lineageUpgradeBackfillDone)
+            {
+                return;
+            }
+
+            lineageUpgradeBackfillDone = true;
+            List<Pawn> owned = PawnsFinder
+                .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction;
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (story?.upgradeTo == null
+                    || !HasCompletedSideStory(story)
+                    || performedLineageUpgradeDefNames.Contains(story.defName))
+                {
+                    continue;
+                }
+
+                for (int pawnIndex = 0; pawnIndex < owned.Count; pawnIndex++)
+                {
+                    if (owned[pawnIndex]?.def == story.upgradeTo)
+                    {
+                        performedLineageUpgradeDefNames.Add(story.defName);
+                        break;
+                    }
+                }
+            }
         }
 
         internal bool TryCompleteSideStory(MaidnoidSideStoryDef story)
@@ -602,12 +671,17 @@ namespace MaidnoidAdventures
                 ref legacyLastSideStorySceneTick,
                 "maidnoidLastSideStoryTick",
                 -1);
+            Scribe_Collections.Look(
+                ref performedLineageUpgradeDefNames,
+                "maidnoidPerformedLineageUpgrades",
+                LookMode.Value);
 
             if (Scribe.mode != LoadSaveMode.PostLoadInit)
             {
                 return;
             }
 
+            performedLineageUpgradeDefNames ??= new List<string>();
             completedSideStoryDefNames ??= new List<string>();
             sideStoryProgress ??= new List<MaidnoidSideStoryProgress>();
             sideStoryCooldowns ??= new List<MaidnoidSideStoryCooldown>();
@@ -629,38 +703,75 @@ namespace MaidnoidAdventures
                     3);
             }
 
-            // 같은 계보의 중복 기록은 가장 최근 시각 하나로 합친다.
-            var cooldownByLineage = new Dictionary<string, int>(
+            MigrateLineageSideStoryCooldowns();
+
+            // 같은 외전의 중복 기록은 가장 최근 시각 하나로 합친다.
+            var cooldownByStory = new Dictionary<string, int>(
                 StringComparer.Ordinal);
             for (int index = 0; index < sideStoryCooldowns.Count; index++)
             {
                 MaidnoidSideStoryCooldown entry = sideStoryCooldowns[index];
                 if (entry == null
+                    || entry.storyDefName.NullOrEmpty()
+                    || entry.lastSceneTick < 0)
+                {
+                    continue;
+                }
+
+                if (!cooldownByStory.TryGetValue(
+                        entry.storyDefName,
+                        out int previous)
+                    || entry.lastSceneTick > previous)
+                {
+                    cooldownByStory[entry.storyDefName] =
+                        entry.lastSceneTick;
+                }
+            }
+
+            sideStoryCooldowns = cooldownByStory
+                .Select(pair => new MaidnoidSideStoryCooldown
+                {
+                    storyDefName = pair.Key,
+                    lastSceneTick = pair.Value
+                })
+                .ToList();
+
+            MigrateLegacySideStoryCooldown();
+        }
+
+        private void MigrateLineageSideStoryCooldowns()
+        {
+            for (int index = 0; index < sideStoryCooldowns.Count; index++)
+            {
+                MaidnoidSideStoryCooldown entry = sideStoryCooldowns[index];
+                if (entry == null
+                    || !entry.storyDefName.NullOrEmpty()
                     || entry.lineageDefName.NullOrEmpty()
                     || entry.lastSceneTick < 0)
                 {
                     continue;
                 }
 
-                if (!cooldownByLineage.TryGetValue(
-                        entry.lineageDefName,
-                        out int previous)
-                    || entry.lastSceneTick > previous)
+                List<MaidnoidSideStoryDef> candidates = sideStoryProgress
+                    .Where(progress => progress != null
+                        && progress.nextScene > 1
+                        && !progress.storyDefName.NullOrEmpty())
+                    .Select(progress => DefDatabase<MaidnoidSideStoryDef>
+                        .GetNamedSilentFail(progress.storyDefName))
+                    .Where(story => story?.primaryLineage?.defName
+                        == entry.lineageDefName)
+                    .Distinct()
+                    .ToList();
+
+                // 어느 외전의 직전 장면인지 하나로 특정될 때만 이관한다.
+                // 여러 편이 진행 중이면 잘못된 외전을 잠그지 않고 면제한다.
+                if (candidates.Count == 1)
                 {
-                    cooldownByLineage[entry.lineageDefName] =
-                        entry.lastSceneTick;
+                    entry.storyDefName = candidates[0].defName;
                 }
+
+                entry.lineageDefName = null;
             }
-
-            sideStoryCooldowns = cooldownByLineage
-                .Select(pair => new MaidnoidSideStoryCooldown
-                {
-                    lineageDefName = pair.Key,
-                    lastSceneTick = pair.Value
-                })
-                .ToList();
-
-            MigrateLegacySideStoryCooldown();
         }
 
         private void MigrateLegacySideStoryCooldown()
@@ -692,12 +803,12 @@ namespace MaidnoidAdventures
                     .GetNamedSilentFail(completedSideStoryDefNames.Last());
             }
 
-            string lineageDefName = candidate?.primaryLineage?.defName;
-            if (!lineageDefName.NullOrEmpty())
+            string storyDefName = candidate?.defName;
+            if (!storyDefName.NullOrEmpty())
             {
                 sideStoryCooldowns.Add(new MaidnoidSideStoryCooldown
                 {
-                    lineageDefName = lineageDefName,
+                    storyDefName = storyDefName,
                     lastSceneTick = legacyLastSideStorySceneTick
                 });
             }
@@ -779,12 +890,67 @@ namespace MaidnoidAdventures
                 if (!progress.HasCompletedSideStory(story)
                     && (requestedByCommandTarget.Contains(story)
                         || story.commandPawnDef == null)
+                    && RequiredRosterExists(story, progress)
                     && (!story.hideUntilUnlocked
                         || UnlockPrerequisitesMet(story, progress)))
                 {
                     yield return story;
                 }
             }
+        }
+
+        /// <summary>
+        /// 아직 한 번도 확보하지 않은 필수 참가자 때문에 외전 버튼이 먼저
+        /// 쌓이지 않게 한다. 이미 등록된 오리지널의 백업·지도 이탈이나
+        /// 징집·다운처럼 되돌릴 수 있는 상태는 여기서 숨기지 않고,
+        /// TryResolveParticipants가 종전처럼 비활성 사유를 표시한다.
+        /// </summary>
+        private static bool RequiredRosterExists(
+            MaidnoidSideStoryDef story,
+            MaidnoidCampaignWorldComponent progress)
+        {
+            if (story == null || progress == null)
+            {
+                return false;
+            }
+
+            if (!story.requiredOriginals.NullOrEmpty())
+            {
+                for (int index = 0;
+                    index < story.requiredOriginals.Count;
+                    index++)
+                {
+                    MaidnoidOriginalLineageDef lineage =
+                        story.requiredOriginals[index];
+                    if (lineage == null || FindRecord(progress, lineage) == null)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (story.requiredPawns.NullOrEmpty())
+            {
+                return true;
+            }
+
+            List<Pawn> playerPawns = PawnsFinder
+                .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction;
+            for (int index = 0; index < story.requiredPawns.Count; index++)
+            {
+                MaidnoidSideStoryPawnRequirement requirement =
+                    story.requiredPawns[index];
+                if (requirement?.pawnDef == null
+                    || requirement.count <= 0
+                    || playerPawns.Count(
+                        pawn => pawn?.def == requirement.pawnDef)
+                        < requirement.count)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         /// <summary>
@@ -876,6 +1042,62 @@ namespace MaidnoidAdventures
         // 이 기체 종류와 관련해 완료한 외전. 도감 다시 보기 목록이 쓴다.
         // 계보의 어느 형태(개조 전/후)로 보든 같은 이야기가 나와야 하므로
         // primaryLineage.forms 전체와 requiredPawns 를 함께 검사한다.
+        internal static List<MaidnoidSideStoryDef> CompletedStoriesForLedger(
+            Pawn pawn)
+        {
+            var result = new List<MaidnoidSideStoryDef>();
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            MaidnoidOriginalRecord record = progress?.FindOriginal(pawn);
+            if (progress?.IsScenario != true
+                || record?.Pawn != pawn
+                || record.State != MaidnoidOriginalState.Active)
+            {
+                return result;
+            }
+
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (progress.HasCompletedSideStory(story)
+                    && StoryInvolves(story, pawn.def.defName))
+                {
+                    result.Add(story);
+                }
+            }
+
+            return result;
+        }
+
+        internal static bool HasCompletedStoryForLedger(Pawn pawn)
+        {
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            MaidnoidOriginalRecord record = progress?.FindOriginal(pawn);
+            if (progress?.IsScenario != true
+                || record?.Pawn != pawn
+                || record.State != MaidnoidOriginalState.Active)
+            {
+                return false;
+            }
+
+            List<MaidnoidSideStoryDef> stories =
+                DefDatabase<MaidnoidSideStoryDef>.AllDefsListForReading;
+            for (int index = 0; index < stories.Count; index++)
+            {
+                MaidnoidSideStoryDef story = stories[index];
+                if (progress.HasCompletedSideStory(story)
+                    && StoryInvolves(story, pawn.def.defName))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         internal static List<MaidnoidSideStoryDef> CompletedStoriesForDef(
             string defName)
         {
@@ -1025,6 +1247,14 @@ namespace MaidnoidAdventures
                 return false;
             }
 
+            if (!IsPoweredOn(primary))
+            {
+                disabledReason =
+                    "MaidnoidAdventures_SideStory_PoweredOff"
+                        .Translate(primary.LabelShortCap);
+                return false;
+            }
+
             if (story.integrationFrom != null
                 && primary.def != story.integrationFrom)
             {
@@ -1160,6 +1390,14 @@ namespace MaidnoidAdventures
                     return false;
                 }
 
+                if (!IsPoweredOn(participant))
+                {
+                    disabledReason =
+                        "MaidnoidAdventures_SideStory_PoweredOff"
+                            .Translate(participant.LabelShortCap);
+                    return false;
+                }
+
                 if (!participants.Contains(participant))
                 {
                     participants.Add(participant);
@@ -1219,6 +1457,7 @@ namespace MaidnoidAdventures
 
                 int found = participants.Count(
                     pawn => pawn?.def == requirement.pawnDef);
+                Pawn poweredOff = null;
                 for (int pawnIndex = 0;
                     pawnIndex < playerPawns.Count
                     && found < requirement.count;
@@ -1234,6 +1473,12 @@ namespace MaidnoidAdventures
                         continue;
                     }
 
+                    if (!IsPoweredOn(pawn))
+                    {
+                        poweredOff ??= pawn;
+                        continue;
+                    }
+
                     participants.Add(pawn);
                     found++;
                 }
@@ -1243,10 +1488,55 @@ namespace MaidnoidAdventures
                     continue;
                 }
 
-                disabledReason =
-                    "MaidnoidAdventures_SideStory_NeedPawnCount".Translate(
+                disabledReason = poweredOff != null
+                    ? "MaidnoidAdventures_SideStory_PoweredOff".Translate(
+                        poweredOff.LabelShortCap)
+                    : "MaidnoidAdventures_SideStory_NeedPawnCount".Translate(
                         requirement.pawnDef.LabelCap,
                         requirement.count);
+                return false;
+            }
+
+            return true;
+        }
+
+        // 자체 종료와 휴면은 다운 상태가 아니어도 대화할 수 없는 상태다.
+        // 충전 중인 기체는 전원이 꺼진 것은 아니므로 여기서 막지 않는다.
+        private static bool IsPoweredOn(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned
+                || pawn.TryGetComp<CompCanBeDormant>()?.Awake == false)
+            {
+                return false;
+            }
+
+            Need_MechEnergy energy = pawn.needs?.energy;
+            return energy == null
+                || (energy.CurLevel > 0f && !energy.IsSelfShutdown);
+        }
+
+        internal static bool RequirePoweredParticipants(
+            IReadOnlyList<Pawn> participants)
+        {
+            if (participants == null || participants.Count == 0)
+            {
+                return false;
+            }
+
+            for (int index = 0; index < participants.Count; index++)
+            {
+                Pawn pawn = participants[index];
+                if (IsPoweredOn(pawn))
+                {
+                    continue;
+                }
+
+                Messages.Message(
+                    "MaidnoidAdventures_SideStory_PoweredOff".Translate(
+                        pawn?.LabelShortCap ?? "?"),
+                    pawn,
+                    MessageTypeDefOf.RejectInput,
+                    false);
                 return false;
             }
 
@@ -1261,7 +1551,8 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             if (story == null
                 || progress?.IsScenario != true
-                || progress.HasCompletedSideStory(story))
+                || progress.HasCompletedSideStory(story)
+                || !RequirePoweredParticipants(participants))
             {
                 return false;
             }
@@ -1703,7 +1994,10 @@ namespace MaidnoidAdventures
                         if (scene < 3)
                         {
                             MaidnoidCampaignUtility.Progress
-                                ?.TryAdvanceSideStoryScene(story, scene);
+                                ?.TryAdvanceSideStoryScene(
+                                    story,
+                                    scene,
+                                    participants);
                         }
                         else
                         {
@@ -1858,14 +2152,11 @@ namespace MaidnoidAdventures
     }
 
     public sealed class PrimeraRedKnightSideStoryWorker
-        : ThreeSceneMaidnoidSideStoryWorker
+        : SoloMaidnoidSideStoryWorker
     {
-        protected override string FirstDefName => "Mech_Primera";
-        protected override string SecondDefName => "Mech_RedKnight";
-        protected override string FirstPortrait =>
+        protected override string PawnDefName => "Mech_Primera";
+        protected override string PortraitPath =>
             "Things/Pawn/Mechanoid/Primera/Primera_south";
-        protected override string SecondPortrait =>
-            "Things/Pawn/Mechanoid/RedKnight/RedKnight_south";
         protected override string DialogueKeyPrefix =>
             "MaidnoidAdventures_SideStory_PrimeraRedKnight_S";
         protected override string DialogueIdPrefix =>
@@ -2283,7 +2574,25 @@ namespace MaidnoidAdventures
                 iconOffset = iconThing?.uiIconOffset ?? Vector2.zero,
                 action = delegate
                 {
-                    story.Worker?.Start(story, primary, participants);
+                    if (MaidnoidSideStoryUtility.TryResolveParticipants(
+                            story,
+                            primary,
+                            out List<Pawn> currentParticipants,
+                            out string reason))
+                    {
+                        story.Worker?.Start(
+                            story,
+                            primary,
+                            currentParticipants);
+                    }
+                    else
+                    {
+                        Messages.Message(
+                            reason,
+                            primary,
+                            MessageTypeDefOf.RejectInput,
+                            false);
+                    }
                 }
             };
 

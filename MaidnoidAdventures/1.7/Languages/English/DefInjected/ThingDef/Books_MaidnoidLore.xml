@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_LoreDocument_ChariotReport.label>Cinder Chariot's work report</MaidnoidAdventures_LoreDocument_ChariotReport.label>
+  <MaidnoidAdventures_LoreDocument_ChariotReport.description>A weekly work report filed by Vivian's personal guard office. Between the businesslike sentences, the circumstances of a long-serving middle manager leak through.</MaidnoidAdventures_LoreDocument_ChariotReport.description>
+
+  <MaidnoidAdventures_LoreDocument_SortieCoreNotebook.label>Sortie's core buyback notebook</MaidnoidAdventures_LoreDocument_SortieCoreNotebook.label>
+  <MaidnoidAdventures_LoreDocument_SortieCoreNotebook.description>A small notebook Sortie used to carry around. A turtle drawing shows through beneath the lion stickers on the cover.</MaidnoidAdventures_LoreDocument_SortieCoreNotebook.description>
+
+  <MaidnoidAdventures_LoreDocument_AzurExpenseClaim.label>Azurtrail's dispatch expense claim</MaidnoidAdventures_LoreDocument_AzurExpenseClaim.label>
+  <MaidnoidAdventures_LoreDocument_AzurExpenseClaim.description>A dispatch expense claim submitted by Azurtrail. Every item carries a short note from the reviewer.</MaidnoidAdventures_LoreDocument_AzurExpenseClaim.description>
+
+  <MaidnoidAdventures_LoreDocument_GraceRequestSlips.label>requests addressed to the Handler</MaidnoidAdventures_LoreDocument_GraceRequestSlips.label>
+  <MaidnoidAdventures_LoreDocument_GraceRequestSlips.description>A bundle of request slips found under the cushion in Grace Ridge's workshop. Each one has a short reply written on it.</MaidnoidAdventures_LoreDocument_GraceRequestSlips.description>
+
+  <MaidnoidAdventures_LoreDocument_MagellanNameRegister.label>Magellan's register of names</MaidnoidAdventures_LoreDocument_MagellanNameRegister.label>
+  <MaidnoidAdventures_LoreDocument_MagellanNameRegister.description>A register of names handwritten by PA-02 Magellan. The cover reads "My Children" in neat handwriting.</MaidnoidAdventures_LoreDocument_MagellanNameRegister.description>
+
+  <MaidnoidAdventures_LoreDocument_MarinaEngravingRequest.label>gun engraving change request</MaidnoidAdventures_LoreDocument_MarinaEngravingRequest.label>
+  <MaidnoidAdventures_LoreDocument_MarinaEngravingRequest.description>A request to change the engraving on a personal gun, filed by ST-05 Marina. Several copies of the same form are stapled together.</MaidnoidAdventures_LoreDocument_MarinaEngravingRequest.description>
+</LanguageData>

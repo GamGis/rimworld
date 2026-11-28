@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MSG_Protocol_Animals_Awful.label>awful animals</MSG_Protocol_Animals_Awful.label>
+  <MSG_Protocol_Animals_Awful.description>Lowers the mech's animals aptitude by 8.</MSG_Protocol_Animals_Awful.description>
+  <MSG_Protocol_Animals_Poor.label>poor animals</MSG_Protocol_Animals_Poor.label>
+  <MSG_Protocol_Animals_Poor.description>Lowers the mech's animals aptitude by 4.</MSG_Protocol_Animals_Poor.description>
+  <MSG_Protocol_Animals_Good.label>good animals</MSG_Protocol_Animals_Good.label>
+  <MSG_Protocol_Animals_Good.description>Raises the mech's animals aptitude by 4.</MSG_Protocol_Animals_Good.description>
+  <MSG_Protocol_Animals_Great.label>great animals</MSG_Protocol_Animals_Great.label>
+  <MSG_Protocol_Animals_Great.description>Raises the mech's animals aptitude by 8.</MSG_Protocol_Animals_Great.description>
+  <MSG_Protocol_Artistic_Awful.label>awful artistic</MSG_Protocol_Artistic_Awful.label>
+  <MSG_Protocol_Artistic_Awful.description>Lowers the mech's artistic aptitude by 8.</MSG_Protocol_Artistic_Awful.description>
+  <MSG_Protocol_Artistic_Poor.label>poor artistic</MSG_Protocol_Artistic_Poor.label>
+  <MSG_Protocol_Artistic_Poor.description>Lowers the mech's artistic aptitude by 4.</MSG_Protocol_Artistic_Poor.description>
+  <MSG_Protocol_Artistic_Good.label>good artistic</MSG_Protocol_Artistic_Good.label>
+  <MSG_Protocol_Artistic_Good.description>Raises the mech's artistic aptitude by 4.</MSG_Protocol_Artistic_Good.description>
+  <MSG_Protocol_Artistic_Great.label>great artistic</MSG_Protocol_Artistic_Great.label>
+  <MSG_Protocol_Artistic_Great.description>Raises the mech's artistic aptitude by 8.</MSG_Protocol_Artistic_Great.description>
+  <MSG_Protocol_Construction_Awful.label>awful construction</MSG_Protocol_Construction_Awful.label>
+  <MSG_Protocol_Construction_Awful.description>Lowers the mech's construction aptitude by 8.</MSG_Protocol_Construction_Awful.description>
+  <MSG_Protocol_Construction_Poor.label>poor construction</MSG_Protocol_Construction_Poor.label>
+  <MSG_Protocol_Construction_Poor.description>Lowers the mech's construction aptitude by 4.</MSG_Protocol_Construction_Poor.description>
+  <MSG_Protocol_Construction_Good.label>good construction</MSG_Protocol_Construction_Good.label>
+  <MSG_Protocol_Construction_Good.description>Raises the mech's construction aptitude by 4.</MSG_Protocol_Construction_Good.description>
+  <MSG_Protocol_Construction_Great.label>great construction</MSG_Protocol_Construction_Great.label>
+  <MSG_Protocol_Construction_Great.description>Raises the mech's construction aptitude by 8.</MSG_Protocol_Construction_Great.description>
+  <MSG_Protocol_Cooking_Awful.label>awful cooking</MSG_Protocol_Cooking_Awful.label>
+  <MSG_Protocol_Cooking_Awful.description>Lowers the mech's cooking aptitude by 8.</MSG_Protocol_Cooking_Awful.description>
+  <MSG_Protocol_Cooking_Poor.label>poor cooking</MSG_Protocol_Cooking_Poor.label>
+  <MSG_Protocol_Cooking_Poor.description>Lowers the mech's cooking aptitude by 4.</MSG_Protocol_Cooking_Poor.description>
+  <MSG_Protocol_Cooking_Good.label>good cooking</MSG_Protocol_Cooking_Good.label>
+  <MSG_Protocol_Cooking_Good.description>Raises the mech's cooking aptitude by 4.</MSG_Protocol_Cooking_Good.description>
+  <MSG_Protocol_Cooking_Great.label>great cooking</MSG_Protocol_Cooking_Great.label>
+  <MSG_Protocol_Cooking_Great.description>Raises the mech's cooking aptitude by 8.</MSG_Protocol_Cooking_Great.description>
+  <MSG_Protocol_Crafting_Awful.label>awful crafting</MSG_Protocol_Crafting_Awful.label>
+  <MSG_Protocol_Crafting_Awful.description>Lowers the mech's crafting aptitude by 8.</MSG_Protocol_Crafting_Awful.description>
+  <MSG_Protocol_Crafting_Poor.label>poor crafting</MSG_Protocol_Crafting_Poor.label>
+  <MSG_Protocol_Crafting_Poor.description>Lowers the mech's crafting aptitude by 4.</MSG_Protocol_Crafting_Poor.description>
+  <MSG_Protocol_Crafting_Good.label>good crafting</MSG_Protocol_Crafting_Good.label>
+  <MSG_Protocol_Crafting_Good.description>Raises the mech's crafting aptitude by 4.</MSG_Protocol_Crafting_Good.description>
+  <MSG_Protocol_Crafting_Great.label>great crafting</MSG_Protocol_Crafting_Great.label>
+  <MSG_Protocol_Crafting_Great.description>Raises the mech's crafting aptitude by 8.</MSG_Protocol_Crafting_Great.description>
+  <MSG_Protocol_Intellectual_Awful.label>awful intellectual</MSG_Protocol_Intellectual_Awful.label>
+  <MSG_Protocol_Intellectual_Awful.description>Lowers the mech's intellectual aptitude by 8.</MSG_Protocol_Intellectual_Awful.description>
+  <MSG_Protocol_Intellectual_Poor.label>poor intellectual</MSG_Protocol_Intellectual_Poor.label>
+  <MSG_Protocol_Intellectual_Poor.description>Lowers the mech's intellectual aptitude by 4.</MSG_Protocol_Intellectual_Poor.description>
+  <MSG_Protocol_Intellectual_Good.label>good intellectual</MSG_Protocol_Intellectual_Good.label>
+  <MSG_Protocol_Intellectual_Good.description>Raises the mech's intellectual aptitude by 4.</MSG_Protocol_Intellectual_Good.description>
+  <MSG_Protocol_Intellectual_Great.label>great intellectual</MSG_Protocol_Intellectual_Great.label>
+  <MSG_Protocol_Intellectual_Great.description>Raises the mech's intellectual aptitude by 8.</MSG_Protocol_Intellectual_Great.description>
+  <MSG_Protocol_Medical_Awful.label>awful medical</MSG_Protocol_Medical_Awful.label>
+  <MSG_Protocol_Medical_Awful.description>Lowers the mech's medical aptitude by 8.</MSG_Protocol_Medical_Awful.description>
+  <MSG_Protocol_Medical_Poor.label>poor medical</MSG_Protocol_Medical_Poor.label>
+  <MSG_Protocol_Medical_Poor.description>Lowers the mech's medical aptitude by 4.</MSG_Protocol_Medical_Poor.description>
+  <MSG_Protocol_Medical_Good.label>good medical</MSG_Protocol_Medical_Good.label>
+  <MSG_Protocol_Medical_Good.description>Raises the mech's medical aptitude by 4.</MSG_Protocol_Medical_Good.description>
+  <MSG_Protocol_Medical_Great.label>great medical</MSG_Protocol_Medical_Great.label>
+  <MSG_Protocol_Medical_Great.description>Raises the mech's medical aptitude by 8.</MSG_Protocol_Medical_Great.description>
+  <MSG_Protocol_Mining_Awful.label>awful mining</MSG_Protocol_Mining_Awful.label>
+  <MSG_Protocol_Mining_Awful.description>Lowers the mech's mining aptitude by 8.</MSG_Protocol_Mining_Awful.description>
+  <MSG_Protocol_Mining_Poor.label>poor mining</MSG_Protocol_Mining_Poor.label>
+  <MSG_Protocol_Mining_Poor.description>Lowers the mech's mining aptitude by 4.</MSG_Protocol_Mining_Poor.description>
+  <MSG_Protocol_Mining_Good.label>good mining</MSG_Protocol_Mining_Good.label>
+  <MSG_Protocol_Mining_Good.description>Raises the mech's mining aptitude by 4.</MSG_Protocol_Mining_Good.description>
+  <MSG_Protocol_Mining_Great.label>great mining</MSG_Protocol_Mining_Great.label>
+  <MSG_Protocol_Mining_Great.description>Raises the mech's mining aptitude by 8.</MSG_Protocol_Mining_Great.description>
+  <MSG_Protocol_Plants_Awful.label>awful plants</MSG_Protocol_Plants_Awful.label>
+  <MSG_Protocol_Plants_Awful.description>Lowers the mech's plants aptitude by 8.</MSG_Protocol_Plants_Awful.description>
+  <MSG_Protocol_Plants_Poor.label>poor plants</MSG_Protocol_Plants_Poor.label>
+  <MSG_Protocol_Plants_Poor.description>Lowers the mech's plants aptitude by 4.</MSG_Protocol_Plants_Poor.description>
+  <MSG_Protocol_Plants_Good.label>good plants</MSG_Protocol_Plants_Good.label>
+  <MSG_Protocol_Plants_Good.description>Raises the mech's plants aptitude by 4.</MSG_Protocol_Plants_Good.description>
+  <MSG_Protocol_Plants_Great.label>great plants</MSG_Protocol_Plants_Great.label>
+  <MSG_Protocol_Plants_Great.description>Raises the mech's plants aptitude by 8.</MSG_Protocol_Plants_Great.description>
+  <MSG_Protocol_Social_Awful.label>awful social</MSG_Protocol_Social_Awful.label>
+  <MSG_Protocol_Social_Awful.description>Lowers the mech's social aptitude by 8.</MSG_Protocol_Social_Awful.description>
+  <MSG_Protocol_Social_Poor.label>poor social</MSG_Protocol_Social_Poor.label>
+  <MSG_Protocol_Social_Poor.description>Lowers the mech's social aptitude by 4.</MSG_Protocol_Social_Poor.description>
+  <MSG_Protocol_Social_Good.label>good social</MSG_Protocol_Social_Good.label>
+  <MSG_Protocol_Social_Good.description>Raises the mech's social aptitude by 4.</MSG_Protocol_Social_Good.description>
+  <MSG_Protocol_Social_Great.label>great social</MSG_Protocol_Social_Great.label>
+  <MSG_Protocol_Social_Great.description>Raises the mech's social aptitude by 8.</MSG_Protocol_Social_Great.description>
+  <MSG_Protocol_Armor_Delicate.label>delicate armor</MSG_Protocol_Armor_Delicate.label>
+  <MSG_Protocol_Armor_Delicate.description>A lighter armor structure reduces power use, but increases incoming damage by 25%.</MSG_Protocol_Armor_Delicate.description>
+  <MSG_Protocol_Armor_Robust.label>robust armor</MSG_Protocol_Armor_Robust.label>
+  <MSG_Protocol_Armor_Robust.description>Reinforced armor reduces incoming damage by 25%, but increases power use.</MSG_Protocol_Armor_Robust.description>
+  <MSG_Protocol_Melee_Weak.label>weak melee drive</MSG_Protocol_Melee_Weak.label>
+  <MSG_Protocol_Melee_Weak.description>Halves melee damage in exchange for lower power use.</MSG_Protocol_Melee_Weak.description>
+  <MSG_Protocol_Melee_Strong.label>strong melee drive</MSG_Protocol_Melee_Strong.label>
+  <MSG_Protocol_Melee_Strong.description>Increases melee damage by 50%, but increases power use.</MSG_Protocol_Melee_Strong.description>
+  <MSG_Protocol_Move_Slow.label>slow drive</MSG_Protocol_Move_Slow.label>
+  <MSG_Protocol_Move_Slow.description>Reduces movement speed by 0.2 in exchange for much lower power use.</MSG_Protocol_Move_Slow.description>
+  <MSG_Protocol_Move_Quick.label>quick drive</MSG_Protocol_Move_Quick.label>
+  <MSG_Protocol_Move_Quick.description>Increases movement speed by 0.2, but increases power use.</MSG_Protocol_Move_Quick.description>
+  <MSG_Protocol_Move_VeryQuick.label>very quick drive</MSG_Protocol_Move_VeryQuick.label>
+  <MSG_Protocol_Move_VeryQuick.description>Increases movement speed by 0.4, but greatly increases power use.</MSG_Protocol_Move_VeryQuick.description>
+  <MSG_Protocol_Archite_QuantumCore.label>archite quantum core</MSG_Protocol_Archite_QuantumCore.label>
+  <MSG_Protocol_Archite_QuantumCore.description>An archite computing network raises every work aptitude by 2. It can be combined with a skill-specific aptitude protocol.</MSG_Protocol_Archite_QuantumCore.description>
+  <MSG_Protocol_Archite_Reactor.label>archite reactor</MSG_Protocol_Archite_Reactor.label>
+  <MSG_Protocol_Archite_Reactor.description>An archite reactor reduces the mech's power use by 35%.</MSG_Protocol_Archite_Reactor.description>
+  <MSG_Protocol_Archite_PhaseArmor.label>archite phase armor</MSG_Protocol_Archite_PhaseArmor.label>
+  <MSG_Protocol_Archite_PhaseArmor.description>Archites disperse incoming impacts, reducing damage taken by 40% at the cost of greatly increased power use.</MSG_Protocol_Archite_PhaseArmor.description>
+  <MSG_Protocol_Archite_InertialDrive.label>archite inertia-null drive</MSG_Protocol_Archite_InertialDrive.label>
+  <MSG_Protocol_Archite_InertialDrive.description>Archites suppress the mech's inertia, increasing move speed by 0.8 at the cost of greatly increased power use.</MSG_Protocol_Archite_InertialDrive.description>
+</LanguageData>

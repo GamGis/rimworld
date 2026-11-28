@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_GestateElma.label>gestate Elma</MW_GestateElma.label>
+  <MW_GestateElma.description>Gestate a Elma maidnoid.</MW_GestateElma.description>
+  <MW_GestateRose.label>gestate Rose</MW_GestateRose.label>
+  <MW_GestateRose.description>Gestate a Rose maidnoid.</MW_GestateRose.description>
+  <MW_GestateAmber.label>gestate Amber</MW_GestateAmber.label>
+  <MW_GestateAmber.description>Gestate a Amber maidnoid.</MW_GestateAmber.description>
+  <MW_GestateNeve.label>gestate Neve</MW_GestateNeve.label>
+  <MW_GestateNeve.description>Gestate a Neve maidnoid.</MW_GestateNeve.description>
+  <MW_GestateCaldra.label>gestate Caldra</MW_GestateCaldra.label>
+  <MW_GestateCaldra.description>Gestate a Caldra maidnoid.</MW_GestateCaldra.description>
+  <MW_GestateMorta.label>gestate Morta</MW_GestateMorta.label>
+  <MW_GestateMorta.description>Gestate a Morta maidnoid.</MW_GestateMorta.description>
+  <MW_GestateElua.label>gestate Elua</MW_GestateElua.label>
+  <MW_GestateElua.description>Gestate an Elua maidnoid.</MW_GestateElua.description>
+  <MW_GestateNephra.label>gestate Nephra</MW_GestateNephra.label>
+  <MW_GestateNephra.description>Gestate a Nephra maidnoid.</MW_GestateNephra.description>
+  <MW_GestateLucia.label>gestate Lucia</MW_GestateLucia.label>
+  <MW_GestateLucia.description>Gestate a Lucia maidnoid.</MW_GestateLucia.description>
+  <MW_GestateLunette.label>gestate Lunette</MW_GestateLunette.label>
+  <MW_GestateLunette.description>Gestate a Lunette maidnoid.</MW_GestateLunette.description>
+  <MW_GestateNerine.label>gestate Nerine</MW_GestateNerine.label>
+  <MW_GestateNerine.description>Gestate a Nerine maidnoid.</MW_GestateNerine.description>
+  <MW_GestateCordelia.label>gestate Cordelia</MW_GestateCordelia.label>
+  <MW_GestateCordelia.description>Gestate a Cordelia maidnoid.</MW_GestateCordelia.description>
+  <MW_CookHeartfeltMeal.label>cook heartfelt meal</MW_CookHeartfeltMeal.label>
+  <MW_CookHeartfeltMeal.description>Cook a heartfelt meal with generous meat and vegetables. Only Elma can cook it.</MW_CookHeartfeltMeal.description>
+  <MW_CookHeartfeltMeal.jobString>Cooking heartfelt meal.</MW_CookHeartfeltMeal.jobString>
+  <MW_CookHeartfeltMeal.ingredients.0.filter.customSummary>protein</MW_CookHeartfeltMeal.ingredients.0.filter.customSummary>
+  <MW_MendApparel.label>mend garment</MW_MendApparel.label>
+  <MW_MendApparel.description>Patch a worn garment with textiles and restore it to full hit points. Quality and type are kept. Only Nephra can mend, and only garments at 95% hit points or below are taken.</MW_MendApparel.description>
+  <MW_MendApparel.jobString>Mending garment.</MW_MendApparel.jobString>
+  <MW_MendApparel.ingredients.0.filter.customSummary>worn garment</MW_MendApparel.ingredients.0.filter.customSummary>
+  <MW_GestateCorvina.label>gestate Corvina</MW_GestateCorvina.label>
+  <MW_GestateCorvina.description>Gestate a Corvina maidnoid.</MW_GestateCorvina.description>
+  <MW_GestateAurea.label>gestate Aurea</MW_GestateAurea.label>
+  <MW_GestateAurea.description>Gestate an Aurea maidnoid.</MW_GestateAurea.description>
+  <MW_GestateYuelan.label>gestate Yuelan</MW_GestateYuelan.label>
+  <MW_GestateYuelan.description>Gestate a Yuelan maidnoid.</MW_GestateYuelan.description>
+  <MW_GestateIsolde.label>gestate Isolde</MW_GestateIsolde.label>
+  <MW_GestateIsolde.description>Gestate an Isolde maidnoid.</MW_GestateIsolde.description>
+  <MW_GestateCamilla.label>gestate Camilla</MW_GestateCamilla.label>
+  <MW_GestateCamilla.description>Gestate a Camilla maidnoid.</MW_GestateCamilla.description>
+  <MW_MakeBloodWine.label>make blood wine</MW_MakeBloodWine.label>
+  <MW_MakeBloodWine.description>Serve a hemogen pack with berries in a wine glass to make blood wine. Only Camilla can make it.</MW_MakeBloodWine.description>
+  <MW_MakeBloodWine.jobString>Making blood wine.</MW_MakeBloodWine.jobString>
+  <MW_GestateOrcina.label>gestate Orcina</MW_GestateOrcina.label>
+  <MW_GestateOrcina.description>Gestate an Orcina maidnoid.</MW_GestateOrcina.description>
+  <MW_GestateSerrata.label>gestate Serrata</MW_GestateSerrata.label>
+  <MW_GestateSerrata.description>Gestate a Serrata maidnoid.</MW_GestateSerrata.description>
+  <MW_GestateThalassa.label>gestate Thalassa</MW_GestateThalassa.label>
+  <MW_GestateThalassa.description>Gestate a Thalassa maidnoid.</MW_GestateThalassa.description>
+</LanguageData>

@@ -7,7 +7,7 @@
     <giverClass>MechanoidMilk.WorkGiver_MilkMech</giverClass>
     <workType>Crafting</workType>
     <verb>착유</verb>
-    <gerund> 메카노이드를 착유하는 중</gerund>
+    <gerund>(을)를 착유하기</gerund>
     <priorityInType>50</priorityInType>
     <requiredCapacities>
       <li>Manipulation</li>

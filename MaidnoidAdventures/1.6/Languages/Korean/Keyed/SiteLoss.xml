@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SiteLost_Label>임무 실패: {0}</MaidnoidAdventures_SiteLost_Label>
+  <MaidnoidAdventures_SiteLost_Text>{0}의 현장이 사라졌습니다. 목표를 끝내지 못한 채 모든 인원이 현장을 떠나면 현장은 흩어지고, 이 임무는 더 진행할 수 없습니다.</MaidnoidAdventures_SiteLost_Text>
+  <MaidnoidAdventures_SiteLost_Regrant>본편 임무이기 때문에 1~2일 뒤 새 현장과 함께 다시 도착합니다. 이번에는 목표를 끝낸 뒤 이탈하세요.</MaidnoidAdventures_SiteLost_Regrant>
+</LanguageData>

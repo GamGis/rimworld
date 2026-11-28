@@ -48,6 +48,9 @@
     <order>400</order>
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
       <requiredKind>MaidnoidAdventures_UnicaSeniorAppraiser</requiredKind>
+      <specialistKinds>
+        <li>Mech_Legionary</li>
+      </specialistKinds>
       <minRetinuePoints>60</minRetinuePoints>
     </genStep>
   </GenStepDef>
@@ -55,8 +58,8 @@
   <GenStepDef>
     <defName>MaidnoidAdventures_UnicaBreakingYardPower</defName>
     <linkWithSite>MaidnoidAdventures_UnicaBreakingYard</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <!-- ===== 신 셴롱 상회: 중계항 ===== -->
@@ -99,6 +102,9 @@
     <order>400</order>
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
       <requiredKind>MaidnoidAdventures_ShenlongArmedExecutive</requiredKind>
+      <specialistKinds>
+        <li>Mech_Legionary</li>
+      </specialistKinds>
       <minRetinuePoints>60</minRetinuePoints>
     </genStep>
   </GenStepDef>
@@ -106,7 +112,7 @@
   <GenStepDef>
     <defName>MaidnoidAdventures_ShenlongTransitDepotPower</defName>
     <linkWithSite>MaidnoidAdventures_ShenlongTransitDepot</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 </Defs>

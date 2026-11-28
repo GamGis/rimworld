@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_NilokesisWallImpulse.label>unstable impulse</MaidnoidAdventures_NilokesisWallImpulse.label>
+  <MaidnoidAdventures_NilokesisWallImpulse.description>Nilokesis is acting on an impulse to attack a nearby wall or structure. This status ends after her original control device takes effect, after the controller who established response rules with her calms her, or when the attack behavior ends.</MaidnoidAdventures_NilokesisWallImpulse.description>
+  <MaidnoidAdventures_NilokesisWallImpulse.descriptionShort>An impulse to attack a nearby structure has become action.</MaidnoidAdventures_NilokesisWallImpulse.descriptionShort>
+</LanguageData>

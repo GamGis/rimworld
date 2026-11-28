@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SiteLost_Label>Quest failed: {0}</MaidnoidAdventures_SiteLost_Label>
+  <MaidnoidAdventures_SiteLost_Text>The site for {0} is gone. When everyone leaves a site before the objective is finished, the site disperses and this quest can no longer continue.</MaidnoidAdventures_SiteLost_Text>
+  <MaidnoidAdventures_SiteLost_Regrant>This is a main campaign quest, so it will arrive again with a new site in 1 to 2 days. Finish the objective before leaving this time.</MaidnoidAdventures_SiteLost_Regrant>
+</LanguageData>

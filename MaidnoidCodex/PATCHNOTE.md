@@ -2,6 +2,13 @@
 
 [b]한국어[/b]
 
+[h2]버전 지원[/h2]
+
+[list]
+[*]1.6 지원을 유지하면서 1.7 언스테이블 지원 표기와 버전 폴더를 추가했습니다.
+[*]Maidnoid Adventures와 함께 사용하지 마세요. MA에는 자체 도감이 있으며, 두 모드를 함께 켜면 독립 코덱스는 기능을 멈춥니다.
+[/list]
+
 [h2]태그[/h2]
 
 기체마다 태그가 붙습니다. 태그는 두 종류입니다.
@@ -43,6 +50,13 @@
 [hr][/hr]
 
 [b]English[/b]
+
+[h2]Version support[/h2]
+
+[list]
+[*]Added the 1.7 unstable support tag and version folder while retaining 1.6 support.
+[*]Do not enable this mod alongside Maidnoid Adventures. MA includes its own codex, and the standalone codex stays inactive when both mods are enabled.
+[/list]
 
 [h2]Tags[/h2]
 

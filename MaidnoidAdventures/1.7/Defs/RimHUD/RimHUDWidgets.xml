@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RimHUD.CustomWidgetDef MayRequire="Jaxe.RimHUD">
+    <defName>MaidnoidAdventures_RimHUD_PersonalMission</defName>
+    <label>메이드노이드 현황</label>
+    <defClass>MaidnoidAdventures.RimHudPersonalMissionWidget</defClass>
+    <apiVersion>1</apiVersion>
+  </RimHUD.CustomWidgetDef>
+</Defs>

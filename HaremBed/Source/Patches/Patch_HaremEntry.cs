@@ -46,6 +46,7 @@ namespace HaremBed.Patches
             if (!sleeper.HasReserved(bed, null)
                 && !traveler.CanReserve(bed, HaremBedUtil.GetReservationCapacity(bed),
                     0, null, ignoreOtherReservations)) return;
+            if (traveler.HasReserved<JobDriver_TakeToBed>(bed, sleeper)) return;
             if (bed.IsForbidden(traveler)) return;
 
             bool isPrisoner = guestStatus.HasValue && guestStatus.Value == GuestStatus.Prisoner;
@@ -53,6 +54,9 @@ namespace HaremBed.Patches
             bool factionOk = isPrisoner || isSlave || bed.Faction == traveler.Faction
                 || (traveler.HostFaction != null && bed.Faction == traveler.HostFaction);
             if (!factionOk) return;
+            // 하렘 침대는 의료 침대가 아니다. 휴식 욕구 없이 치료 대상인 변이체는 바닐라처럼 거절한다.
+            if (ModsConfig.AnomalyActive && sleeper.IsMutant && sleeper.needs.rest == null
+                && sleeper.mutant.Def.entitledToMedicalCare) return;
 
             __result = true;
         }

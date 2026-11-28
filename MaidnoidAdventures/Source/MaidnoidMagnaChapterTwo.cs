@@ -584,11 +584,10 @@ namespace MaidnoidAdventures
                 MaidnoidRaidArrivalPolicy.EdgeDropGroups);
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.points =
-                MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                MaidnoidCampaignThreatUtility.ApplyHomeRaidBudget(
                     parms.points,
-                    1.35f,
-                    850f,
-                    2200f);
+                    1.755f,
+                    1105f);
 
             if (!RimWorld.IncidentDefOf.RaidEnemy.Worker.TryExecute(
                     parms))
@@ -623,19 +622,7 @@ namespace MaidnoidAdventures
         // 성공한 강하를 실패로 오인해 같은 습격을 계속 재발주하게 된다.
         private static void CollectMapPawns(Map map, List<Pawn> pawns)
         {
-            pawns.Clear();
-            if (!MaidnoidMapValidity.Exists(map))
-            {
-                return;
-            }
-
-            ThingOwnerUtility.GetAllThingsRecursively(
-                map,
-                ThingRequest.ForGroup(ThingRequestGroup.Pawn),
-                pawns,
-                allowUnreal: true,
-                passCheck: null,
-                alsoGetSpawnedThings: true);
+            MaidnoidRaidArrivalUtility.CollectMapPawns(map, pawns);
         }
 
         // 구버전에서 포드 내부 병력을 놓쳐 Warning 단계에 남은 저장을 회복한다.
@@ -774,51 +761,4 @@ namespace MaidnoidAdventures
         }
     }
 
-    public static class MaidnoidMagnaChapterDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "3장 1편: PA-00의 호출 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueContact()
-        {
-            ShowResult(
-                MaidnoidMagnaChapterUtility.TrySchedule(
-                    MaidnoidMagnaChapterUtility.ContactQuestDefName));
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "3장 4편: 작은 몸의 거함 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueArrival()
-        {
-            ShowResult(
-                MaidnoidMagnaChapterUtility.TrySchedule(
-                    MaidnoidMagnaChapterUtility.ArrivalQuestDefName));
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "3장 5편: 첫 포격선 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueFieldTest()
-        {
-            ShowResult(
-                MaidnoidMagnaChapterUtility.TrySchedule(
-                    MaidnoidMagnaChapterUtility.FieldTestQuestDefName));
-        }
-
-        private static void ShowResult(bool scheduled)
-        {
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_MagnaDebug_Issued".Translate()
-                    : "MaidnoidAdventures_MagnaDebug_Failed".Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-    }
 }

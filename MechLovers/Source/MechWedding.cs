@@ -195,8 +195,10 @@ namespace MechLovers
         private static void RemoveRelationBoth(PawnRelationDef def, Pawn a, Pawn b)
         {
             if (def == null || a == null || b == null) return;
-            try { a.relations?.RemoveDirectRelation(def, b); } catch { }
-            try { b.relations?.RemoveDirectRelation(def, a); } catch { }
+            // 직접 관계는 한쪽에만 있다. RemoveDirectRelation은 없는 쪽에서 경고를 남기므로
+            // 조용히 실패하는 TryRemoveDirectRelation을 쓴다.
+            try { a.relations?.TryRemoveDirectRelation(def, b); } catch { }
+            try { b.relations?.TryRemoveDirectRelation(def, a); } catch { }
         }
     }
 
@@ -302,6 +304,19 @@ namespace MechLovers
         public static bool ShouldSuppressCalledOffMessage(string text)
         {
             if (text.NullOrEmpty()) return false;
+
+            // Messages.Message 는 게임 밖에서도 불린다. 메인 메뉴의 시나리오
+            // 저장이 대표적인 예다. 그런데 Find.TickManager 는 Current.Game 을
+            // 그대로 참조하므로 게임이 없으면 속성 접근 자체가 NRE 다.
+            // `Find.TickManager != null` 검사는 이미 터진 뒤라 아무 소용이 없다.
+            //
+            // 창을 그리는 도중에 이 예외가 나가면 BeginScrollView 의 짝이 깨져
+            // `Mouse position stack is not empty` 까지 함께 뜬다.
+            if (Current.ProgramState != ProgramState.Playing
+                || Current.Game == null)
+            {
+                return false;
+            }
 
             int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
             Prune(now);
@@ -524,7 +539,19 @@ namespace MechLovers
             try { text = __0?.ToString(); }
             catch { }
 
-            return !MechWeddingCompletionTracker.ShouldSuppressCalledOffMessage(text);
+            // Messages.Message 는 게임 안팎 어디서든 불리고 창을 그리는 도중에도
+            // 불린다. 여기서 예외가 나가면 그 창의 GUI 짝이 깨지면서 관계없는
+            // 화면까지 망가진다. 억제 판정 하나 때문에 그런 일이 나지 않도록
+            // 실패하면 조용히 원래 메시지를 통과시킨다.
+            try
+            {
+                return !MechWeddingCompletionTracker
+                    .ShouldSuppressCalledOffMessage(text);
+            }
+            catch
+            {
+                return true;
+            }
         }
     }
 

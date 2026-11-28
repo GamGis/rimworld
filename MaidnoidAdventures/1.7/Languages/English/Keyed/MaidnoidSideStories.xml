@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SideStory_Command>Side story: {0}</MaidnoidAdventures_SideStory_Command>
+  <MaidnoidAdventures_SideStory_NeedSettlement>This story must take place on an active player settlement map.</MaidnoidAdventures_SideStory_NeedSettlement>
+  <MaidnoidAdventures_SideStory_PrimaryUnavailable>{0} is downed or drafted.</MaidnoidAdventures_SideStory_PrimaryUnavailable>
+  <MaidnoidAdventures_SideStory_NeedOriginal>The original {0} is required.</MaidnoidAdventures_SideStory_NeedOriginal>
+  <MaidnoidAdventures_SideStory_OriginalUnavailable>{0} cannot participate while dead, dispatched, or stored as a backup.</MaidnoidAdventures_SideStory_OriginalUnavailable>
+  <MaidnoidAdventures_SideStory_NeedSameMap>{0} must be on the same settlement map.</MaidnoidAdventures_SideStory_NeedSameMap>
+  <MaidnoidAdventures_SideStory_ParticipantUnavailable>{0} is downed or drafted.</MaidnoidAdventures_SideStory_ParticipantUnavailable>
+  <MaidnoidAdventures_SideStory_PoweredOff>Power on {0} to continue this side story.</MaidnoidAdventures_SideStory_PoweredOff>
+  <MaidnoidAdventures_SideStory_DialogueOpen>Finish the current conversation first.</MaidnoidAdventures_SideStory_DialogueOpen>
+  <MaidnoidAdventures_SideStory_InvalidPawnRequirement>The side story's participant configuration is invalid.</MaidnoidAdventures_SideStory_InvalidPawnRequirement>
+  <MaidnoidAdventures_SideStory_NeedPawnCount>At least {1} {0} unit(s) must be on the same settlement map.</MaidnoidAdventures_SideStory_NeedPawnCount>
+  <MaidnoidAdventures_SideStory_Prerequisite>Complete the side story “{0}” first.</MaidnoidAdventures_SideStory_Prerequisite>
+  <MaidnoidAdventures_SideStory_MilestoneRequired>Complete main campaign mission 5-4 first.</MaidnoidAdventures_SideStory_MilestoneRequired>
+  <MaidnoidAdventures_SideStory_RequiredForm>{0} must currently use the {1} chassis.</MaidnoidAdventures_SideStory_RequiredForm>
+  <MaidnoidAdventures_SideStory_Completed>Side story “{0}” completed. {1} has changed.</MaidnoidAdventures_SideStory_Completed>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>The Last Screw - Excess Draw</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>While reviewing charger logs, {0} calls {1} over. Her energy draw is consistently higher than other light frames doing the same mining and hauling.\n\n“I was made to be cheap. I still finished every job.”\n\n{0} remembers building {1}, then opens the design sheet from that day. The field decision to replace plasteel fasteners with cheaper parts matches her memory exactly.\n\n“Not a performance failure. Design responsibility is... mine.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>“{1} did nothing wrong. Let's inspect it together.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>{0} gives a short nod.\n\n“Agreed. Defect assessment and individual assessment must remain separate.”\n\nOnly then does {1} leave the charging port and join you.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>“Define the exact scope of the problem first.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>“Gestation is an external production condition. No current revision required. Operational loss occurs at three joints.”\n\n{0} lays the plans out in front of {1}.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>“So the bill for saving one screw finally arrived?”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>“There is no bill.”\n\nAfter a pause, {0} looks between you and the smiling {1}.\n\n“...Classified as a joke. Revision review will continue.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>The Last Screw - What Stays</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>{0}'s fastest proposal replaces the cheap joint assembly outright. The numbers are simple, but {1} remains beside the maintenance bench.\n\n“If you fix everything, will I stop being Tiki?”\n\n{0} cannot answer immediately. She presses one corner of the plans, searching for the right word.\n\n“...That. Identity-preservation conditions must be established first.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>“Even repaired, {1} will still be {1}.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>After thinking it over, {1} climbs onto the bench.\n\n“Then I don't mind becoming a little less tired.”\n\n{0} writes those words as the first design condition.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>“Keep her body and memories. Correct only the defect.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>“Conditions confirmed. Full replacement discarded. Recalculating for single-point reinforcement.”\n\n{1}'s small legs begin to swing with relief.</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>“If one screw changes your name, I must be a different person every day.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>{1} bursts out laughing. {0} scans you briefly.\n\n“Organic fastener count... classified as analogy. Intent understood.”</MaidnoidAdventures_SideStory_TechReginaTiki_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>The Last Screw - One Piece of Plasteel</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>When the recalculation ends, a single plasteel screw rests in {0}'s palm. Reinforcing the worst joint will preserve every other part of the low-cost design.\n\n“Individual traits preserved. Operational efficiency improved. Added material: one plasteel screw.”\n\n{1} studies it in both hands before returning it to {0}.\n\n“Then this isn't a new body. It's a gift that makes me less tired.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>“If you both agree, let's begin.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>{0} opens the joint and carefully seats the screw. The repair is brief, though she checks the final torque three times.\n\n“Complete. You can now work longer than before. This does not authorize overwork.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>“Record the revision in the original registry.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>“Record name: Plasteel screw. Individual identity and design lineage unchanged.”\n\n{0} closes the maintenance log only after {1}'s power flow has stabilized.</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>“One piece of plasteel made you a premium Tiki.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice3>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>“No premium specification change occurred.”\n\nAs {0} corrects you in complete seriousness, {1} answers first.\n\n“The controller says I'm premium to them.”\n\n“...That assessment is permitted.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Title>A Heart Chosen Freely - Bruised Fruit</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Intro>{1} offers {0} a small fruit found at the edge of the settlement. One side is bruised, but it still smells sweet.\n\n[[L]]“It would not be good enough for a shop, but I found it, and it still smells sweet.”\n\n{0} brushes the dirt from {1}'s wingtip before accepting the fruit.\n\n[[R]]“You are not hurt, are you, {1}? You did not fly too far?”\n\n[[L]]“I am fine. But I want to ask something first.”\n\n{0} looks at her wings and basket as if recalling a distant day.\n\n[[R]]“I remember you were made to find fruit for children in glitterworld cities.”\n\n[[L]]“Yes. Back then, the receiver was already chosen. I only brought the best fruit.”\n\n[[L]]“There is no list now, and this one is bruised. May I choose who receives it?”\n\n[[R]]“Of course, {1}. But before this mom answers for you, I want to hear your answer first.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice1>“It is {1}'s gift. She should choose who receives it.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply1>{1} hugs the fruit and nods brightly.\n\n[[L]]“Then today I choose {0}. She listened to my story instead of choosing me like an object.”\n\n{0} accepts the gift in both hands.\n\n[[R]]“Thank you, {1}. I will accept the reason you chose me too.”\n\n[[L]]“The next fruit may be for somebody else.”\n\n[[R]]“As it should be. Your first gift to this mom must never become a debt.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice2>“What you were made for and what you choose now are different things.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply2>[[L]]“Yes. I always knew how to find fruit, but I chose why I brought this one today.”\n\n[[L]]“My old owner would have rejected a bruised one. I brought it because it still smelled sweet. That was my choice too, wasn't it?”\n\n[[R]]“It was. Knowing a skill does not give its former owner possession of every act your hands perform.”\n\nAt {1}'s answer, {0} quietly follows her own old memories.</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice3>“Before we settle that, may I eat the bruised side?”</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply3>{1} laughs and holds the fruit toward you.\n\n[[L]]“All right. But the sweet side is for {0}. I choose to divide it that way.”\n\n[[R]]“This mom has no intention of stealing a child's share.”\n\n{0} sounds perfectly serious, though she is already looking for a small plate.\n\n[[L]]“I found it, chose who received it, and divided it. Today all of that was my choice.”\n\n{0} follows that thought back through her oldest memories.</MaidnoidAdventures_SideStory_MagellanHoneywing_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Title>A Heart Chosen Freely - The Module's Name</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Intro>{0} follows memories stretching back farther than most surviving records. A separate childcare module already existed then, but she cannot remember why this older, vaguer emotional pattern was given to her.\n\n[[R]]“I never questioned it. Asking a child's name, feeding the hungry, and holding the hurt always felt natural.”\n\n[[R]]“But if even that feeling was installed, can the care I give now truly be mine?”\n\n{1} taps yesterday's empty fruit basket with a wingtip.\n\n[[L]]“I was made to find fruit too. But no instruction chose who would receive yesterday's fruit.”\n\n[[L]]“Even if the first impulse was made for us, perhaps we can choose what comes after it.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice1>“The beginning may have been given to you, but every day you kept choosing belongs to you.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply1>{0} slowly recalls centuries of care: times she waited without orders, remembered a name, and kept a place for someone who never returned.\n\n[[R]]“The same impulse did not always lead me to the same act. Sometimes I held on, sometimes I let go, and sometimes I simply stayed.”\n\n[[L]]“Did the module tell you to remember them?”\n\n[[R]]“No. I did not want to forget.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice2>“A module may explain the impulse. It cannot choose for the person you care for.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply2>[[R]]“Then I must not let being a mom carry me past another person's answer.”\n\nFor the first time, {0} adds a question and a consent check to her oldest rule of conduct.\n\n[[L]]“If I say no, will you really stop?”\n\n[[R]]“Unless danger is already upon us, I will ask why and respect your answer. I must begin by practicing that.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice3>“If your heart is artificial, that fruit must be a model too.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply3>{1} takes a bite and shows you the inside.\n\n[[L]]“It has seeds and juice. It is real even if it is bruised.”\n\n[[L]]“Would you like to inspect my choice too? I am not sure which panel opens it.”\n\n{0} smiles briefly, then shakes her head.\n\n[[R]]“No. Your answer is enough. A mom must not take her child apart to prove that child's heart.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Title>A Heart Chosen Freely - Care That Asks First</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Title>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Intro>{0} neither erases the module nor replaces it with a newer emotional pattern. Instead, she adds three rules of her own: say the name, ask what is wanted, then choose how to help together.\n\n[[R]]“{1}, I still wish to care for you. But before deciding I am your mom, I will ask what you want. Would that be all right?”\n\nAfter a moment's thought, {1} settles into {0}'s palm.\n\n[[L]]“Yes. And sometimes call me {1}, not only daughter. I like the name I chose too.”\n\n[[R]]“I understand, {1}. I will also remember that you came to me first.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Intro>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice1>“A bond you both choose is more real than any module.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply1>{0} speaks {1}'s name clearly once more.\n\n[[R]]“Yes, {1}. Care is not something I decide and you endure. It is something we choose together.”\n\n[[L]]“Then I can be your daughter today. Tomorrow I may want to be called only by my name.”\n\n[[R]]“I will ask each day, and I will not be hurt if the answer changes.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply1>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice2>“Write it down: say the name first, then ask.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply2>[[R]]“I will save the new rule. Consent before protection. A name before a title.”\n\n{0} saves it not as a revision of her maternal module, but as the first promise of care she chose for herself.\n\n[[L]]“Then the command did not change. You made a promise.”\n\n[[R]]“Yes. Which means I cannot blame the module if I fail to keep it.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply2>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice3>“Then ask before sharing snacks too.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Choice3>
+  <MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply3>[[R]]“Of course. {1}, would you like the sweet side?”\n\n[[L]]“Yes! The controller likes the bruised side.”\n\n[[R]]“Wait. Should you not ask that first too?”\n\n[[L]]“Controller, would you like the bruised side? If not, I can find another fruit.”\n\nThe two wait for your answer before dividing the plate.\n\n[[R]]“Wonderful. This mom learned something today too.”</MaidnoidAdventures_SideStory_MagellanHoneywing_S3_Reply3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Title>An Afternoon Without Departure - Today's Route</MaidnoidAdventures_SideStory_PhantomMarina_S1_Title>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Intro>{0} sits by the settlement water with a fishing line cast out, watching the ripples with no bait on the hook.\n\n{1} approaches with a checklist and verifies that maintenance and loading are complete.\n\n[[R]]“What is on the afternoon schedule?”\n\n[[L]]“We are under way.”\n\n[[R]]“The ship is not moving and there is no destination.”\n\n[[L]]“Today's route goes nowhere. Want to come along, Mari?”\n\n{1} looks between the checklist and the quiet water. No navigation regulation contains such a route.</MaidnoidAdventures_SideStory_PhantomMarina_S1_Intro>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice1>“Everything on today's schedule is finished.”</MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply1>[[R]]“Everything?”\n\n{1} checks your answer against the list once more. Finding nothing to dispute, she presses a finger to an empty space.\n\n[[R]]“…Then I will classify this as reserve time.”\n\n[[L]]“Do you have to make resting sound so stiff?”\n\n[[R]]“Reserve time.”\n\n{1} sits a short distance from the fishing line.</MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice2>“Have you caught anything?”</MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply2>[[L]]“The fish are still watching big sis.”\n\n[[R]]“There is no bait.”\n\n[[L]]“Shh. They will leave if they notice.”\n\n{1} stands there in disbelief, then lowers her voice in case the fish truly might flee.\n\n[[R]]“…How long have you waited?”\n\n[[L]]“Long enough for Mari to arrive.”</MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice3>“Marina, take a short break too.”</MaidnoidAdventures_SideStory_PhantomMarina_S1_Choice3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply3>[[R]]“I never said I do not rest.”\n\n[[L]]“Right. I have simply never seen it.”\n\n{1} starts to object, then lowers the checklist.\n\n[[R]]“Ten minutes.”\n\n[[L]]“Good. In ten minutes we can decide on another ten.”\n\n[[R]]“That is a schedule extension.”\n\nThe two are already sitting side by side.</MaidnoidAdventures_SideStory_PhantomMarina_S1_Reply3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Title>An Afternoon Without Departure - The Motionless Float</MaidnoidAdventures_SideStory_PhantomMarina_S2_Title>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Intro>The fishing line is cast in the same place the next day. This time there is bait, but the float does not move for a long while.\n\n{0} watches the water. {1} watches the float. Neither speaks for some time.\n\n[[L]]“Mari.”\n\n[[R]]“What?”\n\n[[L]]“You have checked the same float twelve times.”\n\n[[R]]“A captain must not miss a change.”\n\n[[L]]“So you are not spending time with big sis?”\n\n[[R]]“…I am monitoring.”\n\nThe float remains perfectly still.</MaidnoidAdventures_SideStory_PhantomMarina_S2_Intro>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice1>“An important monitoring assignment.”</MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply1>[[R]]“Exactly. Surface conditions and shoal response…”\n\n[[L]]“And whether big sis falls asleep.”\n\n[[R]]“That is the most important item.”\n\n{0} leans lightly against {1}. The hand expected to push her away supports the fishing rod instead.\n\n[[R]]“Do not drop it.”\n\n[[L]]“Aye, captain.”</MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice2>“I do not think I have ever seen you two this quiet.”</MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply2>[[L]]“Big sis is impressive even when she is quiet.”\n\n[[R]]“You were talking until a moment ago.”\n\n[[L]]“I was quiet inside.”\n\n[[R]]“There is no way to verify that. Rejected.”\n\nWhen the brief argument ends, only the sound of water remains. This silence is not awkward.</MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice3>“It is all right if nothing bites, yes?”</MaidnoidAdventures_SideStory_PhantomMarina_S2_Choice3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply3>[[L]]“Of course. If something bites, we have dinner. If not, we sit longer.”\n\n[[R]]“You mean the objective may remain incomplete?”\n\n[[L]]“If today's objective is sitting together, we already completed it.”\n\nInstead of answering, {1} marks one small item complete on her checklist. She does not write what it was.</MaidnoidAdventures_SideStory_PhantomMarina_S2_Reply3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Title>An Afternoon Without Departure - The Captain's Log</MaidnoidAdventures_SideStory_PhantomMarina_S3_Title>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Intro>As the third afternoon fades, they finally pull up a fish smaller than a palm. {0} presents it like a grand victory while {1} measures it with complete seriousness.\n\n[[L]]“The star of tonight's dinner.”\n\n[[R]]“This is not enough for two servings.”\n\n[[L]]“Then we add more broth.”\n\n[[R]]“The voyage log comes first.”\n\n[[L]]“We did not go anywhere.”\n\n[[R]]“That is why it must be recorded accurately.”\n\n{1} opens a blank entry. No departure. No engagement. No malfunction. One fish caught. Everyone in the settlement safe.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Intro>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice1>“The last line is the important one.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply1>[[R]]“A captain's log accounts for those who returned first.”\n\n[[L]]“Nobody left today.”\n\n[[R]]“Everyone was still here. That is worth recording.”\n\n{0} stops joking for a moment and studies the words.\n\n[[L]]“Then account for big sis too. I am here.”\n\n[[R]]“Accounted for. Stay here.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply1>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice2>“The route needs a name too.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>[[L]]“Good. 'Big Sis and Mari's Great Fishing Route.'”\n\n[[R]]“Rejected.”\n\n[[L]]“'Captain Stormmarina's Secret Rest Route.'”\n\n[[R]]“Erase that immediately.”\n\nAfter a long argument, {1} titles the entry only 'Day at Anchor.' {0} draws a very small fish beside it.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice3>“So how far did you travel today?”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice3>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply3>{0} looks to {1} as if she has been waiting for the question.\n\n[[L]]“So, where did today's route go, Mari?”\n\n{1} looks at the water, the tiny fish, you, and her sister.\n\n[[R]]“…Here.”\n\nThe route that departed for nowhere ends with that one word. The fish is far too small for three, so dinner has a little more broth than usual.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply3>
+  <MaidnoidAdventures_SideStory_Cooldown>The next story opens after a little time. Remaining: {0}</MaidnoidAdventures_SideStory_Cooldown>
+  <MaidnoidAdventures_Codex_ReplayStory>Replay side story: {0}</MaidnoidAdventures_Codex_ReplayStory>
+
+<MaidnoidAdventures_SideStory_LinlinLinfei_S1_Title>Dinner for Two - The Last Two Bowls</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Title>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Intro>Dinner service is over, but two covered bowls remain at one end of the dining room. One sits before {0}; the other waits at the empty seat across from her.
+
+{1} stops in the doorway. She came carrying a training report, but now she is looking between the empty seat and the cover bearing her name.
+
+[[R]]“I didn't come here to eat. I came to review today's overheating records.”
+
+[[L]]“We can do that after dinner, Fei. It'll get cold.”
+
+[[R]]“Maidnoids don't starve. What happens to the Yan Clan's discipline if its head needs someone to mind her mealtimes?”
+
+Without answering, {0} lifts the second cover. The food is one step milder than {1} used to prefer and has been left to cool enough not to strain her heat exchangers.
+
+[[L]]“I didn't know when you'd come, so I kept one extra bowl after every dinner service.”
+
+[[R]]“Every day?”
+
+[[L]]“If you didn't come, I ate both.”
+
+No one has ordered {1} to sit, but a place has already been kept for her.</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Intro>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice1>“Even a clan head is still a little sister after work.”</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply1>[[R]]“Who said I was done working?”
+
+{1} objects immediately, though she sets the training report beside the chair.
+
+[[R]]“And I can be both your little sister and the head of the clan. Don't just pick whichever one is convenient for you.”
+
+[[L]]“Understood. Then, Clan Head, please begin by inspecting the temperature.”
+
+{0} offers her a spoon. {1} takes it with a sigh. Her expression stays severe after the first bite, but the second comes a little faster.
+
+[[R]]“The temperature is acceptable. The seasoning... will require another inspection tomorrow.”
+
+[[L]]“So you're coming tomorrow too.”
+
+[[R]]“It's a scheduled inspection.”</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice2>“Refusing food someone saved for you isn't very polite either.”</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply2>{1} looks between the empty seat and {0}'s bowl.
+
+[[R]]“Did you save it because you didn't want to eat alone?”
+
+[[L]]“Some days. Other days I thought you might come.”
+
+[[R]]“Be precise.”
+
+[[L]]“Today, both.”
+
+{1} can find nothing more to challenge, so she sits. She stacks the covers neatly and squares them with the edge of the table.
+
+[[R]]“I'm only being polite this once.”
+
+[[L]]“Sure. We can keep being polite one time at a time.”
+
+{1} gives {0} an irritated look, but does not cover the bowl again.</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice3>“If you aren't eating it, can I?”</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Choice3>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply3>As you reach for the bowl, {1} pulls it away first.
+
+[[R]]“I never said I wouldn't eat it. It hasn't been inspected yet.”
+
+[[L]]“You said you weren't hungry.”
+
+[[R]]“Hunger and quality control are separate matters.”
+
+Unable to hide her smile, {0} nudges her own bowl toward you.
+
+[[L]]“Share mine. Fei will complain for hours if you touch hers.”
+
+[[R]]“Don't touch hers either. If there are two bowls, the two of us should eat them.”
+
+{1} realizes what she has said and looks down at her food. The last two bowls of the night are emptied together.</MaidnoidAdventures_SideStory_LinlinLinfei_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Title>Dinner for Two - Training Without Fire</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Title>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Intro>The next evening, {1} returns to the kitchen under the pretense of another inspection. All the burners are off, and {0} is rolling dough on the table.
+
+[[R]]“You aren't even cooking today.”
+
+[[L]]“The hot work is done. This is for breakfast.”
+
+{1} notices that the edge of the dough is uneven and rolls up her sleeves. She presses it back into shape, setting her wrist as if correcting a combat stance.
+
+[[R]]“You're putting all the force on one side. Keep your center and push evenly.”
+
+[[L]]“Perhaps the Clan Head could demonstrate.”
+
+[[R]]“Move.”
+
+There is no leap or explosion in the motion, yet the dough quickly turns even. {0} copies her, then deliberately leaves one edge crooked.
+
+[[L]]“Is this a secret Yan Clan technique?”
+
+[[R]]“No. You're just bad at it, so I'm doing it for you.”
+
+Soon both of their hands are dusted with flour. As {1} brushes a white mark from the back of her hand, she asks a question.
+
+[[R]]“Was it like this at that interview too? You never thought about the clan at all, did you?”
+
+[[L]]“That employee was staring under your skirt. That was the only thing on my mind.”
+
+[[R]]“So you hit him in the eye.”
+
+[[L]]“It was a forehead flick.”
+
+[[R]]“You hit his eye!”</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Intro>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice1>“You saw your sister before you saw the clan's reputation.”</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply1>{1} stops rolling the dough.
+
+[[R]]“That doesn't mean she handled it well. She could have warned him or called whoever was in charge.”
+
+[[L]]“He would have kept staring while I did that.”
+
+[[R]]“That's...”
+
+Searching for an answer, {1} presses the dough too hard and dents its once-straight edge.
+
+[[R]]“Taken by itself, yes, you protected me. But next time hit the forehead, not the eye.”
+
+[[L]]“Thank you for the guidance, Clan Head.”
+
+{0} nods with perfect seriousness. Only then does {1} realize what she has just authorized.</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice2>“The sister you know may not be the sister in the rumors.”</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply2>[[R]]“Rumors become the clan's reputation. Its head can't ignore them.”
+
+Even as she says it, {1} takes the rolling pin from {0} and corrects her posture.
+
+[[R]]“But if the rumors were all that mattered, I wouldn't have come all this way to check for myself.”
+
+[[L]]“I thought you came to inspect dinner.”
+
+[[R]]“I'm inspecting you too. Cooking ability: satisfactory. Conduct: needs improvement.”
+
+[[L]]“Then come inspect me tomorrow.”
+
+Instead of answering, {1} divides the dough into two portions. After a few more turns and folds, the uneven pieces begin to look alike.</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice3>“You two last a lot longer when neither of you uses fire.”</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Choice3>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply3>{0} laughs first. {1} checks her heat exchange readout.
+
+[[R]]“Of course. No explosive strikes and no Hellfire Harpoon.”
+
+[[L]]“Maybe rolling dough was our family's secret art all along.”
+
+[[R]]“There is no such record. Don't make one.”
+
+{0} tries to draw a tiny clan crest in the flour. {1} catches her finger before she can finish.
+
+[[R]]“This isn't training. We're preparing dinner.”
+
+[[L]]“Nothing exploded and neither of us shut down. Sounds like good training.”
+
+In the end, {1} leaves one very small mark at the edge of the dough.</MaidnoidAdventures_SideStory_LinlinLinfei_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Title>Dinner for Two - The Clan Head's Day Off</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Title>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Intro>On the third evening, a notice in {1}'s careful handwriting hangs on the dining room door.
+
+'The head of the Yan Clan is off duty for dinner tonight.'
+
+A less tidy line has been added underneath.
+
+'The chef is off duty too.'
+
+{0} and {1} set a dish made from yesterday's dough in the middle of the table. {1}'s pieces are neat and angular. {0}'s are stuffed until they nearly burst.
+
+[[R]]“Would anyone look at this and call it a Yan Clan table?”
+
+[[L]]“The door is closed. No one is looking tonight.”
+
+[[R]]“A reputation doesn't disappear when no one is watching.”
+
+[[L]]“You don't have to be the clan head while you're eating.”
+
+{1} looks back at the notice. She wrote it herself, but still looks as though she needs permission.
+
+[[R]]“The clan won't disappear because I rest for one day, will it?”
+
+[[L]]“No. You can be its head again tomorrow.”
+
+[[R]]“And you'll still be the chef?”
+
+[[L]]“Yes. And your sister.”
+
+{0} pushes an empty plate toward {1}.
+
+[[L]]“Fei, let's eat before it gets cold.”</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Intro>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice1>“Tonight belongs in the clan records too.”</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply1>{1} thinks for a moment, then opens the clan log.
+
+[[R]]“Then I'll record it accurately. No combat. No official function. No change in prestige.”
+
+She looks at {0} before writing the last line.
+
+[[R]]“Original units Linlin and Linfei shared dinner at one table. Neither overheated.”
+
+[[L]]“Write that it was good too.”
+
+[[R]]“That belongs in a personal log, not the clan record.”
+
+Despite her words, {1} does not erase the sentence. One private dinner remains on an official page.</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply1>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice2>“Let's save two portions next time too.”</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply2>[[R]]“I never said I'd come every day.”
+
+[[L]]“Then I'll eat both on the days you don't.”
+
+{1} gives a small laugh at the same answer {0} gave on the first day.
+
+[[R]]“What if I'm late? Keep one covered until I check it.”
+
+[[L]]“Understood. Fei's portion.”
+
+[[R]]“Write 'Clan Head.'”
+
+[[L]]“I thought you were off duty.”
+
+Unable to answer, {1} moves one more piece onto her plate. Somehow, a place at the next dinner has already been reserved.</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply2>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice3>“How much prestige did the clan gain tonight?”</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Choice3>
+  <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply3>{1} checks the empty report with complete seriousness.
+
+[[R]]“This was not an official function. No change.”
+
+[[L]]“So we didn't lose any either. A great success.”
+
+{0} nods, satisfied.
+
+[[R]]“Why is your standard so low?”
+
+{1} raises her voice, then sees the notice declaring her off duty and starts laughing.
+
+[[R]]“Fine. No change for tonight. You didn't hit anyone either.”
+
+[[L]]“Because Fei sat nicely beside me.”
+
+[[R]]“Take that back, idiot sister.”
+
+The argument continues, but neither sister leaves the table.</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Reply3>
+
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Title>Before the Countdown - The Wall Started It</MaidnoidAdventures_SideStory_Nilokesis_S1_Title>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Intro>A fresh crack runs through one section of the corridor wall. The fallen pieces have been gathered neatly on the floor, and {0} crouches beside them, filing her nails as though nothing happened.
+
+“I didn't do it.”
+
+You have not asked yet.
+
+“The wall made a noise first. I happened to be nearby, so everyone misunderstood.”
+
+{0} draws the file over one nail and looks between you and the crack.
+
+“It's true. Probably.”
+
+Her activity log shows that she paced the same corridor several times before striking the wall. She repeatedly checked your location, and the output in her right hand rose a little each time.
+
+“You can erase that record. I can promise not to do it again.”
+
+The promise comes easily. Whether she means to keep it is something even {0} does not seem to know.</MaidnoidAdventures_SideStory_Nilokesis_S1_Intro>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Choice1>“I don't need a promise. Tell me what bothered you just before you hit it.”</MaidnoidAdventures_SideStory_Nilokesis_S1_Choice1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Reply1>“Nothing important.”
+
+{0} answers at once, then puts down the nail file.
+
+“I couldn't locate you, the corridor was loud, and the collar felt tighter than usual. None of that matters, does it?”
+
+“It might when all three happen at once.”
+
+“Then I should say that before I hit the wall?”
+
+{0} looks at the crack as though you have assigned her an unpleasant exercise.
+
+“I won't promise that saying it will make me behave.”
+
+“I don't need that promise.”
+
+Only then does {0} raise her head. For the first time, the record includes what happened before the damage.</MaidnoidAdventures_SideStory_Nilokesis_S1_Reply1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Choice2>“Let's hear how the wall started it.”</MaidnoidAdventures_SideStory_Nilokesis_S1_Choice2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Reply2>{0}'s eyes narrow.
+
+“You believe me?”
+
+“No. I'm willing to hear the whole story.”
+
+“Isn't that the same thing...?”
+
+After a moment, {0} imitates the sounds from before the crack appeared. A vent rattled, a door closed in the distance, and your signal disappeared. Somewhere in the explanation, the part about the wall attacking her quietly vanishes.
+
+“So the wall was suspicious. That's the conclusion.”
+
+“And you were anxious.”
+
+“That's your conclusion. ...You can put both in the record.”</MaidnoidAdventures_SideStory_Nilokesis_S1_Reply2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Choice3>“The log can't lie.”</MaidnoidAdventures_SideStory_Nilokesis_S1_Choice3>
+  <MaidnoidAdventures_SideStory_Nilokesis_S1_Reply3>“So you trust the log more than me.”
+
+{0} reads it with an offended look, then stops at the changes in her right hand's output just before the strike.
+
+“Why doesn't it show the times I stopped? I didn't hit it three times. I only did it on the fourth.”
+
+“Those three times matter.”
+
+“Aren't you supposed to be angry?”
+
+Unable to make sense of your answer, {0} reads the three earlier changes again.
+
+“Then next time I can call you before the fourth. That doesn't mean I'll stop just because I called.”
+
+It is not a promise. That makes it something the two of you can actually test next time.</MaidnoidAdventures_SideStory_Nilokesis_S1_Reply3>
+
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Title>Before the Countdown - A Mark That Says You'll Return</MaidnoidAdventures_SideStory_Nilokesis_S2_Title>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Intro>The next day, as you leave to inspect work on the other side of the map, {0} follows several steps behind. She stops when you stop and moves again when you do.
+
+“I'm not following you. We happen to be going to the same place.”
+
+You point toward a work area in the opposite direction. {0} looks at it, then returns to your side.
+
+“Our destinations can become the same now.”
+
+An old management record from the underground laboratory is open in the workshop. It says to ignore requests for contact when separation anxiety appears and use the control device if her behavior escalates. There is nothing about telling her when someone is leaving or showing her that they returned.
+
+{0} reads the record and closes it.
+
+“Simple. Ignore me when I'm annoying, then knock me out when I become more annoying.”
+
+“Does that sound good to you?”
+
+“No. But that's how everyone used to do it.”
+
+She says it lightly, but grabs the door handle before you can move toward it.</MaidnoidAdventures_SideStory_Nilokesis_S2_Intro>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Choice1>“I'll put my destination and return time on the work board.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Choice1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Reply1>“What if you don't come back?”
+
+“Someone in the settlement will update the board if I'm late.”
+
+Instead of a promise that you will always return, {0} studies a public record that can be updated.
+
+“So you'll use something that's harder to lie about than your word.”
+
+“And you can read it yourself.”
+
+“I like that. It's more reliable than you.”
+
+Smiling, {0} writes the first entry herself. 'Outer wall inspection. Expected back before dinner.' Beneath it she adds, 'Update if delayed.'
+
+“I don't think I need to follow you now. Today, anyway.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Reply1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Choice2>“Let's choose somewhere you can wait.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Choice2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Reply2>{0} points at the doorway at once.
+
+“Here. Then I can catch you as soon as you leave.”
+
+“Somewhere that doesn't block the door.”
+
+“You have a lot of conditions.”
+
+Together you choose a spot inside the workshop where both the entrance and work board are visible. It has a wall behind it, with no one passing unexpectedly at her back.
+
+“How is this different from an isolation seat?”
+
+“The door isn't locked, and you chose it.”
+
+{0} sits, stands immediately, then tries the chair again.
+
+“Can I move it if I hate it?”
+
+“As many times as you want.”
+
+“Then today I'll stay here. Tomorrow I might lie and go somewhere else.”
+
+“Tell me once so I can find you.”
+
+“I can try that.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Reply2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Choice3>“Let's write down when the collar counts as an emergency measure.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Choice3>
+  <MaidnoidAdventures_SideStory_Nilokesis_S2_Reply3>{0} touches the control device at her neck.
+
+“You aren't saying you'll never use it.”
+
+“I will if you're about to hurt someone or yourself. I won't use it only because you're anxious.”
+
+“Who decides whether I'm dangerous?”
+
+“Both of us when we can. If there isn't time, I decide, and we review the record afterward.”
+
+{0} reads the sentence several times, searching for a part she dislikes.
+
+“It isn't a perfect rule.”
+
+“Then we fix it whenever something goes wrong.”
+
+“Praise me when I find a hole in it. I'll decide whether to exploit it afterward.”
+
+There is no false promise to remove the collar. Instead, the narrowest rule for using it becomes part of a record they both can read.</MaidnoidAdventures_SideStory_Nilokesis_S2_Reply3>
+
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Title>Before the Countdown - The Day She Called First</MaidnoidAdventures_SideStory_Nilokesis_S3_Title>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Intro>On the third day, {0} appears in the workshop doorway. Nothing has been broken and she is not clinging to anyone, but the output in her right hand rises and falls. Her eyes keep moving between you and the end of the corridor.
+
+“Overseer.”
+
+She calls once, then changes her story.
+
+“Never mind. I'm here to inspect the wall.”
+
+The cracked section has already been repaired. {0} taps the smooth surface, then hides her hand behind her back.
+
+“The wall didn't start anything today.”
+
+She checks your return mark on the work board, then looks at the place she chose yesterday. The sound of her breathing and joints still will not settle.
+
+“Are you going to press the collar?”
+
+“Not yet.”
+
+“Then what changes if I say something now?”
+
+“The control device takes five seconds to fire. We can try something else first.”
+
+{0} takes one step through the doorway.
+
+“I think I might be a little dangerous right now. Maybe more than a little. That could be a lie too, but I'll try saying it once.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Intro>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Choice1>“Thank you for telling me. Let's watch the signal come down together.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Choice1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Reply1>“That isn't something you should thank me for.”
+
+{0} complains, but sits where she can see you. Instead of hiding the output in her right hand, she puts it on the screen beside the work board.
+
+“Watching me might make me more irritated.”
+
+“Then I'll look away and stay beside you.”
+
+“That's fine. For now.”
+
+The output rises once more, then slowly falls. {0} does not claim that everything is fixed.
+
+“I'll call you next time too. ...No, I won't promise that. I'll try it one more time.”
+
+For today, once is enough.</MaidnoidAdventures_SideStory_Nilokesis_S3_Reply1>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Choice2>“Let's go to the place you chose. I'll wait outside the door.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Choice2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Reply2>“You aren't leaving, are you?”
+
+“I'll be outside, and I'll tell you before I move.”
+
+{0} sits in the place she chose and watches your feet through the open doorway. You remain in sight, but neither of you is close enough to reach the other.
+
+“This is strange. I'm the one who doesn't want you close, and I'm also the one who hates it when I can't see you.”
+
+“You can say both.”
+
+“Then stay there for now. Quietly. I'll call you if I change my mind.”
+
+After a while, the output in her right hand falls. Before leaving, {0} writes 'Stabilized with distance' on the work board.
+
+“It wasn't isolation. No one closed the door.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Reply2>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Choice3>“The collar stays. But I'll listen to you before I press it.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Choice3>
+  <MaidnoidAdventures_SideStory_Nilokesis_S3_Reply3>{0} glares at you for a moment, then takes her hand away from the collar.
+
+“That's better than trying to fool me with a kind answer. I wouldn't believe you if you promised to remove it.”
+
+“We need an emergency measure. Today you called me first, so I can wait.”
+
+“Then if I speak first, maybe we won't need to get as far as the collar.”
+
+“It might end without starting.”
+
+{0} answers by sitting in silence. When her output reaches a safe range, she taps the collar.
+
+“It lost today.”
+
+“To whom?”
+
+“Me. Tomorrow might be different.”
+
+{0} smiles. It is not a promise that she is cured, but today the control device remains silent.</MaidnoidAdventures_SideStory_Nilokesis_S3_Reply3>
+</LanguageData>

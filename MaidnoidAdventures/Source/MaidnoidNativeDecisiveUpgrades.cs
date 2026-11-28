@@ -102,7 +102,8 @@ namespace MaidnoidAdventures
         {
             if (!IsScenarioOriginalBase(mech, "Mech_Marina"))
             {
-                return true;
+                return mech?.def?.defName != "Mech_Marina"
+                    || !TryCarryingReplace(mech, "Mech_MarinaX", "Hediff_Fomular");
             }
 
             Pawn upgraded = TryNativeUpgrade(
@@ -119,15 +120,17 @@ namespace MaidnoidAdventures
 
         public static bool ApplyHightunePrefix(Pawn mech)
         {
-            if (!IsScenarioOriginalBase(mech, "Mech_Phantomsail"))
-            {
-                return true;
-            }
-
             HediffDef hightune = DefDatabase<HediffDef>.GetNamedSilentFail(
                 "Hediff_Hightune");
             bool secondCore = hightune != null
-                && mech.health?.hediffSet?.GetFirstHediffOfDef(hightune) != null;
+                && mech?.health?.hediffSet?.GetFirstHediffOfDef(hightune) != null;
+            if (!IsScenarioOriginalBase(mech, "Mech_Phantomsail"))
+            {
+                return mech?.def?.defName != "Mech_Phantomsail"
+                    || !secondCore
+                    || !TryCarryingReplace(mech, "Mech_PhantomX", "Hediff_Hightune");
+            }
+
             if (!secondCore)
             {
                 return true;
@@ -264,6 +267,51 @@ namespace MaidnoidAdventures
             MarinaFleetProgressUtility.ReconcileDecisiveSisterCore(upgraded);
             MarinaFleetProgressUtility.ScheduleFleetConnectionReconcile();
             return upgraded;
+        }
+
+        // 시나리오 오리지널이 아닌 일반 기체도 원본처럼 파괴 후 새로 만들면 이름·연결·
+        // 관계·주입 인격이 사라지고 상대에게 옛 개체가 실종으로 남는다. 같은 신원 계승
+        // 교체로 바꾼다. 교체가 커밋 전에 실패하면 false를 돌려 원본 처리에 맡긴다.
+        private static bool TryCarryingReplace(
+            Pawn mech,
+            string targetKindDefName,
+            string upgradeHediffDefName)
+        {
+            if (mech?.Spawned != true || mech.Faction != Faction.OfPlayer)
+            {
+                return false;
+            }
+
+            ThingDef targetDef = DefDatabase<PawnKindDef>
+                .GetNamedSilentFail(targetKindDefName)?.race;
+            HediffDef hediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(
+                upgradeHediffDefName);
+            if (targetDef == null)
+            {
+                return false;
+            }
+
+            Pawn upgraded = MaidnoidPawnReplacementService.Replace(
+                mech,
+                targetDef,
+                prepareReplacement: generated =>
+                {
+                    if (hediffDef == null || generated.health == null)
+                    {
+                        return;
+                    }
+
+                    Hediff existing = generated.health.hediffSet
+                        .GetFirstHediffOfDef(hediffDef);
+                    if (existing == null)
+                    {
+                        existing = HediffMaker.MakeHediff(hediffDef, generated);
+                        generated.health.AddHediff(existing);
+                    }
+
+                    existing.Severity = 1f;
+                });
+            return upgraded != null;
         }
 
         private static bool IsScenarioOriginalBase(

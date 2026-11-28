@@ -43,4 +43,19 @@
       <causerDef>MaidnoidAdventures_FallbackToxicJammer</causerDef>
     </genStep>
   </GenStepDef>
+
+  <!--
+    독성 회랑 현장 회수품 표식. Royalty가 있으면 현장이 바닐라 ToxicSpewer 파트를 쓰므로
+    대체 살포기 파트에 묶인 회수품이 생성되지 않았다. 바닐라 파트에 묶으면 바닐라 퀘스트에도
+    새어 나가므로, 이 MA 전용 표식을 독성 회랑 현장에만 추가해 회수품을 묶는다.
+  -->
+  <SitePartDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurToxicRouteSalvage</defName>
+    <label>회수 자재</label>
+    <description>봉쇄 거점에 남아 있는 정비용 자재입니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidRouteJammer</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <wantsThreatPoints>false</wantsThreatPoints>
+  </SitePartDef>
 </Defs>

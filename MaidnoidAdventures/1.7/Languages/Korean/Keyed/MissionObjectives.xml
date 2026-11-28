@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_HackObjective_Scout_Active>진행 상태: 통신 기록 미확보</MaidnoidAdventures_HackObjective_Scout_Active>
+  <MaidnoidAdventures_HackObjective_Scout_Complete>유니카 정찰 캠프의 통신 기록을 확보했습니다.</MaidnoidAdventures_HackObjective_Scout_Complete>
+  <MaidnoidAdventures_HackObjective_Beacon_Active>신 셴롱 중계소의 암호화 현장 단말기를 해킹해 표지기의 항법 기록을 확보해야 합니다. 적을 모두 쓰러뜨릴 필요는 없습니다.</MaidnoidAdventures_HackObjective_Beacon_Active>
+  <MaidnoidAdventures_HackObjective_Beacon_Complete>단방향 표지기의 항법 기록을 확보했습니다.</MaidnoidAdventures_HackObjective_Beacon_Complete>
+  <MaidnoidAdventures_HackObjective_Grace_Active>유휴 핸들러 중계소의 암호화 현장 단말기를 해킹해 ST-07 작업 기록과 인격 인증값을 확보해야 합니다. 적을 모두 쓰러뜨릴 필요는 없습니다.</MaidnoidAdventures_HackObjective_Grace_Active>
+  <MaidnoidAdventures_HackObjective_Grace_Complete>ST-07 작업 기록과 인격 인증값을 확보했습니다.</MaidnoidAdventures_HackObjective_Grace_Complete>
+  <MaidnoidAdventures_HackObjective_Trail_Active>002 항적 관측소의 암호화 현장 단말기를 해킹해 셰퍼디의 마지막 피난 좌표를 복원해야 합니다. 적을 모두 쓰러뜨릴 필요는 없습니다.</MaidnoidAdventures_HackObjective_Trail_Active>
+  <MaidnoidAdventures_HackObjective_Trail_Complete>셰퍼디의 마지막 피난 좌표를 복원했습니다.</MaidnoidAdventures_HackObjective_Trail_Complete>
+</LanguageData>

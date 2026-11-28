@@ -74,12 +74,9 @@ namespace GravshipGarden
     {
         public static void Postfix(WaterBody __instance, ref float __result)
         {
-            if (!GravshipAquaculture.Unlocked)
-            {
-                return;
-            }
-
-            if (__instance == null || __instance.Size >= GravshipAquaculture.MinEffectiveSize)
+            if (!GravshipAquaculture.Unlocked || __instance == null
+                || __instance.Size >= GravshipAquaculture.MinEffectiveSize
+                || !GravshipGardenArea.IsManagedWaterBody(__instance))
             {
                 return;
             }
@@ -93,9 +90,9 @@ namespace GravshipGarden
     [HarmonyPatch(typeof(WaterBody), "MaxPopulation", MethodType.Getter)]
     public static class Patch_WaterBody_MaxPopulation
     {
-        public static void Postfix(ref float __result)
+        public static void Postfix(WaterBody __instance, ref float __result)
         {
-            if (!GravshipAquaculture.Unlocked)
+            if (!GravshipAquaculture.Unlocked || !GravshipGardenArea.IsManagedWaterBody(__instance))
             {
                 return;
             }
@@ -137,7 +134,7 @@ namespace GravshipGarden
 
                 foreach (WaterBody body in tracker.Bodies)
                 {
-                    if (body == null)
+                    if (body == null || !GravshipGardenArea.IsManagedWaterBody(body))
                     {
                         continue;
                     }

@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_VivianResearch_Give>{0}에게 연구 협력 기록 {1}권 전달</MaidnoidAdventures_VivianResearch_Give>
-  <MaidnoidAdventures_VivianResearch_NoDossier>한 묶음으로 전달할 기록 {0}권이 없음</MaidnoidAdventures_VivianResearch_NoDossier>
+  <MaidnoidAdventures_VivianResearch_NoDossier>전달할 연구 협력 기록 {0}권이 없음</MaidnoidAdventures_VivianResearch_NoDossier>
   <MaidnoidAdventures_VivianResearch_Complete>연구 협력망이 이미 완성됨</MaidnoidAdventures_VivianResearch_Complete>
   <MaidnoidAdventures_VivianResearch_Unavailable>이 메카노이드는 연구 협력 기록을 검토할 수 없음</MaidnoidAdventures_VivianResearch_Unavailable>
   <MaidnoidAdventures_VivianResearch_Inspect>검토한 연구 협력 기록: {0}/{1}</MaidnoidAdventures_VivianResearch_Inspect>
-  <MaidnoidAdventures_VivianResearch_Delivered>{0}(이)가 {1}에게 연구 협력 기록을 묶음으로 전달했습니다. 연구 체계가 정교해집니다. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
-  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}의 연구 협력망이 완성되었습니다. 이제 동시에 세 기체를 조율할 수 있습니다.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
+  <MaidnoidAdventures_VivianResearch_Delivered>{0}(이)가 {1}에게 연구 협력 기록을 전달했습니다. 연구 체계가 정교해집니다. ({2}/{3})</MaidnoidAdventures_VivianResearch_Delivered>
+  <MaidnoidAdventures_VivianResearch_DeliveredBatch>{0}(이)가 {1}에게 연구 협력 기록 {4}권을 한꺼번에 전달했습니다. 연구 체계가 정교해집니다. ({2}/{3})</MaidnoidAdventures_VivianResearch_DeliveredBatch>
+  <MaidnoidAdventures_VivianResearch_FullyCollaborating>{0}의 연구 협력망이 완성되었습니다. 이제 동시에 세 기체를 조율할 수 있습니다. 남는 연구 협력 기록 {1}권은 비비안 서브코어 1개로 교환할 수 있습니다.</MaidnoidAdventures_VivianResearch_FullyCollaborating>
   <MaidnoidAdventures_VivianResearch_Milestone>{0}의 연산 체계가 한 단계 확장되었습니다. (연구 협력 기록 {1}권)</MaidnoidAdventures_VivianResearch_Milestone>
   <MaidnoidAdventures_VivianResearch_SkillBonusDesc>연구 협력 기록 열 권을 채울 때마다 이 기체의 메카노이드 스킬 레벨이 1씩 증가합니다. (최대 +4)</MaidnoidAdventures_VivianResearch_SkillBonusDesc>
+  <MaidnoidAdventures_VivianResearch_Exchange>{0}에게 연구 협력 기록 {1}권을 주고 비비안 서브코어 1개 받기</MaidnoidAdventures_VivianResearch_Exchange>
+  <MaidnoidAdventures_VivianResearch_ExchangeInspect>추가 기록 교환: 연구 협력 기록 {0}권 → {1} 1개</MaidnoidAdventures_VivianResearch_ExchangeInspect>
+  <MaidnoidAdventures_VivianResearch_ExchangeNeedFull>이 기체의 연구 협력 기록 {0}권 검토를 먼저 완료해야 함</MaidnoidAdventures_VivianResearch_ExchangeNeedFull>
+  <MaidnoidAdventures_VivianResearch_ExchangeUnavailable>지금은 비비안 서브코어를 교환할 수 없음</MaidnoidAdventures_VivianResearch_ExchangeUnavailable>
+  <MaidnoidAdventures_VivianResearch_ExchangeNoDossiers>접근 가능한 한 더미에 연구 협력 기록 {0}권이 필요함</MaidnoidAdventures_VivianResearch_ExchangeNoDossiers>
+  <MaidnoidAdventures_VivianResearch_ExchangePlacementFailed>서브코어를 놓을 자리가 없어 교환하지 못했습니다. 연구 협력 기록은 소비되지 않았습니다.</MaidnoidAdventures_VivianResearch_ExchangePlacementFailed>
+  <MaidnoidAdventures_VivianResearch_Exchanged>{0}(이)가 {1}에게 연구 협력 기록 {2}권을 전달하고 {3} 1개를 받았습니다.</MaidnoidAdventures_VivianResearch_Exchanged>
 </LanguageData>

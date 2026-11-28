@@ -38,14 +38,44 @@ namespace GravshipGarden
                 && OurTerrains.Contains(newTerr.defName);
         }
 
-        // 덮어쓰기 직전의 top 지형을 기록(원래 바닥 보존용).
+        // 새 정원 지형 아래에 끝까지 남겨 둘 진짜 바탕 지형을 기록한다.
+        //
+        // 이미 GG 지형이 한 겹 깔려 있다면 top은 직전 시공층이고 under가 원래 바닥이다.
+        // top만 다시 저장하면 토양→비옥한 토양이나 같은 토양 재배치 뒤 under에도 GG 지형이
+        // 들어가며, 중력선 출항 때 그 시공층이 원지도에 자국으로 남는다.
         public static void Prefix(IntVec3 c, TerrainDef newTerr, Map ___map, out TerrainDef __state)
         {
             __state = null;
-            if (Applies(newTerr, ___map))
+            if (!Applies(newTerr, ___map))
             {
-                __state = ___map.terrainGrid.TopTerrainAt(c);
+                return;
             }
+
+            TerrainGrid grid = ___map.terrainGrid;
+            TerrainDef oldUnder = grid.UnderTerrainAt(c);
+            TerrainDef oldTop = grid.TopTerrainAt(c);
+
+            // 정상적인 재시공은 기존 under를 계속 이어받아야 한다.
+            if (oldUnder != null
+                && !OurTerrains.Contains(oldUnder.defName))
+            {
+                __state = oldUnder;
+                return;
+            }
+
+            // 궤도에는 자연 토양/물이 없다. 같은 GG 지형이 top이나 under에 이미 있다면
+            // 과거 버전이 남긴 시공 자국이므로 주변의 실제 우주·소행성 바닥을 복원한다.
+            if (IsOrbitalMap(___map)
+                && ((oldUnder != null
+                        && OurTerrains.Contains(oldUnder.defName))
+                    || (oldTop != null
+                        && OurTerrains.Contains(oldTop.defName))))
+            {
+                __state = FindOrbitalBackingTerrain(___map, c);
+                return;
+            }
+
+            __state = oldUnder ?? oldTop;
         }
 
         public static void Postfix(IntVec3 c, TerrainDef newTerr, Map ___map, TerrainDef __state)
@@ -97,6 +127,132 @@ namespace GravshipGarden
             {
                 ___map.fertilityGrid.FertilityGridUpdate();
             }
+        }
+
+        internal static bool IsOrbitalMap(Map map)
+        {
+            return map != null
+                && (map.generatorDef?.defaultUnderGridTerrain
+                        == TerrainDefOf.Space
+                    || map.Biome == BiomeDefOf.Orbit
+                    || map.Biome == BiomeDefOf.Space);
+        }
+
+        internal static TerrainDef FindOrbitalBackingTerrain(
+            Map map,
+            IntVec3 center)
+        {
+            if (map?.terrainGrid == null)
+            {
+                return TerrainDefOf.Space;
+            }
+
+            TerrainGrid grid = map.terrainGrid;
+            const int searchRadius = 12;
+            for (int radius = 1; radius <= searchRadius; radius++)
+            {
+                var counts = new Dictionary<TerrainDef, int>();
+                int minX = center.x - radius;
+                int maxX = center.x + radius;
+                int minZ = center.z - radius;
+                int maxZ = center.z + radius;
+
+                for (int x = minX; x <= maxX; x++)
+                {
+                    CountCandidate(new IntVec3(x, 0, minZ));
+                    CountCandidate(new IntVec3(x, 0, maxZ));
+                }
+
+                for (int z = minZ + 1; z < maxZ; z++)
+                {
+                    CountCandidate(new IntVec3(minX, 0, z));
+                    CountCandidate(new IntVec3(maxX, 0, z));
+                }
+
+                TerrainDef best = null;
+                int bestCount = 0;
+                foreach (KeyValuePair<TerrainDef, int> pair in counts)
+                {
+                    if (pair.Value > bestCount)
+                    {
+                        best = pair.Key;
+                        bestCount = pair.Value;
+                    }
+                }
+
+                if (best != null)
+                {
+                    return best;
+                }
+
+                void CountCandidate(IntVec3 cell)
+                {
+                    if (!cell.InBounds(map))
+                    {
+                        return;
+                    }
+
+                    TerrainDef candidate = grid.TopTerrainAt(cell);
+                    if (candidate == null
+                        || candidate.isFoundation
+                        || candidate.temporary
+                        || OurTerrains.Contains(candidate.defName))
+                    {
+                        return;
+                    }
+
+                    counts.TryGetValue(candidate, out int count);
+                    counts[candidate] = count + 1;
+                }
+            }
+
+            return map.generatorDef?.defaultUnderGridTerrain
+                ?? TerrainDefOf.Space;
+        }
+    }
+
+    // 2026-09-03 이전 저장에서 이미 under에 GG 토양/물이 들어간 궤도 칸을 출항 직전에
+    // 복구한다. RemoveGravshipTerrainUnsafe는 under를 원지도에 남길 바닥으로 사용하므로,
+    // 이 경계에서만 주변의 실제 우주·소행성 지형으로 교체하면 함선에 실린 top 지형은
+    // 그대로 이동하고 원지도에는 정원 모양 자국이 남지 않는다.
+    [HarmonyPatch(typeof(TerrainGrid), nameof(TerrainGrid.RemoveGravshipTerrainUnsafe))]
+    public static class Patch_GravshipTakeoffSoilBacking
+    {
+        public static void Prefix(
+            TerrainGrid __instance,
+            IntVec3 cell,
+            int index,
+            Map ___map,
+            TerrainDef[] ___underGrid,
+            TerrainDef[] ___foundationGrid)
+        {
+            if (!Patch_GravshipSoilUnderGrid.IsOrbitalMap(___map)
+                || index < 0
+                || index >= ___underGrid.Length
+                || ___foundationGrid[index] == null
+                || !___foundationGrid[index].IsSubstructure)
+            {
+                return;
+            }
+
+            TerrainDef top = __instance.TopTerrainAt(index);
+            TerrainDef under = ___underGrid[index];
+            bool invalidBacking = under != null
+                && Patch_GravshipSoilUnderGrid.OurTerrains.Contains(
+                    under.defName);
+            bool hiddenOrphan = under == null
+                && top != null
+                && Patch_GravshipSoilUnderGrid.OurTerrains.Contains(
+                    top.defName);
+            if (!invalidBacking && !hiddenOrphan)
+            {
+                return;
+            }
+
+            ___underGrid[index] =
+                Patch_GravshipSoilUnderGrid.FindOrbitalBackingTerrain(
+                    ___map,
+                    cell);
         }
     }
 }

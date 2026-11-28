@@ -519,7 +519,7 @@ namespace MechBaby
                     return;
                 }
 
-                if (embryo.Mother == null || embryo.Father == null)
+                if (!MechBabyValidator.IsValidEmbryoItem(embryo))
                 {
                     Messages.Message("MechBaby_InvalidEmbryo".Translate(), mech, MessageTypeDefOf.RejectInput);
                     worker.carryTracker.TryDropCarriedThing(worker.Position, ThingPlaceMode.Near, out _);

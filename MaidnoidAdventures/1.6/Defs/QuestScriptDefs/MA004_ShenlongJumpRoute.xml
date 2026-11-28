@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n셰퍼디를 되살리려면 잔해와 인격 데이터만으로는 부족합니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차도 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions]\n\n중계항을 공략해 장부와 접근 절차를 회수해야 합니다. 다음 하역이 끝나면 자료는 흩어집니다.</li>
+        <li>questDescription->5장 2편 - 셴롱의 도약로\n\n목표: 신 셴롱 상회 중계항의 적 전력 무력화\n현장 회수품: 별도 회수품 없음(거점 기본 물자만)\n진행 보상: 격전지 좌표와 봉인 코어 접근 절차 확보, 솔티라이언의 '중대 강하' 호출 능력 개방(5장 1편과 2편 중 먼저 마친 쪽), 5장 1편까지 마치면 5장 3편 개방\n권장 편제: 현재 위협 규모의 세 배가 넘는 경비를 상대할 수 있는 원정대\n\n5장 1편과 2편은 함께 열리며 어느 쪽을 먼저 해도 됩니다. 작전 기한은 없습니다. 쓰러지거나 지도를 떠난 적도 무력화로 인정됩니다.\n\n셰퍼디를 되살리려면 잔해와 인격 데이터만으로는 부족합니다. 천 년 전 격전지의 좌표와, 봉인된 코어에 접근하는 절차도 함께 필요합니다.\n\n아주르트레일이 항로 장부를 되짚어 그 자료가 어디로 흘러갔는지 찾아냈습니다. 신 셴롱 상회의 중계항입니다. 셴롱 중공의 공간도약 기술 문서와 함께, 출처를 지운 화물로 분류되어 넘겨질 예정입니다.\n\n[allSitePartsDescriptions]</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -37,16 +37,16 @@
           <def>Util_AdjustPointsForDistantFight</def>
         </li>
 
-        <!-- 중장갑·포격 구성이라 5장 1편보다 한 단계 더 가파르게 2.05배를 적용한다.
+        <!-- 중장갑·포격 구성이라 5장 1편보다 한 단계 더 가파르게 3.075배를 적용한다.
              하한선 대신 포인트를 키우는 이유는 5장 1편 주석·SitePartDef 주석 참고.
-             0~6장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
+             5장 본편은 표준 난이도 기준 4,500점을 넘지 않는다.
              현재 points에 난이도 배율을 다시 곱하지 않고 하한·상한만 환산한다. -->
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>2.05</factor>
-          <!-- 무장 상무 290 CP를 예약한 뒤에도 중장갑 호위대가 남도록 1,350점을 보장한다. -->
-          <standardMinimum>1350</standardMinimum>
-          <standardCap>3000</standardCap>
+          <factor>3.075</factor>
+          <!-- 무장 상무와 군단병을 예약한 뒤에도 중장갑 호위대가 남도록 2,025점을 보장한다. -->
+          <standardMinimum>2025</standardMinimum>
+          <standardCap>4500</standardCap>
           <storeAs>points</storeAs>
         </li>
 
@@ -111,6 +111,7 @@
     </root>
 
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <isRepeatable>false</isRepeatable>
@@ -118,7 +119,13 @@
       <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>LieutenantChapterCompleted</requiredMilestone>
+        <!-- 4장 10편에서 두 간부가 드러낸 발신지를 따라 열린다. -->
+        <requiredMilestones>
+          <li MayRequire="silversol.azur">ReturnRosterTwoOffers</li>
+        </requiredMilestones>
         <blockedByMilestone>ShenlongIntelRecovered</blockedByMilestone>
+        <!-- 5장 1편과 2편은 같은 시각에 도착한다. -->
+        <arrivalGroup>MA_Chapter5Opening</arrivalGroup>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
         <number>5-2</number>

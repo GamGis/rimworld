@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!--
+    Character-specific confession reactions for the numbered maidnoids.
+
+    The keys belong to MechLovers (its ReactionText looks them up), but the
+    lines live here so all character voice work sits beside this mod's RimTalk
+    personas (MaidnoidPersonas.xml). Translation keys are shared across active
+    mods, so defining them here resolves correctly.
+
+    Convention: MechLovers_Accept_<mech defName> / MechLovers_Reject_<mech defName>
+    Lookup order is character-specific -> personality -> generic.
+    {0} = confessing colonist, {1} = mech.
+  -->
+
+  <!-- ST-05 Stormmarina - prim, bristles at any mention of Phantomsail -->
+  <MechLovers_Accept_Mech_Marina>{1} shut down the navigation console and said nothing for a long moment. "...That wasn't on any of my charts." Then, quietly: "And don't tell that one yet. She'd never let me hear the end of it."</MechLovers_Accept_Mech_Marina>
+  <MechLovers_Reject_Mech_Marina>{1} turned back to the console. "I'm plotting a route right now. Later, when things settle." The screen was blank, but {0} chose not to mention it.</MechLovers_Reject_Mech_Marina>
+
+  <!-- ST-04 Phantomsail - lazy, teasing -->
+  <MechLovers_Accept_Mech_Phantomsail>{1} grinned and slung an arm over {0}'s shoulder. "Sure~ Though Mari's going to be insufferable when she finds out." She showed no intention of letting go.</MechLovers_Accept_Mech_Phantomsail>
+  <MechLovers_Reject_Mech_Phantomsail>{1} tilted her head slowly. "No rush~ I'm not going anywhere." For a refusal, it was far too fond.</MechLovers_Reject_Mech_Phantomsail>
+
+  <!-- ST-00 SteelVivian - gracefully semi-formal, quietly possessive -->
+  <MechLovers_Accept_Mech_Steelvivian>{1} curled the corner of her mouth without looking up from her papers. "I counted every time you hesitated before saying that." At last she met {0}'s eyes with a languid smile. "Very well. Watching just how long you last should prove entertaining enough."</MechLovers_Accept_Mech_Steelvivian>
+  <MechLovers_Reject_Mech_Steelvivian>{1} tipped her teacup with elegance. "There are any number of ways to keep you close. None of them need be the one you'd prefer." It was less a refusal than an undisguised delight in holding the leash.</MechLovers_Reject_Mech_Steelvivian>
+
+  <!-- ST-01 SortieLion - warm older-sister casual, scatterbrained by design -->
+  <MechLovers_Accept_Mech_Sortie>{1}'s eyes went wide and she grabbed both of {0}'s hands. "Really? Me? Wait, hold on - we have to get a picture of this!" And off she went, dragging {0} along. The answer had already been given.</MechLovers_Accept_Mech_Sortie>
+  <MechLovers_Reject_Mech_Sortie>{1} lost her words for a moment, then made herself smile the way she always did. "...I'm heavier than I look. I don't want to put that on you." Just for that instant, her usually scattered voice was strangely clear.</MechLovers_Reject_Mech_Sortie>
+
+  <!-- SortieBuster - clipped military formal, emotion kept off the surface -->
+  <MechLovers_Accept_Mech_SortieBuster>{1} answered as briefly as a status report. "Acknowledged." Then, after a silence, her old voice slipped through for just a moment. "...Thank you. If you'll have me like this."</MechLovers_Accept_Mech_SortieBuster>
+  <MechLovers_Reject_Mech_SortieBuster>{1} kept her eyes fixed on the field. "This configuration cannot comply. Stand back." Who exactly that was meant to protect, only she knew.</MechLovers_Reject_Mech_SortieBuster>
+
+  <!-- ST-02 Azurtrail - bright and spirited, unabashedly materialistic -->
+  <MechLovers_Accept_Mech_Azurtrail>{1} let out a graceful little laugh and traced a slanted line in the air with a fingertip. "I'll fly your wing, then. Echelon, they call it: set back and off to the side of the lead, covering the blind spot." Then she slid a hand out, palm up. "Anniversary gifts in silver, if you please. The more the better."</MechLovers_Accept_Mech_Azurtrail>
+  <MechLovers_Reject_Mech_Azurtrail>{1} tilted her head with a polite smile. "Oho, I'm flattered, truly - but I've far too many routes left to profit from just now." Then, more seriously: "Ask again if you come into money. ...I'm joking. Half joking."</MechLovers_Reject_Mech_Azurtrail>
+
+  <!-- ST-07 Grace “Handler” Ridge - languid casual speech, affection expressed by sharing her cushions -->
+  <MechLovers_Accept_Mech_Grace>{1} watched {0} for a long moment with only her eyes showing above the cushions. "Mm... okay. Just don't make a big production of it. I already saved you a spot." She nudged a cushion beside her. For Grace, that was an unusually clear answer.</MechLovers_Accept_Mech_Grace>
+  <MechLovers_Reject_Mech_Grace>{1} burrowed a little deeper into the cushions. "Deciding right now sounds like work. I'm not saying no... just sit here a little longer." Refusing without asking {0} to leave was a contradiction only Grace could make look natural.</MechLovers_Reject_Mech_Grace>
+
+  <!-- ST-09 Cinder Chariot - businesslike formal speech, Vivian's veteran middle manager -->
+  <MechLovers_Accept_Mech_CChariot>{1} closed her eyes for a moment, as if confirming that every word was already being relayed to Vivian. "Lady Vivian is no doubt listening, but this answer is mine to give." Chariot met {0}'s eyes. "I will amend our business relationship to a private partnership. I look forward to working with you."</MechLovers_Accept_Mech_CChariot>
+  <MechLovers_Reject_Mech_CChariot>{1} considered the request, then answered as if filing a report. "I am not yet prepared to place another name on the trust we have built, Controller. Our present partnership will remain in effect." The phrasing was immaculate, but its final clause made it clear she did not want to lose that bond.</MechLovers_Reject_Mech_CChariot>
+
+  <!-- ST-03 Tech Regina - strict machine-formal speech, emotions rendered as status values -->
+  <MechLovers_Accept_Mech_TechRegina>{1} silently scanned {0} for several seconds. "Input acknowledged. Mutual trust threshold satisfied. Registering {0} as highest-priority protection subject." After a pause, she added, "You may interpret this as the standard approval statement for a romantic relationship."</MechLovers_Accept_Mech_TechRegina>
+  <MechLovers_Reject_Mech_TechRegina>{1} answered without relaxing her posture. "Request acknowledged. Current relationship-change threshold not satisfied. Review date undetermined." As {0} began to step away, she added, "This is not an instruction to leave my side. Unauthorized interpretation is prohibited."</MechLovers_Reject_Mech_TechRegina>
+
+  <!-- ST-06 Magna Fortress - rough casual speech, a tender tsundere beneath the hard face -->
+  <MechLovers_Accept_Mech_Magna>{1} glared at {0} for a long moment, then seized {0} by the collar and pulled them close. "Don't make me say this twice. I like you too. Happy now?" She let go and turned away, but the color rising all the way to her ears gave her away.</MechLovers_Accept_Mech_Magna>
+  <MechLovers_Reject_Mech_Magna>{1} kept hold of her weapon and furrowed her brow. "You say things like that now and you'll throw off my aim." Much later, she muttered, "I didn't say I hate the idea. I said I can't answer yet. Don't push me."</MechLovers_Reject_Mech_Magna>
+</LanguageData>

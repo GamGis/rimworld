@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechLovers_Affection.label>tender touch</MechLovers_Affection.label>
-  <MechLovers_Affection.logRules.rulesStrings>
+  <MechLovers_Affection.logRulesInitiator.rulesStrings>
     <li>r_logentry->[INITIATOR_nameDef] stepped close to [RECIPIENT_nameDef] with tenderness.</li>
     <li>r_logentry->[INITIATOR_nameDef] gently took [RECIPIENT_nameDef]'s hand.</li>
-  </MechLovers_Affection.logRules.rulesStrings>
+  </MechLovers_Affection.logRulesInitiator.rulesStrings>
+  <MechLovers_MechGreeting.label>mech greeting</MechLovers_MechGreeting.label>
+  <MechLovers_MechGreeting.logRulesInitiator.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef] greeted [RECIPIENT_nameDef] with a short chime.</li>
+    <li>r_logentry->[INITIATOR_nameDef] turned toward [RECIPIENT_nameDef] and spoke up.</li>
+    <li>r_logentry->[INITIATOR_nameDef] played today's work log for [RECIPIENT_nameDef].</li>
+    <li>r_logentry->[INITIATOR_nameDef] came over to ask how [RECIPIENT_nameDef] was doing.</li>
+    <li>r_logentry->[INITIATOR_nameDef] checked on [RECIPIENT_nameDef] and quietly said a few words.</li>
+  </MechLovers_MechGreeting.logRulesInitiator.rulesStrings>
+  <MechLovers_MechLoverGreeting.label>lover's greeting</MechLovers_MechLoverGreeting.label>
+  <MechLovers_MechLoverGreeting.logRulesInitiator.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef] came to [RECIPIENT_nameDef]'s side and leaned in gently.</li>
+    <li>r_logentry->[INITIATOR_nameDef] sent a low chime meant only for [RECIPIENT_nameDef].</li>
+    <li>r_logentry->[INITIATOR_nameDef] stayed close to [RECIPIENT_nameDef] and asked about their day.</li>
+    <li>r_logentry->[INITIATOR_nameDef] quietly called [RECIPIENT_nameDef]'s name.</li>
+    <li>r_logentry->[INITIATOR_nameDef] sent a tender signal to [RECIPIENT_nameDef].</li>
+  </MechLovers_MechLoverGreeting.logRulesInitiator.rulesStrings>
 </LanguageData>

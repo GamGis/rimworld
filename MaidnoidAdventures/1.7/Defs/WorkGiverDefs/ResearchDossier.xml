@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    연구 기록 작성대의 계획서를 실제로 수행할 WorkGiver.
+    이것이 없으면 폰이 계획서를 잡지 못하고, 담당자 지정 드롭다운이
+    "Can't find a WorkGiver for a BillGiver" 오류를 낸다.
+  -->
+  <WorkGiverDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_DoBillsResearchDossierDesk</defName>
+    <label>연구 기록 작성대에서 기록 작성</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Research</workType>
+    <priorityInType>90</priorityInType>
+    <fixedBillGiverDefs>
+      <li>MaidnoidAdventures_ResearchDossierDesk</li>
+    </fixedBillGiverDefs>
+    <verb>작성</verb>
+    <gerund>에서 연구 협력 기록 작성하기</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+</Defs>

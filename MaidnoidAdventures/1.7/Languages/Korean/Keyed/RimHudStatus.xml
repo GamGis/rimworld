@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RimHUD_VivianResearch>연구 기록: {0}/{1}</MaidnoidAdventures_RimHUD_VivianResearch>
+  <MaidnoidAdventures_RimHUD_SortieCore>코어 복구: {0}/{1}</MaidnoidAdventures_RimHUD_SortieCore>
+  <MaidnoidAdventures_RimHUD_AzurRoute>항로 개척: {0}/{1} · 파견 +{2}%</MaidnoidAdventures_RimHUD_AzurRoute>
+  <MaidnoidAdventures_RimHUD_AzurRoute_Active>항로 개척: {0}/{1} · 임무 진행 중 · 파견 +{2}%</MaidnoidAdventures_RimHUD_AzurRoute_Active>
+  <MaidnoidAdventures_RimHUD_MagnaScore>보유 스코어: {0}</MaidnoidAdventures_RimHUD_MagnaScore>
+</LanguageData>

@@ -14,10 +14,25 @@ namespace CozyCompanions
     {
         private static readonly HashSet<string> CleanerDefNames = new HashSet<string> { "Speaki", "Crepe" };
 
+        // StartJob, EndCurrentJob 패치가 모든 폰의 잡마다 부른다. Def 참조 집합으로 찾는다.
+        private static HashSet<ThingDef> cleanerDefs;
+
         public static bool IsCleaningMascot(Pawn pawn)
         {
             if (pawn == null || pawn.def == null) return false;
-            return CleanerDefNames.Contains(pawn.def.defName);
+            if (cleanerDefs == null)
+            {
+                if (!PlayDataLoader.Loaded) return CleanerDefNames.Contains(pawn.def.defName);
+
+                var resolved = new HashSet<ThingDef>();
+                foreach (string defName in CleanerDefNames)
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                    if (def != null) resolved.Add(def);
+                }
+                cleanerDefs = resolved;
+            }
+            return cleanerDefs.Contains(pawn.def);
         }
 
         /// <summary>

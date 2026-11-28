@@ -1,0 +1,140 @@
+[h1]Cozy Companions[/h1]
+
+정착지에 작고 이상한 행복을 데려오는 [b]14명의 마스코트 친구들[/b]을 추가합니다.
+
+도로롱부터 방부, 페비츄삐, 노노까지. 저마다 다른 기운과 목소리, 작은 버릇을 가진 친구들이 이야기꾼 사건을 통해 정착지 근처에 찾아옵니다.
+
+이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
+
+[h2]마스코트 친구들[/h2][img]https://images.steamusercontent.com/ugc/17674493827692738151/B8E7D4EBE0E328C1E085DBA9D048CA18B8969108/[/img]
+[b]도로롱 · 스피키 · 지에엥 · 아니마 · 괴렘 · 윾돌이 · 븜돌이[/b]
+[b]캬루 · 크레페 · 버터 · 꾸까[/b]
+[b]방부 · 페비츄삐 · 노노[/b]
+
+분홍빛 솜뭉치, 호박 유령, 나른한 강아지, 수수께끼의 고양이, 메이드 친구, 새총을 든 골든 리트리버, 커다란 귀의 방부와 느긋한 노노까지. 각자 정착지에 조금씩 다른 분위기를 더합니다.
+
+[h2]새 친구들[/h2]
+
+[b]방부[/b]
+커다란 귀와 초록빛 눈으로 주변을 살피는 작은 기계 친구.
+"웅나 와따!"
+
+[b]페비츄삐[/b]
+반짝이는 눈으로 환하게 웃으며 가까이 다가오는 친구.
+"페비츄삐!"
+
+[b]노노[/b]
+조금 졸려 보이지만, 가까이 있으면 은근히 다정한 친구.
+"노노."
+
+[h2]특징[/h2]
+
+[list]
+[*]마스코트마다 고유한 무드 오라를 제공합니다.
+[*]서로 다른 친구들이 같은 맵에 모일수록 오라가 단계적으로 쌓이며, 정착지가 더 즐거워집니다.
+[*]마스코트가 정착지 근처에 나타나면 전용 알림이 도착합니다.
+[*]지금 함께 지내는 친구는 야생에 중복으로 등장하지 않습니다. 그 친구를 잃으면 같은 친구가 다시 찾아올 수 있습니다.
+[*]치명적인 위기에서는 죽음 대신 탈출합니다.
+[*]일부 친구는 희귀한 외형으로 나타납니다.
+[*]설정에서 친구별 등장 여부와 무드 수치를 조절할 수 있습니다.
+[*]마스코트는 일반 야생동물 사건, 거래, 퀘스트 보상, 동물 보호 같은 퀘스트 대상, 무작위 시작 애완동물에 섞여 나오지 않습니다.
+[/list]
+
+[h2]전투 각성 - 선택 기능[/h2][img]https://images.steamusercontent.com/ugc/11172954309599812314/80A2A0F1181CC51EE0CD8FA39FC18847DC5E5C95/[/img]
+[b]Vanilla Expanded Framework[/b]를 함께 사용하면 전투 각성 연구와 붉은 약 제작이 열립니다.
+
+붉은 약을 통해 도로롱, 지에엥, 아니마, 괴렘, 윾돌이, 븜돌이, 꾸까의 숨겨진 전투 형태를 해금할 수 있습니다. 각성한 친구는 전투 형태에서만 소집하여 직접 지휘할 수 있으며, 해제 후에는 회복 시간이 필요합니다.
+
+VEF가 없어도 마스코트의 등장, 길들이기, 무드 오라, 탈출 보호 등 기본 기능은 정상적으로 사용할 수 있습니다.
+
+[h2]요구 모드[/h2]
+
+[list]
+[*]Harmony
+[/list]
+
+[h2]추천 모드[/h2]
+
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3264193512]AAAA (Allowed Area Automatic Adapter)[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2926693606]Pets are safe[/url]
+[/list]
+
+작고 이상한 친구들과 함께, 정착지에 조금 더 따뜻하고 시끄러운 하루를 만들어보세요.
+
+[h1]Cozy Companions[/h1]
+
+Cozy Companions brings small mascot friends inspired by various games and internet culture to RimWorld.
+
+You do not need to know every reference to enjoy them. They are here to make the colony a little stranger, warmer, and louder.
+
+This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
+
+[h2]Mascot Companions[/h2][img]https://images.steamusercontent.com/ugc/17674493827692738151/B8E7D4EBE0E328C1E085DBA9D048CA18B8969108/[/img]
+[b]14 mascot companions are currently available:[/b]
+
+Dororong, Speaki, Giengi, Anima, Irem, Yuridori, Beumdori, Karyl, Crepe, Butter, Ggugga, Bangboo, Phoebechubby, and Nonno.
+
+[b]Dororong[/b]
+A mysterious pink fluffball with an uncanny aura.
+"DORO..."
+
+[b]Speaki[/b]
+A weepy ghost friend who loves pumpkins and mopping.
+"Cuayo~ Cuayo~"
+
+[b]Giengi and Anima[/b]
+A drowsy purple puppy and its inseparable little companion.
+
+[b]Irem, Yuridori, and Beumdori[/b]
+A peculiar cat, a round traveler looking for Ppubung, and a scarf-wearing traveler looking for Dunbung.
+
+[b]Karyl, Crepe, Butter, and Ggugga[/b]
+A mage cat, a diligent maid, a lively golden retriever with a slingshot, and a shy penguin-clad friend.
+
+[b]Bangboo[/b]
+A small mechanical friend with enormous ears and bright green eyes.
+"Ungna watta!"
+
+[b]Phoebechubby[/b]
+A bright-eyed companion who always seems happy to see you.
+"Phoebechubby!"
+
+[b]Nonno[/b]
+A sleepy-looking friend with a quietly gentle presence.
+"Nonno."
+
+[h2]Features[/h2]
+
+[list]
+[*]Each mascot provides its own mood aura.
+[*]Different mascots living on the same map build up a stronger shared mood bonus.
+[*]Mascots arrive through their own storyteller event, complete with arrival notifications.
+[*]A mascot you currently keep will not show up again as a duplicate wild arrival. If you lose it, the same kind can find you again.
+[*]Mascots escape from lethal danger instead of dying.
+[*]Some companions have rare alternate appearances.
+[*]Spawn availability and mood values can be adjusted in the mod settings.
+[*]Mascots are kept out of ordinary animal incidents, trade caravans, quest rewards, quest animals such as animal-sitting requests, and random starting pets.
+[/list]
+
+[h2]Optional: Battle Awakening[/h2][img]https://images.steamusercontent.com/ugc/11172954309599812314/80A2A0F1181CC51EE0CD8FA39FC18847DC5E5C95/[/img]
+With [b]Vanilla Expanded Framework[/b] installed, Battle Awakening research and Red Pill crafting become available.
+
+Dororong, Giengi, Anima, Irem, Yuridori, Beumdori, and Ggugga can unlock powerful battle forms. Awakened companions can be drafted and directly commanded only while transformed, then need time to recover after reverting.
+
+The base mascot, arrival, aura, and escape systems work normally without VEF.
+
+[h2]Required Mods[/h2]
+
+[list]
+[*]Harmony
+[/list]
+
+[h2]Recommended Mods[/h2]
+
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3264193512]AAAA (Allowed Area Automatic Adapter)[/url]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2926693606]Pets are safe[/url]
+[/list]
+
+Bring small, strange friends to your colony for slightly warmer days.

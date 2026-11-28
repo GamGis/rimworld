@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MagnaContact_Awaiting>PA-00 스틸모르건의 비인가 회선에 응답해야 합니다.</MaidnoidAdventures_MagnaContact_Awaiting>
+  <MaidnoidAdventures_MagnaContact_Complete>스틸모르건과 첫 교신을 마쳤습니다.</MaidnoidAdventures_MagnaContact_Complete>
+  <MaidnoidAdventures_MagnaContact_Title>PA-00 스틸모르건으로부터의 교신</MaidnoidAdventures_MagnaContact_Title>
+  <MaidnoidAdventures_MagnaContact_Intro>아주르트레일이 개척 항로의 변두리에서 분리한 PA-00 도약 서명에 응답하자, 낯선 창 하나가 기다렸다는 듯 멋대로 열립니다. 영상 차단 뒤의 긴 머리 윤곽은 인사보다 장부를 먼저 펼쳐 보입니다.\n\n"메크링크 방화벽은 꽤 귀엽게 만들어 놨네요. 열어 보는 데 시간이 조금 걸렸어요."\n\n발신자는 자신을 PA-00 스틸모르건이라고 소개합니다.\n\n"당신이 그동안 쓰러트린 메카노이드 전과도 빠짐없이 적어 뒀어요. 현재 장부에는 {0} 스코어. 내가 늦게 연락했다고 이미 벌어 둔 몫까지 사라지는 건 아니잖아요?"\n\n다만 모르건이 내민 것은 함선 좌표가 아니라, 신 셴롱이 가로챈 단방향 표지기의 위치입니다. 그것을 되찾으면 ST-06 마그나 포트리스와 연결된 현지 기체를 깨울 수 있다고 합니다.</MaidnoidAdventures_MagnaContact_Intro>
+  <MaidnoidAdventures_MagnaContact_Choice1>"내 지휘망에 어떻게 들어왔지?"</MaidnoidAdventures_MagnaContact_Choice1>
+  <MaidnoidAdventures_MagnaContact_Choice2>"지난 전과까지 기록해 둔 건 고맙네."</MaidnoidAdventures_MagnaContact_Choice2>
+  <MaidnoidAdventures_MagnaContact_Choice3>"점수 장부부터 보여 주는 영업은 처음인데."</MaidnoidAdventures_MagnaContact_Choice3>
+  <MaidnoidAdventures_MagnaContact_Reply1>"설명하면 다음에는 막으려고 들 텐데, 굳이 알려 드릴까요?"\n\n모르건은 장난스러운 표정으로 창 하나를 더 띄웁니다.\n\n"걱정하지 마세요. 지금 필요한 건 당신의 비밀이 아니라, 신 셴롱이 주워 간 내 표지기니까."</MaidnoidAdventures_MagnaContact_Reply1>
+  <MaidnoidAdventures_MagnaContact_Reply2>"빚을 정확히 세는 건 거래의 기본이죠. 제가 늦었다는 이유로 당신 몫을 슬쩍 지우면 비비안이 평생 놀릴걸요."\n\n모르건은 표지기의 마지막 좌표를 전송합니다.\n\n"되찾아 오세요. 그 뒤에는 마그나가 직접 말할 거예요."</MaidnoidAdventures_MagnaContact_Reply2>
+  <MaidnoidAdventures_MagnaContact_Reply3>"영업이라니, 교육 과정이에요. 경품도 있고, 무장도 있고, 성질 더러운 거함도 하나 있죠."\n\n모르건이 손가락으로 지도 위 좌표를 두드립니다.\n\n"첫 수업은 분실물 회수. 점수는 따로 안 드려요. 거기 있는 메카노이드들을 쓰러트린 몫은 원래 장부에 들어가겠지만."</MaidnoidAdventures_MagnaContact_Reply3>
+  <MaidnoidAdventures_MagnaContact_Continue>표지기 좌표를 받는다</MaidnoidAdventures_MagnaContact_Continue>
+
+  <MaidnoidAdventures_MagnaAnalysis_Progress>스틸모르건과 스틸비비안이 잘린 항법 기록을 복원하고 있습니다.</MaidnoidAdventures_MagnaAnalysis_Progress>
+  <MaidnoidAdventures_MagnaAnalysis_Complete>마그나의 현지 기체가 접근할 단방향 통로가 복원되었습니다.</MaidnoidAdventures_MagnaAnalysis_Complete>
+
+  <MaidnoidAdventures_MagnaArrival_Awaiting>마그나 포트리스와 합류 조건을 확인해야 합니다.</MaidnoidAdventures_MagnaArrival_Awaiting>
+  <MaidnoidAdventures_MagnaArrival_Inbound>마그나와 연결된 현지 기체가 정착지로 접근하고 있습니다.</MaidnoidAdventures_MagnaArrival_Inbound>
+  <MaidnoidAdventures_MagnaArrival_Complete>마그나 포트리스와 연결된 현지 기체가 합류했습니다.</MaidnoidAdventures_MagnaArrival_Complete>
+  <MaidnoidAdventures_MagnaArrival_Title>ST-06 마그나 포트리스와의 교신</MaidnoidAdventures_MagnaArrival_Title>
+  <MaidnoidAdventures_MagnaArrival_Intro>복원된 통로 끝에서 긴 머리의 기체 윤곽이 팔짱을 낀 채 화면을 노려봅니다. 아직 영상 차단은 풀리지 않았습니다.\n\n"네가 통제관이냐? 먼저 말해 두는데, 내려가는 건 내 본체가 아냐. 그 덩치를 행성 표면에 들이밀었다간 정착지가 아니라 지형부터 바뀌어."\n\n윤곽은 자기 몸을 가리키듯 화면 가장자리를 툭 칩니다.\n\n"본체랑 연결된 현지 운용 기체가 하나 갈 거야. 무장은 모르건 그 할망구가 죄다 잠가 놨고, 작은 몸은 아직 익숙하지도 않아. 그래도 쓸모 있는지는 직접 보여 주지."</MaidnoidAdventures_MagnaArrival_Intro>
+  <MaidnoidAdventures_MagnaArrival_Choice1>"정착지로 와. 직접 확인하지."</MaidnoidAdventures_MagnaArrival_Choice1>
+  <MaidnoidAdventures_MagnaArrival_Choice2>"작은 몸이어도 거함의 전투 경험은 그대로겠지?"</MaidnoidAdventures_MagnaArrival_Choice2>
+  <MaidnoidAdventures_MagnaArrival_Choice3>"모르건에게 빚지는 계약은 아니지?"</MaidnoidAdventures_MagnaArrival_Choice3>
+  <MaidnoidAdventures_MagnaArrival_Reply1>"말이 짧아서 좋네. 착륙 자리나 치워 둬."\n\n마그나는 화면을 끄기 직전 작게 덧붙입니다.\n\n"그리고 너무 기대하진 마. 실망할까 봐 하는 말은 아니고."</MaidnoidAdventures_MagnaArrival_Reply1>
+  <MaidnoidAdventures_MagnaArrival_Reply2>"당연하지. 함포가 없다고 탄도 계산까지 뺏긴 건 아니니까."\n\n마그나는 자신만만하게 웃다가 잠시 시선을 피합니다.\n\n"그러니까 처음부터 무리한 사선에 세우진 마. 기체 감각은 맞춰야 하니까."</MaidnoidAdventures_MagnaArrival_Reply2>
+  <MaidnoidAdventures_MagnaArrival_Reply3>"그 할망구는 이미 네 전과를 장부에 올렸어. 이제 와서 모른 척한다고 없어질 빚은 아니겠지."\n\n마그나는 한숨을 쉬며 어깨를 으쓱합니다.\n\n"대신 점수 쓰는 건 네 선택이야. 적어도 그 부분은 내가 감시해 줄게."</MaidnoidAdventures_MagnaArrival_Reply3>
+  <MaidnoidAdventures_MagnaArrival_Continue>마그나의 합류를 승인한다</MaidnoidAdventures_MagnaArrival_Continue>
+
+  <MaidnoidAdventures_MagnaFieldTest_Warning>신 셴롱 강하 타격대가 며칠 이내 도착합니다.</MaidnoidAdventures_MagnaFieldTest_Warning>
+  <MaidnoidAdventures_MagnaFieldTest_Active>신 셴롱 타격대를 격퇴하고 마그나의 첫 현지 전선을 지켜야 합니다.</MaidnoidAdventures_MagnaFieldTest_Active>
+  <MaidnoidAdventures_MagnaFieldTest_Complete>신 셴롱 타격대를 격퇴하고 마그나의 현지 운용을 검증했습니다.</MaidnoidAdventures_MagnaFieldTest_Complete>
+  <MaidnoidAdventures_MagnaFieldTest_BriefingLabel>신 셴롱 표지기 회수대</MaidnoidAdventures_MagnaFieldTest_BriefingLabel>
+  <MaidnoidAdventures_MagnaFieldTest_BriefingText>노획한 표지기를 잃은 신 셴롱 상회가 강하 타격대를 보냈습니다. 그들은 정착지의 통신 설비와 마그나의 현지 기체를 함께 회수하려 합니다.\n\n"첫 출근부터 원래 직장 놈들이냐. 아주 환영식 한번 거창하네."\n\n마그나는 투덜거리면서도 정착지의 강하 예상 지점을 살피고 있습니다. 타격대는 며칠 이내 도착합니다.</MaidnoidAdventures_MagnaFieldTest_BriefingText>
+
+  <MaidnoidAdventures_MagnaArrival_Intro_Low>복원된 통로 끝에서 긴 머리의 기체 윤곽이 팔짱을 낀 채 화면을 노려봅니다. 아직 영상 차단은 풀리지 않았습니다.
+
+"네가 통제관이냐? 먼저 말해 두는데, 내려가는 건 내 본체가 아냐. 그 덩치를 행성 표면에 들이밀었다간 정착지가 아니라 지형부터 바뀌어."
+
+윤곽이 손끝으로 창을 넘기다 멈춥니다. 모르건이 넘긴 장부인 듯합니다.
+
+"{0} 스코어. 그 할망구 가게에서는 잔돈 취급이겠네."
+
+잠깐 침묵이 흐르고, 어조가 조금 누그러집니다.
+
+"…뭐, 시작이 얇은 건 흉이 아니지. 나도 처음부터 함포를 달고 나온 건 아니니까. 본체랑 연결된 현지 운용 기체가 하나 갈 거야. 무장은 모르건이 죄다 잠가 놨지만, 숫자 채우는 건 같이 하면 돼."</MaidnoidAdventures_MagnaArrival_Intro_Low>
+  <MaidnoidAdventures_MagnaArrival_Intro_High>복원된 통로 끝에서 긴 머리의 기체 윤곽이 팔짱을 낀 채 화면을 노려봅니다. 아직 영상 차단은 풀리지 않았습니다.
+
+"네가 통제관이냐? 먼저 말해 두는데, 내려가는 건 내 본체가 아냐. 그 덩치를 행성 표면에 들이밀었다간 정착지가 아니라 지형부터 바뀌어."
+
+윤곽이 손끝으로 창을 넘기다 멈춥니다. 팔짱이 슬며시 풀립니다.
+
+"{0} 스코어. …이거, 자릿수 잘못 본 거 아니지?"
+
+윤곽은 장부를 한 번 더 위아래로 훑습니다.
+
+"그 할망구 가게 맨 윗칸까지 손이 닿는 액수야. 이 변두리에서 이만큼 긁어모은 통제관은 못 봤는데."
+
+짧게 헛기침을 하고 자세를 고쳐 앉습니다.
+
+"본체랑 연결된 현지 운용 기체가 하나 갈 거야. 무장은 잠겨 있지만… 네가 어디까지 쓸 수 있는지는 좀 궁금해졌어."</MaidnoidAdventures_MagnaArrival_Intro_High>
+</LanguageData>

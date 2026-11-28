@@ -467,8 +467,7 @@ namespace MaidnoidAdventures
         private static bool reflectionResolved;
         private static Type haremBedCompType;
         private static FieldInfo haremBedEnabledField;
-        private static int haremBedCapacity =
-            DefaultHaremBedCapacity;
+        private static PropertyInfo haremBedCapacityProperty;
 
         public static int CapacityFor(Building_Bed bed)
         {
@@ -478,7 +477,9 @@ namespace MaidnoidAdventures
             }
 
             return IsHaremBed(bed)
-                ? Math.Max(bed.SleepingSlotsCount, haremBedCapacity)
+                ? Math.Max(
+                    bed.SleepingSlotsCount,
+                    ReadHaremBedCapacity())
                 : bed.SleepingSlotsCount;
         }
 
@@ -594,24 +595,32 @@ namespace MaidnoidAdventures
 
             Type utilityType =
                 AccessTools.TypeByName(HaremBedUtilityTypeName);
-            FieldInfo capacityField = utilityType == null
+            haremBedCapacityProperty = utilityType == null
                 ? null
-                : AccessTools.Field(
+                : AccessTools.Property(
                     utilityType,
-                    "HaremBedCapacity");
+                    "ConfiguredCapacity");
+        }
+
+        private static int ReadHaremBedCapacity()
+        {
+            ResolveReflection();
             try
             {
-                if (capacityField?.GetRawConstantValue()
+                if (haremBedCapacityProperty?.GetValue(null)
                     is int reflectedCapacity
                     && reflectedCapacity > 1)
                 {
-                    haremBedCapacity = reflectedCapacity;
+                    return reflectedCapacity;
                 }
             }
             catch
             {
-                haremBedCapacity = DefaultHaremBedCapacity;
+                // Harem Bed is optional. Old or incompatible versions retain
+                // MA's conservative eight-person fallback.
             }
+
+            return DefaultHaremBedCapacity;
         }
     }
 

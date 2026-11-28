@@ -1,0 +1,788 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_FieldMaintenanceCommandRelay</defName>
+    <label>현장 정비 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크의 지휘망에 자가 정비 절차를 중계합니다. 장착한 메카나이터가 직접 감독하는 메카노이드들은 충전 중 가장 심한 일반 손상을 수리합니다. 1개를 이식하면 10초마다 1, 2개를 이식하면 5초마다 1씩 수리합니다. 영구 손상과 결손 부위는 복구하지 않습니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있으며, 최대 2개까지 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_FieldMaintenanceCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1500</MarketValue>
+      <WorkToMake>16000</WorkToMake>
+      <MaxInstallCount>2</MaxInstallCount>
+    </statBases>
+    <costList>
+      <SignalChip>1</SignalChip>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>654</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>현장 정비 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_FieldMaintenanceCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+        <canUpgrade>true</canUpgrade>
+        <maxSeverity>2</maxSeverity>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_ReturnRouteCommandRelay</defName>
+    <label>귀환 경로 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크의 지휘망을 통해 귀환 경로를 압축합니다. 장착한 메카나이터가 직접 감독하는 메카노이드들은 충전기나 감독자에게 돌아갈 때 이동 속도가 20% 빨라집니다. 징집 중이거나 전투 중일 때는 작동하지 않습니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_ReturnRouteCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1400</MarketValue>
+      <WorkToMake>14000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <SignalChip>1</SignalChip>
+      <Plasteel>20</Plasteel>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>653</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>귀환 경로 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_ReturnRouteCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_TacticalSharingCommandRelay</defName>
+    <label>전술 공유 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 여러 메카노이드의 교전 자료를 하나의 메크링크 회선에서 합칩니다. 장착한 메카나이터가 직접 감독하는 메카노이드들이 같은 적을 공격하면, 함께 조준하는 다른 기체 하나당 조준 지연과 근접 공격 후 회복 시간이 3% 줄어듭니다. 최대 15%까지 적용됩니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_TacticalSharingCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2000</MarketValue>
+      <WorkToMake>22000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>652</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>전술 공유 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_TacticalSharingCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_EmergencyCutoffCommandRelay</defName>
+    <label>비상 차단 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 치명적인 손상을 입은 메카노이드를 지휘망에서 잠시 차단해 적의 표적에서 벗어나게 합니다. 장착한 메카나이터가 직접 감독하는 메카노이드가 피해를 받아 건강이 20% 이하가 되면 10초 동안 무력화됩니다. 피해를 막거나 수리하지 않으며, 기체마다 1일에 한 번만 발동합니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_EmergencyCutoffCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2300</MarketValue>
+      <WorkToMake>24000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <Plasteel>35</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>651</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>비상 차단 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_EmergencyCutoffCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_LevitationCommandRelay</defName>
+    <label>초능력 부양 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크의 정신 연결망에 부양장을 중계합니다. 장착한 메카나이터가 직접 감독하는 메카노이드들은 지형과 통과 가능한 건물의 이동 지연을 무시하고, 그 효과를 고려해 경로를 선택합니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_LevitationCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1900</MarketValue>
+      <WorkToMake>20000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <Gravcore MayRequire="Ludeon.RimWorld.Odyssey">1</Gravcore>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>655</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>부양 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_LevitationCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_TrustLineCommandRelay</defName>
+    <label>신뢰 회선 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크의 지휘망에 개인 인증 계층을 얹습니다. 장착한 메카나이터와 관계를 쌓은 메이드노이드는 호감도가 깊을수록 받는 피해가 줄어듭니다. 호감도 30 미만에서는 아무 효과도 없고, 30에서 3%, 70에서 6%, 100에서 10%를 줄입니다.
+
+시나리오에서는 등록된 오리지널 기체에만, 일반 플레이에서는 고유 이름을 가진 기체에만 작동합니다. 자동 번호명만 가진 양산형에는 작동하지 않습니다. 감독자를 바꾸면 새 감독자와의 호감도로 다시 계산됩니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_TrustLineCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1700</MarketValue>
+      <WorkToMake>18000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <Plasteel>25</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>656</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>신뢰 회선 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_TrustLineCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_ProxyCommandRelay</defName>
+    <label>대리 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메카나이터가 의식을 잃어도 마지막 지휘 의도를 유지하도록 설계되었습니다. 장착한 메카나이터가 쓰러지면 직접 감독 중인 셰퍼디가 준비되어 있을 경우 먼저 「작전: 구조」로 날아가 회수한 뒤 침대까지 옮깁니다. 해당 능력을 쓸 수 없으면 다른 메카노이드 하나가 평범하게 구조하며, 나머지는 3시간 동안 쓰러진 메카나이터 주변을 지킵니다.
+
+감독권과 대역폭은 다른 사람에게 넘어가지 않습니다. 메카나이터가 깨어나거나 사망하면 즉시 해제되며, 메카나이터마다 1일에 한 번만 발동합니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_ProxyCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>2500</MarketValue>
+      <WorkToMake>26000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <NanostructuringChip>1</NanostructuringChip>
+      <Plasteel>40</Plasteel>
+      <ComponentSpacer>3</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>650</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>대리 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_ProxyCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_CreativityCommandRelay</defName>
+    <label>창작 영감 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크를 통해 통제관의 창작 영감을 작업 기체에 전달합니다. 장착한 메카나이터에게 창작 영감이 떠올랐을 때, 직접 감독하며 건설·제작·예술 작업을 할 수 있는 메카노이드 하나에게 그 영감을 넘길 수 있습니다. 전달받은 기체가 다음에 완성하는 품질 보유 결과물 하나는 사람의 창작 영감과 같이 품질이 2단계 오릅니다.
+
+영감은 복제되지 않습니다. 전달이 끝난 순간 메카나이터의 창작 영감이 사라지며, 이미 영감을 전달받은 기체에는 다시 전달할 수 없습니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_CreativityCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>1900</MarketValue>
+      <WorkToMake>20000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>2</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>657</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>창작 영감 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_CreativityCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MechanitorImplantCraftableBase">
+    <defName>MaidnoidAdventures_ElectromagneticInsulationCommandRelay</defName>
+    <label>전자기 절연 지휘 중계기</label>
+    <description>시골 행성 지부에서 만든 시제품 이식물로, 메크링크 지휘망을 통해 감독 기체의 전자 회로에 충격 분산장을 형성합니다. 장착한 메카나이터가 직접 감독 중인 메카노이드의 EMP 저항이 80% 증가하며, 기체가 원래 지닌 저항과 합산됩니다. EMP 피해와 폭발 자체를 막지는 않습니다.
+
+하나의 중계기가 감독 기체 전부를 보호하므로 일반 전자기 절연기보다 훨씬 많은 재료와 출력집속 칩이 필요합니다.
+
+메카나이터가 수술 없이 직접 이식할 수 있습니다.</description>
+    <descriptionHyperlinks>
+      <HediffDef>MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant</HediffDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MarketValue>3000</MarketValue>
+      <WorkToMake>28000</WorkToMake>
+      <MaxInstallCount>1</MaxInstallCount>
+    </statBases>
+    <costList>
+      <PowerfocusChip>1</PowerfocusChip>
+      <Plasteel>60</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>UltraMechtech</researchPrerequisite>
+      <recipeUsers Inherit="False">
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <displayPriority>658</displayPriority>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CompUsableImplant</compClass>
+        <useJob>UseItem</useJob>
+        <useLabel>전자기 절연 지휘 중계기 이식</useLabel>
+        <userMustHaveHediff>MechlinkImplant</userMustHaveHediff>
+      </li>
+      <li Class="CompProperties_UseEffectInstallImplant">
+        <hediffDef>MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant</hediffDef>
+        <bodyPart>Brain</bodyPart>
+      </li>
+      <li Class="CompProperties_UseEffectPlaySound">
+        <soundOnUsed>MechlinkInstalled</soundOnUsed>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <HediffDef ParentName="ImplantHediffBase" Name="MaidnoidCommandRelayImplantBase" Abstract="True">
+    <defaultLabelColor>(0.55,0.85,1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <priceImpact>true</priceImpact>
+    <duplicationAllowed>false</duplicationAllowed>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_FieldMaintenanceCommandRelayImplant</defName>
+    <hediffClass>Hediff_Level</hediffClass>
+    <label>현장 정비 지휘 중계기</label>
+    <description>직접 감독 중인 메카노이드가 충전하는 동안 가장 심한 일반 손상을 수리합니다. 1개를 이식하면 10초마다 1, 2개를 이식하면 5초마다 1씩 수리합니다. 영구 손상과 결손 부위는 복구하지 않습니다.</description>
+    <descriptionShort>직접 감독 중인 메카노이드의 충전 중 수리를 돕습니다.</descriptionShort>
+    <initialSeverity>1</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>2</maxSeverity>
+    <levelIsQuantity>true</levelIsQuantity>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_FieldMaintenanceCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_ReturnRouteCommandRelayImplant</defName>
+    <label>귀환 경로 지휘 중계기</label>
+    <description>직접 감독 중인 메카노이드가 충전기나 감독자에게 돌아갈 때 이동 속도를 20% 높입니다. 징집 중이거나 전투 중일 때는 작동하지 않습니다.</description>
+    <descriptionShort>직접 감독 중인 메카노이드의 귀환을 가속합니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_ReturnRouteCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_TacticalSharingCommandRelayImplant</defName>
+    <label>전술 공유 지휘 중계기</label>
+    <description>직접 감독 중인 메카노이드들이 같은 적을 공격할 때 다른 기체 하나당 조준 지연과 근접 공격 후 회복 시간을 3% 줄입니다. 최대 15%까지 적용됩니다.</description>
+    <descriptionShort>같은 표적을 공격하는 메카노이드들의 전술 자료를 공유합니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_TacticalSharingCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_EmergencyCutoffCommandRelayImplant</defName>
+    <label>비상 차단 지휘 중계기</label>
+    <description>직접 감독 중인 메카노이드가 피해를 받아 건강이 20% 이하가 되면 10초 동안 무력화해 적의 표적에서 벗어나게 합니다. 피해를 막거나 수리하지 않으며, 기체마다 1일에 한 번만 발동합니다.</description>
+    <descriptionShort>심각하게 파손된 메카노이드를 잠시 무력화합니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_EmergencyCutoffCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef Name="MaidnoidCommandStatusBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.55,0.85,1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase" Name="MaidnoidCommandLinkBase" Abstract="True">
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidStatusLedgerEntryExtension">
+        <section>Connection</section>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_FieldMaintenanceCommandLink</defName>
+    <label>현장 정비 지휘 회선</label>
+    <description>충전 중 가장 심한 일반 손상을 수리합니다. 감독자의 중계기가 1개면 10초마다 1, 2개면 5초마다 1씩 수리합니다. 영구 손상과 결손 부위는 복구하지 않습니다.</description>
+    <descriptionShort>감독자의 중계기로부터 자가 정비 절차를 받고 있습니다.</descriptionShort>
+    <maxSeverity>2</maxSeverity>
+    <stages>
+      <li>
+        <label>10초 주기</label>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>5초 주기</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_ReturnRouteCommandLink</defName>
+    <label>귀환 경로 지휘 회선</label>
+    <description>충전기나 감독자에게 돌아가는 동안 이동 속도가 20% 빨라집니다.</description>
+    <descriptionShort>감독자의 중계기가 귀환 경로를 가속하고 있습니다.</descriptionShort>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.2</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_TacticalSharingCommandLink</defName>
+    <label>전술 공유 지휘 회선</label>
+    <description>같은 적을 공격하는 다른 메카노이드와 전술 자료를 공유해 조준 지연과 근접 공격 후 회복 시간을 줄입니다.</description>
+    <descriptionShort>같은 표적을 공격하는 기체들과 전술 자료를 공유하고 있습니다.</descriptionShort>
+    <stages>
+      <li>
+        <statFactors>
+          <AimingDelayFactor>0.97</AimingDelayFactor>
+          <MeleeCooldownFactor>0.97</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <statFactors>
+          <AimingDelayFactor>0.94</AimingDelayFactor>
+          <MeleeCooldownFactor>0.94</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <statFactors>
+          <AimingDelayFactor>0.91</AimingDelayFactor>
+          <MeleeCooldownFactor>0.91</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <statFactors>
+          <AimingDelayFactor>0.88</AimingDelayFactor>
+          <MeleeCooldownFactor>0.88</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <statFactors>
+          <AimingDelayFactor>0.85</AimingDelayFactor>
+          <MeleeCooldownFactor>0.85</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_EmergencyCutoffCommandLink</defName>
+    <label>비상 차단 지휘 회선</label>
+    <description>피해를 받아 건강이 20% 이하가 되면 10초 동안 무력화됩니다. 기체마다 1일에 한 번만 발동합니다.</description>
+    <descriptionShort>감독자의 비상 차단 명령을 수신하고 있습니다.</descriptionShort>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_EmergencyCutoffShutdown</defName>
+    <label>비상 차단</label>
+    <description>치명적인 추가 피격을 피하기 위해 지휘 회선을 끊고 모든 구동계를 정지했습니다. 피해를 막거나 수리하지는 않습니다.</description>
+    <descriptionShort>구동계를 정지해 전투에서 이탈했습니다.</descriptionShort>
+    <recordDownedTale>false</recordDownedTale>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_EmergencyCutoffCooldown</defName>
+    <label>비상 차단 재사용 대기</label>
+    <description>이 기체의 비상 차단 회로가 다시 작동할 수 있도록 축전기를 충전하고 있습니다.</description>
+    <descriptionShort>비상 차단 축전기를 충전하고 있습니다.</descriptionShort>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_LevitationCommandRelayImplant</defName>
+    <label>초능력 부양 지휘 중계기</label>
+    <description>메크링크의 정신 연결망을 통해 부양장을 중계하는 이식물입니다. 현재 직접 감독 중인 메카노이드들은 지형과 통과 가능한 건물의 이동 지연을 무시하고, 그 효과를 고려해 경로를 선택합니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.</description>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_LevitationCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+    <descriptionShort>직접 감독 중인 메카노이드에게 부양 이동을 중계합니다.</descriptionShort>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_TrustLineCommandRelayImplant</defName>
+    <label>신뢰 회선 지휘 중계기</label>
+    <description>직접 감독 중이며 이 메카나이터와 관계를 쌓은 메이드노이드가 호감도에 따라 받는 피해를 줄입니다. 호감도 30에서 3%, 70에서 6%, 100에서 10%를 줄이며, 30 미만에서는 효과가 없습니다. 시나리오에서는 등록된 오리지널 기체에만, 일반 플레이에서는 고유 이름을 가진 기체에만 작동합니다.</description>
+    <descriptionShort>호감도가 깊은 메이드노이드의 내구를 높입니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_TrustLineCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_ProxyCommandRelayImplant</defName>
+    <label>대리 지휘 중계기</label>
+    <description>이 메카나이터가 쓰러지면 직접 감독 중인 셰퍼디가 준비되어 있을 경우 먼저 「작전: 구조」로 날아가 회수한 뒤 침대까지 옮깁니다. 해당 능력을 쓸 수 없으면 다른 메카노이드 하나가 평범하게 구조하며, 나머지는 3시간 동안 쓰러진 메카나이터 주변을 지킵니다. 감독권과 대역폭은 이전되지 않습니다. 1일에 한 번만 발동합니다.</description>
+    <descriptionShort>쓰러진 뒤에도 마지막 지휘 의도를 유지합니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_ProxyCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_CreativityCommandRelayImplant</defName>
+    <label>창작 영감 지휘 중계기</label>
+    <description>창작 영감이 떠올랐을 때, 직접 감독하며 건설·제작·예술 작업을 할 수 있는 메카노이드 하나에게 영감을 넘길 수 있습니다. 전달받은 기체의 다음 품질 보유 결과물은 품질이 2단계 오릅니다. 전달이 끝나면 메카나이터의 창작 영감은 사라집니다.</description>
+    <descriptionShort>창작 영감을 감독 중인 작업 기체에게 전달할 수 있습니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_CreativityCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandRelayImplantBase">
+    <defName>MaidnoidAdventures_ElectromagneticInsulationCommandRelayImplant</defName>
+    <label>전자기 절연 지휘 중계기</label>
+    <description>직접 감독 중인 메카노이드의 전자 회로에 충격 분산장을 형성해 EMP 저항을 80% 높입니다. 기체가 원래 지닌 저항과 합산되며, EMP 피해와 폭발 자체는 막지 않습니다.</description>
+    <descriptionShort>직접 감독 중인 메카노이드의 EMP 무력화 시간을 줄입니다.</descriptionShort>
+    <descriptionHyperlinks>
+      <ThingDef>MaidnoidAdventures_ElectromagneticInsulationCommandRelay</ThingDef>
+    </descriptionHyperlinks>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_LevitationCommandLink</defName>
+    <label>부양 지휘 회선</label>
+    <description>현재 감독자의 초능력 부양 지휘 중계기가 이 메카노이드에 부양장을 공급하고 있습니다. 지형과 통과 가능한 건물의 이동 지연을 무시하며 함정에 걸리지 않습니다. 통행 불가 지형이나 벽을 통과할 수는 없습니다.</description>
+    <descriptionShort>감독자의 중계기로부터 부양장을 공급받고 있습니다.</descriptionShort>
+    <stages>
+      <li>
+        <statFactors>
+          <TrapSpringChance>0</TrapSpringChance>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="VEF.AnimalBehaviours.HediffCompProperties_Floating" />
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_ElectromagneticInsulationCommandLink</defName>
+    <label>전자기 절연 지휘 회선</label>
+    <description>감독자의 중계기가 전자 회로에 충격 분산장을 형성해 EMP 저항을 80% 높입니다. 기체가 원래 지닌 저항과 합산되며, EMP 피해와 폭발 자체는 막지 않습니다.</description>
+    <descriptionShort>EMP 저항이 80% 증가합니다.</descriptionShort>
+    <stages>
+      <li>
+        <statOffsets>
+          <EMPResistance>0.8</EMPResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_TrustLineCommandLink</defName>
+    <label>신뢰 회선</label>
+    <description>감독자와 쌓은 신뢰가 지휘망의 개인 인증 계층을 통과해, 손상 판정을 앞당겨 받아 넘기고 있습니다.</description>
+    <descriptionShort>감독자와의 호감도만큼 내구가 높아졌습니다.</descriptionShort>
+    <stages>
+      <li>
+        <label>호감 30</label>
+        <statFactors>
+          <IncomingDamageFactor>0.97</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>호감 70</label>
+        <statFactors>
+          <IncomingDamageFactor>0.94</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>호감 100</label>
+        <statFactors>
+          <IncomingDamageFactor>0.90</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandLinkBase">
+    <defName>MaidnoidAdventures_ProxyCommandLink</defName>
+    <label>대리 지휘 회선</label>
+    <description>감독자가 쓰러졌을 때 수행할 절차를 받아 두고 있습니다. 감독자가 쓰러지기 전까지는 아무 효과도 없습니다.</description>
+    <descriptionShort>감독자의 대리 지휘 절차를 수신하고 있습니다.</descriptionShort>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_ProxyCommandGuard</defName>
+    <label>대리 지휘</label>
+    <description>감독자가 쓰러져 마지막 지휘 의도만으로 움직이고 있습니다. 쓰러진 감독자 주변을 지키며, 한 기체는 감독자를 회수해 침대로 옮깁니다.</description>
+    <descriptionShort>쓰러진 감독자를 지키고 있습니다.</descriptionShort>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_ProxyCommandCooldown</defName>
+    <label>대리 지휘 재사용 대기</label>
+    <description>대리 지휘 절차를 다시 내려보낼 수 있도록 중계기가 지휘 기록을 재구성하고 있습니다.</description>
+    <descriptionShort>대리 지휘 절차를 재구성하고 있습니다.</descriptionShort>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 셰퍼디의 작전: 구조 비행과 귀환 뒤 침대 운반을 잇는 저장 안전 표식. -->
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_ProxyAirRescuePending</defName>
+    <label>비행 구조 후속 절차</label>
+    <description>비행 구조 뒤 침대 운반을 이어 주는 내부 상태입니다.</description>
+    <descriptionShort>비행 구조 후속 절차를 기다리고 있습니다.</descriptionShort>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>7500</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="MaidnoidCommandStatusBase">
+    <defName>MaidnoidAdventures_BorrowedCreativity</defName>
+    <label>전달받은 창작 영감</label>
+    <description>통제관에게서 전달받은 발상이 작업 회선에 남아 있습니다. 다음에 직접 완성하는 건설·제작·예술 품질 결과물 하나의 품질이 2단계 오릅니다.</description>
+    <descriptionShort>다음 품질 결과물 하나에 창작 영감이 적용됩니다.</descriptionShort>
+  </HediffDef>
+</Defs>

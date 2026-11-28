@@ -3,20 +3,21 @@
   <MaidnoidAdventures_SortieField_Awaiting>유니카 회수대의 접근에 대비하세요.</MaidnoidAdventures_SortieField_Awaiting>
   <MaidnoidAdventures_SortieField_RaidPending>솔티라이언의 경고에 따라 며칠 이내 도착할 유니카 회수대에 대비하세요.</MaidnoidAdventures_SortieField_RaidPending>
   <MaidnoidAdventures_SortieField_RaidActive>유니카 재건 선단의 회수대와 반장을 격퇴하세요.</MaidnoidAdventures_SortieField_RaidActive>
-  <MaidnoidAdventures_SortieField_AwaitingCapture>회수대 반장을 생포하려면 1일 안에 포로로 확보하세요. 생포하지 않아도 임무는 계속됩니다.</MaidnoidAdventures_SortieField_AwaitingCapture>
+  <MaidnoidAdventures_SortieField_AwaitingCapture>회수대 전투가 끝났습니다. 라이언하트 서브코어를 확보하세요.</MaidnoidAdventures_SortieField_AwaitingCapture>
   <MaidnoidAdventures_SortieField_Complete>회수대를 격퇴하고 반장의 라이언하트 서브코어를 확보했습니다.</MaidnoidAdventures_SortieField_Complete>
 
   <MaidnoidAdventures_SortieField_BriefingLabel>유니카 회수대 접근 경고</MaidnoidAdventures_SortieField_BriefingLabel>
-  <MaidnoidAdventures_SortieField_BriefingText>보급선을 잃은 유니카 회수대가 남은 장비를 모아 정착지로 방향을 틀었습니다.\n\n“반장이 직접 오고 있어. 품에 라이언하트 서브코어 신호도 하나 있어. 우리 생산 기록에 접속하려는 열쇠일 수 있으니, 이번에는 반드시 되찾자.”\n\n회수대는 며칠 이내 정착지에 도착합니다.</MaidnoidAdventures_SortieField_BriefingText>
+  <MaidnoidAdventures_SortieField_BriefingText>보급선을 잃은 유니카 회수대가 남은 장비를 모아 정착지로 방향을 틀었습니다.\n\n"반장이 직접 오고 있어. 품에 라이언하트 서브코어 신호도 하나 있어. 우리 생산 기록에 접속하려는 열쇠일 수 있으니, 이번에는 반드시 되찾자."\n\n회수대는 며칠 이내 정착지에 도착합니다.</MaidnoidAdventures_SortieField_BriefingText>
   <MaidnoidAdventures_SortieField_RaidLabel>유니카 회수대와 반장</MaidnoidAdventures_SortieField_RaidLabel>
-  <MaidnoidAdventures_SortieField_RaidText>{0} 소속 회수대가 현지 생산 기록과 배양 기체를 압류하기 위해 정착지로 진입하고 있습니다. 인간 지휘관인 회수대 반장이 라이언하트 서브코어 하나를 휴대하고 있습니다.\n\n회수대를 격퇴하세요. 반장을 쓰러뜨린 뒤 포로로 확보하면 후속 정보가 달라집니다.</MaidnoidAdventures_SortieField_RaidText>
-  <MaidnoidAdventures_SortieField_AftermathLabel>회수대 반장 확보 기회</MaidnoidAdventures_SortieField_AftermathLabel>
-  <MaidnoidAdventures_SortieField_AftermathText>회수대의 조직적인 저항이 끝났습니다. 반장의 휴대 장비에서 라이언하트 서브코어가 발견되어 정착지 보관 구역으로 옮겨졌습니다.\n\n반장이 살아 있다면 1일 안에 포로로 확보할 수 있습니다. 생포하지 못해도 잔해 분석 경로로 본편은 계속됩니다.</MaidnoidAdventures_SortieField_AftermathText>
+  <MaidnoidAdventures_SortieField_RaidText>{0} 소속 회수대가 현지 생산 기록과 배양 기체를 압류하기 위해 정착지로 진입하고 있습니다. 인간 지휘관 세르게이 '하운드' 수리코프가 라이언하트 서브코어 하나를 휴대하고 있습니다.\n\n회수대를 격퇴하고 서브코어를 되찾으세요.</MaidnoidAdventures_SortieField_RaidText>
+  <MaidnoidAdventures_SortieField_AftermathLabel>회수대 격퇴</MaidnoidAdventures_SortieField_AftermathLabel>
+  <MaidnoidAdventures_SortieField_AftermathText>회수대의 조직적인 저항이 끝났습니다. 반장의 휴대 장비에서 라이언하트 서브코어를 회수했습니다. 현장에 남은 하운드의 통신 기록을 분석할 수 있습니다.</MaidnoidAdventures_SortieField_AftermathText>
+  <MaidnoidAdventures_SortieField_HoundEscaped>분명 시체를 확인했는데, 어느새 하운드의 흔적이 사라졌습니다.</MaidnoidAdventures_SortieField_HoundEscaped>
+  <MaidnoidAdventures_SortieField_HoundWithdrew>작업 기록이 넘어간 걸 확인한 하운드가 전장에서 철수했습니다.</MaidnoidAdventures_SortieField_HoundWithdrew>
+  <MaidnoidAdventures_SortieField_HoundReturned>유니카 경비대 사이에 하운드가 다시 나타났습니다.</MaidnoidAdventures_SortieField_HoundReturned>
   <MaidnoidAdventures_SortieField_ForemanFirst>세르게이</MaidnoidAdventures_SortieField_ForemanFirst>
   <MaidnoidAdventures_SortieField_ForemanNick>하운드</MaidnoidAdventures_SortieField_ForemanNick>
   <MaidnoidAdventures_SortieField_ForemanLast>수리코프</MaidnoidAdventures_SortieField_ForemanLast>
   <MaidnoidAdventures_SortieField_ForemanIdentified>라이언하트 서브코어 신호를 휴대한 회수대 반장의 정체는 {0}입니다.</MaidnoidAdventures_SortieField_ForemanIdentified>
 
-  <MaidnoidAdventures_SortieField_DebugIssued>1장 6편 회수대 격퇴 임무를 요청했습니다.</MaidnoidAdventures_SortieField_DebugIssued>
-  <MaidnoidAdventures_SortieField_DebugIssueFailed>1장 6편 회수대 격퇴 임무를 발행할 수 없습니다.</MaidnoidAdventures_SortieField_DebugIssueFailed>
 </LanguageData>

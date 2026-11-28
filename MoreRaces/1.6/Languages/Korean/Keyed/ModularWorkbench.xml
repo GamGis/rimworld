@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModularWorkbench_InstallModuleLabel>포장 작업대 장착</ModularWorkbench_InstallModuleLabel>
+  <ModularWorkbench_InstallModuleDesc>{0}칸 안에 놓인 포장된 제작 작업대 하나를 내부 모듈로 장착합니다. 최대 {1}대까지 장착할 수 있습니다.</ModularWorkbench_InstallModuleDesc>
+  <ModularWorkbench_ModuleCapacityReached>장착 한도 {0}대에 도달했습니다.</ModularWorkbench_ModuleCapacityReached>
+  <ModularWorkbench_NoNearbyModule>{0}칸 안에 장착할 수 있는 포장 작업대가 없습니다.</ModularWorkbench_NoNearbyModule>
+  <ModularWorkbench_EjectModuleLabel>장착 작업대 꺼내기</ModularWorkbench_EjectModuleLabel>
+  <ModularWorkbench_EjectModuleDesc>내부 모듈로 장착한 작업대를 온전한 포장 상태로 꺼냅니다. 해당 작업대에만 있던 작업 지시는 일시정지됩니다.</ModularWorkbench_EjectModuleDesc>
+  <ModularWorkbench_NoInstalledModule>장착된 작업대가 없습니다.</ModularWorkbench_NoInstalledModule>
+  <ModularWorkbench_InstalledModules>장착 설비: {0}/{1}대 · 사용 가능한 제작법: {2}개</ModularWorkbench_InstalledModules>
+  <ModularWorkbench_ModuleInstalled>{0}을(를) 장착했습니다.</ModularWorkbench_ModuleInstalled>
+  <ModularWorkbench_ModuleEjected>{0}을(를) 꺼냈습니다.</ModularWorkbench_ModuleEjected>
+  <ModularWorkbench_NoEjectSpace>작업대를 꺼낼 공간이 없습니다.</ModularWorkbench_NoEjectSpace>
+  <ModularWorkbench_QualityPolicy>품질 속도 보정: 현재 제작법을 제공하는 장착 설비 중 가장 높은 배율 하나만 적용합니다. 통합 작업대 자체 품질은 작업 속도에 중첩되지 않습니다.</ModularWorkbench_QualityPolicy>
+</LanguageData>

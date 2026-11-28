@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MaidnoidConnectionLedger.label>command-link record</MaidnoidAdventures_MaidnoidConnectionLedger.label>
+  <MaidnoidAdventures_MaidnoidConnectionLedger.description>A record of the receiver links this unit currently gets from command relays implanted in its controller, grouped by type. Every link collected here remains fully active.</MaidnoidAdventures_MaidnoidConnectionLedger.description>
+  <MaidnoidAdventures_MaidnoidStoryLedger.label>side-story record</MaidnoidAdventures_MaidnoidStoryLedger.label>
+  <MaidnoidAdventures_MaidnoidStoryLedger.description>A record of the side stories this unit completed, along with their lasting rewards and operational records. Every effect collected here remains fully active.</MaidnoidAdventures_MaidnoidStoryLedger.description>
+</LanguageData>

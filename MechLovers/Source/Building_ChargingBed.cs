@@ -85,10 +85,20 @@ namespace MechLovers
                 return false;
             if (Power == null || !Power.PowerOn)
                 return false;
-            if (!Building_MechCharger.IsCompatibleWithCharger(def, mech.kindDef))
+            if (!IsWeightClassAllowed(mech))
                 return false;
 
             return FreeSlotFor(mech) >= 0;
+        }
+
+        // 배정할 때와 실제 충전을 시작·유지할 때 같은 체급 판정을 쓴다.
+        // 옵션이 꺼져 있으면 XML의 Light/Medium 목록을 그대로 따르고,
+        // 켜져 있으면 Heavy/UltraHeavy를 포함한 모든 메카 체급을 허용한다.
+        private bool IsWeightClassAllowed(Pawn mech)
+        {
+            return mech?.kindDef != null
+                && (MechLoversMod.AllMechWeightClassesInChargingBedOn
+                    || Building_MechCharger.IsCompatibleWithCharger(def, mech.kindDef));
         }
 
         // 메카가 누울 수 있는 수면 칸. 이미 누워 있으면 그 칸을 그대로 돌려준다.
@@ -269,8 +279,7 @@ namespace MechLovers
             if (mech == null || !Spawned)
                 return;
 
-            // 충전기와 같은 체급 제한을 쓴다. 침대 하나에 초중량 기체가 눕는 그림은 맞지 않는다.
-            if (!Building_MechCharger.IsCompatibleWithCharger(def, mech.kindDef))
+            if (!IsWeightClassAllowed(mech))
             {
                 Messages.Message(
                     "MechLovers_Gizmo_MechTooHeavy".Translate(mech.LabelShort),

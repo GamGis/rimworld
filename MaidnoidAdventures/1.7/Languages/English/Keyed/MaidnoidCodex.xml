@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Codex_Title>Maidnoid Codex</MaidnoidAdventures_Codex_Title>
+  <MaidnoidAdventures_Codex_Refresh>Refresh records</MaidnoidAdventures_Codex_Refresh>
+  <MaidnoidAdventures_Codex_Open>Open codex</MaidnoidAdventures_Codex_Open>
+  <MaidnoidAdventures_Codex_OpenDesc>Review records for encountered Maidnoids, unlocked production lines, and unique personality units.</MaidnoidAdventures_Codex_OpenDesc>
+  <MaidnoidAdventures_Codex_Information>Open unit information</MaidnoidAdventures_Codex_Information>
+  <MaidnoidAdventures_Codex_Progress>Identified {0}/{1} · Owned {2}</MaidnoidAdventures_Codex_Progress>
+  <MaidnoidAdventures_Codex_MassProduced>Mass-produced and support units</MaidnoidAdventures_Codex_MassProduced>
+  <MaidnoidAdventures_Codex_Named>Unique personality units</MaidnoidAdventures_Codex_Named>
+  <MaidnoidAdventures_Codex_SelectEntry>Select a unit to review the records you have recovered.</MaidnoidAdventures_Codex_SelectEntry>
+  <MaidnoidAdventures_Codex_UnknownDescription>This unit has not been identified. Encounter it or unlock its production line to reveal its records.</MaidnoidAdventures_Codex_UnknownDescription>
+  <MaidnoidAdventures_Codex_StateUnknown>Status: unidentified</MaidnoidAdventures_Codex_StateUnknown>
+  <MaidnoidAdventures_Codex_StateEncountered>Status: encounter recorded</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateResearchPending>Status: production authorized · research pending ({0})</MaidnoidAdventures_Codex_StateResearchPending>
+  <MaidnoidAdventures_Codex_StateProduction>Status: production line unlocked</MaidnoidAdventures_Codex_StateProduction>
+  <MaidnoidAdventures_Codex_StateOwned>Status: colony owns {0}</MaidnoidAdventures_Codex_StateOwned>
+  <MaidnoidAdventures_Codex_NoProductionRecipe>Production: cannot be gestated directly</MaidnoidAdventures_Codex_NoProductionRecipe>
+  <MaidnoidAdventures_Codex_UniqueNoProduction>Production: unique personality units cannot be gestated directly</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_TransformationOnly>Production: obtainable only by upgrading the original unique-personality unit into its decisive form</MaidnoidAdventures_Codex_TransformationOnly>
+  <MaidnoidAdventures_Codex_UniqueProductionReady>Production: unique personality pattern secured ({0}, limit one)</MaidnoidAdventures_Codex_UniqueProductionReady>
+  <MaidnoidAdventures_Codex_UniqueProductionResearchPending>Production: unique personality gestation authorized · research pending ({0}, required research: {1}, limit one)</MaidnoidAdventures_Codex_UniqueProductionResearchPending>
+  <MaidnoidAdventures_Codex_UniqueProductionLocked>Production: pattern unlocked through story progress ({0}, one unique identity)</MaidnoidAdventures_Codex_UniqueProductionLocked>
+  <MaidnoidAdventures_Codex_ProductionReady>Production: available ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionResearchPending>Production: line authorized · research pending ({0}, required research: {1})</MaidnoidAdventures_Codex_ProductionResearchPending>
+  <MaidnoidAdventures_Codex_ProductionLocked>Production: line or research locked ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_ResearchUnknown>check required research</MaidnoidAdventures_Codex_ResearchUnknown>
+  <MaidnoidAdventures_Codex_Division_Common>SilverTech</MaidnoidAdventures_Codex_Division_Common>
+  <MaidnoidAdventures_Codex_Division_Vivian>SteelVivian</MaidnoidAdventures_Codex_Division_Vivian>
+  <MaidnoidAdventures_Codex_Division_Lionheart>SortieLion</MaidnoidAdventures_Codex_Division_Lionheart>
+  <MaidnoidAdventures_Codex_Division_Stormmarine>StormMarina</MaidnoidAdventures_Codex_Division_Stormmarine>
+  <MaidnoidAdventures_Codex_Division_Azur>Azurtrail</MaidnoidAdventures_Codex_Division_Azur>
+  <MaidnoidAdventures_Codex_Division_Magna>Magna Fortress</MaidnoidAdventures_Codex_Division_Magna>
+  <MaidnoidAdventures_Codex_SummaryMaterials>Gestation materials: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
+  <MaidnoidAdventures_Codex_Division_All>All</MaidnoidAdventures_Codex_Division_All>
+  <MaidnoidAdventures_Codex_SearchHint>Search by name or tag (all words must match)</MaidnoidAdventures_Codex_SearchHint>
+  <MaidnoidAdventures_Codex_SearchEmpty>No results.</MaidnoidAdventures_Codex_SearchEmpty>
+  <MaidnoidAdventures_Codex_Empty>No units are available in this division.</MaidnoidAdventures_Codex_Empty>
+  <MaidnoidAdventures_Codex_TagHint>Add your own tag</MaidnoidAdventures_Codex_TagHint>
+  <MaidnoidAdventures_Codex_TagRemoveTip>Click to remove this tag.</MaidnoidAdventures_Codex_TagRemoveTip>
+  <MaidnoidAdventures_Codex_TagBandwidth>bandwidth {0}</MaidnoidAdventures_Codex_TagBandwidth>
+  <MaidnoidAdventures_Codex_ScenarioEffect>Scenario-only effect: {0}</MaidnoidAdventures_Codex_ScenarioEffect>
+  <MaidnoidAdventures_Codex_AdditionalEffect>Additional MA effect: {0}</MaidnoidAdventures_Codex_AdditionalEffect>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Tiki>Completing “The Last Screw” reduces the original Tiki's power use by 15%</MaidnoidAdventures_Codex_ScenarioEffect_Tiki>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>Completing “Before the Countdown” prevents 35% of the original Nilokesis's problem-behavior attempts and lets her controller calm her during a wall attack</MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Sortie>Each Lionheart core reduces incoming damage to direct subordinates by 1% (up to 10%); full restoration extends it to the whole Maid Corps. Up to 6 are guaranteed at scenario mission sites; collect the rest through SS merchants, general quest rewards, and trade</MaidnoidAdventures_Codex_ScenarioEffect_Sortie>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Vivian>Completing Chapter 0 Act 4 grants +2% work speed to the whole Maid Corps, then +2%p for every 10 research-cooperation records from 20 onward (up to +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Vivian>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Azur>Each condition-causer facility cleared grants +5% dispatch rewards (up to +20%)</MaidnoidAdventures_Codex_ScenarioEffect_Azur>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Storm>Each fleet-navigation certification or privateer commission grants +5% move speed to the pioneer-fleet line (up to +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Storm>
+</LanguageData>

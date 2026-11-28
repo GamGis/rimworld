@@ -86,8 +86,10 @@ namespace MaidnoidAdventures
     {
         public const int MaxSubmittedDossiers = 50;
         public const int SubmissionBatchSize = 10;
+        public const int DirectSubmissionCount = 1;
 
-        // 메이드단 프로토콜 해금 시점은 종전과 같은 10권을 유지한다.
+        // 누적 10권에도 메이드단 프로토콜을 연다. 스토리에서는 0-3·0-4가 1권·3권이라
+        // 이 기준에 닿기 전에 0-4 완료 마일스톤이 먼저 연다(MaidnoidCampaignMilestones).
         public const int ProtocolUnlockDossiers = 10;
 
         // 이 간격마다 연산 체계 확장(스킬 보너스 단계) 마일스톤 메시지를 보낸다.
@@ -149,9 +151,13 @@ namespace MaidnoidAdventures
 
         public string GetPersonalMissionStatus()
         {
-            return submittedDossiers > 0
+            string status = submittedDossiers > 0
                 ? "MaidnoidAdventures_VivianResearch_Inspect".Translate(submittedDossiers, MaxSubmittedDossiers)
                 : null;
+            string exchange = FullyCollaborating
+                ? VivianResearchDossierExchange.InspectLabel
+                : null;
+            return exchange.NullOrEmpty() ? status : status + "\n" + exchange;
         }
 
         public string GetCompactPersonalMissionStatus()
@@ -203,6 +209,9 @@ namespace MaidnoidAdventures
 
         public static HediffDef CollaborationHediff => collaborationHediff ?? (collaborationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(CollaborationHediffDefName));
 
+        public static ThingDef DossierDef => dossierDef
+            ?? (dossierDef = DefDatabase<ThingDef>.GetNamedSilentFail(DossierDefName));
+
         public static bool IsSupportedVivian(Pawn pawn)
         {
             return MaidnoidFormSwitchUtility.MatchesFamily(
@@ -231,13 +240,6 @@ namespace MaidnoidAdventures
             return true;
         }
 
-        public static Thing FindReachableDossier(Pawn worker)
-        {
-            return FindReachableDossier(
-                worker,
-                Comp_VivianResearchProgress.SubmissionBatchSize);
-        }
-
         public static Thing FindReachableDossier(Pawn worker, int requiredCount)
         {
             if (worker?.Map == null)
@@ -245,7 +247,7 @@ namespace MaidnoidAdventures
                 return null;
             }
 
-            ThingDef def = dossierDef ?? (dossierDef = DefDatabase<ThingDef>.GetNamedSilentFail(DossierDefName));
+            ThingDef def = DossierDef;
             if (def == null)
             {
                 return null;
@@ -285,10 +287,46 @@ namespace MaidnoidAdventures
                         - progress.SubmittedDossiers);
         }
 
+        public static int PreferredDirectSubmissionCount(
+            Pawn worker,
+            Comp_VivianResearchProgress progress)
+        {
+            int remaining = progress == null
+                ? Comp_VivianResearchProgress.MaxSubmittedDossiers
+                : Comp_VivianResearchProgress.MaxSubmittedDossiers
+                    - progress.SubmittedDossiers;
+
+            // 스토리 임무가 10권보다 적게 요구하면(0-4의 3권 등) 그만큼을 먼저 전달한다.
+            // 더미가 커도 임무에 필요한 양만 쓰고 나머지는 남긴다.
+            int story = MaidnoidResearchSubmissionRouter.RemainingStoryDossiers;
+            if (story > Comp_VivianResearchProgress.DirectSubmissionCount
+                && story < Comp_VivianResearchProgress.SubmissionBatchSize
+                && remaining >= story
+                && FindReachableDossier(worker, story) != null)
+            {
+                return story;
+            }
+
+            if (remaining >= Comp_VivianResearchProgress.SubmissionBatchSize
+                && FindReachableDossier(
+                    worker,
+                    Comp_VivianResearchProgress.SubmissionBatchSize) != null)
+            {
+                return Comp_VivianResearchProgress.SubmissionBatchSize;
+            }
+
+            return Comp_VivianResearchProgress.DirectSubmissionCount;
+        }
+
         public static int RequiredOrbitalSubmissionCount(Map preferredMap)
         {
-            return RequiredSubmissionCount(
+            int count = RequiredSubmissionCount(
                 GetProgress(FindOrbitalSubmissionRecipient(preferredMap)));
+
+            // 궤도 전송은 스토리 제출 임무 중에만 열린다. 임무가 요구하는 수가
+            // 일반 10권 묶음보다 적으면(0-3의 1권, 0-4의 3권) 그 수만 보낸다.
+            int story = MaidnoidResearchSubmissionRouter.RemainingStoryDossiers;
+            return story > 0 ? System.Math.Min(count, story) : count;
         }
 
         public static bool TrySubmitOrbitalDossiers(
@@ -328,7 +366,8 @@ namespace MaidnoidAdventures
             {
                 Messages.Message(
                     "MaidnoidAdventures_VivianResearch_FullyCollaborating"
-                        .Translate(vivian.LabelShort),
+                        .Translate(vivian.LabelShort,
+                            VivianResearchDossierExchange.DossiersPerSubcore),
                     vivian,
                     MessageTypeDefOf.PositiveEvent,
                     false);
@@ -409,8 +448,17 @@ namespace MaidnoidAdventures
 
             Comp_VivianResearchProgress progress =
                 VivianResearchUtility.GetProgress(clickedPawn);
+            if (progress?.FullyCollaborating == true)
+            {
+                yield return VivianResearchDossierExchange.CreateOption(
+                    worker, clickedPawn);
+                yield break;
+            }
+
             int requiredCount =
-                VivianResearchUtility.RequiredSubmissionCount(progress);
+                VivianResearchUtility.PreferredDirectSubmissionCount(
+                    worker,
+                    progress);
             string label = "MaidnoidAdventures_VivianResearch_Give"
                 .Translate(clickedPawn.LabelShort, requiredCount);
             AcceptanceReport report = VivianResearchUtility.CanReceiveDossier(clickedPawn);
@@ -436,9 +484,15 @@ namespace MaidnoidAdventures
 
             yield return new FloatMenuOption(label, delegate
             {
+                Comp_VivianResearchProgress currentProgress =
+                    VivianResearchUtility.GetProgress(clickedPawn);
+                int currentRequiredCount =
+                    VivianResearchUtility.PreferredDirectSubmissionCount(
+                        worker,
+                        currentProgress);
                 Thing dossier = VivianResearchUtility.FindReachableDossier(
                     worker,
-                    requiredCount);
+                    currentRequiredCount);
                 JobDef jobDef = VivianResearchUtility.GiveDossierJob;
                 if (dossier == null || jobDef == null)
                 {
@@ -446,7 +500,7 @@ namespace MaidnoidAdventures
                 }
 
                 Job job = JobMaker.MakeJob(jobDef, dossier, clickedPawn);
-                job.count = requiredCount;
+                job.count = currentRequiredCount;
                 worker.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }, MenuOptionPriority.High, null, clickedPawn);
         }
@@ -458,6 +512,13 @@ namespace MaidnoidAdventures
 
         private Thing Dossier => job.GetTarget(TargetIndex.A).Thing;
         private Pawn Vivian => job.GetTarget(TargetIndex.B).Thing as Pawn;
+        private bool IsSubcoreExchange => job.def.defName
+            == VivianResearchDossierExchange.JobDefName;
+
+        private bool CanCompleteDelivery => Vivian != null
+            && (IsSubcoreExchange
+                ? VivianResearchDossierExchange.CanExchange(Vivian).Accepted
+                : VivianResearchUtility.CanReceiveDossier(Vivian).Accepted);
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
@@ -473,7 +534,7 @@ namespace MaidnoidAdventures
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.B);
-            this.FailOn(() => Vivian == null || !VivianResearchUtility.CanReceiveDossier(Vivian).Accepted);
+            this.FailOn(() => !CanCompleteDelivery);
 
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
                 .FailOnDespawnedNullOrForbidden(TargetIndex.A);
@@ -502,6 +563,16 @@ namespace MaidnoidAdventures
             finish.initAction = delegate
             {
                 Thing carried = pawn.carryTracker.CarriedThing;
+                if (IsSubcoreExchange)
+                {
+                    if (!VivianResearchDossierExchange.TryExchangeCarriedDossiers(
+                            pawn, Vivian, carried, job.count))
+                    {
+                        EndJobWith(JobCondition.Incompletable);
+                    }
+                    return;
+                }
+
                 Comp_VivianResearchProgress progress = VivianResearchUtility.GetProgress(Vivian);
                 if (carried == null
                     || carried.Destroyed
@@ -519,7 +590,15 @@ namespace MaidnoidAdventures
                 FleckMaker.ThrowMetaIcon(Vivian.Position, Vivian.Map, FleckDefOf.Heart);
 
                 Messages.Message(
-                    "MaidnoidAdventures_VivianResearch_Delivered".Translate(pawn.LabelShort, Vivian.LabelShort, progress.SubmittedDossiers, Comp_VivianResearchProgress.MaxSubmittedDossiers),
+                    (acceptedCount == 1
+                        ? "MaidnoidAdventures_VivianResearch_Delivered"
+                        : "MaidnoidAdventures_VivianResearch_DeliveredBatch")
+                    .Translate(
+                        pawn.LabelShort,
+                        Vivian.LabelShort,
+                        progress.SubmittedDossiers,
+                        Comp_VivianResearchProgress.MaxSubmittedDossiers,
+                        acceptedCount),
                     new LookTargets(pawn, Vivian),
                     MessageTypeDefOf.PositiveEvent,
                     false);

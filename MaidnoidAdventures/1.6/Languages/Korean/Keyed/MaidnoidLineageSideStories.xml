@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_LineageUpgrade_Command>{0} 기체로 개조</MaidnoidAdventures_LineageUpgrade_Command>
-  <MaidnoidAdventures_LineageUpgrade_Desc>외전 ‘{0}’에서 내린 선택에 따라 이 오리지널 기체를 {1} 기체로 개조합니다. 이름·나이·관계·통제관·통제 그룹과 개인 기록은 유지되고 기존 기체의 손상은 이어지지 않습니다.</MaidnoidAdventures_LineageUpgrade_Desc>
+  <MaidnoidAdventures_LineageUpgrade_Desc>외전 '{0}'에서 내린 선택에 따라 이 오리지널 기체를 {1} 기체로 개조합니다. 이름·나이·관계·통제관·통제 그룹과 개인 기록은 유지되고 기존 기체의 손상은 이어지지 않습니다.</MaidnoidAdventures_LineageUpgrade_Desc>
   <MaidnoidAdventures_LineageUpgrade_Materials>필요한 추가 재료: {0}</MaidnoidAdventures_LineageUpgrade_Materials>
   <MaidnoidAdventures_LineageUpgrade_Unavailable>현재 기체를 개조할 수 없습니다.</MaidnoidAdventures_LineageUpgrade_Unavailable>
   <MaidnoidAdventures_LineageUpgrade_PawnUnavailable>살아 있고 활동 가능한 오리지널 기체가 플레이어 정착지에 있어야 합니다.</MaidnoidAdventures_LineageUpgrade_PawnUnavailable>
@@ -17,79 +17,79 @@
   <MaidnoidAdventures_LineageUpgrade_Failed>개조를 완료하지 못했습니다. 조건과 재료를 다시 확인해 주세요.</MaidnoidAdventures_LineageUpgrade_Failed>
   <MaidnoidAdventures_LineageUpgrade_Done>{0}(이)가 {1} 기체로 개조되었습니다.</MaidnoidAdventures_LineageUpgrade_Done>
   <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Title>돌아올 밭 - 한 칸의 실험</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Title>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>해 질 무렵, 밭 한가운데에서 작물 배치표에 없는 작은 구획이 발견됩니다. 서로 다른 작물이 한 줄에 뒤섞여 있고, 구획 표지에는 ‘먼저 자라는 쪽이 이김’이라고 적혀 있습니다.\n\n그 옆에서 {0}(이)가 아무 일도 없었다는 듯 물뿌리개를 내려놓습니다.\n\n“어느 쪽이 먼저 자라는지 궁금했어요. 따로 심으면 날씨가 달랐다고 핑계 댈 수 있으니까, 같은 줄에 심었고요.”\n\n당신이 작업표를 보여 주자 {0}(은)는 조용히 고개를 끄덕입니다. 잘못 들킨 표정보다는 결과를 기다리는 표정에 가깝습니다.\n\n“허가받지 않은 구획인 건 알아요. 물어보면 안 된다고 하실 수도 있어서 먼저 심었어요.”\n\n그녀는 가장자리의 빈 한 칸을 가리킵니다.\n\n“밭 전체도 아니고 한 칸이에요. 뽑으라고 하시면 뽑을게요. 어느 쪽이 이겼는지 적은 다음에요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>“왜 먼저 물어보지 않았어?”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>“안 된다는 대답을 들으면 결과를 못 보잖아요.”\n\n{0}(은)는 아주 당연한 계산을 설명하듯 말한 뒤, 당신의 표정을 보고 작은 목소리로 덧붙입니다.\n\n“다음에는 먼저 물어볼게요. 대신 이유 없이 안 된다고 하시면 다른 질문을 계속할 거예요.”\n\n그녀는 실험 구획을 작업표에 정식으로 등록하고, 실패하면 자신이 원상 복구한다는 항목에도 서명합니다.\n\n기록을 저장하자 단말이 마유미 계열의 다음 설계로 하베스터를 추천합니다. 농업뿐 아니라 치료와 장거리 사격까지 들어간 기체입니다.\n\n“이건 밭 한 칸보다 훨씬 큰 실험이겠네요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>“밭 한 칸이면 지켜볼게.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>“좋아요. 그럼 통제관님도 공동 관찰자예요.”\n\n{0}(은)는 기다렸다는 듯 관찰표를 내밉니다. 발아 시간, 잎의 수, 먼저 꽃이 핀 작물까지 기록할 칸이 이미 빽빽합니다.\n\n“이긴 쪽은 씨앗을 남기고, 진 쪽은 저녁에 먹으면 돼요. 둘 다 쓸모가 있으니 싸움도 너무 심각하지 않고요.”\n\n그녀는 첫 수확물은 통제관의 식사에 넣겠다는 항목을 마지막에 덧붙입니다. 모양은 보장하지 않는다고도 적혀 있습니다.\n\n단말이 비슷한 다목적 설계로 하베스터를 추천하자 {0}(은)는 농업·치료·사격 항목을 차례로 넘깁니다.\n\n“한 기체 안에 서로 다른 일을 섞어 놓았네요. 마음에 들어요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>“수확을 망치면 네 책임이야.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>“네. 잘되면 제 공도 되는 거죠?”\n\n{0}(은)는 대답을 기다리지 않고 책임자 칸에 자기 이름을 적습니다. 작물의 간격을 다시 재고, 주변 구획에 뿌리가 넘어가지 않도록 얇은 경계도 세웁니다.\n\n“망치는 건 싫어요. 정해진 대로만 하는 게 조금 심심할 뿐이에요.”\n\n그녀는 실패 조건과 복구 절차까지 적은 뒤에야 만족한 듯 물뿌리개를 듭니다.\n\n기록을 저장한 단말이 마유미 계열의 다음 설계로 하베스터를 띄웁니다. 농업과 의료, 장거리 사격을 한 기체에 섞은 규격입니다.\n\n“이쪽은 책임질 게 더 많겠어요. 그래서 더 궁금하고요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>해 질 무렵, 밭 한가운데에서 작물 배치표에 없는 작은 구획이 발견됩니다. 서로 다른 작물이 한 줄에 뒤섞여 있고, 구획 표지에는 '먼저 자라는 쪽이 이김'이라고 적혀 있습니다.\n\n그 옆에서 {0}(이)가 아무 일도 없었다는 듯 물뿌리개를 내려놓습니다.\n\n"어느 쪽이 먼저 자라는지 궁금했어요. 따로 심으면 날씨가 달랐다고 핑계 댈 수 있으니까, 같은 줄에 심었고요."\n\n당신이 작업표를 보여 주자 {0}(은)는 조용히 고개를 끄덕입니다. 잘못 들킨 표정보다는 결과를 기다리는 표정에 가깝습니다.\n\n"허가받지 않은 구획인 건 알아요. 물어보면 안 된다고 하실 수도 있어서 먼저 심었어요."\n\n그녀는 가장자리의 빈 한 칸을 가리킵니다.\n\n"밭 전체도 아니고 한 칸이에요. 뽑으라고 하시면 뽑을게요. 어느 쪽이 이겼는지 적은 다음에요."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>"왜 먼저 물어보지 않았어?"</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>"안 된다는 대답을 들으면 결과를 못 보잖아요."\n\n{0}(은)는 아주 당연한 계산을 설명하듯 말한 뒤, 당신의 표정을 보고 작은 목소리로 덧붙입니다.\n\n"다음에는 먼저 물어볼게요. 대신 이유 없이 안 된다고 하시면 다른 질문을 계속할 거예요."\n\n그녀는 실험 구획을 작업표에 정식으로 등록하고, 실패하면 자신이 원상 복구한다는 항목에도 서명합니다.\n\n기록을 저장하자 단말이 마유미 계열의 다음 설계로 하베스터를 추천합니다. 농업뿐 아니라 치료와 장거리 사격까지 들어간 기체입니다.\n\n"이건 밭 한 칸보다 훨씬 큰 실험이겠네요."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>"밭 한 칸이면 지켜볼게."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>"좋아요. 그럼 통제관님도 공동 관찰자예요."\n\n{0}(은)는 기다렸다는 듯 관찰표를 내밉니다. 발아 시간, 잎의 수, 먼저 꽃이 핀 작물까지 기록할 칸이 이미 빽빽합니다.\n\n"이긴 쪽은 씨앗을 남기고, 진 쪽은 저녁에 먹으면 돼요. 둘 다 쓸모가 있으니 싸움도 너무 심각하지 않고요."\n\n그녀는 첫 수확물은 통제관의 식사에 넣겠다는 항목을 마지막에 덧붙입니다. 모양은 보장하지 않는다고도 적혀 있습니다.\n\n단말이 비슷한 다목적 설계로 하베스터를 추천하자 {0}(은)는 농업·치료·사격 항목을 차례로 넘깁니다.\n\n"한 기체 안에 서로 다른 일을 섞어 놓았네요. 마음에 들어요."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>"수확을 망치면 네 책임이야."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>"네. 잘되면 제 공도 되는 거죠?"\n\n{0}(은)는 대답을 기다리지 않고 책임자 칸에 자기 이름을 적습니다. 작물의 간격을 다시 재고, 주변 구획에 뿌리가 넘어가지 않도록 얇은 경계도 세웁니다.\n\n"망치는 건 싫어요. 정해진 대로만 하는 게 조금 심심할 뿐이에요."\n\n그녀는 실패 조건과 복구 절차까지 적은 뒤에야 만족한 듯 물뿌리개를 듭니다.\n\n기록을 저장한 단말이 마유미 계열의 다음 설계로 하베스터를 띄웁니다. 농업과 의료, 장거리 사격을 한 기체에 섞은 규격입니다.\n\n"이쪽은 책임질 게 더 많겠어요. 그래서 더 궁금하고요."</MaidnoidAdventures_SideStory_MayumiHarvester_S1_Reply3>
   <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Title>돌아올 밭 - 이름보다 재밌는 것</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Title>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>다음 날, {0}(이)가 하베스터 설계 기록을 처음부터 끝까지 읽고 있습니다. 이름의 원본은 여우 수인 용병이자 의사였고, 그 사람에게 ‘수확’은 농작물뿐 아니라 수술과 장기 적출까지 뜻했습니다.\n\n{0}(은)는 불편한 문장을 숨기거나 넘기지 않습니다. 대신 장기 적출 기록 옆에 작은 물음표를 달고, 사격과 치료, 농업 기능을 한 화면에 펼쳐 놓습니다.\n\n“꽤 센 이름이네요. 그런데 이름보다 이 기체가 더 이상해요.”\n\n“멀리 있는 적을 먼저 맞히고, 다친 사람을 치료하고, 전투가 끝나면 밭일까지 할 수 있대요. 한 가지도 조용한 일은 아닌데 전부 한 기체에 넣었어요.”\n\n그녀는 하베스터의 장거리 조준 자료를 확대했다가 곧 의료 도구로 넘어갑니다.\n\n“저와 같은 이름을 쓴 사람이 어떤 사람이었는지도 궁금해요. 그래도 제가 그 사람과 같은지 고민하는 것보다, 이 기체로 제가 뭘 할 수 있는지 확인하는 쪽이 더 재밌어요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>“장기 적출은 장난이 아니야.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>“알아요. 저도 그 부분을 보고 웃지는 않았어요.”\n\n{0}(은)는 물음표 옆에 ‘사용 목적을 먼저 정할 것’이라고 적습니다. 목소리는 조용하지만 손은 망설이지 않습니다.\n\n“모르는 척 덮어 두면 나중에 누군가 대신 정해 버릴 수도 있잖아요. 그러니까 제가 끝까지 읽고, 누구를 위해 쓸지 먼저 고를래요.”\n\n그녀는 의료 도구에는 우리 편의 이름을, 사격 자료에는 정착지 바깥의 위험 표식을 연결합니다.\n\n“장난으로 해도 되는 일과 안 되는 일은 구분할 수 있어요. 안 되는 일을 알아야 선을 딱 그을 수 있고요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>“넌 그 사람과 다른 마유미야.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>“네. 그래서 더 재미있어요.”\n\n{0}(은)는 같은 이름 아래에 서로 다른 두 작업 기록을 나란히 놓습니다. 한쪽에는 용병과 의사의 기록이, 다른 쪽에는 밭 한 칸을 멋대로 실험 구획으로 만든 기록이 있습니다.\n\n“같은 이름이어도 결과가 전혀 다를 수 있다는 거잖아요. 저쪽 마유미는 저렇게 살았고, 저는 여기서 다른 걸 해 볼 수 있고요.”\n\n그녀는 하베스터 설계에 자신의 이름을 그대로 입력합니다.\n\n“이름을 바꿔서 피할 생각은 없어요. 나중에 기록을 보는 사람이 어느 마유미가 더 골치 아팠는지 고민하게 둘래요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>“그럼 제일 먼저 뭘 해 보고 싶은데?”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>“멀리서 위험한 걸 먼저 맞히고 싶어요.”\n\n{0}(은)는 사격 항목을 가장 위로 올렸다가, 잠시 뒤 치료와 농업 항목도 같은 높이로 맞춥니다.\n\n“그다음 다친 사람이 있으면 고치고, 아무도 안 다쳤으면 밭으로 돌아올 거예요.”\n\n당신이 하나만 고르는 질문이었다고 하자 그녀는 아주 조금 웃습니다.\n\n“하나만 고르라는 규칙은 없었잖아요. 하베스터도 세 가지를 전부 넣어 뒀고요.”\n\n그녀는 세 기능을 한 번에 시험할 운용표를 만들기 시작합니다.\n\n“바쁠 것 같아서 마음에 들어요. 심심할 틈이 없겠네요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>다음 날, {0}(이)가 하베스터 설계 기록을 처음부터 끝까지 읽고 있습니다. 이름의 원본은 여우 수인 용병이자 의사였고, 그 사람에게 '수확'은 농작물뿐 아니라 수술과 장기 적출까지 뜻했습니다.\n\n{0}(은)는 불편한 문장을 숨기거나 넘기지 않습니다. 대신 장기 적출 기록 옆에 작은 물음표를 달고, 사격과 치료, 농업 기능을 한 화면에 펼쳐 놓습니다.\n\n"꽤 센 이름이네요. 그런데 이름보다 이 기체가 더 이상해요."\n\n"멀리 있는 적을 먼저 맞히고, 다친 사람을 치료하고, 전투가 끝나면 밭일까지 할 수 있대요. 한 가지도 조용한 일은 아닌데 전부 한 기체에 넣었어요."\n\n그녀는 하베스터의 장거리 조준 자료를 확대했다가 곧 의료 도구로 넘어갑니다.\n\n"저와 같은 이름을 쓴 사람이 어떤 사람이었는지도 궁금해요. 그래도 제가 그 사람과 같은지 고민하는 것보다, 이 기체로 제가 뭘 할 수 있는지 확인하는 쪽이 더 재밌어요."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>"장기 적출은 장난이 아니야."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>"알아요. 저도 그 부분을 보고 웃지는 않았어요."\n\n{0}(은)는 물음표 옆에 '사용 목적을 먼저 정할 것'이라고 적습니다. 목소리는 조용하지만 손은 망설이지 않습니다.\n\n"모르는 척 덮어 두면 나중에 누군가 대신 정해 버릴 수도 있잖아요. 그러니까 제가 끝까지 읽고, 누구를 위해 쓸지 먼저 고를래요."\n\n그녀는 의료 도구에는 우리 편의 이름을, 사격 자료에는 정착지 바깥의 위험 표식을 연결합니다.\n\n"장난으로 해도 되는 일과 안 되는 일은 구분할 수 있어요. 안 되는 일을 알아야 선을 딱 그을 수 있고요."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>"넌 그 사람과 다른 마유미야."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>"네. 그래서 더 재미있어요."\n\n{0}(은)는 같은 이름 아래에 서로 다른 두 작업 기록을 나란히 놓습니다. 한쪽에는 용병과 의사의 기록이, 다른 쪽에는 밭 한 칸을 멋대로 실험 구획으로 만든 기록이 있습니다.\n\n"같은 이름이어도 결과가 전혀 다를 수 있다는 거잖아요. 저쪽 마유미는 저렇게 살았고, 저는 여기서 다른 걸 해 볼 수 있고요."\n\n그녀는 하베스터 설계에 자신의 이름을 그대로 입력합니다.\n\n"이름을 바꿔서 피할 생각은 없어요. 나중에 기록을 보는 사람이 어느 마유미가 더 골치 아팠는지 고민하게 둘래요."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>"그럼 제일 먼저 뭘 해 보고 싶은데?"</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>"멀리서 위험한 걸 먼저 맞히고 싶어요."\n\n{0}(은)는 사격 항목을 가장 위로 올렸다가, 잠시 뒤 치료와 농업 항목도 같은 높이로 맞춥니다.\n\n"그다음 다친 사람이 있으면 고치고, 아무도 안 다쳤으면 밭으로 돌아올 거예요."\n\n당신이 하나만 고르는 질문이었다고 하자 그녀는 아주 조금 웃습니다.\n\n"하나만 고르라는 규칙은 없었잖아요. 하베스터도 세 가지를 전부 넣어 뒀고요."\n\n그녀는 세 기능을 한 번에 시험할 운용표를 만들기 시작합니다.\n\n"바쁠 것 같아서 마음에 들어요. 심심할 틈이 없겠네요."</MaidnoidAdventures_SideStory_MayumiHarvester_S2_Reply3>
   <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Title>돌아올 밭 - 남이 망치는 건 싫어서</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Title>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>야간 경계 경보가 짧게 울렸다가 외곽 감지기의 오작동으로 해제됩니다. 당신이 밭으로 나가자 {0}(은)는 이미 수확 수레를 출입구 옆으로 옮기고, 불이 붙기 쉬운 자재를 창고 안쪽으로 치워 둔 뒤입니다.\n\n“수레로 길을 완전히 막으면 우리도 못 나가니까 절반만 막았어요. 실제로 누가 오면 남은 절반은 통제관님이 채워 주세요.”\n\n그녀는 정착지 지도에 밭과 숙소, 당신의 작업 자리를 같은 보호 구역으로 묶어 놓았습니다.\n\n“저는 여기서 제 마음대로 한 칸을 바꾸고, 이상한 걸 심고, 통제관님 저녁에 시험 작물을 넣는 게 좋아요.”\n\n{0}(은)는 경보가 꺼진 출입구를 바라봅니다.\n\n“그런데 밖에서 온 누군가가 전부 망치는 건 싫어요. 여기는 제가 장난칠 곳이지, 남이 부술 곳은 아니니까요.”\n\n그녀는 하베스터 설계의 무장과 의료 항목을 동시에 켭니다.\n\n“통제관님과 이 정착지를 지키려면 무기를 들어야겠죠. 그럼 들게요. 저쪽이 먼저 우리 밭에 들어오면 장난으로 끝내지는 않을 거예요.”\n\n“끝나면 다시 여기로 돌아올게요. 제가 심은 실험 구획의 결과는 제가 봐야 하니까요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>“그럼 밭 바깥에서 함께 끝내자.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>“좋아요. 밭 안에서 싸우면 수확량 계산이 귀찮아지니까요.”\n\n{0}(은)는 사격 위치를 벽 바깥으로, 치료 대기 지점을 출입구 안쪽으로 나누어 표시합니다.\n\n“저는 멀리서 먼저 찾고, 통제관님은 너무 앞으로 나오지 마세요. 다친 사람이 생기면 제가 돌아와서 고칠게요.”\n\n그녀는 당신의 역할 옆에 ‘살아 있기’라고 적습니다.\n\n“가장 중요한 담당이에요. 빠뜨리면 제가 아주 화낼 거예요.”\n\n마지막으로 귀환 지점을 자신의 실험 구획 옆에 찍습니다.\n\n“다 끝나면 어느 쪽 작물이 이겼는지도 같이 확인해요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>“싸움을 너무 즐기지는 마.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>“노력해 볼게요. 아주 확실한 약속은 못 하지만요.”\n\n{0}(은)는 태연하게 대답한 뒤, 당신이 계속 바라보자 무장 운용표에 선을 하나 긋습니다.\n\n“우리 편이 다치는 건 재미없어요. 밭이 타는 것도 싫고요. 그러니까 필요한 만큼만 할게요.”\n\n그녀는 마지막 탄의 사용 조건을 ‘통제관과 귀환로 보호’로 제한합니다.\n\n“대신 적이 도망가다가 제가 심은 걸 밟으면 한 발 정도 더 쏠 수도 있어요.”\n\n잠시 침묵한 뒤 작은 글씨가 추가됩니다.\n\n“농담이에요. 아마도요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>“무엇보다 살아서 돌아와.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>
-  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>“통제관님도요.”\n\n{0}(은)는 망설이지 않고 같은 조건을 돌려줍니다. 하베스터 설계의 귀환 경로에 당신의 위치와 자신의 위치를 함께 표시합니다.\n\n“둘 중 하나만 돌아오면 밭일이 불공평해져요. 저는 심고 물 주고 수확까지 하는데, 통제관님은 맛만 보면 안 되잖아요.”\n\n그녀는 원예용 가위를 작업 주머니에 넣고 무장 항목을 확정합니다.\n\n“필요할 때는 이쪽을 들고, 돌아오면 다시 가위를 들게요. 둘 다 제가 고른 일이니까 어느 쪽도 저를 바꾸지는 못해요.”\n\n“그러니까 같이 돌아와서 다음 실험 구획도 정해요. 이번에는 두 칸쯤 쓰고 싶어요.”</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>야간 경계 경보가 짧게 울렸다가 외곽 감지기의 오작동으로 해제됩니다. 당신이 밭으로 나가자 {0}(은)는 이미 수확 수레를 출입구 옆으로 옮기고, 불이 붙기 쉬운 자재를 창고 안쪽으로 치워 둔 뒤입니다.\n\n"수레로 길을 완전히 막으면 우리도 못 나가니까 절반만 막았어요. 실제로 누가 오면 남은 절반은 통제관님이 채워 주세요."\n\n그녀는 정착지 지도에 밭과 숙소, 당신의 작업 자리를 같은 보호 구역으로 묶어 놓았습니다.\n\n"저는 여기서 제 마음대로 한 칸을 바꾸고, 이상한 걸 심고, 통제관님 저녁에 시험 작물을 넣는 게 좋아요."\n\n{0}(은)는 경보가 꺼진 출입구를 바라봅니다.\n\n"그런데 밖에서 온 누군가가 전부 망치는 건 싫어요. 여기는 제가 장난칠 곳이지, 남이 부술 곳은 아니니까요."\n\n그녀는 하베스터 설계의 무장과 의료 항목을 동시에 켭니다.\n\n"통제관님과 이 정착지를 지키려면 무기를 들어야겠죠. 그럼 들게요. 저쪽이 먼저 우리 밭에 들어오면 장난으로 끝내지는 않을 거예요."\n\n"끝나면 다시 여기로 돌아올게요. 제가 심은 실험 구획의 결과는 제가 봐야 하니까요."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Intro>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>"그럼 밭 바깥에서 함께 끝내자."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>"좋아요. 밭 안에서 싸우면 수확량 계산이 귀찮아지니까요."\n\n{0}(은)는 사격 위치를 벽 바깥으로, 치료 대기 지점을 출입구 안쪽으로 나누어 표시합니다.\n\n"저는 멀리서 먼저 찾고, 통제관님은 너무 앞으로 나오지 마세요. 다친 사람이 생기면 제가 돌아와서 고칠게요."\n\n그녀는 당신의 역할 옆에 '살아 있기'라고 적습니다.\n\n"가장 중요한 담당이에요. 빠뜨리면 제가 아주 화낼 거예요."\n\n마지막으로 귀환 지점을 자신의 실험 구획 옆에 찍습니다.\n\n"다 끝나면 어느 쪽 작물이 이겼는지도 같이 확인해요."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply1>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>"싸움을 너무 즐기지는 마."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>"노력해 볼게요. 아주 확실한 약속은 못 하지만요."\n\n{0}(은)는 태연하게 대답한 뒤, 당신이 계속 바라보자 무장 운용표에 선을 하나 긋습니다.\n\n"우리 편이 다치는 건 재미없어요. 밭이 타는 것도 싫고요. 그러니까 필요한 만큼만 할게요."\n\n그녀는 마지막 탄의 사용 조건을 '통제관과 귀환로 보호'로 제한합니다.\n\n"대신 적이 도망가다가 제가 심은 걸 밟으면 한 발 정도 더 쏠 수도 있어요."\n\n잠시 침묵한 뒤 작은 글씨가 추가됩니다.\n\n"농담이에요. 아마도요."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply2>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>"무엇보다 살아서 돌아와."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Choice3>
+  <MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>"통제관님도요."\n\n{0}(은)는 망설이지 않고 같은 조건을 돌려줍니다. 하베스터 설계의 귀환 경로에 당신의 위치와 자신의 위치를 함께 표시합니다.\n\n"둘 중 하나만 돌아오면 밭일이 불공평해져요. 저는 심고 물 주고 수확까지 하는데, 통제관님은 맛만 보면 안 되잖아요."\n\n그녀는 원예용 가위를 작업 주머니에 넣고 무장 항목을 확정합니다.\n\n"필요할 때는 이쪽을 들고, 돌아오면 다시 가위를 들게요. 둘 다 제가 고른 일이니까 어느 쪽도 저를 바꾸지는 못해요."\n\n"그러니까 같이 돌아와서 다음 실험 구획도 정해요. 이번에는 두 칸쯤 쓰고 싶어요."</MaidnoidAdventures_SideStory_MayumiHarvester_S3_Reply3>
   <MaidnoidAdventures_SideStory_SweepyStrix_S1_Title>불 꺼진 복도 - 마지막 불</MaidnoidAdventures_SideStory_SweepyStrix_S1_Title>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>정착지의 불이 하나씩 꺼진 뒤에도 {0}(이)가 복도를 닦고 있습니다. 이미 깨끗한 자리를 다시 훑고, 누군가 남긴 발자국 하나를 발견하면 시작점까지 돌아가 닦기를 반복합니다.\n\n통제관이 다가오자 {0}(은)는 들킨 것처럼 걸레를 등 뒤로 감춥니다.\n\n“안 자는 게 아니라요. 저는 원래 잠을 안 자잖아요.”\n\n복도 끝의 자동등이 꺼지자 그녀는 한 칸 앞으로 움직여 다시 불을 켭니다. 청소해야 할 곳을 찾는 것보다 불이 꺼지지 않게 걷는 모습에 가깝습니다.\n\n“다들 들어가면 발자국이 더 생기지 않아서 편해요. 한 번 닦으면 그대로 있고요.”\n\n“조용하기도 하고요. 기계 소리랑 바람 소리도 잘 들리고…”\n\n{0}(은)는 대답을 멈추고 닫힌 방문들을 차례로 봅니다.\n\n“…조금 너무 조용하지만.”\n\n당신이 서 있는 동안에는 자동등이 꺼지지 않습니다. {0}(은)는 당신의 발밑에 새로 생긴 자국을 보고도 바로 닦지 않습니다.\n\n“이 발자국은 조금 있다가 닦아도 돼요. 누가 지나갔다는 표시니까요.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>“오늘은 여기까지 해도 돼.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>“내일 할 일이 남아도 괜찮은 거예요?”\n\n{0}(은)는 복도와 걸레를 번갈아 봅니다. 일이 남아 있다는 사실보다, 일을 남겨 두고 어디로 가야 하는지 모르는 표정입니다.\n\n“이상하지만… 한번 해 볼게요.”\n\n당신이 돌아서자 그녀도 나란히 따라옵니다. 몇 걸음 뒤에 {0}(은)는 복도를 돌아보지만 다시 달려가지는 않습니다.\n\n“내일 첫 번째 일은 저 발자국을 닦는 거예요. 그러니까 내일도 누군가 여기로 온다는 뜻이겠죠?”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>“혼자 있기 싫어서 그러는 거야?”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>“싫은 건 아니고요.”\n\n{0}(은)는 대답하면서 걸레 끝으로 바닥의 작은 얼룩을 문지릅니다.\n\n“아무도 없으면 일이 방해받지 않아서 좋아요. 그런데 정말 아무도 안 오면, 제가 잘 닦았는지 볼 사람도 없잖아요.”\n\n그녀는 당신의 발자국 옆에 자기 발끝을 맞춰 봅니다.\n\n“누가 지나가면 조금 반가운 정도예요. 지금처럼요. 그러니까 싫어서가 아니라… 기다리고 있었던 걸지도 몰라요.”\n\n{0}(은)는 그 자국 두 개를 남겨 둔 채 다음 구역으로 걸어갑니다.</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>“그럼 내가 한 바퀴 같이 돌까?”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>“청소는 제가 할게요. 통제관님은 발자국만 조금 만들어 주세요.”\n\n두 사람은 불이 꺼진 복도를 천천히 한 바퀴 돕니다. {0}(은)는 평소보다 훨씬 적게 닦고, 대신 창고 문이 잠겼는지와 주방 전원이 꺼졌는지를 함께 확인합니다.\n\n“같이 보니까 청소 말고도 볼 게 많네요. 혼자 돌 때는 바닥만 봤거든요.”\n\n순찰이 끝나자 {0}(은)는 처음 생긴 당신의 발자국 앞에 멈춥니다.\n\n“이건 내일 닦을게요. 오늘 마지막으로 지나간 사람이 누군지 기억해 두고 싶어요.”</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>정착지의 불이 하나씩 꺼진 뒤에도 {0}(이)가 복도를 닦고 있습니다. 이미 깨끗한 자리를 다시 훑고, 누군가 남긴 발자국 하나를 발견하면 시작점까지 돌아가 닦기를 반복합니다.\n\n통제관이 다가오자 {0}(은)는 들킨 것처럼 걸레를 등 뒤로 감춥니다.\n\n"안 자는 게 아니라요. 저는 원래 잠을 안 자잖아요."\n\n복도 끝의 자동등이 꺼지자 그녀는 한 칸 앞으로 움직여 다시 불을 켭니다. 청소해야 할 곳을 찾는 것보다 불이 꺼지지 않게 걷는 모습에 가깝습니다.\n\n"다들 들어가면 발자국이 더 생기지 않아서 편해요. 한 번 닦으면 그대로 있고요."\n\n"조용하기도 하고요. 기계 소리랑 바람 소리도 잘 들리고…"\n\n{0}(은)는 대답을 멈추고 닫힌 방문들을 차례로 봅니다.\n\n"…조금 너무 조용하지만."\n\n당신이 서 있는 동안에는 자동등이 꺼지지 않습니다. {0}(은)는 당신의 발밑에 새로 생긴 자국을 보고도 바로 닦지 않습니다.\n\n"이 발자국은 조금 있다가 닦아도 돼요. 누가 지나갔다는 표시니까요."</MaidnoidAdventures_SideStory_SweepyStrix_S1_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>"오늘은 여기까지 해도 돼."</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>"내일 할 일이 남아도 괜찮은 거예요?"\n\n{0}(은)는 복도와 걸레를 번갈아 봅니다. 일이 남아 있다는 사실보다, 일을 남겨 두고 어디로 가야 하는지 모르는 표정입니다.\n\n"이상하지만… 한번 해 볼게요."\n\n당신이 돌아서자 그녀도 나란히 따라옵니다. 몇 걸음 뒤에 {0}(은)는 복도를 돌아보지만 다시 달려가지는 않습니다.\n\n"내일 첫 번째 일은 저 발자국을 닦는 거예요. 그러니까 내일도 누군가 여기로 온다는 뜻이겠죠?"</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>"혼자 있기 싫어서 그러는 거야?"</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>"싫은 건 아니고요."\n\n{0}(은)는 대답하면서 걸레 끝으로 바닥의 작은 얼룩을 문지릅니다.\n\n"아무도 없으면 일이 방해받지 않아서 좋아요. 그런데 정말 아무도 안 오면, 제가 잘 닦았는지 볼 사람도 없잖아요."\n\n그녀는 당신의 발자국 옆에 자기 발끝을 맞춰 봅니다.\n\n"누가 지나가면 조금 반가운 정도예요. 지금처럼요. 그러니까 싫어서가 아니라… 기다리고 있었던 걸지도 몰라요."\n\n{0}(은)는 그 자국 두 개를 남겨 둔 채 다음 구역으로 걸어갑니다.</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>"그럼 내가 한 바퀴 같이 돌까?"</MaidnoidAdventures_SideStory_SweepyStrix_S1_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>"청소는 제가 할게요. 통제관님은 발자국만 조금 만들어 주세요."\n\n두 사람은 불이 꺼진 복도를 천천히 한 바퀴 돕니다. {0}(은)는 평소보다 훨씬 적게 닦고, 대신 창고 문이 잠겼는지와 주방 전원이 꺼졌는지를 함께 확인합니다.\n\n"같이 보니까 청소 말고도 볼 게 많네요. 혼자 돌 때는 바닥만 봤거든요."\n\n순찰이 끝나자 {0}(은)는 처음 생긴 당신의 발자국 앞에 멈춥니다.\n\n"이건 내일 닦을게요. 오늘 마지막으로 지나간 사람이 누군지 기억해 두고 싶어요."</MaidnoidAdventures_SideStory_SweepyStrix_S1_Reply3>
   <MaidnoidAdventures_SideStory_SweepyStrix_S2_Title>불 꺼진 복도 - 한발 늦게</MaidnoidAdventures_SideStory_SweepyStrix_S2_Title>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>다음 야간, 주방의 과열 경보가 울립니다. 운반물을 들고 복도를 지나던 {0}(은)는 짐을 안전한 곳에 내려놓고 곧장 주방으로 달려갑니다.\n\n실제 화재로 번지기 전에 안전 차단기가 자동으로 전원을 내립니다. 정착민들은 뜨거워진 조리대를 확인하고 창문을 연 뒤 흩어집니다. {0}(이)가 도착했을 때는 붉은 경고등만 천천히 꺼지고 있습니다.\n\n그녀는 아무도 다치지 않았다는 말을 듣고 고개를 끄덕이지만, 출입구에서 한동안 움직이지 않습니다.\n\n“제가 도착했을 때는 다 끝나 있었어요.”\n\n{0}(은)는 바닥에 남은 그을음 자국을 닦으려다가 손을 멈춥니다. 아직 뜨거운 곳을 건드리면 안 된다는 안내가 켜져 있습니다.\n\n“짐도 제대로 내려놨고, 오는 길에 누구랑 부딪히지도 않았어요. 제가 할 수 있는 만큼 빨리 왔는데도요.”\n\n“아무도 다치지 않았으니까 좋은 일인데, 왜 이렇게 속상한지 모르겠어요.”\n\n“제가 더 빨랐다면 할 수 있는 일이 있었을까요? 문을 막거나, 사람을 데리고 나오거나, 적어도 혼자 기다리는 사람 옆에 있을 수 있었을까요?”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>“늦었어도 와 준 건 의미가 있어.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>“도착했을 때 일이 끝났어도요?”\n\n당신이 고개를 끄덕이자 {0}(은)는 꺼진 경고등과 돌아가는 정착민들의 뒷모습을 봅니다.\n\n“그럼 다음에도 올게요. 끝났는지 직접 보고, 남은 사람이 없는지도 확인할게요.”\n\n그녀는 냉각이 끝날 때까지 출입구를 지킨 뒤 가장 마지막에 그을음 자국을 닦습니다.\n\n“그래도 다음에는 조금 더 빨리 가고 싶어요. 의미가 있는 것과 늦어도 괜찮은 건 같은 말이 아니니까요.”\n\n{0}(은)는 정비 자료에서 이동 성능이 높은 기체들을 찾아보다가 장거리 도약과 방호 장치를 갖춘 스트릭스 사양 앞에 멈춥니다.\n\n“더 많이 일하는 설명은 마음에 안 들지만, 더 빨리 도착하는 방법은 알고 싶어요.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>“모든 일을 네가 해결할 필요는 없어.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>“해결하려는 게 아니라…”\n\n{0}(은)는 말을 고르다가 주방 안의 빈 의자를 바라봅니다.\n\n“혼자 두고 싶지 않았어요. 위험한데 아무도 오지 않는다고 생각하면 무서울 것 같아서요.”\n\n당신이 자동 차단기와 당직자의 역할을 설명하자 그녀는 하나씩 확인하며 기록합니다.\n\n“그럼 제가 전부 해결하는 대신, 누가 맡았는지 보고 빈자리를 찾으면 되겠네요. 혼자 다 하지는 않아도, 혼자 남은 사람에게 갈 수는 있으니까요.”\n\n{0}(은)는 경보 지점까지의 이동 시간을 줄일 방법을 검색합니다. 작업 속도를 강조한 스트릭스 사양에서 그녀가 먼저 확대하는 것은 도약 거리와 방호 범위입니다.\n\n“이 힘을 어디에 쓸지는 제가 고를 수 있겠죠?”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>“네가 오기 전에 끝나서 다행이야.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>“네. 다행이에요. 정말로요.”\n\n{0}(은)는 그 말을 두 번 확인한 뒤에야 굳어 있던 어깨를 풉니다.\n\n“그런데 다음에도 운이 좋을 거라고 기다리고만 있기는 싫어요. 제가 할 수 있는 걸 늘리고 싶어요.”\n\n그녀는 운반 기록 대신 기체 설계 목록을 열어 장거리 도약과 두 종류의 방호 장비가 포함된 스트릭스 사양을 찾아냅니다. 작업 속도 항목은 지나치고 이동 거리와 방호 범위만 확대합니다.\n\n“이건 멀리 있는 사람에게 더 빨리 갈 수 있대요. 다음에는 경고등이 다 꺼지기 전에 도착할 수도 있어요.”</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>다음 야간, 주방의 과열 경보가 울립니다. 운반물을 들고 복도를 지나던 {0}(은)는 짐을 안전한 곳에 내려놓고 곧장 주방으로 달려갑니다.\n\n실제 화재로 번지기 전에 안전 차단기가 자동으로 전원을 내립니다. 정착민들은 뜨거워진 조리대를 확인하고 창문을 연 뒤 흩어집니다. {0}(이)가 도착했을 때는 붉은 경고등만 천천히 꺼지고 있습니다.\n\n그녀는 아무도 다치지 않았다는 말을 듣고 고개를 끄덕이지만, 출입구에서 한동안 움직이지 않습니다.\n\n"제가 도착했을 때는 다 끝나 있었어요."\n\n{0}(은)는 바닥에 남은 그을음 자국을 닦으려다가 손을 멈춥니다. 아직 뜨거운 곳을 건드리면 안 된다는 안내가 켜져 있습니다.\n\n"짐도 제대로 내려놨고, 오는 길에 누구랑 부딪히지도 않았어요. 제가 할 수 있는 만큼 빨리 왔는데도요."\n\n"아무도 다치지 않았으니까 좋은 일인데, 왜 이렇게 속상한지 모르겠어요."\n\n"제가 더 빨랐다면 할 수 있는 일이 있었을까요? 문을 막거나, 사람을 데리고 나오거나, 적어도 혼자 기다리는 사람 옆에 있을 수 있었을까요?"</MaidnoidAdventures_SideStory_SweepyStrix_S2_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>"늦었어도 와 준 건 의미가 있어."</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>"도착했을 때 일이 끝났어도요?"\n\n당신이 고개를 끄덕이자 {0}(은)는 꺼진 경고등과 돌아가는 정착민들의 뒷모습을 봅니다.\n\n"그럼 다음에도 올게요. 끝났는지 직접 보고, 남은 사람이 없는지도 확인할게요."\n\n그녀는 냉각이 끝날 때까지 출입구를 지킨 뒤 가장 마지막에 그을음 자국을 닦습니다.\n\n"그래도 다음에는 조금 더 빨리 가고 싶어요. 의미가 있는 것과 늦어도 괜찮은 건 같은 말이 아니니까요."\n\n{0}(은)는 정비 자료에서 이동 성능이 높은 기체들을 찾아보다가 장거리 도약과 방호 장치를 갖춘 스트릭스 사양 앞에 멈춥니다.\n\n"더 많이 일하는 설명은 마음에 안 들지만, 더 빨리 도착하는 방법은 알고 싶어요."</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>"모든 일을 네가 해결할 필요는 없어."</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>"해결하려는 게 아니라…"\n\n{0}(은)는 말을 고르다가 주방 안의 빈 의자를 바라봅니다.\n\n"혼자 두고 싶지 않았어요. 위험한데 아무도 오지 않는다고 생각하면 무서울 것 같아서요."\n\n당신이 자동 차단기와 당직자의 역할을 설명하자 그녀는 하나씩 확인하며 기록합니다.\n\n"그럼 제가 전부 해결하는 대신, 누가 맡았는지 보고 빈자리를 찾으면 되겠네요. 혼자 다 하지는 않아도, 혼자 남은 사람에게 갈 수는 있으니까요."\n\n{0}(은)는 경보 지점까지의 이동 시간을 줄일 방법을 검색합니다. 작업 속도를 강조한 스트릭스 사양에서 그녀가 먼저 확대하는 것은 도약 거리와 방호 범위입니다.\n\n"이 힘을 어디에 쓸지는 제가 고를 수 있겠죠?"</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>"네가 오기 전에 끝나서 다행이야."</MaidnoidAdventures_SideStory_SweepyStrix_S2_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>"네. 다행이에요. 정말로요."\n\n{0}(은)는 그 말을 두 번 확인한 뒤에야 굳어 있던 어깨를 풉니다.\n\n"그런데 다음에도 운이 좋을 거라고 기다리고만 있기는 싫어요. 제가 할 수 있는 걸 늘리고 싶어요."\n\n그녀는 운반 기록 대신 기체 설계 목록을 열어 장거리 도약과 두 종류의 방호 장비가 포함된 스트릭스 사양을 찾아냅니다. 작업 속도 항목은 지나치고 이동 거리와 방호 범위만 확대합니다.\n\n"이건 멀리 있는 사람에게 더 빨리 갈 수 있대요. 다음에는 경고등이 다 꺼지기 전에 도착할 수도 있어요."</MaidnoidAdventures_SideStory_SweepyStrix_S2_Reply3>
   <MaidnoidAdventures_SideStory_SweepyStrix_S3_Title>불 꺼진 복도 - 곁에 닿는 속도</MaidnoidAdventures_SideStory_SweepyStrix_S3_Title>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>{0}(이)가 격납고 입구에서 스트릭스 설계도를 펼칩니다. 화면에는 작업 속도와 연속 운용 시간이 가장 크게 강조되어 있지만, 그녀가 남긴 표시는 도약 거리와 방호 범위에 몰려 있습니다.\n\n“이 기체가 되면 오래 움직이고 멀리 도약할 수 있대요. 그러면 일을 더 맡게 될 수도 있겠죠.”\n\n{0}(은)는 연속 운용 항목에 작은 금지 표시를 그립니다.\n\n“그건 조금 무서워요. 잘하면 계속 시킨다는 뜻이 될 수도 있으니까요. 아직 제가 저 모습으로 무엇을 하게 될지는 아무도 모르는 거잖아요.”\n\n그녀는 다음 화면에서 방호 장치의 전개 범위를 보여 줍니다.\n\n“하지만 멀리 있는 사람에게 빨리 갈 수 있고, 도착해서 앞을 막아 줄 수도 있대요. 위험한 곳에서 누가 기다리는 시간을 줄일 수 있어요.”\n\n“밤에 혼자 닦는 건 참을 수 있어요. 이제는 불을 켜는 방법도 알고, 누군가 지나간 발자국을 내일까지 남겨 두는 방법도 아니까요.”\n\n{0}(은)는 당신 쪽으로 설계도를 돌립니다.\n\n“제가 스트릭스가 되면 정말 어떤 기체가 될까요? 더 많은 일을 떠안는 기체가 아니라, 누군가의 곁에 먼저 닿는 기체가 될 수도 있을까요?”\n\n“저는 그쪽을 골라 보고 싶어요.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>“네가 지키고 싶은 곳으로 가.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>“그럼 제가 어디로 가야 하는지는 제가 먼저 볼게요.”\n\n{0}(은)는 정착지 지도에 몇 개의 경로를 표시합니다. 작업량이 많은 곳이 아니라, 외곽 초소와 혼자 일하는 정착민, 밤에 불이 가장 먼저 꺼지는 복도입니다.\n\n“위험한 곳에 빨리 가고, 일이 끝나면 제일 먼저 여기로 돌아올게요. 여기가 제가 지키고 싶은 곳이니까요.”\n\n그녀는 귀환 지점으로 통제관이 서 있는 자리를 지정했다가 조금 부끄러운 듯 격납고 입구로 옮깁니다.\n\n“표시는 여기로 해 둘게요. 그래도 통제관님이 계시면 먼저 찾을 거예요.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>“개조해도 야간 작업은 늘리지 않을게.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>“기록해 둘게요. 통제관님 서명도 받아 둘까요?”\n\n{0}(은)는 정말로 운용 합의서 화면을 띄웁니다. 야간 작업 증대 금지, 경보 대응 우선, 작업 종료 뒤 복귀 확인이라는 세 줄이 이미 적혀 있습니다.\n\n“…농담이에요. 절반은요.”\n\n당신이 서명하자 그녀는 합의서를 개인 기록 가장 위에 저장합니다.\n\n“빨라졌다는 이유로 혼자 남지 않아도 되는 거네요. 저도, 제가 도우러 가는 사람도요.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>“무서우면 언제든 나를 불러.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>
-  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>“개조하기 전에도 불러도 돼요?”\n\n당신의 대답을 들은 {0}(은)는 통신 목록에서 당신의 호출 신호를 가장 위로 옮깁니다.\n\n“네. 그럼 통제관님이 무서우면 저를 불러 주세요. 그때는 정말 빨리 갈게요.”\n\n그녀는 잠시 생각하다 덧붙입니다.\n\n“둘 다 무서우면 같이 도망가도 돼요. 지키는 건 꼭 그 자리에 서서 맞는 것만은 아니잖아요. 안전한 곳까지 함께 가는 것도 제가 할 수 있는 일이에요.”</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>{0}(이)가 격납고 입구에서 스트릭스 설계도를 펼칩니다. 화면에는 작업 속도와 연속 운용 시간이 가장 크게 강조되어 있지만, 그녀가 남긴 표시는 도약 거리와 방호 범위에 몰려 있습니다.\n\n"이 기체가 되면 오래 움직이고 멀리 도약할 수 있대요. 그러면 일을 더 맡게 될 수도 있겠죠."\n\n{0}(은)는 연속 운용 항목에 작은 금지 표시를 그립니다.\n\n"그건 조금 무서워요. 잘하면 계속 시킨다는 뜻이 될 수도 있으니까요. 아직 제가 저 모습으로 무엇을 하게 될지는 아무도 모르는 거잖아요."\n\n그녀는 다음 화면에서 방호 장치의 전개 범위를 보여 줍니다.\n\n"하지만 멀리 있는 사람에게 빨리 갈 수 있고, 도착해서 앞을 막아 줄 수도 있대요. 위험한 곳에서 누가 기다리는 시간을 줄일 수 있어요."\n\n"밤에 혼자 닦는 건 참을 수 있어요. 이제는 불을 켜는 방법도 알고, 누군가 지나간 발자국을 내일까지 남겨 두는 방법도 아니까요."\n\n{0}(은)는 당신 쪽으로 설계도를 돌립니다.\n\n"제가 스트릭스가 되면 정말 어떤 기체가 될까요? 더 많은 일을 떠안는 기체가 아니라, 누군가의 곁에 먼저 닿는 기체가 될 수도 있을까요?"\n\n"저는 그쪽을 골라 보고 싶어요."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Intro>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>"네가 지키고 싶은 곳으로 가."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>"그럼 제가 어디로 가야 하는지는 제가 먼저 볼게요."\n\n{0}(은)는 정착지 지도에 몇 개의 경로를 표시합니다. 작업량이 많은 곳이 아니라, 외곽 초소와 혼자 일하는 정착민, 밤에 불이 가장 먼저 꺼지는 복도입니다.\n\n"위험한 곳에 빨리 가고, 일이 끝나면 제일 먼저 여기로 돌아올게요. 여기가 제가 지키고 싶은 곳이니까요."\n\n그녀는 귀환 지점으로 통제관이 서 있는 자리를 지정했다가 조금 부끄러운 듯 격납고 입구로 옮깁니다.\n\n"표시는 여기로 해 둘게요. 그래도 통제관님이 계시면 먼저 찾을 거예요."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply1>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>"개조해도 야간 작업은 늘리지 않을게."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>"기록해 둘게요. 통제관님 서명도 받아 둘까요?"\n\n{0}(은)는 정말로 운용 합의서 화면을 띄웁니다. 야간 작업 증대 금지, 경보 대응 우선, 작업 종료 뒤 복귀 확인이라는 세 줄이 이미 적혀 있습니다.\n\n"…농담이에요. 절반은요."\n\n당신이 서명하자 그녀는 합의서를 개인 기록 가장 위에 저장합니다.\n\n"빨라졌다는 이유로 혼자 남지 않아도 되는 거네요. 저도, 제가 도우러 가는 사람도요."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply2>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>"무서우면 언제든 나를 불러."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Choice3>
+  <MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>"개조하기 전에도 불러도 돼요?"\n\n당신의 대답을 들은 {0}(은)는 통신 목록에서 당신의 호출 신호를 가장 위로 옮깁니다.\n\n"네. 그럼 통제관님이 무서우면 저를 불러 주세요. 그때는 정말 빨리 갈게요."\n\n그녀는 잠시 생각하다 덧붙입니다.\n\n"둘 다 무서우면 같이 도망가도 돼요. 지키는 건 꼭 그 자리에 서서 맞는 것만은 아니잖아요. 안전한 곳까지 함께 가는 것도 제가 할 수 있는 일이에요."</MaidnoidAdventures_SideStory_SweepyStrix_S3_Reply3>
   <MaidnoidAdventures_SideStory_ConstiSisti_S1_Title>첫 번째 다음 - 고맙고 조금 아쉬운 일</MaidnoidAdventures_SideStory_ConstiSisti_S1_Title>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>{0}(이)가 무거운 자재 묶음을 세 번에 나누어 창고로 옮깁니다. 두 번째 왕복을 마친 순간, 지나가던 운반 기체가 남은 자재를 한 번에 들어 창고까지 가져다줍니다.\n\n{0}(은)는 곧바로 달려가 고맙다고 인사하고, 자재가 젖지 않았는지까지 함께 확인합니다. 일은 예정보다 빨리 끝났고 아무것도 잘못되지 않았습니다.\n\n그런데 운반 기체가 떠난 뒤에도 {0}(은)는 세 번째 왕복에 쓰려던 고정 끈을 들고 빈 바닥 앞에 서 있습니다.\n\n“도와준 건 고마워요. 저보다 힘도 세고, 덕분에 자재도 빨리 들어갔어요.”\n\n그녀는 자신의 작업표에서 아직 지우지 못한 세 번째 칸을 가리킵니다.\n\n“그런데 저도 끝까지 돕고 싶었어요. 제가 하던 일이 없어져서 화난 건 아니에요. 고마운데 조금 아쉬운 건 같이 있어도 되는 건가요?”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>“다음에는 처음부터 같이 나누어 하자.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>“그러면 도와주는 사람도 기다리지 않고, 저도 제 몫을 끝낼 수 있겠네요.”\n\n{0}(은)는 세 번의 왕복을 두 기체가 함께 움직이는 계획으로 다시 그립니다. 무거운 묶음은 큰 기체가 들고, 작은 묶음과 고정 끈은 자신이 맡습니다.\n\n“혼자 전부 하는 것만 제 일은 아니군요. 같이 끝낼 때 제가 맡은 부분이 있으면 돼요.”\n\n그녀는 도움을 준 기체에게 새 작업표를 보여 주러 가기 전에 당신을 돌아봅니다.\n\n“아까 고맙다고 한 말은 취소하지 않을 거예요. 아쉬웠다는 말도 숨기지 않고요. 둘 다 진짜니까요.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>“네가 한 두 번의 왕복도 중요한 일이었어.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>“끝까지 못 했어도요?”\n\n당신이 고개를 끄덕이자 {0}(은)는 처음 두 칸에 완료 표시를 합니다. 통로를 확인한 일과 덮개를 씌운 일도 따로 기록합니다.\n\n“마지막 한 번만 일이 아니었네요. 제가 먼저 해 둔 게 있어서 다른 기체도 안전하게 가져갈 수 있었고요.”\n\n그녀는 고정 끈을 작업함에 넣고 빈 세 번째 칸에는 ‘도움을 받아 완료’라고 적습니다.\n\n“다음에는 도움을 받기 전에 제가 어디까지 했는지도 말할게요. 그러면 고맙다는 말 안에 제 일도 같이 남을 것 같아요.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>“도움이 싫을 때는 싫다고 말해도 돼.”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>“도와주려는 사람한테 싫다고 하면 나쁜 기체가 되지 않을까요?”\n\n{0}(은)는 바로 반박하지 않고 오래 고민합니다. 도움을 준 기체의 친절도, 자신이 끝내고 싶었던 마음도 다치게 하고 싶지 않은 얼굴입니다.\n\n“그럼 ‘싫어’ 다음에 이유를 말해 볼게요. 제가 마지막 한 번을 해 보고 싶다고요.”\n\n그녀는 작업표에 짧은 문장을 연습하듯 적습니다. ‘고마워요. 하지만 이번에는 제가 끝낼게요.’\n\n“말하고 나서도 고맙다고 할 수 있죠? 둘 중 하나만 골라야 하는 건 아니죠?”</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>{0}(이)가 무거운 자재 묶음을 세 번에 나누어 창고로 옮깁니다. 두 번째 왕복을 마친 순간, 지나가던 운반 기체가 남은 자재를 한 번에 들어 창고까지 가져다줍니다.\n\n{0}(은)는 곧바로 달려가 고맙다고 인사하고, 자재가 젖지 않았는지까지 함께 확인합니다. 일은 예정보다 빨리 끝났고 아무것도 잘못되지 않았습니다.\n\n그런데 운반 기체가 떠난 뒤에도 {0}(은)는 세 번째 왕복에 쓰려던 고정 끈을 들고 빈 바닥 앞에 서 있습니다.\n\n"도와준 건 고마워요. 저보다 힘도 세고, 덕분에 자재도 빨리 들어갔어요."\n\n그녀는 자신의 작업표에서 아직 지우지 못한 세 번째 칸을 가리킵니다.\n\n"그런데 저도 끝까지 돕고 싶었어요. 제가 하던 일이 없어져서 화난 건 아니에요. 고마운데 조금 아쉬운 건 같이 있어도 되는 건가요?"</MaidnoidAdventures_SideStory_ConstiSisti_S1_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>"다음에는 처음부터 같이 나누어 하자."</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>"그러면 도와주는 사람도 기다리지 않고, 저도 제 몫을 끝낼 수 있겠네요."\n\n{0}(은)는 세 번의 왕복을 두 기체가 함께 움직이는 계획으로 다시 그립니다. 무거운 묶음은 큰 기체가 들고, 작은 묶음과 고정 끈은 자신이 맡습니다.\n\n"혼자 전부 하는 것만 제 일은 아니군요. 같이 끝낼 때 제가 맡은 부분이 있으면 돼요."\n\n그녀는 도움을 준 기체에게 새 작업표를 보여 주러 가기 전에 당신을 돌아봅니다.\n\n"아까 고맙다고 한 말은 취소하지 않을 거예요. 아쉬웠다는 말도 숨기지 않고요. 둘 다 진짜니까요."</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>"네가 한 두 번의 왕복도 중요한 일이었어."</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>"끝까지 못 했어도요?"\n\n당신이 고개를 끄덕이자 {0}(은)는 처음 두 칸에 완료 표시를 합니다. 통로를 확인한 일과 덮개를 씌운 일도 따로 기록합니다.\n\n"마지막 한 번만 일이 아니었네요. 제가 먼저 해 둔 게 있어서 다른 기체도 안전하게 가져갈 수 있었고요."\n\n그녀는 고정 끈을 작업함에 넣고 빈 세 번째 칸에는 '도움을 받아 완료'라고 적습니다.\n\n"다음에는 도움을 받기 전에 제가 어디까지 했는지도 말할게요. 그러면 고맙다는 말 안에 제 일도 같이 남을 것 같아요."</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>"도움이 싫을 때는 싫다고 말해도 돼."</MaidnoidAdventures_SideStory_ConstiSisti_S1_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>"도와주려는 사람한테 싫다고 하면 나쁜 기체가 되지 않을까요?"\n\n{0}(은)는 바로 반박하지 않고 오래 고민합니다. 도움을 준 기체의 친절도, 자신이 끝내고 싶었던 마음도 다치게 하고 싶지 않은 얼굴입니다.\n\n"그럼 '싫어' 다음에 이유를 말해 볼게요. 제가 마지막 한 번을 해 보고 싶다고요."\n\n그녀는 작업표에 짧은 문장을 연습하듯 적습니다. '고마워요. 하지만 이번에는 제가 끝낼게요.'\n\n"말하고 나서도 고맙다고 할 수 있죠? 둘 중 하나만 골라야 하는 건 아니죠?"</MaidnoidAdventures_SideStory_ConstiSisti_S1_Reply3>
   <MaidnoidAdventures_SideStory_ConstiSisti_S2_Title>첫 번째 다음 - 착한 아이의 경고문</MaidnoidAdventures_SideStory_ConstiSisti_S2_Title>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>며칠 뒤, {0}(이)가 시스티 설계 화면의 경고문을 읽고 있습니다. 비교에 상처받은 콘스티 계열이 반항적인 성격으로 변했고, 운반 기능을 버린 채 전투적인 기체가 되었다는 기록입니다.\n\n{0}(은)는 출력이나 무장보다 ‘불량’이라는 단어에 시선을 오래 둡니다.\n\n“시스티가 되면 힘이 세지고 밖에서도 싸울 수 있대요. 그러면 다른 기체가 무거운 걸 들 때 더 많이 도와줄 수 있겠죠.”\n\n“그런데 불량해진다는 건 못된 말을 하고, 도와 달라는 사람을 모른 척한다는 뜻인가요?”\n\n그녀는 아까 연습한 ‘이번에는 제가 끝낼게요’라는 문장을 경고문 옆에 놓습니다.\n\n“싫다고 말하는 것과 못된 기체가 되는 건 같은 건가요? 제가 시스티가 되면 지금의 착한 마음이 없어질까 봐 조금 무서워요.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>“착하다는 건 무조건 참는다는 뜻이 아니야.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>“참지 않아도 착할 수 있어요?”\n\n{0}(은)는 연습 문장을 다시 읽고, 그 아래에 ‘상대에게 이유를 설명하기’와 ‘상처 주려고 말하지 않기’를 덧붙입니다.\n\n“그럼 싫을 때는 말하고, 그래도 도움이 필요한 사람은 그냥 지나치지 않을래요.”\n\n그녀는 시스티 경고문의 ‘불량’ 옆에 조심스럽게 작은 주석을 답니다.\n\n“자기 마음도 돌볼 줄 알게 됨. 이렇게 시작할 수도 있을까요?”\n\n통제관의 대답을 들은 {0}(은)는 시스티 설계를 개인 후보 목록에 저장합니다.</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>“화가 나고 말이 거칠어질 때도 있을 거야.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>“그럼 나중에 사과하면 될까요?”\n\n{0}(은)는 화를 내지 않겠다고 약속하는 대신, 화낸 뒤에 할 일을 적기 시작합니다. 이유를 다시 말하기, 상처 준 말은 사과하기, 그래도 해결할 일은 함께 끝내기.\n\n“처음부터 한 번도 틀리지 않는 기체가 되는 건 어려울 것 같아요. 저는 첫 시험작이니까요.”\n\n그녀는 그 말을 하고 조금 웃습니다.\n\n“대신 잘못한 다음에 고치는 건 할 수 있어요. 벽도 잘못 만들면 다시 고치잖아요.”\n\n시스티 설계의 적응 계획에 ‘사과하는 법 잊지 않기’가 추가됩니다.</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>“걱정된다면 지금 바꾸지 않아도 돼.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>“안 해도 된다고 하시니까 조금 안심돼요.”\n\n{0}(은)는 설계 화면을 닫지 않은 채 현재 기체의 손을 내려다봅니다.\n\n“누가 더 좋은 기체가 되라고 떠미는 게 아니라면, 제가 준비됐을 때 고를 수 있는 거네요.”\n\n그녀는 시스티의 무장보다 더 무거운 자재를 들 수 있는 항목과 위험에서 빠져나올 수 있는 기능을 표시합니다.\n\n“저는 이 힘으로 사람들을 도와주고 싶어요. 그 마음이 그대로 있는지 며칠 더 생각해 볼게요.”\n\n잠시 뒤 그녀는 후보 목록을 지우지 않고 가장 위에 남겨 둡니다.\n\n“아마 고를 것 같아요. 그래도 제가 고를 때까지 기다려 주세요.”</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>며칠 뒤, {0}(이)가 시스티 설계 화면의 경고문을 읽고 있습니다. 비교에 상처받은 콘스티 계열이 반항적인 성격으로 변했고, 운반 기능을 버린 채 전투적인 기체가 되었다는 기록입니다.\n\n{0}(은)는 출력이나 무장보다 '불량'이라는 단어에 시선을 오래 둡니다.\n\n"시스티가 되면 힘이 세지고 밖에서도 싸울 수 있대요. 그러면 다른 기체가 무거운 걸 들 때 더 많이 도와줄 수 있겠죠."\n\n"그런데 불량해진다는 건 못된 말을 하고, 도와 달라는 사람을 모른 척한다는 뜻인가요?"\n\n그녀는 아까 연습한 '이번에는 제가 끝낼게요'라는 문장을 경고문 옆에 놓습니다.\n\n"싫다고 말하는 것과 못된 기체가 되는 건 같은 건가요? 제가 시스티가 되면 지금의 착한 마음이 없어질까 봐 조금 무서워요."</MaidnoidAdventures_SideStory_ConstiSisti_S2_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>"착하다는 건 무조건 참는다는 뜻이 아니야."</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>"참지 않아도 착할 수 있어요?"\n\n{0}(은)는 연습 문장을 다시 읽고, 그 아래에 '상대에게 이유를 설명하기'와 '상처 주려고 말하지 않기'를 덧붙입니다.\n\n"그럼 싫을 때는 말하고, 그래도 도움이 필요한 사람은 그냥 지나치지 않을래요."\n\n그녀는 시스티 경고문의 '불량' 옆에 조심스럽게 작은 주석을 답니다.\n\n"자기 마음도 돌볼 줄 알게 됨. 이렇게 시작할 수도 있을까요?"\n\n통제관의 대답을 들은 {0}(은)는 시스티 설계를 개인 후보 목록에 저장합니다.</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>"화가 나고 말이 거칠어질 때도 있을 거야."</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>"그럼 나중에 사과하면 될까요?"\n\n{0}(은)는 화를 내지 않겠다고 약속하는 대신, 화낸 뒤에 할 일을 적기 시작합니다. 이유를 다시 말하기, 상처 준 말은 사과하기, 그래도 해결할 일은 함께 끝내기.\n\n"처음부터 한 번도 틀리지 않는 기체가 되는 건 어려울 것 같아요. 저는 첫 시험작이니까요."\n\n그녀는 그 말을 하고 조금 웃습니다.\n\n"대신 잘못한 다음에 고치는 건 할 수 있어요. 벽도 잘못 만들면 다시 고치잖아요."\n\n시스티 설계의 적응 계획에 '사과하는 법 잊지 않기'가 추가됩니다.</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>"걱정된다면 지금 바꾸지 않아도 돼."</MaidnoidAdventures_SideStory_ConstiSisti_S2_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>"안 해도 된다고 하시니까 조금 안심돼요."\n\n{0}(은)는 설계 화면을 닫지 않은 채 현재 기체의 손을 내려다봅니다.\n\n"누가 더 좋은 기체가 되라고 떠미는 게 아니라면, 제가 준비됐을 때 고를 수 있는 거네요."\n\n그녀는 시스티의 무장보다 더 무거운 자재를 들 수 있는 항목과 위험에서 빠져나올 수 있는 기능을 표시합니다.\n\n"저는 이 힘으로 사람들을 도와주고 싶어요. 그 마음이 그대로 있는지 며칠 더 생각해 볼게요."\n\n잠시 뒤 그녀는 후보 목록을 지우지 않고 가장 위에 남겨 둡니다.\n\n"아마 고를 것 같아요. 그래도 제가 고를 때까지 기다려 주세요."</MaidnoidAdventures_SideStory_ConstiSisti_S2_Reply3>
   <MaidnoidAdventures_SideStory_ConstiSisti_S3_Title>첫 번째 다음 - 사춘기 연습표</MaidnoidAdventures_SideStory_ConstiSisti_S3_Title>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>다음 날, {0}(이)가 평소의 검은 글씨 대신 밝은 보라색으로 작성한 계획표를 내밉니다. 제목은 ‘시스티가 된 뒤의 사춘기 연습’입니다.\n\n첫째, 싫은 일에는 한 번 이유를 말하고 거절하기. 둘째, 화가 나면 숨기지 않되 상처 주기 위해 말하지 않기. 셋째, 다툰 뒤에도 상대가 무거운 것을 들고 있으면 도와주기.\n\n“사춘기는 계획대로 안 된다고 적혀 있었어요. 그래도 아무 계획도 없으면 더 무서울 것 같아서 만들었어요.”\n\n{0}(은)는 시스티 설계를 계획표 옆에 띄웁니다.\n\n“저는 지금도 이 정착지가 좋고, 누가 힘들면 도와주고 싶어요. 시스티가 된 뒤에 말 안 듣고 화를 낼 때가 생겨도 그 마음까지 버리고 싶지는 않아요.”\n\n그녀는 마지막 줄을 직접 읽습니다.\n\n“시스티 기체는 콘스티가 스스로 고른다.”\n\n조금 긴장한 표정이지만 문장을 지우지는 않습니다.\n\n“이게 제 첫 번째 반항이어도 괜찮아요. 저는 착한 아이인 채로 제 사춘기도 한번 지나가 볼래요.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>“그럼 사춘기도 같이 지나가자.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>“같이요?”\n\n{0}(은)는 계획표의 참가자 칸에 통제관의 이름을 적습니다. 혼자 잘해야 하는 시험이 아니라 함께 지나가는 시간이라는 말에 어깨의 힘이 조금 빠집니다.\n\n“제가 이유 없이 화낼 때는 잠깐 기다려 주세요. 그래도 너무 오래 말이 없으면 먼저 이름을 불러 주시고요.”\n\n그녀는 당신이 지켜야 할 규칙도 하나 추가합니다. ‘콘스티가 착하다는 이유로 늘 양보시킬 수 없음.’\n\n“이건 꼭 지켜 주세요. 사춘기 전부터 연습해야 할 것 같아요.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>“싫다고 말해도 계속 네 이름을 불러 줄게.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>“그럼 제가 잠깐 못된 말을 해도, 그 말 하나가 제 전부가 되지는 않겠네요.”\n\n{0}(은)는 현재 이름과 기억, 관계를 새 기체에 그대로 옮긴다는 항목을 여러 번 확인합니다.\n\n“시스티가 되어도 저는 {0}(이)에요. 오늘 고맙다고 말한 것도, 조금 아쉬웠던 것도 같이 가져갈 거예요.”\n\n그녀는 계획표 맨 아래에 작은 부탁을 적습니다.\n\n“제가 너무 멀리 가면 규격명 말고 제 이름으로 불러 주세요. 그러면 돌아보는 건 잊지 않을 것 같아요.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>“착한 마음은 기체가 아니라 네가 고르는 거야.”</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>
-  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>“그럼 지금처럼 매번 다시 고를게요.”\n\n{0}(은)는 시스티 경고문을 지우지 않습니다. 대신 그 아래에 자신의 선택을 적습니다. 화가 나도 다친 사람을 돕기, 싫다고 말해도 일부러 외롭게 만들지 않기.\n\n“항상 착하게 행동할 수 있다고 약속하면 거짓말이 될 수도 있어요. 사춘기는 계획대로 안 된다니까요.”\n\n그녀는 보라색 표시 도구로 마지막 줄에 동그라미를 칩니다.\n\n“그래도 다음에 뭘 할지는 다시 고를 수 있어요. 잘못 고르면 사과하고, 그다음에는 더 나은 쪽을 고를게요.”\n\n시스티 기체 개조 항목에도 같은 색의 승인 표시가 남습니다.</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>
-  <MaidnoidAdventures_LineageIntegration_Command>{0} 규격 통합 개조</MaidnoidAdventures_LineageIntegration_Command>
-  <MaidnoidAdventures_LineageIntegration_Desc>외전 ‘{0}’에서 합의한 방식으로 이 기체를 {1} 규격으로 통합 개조합니다. 모르건 전술 파견에서 해당 규격의 운용 권한을 먼저 확보해야 합니다. 함께 요구되는 오리지널 기체는 소비되거나 변경되지 않습니다.</MaidnoidAdventures_LineageIntegration_Desc>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>다음 날, {0}(이)가 평소의 검은 글씨 대신 밝은 보라색으로 작성한 계획표를 내밉니다. 제목은 '시스티가 된 뒤의 사춘기 연습'입니다.\n\n첫째, 싫은 일에는 한 번 이유를 말하고 거절하기. 둘째, 화가 나면 숨기지 않되 상처 주기 위해 말하지 않기. 셋째, 다툰 뒤에도 상대가 무거운 것을 들고 있으면 도와주기.\n\n"사춘기는 계획대로 안 된다고 적혀 있었어요. 그래도 아무 계획도 없으면 더 무서울 것 같아서 만들었어요."\n\n{0}(은)는 시스티 설계를 계획표 옆에 띄웁니다.\n\n"저는 지금도 이 정착지가 좋고, 누가 힘들면 도와주고 싶어요. 시스티가 된 뒤에 말 안 듣고 화를 낼 때가 생겨도 그 마음까지 버리고 싶지는 않아요."\n\n그녀는 마지막 줄을 직접 읽습니다.\n\n"시스티 기체는 콘스티가 스스로 고른다."\n\n조금 긴장한 표정이지만 문장을 지우지는 않습니다.\n\n"이게 제 첫 번째 반항이어도 괜찮아요. 저는 착한 아이인 채로 제 사춘기도 한번 지나가 볼래요."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Intro>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>"그럼 사춘기도 같이 지나가자."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>"같이요?"\n\n{0}(은)는 계획표의 참가자 칸에 통제관의 이름을 적습니다. 혼자 잘해야 하는 시험이 아니라 함께 지나가는 시간이라는 말에 어깨의 힘이 조금 빠집니다.\n\n"제가 이유 없이 화낼 때는 잠깐 기다려 주세요. 그래도 너무 오래 말이 없으면 먼저 이름을 불러 주시고요."\n\n그녀는 당신이 지켜야 할 규칙도 하나 추가합니다. '콘스티가 착하다는 이유로 늘 양보시킬 수 없음.'\n\n"이건 꼭 지켜 주세요. 사춘기 전부터 연습해야 할 것 같아요."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply1>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>"싫다고 말해도 계속 네 이름을 불러 줄게."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>"그럼 제가 잠깐 못된 말을 해도, 그 말 하나가 제 전부가 되지는 않겠네요."\n\n{0}(은)는 현재 이름과 기억, 관계를 새 기체에 그대로 옮긴다는 항목을 여러 번 확인합니다.\n\n"시스티가 되어도 저는 {0}(이)에요. 오늘 고맙다고 말한 것도, 조금 아쉬웠던 것도 같이 가져갈 거예요."\n\n그녀는 계획표 맨 아래에 작은 부탁을 적습니다.\n\n"제가 너무 멀리 가면 규격명 말고 제 이름으로 불러 주세요. 그러면 돌아보는 건 잊지 않을 것 같아요."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply2>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>"착한 마음은 기체가 아니라 네가 고르는 거야."</MaidnoidAdventures_SideStory_ConstiSisti_S3_Choice3>
+  <MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>"그럼 지금처럼 매번 다시 고를게요."\n\n{0}(은)는 시스티 경고문을 지우지 않습니다. 대신 그 아래에 자신의 선택을 적습니다. 화가 나도 다친 사람을 돕기, 싫다고 말해도 일부러 외롭게 만들지 않기.\n\n"항상 착하게 행동할 수 있다고 약속하면 거짓말이 될 수도 있어요. 사춘기는 계획대로 안 된다니까요."\n\n그녀는 보라색 표시 도구로 마지막 줄에 동그라미를 칩니다.\n\n"그래도 다음에 뭘 할지는 다시 고를 수 있어요. 잘못 고르면 사과하고, 그다음에는 더 나은 쪽을 고를게요."\n\n시스티 기체 개조 항목에도 같은 색의 승인 표시가 남습니다.</MaidnoidAdventures_SideStory_ConstiSisti_S3_Reply3>
+  <MaidnoidAdventures_LineageIntegration_Command>{0} 규격 개조</MaidnoidAdventures_LineageIntegration_Command>
+  <MaidnoidAdventures_LineageIntegration_Desc>외전 '{0}'에서 합의한 방식으로 이 기체를 {1} 규격으로 개조합니다. 모르건 전술 파견에서 해당 규격의 운용 권한을 먼저 확보해야 합니다. 외전에 참여한 다른 오리지널 기체가 있다면 소비되거나 변경되지 않습니다.</MaidnoidAdventures_LineageIntegration_Desc>
   <MaidnoidAdventures_LineageIntegration_Unavailable>현재 통합 개조를 진행할 수 없습니다.</MaidnoidAdventures_LineageIntegration_Unavailable>
   <MaidnoidAdventures_LineageIntegration_SourceUnavailable>살아 있고 활동 가능한 통합 원본 기체가 플레이어 정착지에 있어야 합니다.</MaidnoidAdventures_LineageIntegration_SourceUnavailable>
   <MaidnoidAdventures_LineageIntegration_PurchaseRequired>모르건 전술 파견에서 이 고급 기체의 규격 운용 권한을 먼저 정식 구매해야 합니다.</MaidnoidAdventures_LineageIntegration_PurchaseRequired>
@@ -99,139 +99,135 @@
   <MaidnoidAdventures_LineageIntegration_Confirm>{0}(을)를 {1}(으)로 확보한 {2} 규격에 맞춰 통합 개조할까요?
 
 연결된 통제관이 직접 통합 작업을 수행합니다. 완료되면 기존 {0} 기체는 {2} 기체로 바뀌고 이름·나이·관계·개인 기록이 이어집니다. 기준이 된 구매 기체와 함께 요구된 촉매 기체는 소비되거나 변경되지 않습니다.</MaidnoidAdventures_LineageIntegration_Confirm>
-  <MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>{0}(을)를 구매한 {1} 규격에 맞춰 통합 개조할까요?
+  <MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>{0}(을)를 구매한 {1} 규격에 맞춰 개조할까요?
 
-연결된 통제관이 직접 통합 작업을 수행합니다. 완료되면 기존 {0} 기체는 {1} 기체로 바뀌고 이름·나이·관계·개인 기록이 이어집니다. 함께 요구된 오리지널 기체는 소비되거나 변경되지 않습니다.</MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>
+연결된 통제관이 직접 개조 작업을 수행합니다. 완료되면 기존 {0} 기체는 {1} 기체로 바뀌고 이름·나이·관계·개인 기록이 이어집니다. 외전에 참여한 다른 오리지널 기체가 있다면 소비되거나 변경되지 않습니다.</MaidnoidAdventures_LineageIntegration_AuthorizationConfirm>
   <MaidnoidAdventures_LineageIntegration_Failed>통합을 완료하지 못했습니다. 기체와 통제관의 상태를 다시 확인해 주세요.</MaidnoidAdventures_LineageIntegration_Failed>
-  <MaidnoidAdventures_LineageIntegration_Done>{0}(이)가 {1} 통합 기체로 다시 연결되었습니다.</MaidnoidAdventures_LineageIntegration_Done>
+  <MaidnoidAdventures_LineageIntegration_Done>{0}(이)가 {1} 기체로 다시 연결되었습니다.</MaidnoidAdventures_LineageIntegration_Done>
   <MaidnoidAdventures_ChaserAuthorization_Acquired>체이서 규격 운용 권한을 확보했습니다. 별도 기체는 강하하지 않으며, 하베스터의 외전과 통합 개조에 사용할 수 있습니다.</MaidnoidAdventures_ChaserAuthorization_Acquired>
   <MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>체이서 규격 운용 권한은 이미 확보했습니다.</MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>
+  <MaidnoidAdventures_RedKnightAuthorization_Acquired>레드나이트 규격 운용 권한을 확보했습니다. 별도 기체는 강하하지 않으며, 프리메라의 레드나이트 규격 개조 절차에 사용할 수 있습니다.</MaidnoidAdventures_RedKnightAuthorization_Acquired>
+  <MaidnoidAdventures_RedKnightAuthorization_AlreadyOwned>레드나이트 규격 운용 권한은 이미 확보했습니다.</MaidnoidAdventures_RedKnightAuthorization_AlreadyOwned>
 
   <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>한 기체, 두 목소리 - 빈 조종석</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>모르건의 전술 파견에서 구매한 체이서 규격 자료가 작업대 위에 펼쳐져 있습니다. 정식 구매 기록 덕분에 체이서의 설계와 통합 절차를 모두 열람할 수 있지만, {0}에게 적용할 개인 계승안은 아직 비어 있습니다.\n\n[[L]]“멀리 날고, 치료하고, 밭도 돌볼 수 있네요. 제가 좋아할 만한 걸 너무 많이 넣어 놨어요.”\n\n{0}(이)가 설계 화면 가까이 고개를 들이밀자 {1}(이)가 조심스럽게 그녀의 옷자락을 잡습니다.\n\n[[R]]“어머. 먼저 한마디 묻고 열어야지. 그건 내가 급히 넘긴 초안을 모르건이 정식 규격으로 다듬은 거야.”\n\n[[L]]“그래서 아주르 언니 목소리를 받을 자리도 있고, 제 기억을 받을 자리도 있는 거군요.”\n\n[[R]]“언니라 불러 놓고 곧장 정곡을 찌르는 법이 어디 있어.”\n\n둘은 빈 보조 영역을 사이에 두고 같은 배선도를 들여다봅니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>“둘 다 원하지 않으면 진행하지 않아.”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>[[R]]“그게 먼저야. 규격이 열렸다는 이유만으로 사람을 밀어 넣을 수는 없는 법이지.”\n\n[[L]]“저도 억지로 들어갈 생각은 없어요. 재미있어 보인다고 전부 제 것은 아니니까요.”\n\n{0}(은)는 설계 화면에서 물러나고, {1}(은)는 통합 여부를 둘의 공동 승인 항목으로 바꿉니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>“우선 두 사람이 함께 쓸 수 있는지 시험하자.”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>[[L]]“좋아요. 같은 줄에 심어 봐야 어느 쪽이 먼저 자라는지 알 수 있죠.”\n\n[[R]]“우리를 밭작물처럼 시험하진 말아 줘. 그 대신 조종권 전환과 기억 충돌부터 차근히 살펴보자.”\n\n두 사람은 전투 기능을 잠근 채 감각 입력과 조종권만 연결하는 안전 시험을 준비합니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>“아주르가 질투해서 시작한 설계라는 건 사실이야?”</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>잠깐의 침묵 뒤 {0}(이)가 먼저 웃습니다.\n\n[[L]]“저는 그 대목이 제일 마음에 들었어요.”\n\n[[R]]“통제관님. 지금 필요한 것은 사고 경위서가 아니라 안전 점검이랍니다.”\n\n{1}(은)는 얼굴을 돌리면서도 공동 운용 시험 항목을 지우지는 않습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>모르건의 전술 파견에서 구매한 체이서 규격 자료가 작업대 위에 펼쳐져 있습니다. 정식 구매 기록 덕분에 체이서의 설계와 통합 절차를 모두 열람할 수 있지만, {0}에게 적용할 개인 계승안은 아직 비어 있습니다.\n\n[[L]]"멀리 날고, 치료하고, 밭도 돌볼 수 있네요. 제가 좋아할 만한 걸 너무 많이 넣어 놨어요."\n\n{0}(이)가 설계 화면 가까이 고개를 들이밀자 {1}(이)가 조심스럽게 그녀의 옷자락을 잡습니다.\n\n[[R]]"어머. 먼저 한마디 묻고 열어야지. 그건 내가 급히 넘긴 초안을 모르건이 정식 규격으로 다듬은 거야."\n\n[[L]]"그래서 아주르 언니 목소리를 받을 자리도 있고, 제 기억을 받을 자리도 있는 거군요."\n\n[[R]]"언니라 불러 놓고 곧장 정곡을 찌르는 법이 어디 있어."\n\n둘은 빈 보조 영역을 사이에 두고 같은 배선도를 들여다봅니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>"둘 다 원하지 않으면 진행하지 않아."</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>[[R]]"그게 먼저야. 규격이 열렸다는 이유만으로 사람을 밀어 넣을 수는 없는 법이지."\n\n[[L]]"저도 억지로 들어갈 생각은 없어요. 재미있어 보인다고 전부 제 것은 아니니까요."\n\n{0}(은)는 설계 화면에서 물러나고, {1}(은)는 통합 여부를 둘의 공동 승인 항목으로 바꿉니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>"우선 두 사람이 함께 쓸 수 있는지 시험하자."</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>[[L]]"좋아요. 같은 줄에 심어 봐야 어느 쪽이 먼저 자라는지 알 수 있죠."\n\n[[R]]"우리를 밭작물처럼 시험하진 말아 줘. 그 대신 조종권 전환과 기억 충돌부터 차근히 살펴보자."\n\n두 사람은 전투 기능을 잠근 채 감각 입력과 조종권만 연결하는 안전 시험을 준비합니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>"아주르가 질투해서 시작한 설계라는 건 사실이야?"</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>잠깐의 침묵 뒤 {0}(이)가 먼저 웃습니다.\n\n[[L]]"저는 그 대목이 제일 마음에 들었어요."\n\n[[R]]"통제관님. 지금 필요한 것은 사고 경위서가 아니라 안전 점검이랍니다."\n\n{1}(은)는 얼굴을 돌리면서도 공동 운용 시험 항목을 지우지는 않습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Reply3>
 
   <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>한 기체, 두 목소리 - 물 한 줄</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Title>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>안전 모의 시험 첫날, 화면 속 체이서는 무장 대신 물통을 들고 가상 밭의 가장자리를 걷습니다. {0}(이)가 손을 움직이면 물줄기가 조금 삐뚤고, {1}(이)가 조종권을 받으면 지나치게 반듯해집니다.\n\n[[L]]“언니는 작물 사이 간격까지 비행 편대처럼 맞추네요.”\n\n[[R]]“너는 물을 주면서 어째서 세 번째 작물만 두 번 적시는 거야?”\n\n[[L]]“어느 쪽이 더 빨리 자라는지 보려고요.”\n\n두 목소리는 하나의 모의 기체 안에서 부딪히지만, 조종권은 약속한 순서대로 오갑니다. 시험이 끝난 뒤 물통은 비었고 다친 가상 작물은 하나도 없습니다.\n\n[[R]]“정말로 고요하네. 네가 내 감각을 앗아 가는 것도, 내가 네 기억을 덮는 것도 아니야.”\n\n[[L]]“같이 있어도 둘 다 말할 자리가 있네요.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>“조종권을 넘길 때마다 서로 이름을 불러.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>[[R]]“좋아. 누가 앞에 서 있는지 흐리지 않겠다는 신호로 삼자.”\n\n[[L]]“그럼 급할 때도 잊지 않게 연습할게요. 아주르 언니, 다음 줄 부탁해요.”\n\n[[R]]“확인했어, {0}. 조종권 인수.”\n\n짧은 호명이 통합 절차의 첫 안전 규칙이 됩니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>“의견이 다르면 기체를 세우고 둘 다 말해.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>[[L]]“멈추는 것도 선택으로 넣는 거네요. 마음에 들어요.”\n\n[[R]]“속도가 장점인 기체일수록 필요해. 빠르다는 이유로 한쪽이 결정을 독차지해서는 아니 되는 법이야.”\n\n둘은 정지 요청이 들어오면 무장과 이동을 잠그는 공동 규칙을 추가합니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>“세 번째 작물만 두 번 적신 이유부터 보고해.”</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>[[L]]“시험군이에요. 표지판도 세워 뒀어요.”\n\n[[R]]“허가 항목에는 없던 일인데.”\n\n[[L]]“그래서 지금 보고드리는 거예요.”\n\n{1}(은)는 한숨을 쉬면서 시험표에 ‘마유미의 별도 실험은 사전 공유’라는 항목을 추가합니다. {0}(은)는 순순히 서명하되, 결과 기록 칸도 함께 만듭니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>안전 모의 시험 첫날, 화면 속 체이서는 무장 대신 물통을 들고 가상 밭의 가장자리를 걷습니다. {0}(이)가 손을 움직이면 물줄기가 조금 삐뚤고, {1}(이)가 조종권을 받으면 지나치게 반듯해집니다.\n\n[[L]]"언니는 작물 사이 간격까지 비행 편대처럼 맞추네요."\n\n[[R]]"너는 물을 주면서 어째서 세 번째 작물만 두 번 적시는 거야?"\n\n[[L]]"어느 쪽이 더 빨리 자라는지 보려고요."\n\n두 목소리는 하나의 모의 기체 안에서 부딪히지만, 조종권은 약속한 순서대로 오갑니다. 시험이 끝난 뒤 물통은 비었고 다친 가상 작물은 하나도 없습니다.\n\n[[R]]"정말로 고요하네. 네가 내 감각을 앗아 가는 것도, 내가 네 기억을 덮는 것도 아니야."\n\n[[L]]"같이 있어도 둘 다 말할 자리가 있네요."</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>"조종권을 넘길 때마다 서로 이름을 불러."</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>[[R]]"좋아. 누가 앞에 서 있는지 흐리지 않겠다는 신호로 삼자."\n\n[[L]]"그럼 급할 때도 잊지 않게 연습할게요. 아주르 언니, 다음 줄 부탁해요."\n\n[[R]]"확인했어, {0}. 조종권 인수."\n\n짧은 호명이 통합 절차의 첫 안전 규칙이 됩니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>"의견이 다르면 기체를 세우고 둘 다 말해."</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>[[L]]"멈추는 것도 선택으로 넣는 거네요. 마음에 들어요."\n\n[[R]]"속도가 장점인 기체일수록 필요해. 빠르다는 이유로 한쪽이 결정을 독차지해서는 아니 되는 법이야."\n\n둘은 정지 요청이 들어오면 무장과 이동을 잠그는 공동 규칙을 추가합니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>"세 번째 작물만 두 번 적신 이유부터 보고해."</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>[[L]]"시험군이에요. 표지판도 세워 뒀어요."\n\n[[R]]"허가 항목에는 없던 일인데."\n\n[[L]]"그래서 지금 보고드리는 거예요."\n\n{1}(은)는 한숨을 쉬면서 시험표에 '마유미의 별도 실험은 사전 공유'라는 항목을 추가합니다. {0}(은)는 순순히 서명하되, 결과 기록 칸도 함께 만듭니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S2_Reply3>
 
   <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Title>한 기체, 두 목소리 - 돌아오는 항로</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Title>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>마지막 모의 시험을 마친 체이서 운용 기록이 작업대에 떠오릅니다. {0}의 장거리 조준과 의료 판단, {1}의 비행 감각은 서로를 지우지 않은 채 같은 항로를 완주했습니다.\n\n[[R]]“전술 파견에서 확보한 규격 운용 권한은 이제 어엿한 우리 자산이야. 허나 누가 그 기체가 될지는 구매 증서가 정하지 않지.”\n\n[[L]]“제가 정할게요. 하베스터로 남을 수도 있고, 체이서가 되어 언니와 같이 말할 수도 있어요.”\n\n{0}(은)는 자기 밭과 정착지, 그리고 통제관의 위치를 귀환 우선순위로 지정합니다.\n\n[[L]]“멀리 가는 건 좋아요. 그래도 돌아올 곳이 없으면 재미없잖아요.”\n\n[[R]]“항로는 내가 맡을게. 네가 지키고 싶은 곳으로 언제든 돌아올 수 있도록.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>“둘의 이름과 목소리를 모두 남긴 채 시작하자.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>[[L]]“좋아요. 누가 앞에 있든 다른 한쪽을 없는 사람처럼 만들지 않을게요.”\n\n[[R]]“통합 기록에도 두 계보를 모두 남겨 줘. 한 기체가 되었다 하여 지난날까지 하나였던 척할 까닭은 없으니까.”\n\n두 사람의 승인과 귀환 규칙이 저장됩니다. 이제 통제관이 직접 통합 작업을 시작할 수 있습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>“전투보다 귀환 규칙을 먼저 고정하자.”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>[[R]]“동의해. 이륙 명령보다 귀환 조건이 먼저지.”\n\n[[L]]“밭, 다친 사람, 통제관님. 돌아와서 확인할 게 세 가지나 있네요.”\n\n체이서의 첫 운용 규칙은 공격 목표가 아니라 돌아올 사람과 장소의 목록으로 완성됩니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>“레이븐에게는 누가 설명할래?”</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>
-  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>[[R]]“내가 할게. 내 동생이니까.”
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>마지막 모의 시험을 마친 체이서 운용 기록이 작업대에 떠오릅니다. {0}의 장거리 조준과 의료 판단, {1}의 비행 감각은 서로를 지우지 않은 채 같은 항로를 완주했습니다.\n\n[[R]]"전술 파견에서 확보한 규격 운용 권한은 이제 어엿한 우리 자산이야. 허나 누가 그 기체가 될지는 구매 증서가 정하지 않지."\n\n[[L]]"제가 정할게요. 하베스터로 남을 수도 있고, 체이서가 되어 언니와 같이 말할 수도 있어요."\n\n{0}(은)는 자기 밭과 정착지, 그리고 통제관의 위치를 귀환 우선순위로 지정합니다.\n\n[[L]]"멀리 가는 건 좋아요. 그래도 돌아올 곳이 없으면 재미없잖아요."\n\n[[R]]"항로는 내가 맡을게. 네가 지키고 싶은 곳으로 언제든 돌아올 수 있도록."</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Intro>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>"둘의 이름과 목소리를 모두 남긴 채 시작하자."</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>[[L]]"좋아요. 누가 앞에 있든 다른 한쪽을 없는 사람처럼 만들지 않을게요."\n\n[[R]]"통합 기록에도 두 계보를 모두 남겨 줘. 한 기체가 되었다 하여 지난날까지 하나였던 척할 까닭은 없으니까."\n\n두 사람의 승인과 귀환 규칙이 저장됩니다. 이제 통제관이 직접 통합 작업을 시작할 수 있습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply1>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>"전투보다 귀환 규칙을 먼저 고정하자."</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>[[R]]"동의해. 이륙 명령보다 귀환 조건이 먼저지."\n\n[[L]]"밭, 다친 사람, 통제관님. 돌아와서 확인할 게 세 가지나 있네요."\n\n체이서의 첫 운용 규칙은 공격 목표가 아니라 돌아올 사람과 장소의 목록으로 완성됩니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply2>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>"레이븐에게는 누가 설명할래?"</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Choice3>
+  <MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>[[R]]"내가 할게. 내 동생이니까."
 
-[[L]]“저도 옆에 있을게요. 도망가면 어느 쪽이 더 빠른지 확인할 수도 있고요.”
+[[L]]"저도 옆에 있을게요. 도망가면 어느 쪽이 더 빠른지 확인할 수도 있고요."
 
-[[R]]“호호, 그 문장은 빼 줘.”
+[[R]]"호호, 그 문장은 빼 줘."
 
 모의 운용 기록에서 두 목소리가 처음부터 동시에 들립니다. 통합 승인란에는 어느 쪽도 지워지지 않은 채 서명이 남습니다.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>같은 손의 다음 일 - 두 개의 구급함</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>모르건의 전술 파견으로 도착한 레드나이트가 의무실 앞에서 보급품을 정리합니다. 맞은편의 {0}도 같은 일을 하고 있어, 붕대와 약품이 두 개의 구급함에 똑같이 나뉩니다.
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>같은 손의 다음 일 - 도착하지 않은 기체</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>모르건의 전술 파견 구매 기록이 도착했지만 착륙 좌표는 끝내 표시되지 않습니다. 대신 암호화된 개조 규격 하나가 {0}의 식별 신호에 반응해 열립니다.
 
-[[L]]“저 기체도 제가 하던 순서대로 정리하네요.”
+붉은 장갑, 고속 구조 장치, 두 자루의 기관단총. {0}(은)는 한동안 설계도와 자신의 손을 번갈아 바라봅니다.
 
-[[R]]“같은 설계에서 출발했으니까요. 다만 저는 밖으로 나가 다친 사람을 데려오는 일까지 맡도록 만들어졌어요.”
+[[L]]"배송이 빠진 게 아니에요. 이 규격은 제 코어에만 연결되도록 되어 있어요."
 
-{0}(은)는 레드나이트의 두꺼운 장갑과 구조 장치를 차례로 살핍니다.
+설계도 한쪽에는 익숙한 이름이 적혀 있습니다.
 
-[[L]]“그럼 둘 중 한쪽이 없어져야 할 이유는 없겠네요. 할 일이 겹친다면 더 많은 사람을 돌볼 수도 있으니까요.”
+레드나이트.
 
-[[R]]“통합한다면 숫자를 줄이기 위해서가 아니라, 당신이 해 온 일을 더 먼 곳까지 이어 가기 위해서여야 해요.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>“지금은 둘이서 의무실부터 정리해 줘.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>둘은 구급함 하나를 다시 비우고 용도를 나눕니다. {0}(은)는 병실과 주방의 일상 치료를, 레드나이트는 야전 구조 물자를 맡습니다.
+[[L]]"새로운 메이드가 오는 줄 알았는데... 제가 갈아입을 다음 기체였네요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>"입을지는 네가 정해."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>[[L]]"네. 급하다는 이유로 선택하면 구조 장비가 아니라 도피처가 되겠죠."
 
-[[L]]“같은 손이라도 놓이는 곳에 따라 필요한 도구가 다르네요.”
+{0}(은)는 승인 단말에서 손을 떼지만 설계도를 닫지는 않습니다.
 
-[[R]]“그래도 환자를 먼저 본다는 순서는 같아요.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>“통합 전에는 차이를 전부 적어 두자.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>[[R]]“찬성합니다. 더 강한 기체라는 말 하나로 덮으면 잃는 기능을 놓칠 수 있어요.”
+[[L]]"그래도 쓰러진 사람에게 더 빨리 갈 수 있다는 건 마음에 들어요. 조금 더 살펴볼게요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>"바뀐 뒤에도 네가 맞는지부터 확인하자."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>{0}(은)는 코어 식별값과 이전 항목을 차례로 대조합니다.
 
-[[L]]“제가 해 온 재봉과 육아도 기록할게요. 새 기체에 없더라도 없었던 일이 되지는 않으니까요.”
+[[L]]"이름도, 기억도, 관계 기록도 그대로 이어져요. 레드나이트가 프리메라를 대신하는 게 아니네요."
 
-두 기체의 차이는 우열표가 아니라 계승 목록으로 정리됩니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>“구급함이 두 개면 간식도 두 배로 들어가나?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>{0}(이)가 구급함 아래 칸을 열어 작은 비상식을 보여 줍니다.
+[[L]]"그렇다면 확인해야 할 건 제가 무엇을 버리는지가 아니라, 무엇을 가지고 갈 수 있는지겠어요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>"빨간색은 잘 어울리겠네."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>[[L]]"색만 보고 승인하신 건 아니시죠?"
 
-[[L]]“환자용이에요. 통제관님이 다치지 않았다면 드릴 수 없어요.”
+{0}(은)는 그렇게 말하면서도 붉은 장갑의 투영도를 조금 확대합니다.
 
-[[R]]“그리고 일부러 다치시면 두 사람 몫의 잔소리를 들으실 겁니다.”
+[[L]]"...조금 기대한 건 맞아요. 정말 조금만요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>
 
-역할이 겹치는 부분 하나는 이미 완벽히 확인된 것 같습니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>같은 손의 다음 일 - 의무실 밖의 순서</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>{0}(은)는 의무실 바닥에 선을 그어 가상의 사고 현장을 만듭니다. 한쪽에는 환자용 침대, 다른 쪽에는 화재와 총격을 뜻하는 표식이 놓입니다.
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>같은 손의 다음 일 - 들것의 앞과 뒤</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>두 기체는 빈 들것으로 구조 훈련을 시작합니다. {0}(은)는 환자 상태와 이동 경로를 확인하고, 레드나이트는 위험 구역으로 뛰어들어 들것 앞을 듭니다.
+현재 기체로 몇 차례 구조 경로를 따라간 {0}(은)는 의무실 문턱에서 걸음을 멈춥니다.
 
-첫 번째 훈련은 빠르지만 거칠고, 두 번째는 안전하지만 늦습니다. 세 번째에 이르러서야 둘은 같은 박자로 움직입니다.
+[[L]]"지금까지는 부상자가 이 문 안으로 들어온 뒤부터가 제 일이었어요."
 
-[[R]]“제가 먼저 들어가도, 치료 순서는 당신이 이어 주는 편이 안정적이네요.”
+레드나이트 규격의 예상 이동 경로는 문밖을 지나 사선 한가운데까지 이어집니다.
 
-[[L]]“그 기체 안에서도 제가 이 순서를 기억할 수 있다면요.”
+[[L]]"프리메라가 기다리고 레드나이트가 데려오는 게 아니네요. 제가 직접 안과 밖을 오가는 거예요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>"환자를 먼저 보는 습관은 그대로 가져가."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>{0}(은)는 전투 행동보다 앞에 새 우선순위를 기록합니다.
 
-[[R]]“기억을 덮는 개조라면 하지 않겠습니다. 이어받는 통합이어야 해요.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>“환자를 놓치지 않는 쪽이 지휘해.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>[[L]]“그럼 장소에 따라 달라지겠네요. 의무실에서는 제가, 불길이나 총탄 속에서는 레드나이트가 먼저 볼 수 있어요.”
+[[L]]"호흡 확인, 출혈 억제, 안전한 경로 확보."
 
-[[R]]“지휘권을 이름에 고정하지 않고, 먼저 위험을 확인한 판단에 넘기겠습니다.”
+[[L]]"총을 들게 되어도 순서는 바뀌지 않아요. 싸우는 건 환자에게 닿을 길을 열기 위해서니까요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>"지금 하던 일 중 놓치면 안 되는 것도 적어 둬."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>{0}(은)는 식사와 붕대, 불길, 자신이 돌보았던 사람들의 이름을 차례로 기록합니다.
 
-두 사람은 환자 상태를 공동 기준으로 삼습니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>“속도보다 인계 확인을 먼저 해.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>들것이 의무실 선을 넘을 때 두 기체는 환자 상태를 소리 내어 확인합니다.
+[[L]]"할 수 있는 일의 목록이 달라지더라도, 제가 돌본 사람들까지 없어지는 건 아니니까요."
 
-[[R]]“호흡 확인, 출혈 억제, 치료권 인계.”
+[[L]]"새 기체에는 전투 기록보다 이 목록을 먼저 옮길게요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>"구조 훈련인데 차부터 끓였어?"</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>[[L]]"출동 전 장비 점검에는 냉각수도 필요하잖아요."
 
-[[L]]“확인했어요. 이제 놓지 않아도 돼요.”
+{0}(은)는 태연하게 찻잔을 하나 더 꺼냅니다.
 
-그 짧은 문장이 통합 기체 안에서도 역할이 끊기지 않게 하는 기준이 됩니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>“빈 들것인데 너무 진지한 것 아니야?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>[[L]]“비어 있을 때 틀려 봐야 사람이 누웠을 때 덜 틀리니까요.”
+[[L]]"통제관님 몫도 있어요. 다만 훈련을 끝내기 전에는 드리지 않을 거예요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>
 
-[[R]]“다음 훈련에는 통제관님이 누우셔도 됩니다. 무게 배분까지 정확히 확인하죠.”
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>같은 손의 다음 일 - 붉은 헬멧 아래의 이름</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>개조 준비가 끝난 날, {0}(은)는 앞치마의 리본을 풀어 작업대 옆에 내려놓습니다. 버리려는 것이 아니라 새 기체에 함께 옮길 개인 물품으로 등록하기 위해서입니다.
 
-두 기체가 동시에 들것을 바라보자, 농담을 고른 사람이 먼저 물러나게 됩니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>
+[[L]]"레드나이트가 되어도 프리메라였던 시간이 과거형이 되지는 않겠죠."
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>같은 손의 다음 일 - 문밖으로 이어지는 손</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>마지막 훈련 뒤 {0}(이)가 자신의 치료 순서와 오래된 생활 기록을 새 레드나이트 계승안에 놓습니다. 요리한 식사, 꿰맨 옷, 돌본 아이와 환자의 이름도 전투 기록 아래에 함께 남습니다.
+{0}(은)는 자신의 치료 순서와 생활 기록을 개조 장치에 연결합니다.
 
-[[L]]“레드나이트가 되는 건 제가 하던 일을 버리고 전장으로 가는 일이 아니네요.”
+[[L]]"조금 더 빠르게 달리고, 조금 더 위험한 곳까지 들어가게 될 뿐이에요."
 
-[[R]]“의무실 안에서 시작한 손을 문밖까지 뻗는 일에 가깝습니다.”
+마지막 승인만이 남았습니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>"네가 해 온 일까지 모두 가지고 가."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>[[L]]"네. 레드나이트는 프리메라를 대신하는 사람이 아니라, 제가 다음에 맡을 일이니까요."
 
-[[L]]“그렇다면 이어 가고 싶어요. 통제관님과 정착지의 사람들이 쓰러졌을 때, 기다리는 쪽에만 있고 싶지는 않아요.”
+{0}의 이름과 기억, 관계 기록이 개조 목록의 가장 위에 고정됩니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>"사람을 살리는 판단은 어느 기체에서도 먼저야."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>[[L]]"그 순서는 바뀌지 않아요."
 
-두 기체는 구매 증서가 기체의 소유만 증명할 뿐, 인격의 통합은 당사자의 승인으로 정한다는 문장에 함께 서명합니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>“네가 해 온 일까지 모두 가지고 가.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>[[L]]“네. 전투 기능만 새로 생기는 거지, 이전의 제가 지워지는 건 아니니까요.”
+[[L]]"적을 쏘는 것도, 불길 속으로 뛰어드는 것도 누군가를 데리고 돌아오기 위해서 할게요."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>"개조가 끝나면 홍차부터 부탁해."</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>[[L]]"고속 구조 시험보다 먼저요?"
 
-[[R]]“레드나이트 기체도 그 기록을 받을 준비가 됐습니다.”
+{0}(은)는 잠시 생각하다 작게 웃습니다.
 
-이름과 관계, 치료 기록을 보존하는 통합 절차가 승인됩니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>“사람을 살리는 판단은 어느 기체에서도 먼저야.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>[[R]]“최우선 규칙으로 고정하겠습니다.”
+[[L]]"알겠습니다. 제가 그대로인지 확인하는 데에는 그게 가장 빠르겠네요."
 
-[[L]]“그리고 돌아오면 식사와 붕대부터 채워 둘게요. 다음 사람을 살릴 준비도 치료의 일부니까요.”
+통제관의 승인이 입력됩니다. {0}의 다음 작업표에 새로운 이름이 기록됩니다.
 
-프리메라의 생활 규칙과 레드나이트의 구조 규칙이 한 목록으로 이어집니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>“간식 칸도 잊지 마.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>[[L]]“환자용이라고 말씀드렸어요.”
-
-[[R]]“다만 구조 임무를 무사히 마친 통제관은 환자에 준해 판단할 수 있겠네요.”
-
-[[L]]“그건 제가 결정할게요.”
-
-두 목소리가 자연스럽게 역할을 나누는 동안 통합 승인 표시가 켜집니다.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>
+레드나이트 개조 준비.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>
 </LanguageData>

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
@@ -91,7 +90,7 @@ namespace MaidnoidAdventures
                 }
 
                 bool mapHasMechanitor =
-                    MaidnoidMechlinkRelayUtility.HasCommandEndpoint(map);
+                    MaidnoidChapterZeroUtility.HasPlayerMechlink(map);
                 bool mapHasComms =
                     HasPoweredBuilding(map, CommsConsoleDefName);
                 bool mapHasLargeGestator =
@@ -245,10 +244,20 @@ namespace MaidnoidAdventures
 
         public static void NotifyDossiersSubmitted(int count)
         {
+            FindActivePart()?.NotifyDossiersSubmitted(count);
+        }
+
+        public static int RemainingDossiers()
+        {
+            return FindActivePart()?.RemainingDossiers ?? 0;
+        }
+
+        private static QuestPart_MaidnoidVivianDirectLinkReview FindActivePart()
+        {
             Quest quest = FindActiveQuest();
             if (quest == null)
             {
-                return;
+                return null;
             }
 
             IReadOnlyList<QuestPart> parts =
@@ -258,10 +267,11 @@ namespace MaidnoidAdventures
                 if (parts[index]
                     is QuestPart_MaidnoidVivianDirectLinkReview part)
                 {
-                    part.NotifyDossiersSubmitted(count);
-                    return;
+                    return part;
                 }
             }
+
+            return null;
         }
 
         public static bool TryResolveReward(out bool rewardGranted)
@@ -644,6 +654,11 @@ namespace MaidnoidAdventures
         private int channelTicks;
         private bool completed;
 
+        public int RemainingDossiers =>
+            completed || State != QuestPartState.Enabled
+                ? 0
+                : System.Math.Max(0, requiredDossiers - submittedDossiers);
+
         public override string DescriptionPart
         {
             get
@@ -742,13 +757,6 @@ namespace MaidnoidAdventures
                         channelTicks + 60);
             }
 
-            TryCompleteReview();
-        }
-
-        public void DebugCompleteReview()
-        {
-            submittedDossiers = requiredDossiers;
-            channelTicks = requiredChannelTicks;
             TryCompleteReview();
         }
 
@@ -1006,63 +1014,6 @@ namespace MaidnoidAdventures
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;
-        }
-    }
-
-    public static class MaidnoidVivianDirectLinkReviewDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 외전: 비비안 재심사 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool requested = MaidnoidCampaignUtility.Progress
-                ?.TryRequestVivianDirectLinkReview() == true;
-            Messages.Message(
-                requested
-                    ? "MaidnoidAdventures_VivianReview_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_VivianReview_DebugIssueFailed"
-                        .Translate(),
-                requested
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 외전: 비비안 재심사 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            Quest quest =
-                MaidnoidVivianDirectLinkReviewUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts =
-                    quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidVivianDirectLinkReview part)
-                    {
-                        part.DebugCompleteReview();
-                        Messages.Message(
-                            "MaidnoidAdventures_VivianReview_DebugCompleted"
-                                .Translate(),
-                            MessageTypeDefOf.PositiveEvent,
-                            false);
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_VivianReview_DebugNoQuest".Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

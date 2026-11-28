@@ -27,7 +27,8 @@ namespace MaidnoidAdventures
             applied = true;
             // VEF checks FutureQuestInfo every 60 ticks and fires on the
             // first poll after tickToFire. Reserve one poll interval at
-            // the upper end so the visible arrival never exceeds 1,800.
+            // the upper end so the visible arrival never exceeds the
+            // configured 30,000-tick maximum.
             var delayRange = new IntRange(
                 MinimumArrivalDelayTicks,
                 MaximumArrivalDelayTicks

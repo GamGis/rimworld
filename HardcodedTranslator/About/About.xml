@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>하드코딩 번역 사전 (Hardcoded Translator)</name>
+  <author>GamGis</author>
+  <packageId>GG.HardcodedTranslator</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>다른 모드의 DLL에 직접 적힌 문자열을 번역 사전으로 바꿔 보여 줍니다.
+
+번역 폴더의 Languages/(언어)/Hardcoded 안에 XML 사전을 넣으면, 현재 언어의 사전만 읽어 적용합니다. 개별 번역 모드와 통합 번역팩 모두 같은 방식으로 쓸 수 있습니다.
+
+바꾸는 곳: 일반 글자, 버튼, 마우스 설명, 화면 위쪽 알림. 원본 모드 파일은 건드리지 않으며, 사전이 없으면 아무것도 하지 않습니다.
+
+사전 규칙
+- from: 문장 전체가 같을 때 바꿉니다.
+- pattern: 정규식이 문장 전체와 맞을 때 바꿉니다. to에서 $1 같은 그룹을 씁니다.
+- fragment: 코드에서 이어 붙인 문장의 고정된 조각만 바꿉니다.
+
+이 경로로 바꾼 문장은 게임의 조사 처리를 거치지 않으므로 조사 없는 문장으로 적어야 합니다.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+</ModMetaData>

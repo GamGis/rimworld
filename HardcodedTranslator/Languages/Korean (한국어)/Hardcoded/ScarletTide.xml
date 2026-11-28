@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- The Scarlet Tide (3833518463) TRTAnaplasticQuiver.dll, TRTBroodmotherBalance.dll, TRTWeapons.dll -->
+<HardcodedStrings>
+  <li>
+    <from>需要穿戴间变箭袋。</from>
+    <to>역형성 화살통을 착용해야 합니다.</to>
+  </li>
+  <li>
+    <from>穿戴者已死亡。</from>
+    <to>착용자가 죽었습니다.</to>
+  </li>
+  <li>
+    <from>穿戴者已倒地。</from>
+    <to>착용자가 쓰러졌습니다.</to>
+  </li>
+  <li>
+    <from>穿戴者不在地图上。</from>
+    <to>착용자가 지도에 없습니다.</to>
+  </li>
+  <li>
+    <from>未装备武器，需要装备弓弩。</from>
+    <to>무기를 장착하지 않았습니다. 활이나 쇠뇌를 장착해야 합니다.</to>
+  </li>
+  <li>
+    <pattern>(.+)不支持间变涂抹，需要装备兼容的弓弩。</pattern>
+    <to>$1: 역형성 바르기를 지원하지 않습니다. 호환되는 활이나 쇠뇌를 장착해야 합니다.</to>
+  </li>
+  <li>
+    <pattern>间变涂抹尚在冷却，剩余：(.+)</pattern>
+    <to>역형성 바르기 재사용 대기 중. 남은 시간: $1</to>
+  </li>
+  <li>
+    <pattern>间变累积不足：当前(.+)，需要至少30%。</pattern>
+    <to>역형성 누적 부족: 현재 $1, 최소 30% 필요.</to>
+  </li>
+  <li>
+    <from>间变涂抹</from>
+    <to>역형성 바르기</to>
+  </li>
+  <li>
+    <from>持弓弩且间变累积至少30%时，消耗10个百分点间变，使命中的远程攻击附带1.5个百分点直接间变。持续3小时，换下武器即结束，冷却4小时。</from>
+    <to>활이나 쇠뇌를 들고 역형성이 30% 이상일 때, 역형성을 10%p 소모해 원거리 명중 시 직접 역형성 1.5%p를 더합니다. 3시간 동안 지속되며, 무기를 바꾸면 바로 끝나고, 재사용 대기시간은 4시간입니다.</to>
+  </li>
+  <li>
+    <from>间变可控化</from>
+    <to>역형성 통제 변환</to>
+  </li>
+  <li>
+    <from>取消间变可控化</from>
+    <to>역형성 통제 변환 취소</to>
+  </li>
+  <li>
+    <from>孵化残渣</from>
+    <to>잔해 부화</to>
+  </li>
+  <li>
+    <from>孵化大量残渣</from>
+    <to>잔해 무리 부화</to>
+  </li>
+  <li>
+    <from>孵化孵囊</from>
+    <to>부화낭 부화</to>
+  </li>
+  <li>
+    <from>孵化囊肿</from>
+    <to>역형성 낭종 부화</to>
+  </li>
+  <li>
+    <from>蜃楼</from>
+    <to>신기루</to>
+  </li>
+  <li>
+    <from>黑域</from>
+    <to>흑역</to>
+  </li>
+  <li>
+    <from>幻影</from>
+    <to>환영</to>
+  </li>
+  <li>
+    <from>入世</from>
+    <to>입세</to>
+  </li>
+  <li>
+    <from>出世</from>
+    <to>출세</to>
+  </li>
+  <li>
+    <pattern>(진격|강림) \((\d+)/(\d+)）</pattern>
+    <to>$1 ($2/$3)</to>
+  </li>
+  <li>
+    <pattern>필요한 역형성: (.+)。</pattern>
+    <to>필요한 역형성: $1.</to>
+  </li>
+  <li>
+    <pattern>(.+)의 선택: (.+)。</pattern>
+    <to>$1의 선택: $2.</to>
+  </li>
+</HardcodedStrings>

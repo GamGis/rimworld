@@ -38,6 +38,13 @@ namespace MaidnoidAdventures
             SourceFactionByImportedKind =
                 new Dictionary<PawnKindDef, FactionDef>();
 
+        // Name generation passes only the race and culture into
+        // GenerateFullPawnName. Keep the actual pawn for that one call so an
+        // imported kind can use its source faction's culture without changing
+        // the faction, ideology, or names of already generated pawns.
+        [ThreadStatic]
+        private static Pawn pawnBeingNamed;
+
         // 빌려온 kind 의 원 소속 유전자 분포. 한 번 계산하면 바뀌지 않는다.
         //
         // [왜 캐시가 필수인가]
@@ -73,6 +80,7 @@ namespace MaidnoidAdventures
             {
                 return;
             }
+            TryInstallCombatXenotypeGuard(harmony);
 
             MethodInfo xenotypeMethod = AccessTools.Method(
                 typeof(PawnGenerator),
@@ -98,10 +106,18 @@ namespace MaidnoidAdventures
             MethodInfo eliteCapPostfix = AccessTools.Method(
                 typeof(MaidnoidEnemyRaceMix),
                 nameof(PawnGenOptionValidPostfix));
+            MethodInfo generatePawnName = AccessTools.Method(
+                typeof(PawnBioAndNameGenerator),
+                nameof(PawnBioAndNameGenerator.GeneratePawnName));
+            MethodInfo generateFullPawnName = AccessTools.Method(
+                typeof(PawnBioAndNameGenerator),
+                nameof(PawnBioAndNameGenerator.GenerateFullPawnName));
             if (xenotypeMethod == null
                 || postfix == null
                 || optionValidMethod == null
-                || eliteCapPostfix == null)
+                || eliteCapPostfix == null
+                || generatePawnName == null
+                || generateFullPawnName == null)
             {
                 Log.Warning(
                     "[MaidnoidAdventures] Alien mercenary adapter target "
@@ -116,6 +132,19 @@ namespace MaidnoidAdventures
             harmony.Patch(
                 optionValidMethod,
                 postfix: new HarmonyMethod(eliteCapPostfix));
+            harmony.Patch(
+                generatePawnName,
+                prefix: new HarmonyMethod(
+                    AccessTools.Method(typeof(MaidnoidEnemyRaceMix),
+                        nameof(GeneratePawnNamePrefix))),
+                finalizer: new HarmonyMethod(
+                    AccessTools.Method(typeof(MaidnoidEnemyRaceMix),
+                        nameof(GeneratePawnNameFinalizer))));
+            harmony.Patch(
+                generateFullPawnName,
+                prefix: new HarmonyMethod(
+                    AccessTools.Method(typeof(MaidnoidEnemyRaceMix),
+                        nameof(GenerateFullPawnNamePrefix))));
 
             FactionDef unica = DefDatabase<FactionDef>.GetNamedSilentFail(
                 UnicaFactionDefName);
@@ -347,6 +376,84 @@ namespace MaidnoidAdventures
             return kind?.race == ThingDefOf.Human
                 && kind.RaceProps?.Humanlike == true
                 && !kind.RaceProps.IsMechanoid;
+        }
+
+        private static void GeneratePawnNamePrefix(
+            Pawn pawn,
+            out Pawn __state)
+        {
+            __state = pawnBeingNamed;
+            pawnBeingNamed = pawn;
+        }
+
+        private static void GeneratePawnNameFinalizer(Pawn __state)
+        {
+            pawnBeingNamed = __state;
+        }
+
+        private static void GenerateFullPawnNamePrefix(
+            ThingDef genFor,
+            ref CultureDef primaryCulture)
+        {
+            Pawn pawn = pawnBeingNamed;
+            if (pawn?.def != genFor
+                || pawn.Faction?.def?.defName != UnicaFactionDefName
+                || !SourceFactionByImportedKind.TryGetValue(
+                    pawn.kindDef, out FactionDef sourceFaction))
+            {
+                return;
+            }
+
+            // PawnKind and race name makers still take precedence in vanilla.
+            // The source faction culture is used only at the culture fallback.
+            // An absent source culture means vanilla's ordinary name fallback,
+            // never Unica's corporate surname/nickname combination.
+            List<CultureDef> sourceCultures = sourceFaction?.allowedCultures;
+            primaryCulture = sourceCultures.NullOrEmpty()
+                ? null
+                : sourceCultures.RandomElement();
+        }
+
+        private static void TryInstallCombatXenotypeGuard(Harmony harmony)
+        {
+            MethodInfo target = AccessTools.Method(
+                typeof(PawnGroupMakerUtility), nameof(PawnGroupMakerUtility.GetOptions),
+                new[] { typeof(PawnGroupMakerParms), typeof(FactionDef), typeof(List<PawnGenOption>),
+                    typeof(float), typeof(float), typeof(float?), typeof(List<PawnGenOptionWithXenotype>), typeof(bool) });
+            if (target == null)
+            {
+                Log.Warning("[MaidnoidAdventures] Combat xenotype option guard target was unavailable.");
+                return;
+            }
+            try
+            {
+                harmony.Patch(target, postfix: new HarmonyMethod(
+                    typeof(MaidnoidEnemyRaceMix), nameof(CombatXenotypeOptionsPostfix)));
+            }
+            catch (Exception exception)
+            {
+                Log.Warning("[MaidnoidAdventures] Combat xenotype option guard was unavailable: " + exception.Message);
+            }
+        }
+
+        private static void CombatXenotypeOptionsPostfix(
+            PawnGroupMakerParms groupParms, FactionDef faction,
+            List<PawnGenOptionWithXenotype> __result)
+        {
+            FactionDef resolvedFaction = groupParms?.faction?.def ?? faction;
+            if (__result == null
+                || (resolvedFaction?.defName != UnicaFactionDefName
+                    && resolvedFaction?.defName != ShenlongFactionDefName)
+                || (groupParms?.groupKind != PawnGroupKindDefOf.Combat
+                    && groupParms?.generateFightersOnly != true))
+            {
+                return;
+            }
+            // The group worker forces the selected xenotype into GeneratePawn,
+            // bypassing its ordinary MustBeCapableOfViolence xenotype filter.
+            // Keep non-combatant xenotypes available for civilian generation.
+            __result.RemoveAll(option => option.Xenotype != null
+                && !option.Xenotype.canGenerateAsCombatant);
         }
 
         private static void XenotypesAvailableForPostfix(

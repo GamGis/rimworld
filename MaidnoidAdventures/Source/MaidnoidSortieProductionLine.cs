@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
@@ -118,7 +117,7 @@ namespace MaidnoidAdventures
                     }
                 }
 
-                if (hasSortie && dandylionCount >= 2)
+                if (hasSortie && dandylionCount >= 1)
                 {
                     return map;
                 }
@@ -245,20 +244,6 @@ namespace MaidnoidAdventures
             Complete();
         }
 
-        public void CompleteQuestDebug()
-        {
-            if (completed)
-            {
-                return;
-            }
-
-            if (stage == MaidnoidSortieProductionStage.Calibrating)
-            {
-                CompleteValidation();
-            }
-            CompleteFormation();
-        }
-
         public override void ExposeData()
         {
             base.ExposeData();
@@ -314,59 +299,6 @@ namespace MaidnoidAdventures
                 QuestGenUtility.HardcodedSignalWithQuestID(
                     outSignalComplete.GetValue(slate)));
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
-        }
-    }
-
-    public static class MaidnoidSortieProductionLineDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "1장 2편: 라이언하트 생산선 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled =
-                MaidnoidSortieProductionLineUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_SortieProduction_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_SortieProduction_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "1장 2편: 라이언하트 생산선 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            Quest quest =
-                MaidnoidSortieProductionLineUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts =
-                    quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidSortieProductionLine part)
-                    {
-                        part.CompleteQuestDebug();
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_SortieProduction_DebugNoQuest"
-                    .Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

@@ -55,6 +55,7 @@
       <leatherDef>Leather_Plain</leatherDef>
       <trainability>Advanced</trainability>
       <petness>0</petness>
+      <neverIncludeInQuests>true</neverIncludeInQuests>
       <canReleaseToWild>false</canReleaseToWild>
       <nuzzleMtbHours>12</nuzzleMtbHours>
       <manhunterOnDamageChance>0.0</manhunterOnDamageChance>

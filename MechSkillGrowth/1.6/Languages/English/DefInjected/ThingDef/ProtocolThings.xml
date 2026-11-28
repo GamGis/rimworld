@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MSG_ProtocolChip.label>protocol chip</MSG_ProtocolChip.label>
+  <MSG_ProtocolChip.description>A reusable mech protocol extracted from a mechanoid's behavior patterns. Store it in a protocol data bank to use it in an assembler.</MSG_ProtocolChip.description>
+  <MSG_ArchiteProtocolChip.label>archite protocol chip</MSG_ArchiteProtocolChip.label>
+  <MSG_ArchiteProtocolChip.description>A reusable archite protocol recovered from a mechanoid boss's processing core. It cannot be obtained through normal analysis, and assembling a core containing it requires an archite capsule.</MSG_ArchiteProtocolChip.description>
+  <MSG_ProtocolCore.label>mech protocol core</MSG_ProtocolCore.label>
+  <MSG_ProtocolCore.description>An installation core containing one or more mech protocols. Installing it replaces the mech's existing protocol profile and consumes the core. Learned skill experience is preserved.</MSG_ProtocolCore.description>
+  <MSG_ProtocolAnalyzer.label>protocol analyzer</MSG_ProtocolAnalyzer.label>
+  <MSG_ProtocolAnalyzer.description>Analyzes a mechanoid's behavior patterns for 12 hours and extracts one random protocol chip. The same mech cannot be analyzed again for 5 days.</MSG_ProtocolAnalyzer.description>
+  <MSG_ProtocolAssembler.label>protocol assembler</MSG_ProtocolAssembler.label>
+  <MSG_ProtocolAssembler.description>Combines protocol chips from linked data banks into an installable mech protocol core. Chips are not consumed, but archite protocols consume archite capsules when the core is completed.</MSG_ProtocolAssembler.description>
+  <MSG_ProtocolDataBank.label>protocol data bank</MSG_ProtocolDataBank.label>
+  <MSG_ProtocolDataBank.description>Dedicated storage for protocol chips and archite capsules. When powered and linked to a protocol assembler, its stored materials are available for assembly.</MSG_ProtocolDataBank.description>
+  <MSG_ProtocolProcessor.label>protocol processor</MSG_ProtocolProcessor.label>
+  <MSG_ProtocolProcessor.description>Increases a linked protocol assembler's complexity limit by 2. Multiple processors stack.</MSG_ProtocolProcessor.description>
+</LanguageData>

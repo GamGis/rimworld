@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MSG_ProtocolEngineering.label>mech protocol engineering</MSG_ProtocolEngineering.label>
+  <MSG_ProtocolEngineering.description>Analyze mechanoid behavior patterns and combine their traits into installable mech protocols.</MSG_ProtocolEngineering.description>
+</LanguageData>

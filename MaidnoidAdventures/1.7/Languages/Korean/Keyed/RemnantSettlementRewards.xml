@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RemnantCacheLetterLabel>잔당 기지의 봉인 금고</MaidnoidAdventures_RemnantCacheLetterLabel>
+  <MaidnoidAdventures_RemnantCacheLetterText>적 지휘망이 무너진 뒤 {0}을 회수했습니다. 금고는 아직 봉인되어 있습니다. 정착지까지 운반하면 남은 자산 가운데 하나를 선택할 수 있습니다.</MaidnoidAdventures_RemnantCacheLetterText>
+  <MaidnoidAdventures_OpenRemnantCacheLabel>봉인 금고 개봉</MaidnoidAdventures_OpenRemnantCacheLabel>
+  <MaidnoidAdventures_OpenRemnantCacheDesc>잔당이 남긴 자산 가운데 하나를 선택해 회수합니다. 한 번 선택하면 되돌릴 수 없습니다.</MaidnoidAdventures_OpenRemnantCacheDesc>
+  <MaidnoidAdventures_OpenRemnantCacheHomeOnly>플레이어 정착지로 운반해야 개봉할 수 있습니다.</MaidnoidAdventures_OpenRemnantCacheHomeOnly>
+  <MaidnoidAdventures_RemnantCacheNoRoom>보상을 꺼낼 공간이 없습니다.</MaidnoidAdventures_RemnantCacheNoRoom>
+  <MaidnoidAdventures_RemnantCacheOpened>{0}을 회수했습니다.</MaidnoidAdventures_RemnantCacheOpened>
+  <MaidnoidAdventures_UnicaCacheChoiceComponents>정밀 부품 선별: 고급 부품 8개</MaidnoidAdventures_UnicaCacheChoiceComponents>
+  <MaidnoidAdventures_UnicaCacheChoicePersona>봉인 인격 자료: AI 인격 코어 1개</MaidnoidAdventures_UnicaCacheChoicePersona>
+  <MaidnoidAdventures_UnicaCacheChoiceSubcores>원본 자산 보관함: 고급 서브코어 2개</MaidnoidAdventures_UnicaCacheChoiceSubcores>
+  <MaidnoidAdventures_ShenlongCacheChoicePlasteel>장갑재 보관함: 플라스틸 200개</MaidnoidAdventures_ShenlongCacheChoicePlasteel>
+  <MaidnoidAdventures_ShenlongCacheChoiceUranium>반응로 보관함: 우라늄 300개</MaidnoidAdventures_ShenlongCacheChoiceUranium>
+  <MaidnoidAdventures_ShenlongCacheChoiceAntigrain>공성 병기고: 반물질탄두 2개</MaidnoidAdventures_ShenlongCacheChoiceAntigrain>
+</LanguageData>

@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 3편 - 첫 순찰\n\n목표: 유니카 정찰 캠프의 암호화 현장 단말기 해킹\n예상 전력: 소규모 정찰대\n작전 기한: 없음\n현장 회수품: 라이언하트 코어 1개, 기본 서브코어와 산업 부품 소량\n진행 보상: 통신 기록 확보, 1장 4편 보급 차단 개방\n권장 편제: 솔티라이언과 댄디라이언 현지 분대\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions]\n\n“첫 순찰은 가볍게 가자. 단말기만 열면 돼. 싸움이 커지기 전에 기록이랑 압류 코어 챙겨서 돌아오는 거야.”\n\n적을 모두 쓰러뜨리지 않아도 됩니다. 단말기 해킹을 마치면 즉시 철수할 수 있습니다.</li>
+        <li>questDescription->1장 3편 - 첫 순찰\n\n목표: 유니카 정찰 캠프의 암호화 현장 단말기 해킹\n현장 회수품: 라이언하트 코어 1개, 기본 서브코어 2개, 부품 6개\n진행 보상: 정찰 통신 기록 확보, 1장 4편 개방\n권장 편제: 솔티라이언과 댄디라이언 현지 분대\n\n소규모 정찰대가 지키는 캠프이며 작전 기한은 없습니다. 적을 모두 쓰러뜨리지 않아도 단말기 해킹을 마치면 완료되니, 회수품을 챙겨 바로 철수해도 됩니다.\n\n첫 현지 분대가 완성되자 솔티라이언은 정착지 주변을 훑던 유니카 정찰 신호 하나를 골라 냈습니다. 이동로와 메크 통제 대역을 기록하는 소형 캠프입니다.\n\n[allSitePartsDescriptions]\n\n"첫 순찰은 가볍게 가자. 단말기만 열면 돼. 싸움이 커지기 전에 기록이랑 압류 코어 챙겨서 돌아오는 거야."</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -35,12 +35,12 @@
           <curve>
             <points>
               <li>35,35</li>
-              <li>175,120</li>
-              <li>300,210</li>
-              <li>600,420</li>
-              <li>1000,700</li>
-              <li>2000,1400</li>
-              <li>2500,1750</li>
+              <li>175,144</li>
+              <li>300,252</li>
+              <li>600,504</li>
+              <li>1000,840</li>
+              <li>2000,1680</li>
+              <li>2500,2100</li>
             </points>
           </curve>
         </li>
@@ -87,7 +87,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>첫 순찰 완료</label>
-                <text>정찰 캠프의 통신 기록을 확보했습니다. 그 안에는 유니카 보급대가 잠시 머무는 중계 좌표가 남아 있습니다.\n\n“좋아, 다들 첫 출동치고 움직임 괜찮았어. 여기 좌표 봐. 큰 회수대가 오기 전에 보급대부터 치면 되겠네.”</text>
+                <text>정찰 캠프의 통신 기록을 확보했습니다. 그 안에는 유니카 보급대가 잠시 머무는 중계 좌표가 남아 있습니다.\n\n"좋아, 다들 첫 출동치고 움직임 괜찮았어. 여기 좌표 봐. 큰 회수대가 오기 전에 보급대부터 치면 되겠네."</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
                 <inSignalSuccess>ScoutRecordsHacked</inSignalSuccess>
@@ -103,6 +103,7 @@
       </nodes>
     </root>
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <conditionSucceedQuests>
@@ -138,7 +139,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 4편 - 보급 차단\n\n목표: 유니카 보급 중계 거점의 적대 세력을 전부 무력화\n예상 전력: 정찰 캠프보다 두터운 보급대 호위 병력\n작전 기한: 없음\n현장 회수품: 라이언하트 코어 1개, 기본 서브코어, 산업 부품, 하역 대기 물자\n진행 보상: 하역표 확보, 1장 5편 첫 현지 전선 개방\n권장 편제: 라이언하트 현지 분대 전원\n\n정찰 기록에는 유니카 회수대가 정착지로 오기 전에 탄약과 감정 장비를 넘겨받는 임시 보급 중계 거점이 표시되어 있습니다. 이곳을 치면 회수대의 이동 시점과 압류 목록을 먼저 확인할 수 있습니다.\n\n[allSitePartsDescriptions]\n\n“이번에는 전부 쓰러뜨려야 해. 첫 순찰보다 수가 많으니까 다친 애는 억지로 데려가지 말고. 하역표랑 넘겨지기 전 코어까지 챙기면 바로 돌아오는 거야.”</li>
+        <li>questDescription->1장 4편 - 보급 차단\n\n목표: 유니카 보급 중계 거점의 적대 세력을 전부 무력화\n현장 회수품: 라이언하트 코어 1개, 기본 서브코어 3개, 부품 10개, 산업 의약품 8개, 플라스틸 40개\n진행 보상: 하역표 확보, 1장 5편 개방\n권장 편제: 라이언하트 현지 분대 전원\n\n정찰 캠프보다 두터운 보급대 호위 병력이 있으며 작전 기한은 없습니다. 쓰러지거나 지도를 떠난 적도 무력화로 인정됩니다.\n\n정찰 기록에는 유니카 회수대가 정착지로 오기 전에 탄약과 감정 장비를 넘겨받는 임시 보급 중계 거점이 표시되어 있습니다. 이곳을 치면 회수대의 이동 시점과 압류 목록을 먼저 확인할 수 있습니다.\n\n[allSitePartsDescriptions]\n\n"이번에는 전부 쓰러뜨려야 해. 첫 순찰보다 수가 많으니까 다친 애는 억지로 데려가지 말고. 하역표랑 넘겨지기 전 코어까지 챙기면 바로 돌아오는 거야."</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -159,12 +160,12 @@
           <curve>
             <points>
               <li>35,35</li>
-              <li>175,155</li>
-              <li>300,270</li>
-              <li>600,540</li>
-              <li>1000,900</li>
-              <li>2000,1800</li>
-              <li>2500,2250</li>
+              <li>175,186</li>
+              <li>300,324</li>
+              <li>600,648</li>
+              <li>1000,1080</li>
+              <li>2000,2160</li>
+              <li>2500,2700</li>
             </points>
           </curve>
         </li>
@@ -204,7 +205,7 @@
               <li Class="QuestNode_Letter">
                 <letterDef>PositiveEvent</letterDef>
                 <label>유니카 보급선 차단</label>
-                <text>보급 중계 거점이 정리되었습니다. 하역표에는 현지 생산 기록, 배양 기체, ST-01 접속 자산을 한꺼번에 압류하라는 지시가 적혀 있습니다.\n\n보급품 일부는 이미 빠져나갔지만 회수대의 이동 시점과 지휘 신호는 남아 있습니다.\n\n“이 표만 있으면 충분해. 돌아가서 애들부터 손보고, 저 회수대 맞을 준비하자.”</text>
+                <text>보급 중계 거점이 정리되었습니다. 하역표에는 현지 생산 기록, 배양 기체, ST-01 접속 자산을 한꺼번에 압류하라는 지시가 적혀 있습니다.\n\n보급품 일부는 이미 빠져나갔지만 회수대의 이동 시점과 지휘 신호는 남아 있습니다.\n\n"이 표만 있으면 충분해. 돌아가서 애들부터 손보고, 저 회수대 맞을 준비하자."</text>
               </li>
               <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
                 <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
@@ -220,6 +221,7 @@
       </nodes>
     </root>
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <conditionSucceedQuests>
@@ -254,7 +256,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 5편 - 첫 현지 전선\n\n해야 할 일\n- 솔티라이언이 전선 보고를 마칠 때까지 12시간 기다리기\n- 그동안 분대를 재충전하고 손상된 장비와 방어선 정비\n\n두 번의 원정을 마친 솔티라이언이 댄디라이언들의 정비표와 전투 기록을 정리하고 있습니다. 보급선을 잃은 유니카 회수대가 아직 물러나지 않았으니, 다음 경고가 오기 전에 준비를 마쳐야 합니다.</li>
+        <li>questDescription->1장 5편 - 첫 현지 전선\n\n목표: 솔티라이언이 전선 보고를 마칠 때까지 12시간 대기\n진행 보상: 1장 6편 개방\n\n이 시간 동안 분대를 재충전하고 손상된 장비와 방어선을 정비해 두세요. 다음 편은 정착지 방어전입니다.\n\n두 번의 원정을 마친 솔티라이언이 댄디라이언들의 정비표와 전투 기록을 정리하고 있습니다. 보급선을 잃은 유니카 회수대가 아직 물러나지 않았으니, 다음 경고가 오기 전에 준비를 마쳐야 합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -273,7 +275,7 @@
           <inSignal>LocalFrontDeclared</inSignal>
           <letterDef>ThreatSmall</letterDef>
           <label>라이언하트 첫 현지 전선</label>
-          <text>솔티라이언이 두 댄디라이언의 정비·교대·엄호 기록을 한 장에 정리했습니다.\n\n“댄디 둘 다 첫 원정을 잘 버텼네. 이제 정말 내 부대라고 불러도 되겠다. 그런데 유니카 쪽 신호가 아직 남아 있어. 회수대 반장이 남은 인원을 직접 끌고 오는 모양이야.”\n\n유니카 회수대가 정착지로 향하고 있습니다. 다음 임무에는 공격 전 준비 시간이 있습니다.</text>
+          <text>솔티라이언이 첫 댄디라이언의 정비와 엄호 기록을 한 장에 정리했습니다.\n\n"우리 첫 댄디가 원정을 잘 버텼네. 이제 정말 내 부대라고 불러도 되겠다. 그런데 유니카 쪽 신호가 아직 남아 있어. 회수대 반장이 남은 인원을 직접 끌고 오는 모양이야."\n\n유니카 회수대가 정착지로 향하고 있습니다. 다음 임무에는 공격 전 준비 시간이 있습니다.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>LocalFrontDeclared</inSignal>
@@ -312,12 +314,12 @@
     <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules>
       <rulesStrings>
-        <li>questName->심문과 잔해 분석</li>
+        <li>questName->회수대 통신 기록 분석</li>
       </rulesStrings>
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 7편 - 심문과 잔해 분석\n\n해야 할 일\n- 분석이 끝날 때까지 1일 기다리기\n\n솔티라이언이 회수대의 통신 장비와 반장이 휴대하던 라이언하트 서브코어를 살펴보고 있습니다. 반장을 생포했다면 직접 심문하고, 놓쳤다면 파손된 장비와 통신 기록을 복원합니다.\n\n두 경로 모두 다음 임무에 필요한 정보가 나옵니다. 생포에 성공했다면 반장이 알고 있던 사정이 보고서에 조금 더 자세히 남습니다.</li>
+        <li>questDescription->1장 7편 - 회수대 통신 기록 분석\n\n목표: 솔티라이언의 분석이 끝날 때까지 1일 대기\n진행 보상: 신 셴롱 비행 편대 식별값 복원, 1장 8편 개방\n\n솔티라이언이 하운드가 남긴 통신 기록과 회수한 라이언하트 코어를 분석하고 있습니다. 기록에 남은 비행 편대 식별값을 복원하면 다음 임무의 실마리를 얻을 수 있습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -372,7 +374,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 8편 - 현지 전선 보고\n\n해야 할 일\n- 인간 정착민 선택\n- 플레이어 소속 솔티라이언, 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기 우클릭\n- 정착민이 대상에게 직접 이동해 준비 완료 승인\n\n회수대의 기록에서 신 셴롱 비행 편대의 접근 신호가 발견되었습니다. 솔티라이언은 정착지 준비가 끝날 때까지 신호에 답하지 않고 기다립니다. 승인을 마치기 전에는 다음 경고와 전투가 시작되지 않습니다.</li>
+        <li>questDescription->1장 8편 - 현지 전선 보고\n\n목표: 메크링크를 지닌 통제관이 플레이어 소속 솔티라이언이나 메크링크 보유자에게 직접 가서 준비 완료 승인\n진행 보상: 1장 9편 개방\n\n메크링크를 지닌 통제관을 선택한 뒤 솔티라이언이나 메크링크 보유자(자기 자신 포함)를 우클릭하세요. 승인하기 전에는 다음 경고와 전투가 시작되지 않으니, 방어 준비를 마친 뒤 승인하면 됩니다.\n\n회수대의 기록에서 신 셴롱 비행 편대의 접근 신호가 발견되었습니다. 솔티라이언은 정착지 준비가 끝날 때까지 신호에 답하지 않고 기다립니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -388,7 +390,7 @@
           <inSignal>FrontReportReady</inSignal>
           <letterDef>NeutralEvent</letterDef>
           <label>전선 보고 승인</label>
-          <text>준비 완료 승인이 전달되자 솔티라이언이 감춰 두었던 비행 신호를 지휘망에 띄웁니다.\n\n“좋아, 다들 준비됐지? 이제 저쪽도 우리가 보고 있다는 걸 알려 주자.”\n\n다음 경고가 뜨면 비행 편대가 정착지를 향해 움직입니다. 경고 뒤 며칠 동안 방어를 준비할 수 있습니다.</text>
+          <text>준비 완료 승인이 전달되자 솔티라이언이 감춰 두었던 비행 신호를 지휘망에 띄웁니다.\n\n"좋아, 다들 준비됐지? 이제 저쪽도 우리가 보고 있다는 걸 알려 주자."\n\n다음 경고가 뜨면 비행 편대가 정착지를 향해 움직입니다. 경고 뒤 며칠 동안 방어를 준비할 수 있습니다.</text>
         </li>
         <li Class="QuestNode_End">
           <inSignal>FrontReportReady</inSignal>

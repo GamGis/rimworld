@@ -1,0 +1,93 @@
+[h1]Special Production Adjuster[/h1]
+
+바닐라와 모드의 인간형 종족·동물을 대상으로, [b]생산량[/b]과 [b]바이옴 출현[/b]을 세밀하게 조절하는 모드입니다. 조련은 꽤 매력적인 요소라고 생각하는데, 다양한 문제 때문에 홀대받는 것이 아쉬워서 만들어 보았습니다.
+우유·알·털·깃털처럼 몸에서 자원을 생산하는 존재들의 생산량을 모드 설정에서 대상별로 맞출 수 있습니다.
+이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
+
+[h2]생산 조절[/h2]
+
+[list]
+[*]생산 기능을 가진 대상마다 [b]생산량 배율[/b]과 [b]생산 속도 배율[/b]을 따로 정할 수 있습니다. 1.1배, 1.5배 같은 소수 배율도 그대로 반영됩니다.
+[*]우유, 알, 털뿐 아니라 일정 주기로 물건을 만들어 내는 모드 생산도 자동으로 인식합니다. 예: 밀리라 깃털, 드라고니안 털 등.
+[*]Giver 모드의 허브티 채집 속도도 조절할 수 있습니다.
+[/list]
+
+[h2]적용 대상[/h2]
+
+모드 이름처럼 [b]각별한 존재[/b]에게만 적용됩니다.
+
+[list]
+[*][b]인간형 종족[/b]: 정착지에 있는 인간형 종족은 모두 적용됩니다.
+[*][b]동물[/b]: 정착민과 [b]유대[/b]를 맺은 개체에게만 적용됩니다. 유대가 없는 소나 닭에게는 배율이 적용되지 않습니다.
+[*]설정 창의 생산 목록에는 지금 지도에 있는 인간형 종족과, 유대를 맺은 개체가 있는 동물 종만 나타납니다. 게임을 불러온 상태에서 설정하세요.
+[/list]
+
+[h2]바이옴 출현 편집[/h2]
+
+설정에서 [b]모든 동물 표시[/b]를 켜면 유대와 상관없이 바닐라·모드 동물의 서식지를 바꿀 수 있습니다.
+
+[list]
+[*]원래 서식지, 모든 바이옴, 특정 바이옴 선택 중에서 고를 수 있습니다.
+[*]등장 빈도 배율을 조절할 수 있습니다.
+[/list]
+
+[h2]요구 모드[/h2]
+
+[list]
+[*]Harmony
+[/list]
+
+[h2]선택 연동[/h2]
+
+[list]
+[*]동물 계열 모드가 설치되어 있으면 해당 모드의 특수 생산도 함께 조절할 수 있습니다. 없어도 정상 동작합니다.
+[/list]
+
+[i]RimWorld 1.6과 1.7 언스테이블을 지원합니다. 오류나 추가했으면 하는 생산 종류가 있으면 댓글로 알려주세요.[/i]
+
+[h1]Special Production Adjuster[/h1]
+
+A mod for finely tuning the [b]production output[/b] and [b]biome spawns[/b] of vanilla and modded humanlike races and animals. Animal handling is one of RimWorld's more charming systems, and it often gets sidelined by various problems, so I made this to give it more room.
+For anything that produces resources from its body, such as milk, eggs, wool, and feathers, you can adjust the output for each target in the mod settings.
+This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
+
+[h2]Production[/h2]
+
+[list]
+[*]Set a [b]yield multiplier[/b] and a [b]production speed multiplier[/b] for each target that produces something. Fractional values like 1.1x and 1.5x apply as configured.
+[*]Milk, eggs, and wool are covered, and modded products made on an interval are recognized automatically, such as Milira feathers and Dragonian wool.
+[*]The herbal tea gathering speed from the Giver mod can be adjusted as well.
+[/list]
+
+[h2]What It Applies To[/h2]
+
+As the name says, it applies only to [b]special[/b] ones.
+
+[list]
+[*][b]Humanlike races[/b]: every humanlike race in your colony.
+[*][b]Animals[/b]: only animals [b]bonded[/b] to a colonist. Unbonded cows or chickens are not affected.
+[*]The production list in the settings shows only humanlike races on the current map and animal species with at least one bonded member. Configure it with a game loaded.
+[/list]
+
+[h2]Biome Spawn Editing[/h2]
+
+Turn on [b]show all animals[/b] in the settings to change where vanilla and modded animals live, regardless of bonds.
+
+[list]
+[*]Choose between the original habitat, all biomes, or specific biomes.
+[*]Adjust the spawn frequency multiplier.
+[/list]
+
+[h2]Required Mods[/h2]
+
+[list]
+[*]Harmony
+[/list]
+
+[h2]Optional Integration[/h2]
+
+[list]
+[*]If animal-related mods are installed, their special production can be tuned as well. Works fine without them.
+[/list]
+
+[i]Supports RimWorld 1.6 and 1.7 unstable. If you hit an error, or want a production type added, let me know in the comments.[/i]

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti">
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti,silversol.steelvivian">
     <defName>MaidnoidAdventures_SideStory_TechReginaTiki</defName>
     <label>마지막 나사</label>
     <description>테크레기나와 티키가 오래된 저가형 설계 기록을 함께 점검합니다. 두 오리지널 기체가 같은 정착지에 있어야 합니다.</description>
@@ -155,6 +155,16 @@
       <li>MaidnoidOriginal_Mayumi</li>
       <li>MaidnoidOriginal_Azurtrail</li>
     </requiredOriginals>
+    <requiredOriginalForms>
+      <li>
+        <lineage>MaidnoidOriginal_Mayumi</lineage>
+        <pawnDef>Mech_Harvester</pawnDef>
+      </li>
+    </requiredOriginalForms>
+    <requiredCompletedStories>
+      <li>MaidnoidAdventures_SideStory_MayumiHarvester</li>
+    </requiredCompletedStories>
+    <hideUntilUnlocked>true</hideUntilUnlocked>
     <workerClass>MaidnoidAdventures.HarvesterChaserSideStoryWorker</workerClass>
     <iconThing>Mech_Chaser</iconThing>
     <rewardLineage>MaidnoidOriginal_Mayumi</rewardLineage>
@@ -167,17 +177,16 @@
   <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.magna">
     <defName>MaidnoidAdventures_SideStory_PrimeraRedKnight</defName>
     <label>같은 손의 다음 일</label>
-    <description>모르건의 전술 파견으로 확보한 레드나이트 기체와 프리메라의 기억을 하나의 현장 의료 규격으로 통합합니다. 두 오리지널 기체가 같은 정착지에 있어야 합니다.</description>
+    <description>모르건의 전술 파견에서 확보한 레드나이트 규격 권한을 살펴본 프리메라가, 지금까지의 기억과 관계를 간직한 채 자신의 다음 기체를 선택합니다. 프리메라 오리지널 한 기만 필요합니다.</description>
     <primaryLineage>MaidnoidOriginal_Primera</primaryLineage>
     <requiredOriginals>
       <li>MaidnoidOriginal_Primera</li>
-      <li>MaidnoidOriginal_RedKnight</li>
     </requiredOriginals>
     <workerClass>MaidnoidAdventures.PrimeraRedKnightSideStoryWorker</workerClass>
     <iconThing>Mech_RedKnight</iconThing>
     <rewardLineage>MaidnoidOriginal_Primera</rewardLineage>
     <integrationFrom>Mech_Primera</integrationFrom>
-    <integrationTargetLineage>MaidnoidOriginal_RedKnight</integrationTargetLineage>
+    <integrationTo>Mech_RedKnight</integrationTo>
     <requiredMorganGrantField>RKgrant</requiredMorganGrantField>
     <requiredForEnding>true</requiredForEnding>
   </MaidnoidAdventures.MaidnoidSideStoryDef>
@@ -199,6 +208,7 @@
     <requiredCompletedStories>
       <li>MaidnoidAdventures_SideStory_ConstiSisti</li>
     </requiredCompletedStories>
+    <hideUntilUnlocked>true</hideUntilUnlocked>
     <workerClass>MaidnoidAdventures.SistiMistiSideStoryWorker</workerClass>
     <iconThing>Mech_Misti</iconThing>
     <rewardLineage>MaidnoidOriginal_Consti</rewardLineage>
@@ -209,7 +219,7 @@
     <requiredForEnding>true</requiredForEnding>
   </MaidnoidAdventures.MaidnoidSideStoryDef>
 
-  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti">
+  <MaidnoidAdventures.MaidnoidSideStoryDef MayRequire="silversol.consti,Ludeon.RimWorld.Royalty">
     <defName>MaidnoidAdventures_SideStory_StrixPorterline</defName>
     <label>눈을 감아도 되는 밤</label>
     <description>스트릭스가 빠르다는 이유로 혼자 모든 밤을 떠안지 않고, 일을 나누는 포터라인 기체를 스스로 선택합니다. 스위피 계보 오리지널의 현재 기체가 스트릭스여야 합니다.</description>
@@ -226,6 +236,7 @@
     <requiredCompletedStories>
       <li>MaidnoidAdventures_SideStory_SweepyStrix</li>
     </requiredCompletedStories>
+    <hideUntilUnlocked>true</hideUntilUnlocked>
     <workerClass>MaidnoidAdventures.StrixPorterlineSideStoryWorker</workerClass>
     <iconThing>Mech_Porterline</iconThing>
     <rewardLineage>MaidnoidOriginal_Sweepy</rewardLineage>

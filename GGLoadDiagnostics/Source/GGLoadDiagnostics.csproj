@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <TargetFramework Condition="'$(RimWorldVersion)' == '1.7'">net10.0</TargetFramework>
+    <Separate17Binary>true</Separate17Binary>
+    <AssemblyName>GGLoadDiagnostics.FloorTrace</AssemblyName>
+    <RootNamespace>GGLoadDiagnostics.FloorTrace</RootNamespace>
+    <OutputPath>Assemblies</OutputPath>
+    <OutputPath Condition="'$(RimWorldVersion)' == '1.7'">Assemblies17</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RimWorldVersion)' != '1.7'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" PrivateAssets="all" />
+    <Reference Include="0Harmony">
+      <HintPath>../../MoreRaces/Source/Assemblies/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RimWorldVersion)' == '1.7'">
+    <Reference Include="Assembly-CSharp"><HintPath>C:/Program Files (x86)/Steam/steamapps/common/RimWorld/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>C:/Program Files (x86)/Steam/steamapps/common/RimWorld/UnityStubs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Waylith.UnityCompat"><HintPath>C:/Program Files (x86)/Steam/steamapps/common/RimWorld/Waylith.UnityCompat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/2009463077/1.7/Assemblies/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

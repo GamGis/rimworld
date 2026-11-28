@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef MayRequire="silversol.azur">
+    <defName>MaidnoidAdventures_LegacyFinalStronghold</defName>
+    <label>두 유산의 공동 거점</label>
+    <description>유니카 재건 선단과 신 셴롱 상회가 셰퍼디의 원본 코어를 두고 마지막 공동 작전을 벌이는 거대 전초기지입니다. 협력 신호 아래에는 서로를 먼저 배신하려는 사격 명령이 겹쳐 있습니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중</approachingReportString>
+    <arrivedLetter>두 유산의 공동 거점에 도착했습니다. 유니카 방어선 너머로 신 셴롱 강하 신호가 겹치기 시작합니다.</arrivedLetter>
+    <arrivedLetterDef>ThreatBig</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags><li>MaidnoidAdventures_LegacyFinalStronghold</li></tags>
+  </SitePartDef>
+  <GenStepDef MayRequire="silversol.azur">
+    <defName>MaidnoidAdventures_LegacyFinalStronghold</defName>
+    <linkWithSite>MaidnoidAdventures_LegacyFinalStronghold</linkWithSite>
+    <order>400</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_UnicaFleetDirector</requiredKind>
+      <deployFactionLeader>true</deployFactionLeader>
+      <minRetinuePoints>180</minRetinuePoints>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="silversol.azur">
+    <defName>MaidnoidAdventures_LegacyFinalStrongholdPower</defName>
+    <linkWithSite>MaidnoidAdventures_LegacyFinalStronghold</linkWithSite>
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
+  </GenStepDef>
+</Defs>

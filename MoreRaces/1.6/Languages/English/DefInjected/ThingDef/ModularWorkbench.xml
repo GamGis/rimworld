@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModularWorkbench_IntegratedWorkbench.label>modular integrated workbench</ModularWorkbench_IntegratedWorkbench.label>
+  <ModularWorkbench_IntegratedWorkbench.description>A large workbench that installs packed production benches as internal modules and makes their ordinary recipes available from one station. Installed workbenches remain intact and can be ejected at any time.\n\nWith Quality Workbenches, each recipe uses the highest quality speed multiplier among installed modules that provide it. The integrated workbench's own quality bonus does not stack with it.</ModularWorkbench_IntegratedWorkbench.description>
+</LanguageData>

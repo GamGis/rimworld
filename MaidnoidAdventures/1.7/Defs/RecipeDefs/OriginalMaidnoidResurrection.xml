@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef Name="MaidnoidOriginalResurrectionBase" ParentName="BaseMechanoidResurrectionRecipe" Abstract="True">
+    <label>오리지널 기체 소생</label>
+    <description>회수한 오리지널 메이드노이드의 동일 개체를 복구합니다.</description>
+    <jobString>오리지널 기체를 소생하는 중.</jobString>
+    <displayPriority>510</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MaidnoidOriginalResurrectionBase">
+    <defName>MaidnoidAdventures_ResurrectOriginalLight</defName>
+    <label>경량 오리지널 기체 소생</label>
+    <description>회수한 경량 오리지널 메이드노이드의 동일 개체를 복구합니다.</description>
+    <ingredients>
+      <li><filter><categories><li>Corpses</li></categories><thingDefs><li>MaidnoidAdventures_OriginalIdentityBackup</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>50</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidOriginalResurrectionExtension"><weightClass>Light</weightClass></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MaidnoidOriginalResurrectionBase">
+    <defName>MaidnoidAdventures_ResurrectOriginalMedium</defName>
+    <label>중형 오리지널 기체 소생</label>
+    <description>회수한 중형 오리지널 메이드노이드의 동일 개체를 복구합니다.</description>
+    <ingredients>
+      <li><filter><categories><li>Corpses</li></categories><thingDefs><li>MaidnoidAdventures_OriginalIdentityBackup</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>100</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentIndustrial</li></thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidOriginalResurrectionExtension"><weightClass>Medium</weightClass></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MaidnoidOriginalResurrectionBase">
+    <defName>MaidnoidAdventures_ResurrectOriginalHeavy</defName>
+    <label>대형 오리지널 기체 소생</label>
+    <description>회수한 대형 오리지널 메이드노이드의 동일 개체를 복구합니다.</description>
+    <ingredients>
+      <li><filter><categories><li>Corpses</li></categories><thingDefs><li>MaidnoidAdventures_OriginalIdentityBackup</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>200</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentSpacer</li></thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidOriginalResurrectionExtension"><weightClass>Heavy</weightClass></li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef ParentName="MaidnoidOriginalResurrectionBase">
+    <defName>MaidnoidAdventures_ResurrectOriginalUltraheavy</defName>
+    <label>초대형 오리지널 기체 소생</label>
+    <description>회수한 초대형 오리지널 메이드노이드의 동일 개체를 복구합니다.</description>
+    <ingredients>
+      <li><filter><categories><li>Corpses</li></categories><thingDefs><li>MaidnoidAdventures_OriginalIdentityBackup</li></thingDefs></filter><count>1</count></li>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>300</count></li>
+      <li><filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter><count>2</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs><li>Steel</li><li>ComponentSpacer</li></thingDefs>
+    </fixedIngredientFilter>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidOriginalResurrectionExtension"><weightClass>UltraHeavy</weightClass></li>
+    </modExtensions>
+  </RecipeDef>
+</Defs>

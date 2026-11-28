@@ -97,10 +97,27 @@ namespace CozyCompanions
             return MascotDefNames.Contains(kind.race.defName);
         }
 
+        // Pawn.Drafted, IsColonistPlayerControlled, HealthScale 패치가 모든 폰마다 이 판정을
+        // 부른다. 이름 문자열은 찾을 때마다 해시를 새로 계산하므로, Def가 다 읽힌 뒤에는
+        // Def 참조 집합으로 찾는다.
+        private static HashSet<ThingDef> mascotDefs;
+
         public static bool IsMascot(ThingDef race)
         {
             if (race == null) return false;
-            return MascotDefNames.Contains(race.defName);
+            if (mascotDefs == null)
+            {
+                if (!PlayDataLoader.Loaded) return MascotDefNames.Contains(race.defName);
+
+                var resolved = new HashSet<ThingDef>();
+                foreach (string defName in MascotDefNames)
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                    if (def != null) resolved.Add(def);
+                }
+                mascotDefs = resolved;
+            }
+            return mascotDefs.Contains(race);
         }
 
         public static bool MascotExistsOnMap(Map map, string raceDefName)
@@ -137,11 +154,34 @@ namespace CozyCompanions
 
             int now = Find.TickManager.TicksGame;
             MaskCacheEntry entry;
+            bool hasEntry = maskCache.TryGetValue(map.uniqueID, out entry);
             // now < entry.tick은 다른 세이브에서 남은 항목이므로 무효 처리
-            if (maskCache.TryGetValue(map.uniqueID, out entry)
+            if (hasEntry
                 && now >= entry.tick && now - entry.tick < MaskCacheStaleTicks)
             {
                 return entry.mask;
+            }
+
+            // 주 스레드가 아니면 재계산하지 않는다.
+            //
+            // 1.6은 `map.mapPawns` 접근을 주 스레드로 제한한다. 목록을 풀에서
+            // 꺼내 쓰기 때문에 다른 스레드가 건드리면 엉뚱한 곳에서 수정 예외가
+            // 난다. 여기서 무시하고 읽으면
+            // `Accessing map pawns off main thread` 가 그대로 터진다.
+            //
+            // 그리고 maskCache 는 평범한 Dictionary 라, 여러 스레드가 동시에
+            // 쓰면 예외보다 더 나쁜 사전 손상이 난다.
+            //
+            // 이 경로는 우리가 부르는 자리가 아니다. 얼굴 애니메이션 계열 최적화
+            // 모드가 그리기 작업을 병렬로 돌리면서 폰의 기분 생각을 읽고, 그
+            // 과정에서 상황 생각이 재계산되며 여기까지 들어온다. 그 조합에서만
+            // 생기는 일이라 우리가 막는 편이 싸다.
+            //
+            // 낡은 값이라도 있으면 그것을 쓰고, 없으면 0을 돌려준다. 실제 기분
+            // 계산은 주 스레드에서 다시 이뤄지므로 표시가 한 박자 늦을 뿐이다.
+            if (!UnityData.IsInMainThread)
+            {
+                return hasEntry ? entry.mask : 0;
             }
 
             int mask = 0;

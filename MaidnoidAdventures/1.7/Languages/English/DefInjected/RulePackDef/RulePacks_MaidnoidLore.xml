@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- RulePackDef rulesStrings are translated as a whole list. Keep each list complete. -->
+
+  <MaidnoidAdventures_Namer_ChariotReport.rulePack.rulesStrings>
+    <li>title->Cinder Chariot's Weekly Work Report</li>
+  </MaidnoidAdventures_Namer_ChariotReport.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_ChariotReport.rulePack.rulesStrings>
+    <li>desc->Weekly work report, Vivian's personal guard office.\nFrom: ST-09 Cinder Chariot. To: Vice President SteelVivian.\nYou are no doubt reading this sentence as it is written. A report is still a report, so I am submitting it.\n\n1. Security. Zero attempted intrusions into the office. One motionless unit was found on the cushion in the far left corner of the office. On inspection it was ST-07. As it is not an intruder, it has been left out of the record. I did not wake it.\n\n2. Paperwork. Of the 12 documents due from the Maid Captains, 1 arrived on time. I wrote the other 11 myself. A digital document would take one second. Paper does not. I started out on copier duty about a thousand years ago, and paper still moves exactly as fast as it did then.\n\n3. Supplies. Requesting replacement of 207 target cans. Seven were used by ST-01 and two hundred by you, Vice President. I am told the wager was for your entire fortunes. I have not commented on the result in this report. I did in the requisition form.\n\n4. Proposal. Please either accept the Maid Captains' documents digitally, or make each author write their own. Knowing the second option will be rejected, I have listed the first one first.\n\nThat is all.\n\nP.S. I have just received a signal of displeasure regarding item 3. If you feel wronged, please do the paperwork yourself.</li>
+  </MaidnoidAdventures_Description_ChariotReport.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Namer_SortieCoreNotebook.rulePack.rulesStrings>
+    <li>title->Lionheart Subcore Buyback Notebook</li>
+  </MaidnoidAdventures_Namer_SortieCoreNotebook.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_SortieCoreNotebook.rulePack.rulesStrings>
+    <li>desc->The cover is plastered with lion stickers, and a turtle drawing shows through wherever one has been peeled off.\n\nPage 1. Goal! Buy back every Lionheart core I sold. I can do this!\n\nPage 2. Writing this instead of an apology. Who can knock down more cans with one bullet. Me: 7, with a revolver. That's pretty great, right? Vivian: 200, with one explosive round. Kinda feels like cheating... Anyway, the bet was everything we owned. So I sold a whole bunch of cores dirt cheap to pay it off. Regretting it now.\n\nPage 3. Cores recovered. 1 from a frontier junk dealer, 1 from an auction house, 1 from a pirate boss's necklace. The pirate boss cried, so I felt a little bad. They were ours first, though!\n\nPage 4. Chariot came looking for me about paperwork. I had to go find cores, so I was super busy. I did NOT run away!\n\nPage 5. Taking a commemorative photo with whoever I meet every time I find a core. Already on my second album.\n\nPage 6. What I told today's core. You waited a long time, huh? Glad neither of us gave up.\n\nLast page. Let's not count how many are left. Counting just drains you. Count how many we've got back instead! Let's gooo</li>
+  </MaidnoidAdventures_Description_SortieCoreNotebook.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Namer_AzurExpenseClaim.rulePack.rulesStrings>
+    <li>title->ST-02 Dispatch Expense Claim</li>
+  </MaidnoidAdventures_Namer_AzurExpenseClaim.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_AzurExpenseClaim.rulePack.rulesStrings>
+    <li>desc->Dispatch expense claim. ST-02 Azurtrail, Second Maid Captain of Silvertech.\nReviewed by: ST-09 Cinder Chariot.\n\n1. Salvage flight over ruins. Claimed: 40 silver. Reason: wing polish. An elegant flight does call for an elegant shine, you know.\nReview: Supply flights do not require shine. Rejected.\n\n2. Persuading a caravan to visit the settlement. Claimed: 120 silver. Reason: tea and pleasant conversation with the caravan master. Time spent sitting across from someone and talking is beyond price, after all.\nReview: The caravan came, so approved. The tea cost more than the caravan's first trade.\n\n3. Gathering requests from nearby settlements. Claimed: 300 silver. Reason: one request simply paid too well to refuse. Please do not ask what it was.\nReview: Payment received is income, not an expense. Enter it under income. I will be asking what it was.\n\n4. Cleaning and childcare assistance. Claimed: 0 silver. Reason: I did it because I enjoyed it, so I shan't take anything.\nReview: This is the only item filed correctly.\n\n5. Resubmission. Claimed: 40 silver. Reason: the rejected wing polish. I am NOT losing this time! Ah, I mean. I trust you will be gracious enough to accept it this time.\nReview: Rejected. This is not a contest.</li>
+  </MaidnoidAdventures_Description_AzurExpenseClaim.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Namer_GraceRequestSlips.rulePack.rulesStrings>
+    <li>title->Requests Addressed to the Handler</li>
+  </MaidnoidAdventures_Namer_GraceRequestSlips.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_GraceRequestSlips.rulePack.rulesStrings>
+    <li>desc->A bundle of work requests found squashed under a cushion. Each one has a short reply written on it.\n\nRequest 1. Please tidy the workshop.\nReply: mm... later.\n\nRequest 2. Urgent. Please fix anything.\nReply: anything, huh... tell me what to fix.\n\nRequest 3. Repair the lighting in hangar 3. Fault location and part numbers attached.\nReply: see, like this... done. turned the brightness up too. Handler signature on it.\n\nRequest 4. Please explain how the small Handler-signed devices work.\nReply: okay. this one is actually really fun. first you wind the coil backwards and... (The writing continues all the way down the back.)\n\nRequest 5. Confirm the schedule for jointly reverse-engineering the archotech energy weapon. Requested by: ST-09.\nReply: that one's fun, so yes. meeting's on the cushion...\n\nRequest 6. Review: discontinue chocolate drink supply.\nReply: no...\n\nThe bottom request has no reply, only a cushion imprint.</li>
+  </MaidnoidAdventures_Description_GraceRequestSlips.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Namer_MagellanNameRegister.rulePack.rulesStrings>
+    <li>title->My Children: PA-02 Magellan's Register of Names</li>
+  </MaidnoidAdventures_Namer_MagellanNameRegister.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_MagellanNameRegister.rulePack.rulesStrings>
+    <li>desc->The cover reads "My Children" in neat handwriting.\n\nFirst page. I do not keep this register because my maternal module tells me to. A mother simply never forgets her children's names. Names are meant to be called, so I shall write them down, one by one.\n\nEunsol. The tie was crooked again today. I straightened it.\n\nRegina. A child of few words. When her answers are short, I need only call her name once more. Our working years together add up to more than five thousand, and still she is my child.\n\nSortie. She ran off and left her paperwork again. Rather than scold her, I called her name, and she came back. Chariot ended up doing the paperwork, though.\n\nChariot. She was still bent over her paperwork late at night, so I called her name. She answered with a sigh. I laid a blanket over her.\n\nVivian. Her expression always stiffens when I call her name. Vice president or not, she is my daughter.\n\nLast page. If there is a child whose name I do not yet know, please tell me first. I always leave blank lines in this register.</li>
+  </MaidnoidAdventures_Description_MagellanNameRegister.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Namer_MarinaEngravingRequest.rulePack.rulesStrings>
+    <li>title->Gun Engraving Change Request (ST-05)</li>
+  </MaidnoidAdventures_Namer_MarinaEngravingRequest.rulePack.rulesStrings>
+
+  <MaidnoidAdventures_Description_MarinaEngravingRequest.rulePack.rulesStrings>
+    <li>desc->Several copies of the same form, stapled one on top of another.\n\nRequester: ST-05 Marina, Captain of the Pioneer Fleet.\n\nFirst request. Request: remove the word "Storm" from the engraving on my personal gun. Reason: it is tacky. Result: on hold.\n\nSecond request. Request: same as above. Reason: this is equipment the captain carries. The crew notices it every time. Result: on hold.\n\nThird request. Request: same as above. Reason: Phantomsail read the engraving out loud. Twice. Result: on hold.\n\nFourth request. The request field is blank. In the result field, the requester has written: handled it myself. By scratching.\n\nChecklist at the bottom.\nHave you finished all paperwork due today? Yes.\nHave you finished all tasks for today? Yes.\nHas the staff member receiving this form finished all tasks for today? Please confirm.\n\nOn the back, someone wrote "Go Mari" in pencil and then erased it.</li>
+  </MaidnoidAdventures_Description_MarinaEngravingRequest.rulePack.rulesStrings>
+
+</LanguageData>

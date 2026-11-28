@@ -96,7 +96,7 @@ Odyssey의 `MapPortal.GeneratePocketMap()`은 포켓맵을 만들기 직전에
 |---|---|---|
 | 침대 | `RestUtility.CanUseBedEver` 맨 첫 줄 `IsMechanoid` | 다음 줄 `Humanlike != bed_humanlike` 에서 또 걸림 |
 | 잡담 | `SocialInteractionUtility.CanInitiate/CanReceiveRandomInteraction` | 받는 쪽만 열면 대부분 동작 |
-| 말 걸기 | `Pawn_InteractionsTracker` 자체가 없음 | `AddComponentsForSpawn` 이 `RaceProps.IsFlesh` 일 때만 생성 |
+| 말 걸기 | `Pawn_InteractionsTracker` 자체가 없음 | `AddComponentsForSpawn` 이 `RaceProps.IsFlesh` 일 때만 생성. ML 은 추적기 없이 `MechInitiatedSocial` 로 우회 |
 | 수유 | `ChildcareUtility.CanFeed` 의 `Humanlike` | 산모 쪽 검사는 **여기 한 곳뿐** |
 | 젖 충전 | `HediffComp_Lactating.TryCharge` 가 `needs.food` 없으면 무동작 | 메카는 food need 가 없다 |
 | 침대 누운 각도 | `PawnRenderer.BodyAngle` 의 `pawn.RaceProps.Humanlike` | 안 열면 침대와 어긋나 가로로 눕는다 |
@@ -355,6 +355,15 @@ FindMod 는 모드 **이름**으로 찾는데 Biotech 의 About.xml 에는 `<nam
 
 ## 4. Def 와 번역
 
+### `WorkGiverDef.gerund`는 진행 상태가 아니라 우선 작업 메뉴 문구다
+
+바닐라 우클릭 작업 메뉴는 `PrioritizeGeneric`의 첫 자리에 `WorkGiverDef.gerund`를 넣는다. 한국어
+번역은 `우선 {1}{0}`으로 대상과 동작 사이에 공백도 조사를 넣을 자리도 없으므로, `gerund`가
+`(을)를 착유하기`, `에서 연구 협력 기록 작성하기`처럼 조사와 명령형을 함께 소유해야 한다. 조사 없이
+`착유하기`만 쓰면 `비비안착유하기`처럼 붙고, `착유하는 중`, `기록 작성 중`으로 쓰면 실제 작업 전의
+명령이 진행형으로 표시된다. 실제 진행 상태는 `JobDef.reportString`이나 제작법의 `jobString`이
+맡으므로 그쪽의 `...하는 중` 문구는 유지한다.
+
 ### 필수 기술 보철은 시작 헤디프를 대체하지 않는다
 
 `PawnKindDef.techHediffsRequired`와 `startingHediffs`는 서로 독립적으로 적용된다. 진짜 메크링크를
@@ -578,6 +587,16 @@ PlayerCanSell => tradeability == Sellable || All
   `적 종류 n명이 지키고 있는 전초기지` 번역 규칙을 재사용한다.
 - 개별 퀘스트마다 같은 설명 문장을 복사하지 않는다.
 
+### `GenStep_Power`는 발전기 배치를 보장하지 않는다
+
+1.6 `GenStep_Power.Generate`는 실행 당시 지도에 있는 전력 사용자만 검사한다.
+따라서 단말기·조명 같은 건물을 나중 단계에서 생성하면 전력망 대상에서 빠진다.
+전력 생성기는 각 사용자에서 반경 8칸 안의 지붕 없는 빈 자리에 태양광 발전기를
+놓으려 하며, 적합한 자리가 없으면 배터리만 남거나 전력원 없이 종료할 수 있다.
+고정형 거점에서는 모든 설비와 회수품 배치 뒤 전력 단계를 실행하고, 전력원을
+검사해 실패한 경우에만 빈 야외 공간에 발전기를 보충한 뒤 바닐라 전선 연결을
+재실행해야 한다. 이때 이미 발전기가 있는 전력망에는 중복 생성하지 않는다.
+
 ### 메카노이드 소생 RecipeDef만으로 커스텀 Bill을 고를 수 없다
 
 `BillUtility.MakeNewBill`은 `RecipeDef.mechResurrection`이 true면 무조건
@@ -720,6 +739,18 @@ Def가 둘 다 `Soil`이어도 의미는 다르다. 이전 것은 철거 뒤 돌
 원래 지형을 정말 얻지 못한 예외 경로의 대체값은 `Sand` 고정보다
 `MapGeneratorDef.defaultUnderGridTerrain`을 우선한다.
 
+### 중력선 출항은 `underGrid`를 원지도에 남긴다
+
+`GravshipUtility.GenerateGravship`은 함선 지형을 복사한 뒤 각 유효 하부구조 칸에
+`TerrainGrid.RemoveGravshipTerrainUnsafe`를 호출한다. 이 메서드는 `underGrid ?? topGrid`를
+원지도의 바닥으로 남긴다. 따라서 하부구조 위 지형을 다시 시공할 때 직전 시공층을 `underGrid`에
+넣으면, 출항 순간 그 지형이 함선 모양 자국으로 남는다.
+
+GG처럼 비-layerable 지형을 시공층으로 쓰는 경우에는 새 지형을 깔기 전 기존 `underGrid`가 있으면
+그 값을 계속 보존해야 한다. 궤도 지도에서 과거 저장에 이미 GG 토양/물이 under로 들어갔다면,
+출항 직전에 주변 `topGrid`의 비-GG 지형을 찾아 원래 우주·소행성 바닥으로 복구한다. 행성의 자연
+토양은 GG 토양과 같은 Def일 수 있으므로 이 구세이브 교정은 궤도 지도에만 적용한다.
+
 ### 메카 작업 종류는 Pawn이 아니라 종족 ThingDef에 저장된다
 
 메카가 수행할 수 있는 작업은 개별 Pawn 상태가 아니라 `ThingDef.race.mechEnabledWorkTypes`에 있고,
@@ -730,6 +761,18 @@ Def가 둘 다 `Soil`이어도 의미는 다르다. 이전 것은 철거 뒤 돌
 Def 로드 뒤 기본형 목록에서 빠진 항목만 결전형에 합치고, 결전형이 새로 얻은 작업은 그대로 둔다.
 작업 탭·도감이 첫 기체 스폰보다 먼저 열릴 수 있으므로 이 합치기는 Pawn 스폰 조정보다 Def 초기화
 시점에 한 번 수행하는 편이 안전하다. 원본 기본 우선순위가 따로 있는 작업만 그 우선순위도 복사한다.
+
+### 외부 모드의 고유 슬롯 불리언만으로 지급 완료를 판정하지 않는다
+
+SortieLion의 `SortieGameComponent.uniqueAvailableByDefName`은 다음 추첨 가능 여부이지, 해당 Pawn이
+실제로 지도에 도착했다는 영수증이 아니다. 포드 생성·후처리 중 예외가 났던 과거 저장에서는 Pawn과
+추적 ID가 모두 없는데도 값만 `false`로 남을 수 있다. 이 값을 지급 완료로 해석하면 이후 확정 파견이
+영구히 건너뛰어진다.
+
+확정 지급을 덧붙이는 모드는 실제 배치가 확인된 뒤 자기 소유의 저장 명단을 기록한다. 구버전 저장을
+이관할 때도 슬롯 불리언이나 도감 발견 목록을 사용하지 않고, 실제 살아 있거나 사망 상태로 남은 Pawn만
+완료로 옮긴다. 착륙 실패가 순서 중간 한 기체에만 생길 수 있으므로 뒤 기체가 존재한다고 앞 기체까지
+받았다고 역추론하지 않는다. 미지급으로 확인된 닫힌 슬롯은 다음 확정 파견 직전에만 되연다.
 
 ### 깨진 Tale은 제작 완료와 난수 상태를 함께 끊을 수 있다
 
@@ -765,6 +808,28 @@ taleless 생성으로 보낸다. 그러면 정상 Tale은 원래 경로를 그�
 avoid grid, 화재·지속 위험, 진영 비용과 문·충돌 비용은 `pathGridDirect`와 별도 입력이므로, 이동 비용만
 없앨 목적이라면 이 입력들을 그대로 둔다.
 
+### Hediff 표시 여부와 능력치 적용 여부는 별도다
+
+건강 탭은 `Hediff.Visible`이 `false`인 상태를 목록에서 제외하지만, `StatWorker`는 폰의
+`hediffSet.hediffs` 전체를 순회하며 현재 단계의 `statOffsets`와 `statFactors`를 읽고
+`Visible`을 확인하지 않는다. 따라서 장기 보상이나 회선 Hediff를 삭제하거나 하나의 거대한
+효과 Hediff로 합치지 않고, 원본 효과를 그대로 둔 채 목록 표시만 요약 기록으로 접을 수 있다.
+
+요약 기록이 없는 폰의 원본 Hediff까지 숨기면 정보가 통째로 사라질 수 있다. 표시 패치는 해당
+폰에 대응하는 요약 기록 Hediff가 실제로 붙어 있을 때만 원본 줄을 숨기고, 부상·재사용 대기시간·
+긴급 정지처럼 즉시 알아야 하는 일시 상태는 요약 대상에 넣지 않는다.
+
+### `LordJob_DefendBase`의 세 번째 인수는 반경이 아니라 공격 전환 지연이다
+
+1.6의 생성자 `LordJob_DefendBase(Faction, IntVec3, int, bool)`에서 세 번째 `int`는
+`delayBeforeAssault`다. 기본값 `25000`은 10시간 뒤 `LordToil_AssaultColony`로 넘어가게 하는
+틱 수이며, 200~300으로 줄이면 수비 반경이 좁아지는 것이 아니라 거의 즉시 거점을 버리고 돌격한다.
+
+실제 `DefendBase` DutyDef은 적 획득 25칸, 표적 유지 30칸, 평상시 배회 12칸과 기본 욕구 행동
+16칸을 별도로 사용한다. 넓거나 구획이 나뉜 기지를 하나의 `baseCenter`로만 방어시키면 병력이 중앙에
+모이므로, 구조화 거점은 하나의 Lord를 유지한 채 여러 `PawnDuty` 초점을 나눠 주는 LordToil이 적합하다.
+그래야 명명된 장교를 기존 Lord에 추가하는 임무 로직과 전면 공격 전환 조건을 보존할 수 있다.
+
 ## 5. 텍스처
 
 - 2x2 침대 규격은 **256x256**. 생성은 512 로 하고 줄이는 편이 결과가 낫다.
@@ -777,6 +842,10 @@ avoid grid, 화재·지속 위험, 진영 비용과 문·충돌 비용은 `pathG
 - 마스크는 베이스에서 영역을 따서 만든다. 생성 모델에 맡기면 픽셀이 안 맞는다.
 - 색이 같아 구분이 안 되는 부품은 **두께로 가른다**. 원판 침식으로 핵을 만들고
   핵이 남은 연결 요소만 복원하면(형태학적 재구성) 얇은 장식만 걸러진다.
+- ThingDef에 전용 `uiIconPath`가 없으면 `GenUI.IconDrawScale`은 `uiIconScale`에
+  `graphicData.drawSize / ThingDef.Size`를 다시 곱한다. 따라서 지도 그림만 키우려고
+  `drawSize`를 올리면 목록 아이콘도 함께 커져 작은 행에서 잘릴 수 있다. 지도와 UI 크기를
+  분리하려면 전용 `uiIconPath`를 쓰거나 `uiIconScale`을 역수로 보정한다.
 
 ---
 
@@ -825,3 +894,141 @@ avoid grid, 화재·지속 위험, 진영 비용과 문·충돌 비용은 `pathG
   `permanentEnemy`만 보고 예외 목록을 확인하지 않는다. 이 상태에서는 실제 우호도 변경은 실패하면서도
   퀘스트 보상 선택지에 우호도가 생성될 수 있다. 예외 목록형 영구 적대 세력은 보상 생성 진입점에서
   `allowGoodwill=false`로 제한하고, 공용 보상 생성용 속성도 해당 세력에 한해서 false로 보정한다.
+## `CompHackable.defence` is saved per instance
+
+RimWorld 1.6 `CompHackable.PostSpawnSetup` copies `CompProperties_Hackable.defence`
+into the comp only when the parent is first spawned. `PostExposeData` then saves and
+loads that instance field as `defence`. Lowering only the XML value therefore affects
+newly spawned hackables but not ones already present in a save.
+
+For a save-safe reduction, migrate the existing comp after `base.ExposeData()` during
+`PostLoadInit`. Preserve raw progress as `ProgressPercent * defence` before changing
+the instance value. If the preserved progress already meets the new threshold, call
+`Hack(0f, null, true)` so the normal completion signals and `IHackable.OnHacked`
+behavior run without a duplicate player-facing message. Do not mutate the private
+progress field or mark the object hacked by reflection.
+
+## VEF quest chains do not periodically rediscover missed successors
+
+VEF 1.6 `GameComponent_QuestChains.QuestCompleted` calls `TryScheduleQuests()`
+once when a quest ends, and `LoadedGame` / `StartedNewGame` call it once during
+initialization. Its regular `GameComponentTick` only tries entries already in
+`futureQuests`; it does not search for newly eligible quests.
+
+If an additional mod gate rejects the successor during that one completion
+callback, no `FutureQuestInfo` is saved and the chain can remain stuck until the
+next load. A recovery loop must be bounded and scoped to the owning chain rather
+than calling VEF's global `TryScheduleQuests()` for every mod. Re-run the owning
+chain's `TryScheduleQuest` candidates at a modest interval, while preserving the
+framework's prerequisite checks and normal arrival delay.
+
+## 해킹 단말기는 본체뿐 아니라 상호작용 칸도 배치 검사해야 한다
+
+Core `AncientTerminalBase`는 `hasInteractionCell=true`이고 회전에 따라
+`interactionCellOffset`을 적용한다. `JobDriver_Hack`은 이 칸으로 이동하지만,
+`CompHackable`의 메뉴 사전 검사는 `PathEndMode.Touch`라서 메뉴/작업의 접근 판정이
+서로 다를 수 있다. GenStep에서 단말 본체만 `Standable`인지 검사하면 전면 칸이
+벽이나 다른 건물에 막힌 채 생성될 수 있다. 회전을 포함해 작업 칸을 확인하고,
+지도 생성 이후 추가 GenStep이 막을 수 있으므로 완성된 지도에서도 검사해야 한다.
+
+## 2026-09-26: 확률형 개체별 사망 보상은 `ThingComp.GetAdditionalLeavings`가 안전한 지점
+
+- `Pawn.Kill`은 시체를 놓은 뒤, 아직 원래 Pawn과 Comp가 남아 있을 때
+  `GenLeaving.DoLeavingsFor(..., DestroyMode.KillFinalize)`를 호출한다.
+- `GenLeaving`은 Def의 `killedLeavingsPlayerHostile`을 모은 뒤
+  `ThingWithComps.GetAdditionalLeavings(mode)`를 같은 보상 목록에 합친다. 따라서 전용
+  `ThingComp.GetAdditionalLeavings`를 사용하면 바닐라 보스 칩처럼 시체 주변 배치·금지 상태·
+  `KilledLeavingsLeft` 퀘스트 신호를 그대로 따른다.
+- 이 구간은 `Rand.PushState(diedThing.thingIDNumber)` 안에서 실행되므로 확률 판정은 개체 ID에
+  대해 결정적이다. 부활 후 재처치까지 명시적으로 한 번만 허용하려면 Comp에 판정 완료 bool을
+  Scribe하고, 실제 `KillFinalize`에서 판정하기 전에 true로 바꿔야 한다.
+- `ThingWithComps.Kill`의 `ThingComp.Notify_Killed`는 기본 Kill이 모두 끝난 다음 호출된다.
+  단순 보상 생성에는 별도 Harmony 패치보다 `GetAdditionalLeavings`가 좁고 호환성이 좋다.
+
+## 2026-10-17: 1.7 메카 이름 복구 조건의 평가 순서
+
+- 현재 1.7 `BackCompatibilityConverter_Universal.PostExposeData`는 메카 이름 복구 블록에서
+  `Faction.OfPlayer`를 읽은 다음 `Scribe.mode == PostLoadInit`를 검사한다. SRM 컴포넌트가
+  월드 준비 전 메카 Pawn을 deep-load하면 앞의 세력 조회에서 예외가 날 수 있다.
+- 이름 생성 자체는 이미 PostLoadInit 전용이다. 해당 블록 앞에 같은 단계 검사를 먼저
+  추가하면 기존 변환 처리는 유지하면서 조기 세력 조회만 피할 수 있다. 변환 함수 전체나
+  Pawn.ExposeData를 건너뛰면 안 된다.
+- 현재 엔진 IL 715개에 가드 3개만 추가, 기존 명령 보존 확인. 실제 helper와 Harmony를
+  이용한 80개 모델 검사는 통과했으나, 사용자 저장의 실제 재로드는 아직 미확인이다.
+  구현·재현·범위: `archive/port-cleanup-20261017/REVIEW.md`.
+
+## 2026-10-18: 1.7 강제 재생 음악은 전투 전환·fade를 우회한다
+
+- `MusicManagerPlay.ForcePlaySong`은 `songWasForced=true`로 설정한다. MusicUpdate는 강제 곡이면
+  매 프레임 state를 Normal, fadeoutFactor를1로 되돌리므로 StartFadeout만 호출해도 fade가 유지되지 않는다.
+  일반 DangerMusicMode 전환도 `!songWasForced`인 곡에만 적용된다.
+- 소유권이 확인된 특정 모드 곡을 반환할 때만 해당 강제 플래그를 해제하고 StartFadeout을 호출한다.
+  현재 곡/음악 소유자가 바뀌면 건드리지 않는다. private API는 타입·서명을 확인하고 좁게 바인딩한다.
+- Giver 차 음악에서2초 fade+ScheduleNewSong을 사용. 실제 엔진 메타데이터/JIT 및 fixture 검사는 통과했으나
+  실제 시청각 확인은 별도다. `archive/giver-tea-music-20261018/REVIEW.md` 참고.
+
+## 2026-10-19: 유효 하부구조·시공 완료·수역 초기화 순서
+
+- 코어의 AllConnectedSubstructure는 단순 연결 목록이다. 파란 유효 영역은 footprint와 지지 한도를 적용한
+  ValidSubstructure이며 SectionLayer_GravshipMask도 그 목록을 사용한다. 판정에는 NoRegen getter를 사용해
+  불필요한 렌더 레이어 재생성을 피할 수 있다. 두 목록 모두 산지붕 검사는 없으므로 별도 조건이 필요하다.
+- Frame.CompleteConstruction은 직접 SetTerrain을 호출한다. PlaceWorker만 바꾸면 예약 이후 코어 단절이나
+  지붕 변경을 막지 못한다. 배치/작업 가능/완공 직전이 같은 정책을 써야 한다.
+- WaterBodyTracker는 새1칸 수역에 Initialize를 호출한 다음 cells.Add(root)를 한다. 따라서 물고기 상한의
+  선내 판정에서 무조건 cells.Count==Size를 요구하면 최초 초기화만 놓친다. size1/count0은 root로 검사하고,
+  그 외 불완전한 목록은 거부해야 자연 수역 전체를 잘못 강화하지 않는다.
+- `archive/gg-connected-garden-20261019/REVIEW.md`: 실제 엔진 디컴파일/JIT 및239개 모델 검사 근거.
+
+## 2026-10-22: 지붕 Scribe 콜백과 첫 강제 음악 재생
+
+- RoofGrid.ExposeData는 LoadingVars에서 각 칸을 SetRoof로 복원한다. SetRoof postfix에서
+  map.GetComponent나 map의 grid 상태를 완성된 것으로 가정하면 Scribe_Deep 도중 실패할 수 있다.
+  ReBuild는 CompGlassWall.PostSpawnSetup에서 초기 BuildCellsCache를 이미 호출한다. 해당 모드의
+  지붕콜백만 LoadingVars 중 생략하고 native후처리를 재사용하면 새틱/새캐시소유자를 만들 필요가 없다.
+- MusicManagerPlay.PlaySong은 audioSource가 이미 있다고 가정한다. 첫 MusicUpdate가
+  InitializeMusicManager를 거쳐 소스를 만든다. 시작브리핑처럼 초기 프레임에 강제재생하려면
+  기존 MusicUpdate 경로를 거친 뒤 요청하고, cosmetic 실패가 이야기에 전파되지 않게 경계를 둔다.
+- 1.6 참조로 song.clip를 직접 읽으면 옛 UnityEngine.AudioModule 참조가 새DLL에 추가된다.
+  현재1.7에는 해당옛어셈블리가 없어 실제JIT가 실패할 수 있다. 런타임 SongDef 필드를 object로
+  검사하면 그하드참조없이 빈클립을 거를 수 있다. 정적 멤버 감사뿐 아니라 실제JIT도 확인해야 한다.
+- 실제Harmony콜백/2027모델/JIT7 근거와 인게임 미확인 경계: archive/ma-load-boundaries-20261022/REVIEW.md.
+
+## 2026-10-22: 첫 전원 재연결보다 늦은 native 조명 초기화
+
+- 현재1.7 Map.FinalizeInit은 PowerNetManager.UpdatePowerNetsAndConnections_First 뒤에
+  Thing.PostMapInit을 순회한다. CompGlower.PostMapInit → RefreshGlower → UpdateLit이 초기 조명을 재계산한다.
+- 전원 Comp의 PowerOn setter는 CompGlower.ReceiveCompSignal → UpdateLit(parent.Map)을 동기 호출한다.
+  다른 모드가 첫 재연결 중 임시로 전원을 끄면 지도/기기 상태가 덜 준비된 시점에 이 호출이 올 수 있다.
+- RN 선택 Logical Floors 보완은 지도초기화+해당 재연결 스코프의 조명 호출만 native후처리로 미룬다.
+  native후처리 순서가 바뀌면 적용을 거부한다. PowerOn setter나 재연결 자체/일반 조명/예외 전체를 생략하면 안 된다.
+- 실제엔진 null-map 전환재현/래퍼3개/JIT8 및 fixture8406 검사 통과. 실제저장 원인null/기기와 시각결과는 미확인.
+  근거: archive/rn-floor-lighting-20261022/REVIEW.md.
+
+## 2026-10-22: 원본을 대체하는 prefix는 다른 모드의 선행 scope를 우회할 수 있다
+
+- Pumpkin Flight는 SpawnBuildingAsPossible의로드처리를자체prefix에서수행하고false를반환한다.
+  DDLF의bool/out-state prefix보다먼저실행하면층0에서위층가구를검사하고, 뒤의statefulprefix도건너뛸수있다.
+  실제진단213상층배치중14환급에서모두저장층1/2·조회층0, 직접환급호출자가Pumpkin임을확인했다.
+- 충돌시원본native메서드앞에만패치를더붙이는것보다실제대체prefix를감싸그의존모드의canonical진입정책을
+  재사용하면바뀐순서에도그정책안에서판정시킬수있다. DDLF계단보류false도전파해야환급을다시하지않는다.
+- reflection Invoke의out값은예외시copy-back에의존하지말것. optional실제scope타입으로설치때닫은typeddelegate는
+  canonical에서scope를획득한뒤throw해도호출자변수에남아정리할수있다. 원래예외를cleanup실패로덮지않는다.
+- 근거/747모델/실제bridgeJIT/인게임대기: archive/rn-pumpkin-floor-loading-20261022/REVIEW.md.
+
+### 1.7에서 지도 위 물건을 `TryStartCarry(Thing)`로 바로 넣으면 소유권 이전이 안 된다
+
+1.7.4985의 `Pawn_CarryTracker`를 디컴파일하고 실제 QA에서 확인했다. 인자1개 오버로드는
+`innerContainer.TryAdd(item)`만 호출한다. 아직 Spawn된 아이템은 `Map` 소유 컨테이너에 남아 있으므로
+`already in another container` 경고와 함께 집기가 실패한다. 수량 오버로드
+`TryStartCarry(item, count, reserve)`는 먼저 `item.SplitOff(count)`로 실제 지도 소유권을 분리한다.
+지도 위 물건을 직접 집는 도구/어댑터는 이 경로를 쓰거나 정식 운반 잡의 Toils_Haul을 사용한다.
+원본 코어를 새로 만들어 우회하면 같은 물건을 추적하는 퀘스트 참조가 깨지므로 금지한다.
+
+### MA의 Harmony 속성만으로는 패치가 등록되지 않는다 (2026-10-26)
+
+MA는 `MaidnoidAdventuresBootstrap`에서 기능별 `TryInstall`을 호출하며 `PatchAll`을 쓰지 않는다.
+따라서 `[HarmonyPatch]` 클래스만 추가하면 해당 기능은 실행되지 않는다. 실제1.7 후반 QA에서
+원본 셰퍼디가 정상 배양·반출되고 감독 관계도 생겼지만 `gestatedShepherdi`가 null인 채로 남아
+원본 복구·최종 해금이 이어지지 않았다. 해당 배양 완료 패치를 기존 부트스트랩에 명시적으로
+등록하자 원본 등록·세 가지 해금·6장 완료·귀환 크레딧·완료 상태 저장 복원이 실제 통과했다.
+다른 클래스까지 일괄 PatchAll로 바꾸지 말고 기존 기능별 예외 격리/누락 타깃 가드를 유지한다.

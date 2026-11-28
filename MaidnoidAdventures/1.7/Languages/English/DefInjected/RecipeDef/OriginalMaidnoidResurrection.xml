@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ResurrectOriginalLight.label>resurrect light original maidnoid</MaidnoidAdventures_ResurrectOriginalLight.label>
+  <MaidnoidAdventures_ResurrectOriginalLight.description>Restore the same recovered light original maidnoid.</MaidnoidAdventures_ResurrectOriginalLight.description>
+  <MaidnoidAdventures_ResurrectOriginalMedium.label>resurrect medium original maidnoid</MaidnoidAdventures_ResurrectOriginalMedium.label>
+  <MaidnoidAdventures_ResurrectOriginalMedium.description>Restore the same recovered medium original maidnoid.</MaidnoidAdventures_ResurrectOriginalMedium.description>
+  <MaidnoidAdventures_ResurrectOriginalHeavy.label>resurrect heavy original maidnoid</MaidnoidAdventures_ResurrectOriginalHeavy.label>
+  <MaidnoidAdventures_ResurrectOriginalHeavy.description>Restore the same recovered heavy original maidnoid.</MaidnoidAdventures_ResurrectOriginalHeavy.description>
+  <MaidnoidAdventures_ResurrectOriginalUltraheavy.label>resurrect ultraheavy original maidnoid</MaidnoidAdventures_ResurrectOriginalUltraheavy.label>
+  <MaidnoidAdventures_ResurrectOriginalUltraheavy.description>Restore the same recovered ultraheavy original maidnoid.</MaidnoidAdventures_ResurrectOriginalUltraheavy.description>
+</LanguageData>

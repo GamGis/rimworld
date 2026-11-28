@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Maid talents read their factors from the race def; other pawns pay one null check. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+      <value>
+        <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="MoveSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="CleaningSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CleaningSpeed"]/parts</xpath>
+      <value>
+        <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CleaningSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="ConstructionSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="ConstructionSpeed"]/parts</xpath>
+      <value>
+        <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="ConstructionSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+  <!-- Lunette's grooming lifts a bed's comfort for 3 days. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="Comfort"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="Comfort"]/parts</xpath>
+      <value>
+        <li Class="MaidnoidWorks.StatPart_GroomedBed" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="Comfort"]</xpath>
+      <value>
+        <parts>
+          <li Class="MaidnoidWorks.StatPart_GroomedBed" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/StatDef[defName="CookSpeed"]/parts</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CookSpeed"]/parts</xpath>
+      <value>
+        <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/StatDef[defName="CookSpeed"]</xpath>
+      <value>
+        <parts>
+          <li Class="MaidnoidWorks.StatPart_MaidTalent" />
+        </parts>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

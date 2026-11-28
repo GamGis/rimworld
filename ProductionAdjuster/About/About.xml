@@ -5,6 +5,7 @@
   <packageId>GG.ProductionAdjuster</packageId>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>각별한 동물과 인간형 종족의 생산량을 조절하는 모드입니다. 조련은 꽤 매력적인 요소라고 생각하는데, 다양한 문제 때문에 홀대받는 것이 아쉬워서 만들어보았습니다.</description>
    <loadAfter>

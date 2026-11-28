@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 설정 문서 책 보상 도착 알림. {0} = 문서 제목 -->
+  <MaidnoidAdventures_LoreDocument_Arrived>기록 문서가 도착했습니다: {0}</MaidnoidAdventures_LoreDocument_Arrived>
+</LanguageData>

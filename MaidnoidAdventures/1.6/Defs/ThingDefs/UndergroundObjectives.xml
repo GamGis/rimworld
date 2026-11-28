@@ -39,7 +39,8 @@
     </statBases>
     <comps>
       <li Class="CompProperties_Hackable">
-        <defence>12000</defence>
+        <!-- 화면상 해킹 방어도 100. 0-5 초반 임무이며 공용 현장 단말기와 같은 작업량이다. -->
+        <defence>6000</defence>
         <effectHacking>HackingTerminal</effectHacking>
         <lockoutDurationHoursRange>2~4</lockoutDurationHoursRange>
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_JointSupplyConvoy.label>joint supply convoy</MaidnoidAdventures_JointSupplyConvoy.label>
+  <MaidnoidAdventures_JointSupplyConvoy.description>A supply convoy shared by the Unica ground strike force and the Neo-Shenlong drop force. It carries the heavy-armor and long-range units meant for the next assault, along with their drop coordinates. Neither side trusts the other's line of retreat, so each attached its own escort, and a brief gap opens before they reach the rendezvous.</MaidnoidAdventures_JointSupplyConvoy.description>
+  <MaidnoidAdventures_JointSupplyConvoy.approachOrderString>Intercept {0}</MaidnoidAdventures_JointSupplyConvoy.approachOrderString>
+  <MaidnoidAdventures_JointSupplyConvoy.approachingReportString>Intercepting {0}</MaidnoidAdventures_JointSupplyConvoy.approachingReportString>
+  <MaidnoidAdventures_JointSupplyConvoy.arrivedLetter>You have reached the joint supply convoy. The moment fighting starts, the Unica escort abandons the agreed defensive line and pulls out first. The Neo-Shenlong route overseer stays, holding the cargo.</MaidnoidAdventures_JointSupplyConvoy.arrivedLetter>
+</LanguageData>

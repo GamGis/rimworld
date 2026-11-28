@@ -1,0 +1,307 @@
+{
+  "snapshotDate": "2026-11-28",
+  "criterion": "Authored projects including development and local diagnostics",
+  "mods": [
+    {
+      "folder": "CozyCompanions",
+      "name": "Cozy Companions",
+      "author": "GamGi",
+      "packageId": "GG.CozyCompanions",
+      "workshop": "3729712337",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "개성 있는 마스코트 친구들과 고유 무드 오라·함께 지내는 시너지를 추가합니다.",
+      "status": "published",
+      "path": "CozyCompanions",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3729712337"
+    },
+    {
+      "folder": "GGLoadDiagnostics",
+      "name": "GG Load Diagnostics (로컬 진단·보정)",
+      "author": "GamGis",
+      "packageId": "GG.LoadDiagnostics",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "개인 환경의 로딩 오류를 진단하고 호환 문제를 보정하는 로컬 도구입니다.",
+      "status": "local-tool",
+      "path": "GGLoadDiagnostics",
+      "workshopUrl": null
+    },
+    {
+      "folder": "GiverFarewellnReunion",
+      "name": "Giver: Farewell n Reunion",
+      "author": "GamGi",
+      "packageId": "GG.GiverFarewellnReunion",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "WindChime.GiverTheColonyHelper"
+      ],
+      "description": "기버의 유품과 부활·재회를 연결하는 Giver용 애드온입니다.",
+      "status": "in-development",
+      "path": "GiverFarewellnReunion",
+      "workshopUrl": null
+    },
+    {
+      "folder": "GravshipGarden",
+      "name": "Gravship Garden",
+      "author": "GamGi",
+      "packageId": "GG.GravshipGarden",
+      "workshop": "3761101347",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "ludeon.rimworld.odyssey",
+        "brrainz.harmony"
+      ],
+      "description": "중력부양선의 유효 하부구조 안에 토양·물을 조성하고 특수나무로 우주 정원을 꾸밉니다.",
+      "status": "published",
+      "path": "GravshipGarden",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3761101347"
+    },
+    {
+      "folder": "HardcodedTranslator",
+      "name": "하드코딩 번역 사전 (Hardcoded Translator)",
+      "author": "GamGis",
+      "packageId": "GG.HardcodedTranslator",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "다른 모드의 DLL에 직접 쓰인 UI 문구를 언어별 XML 사전으로 번역합니다.",
+      "status": "in-development",
+      "path": "HardcodedTranslator",
+      "workshopUrl": null
+    },
+    {
+      "folder": "HaremBed",
+      "name": "Harem Bed",
+      "author": "GamGi",
+      "packageId": "GG.HaremBed",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "다인용 침대에 첫 소유자의 연인들을 실제 소유자로 배정하는 침대 확장입니다.",
+      "status": "in-development",
+      "path": "HaremBed",
+      "workshopUrl": null
+    },
+    {
+      "folder": "MaidnoidAdventures",
+      "name": "Maidnoid Adventures",
+      "author": "GamGi",
+      "packageId": "gg.maidnoidadventures",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.biotech",
+        "silversol.consti",
+        "OskarPotocki.VanillaFactionsExpanded.Core"
+      ],
+      "description": "실버솔 메이드노이드의 이야기·관계·성장과 일반/시나리오 모드를 확장하는 개발 중 프로젝트입니다.",
+      "status": "in-development",
+      "path": "MaidnoidAdventures",
+      "workshopUrl": null
+    },
+    {
+      "folder": "MaidnoidCodex",
+      "name": "Maidnoid Codex",
+      "author": "GamGi",
+      "packageId": "gg.maidnoidcodex",
+      "workshop": "3782691364",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.biotech",
+        "silversol.consti"
+      ],
+      "description": "설치된 실버솔 메이드노이드의 연구·배양·작업·대역폭 정보를 모아 보는 독립 도감입니다.",
+      "status": "published",
+      "path": "MaidnoidCodex",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3782691364"
+    },
+    {
+      "folder": "MaidnoidWorks",
+      "name": "Maidnoid Works",
+      "author": "GamGi",
+      "packageId": "GG.MaidnoidWorks",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "ludeon.rimworld.biotech",
+        "brrainz.harmony"
+      ],
+      "description": "독자 기체와 제작사·부서, 고유 능력과 영입 임무를 추가하는 개발 중 프로젝트입니다.",
+      "status": "in-development",
+      "path": "MaidnoidWorks",
+      "workshopUrl": null
+    },
+    {
+      "folder": "MapwidePsychicArtifacts",
+      "name": "Mapwide Psychic Fields",
+      "author": "GamGi",
+      "packageId": "gg.mapwidepsychicartifacts",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "Ludeon.RimWorld.Royalty"
+      ],
+      "description": "정신 파동 장치와 정신 조화 장치의 효과 범위를 지도 전체로 확장합니다.",
+      "status": "in-development",
+      "path": "MapwidePsychicArtifacts",
+      "workshopUrl": null
+    },
+    {
+      "folder": "MechanoidMilk",
+      "name": "Mechanoid Milk",
+      "author": "GamGi",
+      "packageId": "GG.MechanoidMama",
+      "workshop": "3722129693",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "지원되는 메카노이드에게 기체별 효과를 가진 우유와 착유 시스템을 추가합니다.",
+      "status": "published",
+      "path": "MechanoidMilk",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3722129693"
+    },
+    {
+      "folder": "MechBaby",
+      "name": "Mechanoid Baby",
+      "author": "GamGi",
+      "packageId": "GG.MechBaby",
+      "workshop": "3729711992",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.biotech"
+      ],
+      "description": "메카노이드의 인공 자궁·임신·출산과 가족 관계를 다루는 프레임워크입니다.",
+      "status": "published",
+      "path": "MechBaby",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3729711992"
+    },
+    {
+      "folder": "MechLovers",
+      "name": "Mechanoid Lovers",
+      "author": "GamGi",
+      "packageId": "GG.MechLovers",
+      "workshop": "3761101124",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.biotech"
+      ],
+      "description": "메카노이드와의 연애·결혼·성격·사회 관계를 확장합니다.",
+      "status": "published",
+      "path": "MechLovers",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3761101124"
+    },
+    {
+      "folder": "MechSkillGrowth",
+      "name": "Mechanoid Skill Growth",
+      "author": "GamGi",
+      "packageId": "GG.MechSkillGrowth",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.biotech"
+      ],
+      "description": "작업 메카노이드의 기술별 경험치·레벨 성장과 프로토콜 개조를 추가합니다.",
+      "status": "in-development",
+      "path": "MechSkillGrowth",
+      "workshopUrl": null
+    },
+    {
+      "folder": "MoreRaces",
+      "name": "RimNeighbors",
+      "author": "GamGi",
+      "packageId": "GG.SpeciesDiversity",
+      "workshop": null,
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony",
+        "ludeon.rimworld.ideology",
+        "erdelf.HumanoidAlienRaces"
+      ],
+      "description": "여러 종족과 제노타입이 함께 사는 정착지의 교류·동료 손질·생활 설비를 확장합니다.",
+      "status": "in-development",
+      "path": "MoreRaces",
+      "workshopUrl": null
+    },
+    {
+      "folder": "ProductionAdjuster",
+      "name": "Special Production Adjuster",
+      "author": "GamGi",
+      "packageId": "GG.ProductionAdjuster",
+      "workshop": "3761101455",
+      "versions": [
+        "1.6",
+        "1.7"
+      ],
+      "dependencies": [
+        "brrainz.harmony"
+      ],
+      "description": "각별한 동물과 인간형 종족의 생산량을 조절합니다.",
+      "status": "published",
+      "path": "ProductionAdjuster",
+      "workshopUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3761101455"
+    }
+  ]
+}

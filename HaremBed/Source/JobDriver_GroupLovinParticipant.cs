@@ -31,10 +31,20 @@ namespace HaremBed
             Scribe_Values.Look(ref awarded, "awarded", false);
         }
 
-        public void InitializeSession(int leaderId, int partnerId)
+        private bool EnsureSession()
         {
-            leaderJobId = leaderId;
-            partnerJobId = partnerId;
+            if (leaderJobId > 0 && partnerJobId > 0)
+                return PairJobsStillMatch();
+
+            Job leader = Leader?.CurJob;
+            Job partner = Partner?.CurJob;
+            if (leader?.def != JobDefOf.Lovin || partner?.def != JobDefOf.Lovin
+                || leader.targetA.Pawn != Partner || partner.targetA.Pawn != Leader
+                || leader.targetB.Thing != Bed || partner.targetB.Thing != Bed)
+                return false;
+            leaderJobId = leader.loadID;
+            partnerJobId = partner.loadID;
+            return true;
         }
 
         public bool MatchesPair(Pawn first, Pawn second, Building_Bed bed)
@@ -76,7 +86,9 @@ namespace HaremBed
         {
             // 원래 한 쌍이 침대와 서로를 예약한다. 추가 참가자가 같은 대상을 다시
             // 예약하면 바닐라 사랑나누기 작업을 방해하므로 별도 예약을 만들지 않는다.
-            return true;
+            // StartJob may run the first toil synchronously before its caller returns.
+            // Bind IDs here, before any fail condition, rather than in the caller's postfix.
+            return EnsureSession();
         }
 
         public override bool CanBeginNowWhileLyingDown()
@@ -86,6 +98,12 @@ namespace HaremBed
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            // Also supports an old saved participant without initialized IDs.
+            if (!EnsureSession())
+            {
+                yield return Toils_General.Do(() => EndJobWith(JobCondition.Incompletable));
+                yield break;
+            }
             this.FailOnDespawnedOrNull(LeaderInd);
             this.FailOnDespawnedOrNull(PartnerInd);
             this.FailOnDespawnedOrNull(BedInd);

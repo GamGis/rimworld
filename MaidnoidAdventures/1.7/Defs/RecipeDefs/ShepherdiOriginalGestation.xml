@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RecipeDef ParentName="HeavyMechanoidRecipe" MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_GestateOriginalShepherdi</defName>
+    <label>셰퍼디 배양</label>
+    <description>회수한 원본 코어를 서브코어 대신 사용하여 002 셰퍼디 중대장의 기체를 배양합니다. 기억과 인격은 코어에 보존되어 있으며, 대형 메카노이드 배양기의 일반 작업과 통제 절차를 따릅니다.</description>
+    <recipeUsers Inherit="False">
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <ingredients Inherit="False">
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>75</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>ComponentSpacer</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>MaidnoidAdventures_ShepherdiOriginalCore</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <products>
+      <Mech_Shepherdi>1</Mech_Shepherdi>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>Mech_Shepherdi</ThingDef>
+      <ThingDef>MaidnoidAdventures_ShepherdiOriginalCore</ThingDef>
+    </descriptionHyperlinks>
+    <gestationCycles>3</gestationCycles>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+  </RecipeDef>
+</Defs>

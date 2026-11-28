@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using VEF.Storyteller;
@@ -15,6 +14,29 @@ namespace MaidnoidAdventures
             MaidnoidDossierTrialUtility.IsActive
             || MaidnoidFieldAnalysisUtility.IsActive
             || MaidnoidVivianDirectLinkReviewUtility.IsActive;
+
+        // 진행 중인 스토리 제출 임무가 아직 받아야 하는 기록 수. 없으면 0.
+        // 0-3은 1권, 0-4는 3권, 재심사는 10권으로 요구량이 달라서, 궤도 전송과
+        // 직접 전달이 일반 10권 묶음 대신 이 값에 맞춰 필요한 만큼만 소비한다.
+        public static int RemainingStoryDossiers
+        {
+            get
+            {
+                int remaining = MaidnoidDossierTrialUtility.RemainingDossiers();
+                if (remaining > 0)
+                {
+                    return remaining;
+                }
+
+                remaining = MaidnoidFieldAnalysisUtility.RemainingDossiers();
+                if (remaining > 0)
+                {
+                    return remaining;
+                }
+
+                return MaidnoidVivianDirectLinkReviewUtility.RemainingDossiers();
+            }
+        }
 
         public static void NotifyDossiersSubmitted(int count)
         {
@@ -107,20 +129,11 @@ namespace MaidnoidAdventures
                 MaidnoidMilestone.VivianFieldAnalysisRequested);
             if (requested)
             {
-                MaidnoidFieldAnalysisUtility.TrySchedule();
+                MaidnoidCampaignQuestScheduler.EnsureScheduled(
+                    MaidnoidFieldAnalysisUtility.QuestDefName);
             }
 
             return requested;
-        }
-
-        internal void DebugMakeVivianFieldAnalysisReady()
-        {
-            if (ShouldShowVivianFieldAnalysisRequest)
-            {
-                vivianFieldAnalysisReadyTick =
-                    Find.TickManager?.TicksGame ?? 0;
-                vivianFieldAnalysisReadyNotified = false;
-            }
         }
 
         public override void WorldComponentTick()
@@ -130,6 +143,9 @@ namespace MaidnoidAdventures
             TickChapterZeroNegotiation();
             TickVivianDirectLinkReview();
             TickOrbitalReturnEnding();
+            TickLoreDocumentRewards();
+            TickCampaignQuestScheduling();
+            TickSortieHoundEscape();
 
             if (vivianFieldAnalysisReadyNotified
                 || !ShouldShowVivianFieldAnalysisRequest
@@ -146,6 +162,28 @@ namespace MaidnoidAdventures
                 "MaidnoidAdventures_FieldAnalysis_ReadyLetterText"
                     .Translate(),
                 LetterDefOf.NeutralEvent);
+        }
+
+        private void TickCampaignQuestScheduling()
+        {
+            // 정상 완료 직후 예약이 성공하면 아무 변화도 없다. 예약이 통째로
+            // 빠진 저장만 반나절에 한 번 다시 VEF 체인에 넣는다.
+            const int reconciliationIntervalTicks = 30000;
+            // 도착 지연은 최소 15,000틱이라 250틱마다 맞추면 먼저 도착하는
+            // 쪽보다 항상 앞선다.
+            if (IsScenario && Find.TickManager.TicksGame % 250 == 0)
+            {
+                MaidnoidCampaignQuestScheduler.AlignGroupedArrivals();
+            }
+
+            if (Find.TickManager.TicksGame % reconciliationIntervalTicks != 0
+                || !IsScenario)
+            {
+                return;
+            }
+
+            MaidnoidCampaignQuestScheduler
+                .ReconcileEligibleCampaignQuests();
         }
     }
 
@@ -298,10 +336,20 @@ namespace MaidnoidAdventures
 
         public static void NotifyDossiersSubmitted(int count)
         {
+            FindActivePart()?.NotifyDossiersSubmitted(count);
+        }
+
+        public static int RemainingDossiers()
+        {
+            return FindActivePart()?.RemainingDossiers ?? 0;
+        }
+
+        private static QuestPart_MaidnoidVivianFieldAnalysis FindActivePart()
+        {
             Quest quest = FindActiveQuest();
             if (quest == null)
             {
-                return;
+                return null;
             }
 
             IReadOnlyList<QuestPart> parts =
@@ -311,20 +359,30 @@ namespace MaidnoidAdventures
                 if (parts[index]
                     is QuestPart_MaidnoidVivianFieldAnalysis part)
                 {
-                    part.NotifyDossiersSubmitted(count);
-                    return;
+                    return part;
                 }
             }
+
+            return null;
         }
     }
 
     public sealed class QuestPart_MaidnoidVivianFieldAnalysis
         : QuestPartActivable
     {
-        public int requiredDossiers = 10;
+        // 0-4는 손상된 전투 로그의 세 모순(센서 기록, 지휘 명령 시각, 처분 내역)을
+        // 한 권씩 재구성하는 임무다. 0-3의 1권, 재심사의 10권과 규모를 구분한다.
+        public const int DefaultRequiredDossiers = 3;
+
+        public int requiredDossiers = DefaultRequiredDossiers;
 
         private int submittedDossiers;
         private bool completed;
+
+        public int RemainingDossiers =>
+            completed || State != QuestPartState.Enabled
+                ? 0
+                : System.Math.Max(0, requiredDossiers - submittedDossiers);
 
         public override string DescriptionPart =>
             completed
@@ -369,13 +427,28 @@ namespace MaidnoidAdventures
             Complete();
         }
 
+        public override void QuestPartTick()
+        {
+            base.QuestPartTick();
+
+            // 10권 기준으로 저장된 진행 중 퀘스트를 3권으로 낮추면 이미 3권 이상
+            // 제출한 상태일 수 있다. 제출 신호를 기다리지 않고 여기서 마무리한다.
+            if (!completed
+                && State == QuestPartState.Enabled
+                && submittedDossiers >= requiredDossiers
+                && Find.TickManager.TicksGame % 250 == quest.id % 250)
+            {
+                CompleteAnalysis();
+            }
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(
                 ref requiredDossiers,
                 "requiredDossiers",
-                10);
+                DefaultRequiredDossiers);
             Scribe_Values.Look(
                 ref submittedDossiers,
                 "submittedDossiers",
@@ -384,6 +457,15 @@ namespace MaidnoidAdventures
                 ref completed,
                 "completed",
                 false);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit
+                && requiredDossiers > DefaultRequiredDossiers)
+            {
+                requiredDossiers = DefaultRequiredDossiers;
+                submittedDossiers = System.Math.Min(
+                    submittedDossiers,
+                    requiredDossiers);
+            }
         }
 
         public override void AssignDebugData()
@@ -397,7 +479,8 @@ namespace MaidnoidAdventures
         : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public int requiredDossiers = 10;
+        public int requiredDossiers =
+            QuestPart_MaidnoidVivianFieldAnalysis.DefaultRequiredDossiers;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -586,66 +669,6 @@ namespace MaidnoidAdventures
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;
-        }
-    }
-
-    public static class MaidnoidVivianFieldAnalysisDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 4편: 현장 분석 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            MaidnoidCampaignWorldComponent progress =
-                MaidnoidCampaignUtility.Progress;
-            progress?.DebugMakeVivianFieldAnalysisReady();
-            bool requested =
-                progress?.TryRequestVivianFieldAnalysis() == true;
-            Messages.Message(
-                requested
-                    ? "MaidnoidAdventures_FieldAnalysis_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_FieldAnalysis_DebugIssueFailed"
-                        .Translate(),
-                requested
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 4편: 현장 분석 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            Quest quest = MaidnoidFieldAnalysisUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts =
-                    quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidVivianFieldAnalysis part)
-                    {
-                        part.CompleteAnalysis();
-                        Messages.Message(
-                            "MaidnoidAdventures_FieldAnalysis_DebugCompleted"
-                                .Translate(),
-                            MessageTypeDefOf.PositiveEvent,
-                            false);
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_FieldAnalysis_DebugNoQuest"
-                    .Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

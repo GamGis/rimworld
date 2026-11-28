@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SongDef>
+    <defName>MaidnoidAdventures_Music_Discovery</defName>
+    <clipPath>MaidnoidAdventures/Music/Discovery</clipPath>
+    <volume>1</volume>
+    <playOnMap>true</playOnMap>
+    <commonality>0</commonality>
+    <tense>false</tense>
+  </SongDef>
+
+  <SongDef>
+    <defName>MaidnoidAdventures_Music_OriginalEnding</defName>
+    <clipPath>MaidnoidAdventures/Music/OriginalEnding</clipPath>
+    <volume>1</volume>
+    <playOnMap>true</playOnMap>
+    <commonality>0</commonality>
+    <tense>true</tense>
+  </SongDef>
+
+  <SongDef>
+    <defName>MaidnoidAdventures_Music_Geography</defName>
+    <clipPath>MaidnoidAdventures/Music/Geography</clipPath>
+    <volume>1</volume>
+    <playOnMap>true</playOnMap>
+    <commonality>0</commonality>
+    <tense>false</tense>
+  </SongDef>
+</Defs>

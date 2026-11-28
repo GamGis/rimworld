@@ -5,7 +5,7 @@
 기본적으로 림월드 공식 번역을 참고, Core, Royalty, Ideology, Biotech, Anomaly, Odyssey
 고유명사
 Core 관련
-Colony: 정착지 / Archotech: 초월공학 / Rimworld: 변방계 / Glitterworld: 번화계 / Hyperweave: 초경조직 / Devilstrand: 악마가닥 / Mechanoid: 메카노이드 / Anima Tree: 영혼 나무
+Colony: 정착지 / Archotech: 초월공학 / Rimworld: 변방계 / Glitterworld: 번화계 / Hyperweave: 초경조직 / Devilstrand: 악마가닥 / Mechanoid: 메카노이드 / Anima Tree: 영혼 나무 / Draft: 소집
 Royalty 관련
 Gauranlen Tree: 요정 나무
 Anomaly 관련

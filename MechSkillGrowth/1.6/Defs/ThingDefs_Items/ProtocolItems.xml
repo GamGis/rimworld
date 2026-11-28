@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingCategoryDef>
+    <defName>MSG_ProtocolItems</defName>
+    <label>기체 프로토콜</label>
+    <parent>Manufactured</parent>
+  </ThingCategoryDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MSG_ProtocolChip</defName>
+    <label>프로토콜 칩</label>
+    <description>메카노이드의 행동 패턴에서 추출한 재사용 가능한 기체 프로토콜입니다. 프로토콜 데이터 뱅크에 보관하면 조합기에서 사용할 수 있습니다.</description>
+    <thingClass>MechSkillGrowth.Thing_ProtocolChip</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Special/Genepack</texPath>
+      <graphicClass>Graphic_Genepack</graphicClass>
+      <color>(0.35,0.80,1)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories>
+      <li>MSG_ProtocolItems</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>250</MarketValue>
+      <Mass>0.5</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MSG_ArchiteProtocolChip</defName>
+    <label>초월 프로토콜 칩</label>
+    <description>메카노이드 보스의 연산핵에서 회수한 재사용 가능한 초월 프로토콜입니다. 일반 분석으로는 얻을 수 없으며, 이 프로토콜을 포함한 코어를 완성할 때 초월입자 캡슐이 필요합니다.</description>
+    <thingClass>MechSkillGrowth.Thing_ProtocolChip</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Special/Genepack</texPath>
+      <graphicClass>Graphic_Genepack</graphicClass>
+      <color>(0.72,0.40,1)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories>
+      <li>MSG_ProtocolItems</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.5</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MSG_ProtocolCore</defName>
+    <label>기체 프로토콜 코어</label>
+    <description>하나 이상의 기체 프로토콜을 담은 설치용 코어입니다. 메카노이드에 설치하면 기존 프로토콜 조합을 교체하며 코어는 소모됩니다. 축적한 기술 경험치는 유지됩니다.</description>
+    <thingClass>MechSkillGrowth.Thing_ProtocolCore</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Special/Xenogerm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.35,0.80,1)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories>
+      <li>MSG_ProtocolItems</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>1</Mass>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+</Defs>

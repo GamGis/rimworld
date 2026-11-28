@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -118,13 +117,42 @@ namespace MaidnoidAdventures
             }
 
             int now = Find.TickManager.TicksGame;
+            MaidnoidCampaignWorldComponent campaign =
+                MaidnoidCampaignUtility.Progress;
+
+            // Chapter P is the two sisters together, however they arrived. A
+            // colony on the gestation route (or one that gestated the missing
+            // sister mid-route) completes it as soon as it owns both; the
+            // recovered-arrival state keeps its own reunion scene below.
+            if (state != MaidnoidChapterPState.Completed
+                && state != MaidnoidChapterPState.AwaitingRecoveredArrival
+                && campaign?.HasMilestone(
+                    MaidnoidMilestone.MarinaGestationRouteOpened) == true
+                && PlayerHas(StormDefName)
+                && PlayerHas(PhantomDefName))
+            {
+                CompleteGestatedReunion();
+                return;
+            }
+
             switch (state)
             {
                 case MaidnoidChapterPState.Dormant:
-                    if (MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint()
-                        && MaidnoidCampaignUtility.Progress?.HasMilestone(
-                            MaidnoidMilestone.VivianCorpsUnlocked) == true
-                        && PlayerHasGravEngine())
+                    if (!MaidnoidChapterZeroUtility.HasPlayerCommandEndpoint()
+                        || campaign?.HasMilestone(
+                            MaidnoidMilestone.VivianCorpsUnlocked) != true)
+                    {
+                        break;
+                    }
+
+                    if (!PlayerHasGravEngine())
+                    {
+                        // Steelvivian's offer needs a grav engine to catch the
+                        // route. Without one, the colony gestates both sisters.
+                        OpenGestationRoute(campaign);
+                    }
+                    else if (!PlayerHas(StormDefName)
+                        && !PlayerHas(PhantomDefName))
                     {
                         QueueCoreContact();
                     }
@@ -504,6 +532,50 @@ namespace MaidnoidAdventures
                 Find.TickManager.TicksGame + ArrivalRetryDelayTicks;
         }
 
+        private void OpenGestationRoute(
+            MaidnoidCampaignWorldComponent campaign)
+        {
+            if (campaign == null
+                || !campaign.TryCompleteMilestone(
+                    MaidnoidMilestone.MarinaGestationRouteOpened))
+            {
+                return;
+            }
+
+            Find.LetterStack.ReceiveLetter(
+                "MaidnoidAdventures_ChapterP_GestationRouteLabel".Translate(),
+                "MaidnoidAdventures_ChapterP_GestationRouteText".Translate(),
+                LetterDefOf.PositiveEvent);
+        }
+
+        private void CompleteGestatedReunion()
+        {
+            ReconcileOwnedMaidnoids();
+            MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
+                MaidnoidMilestone.MarinaProductionUnlocked);
+            CompleteChapterP();
+            if (!reunionDialogueShown)
+            {
+                reunionDialogueShown = true;
+                dialogueQueued = true;
+                Find.WindowStack.Add(
+                    new Dialog_MaidnoidChoiceDialogue(
+                        "chapterP.gestated_reunion",
+                        PhantomDefName,
+                        "MaidnoidAdventures_ChapterP_GestatedReunionTitle"
+                            .Translate(),
+                        "MaidnoidAdventures_ChapterP_GestatedReunionIntro"
+                            .Translate(),
+                        "Things/Pawn/Mechanoid/Phantomsail/Phantomsail_south",
+                        BuildChoices(
+                            "MaidnoidAdventures_ChapterP_GestatedReunion",
+                            MaidnoidDialogueTone.Warm,
+                            MaidnoidDialogueTone.Direct,
+                            MaidnoidDialogueTone.Playful),
+                        delegate { dialogueQueued = false; }));
+            }
+        }
+
         private void CompleteReunion()
         {
             ReconcileOwnedMaidnoids();
@@ -600,10 +672,21 @@ namespace MaidnoidAdventures
             if (dialogueQueued
                 || seirenDialogueQueued
                 || MaidnoidDialogueWindowOpen()
-                || campaign?.HasMilestone(
-                    MaidnoidMilestone.MarinaSeirenUnlocked) == true
-                || !PlayerHas(StormDefName)
-                || fleet?.GravshipLaunches < 1)
+                || campaign == null
+                || campaign.HasMilestone(
+                    MaidnoidMilestone.MarinaSeirenUnlocked)
+                || !PlayerHas(StormDefName))
+            {
+                return;
+            }
+
+            // Seiren is required for the ending, so a colony that never flies a
+            // gravship must still reach her: finishing chapter P (the two
+            // captains reunited) unlocks her too, with its own introduction.
+            bool launched = fleet != null && fleet.GravshipLaunches >= 1;
+            if (!launched
+                && !campaign.HasMilestone(
+                    MaidnoidMilestone.MarinaChapterPCompleted))
             {
                 return;
             }
@@ -614,7 +697,10 @@ namespace MaidnoidAdventures
                     "chapterP.seiren_protocol",
                     SeirenDefName,
                     "MaidnoidAdventures_ChapterP_SeirenTitle".Translate(),
-                    "MaidnoidAdventures_ChapterP_SeirenIntro".Translate(),
+                    (launched
+                        ? "MaidnoidAdventures_ChapterP_SeirenIntro"
+                        : "MaidnoidAdventures_ChapterP_SeirenIntroLogs")
+                        .Translate(),
                     "Things/Pawn/Mechanoid/Seiren/Seiren_south",
                     BuildChoices(
                         "MaidnoidAdventures_ChapterP_Seiren",
@@ -773,25 +859,6 @@ namespace MaidnoidAdventures
             }
 
             return choices;
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "P장: 현재 상태 보고",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void DebugReportState()
-        {
-            MaidnoidChapterPWorldComponent component =
-                Find.World?.GetComponent<MaidnoidChapterPWorldComponent>();
-            Messages.Message(
-                component == null
-                    ? "Chapter P component unavailable."
-                    : "Chapter P: "
-                        + component.state
-                        + " / "
-                        + component.selection,
-                MessageTypeDefOf.NeutralEvent,
-                false);
         }
     }
 }

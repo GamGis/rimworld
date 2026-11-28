@@ -6,6 +6,6 @@
     <label>동료 손질하기</label>
     <reportString>TargetA(을)를 손질하는 중.</reportString>
     <playerInterruptible>true</playerInterruptible>
-    <checkOverrideOnDamage>true</checkOverrideOnDamage>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
   </JobDef>
 </Defs>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- 1장 전용 소형 유니카 거점. 바닐라 Outpost 생성기를 재사용하되
-       독립 태그와 Def를 써서 4장 해체장이나 일반 사이트와 섞이지 않게 한다. -->
+  <!-- 1장 전용 유니카 거점. 구조화 거점 패치가 없을 때는 바닐라 Outpost로
+       대체하며, 독립 태그와 Def로 다른 장의 거점과 구분한다. -->
   <SitePartDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaScoutCamp</defName>
     <label>유니카 정찰 캠프</label>
@@ -40,8 +40,8 @@
   <GenStepDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaScoutCampPower</defName>
     <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <GenStepDef MayRequire="silversol.sortie">
@@ -58,7 +58,7 @@
     <defName>MaidnoidAdventures_UnicaScoutCampLionheartCore</defName>
     <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
     <order>405</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Subcorelion</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -106,8 +106,8 @@
   <GenStepDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaSupplyRelayPower</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <!--
@@ -116,19 +116,18 @@
     두 거점 모두 GenStep_Outpost 의 기본 전리품만 있어서, 클리어해도 손에 남는 것이
     전투 결과뿐이었다. 정비에 바로 쓰이는 물자를 소량 깔아 원정 자체에 값을 붙인다.
 
-    order 는 402 부터다. 400(전초 기지)과 401(전력)이 건물을 다 세운 뒤에 뿌려야
-    통로나 방 안쪽 빈 칸에 자연스럽게 놓인다.
+    400(전초 기지) 뒤 402~406에 회수품을 배치한다. 전력 연결은 설비와
+    회수품 배치가 끝난 499에 처리해 통로나 물품 위에 발전기를 놓지 않는다.
 
-    nearMapCenter 는 GenStep_Outpost 가 map.Center 에 가장 가까운 빈 사각형을 골라
-    거점을 세우기 때문에 붙였다. 이게 없으면 맵 구석에 떨어져 플레이어가 못 찾는다.
-    clusterSize 로 몇 칸에 모아 두어 적치장에서 주워 온 느낌을 낸다.
+    구조화 거점의 실제 점유 영역(UsedRects) 안쪽, 지붕 아래에 놓는다.
+    쓸 수 있는 실내 칸이 전혀 없을 때만 기본 산포로 복귀한다.
   -->
 
   <GenStepDef MayRequire="silversol.sortie">
     <defName>MaidnoidAdventures_UnicaScoutCampSalvage</defName>
     <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
     <order>402</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreBasic</thingDef>
       <count>2</count>
       <clusterSize>2</clusterSize>
@@ -142,7 +141,7 @@
     <defName>MaidnoidAdventures_UnicaScoutCampSalvageParts</defName>
     <linkWithSite>MaidnoidAdventures_UnicaScoutCamp</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>ComponentIndustrial</thingDef>
       <count>6</count>
       <clusterSize>3</clusterSize>
@@ -156,7 +155,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelaySalvage</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
     <order>402</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreBasic</thingDef>
       <count>3</count>
       <clusterSize>3</clusterSize>
@@ -170,7 +169,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelaySalvageParts</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>ComponentIndustrial</thingDef>
       <count>10</count>
       <clusterSize>4</clusterSize>
@@ -185,7 +184,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelayStaged</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
     <order>404</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>MedicineIndustrial</thingDef>
       <count>8</count>
       <clusterSize>4</clusterSize>
@@ -199,7 +198,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelayStagedPlasteel</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
     <order>405</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Plasteel</thingDef>
       <count>40</count>
       <clusterSize>4</clusterSize>
@@ -214,7 +213,7 @@
     <defName>MaidnoidAdventures_UnicaSupplyRelayLionheartCore</defName>
     <linkWithSite>MaidnoidAdventures_UnicaSupplyRelay</linkWithSite>
     <order>406</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Subcorelion</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>

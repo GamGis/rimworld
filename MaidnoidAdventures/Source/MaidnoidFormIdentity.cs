@@ -41,6 +41,9 @@ namespace MaidnoidAdventures
                 "Azurtrail.CompFlyReturnPayload",
                 "Azurtrail.CompFlyReturnCallTrader",
                 "Azurtrail.CompFlyReturnCallQuest",
+                // MechLovers의 주입 인격. 관계는 TransferRelations가 옮기지만 인격이
+                // 빠지면 연애 대상 자격과 성격 패시브가 새 차체에서 사라진다.
+                "MechLovers.Comp_MechPersonality",
             };
 
         // 전환해도 유지되어야 하는 hediff. 심각도까지 그대로 옮긴다.

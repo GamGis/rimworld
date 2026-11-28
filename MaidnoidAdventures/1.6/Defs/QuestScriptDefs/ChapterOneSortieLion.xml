@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->1장 1편 - 내기의 패자\n\n회수한 ST-01 지휘 기록에는 라이언하트 부대의 오래된 배치표와 솔티라이언의 개인 인증키가 남아 있습니다. 비비안은 기록의 주인에게 직접 판단을 맡기겠다며, 현지 스틸비비안에게 장치를 보여 주거나 전원이 공급되는 통신기에서 ST-00 회선으로 전송하라고 지시했습니다.\n\n기록을 전달해 ST-01 솔티라이언과 첫 교신을 여십시오. 솔티라이언은 정착지에 직접 합류한 뒤, 궤도 본체의 대규모 편제를 현지 메크링크에 맞는 작은 부대로 다시 세우려 합니다.</li>
+        <li>questDescription->1장 1편 - 내기의 패자\n\n목표: ST-01 지휘 기록 장치를 현지 스틸비비안에게 보여 주거나, 전원이 공급되는 통신기에서 ST-00 회선으로 전송해 솔티라이언과 첫 교신\n진행 보상: 솔티라이언 합류, 솔티라이언 배양(1기 한정), 솔티라이언의 코어 되사기 수첩, 1장 2편 개방\n\n기록 장치가 정착지 지도 안에서 손이 닿는 곳에 있어야 합니다. 정착민을 선택한 뒤 플레이어 소속 스틸비비안이나 전원이 공급되는 통신기를 우클릭하세요. 교신 창에서 답을 고르면 솔티라이언이 강하 포드로 정착지에 내려옵니다.\n\n회수한 ST-01 지휘 기록에는 라이언하트 부대의 오래된 배치표와 솔티라이언의 개인 인증키가 남아 있습니다. 비비안은 기록의 주인에게 직접 판단을 맡기겠다고 했습니다.\n\n솔티라이언은 정착지에 직접 합류한 뒤, 궤도 본체의 대규모 편제를 현지 메크링크에 맞는 작은 부대로 다시 세우려 합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -33,9 +33,10 @@
           <inSignal>SortieDefenseComplete</inSignal>
           <letterDef>PositiveEvent</letterDef>
           <label>제1 메이드장 현지 합류</label>
-          <text>교신이 끝난 뒤 궤도에서 강하 포드 하나가 정착지로 내려왔습니다. ST-01 솔티라이언은 되찾은 기록을 품에 안고, 오래 비어 있던 현지 지휘 대역을 확인합니다.\n\n“큰 편대부터 부르면 네 메크링크가 먼저 쓰러질걸? 여기서 쓸 수 있는 애들부터 천천히 만들자. 싸움보다 먼저, 우리 부대가 발을 붙일 자리부터 보는 거야.”\n\n솔티라이언이 정착지에 합류했습니다. 긴급 호출은 사용할 수 있지만, 라이언하트 현지 양산형은 아직 편제 검증이 필요합니다.</text>
+          <text>교신이 끝난 뒤 궤도에서 강하 포드 하나가 정착지로 내려왔습니다. ST-01 솔티라이언은 되찾은 기록을 품에 안고, 오래 비어 있던 현지 지휘 대역을 확인합니다.\n\n"큰 편대부터 부르면 네 메크링크가 먼저 쓰러질걸? 여기서 쓸 수 있는 애들부터 천천히 만들자. 싸움보다 먼저, 우리 부대가 발을 붙일 자리부터 보는 거야."\n\n솔티라이언이 정착지에 합류했습니다. 긴급 호출은 사용할 수 있지만, 라이언하트 현지 양산형은 아직 편제 검증이 필요합니다.</text>
         </li>
 
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidLoreDocumentReward"><inSignal>SortieDefenseComplete</inSignal><document>MaidnoidAdventures_LoreDocument_SortieCoreNotebook</document></li>
         <li Class="QuestNode_End">
           <inSignal>SortieDefenseComplete</inSignal>
           <outcome>Success</outcome>

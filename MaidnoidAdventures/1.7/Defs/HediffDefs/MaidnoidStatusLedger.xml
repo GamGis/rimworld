@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MaidnoidAdventures_MaidnoidConnectionLedger</defName>
+    <label>지휘 회선 기록</label>
+    <description>통제관에게 이식된 지휘 중계기에서 이 기체가 현재 수신하는 회선을 종류별로 정리한 기록입니다. 기록 안에 모인 회선 효과는 모두 그대로 작동합니다.</description>
+    <hediffClass>MaidnoidAdventures.Hediff_MaidnoidConnectionLedger</hediffClass>
+    <defaultLabelColor>(0.56, 0.82, 0.92)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_MaidnoidStoryLedger</defName>
+    <label>외전 기록</label>
+    <description>이 기체가 함께 겪고 완료한 외전과 그 뒤에 남은 보상 및 장기 운용 기록을 정리했습니다. 기록 안에 모인 효과는 모두 그대로 작동합니다.</description>
+    <hediffClass>MaidnoidAdventures.Hediff_MaidnoidStoryLedger</hediffClass>
+    <defaultLabelColor>(0.86, 0.66, 0.84)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <duplicationAllowed>false</duplicationAllowed>
+  </HediffDef>
+</Defs>

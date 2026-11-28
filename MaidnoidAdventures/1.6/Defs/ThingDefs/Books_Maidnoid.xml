@@ -36,7 +36,7 @@
           <addTopAltitudeBias>true</addTopAltitudeBias>
         </verticalGraphic>
         <doers>
-          <li Class="BookOutcomeProperties_GainSkillExp">
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
             <skills>
               <Crafting>1</Crafting>
               <Intellectual>0.6</Intellectual>

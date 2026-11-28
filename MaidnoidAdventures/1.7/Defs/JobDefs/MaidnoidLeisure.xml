@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_SpendTimeWithMaidnoid</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_SpendTimeWithMaidnoid</driverClass>
+    <reportString>메이드노이드와 시간을 보내는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MaidnoidAdventures_JoinMaidnoidLeisure</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_JoinMaidnoidLeisure</driverClass>
+    <reportString>통제관과 함께 시간을 보내는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>MaidnoidAdventures_TalkToMaidnoid</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_TalkToMaidnoid</driverClass>
+    <reportString>메이드노이드에게 말 걸러 가는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

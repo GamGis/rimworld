@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MaidnoidAdventures_Production_LineLocked>The {0} production line has not been unlocked. Complete that division’s production-line mission first.</MaidnoidAdventures_Production_LineLocked>
-  <MaidnoidAdventures_Production_MissionLocked>The {0} production line unlocks after completing that unique unit’s dedicated mission.</MaidnoidAdventures_Production_MissionLocked>
+  <MaidnoidAdventures_Production_LineLocked>The {0} production line has not been unlocked. Complete that division's production-line mission first.</MaidnoidAdventures_Production_LineLocked>
+  <MaidnoidAdventures_Production_MissionLocked>The {0} production line unlocks after completing that unique unit's dedicated mission.</MaidnoidAdventures_Production_MissionLocked>
   <MaidnoidAdventures_Production_DuplicateIdentity>The colony already operates, or can recover, the {0} identity. Scenario mode permits only one unit of the same unique identity.</MaidnoidAdventures_Production_DuplicateIdentity>
   <MaidnoidAdventures_Production_TransformationOnly>{0} cannot be gestated directly in scenario mode. Upgrade the original unique-personality unit into its decisive form.</MaidnoidAdventures_Production_TransformationOnly>
 </LanguageData>

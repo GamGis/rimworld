@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase">
+    <defName>MaidnoidAdventures_UnicaRemnantCache</defName>
+    <label>봉인된 유니카 잔당 금고</label>
+    <description>유니카 재건 선단의 잔당 기지에서 회수한 봉인 금고입니다. 정착지로 운반한 뒤, 남아 있는 자산 가운데 하나를 골라 회수할 수 있습니다.</description>
+    <thingClass>MaidnoidAdventures.Thing_RemnantSettlementCache</thingClass>
+    <graphicData>
+      <texPath>Things/Item/ResearchDossier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.38,0.72,0.7)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>18</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MaidnoidAdventures_ShenlongRemnantCache</defName>
+    <label>봉인된 신 셴롱 군수함</label>
+    <description>신 셴롱 상회의 잔당 기지에서 회수한 봉인 군수함입니다. 정착지로 운반한 뒤, 남아 있는 군수품 가운데 하나를 골라 회수할 수 있습니다.</description>
+    <thingClass>MaidnoidAdventures.Thing_RemnantSettlementCache</thingClass>
+    <graphicData>
+      <texPath>Things/Item/ResearchDossier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.76,0.48,0.25)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>22</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MaidnoidAdventures_UnicaRemnantTrophy</defName>
+    <label>말소된 감가상각표</label>
+    <description>처음으로 무너뜨린 유니카 잔당 기지에서 회수한 장부입니다. 병력과 기체를 숫자로만 적던 마지막 표 위에는, 더는 회수할 자산이 없다는 붉은 선이 그어져 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/ResearchDossier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.32,0.66,0.64)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MarketValue>0</MarketValue><Mass>0.2</Mass><DeteriorationRate>0</DeteriorationRate></statBases>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>MaidnoidAdventures_ShenlongRemnantTrophy</defName>
+    <label>침묵한 포격 좌표판</label>
+    <description>처음으로 무너뜨린 신 셴롱 잔당 기지의 포격 좌표판입니다. 수많은 사선을 새겼던 판 위로 마지막 좌표만이 지워진 채 남아 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/ResearchDossier</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.72,0.42,0.2)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <thingCategories><li>ItemsMisc</li></thingCategories>
+    <statBases><MarketValue>0</MarketValue><Mass>1</Mass><DeteriorationRate>0</DeteriorationRate></statBases>
+    <tradeability>None</tradeability>
+  </ThingDef>
+</Defs>

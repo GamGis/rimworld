@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_UnicaScoutCamp.label>Unica scout camp</MaidnoidAdventures_UnicaScoutCamp.label>
+  <MaidnoidAdventures_UnicaScoutCamp.description>A small Unica Reclamation Fleet camp recording local mech signals and travel routes. It has only temporary antennas and a shallow defensive line, with one Lionheart core left near the terminal while its seizure record was checked.</MaidnoidAdventures_UnicaScoutCamp.description>
+  <MaidnoidAdventures_UnicaScoutCamp.arrivedLetter>Unica scouts are spread around the temporary antenna. No major reinforcement signal is present yet.</MaidnoidAdventures_UnicaScoutCamp.arrivedLetter>
+  <MaidnoidAdventures_UnicaSupplyRelay.label>Unica supply relay</MaidnoidAdventures_UnicaSupplyRelay.label>
+  <MaidnoidAdventures_UnicaSupplyRelay.description>A temporary relay where a recovery force receives ammunition and appraisal equipment before advancing on the colony. Its manifests list seized Lionheart assets and one core awaiting transfer.</MaidnoidAdventures_UnicaSupplyRelay.description>
+  <MaidnoidAdventures_UnicaSupplyRelay.arrivedLetter>A Unica supply detail guards temporary storage racks and a communications set. Cutting this relay will expose the recovery team's movement plan.</MaidnoidAdventures_UnicaSupplyRelay.arrivedLetter>
+</LanguageData>

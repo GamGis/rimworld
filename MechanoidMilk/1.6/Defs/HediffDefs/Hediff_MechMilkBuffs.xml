@@ -161,7 +161,7 @@
   <HediffDef>
     <defName>MechMilkBuff_PhantomSail</defName>
     <label>팬텀세일의 직관</label>
-    <description>팬텀세일의 어획 데이터 나노 입자가 마신 자의 감각에 동조하고 있습니다. 수면의 작은 떨림이 의미를 갖고, 깊은 물 속에서 헤엄치는 희귀한 생물들의 그림자가 손에 잡힐 듯합니다. 낚시 어획량과 속도가 크게 향상되어, 희귀한 어종을 마주칠 확률도 비례해 상승합니다.</description>
+    <description>팬텀세일의 어획 데이터 나노 입자가 마신 자의 감각에 동조하고 있습니다. 수면의 작은 떨림이 의미를 갖고, 깊은 물 속에서 헤엄치는 희귀한 생물들의 그림자가 손에 잡힐 듯합니다. 낚시 어획량과 속도가 오르고, 어장에 주는 부담은 절반으로 줄어듭니다. 희귀 어종도 3% 확률로 걸려들며, 최근에 희귀 어종이 잡힌 곳이라도 상관없습니다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.85, 0.95)</defaultLabelColor>
     <scenarioCanAdd>false</scenarioCanAdd>
@@ -172,8 +172,8 @@
       <li>
         <label>월척이다!</label>
         <statOffsets>
-          <FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.50</FishingYield>
-          <FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.15</FishingSpeed>
+          <FishingYield MayRequire="Ludeon.RimWorld.Odyssey">0.25</FishingYield>
+          <FishingSpeed MayRequire="Ludeon.RimWorld.Odyssey">0.10</FishingSpeed>
         </statOffsets>
       </li>
     </stages>
@@ -193,7 +193,7 @@
   <HediffDef>
     <defName>MechMilkBuff_Sortie</defName>
     <label>솔티라이언의 용맹</label>
-    <description>솔티라이언의 전투 모듈에서 추출된 강화 나노 입자가 마신 자의 신체 능력을 일시적으로 군용 사양으로 끌어올리고 있습니다. 통증이 멀게 느껴지고, 시야가 날카로워지며, 발걸음이 가볍습니다. 그녀의 본질인 전쟁병기의 편린이 잠시나마 마신 자의 몸에 깃듭니다.</description>
+    <description>솔티라이언의 전투 모듈에서 추출된 강화 나노 입자가 마신 자의 신체 능력을 일시적으로 군용 사양으로 끌어올리고 있습니다. 통증이 멀게 느껴지고, 시야와 조준이 날카로워지며, 발걸음이 가볍습니다. 그녀의 본질인 전쟁병기의 편린이 잠시나마 마신 자의 몸에 깃듭니다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(1.0, 0.6, 0.2)</defaultLabelColor>
     <scenarioCanAdd>false</scenarioCanAdd>
@@ -226,6 +226,150 @@
            그 방식은 남은 시간을 표시하지 않는다(사용자 문의).
            단계가 하나뿐이고 minSeverity 도 없어 심각도는 만료 시점만 정했으므로,
            60000틱(1일) Disappears 로 바꿔도 지속 시간과 효과가 완전히 같다. -->
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_GraceRidge</defName>
+    <label>그레이스 릿지의 손재주</label>
+    <description>그레이스 릿지의 미세 작업 자료가 손끝에 이어져 제작과 메카노이드 수리가 빨라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.62, 0.42, 0.28)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>핸들러의 손끝</label>
+        <statOffsets>
+          <GeneralLaborSpeed>0.25</GeneralLaborSpeed>
+          <MechRepairSpeed MayRequire="Ludeon.RimWorld.Biotech">0.15</MechRepairSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_Seiren</defName>
+    <label>세이렌의 기세</label>
+    <description>세이렌의 거침없는 현장 판단이 전해져 건설과 이동이 빨라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.30, 0.70, 0.68)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>단숨에 끝내기</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>0.10</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ConstructionSpeed>0.25</ConstructionSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_TechRegina</defName>
+    <label>테크 레기나의 우직함</label>
+    <description>채굴 로봇 시절 테크 레기나가 쌓은 자료가 암반의 결을 읽고 효율적으로 파고들게 합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.58, 0.40, 0.34)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>심층 굴착</label>
+        <statOffsets>
+          <MiningSpeed>0.25</MiningSpeed>
+          <DeepDrillingSpeed>0.25</DeepDrillingSpeed>
+          <MiningYield>0.10</MiningYield>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_Shepherdi</defName>
+    <label>셰퍼디의 손길</label>
+    <description>셰퍼디의 구조 절차가 몸에 스며들어 부상자를 더 빠르고 안전하게 돌볼 수 있습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.72, 0.82, 0.96)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>002 구조 절차</label>
+        <statOffsets>
+          <MedicalTendSpeed>0.25</MedicalTendSpeed>
+          <MedicalTendQuality>0.10</MedicalTendQuality>
+        </statOffsets>
+        <statFactors>
+          <CarryingCapacity>1.15</CarryingCapacity>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MechMilkBuff_Azurtrail</defName>
+    <label>아주르트레일의 안목</label>
+    <description>아주르트레일이 축적한 교역 자료가 상대의 의도와 물건의 가치를 읽게 합니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.28, 0.56, 0.94)</defaultLabelColor>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1.0</maxSeverity>
+    <isBad>false</isBad>
+    <makesAlert>false</makesAlert>
+    <stages>
+      <li>
+        <label>은하 무역선의 흥정</label>
+        <statOffsets>
+          <TradePriceImprovement>0.05</TradePriceImprovement>
+          <NegotiationAbility>0.10</NegotiationAbility>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
       <li Class="HediffCompProperties_Disappears">
         <disappearsAfterTicks>60000</disappearsAfterTicks>
         <showRemainingTime>true</showRemainingTime>

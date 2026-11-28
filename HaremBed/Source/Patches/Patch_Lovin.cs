@@ -37,56 +37,87 @@ namespace HaremBed.Patches
     }
 
     /// <summary>
-    /// 핵심 패치: LovePartnerRelationUtility.GetPartnerInMyBed
-    /// 
-    /// 바닐라 lovin' 흐름:
-    /// 1. ThinkNode_ChancePerHour_Lovin.MtbHours → GetPartnerInMyBed()
-    ///    → null이면 -1 반환 → 아예 안 돌아감
-    /// 2. JobGiver_DoLovin.TryGiveJob → GetPartnerInMyBed()
-    ///    → null이면 null 반환
-    /// 3. JobDriver_Lovin → 파트너가 같은 침대로 와서 lovin'
-    /// 
-    /// 우리가 하는 것:
-    /// GetPartnerInMyBed가 null 반환 시 → 같은 하렘침대 그룹에서 파트너 찾아 반환.
-    /// → 바닐라 흐름 전체가 자연스럽게 작동.
-    /// → 파트너가 initiator 침대로 걸어와서 바닐라 lovin'.
-    /// → 다른 모드(VE Highmates, RotR 등) 완전 호환.
+    /// 하렘 침대에서 사랑나누기 상대를 고른다.
+    ///
+    /// 바닐라 GetPartnerInMyBed는 침대 점유자 중 처음 발견한 연인 한 명만 돌려준다.
+    /// JobGiver_DoLovin은 그 한 명이 재사용 대기 중이거나 다른 사람과 하는 중이면
+    /// 그대로 포기한다. 2인 침대에서는 문제가 없지만, 여럿이 눕는 하렘 침대에서는
+    /// 시작 상대가 늘 같은 사람으로 쏠리고 그 사람이 안 되면 다른 연인이 있어도
+    /// 아무 일도 일어나지 않는다. 임신 판정도 그 한 쌍에만 생긴다.
+    ///
+    /// 하렘 침대에서만, 지금 실제로 시작할 수 있는 연인 중 한 명을 고른다. 한 틱 안에서는
+    /// 같은 사람을 돌려주므로 빈도 계산(ThinkNode_ChancePerHour_Lovin)과 잡 발급이
+    /// 같은 상대를 본다. 시작할 수 있는 사람이 없으면 바닐라 결과를 그대로 둔다.
+    /// 실제 행동과 임신·심령 유대는 계속 바닐라 JobDriver_Lovin이 처리한다.
     /// </summary>
     [HarmonyPatch(typeof(LovePartnerRelationUtility), nameof(LovePartnerRelationUtility.GetPartnerInMyBed))]
     public static class Patch_GetPartnerInMyBed
     {
+        private static readonly List<Pawn> Candidates = new List<Pawn>();
+
         public static void Postfix(Pawn pawn, ref Pawn __result)
         {
-            // 바닐라가 같은 침대에서 파트너를 찾았으면 그대로
-            if (__result != null) return;
-            if (pawn == null) return;
+            // 바닐라가 아무도 못 찾았다면 침대 위에 연인이 없다는 뜻이다.
+            if (__result == null || pawn == null) return;
 
-            var bed = pawn.CurrentBed();
-            if (bed == null) return;
+            Building_Bed bed = pawn.CurrentBed();
+            if (bed == null || !Comp_HaremBed.IsHaremBed(bed)) return;
 
-            var group = HaremBedUtil.GetGroup(bed);
-            if (group == null) return;
-
-            // 하렘 그룹에 누운 연인 중 유효한 첫 번째 반환.
-            // 현재 구조에서는 침대 하나가 그룹 하나이므로 같은 침대도 반드시 검사한다.
-            for (int i = 0; i < group.beds.Count; i++)
+            int now = Find.TickManager.TicksGame;
+            Candidates.Clear();
+            try
             {
-                var otherBed = group.beds[i];
-
-                foreach (var occupant in otherBed.CurOccupants)
+                foreach (Pawn occupant in bed.CurOccupants)
                 {
-                    if (occupant == null || occupant == pawn) continue;
-                    if (!LovePartnerRelationUtility.LovePartnerRelationExists(pawn, occupant))
-                        continue;
+                    if (CanStartWith(pawn, occupant, now))
+                    {
+                        Candidates.Add(occupant);
+                    }
+                }
 
-                    // 바닐라 DoLovin과 동일한 조건 체크
-                    if (occupant.Dead || occupant.Downed) continue;
-                    if (!occupant.health.capacities.CanBeAwake) continue;
-
-                    __result = occupant;
+                if (Candidates.Count == 0) return;
+                if (Candidates.Count == 1)
+                {
+                    __result = Candidates[0];
                     return;
                 }
+
+                Rand.PushState(Gen.HashCombineInt(pawn.thingIDNumber, now));
+                try
+                {
+                    __result = Candidates[Rand.Range(0, Candidates.Count)];
+                }
+                finally
+                {
+                    Rand.PopState();
+                }
             }
+            finally
+            {
+                Candidates.Clear();
+            }
+        }
+
+        // JobGiver_DoLovin이 상대에게 요구하는 조건과 같다.
+        private static bool CanStartWith(Pawn pawn, Pawn occupant, int now)
+        {
+            if (occupant == null || occupant == pawn
+                || occupant.Dead || occupant.Downed
+                || !LovePartnerRelationUtility.LovePartnerRelationExists(pawn, occupant)
+                || !occupant.health.capacities.CanBeAwake
+                || now < occupant.mindState.canLovinTick)
+            {
+                return false;
+            }
+
+            JobDef current = occupant.CurJob?.def;
+            if (current == JobDefOf.Lovin
+                || current == HaremBedDefOf.HaremBed_GroupLovinParticipant)
+            {
+                return false;
+            }
+
+            return pawn.CanReserve(occupant) && occupant.CanReserve(pawn);
         }
     }
 
@@ -142,13 +173,6 @@ namespace HaremBed.Patches
                     cancelBusyStances: true,
                     continueSleeping: true);
 
-                if (candidate.jobs.curDriver
-                    is JobDriver_GroupLovinParticipant driver)
-                {
-                    driver.InitializeSession(
-                        leader.CurJob.loadID,
-                        newJob.loadID);
-                }
             }
         }
 

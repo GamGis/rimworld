@@ -157,6 +157,11 @@ namespace MaidnoidAdventures
             }
         }
 
+        // The original-core gestation recipe is offered only between the seal opening and the restoration.
+        internal bool AwaitsOriginalGestation =>
+            State == QuestPartState.Enabled
+            && stage == MaidnoidChapterSixStage.CoreReleased;
+
         internal bool IsRestorationTarget(Thing thing)
         {
             return State == QuestPartState.Enabled
@@ -203,7 +208,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            EnsureEnemyLeaderMechlinks();
+            EnsureEnemyLeaderCommandImplants();
             bool playerPresent = PlayerPresent(battleMap);
             if ((stage == MaidnoidChapterSixStage.WaitingForArrival
                     || stage == MaidnoidChapterSixStage.BetrayalPending)
@@ -559,9 +564,9 @@ namespace MaidnoidAdventures
                 map);
             float points = MaidnoidCampaignThreatUtility.ApplyChapterBudget(
                 budget.points,
-                1.55f,
-                1500f,
-                2600f);
+                2.325f,
+                2250f,
+                3900f);
 
             if (!MaidnoidFixedRaidUtility
                 .TrySpawnBudgetedAssaultWithExistingPawn(
@@ -616,9 +621,9 @@ namespace MaidnoidAdventures
                 map);
             float points = MaidnoidCampaignThreatUtility.ApplyChapterBudget(
                 budget.points,
-                1.55f,
-                1500f,
-                2600f);
+                2.325f,
+                2250f,
+                3900f);
             if (!MaidnoidFixedRaidUtility
                 .TrySpawnBudgetedDefendersWithExistingPawn(
                     map,
@@ -673,33 +678,13 @@ namespace MaidnoidAdventures
                 ShenlongFactionDefName);
         }
 
-        private void EnsureEnemyLeaderMechlinks()
+        private void EnsureEnemyLeaderCommandImplants()
         {
             ResolveFactions();
-            EnsureLeaderMechlink(unicaFaction?.leader);
-            EnsureLeaderMechlink(shenlongFaction?.leader);
-        }
-
-        private static void EnsureLeaderMechlink(Pawn leader)
-        {
-            HediffSet hediffSet = leader?.health?.hediffSet;
-            if (leader?.RaceProps?.Humanlike != true
-                || hediffSet == null
-                || hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
-            {
-                MaidnoidEnemyCommandUtility
-                    .RemoveRedundantCommandImplant(leader);
-                return;
-            }
-
-            BodyPartRecord brain = hediffSet.GetBrain();
-            if (brain == null)
-            {
-                return;
-            }
-
-            leader.health.AddHediff(HediffDefOf.MechlinkImplant, brain);
-            MaidnoidEnemyCommandUtility.RemoveRedundantCommandImplant(leader);
+            MaidnoidEnemyCommandUtility.EnsureEnemyCommandImplant(
+                unicaFaction?.leader);
+            MaidnoidEnemyCommandUtility.EnsureEnemyCommandImplant(
+                shenlongFaction?.leader);
         }
 
         private bool MakeFactionsHostile()
@@ -1274,6 +1259,26 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_RestoreShepherdi";
 
         private static JobDef restorationJobDef;
+
+        internal const string OriginalGestationRecipeDefName =
+            "MaidnoidAdventures_GestateOriginalShepherdi";
+
+        // dontShowIfAnyIngredientMissing only hides the recipe in the vanilla bill menu.
+        // Bill UI mods that list AllRecipes (Nice Bill Tab) still honour AvailableOnNow,
+        // so the production gate asks this instead of relying on the missing core.
+        internal static bool OriginalGestationOpen()
+        {
+            foreach (QuestPart_MaidnoidChapterSixFinale finale
+                in ActiveFinales())
+            {
+                if (finale.AwaitsOriginalGestation)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         internal static QuestPart_MaidnoidChapterSixFinale ActiveFinaleFor(
             Thing chassis)

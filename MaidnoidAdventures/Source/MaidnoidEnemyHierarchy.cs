@@ -10,10 +10,12 @@ using Verse.AI.Group;
 namespace MaidnoidAdventures
 {
     public sealed class GenStep_MaidnoidRankedOutpost
-        : GenStep_Outpost
+        : GenStep_MaidnoidStructuredOutpost
     {
         public PawnKindDef requiredKind;
         public PawnKindDef secondaryCommandKind;
+        public bool houndAsRequiredOfficer;
+        public bool houndAsSecondaryOfficer;
         public List<PawnKindDef> specialistKinds;
         public bool deployFactionLeader;
         public float minRetinuePoints = 60f;
@@ -25,12 +27,18 @@ namespace MaidnoidAdventures
             Faction faction = ResolveFaction(map);
             Pawn existingLeader =
                 deployFactionLeader ? faction?.leader : null;
+            PawnKindDef houndKind =
+                DefDatabase<PawnKindDef>.GetNamedSilentFail(
+                    MaidnoidSortieForemanIdentity.HoundKindDefName);
             PawnKindDef reservedKind =
-                existingLeader?.kindDef ?? requiredKind;
+                existingLeader?.kindDef
+                ?? (houndAsRequiredOfficer && houndKind != null
+                    ? houndKind : requiredKind);
             float reservedCombatPower =
                 reservedKind?.combatPower ?? 0f;
             reservedCombatPower +=
-                secondaryCommandKind?.combatPower ?? 0f;
+                (houndAsSecondaryOfficer && houndKind != null
+                    ? houndKind : secondaryCommandKind)?.combatPower ?? 0f;
             if (specialistKinds != null)
             {
                 for (int index = 0;
@@ -72,10 +80,12 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            PawnKindDef officerKind = houndAsRequiredOfficer && houndKind != null
+                ? houndKind : reservedKind;
             Pawn officer = FindExistingOfficer(
                 map,
                 faction,
-                reservedKind);
+                officerKind);
             if (officer == null)
             {
                 officer = deployFactionLeader
@@ -83,10 +93,17 @@ namespace MaidnoidAdventures
                         map,
                         faction,
                         existingLeader)
+                    : houndAsRequiredOfficer && houndKind != null
+                    ? TryDeploySortieHound(map, faction)
                     : TryGenerateOfficer(
                         map,
                         faction,
                         requiredKind);
+            }
+
+            if (officer == null && houndAsRequiredOfficer)
+            {
+                officer = TryGenerateOfficer(map, faction, requiredKind);
             }
 
             if (officer == null)
@@ -97,11 +114,22 @@ namespace MaidnoidAdventures
                     + faction.ToStringSafe());
             }
 
-            DeployRequiredKind(
-                map,
-                faction,
-                secondaryCommandKind,
-                "secondary commander");
+            if (houndAsSecondaryOfficer && houndKind != null)
+            {
+                if (FindExistingOfficer(map, faction, houndKind) == null
+                    && TryDeploySortieHound(map, faction) == null)
+                {
+                    DeployRequiredKind(
+                        map, faction, secondaryCommandKind,
+                        "secondary commander");
+                }
+            }
+            else
+            {
+                DeployRequiredKind(
+                    map, faction, secondaryCommandKind,
+                    "secondary commander");
+            }
             if (specialistKinds != null)
             {
                 for (int index = 0;
@@ -114,6 +142,51 @@ namespace MaidnoidAdventures
                         specialistKinds[index],
                         "mission specialist");
                 }
+            }
+        }
+
+        private static Pawn TryDeploySortieHound(Map map, Faction faction)
+        {
+            Pawn pawn = null;
+            try
+            {
+                pawn = MaidnoidSortieHoundRecurrence.Acquire(map, faction);
+                if (pawn == null)
+                {
+                    return null;
+                }
+
+                if (pawn.Spawned)
+                {
+                    return pawn.Map == map ? pawn : null;
+                }
+
+                if (Find.WorldPawns?.Contains(pawn) == true)
+                {
+                    Find.WorldPawns.RemovePawn(pawn);
+                }
+
+                DeployPawnWithDefenders(
+                    map, faction, pawn, preferInterior: true);
+                Messages.Message(
+                    "MaidnoidAdventures_SortieField_HoundReturned"
+                        .Translate(),
+                    pawn,
+                    MessageTypeDefOf.CautionInput,
+                    false);
+                return pawn;
+            }
+            catch (Exception exception)
+            {
+                if (pawn?.Spawned == true)
+                {
+                    pawn.DeSpawn(DestroyMode.Vanish);
+                }
+
+                MaidnoidSortieHoundEscape.PreserveIfGone(pawn);
+                Log.Error("[Maidnoid Adventures] Hound deployment failed: "
+                    + exception);
+                return null;
             }
         }
 
@@ -260,20 +333,48 @@ namespace MaidnoidAdventures
         private static void DeployPawnWithDefenders(
             Map map,
             Faction faction,
-            Pawn pawn)
+            Pawn pawn,
+            bool preferInterior = false)
         {
             Pawn anchor = FindDefenderAnchor(map, faction);
+            IntVec3 interiorCell = IntVec3.Invalid;
+            if (preferInterior)
+            {
+                CellRect footprint = MaidnoidOutpostInterior.FindFootprint(
+                    map, faction, requireFactionStructure: true);
+                if (footprint.Area > 0)
+                {
+                    var candidates = new List<IntVec3>();
+                    foreach (IntVec3 cell in footprint.ContractedBy(2))
+                    {
+                        if (cell.Roofed(map)
+                            && MaidnoidMissionPlacementUtility.CanOccupy(
+                                cell, map))
+                        {
+                            candidates.Add(cell);
+                        }
+                    }
+
+                    if (!candidates.TryRandomElement(out interiorCell))
+                    {
+                        interiorCell = IntVec3.Invalid;
+                    }
+                }
+            }
+
             IntVec3 center =
-                anchor?.Position
+                (interiorCell.IsValid ? interiorCell : anchor?.Position)
                 ?? CellFinder.RandomClosewalkCellNear(
                     map.Center,
                     map,
                     12);
             IntVec3 spawnCell =
-                CellFinder.RandomClosewalkCellNear(
-                    center,
-                    map,
-                    4);
+                interiorCell.IsValid
+                    ? interiorCell
+                    : CellFinder.RandomClosewalkCellNear(
+                        center,
+                        map,
+                        4);
             GenSpawn.Spawn(
                 pawn,
                 spawnCell.IsValid ? spawnCell : center,

@@ -8,12 +8,14 @@
   <MaidnoidAdventures_UnicaFleetMarksman.labelPlural>fleet marksmen</MaidnoidAdventures_UnicaFleetMarksman.labelPlural>
   <MaidnoidAdventures_UnicaRecoveryForeman.label>recovery foreman</MaidnoidAdventures_UnicaRecoveryForeman.label>
   <MaidnoidAdventures_UnicaRecoveryForeman.labelPlural>recovery foremen</MaidnoidAdventures_UnicaRecoveryForeman.labelPlural>
+  <MaidnoidAdventures_SortieHound.label>Sergei “Hound” Surikov</MaidnoidAdventures_SortieHound.label>
+  <MaidnoidAdventures_SortieHound.labelPlural>Sergei “Hound” Surikov</MaidnoidAdventures_SortieHound.labelPlural>
   <MaidnoidAdventures_UnicaSeniorAppraiser.label>senior appraiser</MaidnoidAdventures_UnicaSeniorAppraiser.label>
   <MaidnoidAdventures_UnicaSeniorAppraiser.labelPlural>senior appraisers</MaidnoidAdventures_UnicaSeniorAppraiser.labelPlural>
   <MaidnoidAdventures_UnicaFleetDirector.label>reclamation fleet director</MaidnoidAdventures_UnicaFleetDirector.label>
   <MaidnoidAdventures_UnicaFleetDirector.labelPlural>reclamation fleet directors</MaidnoidAdventures_UnicaFleetDirector.labelPlural>
-  <MaidnoidAdventures_UnicaLicensedMechanitor.label>Unica licensed mechanitor</MaidnoidAdventures_UnicaLicensedMechanitor.label>
-  <MaidnoidAdventures_UnicaLicensedMechanitor.labelPlural>Unica licensed mechanitors</MaidnoidAdventures_UnicaLicensedMechanitor.labelPlural>
+  <MaidnoidAdventures_UnicaLicensedMechanitor.label>Unica licensed commander</MaidnoidAdventures_UnicaLicensedMechanitor.label>
+  <MaidnoidAdventures_UnicaLicensedMechanitor.labelPlural>Unica licensed commanders</MaidnoidAdventures_UnicaLicensedMechanitor.labelPlural>
 
   <MaidnoidAdventures_ShenlongRouteGuard.label>route guard</MaidnoidAdventures_ShenlongRouteGuard.label>
   <MaidnoidAdventures_ShenlongRouteGuard.labelPlural>route guards</MaidnoidAdventures_ShenlongRouteGuard.labelPlural>
@@ -27,6 +29,6 @@
   <MaidnoidAdventures_ShenlongArmedExecutive.labelPlural>armed executives</MaidnoidAdventures_ShenlongArmedExecutive.labelPlural>
   <MaidnoidAdventures_ShenlongGuildmaster.label>Neo-Shenlong guildmaster</MaidnoidAdventures_ShenlongGuildmaster.label>
   <MaidnoidAdventures_ShenlongGuildmaster.labelPlural>Neo-Shenlong guildmasters</MaidnoidAdventures_ShenlongGuildmaster.labelPlural>
-  <MaidnoidAdventures_ShenlongLicensedMechanitor.label>Shenlong licensed mechanitor</MaidnoidAdventures_ShenlongLicensedMechanitor.label>
-  <MaidnoidAdventures_ShenlongLicensedMechanitor.labelPlural>Shenlong licensed mechanitors</MaidnoidAdventures_ShenlongLicensedMechanitor.labelPlural>
+  <MaidnoidAdventures_ShenlongLicensedMechanitor.label>Shenlong licensed commander</MaidnoidAdventures_ShenlongLicensedMechanitor.label>
+  <MaidnoidAdventures_ShenlongLicensedMechanitor.labelPlural>Shenlong licensed commanders</MaidnoidAdventures_ShenlongLicensedMechanitor.labelPlural>
 </LanguageData>

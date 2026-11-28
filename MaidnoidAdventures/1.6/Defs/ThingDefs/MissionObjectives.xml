@@ -20,6 +20,7 @@
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
         <hackedMessage>{HACKER_labelShort}(이)가 {SUBJECT_labelNoParenthesisDef}의 자료를 확보했습니다.</hackedMessage>
       </li>
+      <li Class="MaidnoidAdventures.CompProperties_MaidnoidMissionControlPlacement" />
     </comps>
   </ThingDef>
 
@@ -47,6 +48,7 @@
         <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
         <hackedMessage>{HACKER_labelShort}(이)가 {SUBJECT_labelNoParenthesisDef}의 예비 회선을 차단했습니다.</hackedMessage>
       </li>
+      <li Class="MaidnoidAdventures.CompProperties_MaidnoidMissionControlPlacement" />
     </comps>
   </ThingDef>
 </Defs>

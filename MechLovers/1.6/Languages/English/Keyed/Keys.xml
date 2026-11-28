@@ -18,4 +18,6 @@
   <MechLovers_Inspect_NoPower>no power</MechLovers_Inspect_NoPower>
   <MechLovers_Inspect_WasteFull>waste container full</MechLovers_Inspect_WasteFull>
   <MechLovers_Inspect_Charging>charging</MechLovers_Inspect_Charging>
+  <MechLovers_Setting_AllChargingBedWeightClasses>Allow heavy and ultra-heavy mechs in charging beds</MechLovers_Setting_AllChargingBedWeightClasses>
+  <MechLovers_Setting_AllChargingBedWeightClasses_Tip>Allows Heavy and UltraHeavy mechanoids to be assigned to and charge in charging beds. When off, only Light and Medium mechs can use them.\n\nLarge mechs may extend beyond the bed or overlap the other sleeping slot.</MechLovers_Setting_AllChargingBedWeightClasses_Tip>
 </LanguageData>

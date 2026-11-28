@@ -34,8 +34,6 @@
   <MaidnoidAdventures_ChapterOne_SecondRaidLabel>Neo-Shenlong follow-up force approaching</MaidnoidAdventures_ChapterOne_SecondRaidLabel>
   <MaidnoidAdventures_ChapterOne_SecondRaidText>A follow-up force from {0} is attacking the colony. It is smaller than the first wave, but built around heavier and tougher units.\n\nDefeat them so SortieLion can descend safely.</MaidnoidAdventures_ChapterOne_SecondRaidText>
 
-  <MaidnoidAdventures_ChapterOne_DebugIssued>Chapter 1 SortieLion quest scheduling requested.</MaidnoidAdventures_ChapterOne_DebugIssued>
-  <MaidnoidAdventures_ChapterOne_DebugIssueFailed>Chapter 1 could not be issued. Check Scenario mode, Chapter 0 completion, and whether the same quest is already active.</MaidnoidAdventures_ChapterOne_DebugIssueFailed>
 
   <MaidnoidAdventures_SortieAbility_ShieldLocked>Clear the first Chapter 4 lieutenant-front site to authorize Shield Squad support.</MaidnoidAdventures_SortieAbility_ShieldLocked>
   <MaidnoidAdventures_SortieAbility_CompanyLocked>Recover enemy deployment data from a Chapter 5 outpost to authorize Company Drop.</MaidnoidAdventures_SortieAbility_CompanyLocked>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -57,10 +56,8 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            return (CommandImplantDef != null
-                    && pawn.health.hediffSet.HasHediff(CommandImplantDef))
-                || pawn.health.hediffSet.HasHediff(
-                    HediffDefOf.MechlinkImplant);
+            return CommandImplantDef != null
+                && pawn.health.hediffSet.HasHediff(CommandImplantDef);
         }
 
         public static bool IsCommandedMech(Pawn pawn)
@@ -81,8 +78,7 @@ namespace MaidnoidAdventures
 
         public static void NotifyPawnSpawned(Pawn pawn)
         {
-            RemoveRedundantCommandImplant(pawn);
-            EnsureRequiredCommandImplant(pawn);
+            NormalizeEnemyCommandImplant(pawn);
             if (pawn?.Map == null
                 || (!IsCommandPawn(pawn) && !IsCommandedMech(pawn)))
             {
@@ -93,54 +89,75 @@ namespace MaidnoidAdventures
                 ?.RequestReconcile();
         }
 
-        public static void RemoveRedundantCommandImplant(Pawn pawn)
+        public static void NormalizeEnemyCommandImplant(Pawn pawn)
+        {
+            HediffSet hediffSet = pawn?.health?.hediffSet;
+            if (hediffSet == null
+                || pawn.RaceProps?.Humanlike != true
+                || !IsEnemyFaction(pawn.Faction))
+            {
+                return;
+            }
+
+            bool hasLegacyMechlink =
+                hediffSet.HasHediff(HediffDefOf.MechlinkImplant);
+            if (!hasLegacyMechlink && !KindRequiresCommandImplant(pawn))
+            {
+                return;
+            }
+
+            EnsureEnemyCommandImplant(pawn);
+        }
+
+        public static void EnsureEnemyCommandImplant(Pawn pawn)
         {
             HediffSet hediffSet = pawn?.health?.hediffSet;
             HediffDef implant = CommandImplantDef;
             if (hediffSet == null
                 || implant == null
-                || !hediffSet.HasHediff(HediffDefOf.MechlinkImplant))
+                || pawn.RaceProps?.Humanlike != true
+                || !IsEnemyFaction(pawn.Faction))
             {
                 return;
             }
 
-            Hediff redundant = hediffSet.GetFirstHediffOfDef(implant);
-            if (redundant != null)
+            if (!hediffSet.HasHediff(implant))
             {
-                // 진짜 메크링크는 폐쇄형 지휘 키를 완전히 대체한다. 이 정리는
-                // 잘못 생성된 구세이브 개체에 보상 아이템을 추가로 만들지 않는다.
-                pawn.health.RemoveHediff(redundant);
-            }
-        }
-
-        private static void EnsureRequiredCommandImplant(Pawn pawn)
-        {
-            HediffDef implant = CommandImplantDef;
-            List<StartingHediff> startingHediffs =
-                pawn?.kindDef?.startingHediffs;
-            if (implant == null
-                || pawn?.health?.hediffSet == null
-                || startingHediffs.NullOrEmpty()
-                || pawn.health.hediffSet.HasHediff(implant))
-            {
-                return;
-            }
-
-            bool requiresImplant = false;
-            for (int index = 0; index < startingHediffs.Count; index++)
-            {
-                if (startingHediffs[index]?.def == implant)
+                BodyPartRecord brain = hediffSet.GetBrain();
+                if (brain != null)
                 {
-                    requiresImplant = true;
-                    break;
+                    pawn.health.AddHediff(implant, brain);
                 }
             }
 
-            BodyPartRecord brain = pawn.health.hediffSet.GetBrain();
-            if (requiresImplant && brain != null)
+            Hediff legacy =
+                hediffSet.GetFirstHediffOfDef(HediffDefOf.MechlinkImplant);
+            if (legacy != null)
             {
-                pawn.health.AddHediff(implant, brain);
+                // 구세이브의 적 지휘관에게 남은 진짜 메크링크는 전리품을
+                // 복제하지 않고 폐쇄형 생체인증 임플란트로 정규화한다.
+                pawn.health.RemoveHediff(legacy);
             }
+        }
+
+        private static bool KindRequiresCommandImplant(Pawn pawn)
+        {
+            List<StartingHediff> startingHediffs =
+                pawn?.kindDef?.startingHediffs;
+            if (startingHediffs.NullOrEmpty())
+            {
+                return false;
+            }
+
+            for (int index = 0; index < startingHediffs.Count; index++)
+            {
+                if (startingHediffs[index]?.def == CommandImplantDef)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 
@@ -196,7 +213,7 @@ namespace MaidnoidAdventures
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 MaidnoidEnemyCommandUtility
-                    .RemoveRedundantCommandImplant(__instance);
+                    .NormalizeEnemyCommandImplant(__instance);
             }
         }
     }
@@ -899,45 +916,6 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(ref nextOfferTick, "nextOfferTick", -1);
             Scribe_Values.Look(ref activeQuestId, "activeQuestId", -1);
             Scribe_Values.Look(ref completed, "completed", false);
-        }
-    }
-
-    public static class MaidnoidEnemyCommandDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "적 지휘 편대 재검색",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void ReconcileCommandNetwork()
-        {
-            Find.CurrentMap
-                ?.GetComponent<MapComponent_MaidnoidEnemyCommandNetwork>()
-                ?.RequestReconcile();
-            Messages.Message(
-                "적 지휘 편대 재검색을 예약했습니다.",
-                MessageTypeDefOf.NeutralEvent,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "적 메카나이터 기지 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void LaunchMechanitorMission()
-        {
-            bool launched = Find.World
-                ?.GetComponent<
-                    MaidnoidEnemyMechanitorMissionWorldComponent>()
-                ?.TryLaunchMission(ignoreDelay: true)
-                == true;
-            Messages.Message(
-                launched
-                    ? "적 메카나이터 기지 임무를 발행했습니다."
-                    : "적 메카나이터 기지 임무를 발행할 수 없습니다.",
-                launched
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/StatDef[defName="MechEnergyUsageFactor"]/parts</xpath>
+        <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MechEnergyUsageFactor"]/parts</xpath><value><li Class="MechSkillGrowth.StatPart_MechProtocols"/></value></match>
+        <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MechEnergyUsageFactor"]</xpath><value><parts><li Class="MechSkillGrowth.StatPart_MechProtocols"/></parts></value></nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/StatDef[defName="IncomingDamageFactor"]/parts</xpath>
+        <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="IncomingDamageFactor"]/parts</xpath><value><li Class="MechSkillGrowth.StatPart_MechProtocols"/></value></match>
+        <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="IncomingDamageFactor"]</xpath><value><parts><li Class="MechSkillGrowth.StatPart_MechProtocols"/></parts></value></nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/StatDef[defName="MeleeDamageFactor"]/parts</xpath>
+        <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MeleeDamageFactor"]/parts</xpath><value><li Class="MechSkillGrowth.StatPart_MechProtocols"/></value></match>
+        <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MeleeDamageFactor"]</xpath><value><parts><li Class="MechSkillGrowth.StatPart_MechProtocols"/></parts></value></nomatch>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath>
+        <match Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MoveSpeed"]/parts</xpath><value><li Class="MechSkillGrowth.StatPart_MechProtocols"/></value></match>
+        <nomatch Class="PatchOperationAdd"><xpath>Defs/StatDef[defName="MoveSpeed"]</xpath><value><parts><li Class="MechSkillGrowth.StatPart_MechProtocols"/></parts></value></nomatch>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

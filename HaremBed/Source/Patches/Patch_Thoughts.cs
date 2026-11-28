@@ -42,35 +42,8 @@ namespace HaremBed.Patches
         }
     }
 
-    // === "침대 공유" 부정 무드 억제 ===
-    [StaticConstructorOnStartup]
-    internal static class Patch_SharedBed_Init
-    {
-        static Patch_SharedBed_Init()
-        {
-            var harmony = new Harmony(HaremBedMod.HarmonyId + ".SharedBed");
-            var type = AccessTools.TypeByName("RimWorld.ThoughtWorker_SharedBed");
-            if (type == null) return;
-            var target = AccessTools.Method(type, "CurrentStateInternal");
-            if (target == null) return;
-            harmony.Patch(target, postfix: new HarmonyMethod(
-                AccessTools.Method(typeof(SharedBedHook), nameof(SharedBedHook.Postfix))));
-        }
-    }
-
-    public static class SharedBedHook
-    {
-        public static void Postfix(Pawn p, ref ThoughtState __result)
-        {
-            if (!__result.Active) return;
-
-            var bed = p?.CurrentBed();
-            if (bed == null) return;
-
-            if (HaremBedUtil.GetGroup(bed) != null)
-                __result = ThoughtState.Inactive;
-        }
-    }
+    // "침대 공유" 부정 무드는 Patch_SharedBedThought.cs 한 곳에서만 끈다. 여기 있던 옛 패치는
+    // 설정을 보지 않아, 설정을 꺼도 누워 있는 동안에는 계속 숨겼다.
 
     // === 실제 합동 참가자에게 GotSomeLovin 보상 지급 ===
     [HarmonyPatch]

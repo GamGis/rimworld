@@ -157,6 +157,84 @@ namespace MechanoidMilk
                 intervalTicks = 300000 // 5 days
             });
 
+            // ===== Silversol's Maidnoid - Sortie Buster =====
+            // 결전형은 기본형과 같은 인격 계보이므로 같은 우유를 낸다.
+            // 레지스트리는 defName 완전 일치 방식이라 별도 등록이 필요하다.
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_SortieBuster",
+                milkDefName = "MechMilk_Sortie",
+                thoughtDefName = "MechMilkThought_Sortie",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            // ===== Silversol's Maidnoid - named specialists =====
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_Grace",
+                milkDefName = "MechMilk_GraceRidge",
+                thoughtDefName = "MechMilkThought_GraceRidge",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_Seiren",
+                milkDefName = "MechMilk_Seiren",
+                thoughtDefName = "MechMilkThought_Seiren",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_TechRegina",
+                milkDefName = "MechMilk_TechRegina",
+                thoughtDefName = "MechMilkThought_TechRegina",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_Shepherdi",
+                milkDefName = "MechMilk_Shepherdi",
+                thoughtDefName = "MechMilkThought_Shepherdi",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_Azurtrail",
+                milkDefName = "MechMilk_Azurtrail",
+                thoughtDefName = "MechMilkThought_Azurtrail",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            // ST-02X는 아주르의 전쟁 행동 양식을 재현한 결전 계보이므로 같은 우유를 낸다.
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_DARaven",
+                milkDefName = "MechMilk_Azurtrail",
+                thoughtDefName = "MechMilkThought_Azurtrail",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
+            // Magna Fortress 애드온의 비비안 EX도 ST-00과 같은 분석 우유를 낸다.
+            RegisterEntry(new MilkEntry
+            {
+                mechDefName = "Mech_VivianX",
+                milkDefName = "MechMilk_SteelVivian",
+                thoughtDefName = "MechMilkThought_SteelVivian",
+                milkAmount = 3,
+                intervalTicks = 300000 // 5 days
+            });
+
             // ===== Add more mechanoids here =====
             // RegisterEntry(new MilkEntry
             // {

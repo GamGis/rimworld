@@ -74,13 +74,16 @@
   <HediffDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_PhantomsailAuxiliaryConnection</defName>
     <label>연결: ST-05 전술 보조 채널</label>
-    <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 대역폭을 대신 부담하는 주 회선은 스톰마리나가 유지하지만, 팬텀세일은 이 채널을 통해 근접 난전용 사격 해석을 빠르게 되돌려 받습니다.\n\n"나는 이 채널로도 만족해~"</description>
+    <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 주 회선은 스톰마리나가 유지하지만, 남는 연산 용량 일부가 팬텀세일의 대역폭 부담을 1 줄이고 근접 난전용 사격 해석도 빠르게 되돌려 줍니다.\n\n"나는 이 채널로도 만족해~"</description>
     <defaultLabelColor>(1, 0.45, 0.5)</defaultLabelColor>
     <isBad>false</isBad>
     <scenarioCanAdd>false</scenarioCanAdd>
     <stages>
       <li>
         <label>동기화</label>
+        <statOffsets>
+          <BandwidthCost>-1</BandwidthCost>
+        </statOffsets>
         <statFactors>
           <RangedCooldownFactor>0.95</RangedCooldownFactor>
         </statFactors>
@@ -138,6 +141,32 @@
         <minSeverity>3</minSeverity>
         <label>개척 함대 연동</label>
         <statOffsets><PilotingAbility>1.00</PilotingAbility></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_JointBridgeExperience</defName>
+    <hediffClass>MaidnoidAdventures.Hediff_JointBridgeExperience</hediffClass>
+    <label>함교 공동 운항 숙련</label>
+    <description>스톰마리나가 조종사를, 세이렌이 부조종사를 맡아 중력부양선을 함께 운용하며 축적한 실전 기록입니다. 두 기체가 같은 함교에 있을 때 공동 운항 1회마다 조종 능력이 20%씩 증가하며, 25회에서 최대 500%까지 적용됩니다.</description>
+    <defaultLabelColor>(0.5, 0.78, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>25</maxSeverity>
+    <stages>
+      <li>
+        <statOffsetsBySeverity>
+          <li>
+            <stat>PilotingAbility</stat>
+            <valueBySeverity>
+              <points>
+                <li>(0, 0)</li>
+                <li>(25, 5)</li>
+              </points>
+            </valueBySeverity>
+          </li>
+        </statOffsetsBySeverity>
       </li>
     </stages>
   </HediffDef>

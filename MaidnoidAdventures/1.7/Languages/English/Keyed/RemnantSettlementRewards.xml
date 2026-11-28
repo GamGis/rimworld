@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RemnantCacheLetterLabel>Sealed remnant cache</MaidnoidAdventures_RemnantCacheLetterLabel>
+  <MaidnoidAdventures_RemnantCacheLetterText>With the enemy command network collapsed, your force recovered {0}. Carry the sealed cache home to choose one of the assets left inside.</MaidnoidAdventures_RemnantCacheLetterText>
+  <MaidnoidAdventures_OpenRemnantCacheLabel>Open sealed cache</MaidnoidAdventures_OpenRemnantCacheLabel>
+  <MaidnoidAdventures_OpenRemnantCacheDesc>Choose one asset left by the remnants. This choice cannot be undone.</MaidnoidAdventures_OpenRemnantCacheDesc>
+  <MaidnoidAdventures_OpenRemnantCacheHomeOnly>The cache must be carried to a player settlement before it can be opened.</MaidnoidAdventures_OpenRemnantCacheHomeOnly>
+  <MaidnoidAdventures_RemnantCacheNoRoom>There is no room to unpack the reward.</MaidnoidAdventures_RemnantCacheNoRoom>
+  <MaidnoidAdventures_RemnantCacheOpened>Recovered {0}.</MaidnoidAdventures_RemnantCacheOpened>
+  <MaidnoidAdventures_UnicaCacheChoiceComponents>Precision components: 8 advanced components</MaidnoidAdventures_UnicaCacheChoiceComponents>
+  <MaidnoidAdventures_UnicaCacheChoicePersona>Sealed persona archive: 1 AI persona core</MaidnoidAdventures_UnicaCacheChoicePersona>
+  <MaidnoidAdventures_UnicaCacheChoiceSubcores>Original asset vault: 2 high subcores</MaidnoidAdventures_UnicaCacheChoiceSubcores>
+  <MaidnoidAdventures_ShenlongCacheChoicePlasteel>Armor stockpile: 200 plasteel</MaidnoidAdventures_ShenlongCacheChoicePlasteel>
+  <MaidnoidAdventures_ShenlongCacheChoiceUranium>Reactor stockpile: 300 uranium</MaidnoidAdventures_ShenlongCacheChoiceUranium>
+  <MaidnoidAdventures_ShenlongCacheChoiceAntigrain>Siege magazine: 2 antigrain warheads</MaidnoidAdventures_ShenlongCacheChoiceAntigrain>
+</LanguageData>

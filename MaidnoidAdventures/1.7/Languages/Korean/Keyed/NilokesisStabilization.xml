@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Nilokesis_WallImpulseStarted>{0}(이)가 주변 구조물에 불안정한 충동을 보입니다.</MaidnoidAdventures_Nilokesis_WallImpulseStarted>
+  <MaidnoidAdventures_Nilokesis_Calm>{0} 진정시키기</MaidnoidAdventures_Nilokesis_Calm>
+  <MaidnoidAdventures_Nilokesis_CalmOrdered>{0}(이)가 곁으로 달려와 {1}의 손을 붙잡았습니다. 벽을 두드리던 공격이 멎습니다.</MaidnoidAdventures_Nilokesis_CalmOrdered>
+  <MaidnoidAdventures_Nilokesis_Calming>{0}(을)를 진정시키는 중.</MaidnoidAdventures_Nilokesis_Calming>
+  <MaidnoidAdventures_Nilokesis_ControllerUnavailable>지금은 진정시킬 수 없음</MaidnoidAdventures_Nilokesis_ControllerUnavailable>
+</LanguageData>

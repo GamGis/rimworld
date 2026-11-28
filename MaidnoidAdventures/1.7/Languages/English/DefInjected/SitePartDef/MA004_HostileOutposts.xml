@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_UnicaBreakingYard.label>breaking yard</MaidnoidAdventures_UnicaBreakingYard.label>
+  <MaidnoidAdventures_UnicaBreakingYard.description>A site where the Unica Reclamation Fleet tears down the hulls and units it has recovered. Between the cutters and the stockpiles lie parts that still hold value, stacked alongside copy maidnoids that have been written off as no longer worth anything.</MaidnoidAdventures_UnicaBreakingYard.description>
+  <MaidnoidAdventures_UnicaBreakingYard.approachOrderString>Attack {0}</MaidnoidAdventures_UnicaBreakingYard.approachOrderString>
+  <MaidnoidAdventures_UnicaBreakingYard.approachingReportString>Attacking {0}.</MaidnoidAdventures_UnicaBreakingYard.approachingReportString>
+  <MaidnoidAdventures_UnicaBreakingYard.arrivedLetter>There is a Unica Reclamation Fleet breaking yard in this area. The cutting work has not stopped, and guards are posted around it.</MaidnoidAdventures_UnicaBreakingYard.arrivedLetter>
+
+  <MaidnoidAdventures_ShenlongTransitDepot.label>transit depot</MaidnoidAdventures_ShenlongTransitDepot.label>
+  <MaidnoidAdventures_ShenlongTransitDepot.description>A staging point where the Neo-Shenlong Trading Company gathers what it has bled from the frontier routes and passes it on. Cargo with its origin marks scrubbed off is piled on the unloading racks, and armed hands stay on site to guard the ledgers.</MaidnoidAdventures_ShenlongTransitDepot.description>
+  <MaidnoidAdventures_ShenlongTransitDepot.approachOrderString>Attack {0}</MaidnoidAdventures_ShenlongTransitDepot.approachOrderString>
+  <MaidnoidAdventures_ShenlongTransitDepot.approachingReportString>Attacking {0}.</MaidnoidAdventures_ShenlongTransitDepot.approachingReportString>
+  <MaidnoidAdventures_ShenlongTransitDepot.arrivedLetter>There is a Neo-Shenlong Trading Company transit depot in this area. Armed hands are posted to guard the cargo and the ledgers.</MaidnoidAdventures_ShenlongTransitDepot.arrivedLetter>
+</LanguageData>

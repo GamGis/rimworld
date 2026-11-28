@@ -5,6 +5,7 @@
   <url></url>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <packageId>GG.MechanoidMama</packageId>
   <description>메카노이드를 위한 착유 시스템을 추가하는 프레임워크 모드입니다.
@@ -14,10 +15,12 @@
 Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는 Opus 4.7의 도움을 받아 제작되었습니다.
 
 [지원 모드]
-- Silversol's Azurtrail: 마젤란이 특별한 우유를 생산합니다.
-- Silversol's Steelvivian: 스틸비비안이 분석 우유를 생산합니다.
-- Silversol's Stormmarina: 스톰마리나가 항해 우유를, 팬텀세일이 바닷내음 우유를 생산합니다.
-- Silversol's SortieLion: 솔티라이언이 용맹 우유를 생산합니다.
+- Silversol's Maidnoid: 테크 레기나가 심층 우유를 생산합니다.
+- Silversol's Azurtrail: 마젤란, 아주르트레일, 대거 레이븐, 셰퍼디가 각 계보에 맞는 우유를 생산합니다.
+- Silversol's Steelvivian: 스틸비비안과 그레이스 릿지가 각자의 우유를 생산합니다.
+- Silversol's Stormmarina: 스톰마리나, 팬텀세일, 세이렌이 각자의 우유를 생산합니다.
+- Silversol's SortieLion: 솔티라이언과 솔티버스터가 같은 용맹 우유를 생산합니다.
+- Silversol's Magna Fortress: 비비안 EX가 스틸비비안과 같은 분석 우유를 생산합니다.
 - The Black Goat: 검은 염소가 칠흑빛 우유를 생산합니다.
 - More coming soon!
 
@@ -35,16 +38,20 @@ Mechanoid Baby 모드가 함께 설치되어 있을 경우, 모드 설정에서 
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>ludeon.rimworld.biotech</li>
-    <li>silversol.azur</li>
+    <li>silversol.consti</li>
+    <li>silversol.Azur</li>
     <li>silversol.steelvivian</li>
     <li>silversol.marina</li>
     <li>silversol.sortie</li>
+    <li>silversol.magna</li>
     <li>TBG.TheBlackGoat</li>
-    <li>GG.mechBaby</li>
+    <li>GG.MechBaby</li>
   </loadAfter>
 </ModMetaData>

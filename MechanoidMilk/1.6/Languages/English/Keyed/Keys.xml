@@ -12,4 +12,5 @@
   <MechMilk_RequireMotherhood>Only mechs with motherhood can be milked</MechMilk_RequireMotherhood>
   <MechMilk_RequireMotherhood_Tooltip>When enabled: only mechs that are currently pregnant or have given birth can be milked. Mechs without motherhood will not show any milking info on the inspect panel.\n\nWhen disabled: all compatible mechs can be milked (default).</MechMilk_RequireMotherhood_Tooltip>
   <MechMilk_NotAMotherYet>Mech has no motherhood</MechMilk_NotAMotherYet>
+  <MechMilk_DrinkDirect>Drink milk directly ({0})</MechMilk_DrinkDirect>
 </LanguageData>

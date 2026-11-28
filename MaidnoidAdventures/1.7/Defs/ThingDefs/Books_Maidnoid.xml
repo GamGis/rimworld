@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 실버테크 정비 교본.
+       CompBook 을 가진 ThingDef 는 바닐라 ThingSetMaker_Books 가 자동으로 후보에 넣으므로
+       일반 상인과 유적 전리품에도 섞여 나온다. 여기에 더해 SS 상선 재고에 명시적으로 넣어
+       실버테크 물자를 파는 상선에서 확실히 구할 수 있는 경로를 만든다. -->
+
+  <ThingDef ParentName="BookBase">
+    <defName>MaidnoidAdventures_ServiceManual</defName>
+    <label>실버테크 정비 교본</label>
+    <description>실버테크가 자사 메이드노이드 운용자에게 배포하던 정비 교본입니다. 공정과 규격이 빽빽하게 적혀 있고, 정작 중요한 대목은 "담당 지휘관에게 문의할 것"으로 넘어갑니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Textbook/Textbook</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Textbook/Textbook</uiIconPath>
+    <statBases>
+      <MarketValue>190</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_ServiceManual</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_ServiceManual</descriptionMaker>
+        <ageYearsRange>3~60</ageYearsRange>
+        <pickWeight>0.3</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Textbook/Textbook_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Crafting>1</Crafting>
+              <Intellectual>0.6</Intellectual>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

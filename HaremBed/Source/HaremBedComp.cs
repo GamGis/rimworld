@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace HaremBed
 {
@@ -162,7 +163,23 @@ namespace HaremBed
             if (bed == null) return;
 
             for (int i = bed.OwnersForReading.Count - 1; i >= bed.SleepingSlotsCount; i--)
-                bed.OwnersForReading[i]?.ownership?.UnclaimBed();
+            {
+                Pawn formerOwner = bed.OwnersForReading[i];
+                formerOwner?.ownership?.UnclaimBed();
+                if (formerOwner?.jobs == null) continue;
+                // Native Lovin/lying-down continuations may already have queued this bed.
+                // An overflow owner no longer has a valid slot after disabling the pile.
+                if (IsSleepAt(formerOwner.CurJob, bed))
+                    formerOwner.jobs.EndCurrentJob(JobCondition.InterruptForced, startNewJob: false);
+                formerOwner.jobs.jobQueue.RemoveAll(formerOwner, queued => IsSleepAt(queued, bed));
+            }
+        }
+
+        private static bool IsSleepAt(Job job, Building_Bed bed)
+        {
+            return job != null && ((job.targetA.Thing == bed
+                    && (job.def == JobDefOf.LayDown || job.def == HaremBedDefOf.HaremBed_JoinPile))
+                || (job.targetB.Thing == bed && job.def == HaremBedDefOf.HaremBed_GroupLovinParticipant));
         }
 
         private void EnsurePrimaryOwner()

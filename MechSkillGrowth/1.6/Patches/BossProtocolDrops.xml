@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Mech_Diabolus"]/comps</xpath>
+        <value>
+          <li Class="MechSkillGrowth.CompProperties_BossProtocolDrop">
+            <chance>0.05</chance>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Mech_Warqueen"]/comps</xpath>
+        <value>
+          <li Class="MechSkillGrowth.CompProperties_BossProtocolDrop">
+            <chance>0.15</chance>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="Mech_Apocriton"]/comps</xpath>
+        <value>
+          <li Class="MechSkillGrowth.CompProperties_BossProtocolDrop">
+            <chance>0.40</chance>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

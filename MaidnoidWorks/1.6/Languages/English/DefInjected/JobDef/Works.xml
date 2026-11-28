@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_TendBedding.reportString>grooming the bedding of TargetA.</MW_TendBedding.reportString>
+  <MW_ApproachCubeEcho.reportString>drawn to the cube echo.</MW_ApproachCubeEcho.reportString>
+  <MW_ReadVaultName.reportString>reading the name in the storage ledger.</MW_ReadVaultName.reportString>
+  <MW_ReadManorLedger.reportString>reading the last entry log.</MW_ReadManorLedger.reportString>
+  <MW_SpeakWithKaira.reportString>talking with Kaira.</MW_SpeakWithKaira.reportString>
+  <MW_LinkKaira.reportString>linking Kaira.</MW_LinkKaira.reportString>
+</LanguageData>

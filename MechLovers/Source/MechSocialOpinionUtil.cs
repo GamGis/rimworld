@@ -50,7 +50,22 @@ namespace MechLovers
             Pawn mech = viewer.RaceProps.IsMechanoid ? viewer : target;
             if (mech.Faction == null || !mech.Faction.IsPlayer) return false;
 
-            return HasAnyMechRomanceRelation(viewer, target);
+            return HasAnyMechRomanceRelation(viewer, target) || IsColonistViewingMech(viewer, target);
+        }
+
+        // Before any romance, only the colonist's view of a player mech grows from chats.
+        // The mech's own opinion stays at vanilla 0 on purpose: RandomSelectionWeight and
+        // RomanceEligiblePair stop vanilla romance at the target's opinion, and past those gates
+        // they read recipient.story, which mechs do not have.
+        private static bool IsColonistViewingMech(Pawn viewer, Pawn target)
+        {
+            if (!MechLoversMod.MechSocialOn) return false;
+            if (viewer.RaceProps.IsMechanoid || !viewer.RaceProps.Humanlike) return false;
+
+            // A humanlike mech already gets the full vanilla opinion.
+            if (target.RaceProps.Humanlike) return false;
+
+            return viewer.Faction != null && viewer.Faction.IsPlayer;
         }
 
         public static int ComputeSafeOpinion(Pawn viewer, Pawn target)

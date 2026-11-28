@@ -14,7 +14,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 1편 - PA-00의 호출\n\n아주르트레일이 개척 항로의 변두리에서 분리한 PA-00 도약 서명에 응답하자, 출처를 숨긴 회선 하나가 기다렸다는 듯 열렸습니다. 회선의 주인은 자신을 PA-00 스틸모르건이라고 밝히며, 정착지의 메카노이드 교전 기록을 이미 장부에 적어 두었다고 말합니다.\n\n그녀의 제안을 직접 확인해야 합니다. 어떤 답을 골라도 임무 진행과 모르건 스코어, 보상은 달라지지 않습니다.</li>
+        <li>questDescription->3장 1편 - PA-00의 호출\n\n목표: 스틸모르건의 회선에 응답해 제안 듣기\n진행 보상: 3장 2편 개방\n\n교신 창은 자동으로 열립니다. 어떤 답을 골라도 임무 진행과 모르건 스코어, 보상은 달라지지 않습니다.\n\n아주르트레일이 개척 항로의 변두리에서 분리한 PA-00 도약 서명에 응답하자, 출처를 숨긴 회선 하나가 기다렸다는 듯 열렸습니다. 회선의 주인은 자신을 PA-00 스틸모르건이라고 밝히며, 정착지의 메카노이드 교전 기록을 이미 장부에 적어 두었다고 말합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -33,7 +33,7 @@
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <conditionSucceedQuests>
-          <li>MaidnoidAdventures_AzurAirspaceDefense</li>
+          <li MayRequire="silversol.azur">MaidnoidAdventures_AzurAirspaceDefense</li>
         </conditionSucceedQuests>
         <isRepeatable>false</isRepeatable>
       </li>
@@ -65,7 +65,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 2편 - 거함의 잔향\n\n목표: 중계소의 암호화 현장 단말기 해킹하기\n현장 회수품: 표준 서브코어 1개, 플라스틸 40\n\n스틸모르건이 숨겨 둔 단방향 표지기 하나가 신 셴롱 상회의 손에 들어갔습니다. 그들은 표지기를 임시 중계소에 연결해 점프 엔진 서명과 포격 좌표를 역추적하고 있습니다.\n\n[allSitePartsDescriptions]\n\n중계소의 암호화 현장 단말기를 해킹해 표지기의 항법 기록을 회수해야 합니다. 적을 모두 쓰러뜨릴 필요는 없습니다. 스코어와 경품은 원본 모르건 회선이 관리하며, 이 임무는 별도 점수를 지급하지 않습니다.</li>
+        <li>questDescription->3장 2편 - 거함의 잔향\n\n목표: 신 셴롱 임시 중계소의 암호화 현장 단말기 해킹\n현장 회수품: 표준 서브코어 1개, 플라스틸 40개\n진행 보상: 단방향 표지기의 항법 기록 확보, 3장 3편 개방\n권장 편제: 두터운 중계소 경비를 버틸 수 있는 원정대\n\n적을 모두 쓰러뜨릴 필요는 없으며, 단말기 해킹을 마치면 바로 완료됩니다. 경비 병력은 현재 위협 규모보다 꽤 두텁게 잡힙니다. 스코어와 경품은 원본 모르건 회선이 관리하며, 이 임무는 별도 점수를 지급하지 않습니다.\n\n스틸모르건이 숨겨 둔 단방향 표지기 하나가 신 셴롱 상회의 손에 들어갔습니다. 그들은 표지기를 임시 중계소에 연결해 점프 엔진 서명과 포격 좌표를 역추적하고 있습니다.\n\n[allSitePartsDescriptions]</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -82,9 +82,9 @@
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>1.15</factor>
-          <standardMinimum>700</standardMinimum>
-          <standardCap>1900</standardCap>
+          <factor>1.495</factor>
+          <standardMinimum>910</standardMinimum>
+          <standardCap>2470</standardCap>
           <storeAs>points</storeAs>
         </li>
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
@@ -146,6 +146,7 @@
       </nodes>
     </root>
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <conditionSucceedQuests>
@@ -181,7 +182,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 3편 - 잘린 항법 기록\n\n스틸모르건과 스틸비비안이 회수한 표지기의 항법 기록을 교차 분석하고 있습니다. 기록은 함선 본체의 좌표를 숨긴 채, 마그나 포트리스와 연결된 소형 기체가 안전하게 내려올 경로만 한 번 열도록 잘려 있습니다.\n\n분석에는 하루가 걸립니다. 별도의 작업 지시는 필요하지 않습니다.</li>
+        <li>questDescription->3장 3편 - 잘린 항법 기록\n\n목표: 항법 기록 분석이 끝날 때까지 1일 대기\n진행 보상: 마그나 회선 안정화, 3장 4편 개방\n\n별도의 작업 지시는 필요하지 않습니다.\n\n스틸모르건과 스틸비비안이 회수한 표지기의 항법 기록을 교차 분석하고 있습니다. 기록은 함선 본체의 좌표를 숨긴 채, 마그나 포트리스와 연결된 소형 기체가 안전하게 내려올 경로만 한 번 열도록 잘려 있습니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -245,7 +246,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 4편 - 작은 몸의 거함\n\n회선 반대편에서 ST-06 마그나 포트리스가 응답했습니다. 그녀의 본체는 차원포격을 수행하는 거대한 함선이며, 정착지로 내려오는 것은 본체와 연결된 현지 운용 기체입니다.\n\n마그나와 직접 이야기한 뒤 합류를 승인해야 합니다. 합류와 감독자 배정, 모르건 튠, 스코어와 무장 강화는 원본 마그나 포트리스 시스템을 그대로 사용합니다.</li>
+        <li>questDescription->3장 4편 - 작은 몸의 거함\n\n목표: 마그나와 대화한 뒤 합류 승인\n진행 보상: 마그나 포트리스 합류, 3장 5편 개방\n\n대화 창은 자동으로 열리며, 지금까지 쌓인 모르건 스코어에 따라 첫 인사가 달라집니다. 승인하면 원본 마그나 포트리스 시스템이 기체를 지급하며, 합류할 때까지 자동으로 다시 시도합니다. 합류와 감독자 배정, 모르건 튠, 스코어와 무장 강화는 원본 시스템을 그대로 사용합니다.\n\n회선 반대편에서 ST-06 마그나 포트리스가 응답했습니다. 그녀의 본체는 차원포격을 수행하는 거대한 함선이며, 정착지로 내려오는 것은 본체와 연결된 현지 운용 기체입니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">
@@ -296,7 +297,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->3장 5편 - 첫 포격선\n\n표지기를 잃은 신 셴롱 상회가 점프 엔진 기록을 회수하기 위해 강하 타격대를 보냈습니다. 마그나는 이것을 자신의 현지 기체와 통제관의 지휘 체계를 시험할 첫 전투로 삼겠다고 합니다.\n\n며칠 이내 분산 강하하는 타격대를 격퇴해야 합니다. 완료 점수는 따로 주지 않으며, 처치한 적대 메카노이드의 스코어만 원본 규칙대로 기록됩니다.</li>
+        <li>questDescription->3장 5편 - 첫 포격선\n\n목표: 경고 1일 뒤 정착지로 분산 강하하는 신 셴롱 타격대 격퇴\n진행 보상: 린린·풀미나 생산, 3장 6편 개방\n권장 편제: 마그나 포트리스를 중심으로 한 정착지 방어선\n\n타격대는 지도 가장자리 여러 곳에 나뉘어 내려와 곧바로 공격하며, 규모는 현재 위협 규모보다 꽤 크게 잡힙니다. 쓰러지거나 지도를 떠난 적은 격퇴로 인정됩니다. 완료 점수는 따로 주지 않으며, 처치한 적대 메카노이드의 스코어만 원본 규칙대로 기록됩니다.\n\n표지기를 잃은 신 셴롱 상회가 점프 엔진 기록을 회수하기 위해 강하 타격대를 보냈습니다. 마그나는 이것을 자신의 현지 기체와 통제관의 지휘 체계를 시험할 첫 전투로 삼겠다고 합니다.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="QuestNode_Sequence">

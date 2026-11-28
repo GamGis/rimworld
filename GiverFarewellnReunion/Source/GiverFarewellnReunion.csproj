@@ -18,8 +18,14 @@
     <RimWorldPath Condition="'$(RimWorldPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- RimWorld 본체 어셈블리 -->
+  <PropertyGroup>
+    <!-- The 1.7 install no longer ships RimWorldWin64_Data\Managed. Fall back to the public 1.6 reference package. -->
+    <UseKrafsRef Condition="!Exists('$(RimWorldPath)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">true</UseKrafsRef>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' == 'true'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' != 'true'">
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
@@ -36,6 +42,9 @@
       <HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- RimWorld 본체 어셈블리 -->
   </ItemGroup>
 
   <!-- Harmony는 별도 모드로 로드되므로 컴파일 참조만 하고 dll은 포함하지 않음 -->

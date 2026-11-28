@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_GiveVivianResearchDossier</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_GiveVivianResearchDossier</driverClass>
+    <reportString>&#xC5F0;&#xAD6C; &#xD611;&#xB825; &#xAE30;&#xB85D;&#xC744; &#xC804;&#xB2EC;&#xD558;&#xB294; &#xC911;.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_TransmitVivianResearchDossier</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_TransmitVivianResearchDossier</driverClass>
+    <reportString>연구 협력 기록을 궤도로 전송하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RequestVivianFieldAnalysis</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RequestVivianFieldAnalysis</driverClass>
+    <reportString>다음 현장 분석을 요청하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RequestVivianDirectLinkReview</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RequestVivianDirectLinkReview</driverClass>
+    <reportString>ST-00 직접 연결 재심사를 요청하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+
+  <JobDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_PresentST01Archive</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_PresentST01Archive</driverClass>
+    <reportString>ST-01 지휘 기록을 전달하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ExchangeVivianResearchDossiers</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_GiveVivianResearchDossier</driverClass>
+    <reportString>연구 협력 기록을 비비안 서브코어와 교환하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

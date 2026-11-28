@@ -17,10 +17,30 @@
   <MechMilkBuff_StormMarina.stages.0.label>captain's sight</MechMilkBuff_StormMarina.stages.0.label>
 
   <MechMilkBuff_PhantomSail.label>PhantomSail's intuition</MechMilkBuff_PhantomSail.label>
-  <MechMilkBuff_PhantomSail.description>PhantomSail's catch-data nano-particles are syncing with the drinker's senses. The slightest ripples on the water carry meaning, and the shadows of rare creatures swimming in the depths feel almost within reach.</MechMilkBuff_PhantomSail.description>
+  <MechMilkBuff_PhantomSail.description>PhantomSail's catch-data nano-particles are syncing with the drinker's senses. The slightest ripples on the water carry meaning, and the shadows of rare creatures swimming in the depths feel almost within reach. Fishing yield and speed rise, and the strain on the fishing grounds is halved. Rare catches also bite at a 3% chance, even where one was caught recently.</MechMilkBuff_PhantomSail.description>
   <MechMilkBuff_PhantomSail.stages.0.label>got a big one!</MechMilkBuff_PhantomSail.stages.0.label>
 
   <MechMilkBuff_Sortie.label>Sortie's valor</MechMilkBuff_Sortie.label>
-  <MechMilkBuff_Sortie.description>Enhancement nano-particles extracted from Sortie's combat module are temporarily upgrading the drinker's body to military specifications. Pain feels distant, vision sharpens, and footsteps grow light. A fragment of her true nature as a war machine briefly dwells in the drinker's body.</MechMilkBuff_Sortie.description>
+  <MechMilkBuff_Sortie.description>Enhancement nano-particles extracted from Sortie's combat module are temporarily upgrading the drinker's body to military specifications. Pain feels distant, vision and aim sharpen, and footsteps grow light. A fragment of her true nature as a war machine briefly dwells in the drinker's body.</MechMilkBuff_Sortie.description>
   <MechMilkBuff_Sortie.stages.0.label>lionheart</MechMilkBuff_Sortie.stages.0.label>
+
+  <MechMilkBuff_GraceRidge.label>Grace Ridge's dexterity</MechMilkBuff_GraceRidge.label>
+  <MechMilkBuff_GraceRidge.description>Grace Ridge's fine-work data guides every motion, accelerating production and mechanoid repair.</MechMilkBuff_GraceRidge.description>
+  <MechMilkBuff_GraceRidge.stages.0.label>the Handler's touch</MechMilkBuff_GraceRidge.stages.0.label>
+
+  <MechMilkBuff_Seiren.label>Seiren's drive</MechMilkBuff_Seiren.label>
+  <MechMilkBuff_Seiren.description>Seiren's bold worksite judgment makes construction and movement faster.</MechMilkBuff_Seiren.description>
+  <MechMilkBuff_Seiren.stages.0.label>finish it in one go</MechMilkBuff_Seiren.stages.0.label>
+
+  <MechMilkBuff_TechRegina.label>Tech Regina's steadfastness</MechMilkBuff_TechRegina.label>
+  <MechMilkBuff_TechRegina.description>Data from Tech Regina's days as a mining robot reveals the grain of the rock and the most efficient way through.</MechMilkBuff_TechRegina.description>
+  <MechMilkBuff_TechRegina.stages.0.label>deep excavation</MechMilkBuff_TechRegina.stages.0.label>
+
+  <MechMilkBuff_Shepherdi.label>Shepherdi's care</MechMilkBuff_Shepherdi.label>
+  <MechMilkBuff_Shepherdi.description>Shepherdi's rescue procedures help the drinker care for casualties more quickly and safely.</MechMilkBuff_Shepherdi.description>
+  <MechMilkBuff_Shepherdi.stages.0.label>002 rescue procedure</MechMilkBuff_Shepherdi.stages.0.label>
+
+  <MechMilkBuff_Azurtrail.label>Azurtrail's keen eye</MechMilkBuff_Azurtrail.label>
+  <MechMilkBuff_Azurtrail.description>Azurtrail's accumulated trade data reveals intent and value at a glance.</MechMilkBuff_Azurtrail.description>
+  <MechMilkBuff_Azurtrail.stages.0.label>galactic merchant's bargain</MechMilkBuff_Azurtrail.stages.0.label>
 </LanguageData>

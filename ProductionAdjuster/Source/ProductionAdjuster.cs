@@ -584,7 +584,8 @@ namespace ProductionAdjuster
             if (__instance is CompMilkable milk) { key = "MilkSpeed"; intervalDays = milk.Props.milkIntervalDays; }
             else if (__instance is CompShearable shear) { key = "ShearSpeed"; intervalDays = shear.Props.shearIntervalDays; }
 
-            if (key != "" && intervalDays > 0) ApplySpeedLogic(__instance, p.def.defName, key, intervalDays);
+            if (key != "" && intervalDays > 0 && IsCompActive(gatherActiveGetter, __instance))
+                ApplySpeedLogic(__instance, p, key, intervalDays);
         }
 
 
@@ -602,6 +603,26 @@ namespace ProductionAdjuster
                 .FirstOrDefault(f => f.FieldType == typeof(float) && f.Name.ToLowerInvariant().Contains("interval"));
 
         [ThreadStatic] private static bool _eggRangeChanged;
+
+        // 바닐라는 comp가 Active일 때만 진행도를 올리고, 굶주림 등 성장 속도 배율을 곱한다.
+        // 추가분도 같은 조건을 따라야 수컷·새끼·불임 개체나 굶는 개체에 진행도가 쌓이지 않는다.
+        private static readonly MethodInfo eggActiveGetter =
+            AccessTools.PropertyGetter(typeof(CompEggLayer), "Active");
+        private static readonly MethodInfo gatherActiveGetter =
+            AccessTools.PropertyGetter(typeof(CompHasGatherableBodyResource), "Active");
+
+        private static bool IsCompActive(MethodInfo getter, ThingComp comp)
+        {
+            if (getter == null) return true; // 대상을 못 찾으면 종전 동작 유지
+            try
+            {
+                return (bool)getter.Invoke(comp, null);
+            }
+            catch
+            {
+                return true;
+            }
+        }
 
         private static CompProperties_EggLayer GetEggProps(CompEggLayer comp)
         {
@@ -671,10 +692,12 @@ namespace ProductionAdjuster
 
             float mul = ProductionMod.settings.GetVal(p.def.defName, "EggSpeed");
             if (Mathf.Abs(mul - 1.0f) < 0.01f) return;
+            if (!IsCompActive(eggActiveGetter, __instance)) return;
 
             var props = GetEggProps(__instance);
             float intervalDays = GetEggIntervalDays(props);
-            float extra = ((1f / (intervalDays * 60000f)) * (float)CheckInterval) * (mul - 1f);
+            float extra = ((1f / (intervalDays * 60000f)) * (float)CheckInterval) * (mul - 1f)
+                * PawnUtility.BodyResourceGrowthSpeed(p);
 
             float current = (float)eggProgressField.GetValue(__instance);
             float next = Mathf.Clamp(current + extra, 0f, 1f);
@@ -724,6 +747,11 @@ namespace ProductionAdjuster
             __state = -1f;
             if (giverPickedHerbsField == null) return;
 
+            // 원본 CompTick은 이 해시 틱에서만 약초를 갱신한다.
+            // 다른 틱은 유대/배율 조회와 전후 필드 읽기까지 모두 생략한다.
+            // 원본 메서드 자체를 막거나 250틱분 생산을 따로 보상하지 않는다.
+            if (__instance.parent == null || !__instance.parent.IsHashIntervalTick(250)) return;
+
             Pawn p = __instance.parent as Pawn;
             if (!IsValid(p)) return;
 
@@ -748,12 +776,13 @@ namespace ProductionAdjuster
             giverPickedHerbsField.SetValue(__instance, Mathf.Min(boosted, 1f));
         }
 
-        private static void ApplySpeedLogic(ThingComp __instance, string defName, string key, float intervalDays)
+        private static void ApplySpeedLogic(ThingComp __instance, Pawn pawn, string key, float intervalDays)
         {
-            float mul = ProductionMod.settings.GetVal(defName, key);
+            float mul = ProductionMod.settings.GetVal(pawn.def.defName, key);
             if (Mathf.Abs(mul - 1.0f) < 0.01f) return;
 
-            float extra = ((1f / (intervalDays * 60000f)) * (float)CheckInterval) * (mul - 1f);
+            float extra = ((1f / (intervalDays * 60000f)) * (float)CheckInterval) * (mul - 1f)
+                * PawnUtility.BodyResourceGrowthSpeed(pawn);
             var field = AccessTools.Field(__instance.GetType(), "fullness");
             if (field == null) field = AccessTools.Field(typeof(CompHasGatherableBodyResource), "fullness");
 

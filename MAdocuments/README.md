@@ -4,6 +4,9 @@ Maidnoid Adventures의 설정, 시나리오, 원본 조사 자료는 이 폴더�
 
 ## 외전 원고
 
+- [`Workshop/KO_DESCRIPTION.md`](Workshop/KO_DESCRIPTION.md): MA 창작마당 한국어 설명 초안과 제작 후기. `KO_STEAM_BBCODE.txt`는 같은 내용의 붙여넣기용이며, 아직 게시하지 않았다.
+- [`Workshop/KO_GUIDE_PROGRESS.md`](Workshop/KO_GUIDE_PROGRESS.md): 토론용 진행·막힘 안내. [`암호 해독 공략`](Workshop/KO_GUIDE_CIPHER.md)은 2장 7편의 단계별 힌트와 정답이며, 각각 `_STEAM.txt`가 Steam 붙여넣기용이다. 아직 게시하지 않았다.
+
 - [`MA_SIDE_STORY_SCRIPTS.md`](MA_SIDE_STORY_SCRIPTS.md): 계보 전환·관계·개인·과거 회상·다과회 외전 24편의
   한국어 원고와 진행 계약. 검토본 7종을 합친 정본이다.
 

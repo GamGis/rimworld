@@ -1,11 +1,14 @@
 using System.Collections.Generic;
+using HarmonyLib;
 using LudeonTK;
 using RimWorld;
+using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using VEF.Storyteller;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 using Verse.Grammar;
 
 namespace MaidnoidAdventures
@@ -18,10 +21,19 @@ namespace MaidnoidAdventures
         Completed
     }
 
+    public sealed class Hediff_SortieHoundProtection : Hediff
+    {
+        // Existing saves may have serialized the old visible state. A hidden
+        // stage alone would not hide those instances after loading.
+        public override bool Visible => false;
+    }
+
     internal static class MaidnoidSortieForemanIdentity
     {
         private const string ForemanKindDefName =
             "MaidnoidAdventures_UnicaRecoveryForeman";
+        internal const string HoundKindDefName =
+            "MaidnoidAdventures_SortieHound";
 
         public static void Assign(Pawn pawn)
         {
@@ -44,7 +56,8 @@ namespace MaidnoidAdventures
 
         public static void RepairLegacyName(Pawn pawn)
         {
-            if (pawn?.kindDef?.defName != ForemanKindDefName
+            if ((pawn?.kindDef?.defName != ForemanKindDefName
+                    && pawn?.kindDef?.defName != HoundKindDefName)
                 || !(pawn.Name is NameSingle legacyName))
             {
                 return;
@@ -58,6 +71,336 @@ namespace MaidnoidAdventures
             {
                 Assign(pawn);
             }
+        }
+
+        public static bool IsNamedHound(Pawn pawn)
+        {
+            string kind = pawn?.kindDef?.defName;
+            if (kind == HoundKindDefName)
+            {
+                return true;
+            }
+
+            if (kind != ForemanKindDefName)
+            {
+                return false;
+            }
+
+            if (pawn.Name is NameTriple triple)
+            {
+                return (triple.First == "세르게이"
+                        && triple.Nick == "하운드"
+                        && triple.Last == "수리코프")
+                    || (triple.First == "Sergei"
+                        && triple.Nick == "Hound"
+                        && triple.Last == "Surikov");
+            }
+
+            string name = (pawn.Name as NameSingle)?.Name;
+            return name == "세르게이 ‘하운드’ 수리코프"
+                || name == "세르게이 '하운드' 수리코프"
+                || name == "Sergei “Hound” Surikov"
+                || name == "Sergei 'Hound' Surikov";
+        }
+    }
+
+    public sealed partial class MaidnoidCampaignWorldComponent
+    {
+        private const int HoundCorpseWaitTicks = 60000;
+        private const int HoundExtractedWaitTicks = 2500;
+        private Pawn sortieHound;
+        private int sortieHoundEscapeTick = -1;
+        private bool sortieHoundImplantExtracted;
+
+        internal Pawn SortieHound => sortieHound;
+
+        internal void RememberSortieHound(Pawn pawn)
+        {
+            if (pawn != null && !pawn.Destroyed && !pawn.Dead)
+            {
+                sortieHound = pawn;
+            }
+        }
+
+        private void ExposeSortieHound()
+        {
+            Scribe_References.Look(ref sortieHound, "sortieHound");
+            Scribe_Values.Look(ref sortieHoundEscapeTick,
+                "sortieHoundEscapeTick", -1);
+            Scribe_Values.Look(ref sortieHoundImplantExtracted,
+                "sortieHoundImplantExtracted", false);
+        }
+
+        internal void ScheduleSortieHoundEscape(Pawn pawn)
+        {
+            if (pawn == null || !pawn.Dead || pawn.IsPrisonerOfColony)
+            {
+                return;
+            }
+
+            sortieHound = pawn;
+            sortieHoundEscapeTick =
+                (Find.TickManager?.TicksGame ?? 0) + HoundCorpseWaitTicks;
+            sortieHoundImplantExtracted = false;
+        }
+
+        internal bool IsPendingSortieHoundEscape(Pawn pawn)
+        {
+            return sortieHoundEscapeTick >= 0 && sortieHound == pawn;
+        }
+
+        private void TickSortieHoundEscape()
+        {
+            if (sortieHoundEscapeTick < 0
+                || Find.TickManager == null
+                || Find.TickManager.TicksGame % 60 != 0)
+            {
+                return;
+            }
+
+            Pawn pawn = sortieHound;
+            if (pawn == null || !pawn.Dead || pawn.Discarded)
+            {
+                sortieHoundEscapeTick = -1;
+                return;
+            }
+
+            int now = Find.TickManager.TicksGame;
+            Corpse corpse = pawn.Corpse;
+            if (!sortieHoundImplantExtracted && corpse != null
+                && MaidnoidEnemyCommandUtility.CommandImplantDef != null
+                && !pawn.health.hediffSet.HasHediff(
+                    MaidnoidEnemyCommandUtility.CommandImplantDef))
+            {
+                sortieHoundImplantExtracted = true;
+                sortieHoundEscapeTick = System.Math.Min(
+                    sortieHoundEscapeTick,
+                    now + HoundExtractedWaitTicks);
+            }
+
+            if (now < sortieHoundEscapeTick && corpse != null)
+            {
+                return;
+            }
+
+            Map map = corpse?.MapHeld;
+            IntVec3 cell = corpse?.PositionHeld ?? IntVec3.Invalid;
+            // Old saves or a companion corpse-removal hook can leave the pawn
+            // held by an already destroyed corpse. Native resurrection destroys
+            // any non-null Corpse again; detach that obsolete holder first.
+            if (corpse?.Destroyed == true)
+            {
+                corpse.InnerPawn = null;
+            }
+            if (!ResurrectionUtility.TryResurrect(pawn,
+                new ResurrectionParams { dontSpawn = true, noLord = true }))
+            {
+                // Keep the corpse and retry instead of silently losing the
+                // recurring character when another mod blocks resurrection.
+                sortieHoundEscapeTick = now + 2500;
+                return;
+            }
+
+            sortieHoundEscapeTick = -1;
+            sortieHoundImplantExtracted = false;
+            MaidnoidSortieHoundEscape.PreserveIfGone(pawn);
+            if (map != null && cell.IsValid)
+            {
+                Messages.Message(
+                    "MaidnoidAdventures_SortieField_HoundEscaped"
+                        .Translate(),
+                    new TargetInfo(cell, map),
+                    MessageTypeDefOf.CautionInput,
+                    false);
+            }
+        }
+    }
+
+    internal static class MaidnoidSortieHoundEscape
+    {
+        private const string ProtectionDefName =
+            "MaidnoidAdventures_SortieHoundProtection";
+
+        public static void TryInstall(Harmony harmony)
+        {
+            var makeDowned = AccessTools.Method(
+                typeof(Pawn_HealthTracker),
+                "MakeDowned");
+            var kill = AccessTools.Method(typeof(Pawn), nameof(Pawn.Kill));
+            var destroyCorpse = AccessTools.Method(
+                typeof(Corpse), nameof(Corpse.Destroy));
+            var visible = AccessTools.PropertyGetter(
+                typeof(Hediff), nameof(Hediff.Visible));
+            if (makeDowned == null || kill == null
+                || destroyCorpse == null || visible == null)
+            {
+                Log.Warning("[MaidnoidAdventures] Hound death hooks were not found.");
+                return;
+            }
+
+            harmony.Patch(
+                makeDowned,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidSortieHoundEscape),
+                    nameof(MakeDownedPostfix)));
+            harmony.Patch(
+                kill,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidSortieHoundEscape),
+                    nameof(KillPostfix)));
+            harmony.Patch(
+                destroyCorpse,
+                prefix: new HarmonyMethod(
+                    typeof(MaidnoidSortieHoundEscape),
+                    nameof(CorpseDestroyPrefix)),
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidSortieHoundEscape),
+                    nameof(CorpseDestroyPostfix)));
+            harmony.Patch(
+                visible,
+                postfix: new HarmonyMethod(
+                    typeof(MaidnoidSortieHoundEscape),
+                    nameof(VisiblePostfix)));
+        }
+
+        public static void ProtectAndRemember(Pawn pawn)
+        {
+            if (pawn == null || pawn.Destroyed || pawn.Dead
+                || pawn.IsPrisonerOfColony || pawn.Faction == Faction.OfPlayer)
+            {
+                return;
+            }
+
+            HediffDef protection = DefDatabase<HediffDef>.GetNamedSilentFail(
+                ProtectionDefName);
+            if (protection != null
+                && pawn.health?.hediffSet?.HasHediff(protection) == false)
+            {
+                pawn.health.AddHediff(protection);
+            }
+
+            MaidnoidCampaignUtility.Progress?.RememberSortieHound(pawn);
+        }
+
+        public static void PreserveIfGone(Pawn pawn)
+        {
+            if (pawn != null && !pawn.Destroyed && !pawn.Dead
+                && !pawn.Spawned && !pawn.IsPrisonerOfColony
+                && Find.WorldPawns != null
+                && !Find.WorldPawns.Contains(pawn))
+            {
+                Find.WorldPawns.PassToWorld(
+                    pawn, PawnDiscardDecideMode.KeepForever);
+            }
+        }
+
+        public static void WithdrawAfterWorkshopHack(Map map)
+        {
+            Pawn pawn = MaidnoidCampaignUtility.Progress?.SortieHound;
+            if (map == null || pawn?.Map != map || !pawn.Spawned
+                || pawn.Dead || pawn.IsPrisonerOfColony
+                || pawn.Faction == Faction.OfPlayer
+                || Find.WorldPawns == null)
+            {
+                return;
+            }
+
+            if (pawn.Downed)
+            {
+                EnsureFeignDeath(pawn);
+                return;
+            }
+
+            IntVec3 cell = pawn.Position;
+            // Despawning alone does not remove the defender from its Lord.
+            // Release that ownership before putting the recurring pawn in world storage.
+            pawn.GetLord()?.Notify_PawnLost(pawn, PawnLostCondition.LeftVoluntarily);
+            pawn.DeSpawn(DestroyMode.Vanish);
+            PreserveIfGone(pawn);
+            Messages.Message(
+                "MaidnoidAdventures_SortieField_HoundWithdrew".Translate(),
+                new TargetInfo(cell, map),
+                MessageTypeDefOf.CautionInput,
+                false);
+        }
+
+        private static void MakeDownedPostfix(
+            Pawn ___pawn,
+            DamageInfo? dinfo)
+        {
+            EnsureFeignDeath(___pawn, dinfo);
+        }
+
+        private static void KillPostfix(Pawn __instance)
+        {
+            if (__instance?.Dead == true
+                && __instance.Faction != Faction.OfPlayer
+                && !__instance.IsPrisonerOfColony
+                && (__instance.kindDef?.defName
+                        == MaidnoidSortieForemanIdentity.HoundKindDefName
+                    || MaidnoidCampaignUtility.Progress?.SortieHound
+                        == __instance))
+            {
+                MaidnoidCampaignUtility.Progress
+                    ?.ScheduleSortieHoundEscape(__instance);
+            }
+        }
+
+        private static void VisiblePostfix(
+            Hediff __instance,
+            ref bool __result)
+        {
+            if (__instance?.def?.defName == ProtectionDefName)
+            {
+                __result = false;
+            }
+        }
+
+        private static void CorpseDestroyPrefix(
+            Corpse __instance,
+            out Pawn __state)
+        {
+            __state = __instance?.InnerPawn;
+        }
+
+        private static void CorpseDestroyPostfix(
+            Corpse __instance,
+            Pawn __state)
+        {
+            // Cremation or damage can remove the body before the escape
+            // timer. Keep the same pawn alive in world storage for the
+            // delayed return; normal corpses are never affected.
+            if (__instance?.Destroyed == true
+                && __state != null
+                && MaidnoidCampaignUtility.Progress
+                    ?.IsPendingSortieHoundEscape(__state) == true
+                && Find.WorldPawns != null
+                && !Find.WorldPawns.Contains(__state))
+            {
+                Find.WorldPawns.PassToWorld(
+                    __state, PawnDiscardDecideMode.KeepForever);
+            }
+        }
+
+        public static void EnsureFeignDeath(
+            Pawn pawn,
+            DamageInfo? dinfo = null)
+        {
+            if (pawn == null || !pawn.Downed || pawn.Dead
+                || !pawn.Spawned || pawn.IsPrisonerOfColony
+                || pawn.Faction == Faction.OfPlayer
+                || (pawn.kindDef?.defName
+                        != MaidnoidSortieForemanIdentity.HoundKindDefName
+                    && MaidnoidCampaignUtility.Progress?.SortieHound != pawn)
+                || Find.WorldPawns == null)
+            {
+                return;
+            }
+
+            MaidnoidCampaignUtility.Progress?.RememberSortieHound(pawn);
+            // A real corpse is needed for the normal implant extraction job.
+            // The saved world component quietly removes it later.
+            pawn.Kill(dinfo);
         }
     }
 
@@ -152,13 +495,12 @@ namespace MaidnoidAdventures
         // 이 종류 한 명을 먼저 예약한다. Def가 사라진 비정상 환경에서는
         // 일반 인간형을 지휘관으로 고르는 구세이브용 예비 경로만 사용한다.
         private const string ForemanKindDefName =
-            "MaidnoidAdventures_UnicaRecoveryForeman";
+            MaidnoidSortieForemanIdentity.HoundKindDefName;
         private const int BriefingToRaidDelayTicks = 120000;
-        private const int CaptureWindowTicks = 60000;
         private const int RaidRetryTicks = 2500;
 
-        public float raidPointsFactor = 0.75f;
-        public float raidMinPoints = 300f;
+        public float raidPointsFactor = 0.9f;
+        public float raidMinPoints = 360f;
 
         private MaidnoidSortieFieldDeploymentStage stage;
         private Map targetMap;
@@ -209,6 +551,12 @@ namespace MaidnoidAdventures
             MaintainThreatReservation();
             MaidnoidSortieForemanIdentity.RepairLegacyName(
                 recoveryForeman);
+            if (stage == MaidnoidSortieFieldDeploymentStage.RaidActive)
+            {
+                MaidnoidSortieHoundEscape.ProtectAndRemember(recoveryForeman);
+                MaidnoidSortieHoundEscape.EnsureFeignDeath(recoveryForeman);
+                MaidnoidSortieHoundEscape.PreserveIfGone(recoveryForeman);
+            }
             switch (stage)
             {
                 case MaidnoidSortieFieldDeploymentStage.RaidPending:
@@ -347,6 +695,7 @@ namespace MaidnoidAdventures
             if (recoveryForeman != null)
             {
                 MaidnoidSortieForemanIdentity.Assign(recoveryForeman);
+                MaidnoidSortieHoundEscape.ProtectAndRemember(recoveryForeman);
                 Messages.Message(
                     "MaidnoidAdventures_SortieField_ForemanIdentified"
                         .Translate(recoveryForeman.Name.ToStringFull),
@@ -425,9 +774,7 @@ namespace MaidnoidAdventures
 
             trackedRaiders.Clear();
             MaidnoidCampaignThreatUtility.Release(targetMap, quest.id);
-            stage = MaidnoidSortieFieldDeploymentStage.AwaitingCapture;
-            captureDeadlineTick =
-                Find.TickManager.TicksGame + CaptureWindowTicks;
+            stage = MaidnoidSortieFieldDeploymentStage.Completed;
             Find.LetterStack?.ReceiveLetter(
                 "MaidnoidAdventures_SortieField_AftermathLabel"
                     .Translate(),
@@ -437,24 +784,13 @@ namespace MaidnoidAdventures
                 targetMap == null
                     ? null
                     : new TargetInfo(targetMap.Center, targetMap));
+            Complete();
         }
 
         private void CheckCaptureOutcome()
         {
-            bool captured =
-                recoveryForeman?.IsPrisonerOfColony == true;
-            if (!captured
-                && Find.TickManager.TicksGame < captureDeadlineTick)
-            {
-                return;
-            }
-
-            if (captured)
-            {
-                MaidnoidCampaignUtility.Progress?.TryCompleteMilestone(
-                    MaidnoidMilestone.SortieForemanCaptured);
-            }
-
+            // Old saves can still contain this stage. Preserve any existing
+            // prisoner, but do not hold the quest for the removed capture route.
             stage = MaidnoidSortieFieldDeploymentStage.Completed;
             Complete();
         }
@@ -662,11 +998,11 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref raidPointsFactor,
                 "raidPointsFactor",
-                0.75f);
+                0.9f);
             Scribe_Values.Look(
                 ref raidMinPoints,
                 "raidMinPoints",
-                300f);
+                360f);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -681,8 +1017,8 @@ namespace MaidnoidAdventures
         : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public float raidPointsFactor = 0.75f;
-        public float raidMinPoints = 300f;
+        public float raidPointsFactor = 0.9f;
+        public float raidMinPoints = 360f;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -713,26 +1049,4 @@ namespace MaidnoidAdventures
         }
     }
 
-    public static class MaidnoidSortieFieldDeploymentDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "1장 6편: 회수대 격퇴 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled =
-                MaidnoidSortieFieldDeploymentUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_SortieField_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_SortieField_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-    }
 }

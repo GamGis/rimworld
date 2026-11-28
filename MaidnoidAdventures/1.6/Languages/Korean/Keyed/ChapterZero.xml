@@ -4,55 +4,49 @@
   <MaidnoidAdventures_ChapterZero_NeedConsole>회선 상태: 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ChapterZero_NeedConsole>
   <MaidnoidAdventures_ChapterZero_Progress>ST-00 회선 동기화: {0}%</MaidnoidAdventures_ChapterZero_Progress>
   <MaidnoidAdventures_ChapterZero_AwaitingResponse>회선 상태: 연결 완료. 스틸비비안의 협력 제안에 응답하세요.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
-  <MaidnoidAdventures_ChapterZero_DebugIssued>0장 임무 발행을 요청했습니다.</MaidnoidAdventures_ChapterZero_DebugIssued>
-  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>0장을 발행할 수 없습니다. 시나리오 모드, 메크링크, 활성 임무 상태를 확인하세요.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
   <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 회선 동기화를 즉시 완료했습니다.</MaidnoidAdventures_ChapterZero_DebugCompleted>
   <MaidnoidAdventures_ChapterZero_DebugNoQuest>진행 중인 0장 임무가 없습니다.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
   <MaidnoidAdventures_ChapterZero_NoNegotiator>교섭 담당자 없음</MaidnoidAdventures_ChapterZero_NoNegotiator>
   <MaidnoidAdventures_ChapterZero_SocialLocked>사교 {0} 필요. 현재 정착지 최고 사교: {1}</MaidnoidAdventures_ChapterZero_SocialLocked>
   <MaidnoidAdventures_ChapterZero_PostponeLocked>이미 한 번 답변을 미뤘습니다.</MaidnoidAdventures_ChapterZero_PostponeLocked>
   <MaidnoidAdventures_ChapterZero_VivianTitle>ST-00 스틸비비안으로부터의 교신</MaidnoidAdventures_ChapterZero_VivianTitle>
-  <MaidnoidAdventures_ChapterZero_VivianIntro>화면의 잡음이 걷히지만 발신자가 걸어 둔 영상 차단은 풀리지 않습니다. 소파에 기대앉은 듯한 검은 윤곽과 느긋한 목소리만이 회선 너머에서 전해집니다. 얼굴도 드러내지 않은 상대는 이미 정착지의 전력 사용량과 메크링크 규격까지 검토한 모양입니다.\n\n“ST-00 스틸비비안. 실버테크의 기술개발고문이자, 당신들이 앞으로 상대할 개척선단의 실무 책임자라고 해둘게요. 이 변방에 쓸 만한 지휘 회선이 생겼다기에 직접 확인하러 왔답니다.”\n\n그녀는 협력이라는 단어를 입에 올리면서도, 마치 정착지가 먼저 자격을 증명해야 한다는 듯 답을 기다립니다.\n\n교섭에는 {0}(이)가 나섭니다. 현재 사교 기술은 {1}입니다. 설득력에 따라 비비안과 직접 연결된 현지 기체가 합류할 수도, 그녀의 통신 단말인 비비안스폰만 먼저 올 수도 있습니다.</MaidnoidAdventures_ChapterZero_VivianIntro>
-  <MaidnoidAdventures_ChapterZero_VivianChoice1>[사교 12] “얼굴도 모르는 상대를 믿을 순 없죠. 내려와서 차근차근 이야기해 볼까요?”</MaidnoidAdventures_ChapterZero_VivianChoice1>
-  <MaidnoidAdventures_ChapterZero_VivianReply1>{0}(은)는 협력의 위험을 정착지에만 떠넘길 생각이라면 거래 자체가 성립하지 않는다고 지적합니다. 궤도에서 명령만 내릴 것이 아니라, 비비안도 자신의 인격과 직접 연결된 기체를 보내 계약을 증명해야 한다는 주장입니다.\n\n영상 차단이 풀리며 처음으로 드러난 비비안의 얼굴이 잠시 굳습니다.\n\n“처음 보는 인간에게 출자 책임까지 지적받을 줄은 몰랐네. 좋아요. 혼자 두어도 제 몫을 벌 수 있는 상대라면, 화면 너머에서 시간을 낭비할 이유도 없겠죠.”\n\n비비안과 직접 연결된 현지 기체 하나와 비비안스폰 하나가 같은 수송 포드에 탑승합니다.</MaidnoidAdventures_ChapterZero_VivianReply1>
-  <MaidnoidAdventures_ChapterZero_VivianChoice2>[사교 5] “협력을 원한다면 먼저 성의를 보여주는 게 어떨까요.”</MaidnoidAdventures_ChapterZero_VivianChoice2>
-  <MaidnoidAdventures_ChapterZero_VivianReply2>{0}(은)는 정착지의 메크링크와 생산 기반을 공개하기 전에, 실버테크 쪽이 먼저 검증 가능한 담보를 내놓아야 한다고 요구합니다.\n\n영상 차단이 풀립니다. 처음으로 얼굴을 드러낸 비비안은 화면 밖의 무언가를 몇 번 두드린 뒤 작게 웃습니다.\n\n“그래요. 해적들도 군침을 흘릴 만한 성의를 보여드리죠. 그걸 제대로 운용할 수 있는지는 별개의 문제지만.”\n\n비비안이 실시간으로 접속할 수 있는 비비안스폰 하나와 빛나는 비비안 서브코어가 같은 수송 포드에 실립니다. 비비안은 거대한 ST-00에서 원격 접속을 유지합니다.</MaidnoidAdventures_ChapterZero_VivianReply2>
-  <MaidnoidAdventures_ChapterZero_VivianChoice3>“네, 네? 뭐라고요?”</MaidnoidAdventures_ChapterZero_VivianChoice3>
-  <MaidnoidAdventures_ChapterZero_VivianReply3>회선 너머로 짧은 정적이 흐릅니다. 비비안은 끝내 영상 차단을 풀지 않은 채 싸늘하게 대답합니다.\n\n“별것 아니에요. 그럼 가장 간단한 선물부터 받으세요. 저 아이가 보고 듣는 건 전부 제게 실시간으로 올라오니, 속일 생각은 하지 마시고.”\n\n비비안과 직접 연결된 현지 기체 대신 원격 통신 단말이자 작업 기체인 비비안스폰 하나가 정착지로 향합니다.</MaidnoidAdventures_ChapterZero_VivianReply3>
-  <MaidnoidAdventures_ChapterZero_VivianChoice4>“중요한 계약 같은데, 생각할 시간을 좀 주세요.”</MaidnoidAdventures_ChapterZero_VivianChoice4>
-  <MaidnoidAdventures_ChapterZero_VivianReply4>영상 차단은 그대로입니다. 회선 너머의 비비안은 불쾌한 기색을 목소리에 숨기지도 않은 채 접속 시간을 확인합니다.\n\n“한 번뿐이에요. 사흘 뒤에도 같은 대답이면, 그때는 제가 가장 값싼 방식으로 판단하죠.”\n\nST-00 회선은 닫히지 않은 채 대기 상태로 전환됩니다. 사흘 뒤 선택지가 다시 열립니다.</MaidnoidAdventures_ChapterZero_VivianReply4>
+  <MaidnoidAdventures_ChapterZero_VivianIntro>화면의 잡음이 걷히지만 발신자가 걸어 둔 영상 차단은 풀리지 않습니다. 소파에 기대앉은 듯한 검은 윤곽과 느긋한 목소리만이 회선 너머에서 전해집니다. 얼굴도 드러내지 않은 상대는 이미 정착지의 전력 사용량과 메크링크 규격까지 검토한 모양입니다.\n\n"ST-00 스틸비비안. 실버테크의 기술개발고문이자, 당신들이 앞으로 상대할 개척선단의 실무 책임자라고 해둘게요. 이 변방에 쓸 만한 지휘 회선이 생겼다기에 직접 확인하러 왔답니다."\n\n그녀는 협력이라는 단어를 입에 올리면서도, 마치 정착지가 먼저 자격을 증명해야 한다는 듯 답을 기다립니다.\n\n교섭에는 {0}(이)가 나섭니다. 현재 사교 기술은 {1}입니다. 설득력에 따라 비비안과 직접 연결된 현지 기체가 합류할 수도, 그녀의 통신 단말인 비비안스폰만 먼저 올 수도 있습니다.</MaidnoidAdventures_ChapterZero_VivianIntro>
+  <MaidnoidAdventures_ChapterZero_VivianChoice1>[사교 12] "얼굴도 모르는 상대를 믿을 순 없죠. 내려와서 차근차근 이야기해 볼까요?"</MaidnoidAdventures_ChapterZero_VivianChoice1>
+  <MaidnoidAdventures_ChapterZero_VivianReply1>{0}(은)는 협력의 위험을 정착지에만 떠넘길 생각이라면 거래 자체가 성립하지 않는다고 지적합니다. 궤도에서 명령만 내릴 것이 아니라, 비비안도 자신의 인격과 직접 연결된 기체를 보내 계약을 증명해야 한다는 주장입니다.\n\n영상 차단이 풀리며 처음으로 드러난 비비안의 얼굴이 잠시 굳습니다.\n\n"처음 보는 인간에게 출자 책임까지 지적받을 줄은 몰랐네. 좋아요. 혼자 두어도 제 몫을 벌 수 있는 상대라면, 화면 너머에서 시간을 낭비할 이유도 없겠죠."\n\n비비안과 직접 연결된 현지 기체 하나와 비비안스폰 하나가 같은 수송 포드에 탑승합니다.</MaidnoidAdventures_ChapterZero_VivianReply1>
+  <MaidnoidAdventures_ChapterZero_VivianChoice2>[사교 5] "협력을 원한다면 먼저 성의를 보여주는 게 어떨까요."</MaidnoidAdventures_ChapterZero_VivianChoice2>
+  <MaidnoidAdventures_ChapterZero_VivianReply2>{0}(은)는 정착지의 메크링크와 생산 기반을 공개하기 전에, 실버테크 쪽이 먼저 검증 가능한 담보를 내놓아야 한다고 요구합니다.\n\n영상 차단이 풀립니다. 처음으로 얼굴을 드러낸 비비안은 화면 밖의 무언가를 몇 번 두드린 뒤 작게 웃습니다.\n\n"그래요. 해적들도 군침을 흘릴 만한 성의를 보여드리죠. 그걸 제대로 운용할 수 있는지는 별개의 문제지만."\n\n비비안이 실시간으로 접속할 수 있는 비비안스폰 하나와 빛나는 비비안 서브코어가 같은 수송 포드에 실립니다. 비비안은 거대한 ST-00에서 원격 접속을 유지합니다.</MaidnoidAdventures_ChapterZero_VivianReply2>
+  <MaidnoidAdventures_ChapterZero_VivianChoice3>"네, 네? 뭐라고요?"</MaidnoidAdventures_ChapterZero_VivianChoice3>
+  <MaidnoidAdventures_ChapterZero_VivianReply3>회선 너머로 짧은 정적이 흐릅니다. 비비안은 끝내 영상 차단을 풀지 않은 채 싸늘하게 대답합니다.\n\n"별것 아니에요. 그럼 가장 간단한 선물부터 받으세요. 저 아이가 보고 듣는 건 전부 제게 실시간으로 올라오니, 속일 생각은 하지 마시고."\n\n비비안과 직접 연결된 현지 기체 대신 원격 통신 단말이자 작업 기체인 비비안스폰 하나가 정착지로 향합니다.</MaidnoidAdventures_ChapterZero_VivianReply3>
+  <MaidnoidAdventures_ChapterZero_VivianChoice4>"중요한 계약 같은데, 생각할 시간을 좀 주세요."</MaidnoidAdventures_ChapterZero_VivianChoice4>
+  <MaidnoidAdventures_ChapterZero_VivianReply4>영상 차단은 그대로입니다. 회선 너머의 비비안은 불쾌한 기색을 목소리에 숨기지도 않은 채 접속 시간을 확인합니다.\n\n"한 번뿐이에요. 사흘 뒤에도 같은 대답이면, 그때는 제가 가장 값싼 방식으로 판단하죠."\n\nST-00 회선은 닫히지 않은 채 대기 상태로 전환됩니다. 사흘 뒤 선택지가 다시 열립니다.</MaidnoidAdventures_ChapterZero_VivianReply4>
   <MaidnoidAdventures_ChapterZero_VivianConfirm>대답을 확정한다</MaidnoidAdventures_ChapterZero_VivianConfirm>
   <MaidnoidAdventures_ChapterZero_GrantFailed>ST-00 회선은 유지되었지만 합류 수송을 시작하지 못했습니다. 잠시 뒤 다시 교신합니다.</MaidnoidAdventures_ChapterZero_GrantFailed>
   <MaidnoidAdventures_ChapterZero_Postponed>스틸비비안과의 교섭을 한 번 미뤘습니다. 사흘 뒤 ST-00 회선이 다시 열립니다.</MaidnoidAdventures_ChapterZero_Postponed>
 
   <!-- 0장 2편: 현지 생산 인증 -->
-  <MaidnoidAdventures_ProductionCalibration_NeedMechanitor>공정 상태: 같은 지도에 메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedMechanitor>
+  <MaidnoidAdventures_ProductionCalibration_NeedMechanitor>공정 상태: 같은 지도에 메크링크 보유자가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedMechanitor>
   <MaidnoidAdventures_ProductionCalibration_NeedComms>공정 상태: 같은 지도에 전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedComms>
   <MaidnoidAdventures_ProductionCalibration_NeedGestator>공정 상태: 같은 지도에 전원이 공급되는 소형 메카노이드 배양기가 필요합니다.</MaidnoidAdventures_ProductionCalibration_NeedGestator>
   <MaidnoidAdventures_ProductionCalibration_NeedSameMap>공정 상태: 메크링크 보유자나 중계기·통신기·소형 배양기를 같은 지도에 준비해야 합니다.</MaidnoidAdventures_ProductionCalibration_NeedSameMap>
   <MaidnoidAdventures_ProductionCalibration_Progress>현지 생산 공정 검증: {0}%</MaidnoidAdventures_ProductionCalibration_Progress>
   <MaidnoidAdventures_ProductionCalibration_Complete>공정 상태: 검증 완료. 현지 생산 승인을 처리하고 있습니다.</MaidnoidAdventures_ProductionCalibration_Complete>
-  <MaidnoidAdventures_ProductionCalibration_DebugIssued>현지 생산 인증 임무 발행을 요청했습니다.</MaidnoidAdventures_ProductionCalibration_DebugIssued>
-  <MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>현지 생산 인증 임무를 발행할 수 없습니다. 시나리오 모드와 0장 완료 상태를 확인하세요.</MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>
   <MaidnoidAdventures_ProductionCalibration_DebugCompleted>현지 생산 공정 검증을 즉시 완료했습니다.</MaidnoidAdventures_ProductionCalibration_DebugCompleted>
   <MaidnoidAdventures_ProductionCalibration_DebugNoQuest>진행 중인 현지 생산 인증 임무가 없습니다.</MaidnoidAdventures_ProductionCalibration_DebugNoQuest>
 
   <!-- 0장 3편: 검증 가능한 기록 -->
   <MaidnoidAdventures_DossierTrial_NeedResearch>협력 상태: 기본 기계공학 연구가 필요합니다.</MaidnoidAdventures_DossierTrial_NeedResearch>
   <MaidnoidAdventures_DossierTrial_NeedDesk>협력 상태: 연구 기록 작성대를 건설해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDesk>
-  <MaidnoidAdventures_DossierTrial_NeedDossier>협력 상태: 정착민이 연구 협력 기록 10권을 준비해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDossier>
+  <MaidnoidAdventures_DossierTrial_NeedDossier>협력 상태: 정착민이 연구 협력 기록 1권을 준비해야 합니다.</MaidnoidAdventures_DossierTrial_NeedDossier>
   <MaidnoidAdventures_DossierTrial_NeedTradeBeacon>협력 상태: 궤도 전송에는 전원이 공급되는 궤도 무역 송신기가 필요합니다.</MaidnoidAdventures_DossierTrial_NeedTradeBeacon>
-  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>협력 상태: 연구 협력 기록 10권을 궤도 무역 송신기 범위의 저장구역에 보관하세요.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
-  <MaidnoidAdventures_DossierTrial_Ready>협력 상태: 기록 10권 준비 완료. 스틸비비안에게 직접 전달하거나 통신기로 궤도 전송하세요.</MaidnoidAdventures_DossierTrial_Ready>
-  <MaidnoidAdventures_DossierTrial_Complete>협력 상태: 첫 연구 기록 묶음 검토 완료.</MaidnoidAdventures_DossierTrial_Complete>
+  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>협력 상태: 연구 협력 기록을 궤도 무역 송신기 범위의 저장구역에 보관하세요.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
+  <MaidnoidAdventures_DossierTrial_Ready>협력 상태: 기록 준비 완료. 스틸비비안에게 직접 전달하거나 통신기로 궤도 전송하세요.</MaidnoidAdventures_DossierTrial_Ready>
+  <MaidnoidAdventures_DossierTrial_Complete>협력 상태: 첫 연구 기록 검토 완료.</MaidnoidAdventures_DossierTrial_Complete>
   <MaidnoidAdventures_DossierTrial_Transmit>연구 협력 기록 {0}권을 ST-00 회선으로 전송</MaidnoidAdventures_DossierTrial_Transmit>
   <MaidnoidAdventures_DossierTrial_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_DossierTrial_NoPower>
   <MaidnoidAdventures_DossierTrial_NoTradeBeacon>전원이 공급되는 궤도 무역 송신기가 없음</MaidnoidAdventures_DossierTrial_NoTradeBeacon>
   <MaidnoidAdventures_DossierTrial_NoBeaconDossier>송신기 범위의 기록이 부족함 ({0}/{1})</MaidnoidAdventures_DossierTrial_NoBeaconDossier>
   <MaidnoidAdventures_DossierTrial_Transmitted>{0}(이)가 연구 협력 기록 {1}권을 ST-00 회선으로 전송했습니다.</MaidnoidAdventures_DossierTrial_Transmitted>
   <MaidnoidAdventures_DossierTrial_TransmittedCredited>{0}(이)가 연구 협력 기록 {4}권을 ST-00 회선으로 전송했습니다. {1} 연구 협력: {2}/{3}</MaidnoidAdventures_DossierTrial_TransmittedCredited>
-  <MaidnoidAdventures_DossierTrial_DebugIssued>연구 협력 시험 임무 발행을 요청했습니다.</MaidnoidAdventures_DossierTrial_DebugIssued>
-  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>연구 협력 시험 임무를 발행할 수 없습니다. 시나리오 모드와 현지 생산 인증 완료 상태를 확인하세요.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
   <MaidnoidAdventures_DossierTrial_DebugCompleted>연구 협력 시험을 즉시 완료했습니다.</MaidnoidAdventures_DossierTrial_DebugCompleted>
   <MaidnoidAdventures_DossierTrial_DebugNoQuest>진행 중인 연구 협력 시험 임무가 없습니다.</MaidnoidAdventures_DossierTrial_DebugNoQuest>
 
@@ -68,56 +62,59 @@
   <MaidnoidAdventures_FieldAnalysis_Progress>전선 기록 재구성: 연구 협력 기록 {0}/{1}권 제출</MaidnoidAdventures_FieldAnalysis_Progress>
   <MaidnoidAdventures_FieldAnalysis_Submitted>전선 기록 재구성 자료를 제출했습니다. ({0}/{1})</MaidnoidAdventures_FieldAnalysis_Submitted>
   <MaidnoidAdventures_FieldAnalysis_Complete>전선 기록 재구성 완료. ST-01 지휘 서명을 확인했습니다.</MaidnoidAdventures_FieldAnalysis_Complete>
-  <MaidnoidAdventures_FieldAnalysis_DebugIssued>현장 분석 임무 발행을 요청했습니다.</MaidnoidAdventures_FieldAnalysis_DebugIssued>
-  <MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>현장 분석 임무를 발행할 수 없습니다. 시나리오 모드와 연구 협력 기준 통과 상태를 확인하세요.</MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>
   <MaidnoidAdventures_FieldAnalysis_DebugCompleted>현장 분석 임무를 즉시 완료했습니다.</MaidnoidAdventures_FieldAnalysis_DebugCompleted>
+  <MaidnoidAdventures_FieldAnalysis_DialogueTitle>ST-00 분석 검토 회선</MaidnoidAdventures_FieldAnalysis_DialogueTitle>
+  <MaidnoidAdventures_FieldAnalysis_DialogueIntro>세 권의 재구성 기록이 모두 ST-00에 도착하자, 비비안은 한동안 말없이 페이지를 넘깁니다.\n\n"계산 과정은 봐줄 만하군요. 센서 기록, 지휘 명령 시각, 그리고 로그 끝에 섞여 있던 서브코어 처분 내역까지. 재료는 다 모였네요."\n\n비비안이 화면 너머에서 턱을 괴고 통제관을 바라봅니다.\n\n"그럼 결론은 통제관이 내리세요. 이 로그에서 어긋난 건 정확히 무엇이었죠?"</MaidnoidAdventures_FieldAnalysis_DialogueIntro>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice1>"센서가 고장 났어. 지휘 명령이 맞았던 거야."</MaidnoidAdventures_FieldAnalysis_DialogueChoice1>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice2>"누군가 지휘 기록을 덮어썼어. 로그가 조작된 거야."</MaidnoidAdventures_FieldAnalysis_DialogueChoice2>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice3>"둘 다 맞아. 지휘관이 센서보다 먼저 움직였던 거지."</MaidnoidAdventures_FieldAnalysis_DialogueChoice3>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply1>"반만 맞았습니다. 센서는 멀쩡해요. 적을 잡은 시각도 정확하고요. 틀린 건 순서예요. 명령이 센서보다 먼저 나왔을 뿐이죠."\n\n비비안은 기록에 수정 표시를 하나 붙이고 덧붙입니다.\n\n"멍청이도 알아듣게 말하면, 지휘관이 보기도 전에 움직였다는 뜻이에요."</MaidnoidAdventures_FieldAnalysis_DialogueReply1>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply2>"그럴듯하지만 아닙니다. 덮어쓴 흔적이 있었다면 세 번째 기록의 서명부터 달라졌겠죠. 서명은 처음부터 끝까지 하나예요."\n\n비비안은 기록 끝의 서명란을 크게 띄웁니다.\n\n"쉽게 말해, 범인은 없고 성급한 지휘관만 있다는 거예요."</MaidnoidAdventures_FieldAnalysis_DialogueReply2>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply3>페이지를 넘기던 비비안의 손가락이 잠깐 멈춥니다.\n\n"…의외네요. 맞습니다. 서명은 전부 같은 기체의 것이고, 그 기체는 센서가 적을 잡기도 전에 부대를 움직였어요."\n\n"멍청이도 알 수 있게 줄이면, 생각보다 몸이 먼저 나가는 지휘관이라는 뜻이죠."</MaidnoidAdventures_FieldAnalysis_DialogueReply3>
   <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>진행 중인 현장 분석 임무가 없습니다.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
 
   <!-- 0장 5편: 남겨진 라이언하트 신호 -->
-  <MaidnoidAdventures_FinalPrimer_Progress>ST-01 지휘 기록 장치를 플레이어 저장공간에 확보해야 합니다.</MaidnoidAdventures_FinalPrimer_Progress>
+  <MaidnoidAdventures_FinalPrimer_Progress>보관 구역을 탐사하고 ST-01 지휘 기록 장치를 회수해야 합니다.</MaidnoidAdventures_FinalPrimer_Progress>
   <MaidnoidAdventures_FinalPrimer_Complete>ST-01 지휘 기록 장치 회수 완료.</MaidnoidAdventures_FinalPrimer_Complete>
-  <MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>지휘 기록 장치를 챙기십시오</MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>
-  <MaidnoidAdventures_FinalPrimer_DepartureWarningText>ST-01 지휘 기록 장치는 이 임무의 핵심 회수품입니다. 철수하기 전에 정착민의 소지품이나 귀환 화물에 반드시 실으십시오. 일반 캐러밴으로 재편할 때 장치를 싣지 않았다면 출발이 중단됩니다.</MaidnoidAdventures_FinalPrimer_DepartureWarningText>
+  <MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>지휘 기록 장치를 회수하세요</MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>
+  <MaidnoidAdventures_FinalPrimer_DepartureWarningText>보관 구역을 탐사하여 ST-01 지휘 기록 장치를 찾아야 합니다. 장치를 실제로 회수해야 임무가 완료됩니다.\n\n철수하기 전에 정착민의 소지품이나 귀환 화물에 장치를 반드시 실으세요. 일반 상단으로 재편할 때 장치를 싣지 않았다면 출발이 중단됩니다.</MaidnoidAdventures_FinalPrimer_DepartureWarningText>
+  <MaidnoidAdventures_FinalPrimer_UndergroundArrivalText>먼저 ST-01 기록 보관고 입구를 해킹하여 잠금을 해제하세요. 지하 시설로 내려가 내부를 탐사하고, 봉인 상자를 열어 지휘 기록 장치를 회수해야 임무가 완료됩니다.\n\n철수하기 전에 정착민의 소지품이나 귀환 화물에 장치를 반드시 실으세요. 일반 상단으로 재편할 때 장치를 싣지 않았다면 출발이 중단됩니다.</MaidnoidAdventures_FinalPrimer_UndergroundArrivalText>
   <MaidnoidAdventures_FinalPrimer_CaravanBlocked>ST-01 지휘 기록 장치를 싣지 않아 철수를 중단했습니다. 물품 목록에서 장치를 선택하세요.</MaidnoidAdventures_FinalPrimer_CaravanBlocked>
   <MaidnoidAdventures_FinalPrimer_RecoveryLabel>지휘 기록 장치 재포착</MaidnoidAdventures_FinalPrimer_RecoveryLabel>
-  <MaidnoidAdventures_FinalPrimer_RecoverySiteText>ST-00이 지휘 기록 장치의 비상 회수 표식을 다시 포착했습니다. 장치가 임무 지역에 재배치되었습니다. 이번에는 귀환 화물에 꼭 실으십시오.</MaidnoidAdventures_FinalPrimer_RecoverySiteText>
+  <MaidnoidAdventures_FinalPrimer_RecoverySiteText>ST-00이 지휘 기록 장치의 비상 회수 표식을 다시 포착했습니다. 장치가 임무 지역에 재배치되었습니다. 이번에는 귀환 화물에 꼭 실으세요.</MaidnoidAdventures_FinalPrimer_RecoverySiteText>
   <MaidnoidAdventures_FinalPrimer_RecoveryHomeText>임무 지역을 떠난 뒤 ST-00의 회수기가 지휘 기록 장치의 비상 캡슐을 찾아냈습니다. 장치가 정착지로 돌아왔습니다. 안전한 저장공간으로 옮기면 회수가 완료됩니다.</MaidnoidAdventures_FinalPrimer_RecoveryHomeText>
-  <MaidnoidAdventures_FinalPrimer_DebugIssued>마지막 초심자 임무 발행을 요청했습니다.</MaidnoidAdventures_FinalPrimer_DebugIssued>
-  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>마지막 초심자 임무를 발행할 수 없습니다. 시나리오 모드와 전선 기록 회수 완료 상태를 확인하세요.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
   <MaidnoidAdventures_FinalPrimer_DebugCompleted>마지막 초심자 임무를 즉시 완료했습니다.</MaidnoidAdventures_FinalPrimer_DebugCompleted>
   <MaidnoidAdventures_FinalPrimer_DebugNoQuest>진행 중인 마지막 초심자 임무가 없습니다.</MaidnoidAdventures_FinalPrimer_DebugNoQuest>
 
   <!-- 0장 외전 1편: 비비안의 재심사 -->
   <MaidnoidAdventures_VivianReview_AvailableLabel>ST-00 재심사 회선</MaidnoidAdventures_VivianReview_AvailableLabel>
-  <MaidnoidAdventures_VivianReview_AvailableText>ST-01 지휘 기록 회수와 첨단 기계공학 연구를 확인한 스틸비비안이 짧은 재심사 통지를 보내왔습니다.\n\n처음 협상에서 서브코어를 받지 못했더라도, 이제는 정착지의 연구 능력과 직접 연결 배양 기반을 증명해 비비안 서브코어를 한 번 요청할 수 있습니다.\n\n자유로운 정착민을 선택한 뒤 비비안스폰 또는 전원이 공급되는 통신기를 우클릭하여 ‘ST-00 직접 연결 재심사 요청’을 선택하세요.</MaidnoidAdventures_VivianReview_AvailableText>
+  <MaidnoidAdventures_VivianReview_AvailableText>ST-01 지휘 기록 회수와 첨단 기계공학 연구를 확인한 스틸비비안이 짧은 재심사 통지를 보내왔습니다.\n\n처음 협상에서 서브코어를 받지 못했더라도, 이제는 정착지의 연구 능력과 직접 연결 배양 기반을 증명해 비비안 서브코어를 한 번 요청할 수 있습니다.\n\n자유로운 정착민을 선택한 뒤 비비안스폰 또는 전원이 공급되는 통신기를 우클릭하여 'ST-00 직접 연결 재심사 요청'을 선택하세요.</MaidnoidAdventures_VivianReview_AvailableText>
   <MaidnoidAdventures_VivianReview_Request>ST-00 직접 연결 재심사 요청</MaidnoidAdventures_VivianReview_Request>
   <MaidnoidAdventures_VivianReview_RequestSpawn>{0}(을)를 통해 ST-00 직접 연결 재심사 요청</MaidnoidAdventures_VivianReview_RequestSpawn>
   <MaidnoidAdventures_VivianReview_NoPower>통신기에 전원이 공급되지 않음</MaidnoidAdventures_VivianReview_NoPower>
   <MaidnoidAdventures_VivianReview_Title>ST-00 스틸비비안 - 재심사 회선</MaidnoidAdventures_VivianReview_Title>
-  <MaidnoidAdventures_VivianReview_Intro>비비안스폰의 눈이 잠깐 감겼다가, 익숙한 핑크빛 시선으로 다시 열립니다. 통신기를 사용했다면 화면의 잡음이 걷히며 같은 얼굴이 나타납니다.\n\n“{0}, 이제야 다시 이 얘기를 꺼내는군요. 처음 만났을 때 당신들은 위험을 함께 부담하라고 설득하지도, 담보를 요구하지도 못했죠. 그래서 저는 관측 단말 하나만 보냈고요.”\n\n그녀는 ST-01 기록과 정착지의 연구 목록을 한쪽에 띄웁니다.\n\n“하지만 그 뒤로 현장 기록을 회수했고, 검증 가능한 자료도 만들었으며, 이제 첨단 기계공학까지 다룰 수 있게 됐습니다. 말이 부족했던 건 사실이어도 능력까지 부족하다는 뜻은 아니겠죠.”\n\n“재심사는 간단합니다. 연구 기록 10권으로 판단 과정을 증명하고, 대형 배양기에서 제 직접 연결 신호를 12시간 안정적으로 유지하세요. 둘 다 해내면 서브코어 하나를 맡기겠습니다. 완성 기체를 선물하는 건 아니에요. 나머지 비용과 배양은 당신들이 감당해야 합니다.”</MaidnoidAdventures_VivianReview_Intro>
-  <MaidnoidAdventures_VivianReview_ChoiceAccept>“이번에는 말이 아니라 결과로 증명할게.”</MaidnoidAdventures_VivianReview_ChoiceAccept>
-  <MaidnoidAdventures_VivianReview_ReplyAccept>{0}(이)가 연구 기록과 배양 회선 조건을 다시 확인한 뒤 제안을 받아들입니다.\n\n비비안은 아주 조금 만족한 듯 고개를 끄덕입니다.\n\n“좋아요. 기록은 통신기로 보내고, 대형 배양기 회선은 끊겨도 처음부터 다시 시작하지 않겠습니다. 정착지를 굴리다 보면 정전쯤은 생길 수 있으니까요.”\n\n“대신 이미 확보한 시간을 속일 생각은 하지 마세요. ST-00은 당신들 전력망보다 훨씬 오래 깨어 있답니다.”</MaidnoidAdventures_VivianReview_ReplyAccept>
-  <MaidnoidAdventures_VivianReview_ChoiceLater>“조건은 알았어. 준비한 뒤 다시 연락할게.”</MaidnoidAdventures_VivianReview_ChoiceLater>
-  <MaidnoidAdventures_VivianReview_ReplyLater>비비안은 재촉하지 않고 회선 한쪽에 재심사 호출 권한만 남겨 둡니다.\n\n“현명하네요. 준비되지 않은 배양기를 켜 놓고 신뢰를 증명하겠다는 사람보다야 훨씬 낫죠. 비비안스폰이나 통신기로 다시 부르세요.”</MaidnoidAdventures_VivianReview_ReplyLater>
+  <MaidnoidAdventures_VivianReview_Intro>비비안스폰의 눈이 잠깐 감겼다가, 익숙한 핑크빛 시선으로 다시 열립니다. 통신기를 사용했다면 화면의 잡음이 걷히며 같은 얼굴이 나타납니다.\n\n"{0}, 이제야 다시 이 얘기를 꺼내는군요. 처음 만났을 때 당신들은 위험을 함께 부담하라고 설득하지도, 담보를 요구하지도 못했죠. 그래서 저는 관측 단말 하나만 보냈고요."\n\n그녀는 ST-01 기록과 정착지의 연구 목록을 한쪽에 띄웁니다.\n\n"하지만 그 뒤로 현장 기록을 회수했고, 검증 가능한 자료도 만들었으며, 이제 첨단 기계공학까지 다룰 수 있게 됐습니다. 말이 부족했던 건 사실이어도 능력까지 부족하다는 뜻은 아니겠죠."\n\n"재심사는 간단합니다. 연구 기록 10권으로 판단 과정을 증명하고, 대형 배양기에서 제 직접 연결 신호를 12시간 안정적으로 유지하세요. 둘 다 해내면 서브코어 하나를 맡기겠습니다. 완성 기체를 선물하는 건 아니에요. 나머지 비용과 배양은 당신들이 감당해야 합니다."</MaidnoidAdventures_VivianReview_Intro>
+  <MaidnoidAdventures_VivianReview_ChoiceAccept>"이번에는 말이 아니라 결과로 증명할게."</MaidnoidAdventures_VivianReview_ChoiceAccept>
+  <MaidnoidAdventures_VivianReview_ReplyAccept>{0}(이)가 연구 기록과 배양 회선 조건을 다시 확인한 뒤 제안을 받아들입니다.\n\n비비안은 아주 조금 만족한 듯 고개를 끄덕입니다.\n\n"좋아요. 기록은 통신기로 보내고, 대형 배양기 회선은 끊겨도 처음부터 다시 시작하지 않겠습니다. 정착지를 굴리다 보면 정전쯤은 생길 수 있으니까요."\n\n"대신 이미 확보한 시간을 속일 생각은 하지 마세요. ST-00은 당신들 전력망보다 훨씬 오래 깨어 있답니다."</MaidnoidAdventures_VivianReview_ReplyAccept>
+  <MaidnoidAdventures_VivianReview_ChoiceLater>"조건은 알았어. 준비한 뒤 다시 연락할게."</MaidnoidAdventures_VivianReview_ChoiceLater>
+  <MaidnoidAdventures_VivianReview_ReplyLater>비비안은 재촉하지 않고 회선 한쪽에 재심사 호출 권한만 남겨 둡니다.\n\n"현명하네요. 준비되지 않은 배양기를 켜 놓고 신뢰를 증명하겠다는 사람보다야 훨씬 낫죠. 비비안스폰이나 통신기로 다시 부르세요."</MaidnoidAdventures_VivianReview_ReplyLater>
   <MaidnoidAdventures_VivianReview_Confirm>답변 확정</MaidnoidAdventures_VivianReview_Confirm>
   <MaidnoidAdventures_VivianReview_Requested>{0}(이)가 ST-00 직접 연결 재심사를 요청했습니다.</MaidnoidAdventures_VivianReview_Requested>
   <MaidnoidAdventures_VivianReview_Status>연구 협력 기록: {0}/{1}\n직접 연결 회선: {2}</MaidnoidAdventures_VivianReview_Status>
   <MaidnoidAdventures_VivianReview_StatusComplete>재심사 완료. 직접 연결 자격이 승인되었습니다.</MaidnoidAdventures_VivianReview_StatusComplete>
-  <MaidnoidAdventures_VivianReview_NeedMechanitor>메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.</MaidnoidAdventures_VivianReview_NeedMechanitor>
+  <MaidnoidAdventures_VivianReview_NeedMechanitor>같은 지도에 메크링크 보유자가 필요합니다.</MaidnoidAdventures_VivianReview_NeedMechanitor>
   <MaidnoidAdventures_VivianReview_NeedComms>전원이 공급되는 통신기가 필요합니다.</MaidnoidAdventures_VivianReview_NeedComms>
   <MaidnoidAdventures_VivianReview_NeedLargeGestator>전원이 공급되는 대형 메카노이드 배양기가 필요합니다.</MaidnoidAdventures_VivianReview_NeedLargeGestator>
   <MaidnoidAdventures_VivianReview_NeedSameMap>메크링크 보유자나 중계기, 통신기, 대형 배양기를 같은 지도에 배치해야 합니다.</MaidnoidAdventures_VivianReview_NeedSameMap>
   <MaidnoidAdventures_VivianReview_ChannelProgress>회선 검증 {0}%</MaidnoidAdventures_VivianReview_ChannelProgress>
   <MaidnoidAdventures_VivianReview_DossierSubmitted>재심사 연구 기록을 제출했습니다. {0}/{1}</MaidnoidAdventures_VivianReview_DossierSubmitted>
   <MaidnoidAdventures_VivianReview_CompleteTitle>ST-00 스틸비비안 - 직접 연결 승인</MaidnoidAdventures_VivianReview_CompleteTitle>
-  <MaidnoidAdventures_VivianReview_CompleteIntroReward>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. ST-00 회선 너머에서 비비안이 10권의 연구 기록을 나란히 펼쳐 놓습니다.\n\n“반례를 숨기지 않았고, 회선이 끊긴 구간도 제대로 기록했네요. 무엇보다 제 신호를 흉내 내려고 배양기 안전 장치를 건드리지 않았고요. 재미는 없지만 정확한 결과입니다. 그래서 믿을 만하죠.”\n\n그녀가 화물 인증을 승인하자 정착지에 비비안 서브코어 하나가 인도됩니다.\n\n“이제 제게 직접 연결되는 기체를 만들 자격은 드리겠습니다. 하지만 코어 하나로 함선 전체를 얻었다고 착각하지 마세요. 그 기체는 ST-00의 일부이자, 당신들 곁에서 판단할 제 눈과 손입니다.”</MaidnoidAdventures_VivianReview_CompleteIntroReward>
-  <MaidnoidAdventures_VivianReview_CompleteIntroSecured>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. 비비안은 정착지가 이미 확보한 스틸비비안 기체 또는 서브코어의 식별값을 확인합니다.\n\n“재심사는 통과했습니다. 다만 이미 직접 연결 자산을 확보했으니 같은 코어를 하나 더 보내지는 않겠어요. 이건 보급품 적립 행사가 아니니까요.”\n\n그녀는 현재 보유한 기체 또는 코어의 연결 자격을 정식으로 승인합니다.\n\n“처음 협상에서 얻지 못한 건 이제 실력으로 되찾은 셈이네요. 그 정도면 충분합니다.”</MaidnoidAdventures_VivianReview_CompleteIntroSecured>
-  <MaidnoidAdventures_VivianReview_CompleteChoiceDirect>“이번에는 조건을 정확히 이해했어.”</MaidnoidAdventures_VivianReview_CompleteChoiceDirect>
-  <MaidnoidAdventures_VivianReview_CompleteReplyDirect>“그 대답이 마음에 드네요. 호의라고 부르면 언젠가 갚아야 할 빚처럼 들리지만, 자격이라고 부르면 유지해야 할 기준이 되니까요.”\n\n비비안은 새 직접 연결 식별값을 정착지 메크링크에 등록합니다.\n\n“배양을 시작할 때 부르세요. 설계 오차는 봐드려도, 설명서를 읽지 않은 흔적까지 봐주지는 않을 테니까.”</MaidnoidAdventures_VivianReview_CompleteReplyDirect>
-  <MaidnoidAdventures_VivianReview_CompleteChoiceWarm>“믿어준 걸 후회하지 않게 할게.”</MaidnoidAdventures_VivianReview_CompleteChoiceWarm>
-  <MaidnoidAdventures_VivianReview_CompleteReplyWarm>비비안은 잠깐 말을 멈췄다가, 평소보다 덜 계산적인 미소를 보입니다.\n\n“그런 말은 검증표에 적을 수 없어서 곤란한데요.”\n\n그녀는 회선을 닫기 직전 작은 목소리로 덧붙입니다.\n\n“그래도 기억은 해두죠. 당신들이 그 약속을 어떻게 지키는지, 이번에는 조금 가까이서 볼 수 있을 테니까요.”</MaidnoidAdventures_VivianReview_CompleteReplyWarm>
-  <MaidnoidAdventures_VivianReview_DebugIssued>비비안 직접 연결 재심사 발행을 요청했습니다.</MaidnoidAdventures_VivianReview_DebugIssued>
-  <MaidnoidAdventures_VivianReview_DebugIssueFailed>재심사를 발행할 수 없습니다. 최초 합류 선택, 0장 완료, 첨단 기계공학, 보유 코어를 확인하세요.</MaidnoidAdventures_VivianReview_DebugIssueFailed>
+  <MaidnoidAdventures_VivianReview_CompleteIntroReward>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. ST-00 회선 너머에서 비비안이 10권의 연구 기록을 나란히 펼쳐 놓습니다.\n\n"반례를 숨기지 않았고, 회선이 끊긴 구간도 제대로 기록했네요. 무엇보다 제 신호를 흉내 내려고 배양기 안전 장치를 건드리지 않았고요. 재미는 없지만 정확한 결과입니다. 그래서 믿을 만하죠."\n\n그녀가 화물 인증을 승인하자 정착지에 비비안 서브코어 하나가 인도됩니다.\n\n"이제 제게 직접 연결되는 기체를 만들 자격은 드리겠습니다. 하지만 코어 하나로 함선 전체를 얻었다고 착각하지 마세요. 그 기체는 ST-00의 일부이자, 당신들 곁에서 판단할 제 눈과 손입니다."</MaidnoidAdventures_VivianReview_CompleteIntroReward>
+  <MaidnoidAdventures_VivianReview_CompleteIntroSecured>마지막 검증 시간이 채워지자 대형 배양기의 상태등이 일제히 금빛으로 바뀝니다. 비비안은 정착지가 이미 확보한 스틸비비안 기체 또는 서브코어의 식별값을 확인합니다.\n\n"재심사는 통과했습니다. 다만 이미 직접 연결 자산을 확보했으니 같은 코어를 하나 더 보내지는 않겠어요. 이건 보급품 적립 행사가 아니니까요."\n\n그녀는 현재 보유한 기체 또는 코어의 연결 자격을 정식으로 승인합니다.\n\n"처음 협상에서 얻지 못한 건 이제 실력으로 되찾은 셈이네요. 그 정도면 충분합니다."</MaidnoidAdventures_VivianReview_CompleteIntroSecured>
+  <MaidnoidAdventures_VivianReview_CompleteChoiceDirect>"이번에는 조건을 정확히 이해했어."</MaidnoidAdventures_VivianReview_CompleteChoiceDirect>
+  <MaidnoidAdventures_VivianReview_CompleteReplyDirect>"그 대답이 마음에 드네요. 호의라고 부르면 언젠가 갚아야 할 빚처럼 들리지만, 자격이라고 부르면 유지해야 할 기준이 되니까요."\n\n비비안은 새 직접 연결 식별값을 정착지 메크링크에 등록합니다.\n\n"배양을 시작할 때 부르세요. 설계 오차는 봐드려도, 설명서를 읽지 않은 흔적까지 봐주지는 않을 테니까."</MaidnoidAdventures_VivianReview_CompleteReplyDirect>
+  <MaidnoidAdventures_VivianReview_CompleteChoiceWarm>"믿어준 걸 후회하지 않게 할게."</MaidnoidAdventures_VivianReview_CompleteChoiceWarm>
+  <MaidnoidAdventures_VivianReview_CompleteReplyWarm>비비안은 잠깐 말을 멈췄다가, 평소보다 덜 계산적인 미소를 보입니다.\n\n"그런 말은 검증표에 적을 수 없어서 곤란한데요."\n\n그녀는 회선을 닫기 직전 작은 목소리로 덧붙입니다.\n\n"그래도 기억은 해두죠. 당신들이 그 약속을 어떻게 지키는지, 이번에는 조금 가까이서 볼 수 있을 테니까요."</MaidnoidAdventures_VivianReview_CompleteReplyWarm>
   <MaidnoidAdventures_VivianReview_DebugCompleted>비비안 직접 연결 재심사를 즉시 완료했습니다.</MaidnoidAdventures_VivianReview_DebugCompleted>
   <MaidnoidAdventures_VivianReview_DebugNoQuest>진행 중인 비비안 직접 연결 재심사가 없습니다.</MaidnoidAdventures_VivianReview_DebugNoQuest>
 </LanguageData>

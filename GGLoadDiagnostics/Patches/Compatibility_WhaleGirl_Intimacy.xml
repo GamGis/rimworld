@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!--
+    Intimacy는 Joy 조건 노드 아래에 자율 친밀감 작업을 전역 삽입한다.
+    고래 소녀는 Joy를 쓰지만 동물형 Pawn이라 timetable이 없으므로,
+    그 작업이 TryGiveJob에서 timetable.CurrentAssignment를 읽으면 예외가 난다.
+
+    원본 모드를 수정하거나 전역 Intimacy 판정을 바꾸지 않고,
+    DW_WhaleThink에 잘못 들어간 노드 하나만 제거한다.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>鲸鱼娘女仆</li>
+    </mods>
+    <match Class="PatchOperationFindMod">
+      <mods>
+        <li>Intimacy - Friends n' Lovers</li>
+      </mods>
+      <match Class="PatchOperationRemove">
+        <xpath>Defs/ThinkTreeDef[defName="DW_WhaleThink"]//li[@Class="ThinkNode_ConditionalNeedPercentageAbove"][need="SEX_Intimacy"]</xpath>
+      </match>
+    </match>
+  </Operation>
+</Patch>

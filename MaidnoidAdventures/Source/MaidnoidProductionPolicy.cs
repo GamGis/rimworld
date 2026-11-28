@@ -20,6 +20,18 @@ namespace MaidnoidAdventures
         public readonly MaidnoidProductionTier Tier;
         public readonly string[] IdentityThingDefNames;
 
+        // Either milestone opens the line (e.g. Marina: recruited through the
+        // offer, or the no-grav-engine gestation route).
+        public MaidnoidMilestone AlternativeMilestone = MaidnoidMilestone.None;
+
+        public bool IsOpen(MaidnoidCampaignWorldComponent campaign)
+        {
+            return campaign != null
+                && (campaign.HasMilestone(RequiredMilestone)
+                    || (AlternativeMilestone != MaidnoidMilestone.None
+                        && campaign.HasMilestone(AlternativeMilestone)));
+        }
+
         public MaidnoidProductionRule(
             string recipeDefName,
             MaidnoidMilestone requiredMilestone,
@@ -214,9 +226,11 @@ namespace MaidnoidAdventures
                 "Gestate_Mech_Phoenixia",
                 MaidnoidMilestone.AzurDivisionComplete,
                 MaidnoidProductionTier.MassProduced),
+            // 원본 셰퍼디는 6장에서 회수한 코어로만 돌아온다(MA 전용 배양식). 원작의
+            // 일반 배양식은 6장을 끝낸 뒤에만 연다. 연구 탭 해금 목록도 같은 시점까지 ???로 가린다.
             new MaidnoidProductionRule(
                 "Gestate_Mech_Shepherdi",
-                MaidnoidMilestone.ShepherdiRecovered,
+                MaidnoidMilestone.CampaignCompleted,
                 MaidnoidProductionTier.UniqueIdentity,
                 "Mech_Shepherdi"),
             new MaidnoidProductionRule(
@@ -241,12 +255,20 @@ namespace MaidnoidAdventures
                 "Gestate_Mech_Marina",
                 MaidnoidMilestone.MarinaStormRecruited,
                 MaidnoidProductionTier.UniqueIdentity,
-                "Mech_Marina"),
+                "Mech_Marina")
+            {
+                AlternativeMilestone =
+                    MaidnoidMilestone.MarinaGestationRouteOpened
+            },
             new MaidnoidProductionRule(
                 "Gestate_Mech_Phanti",
                 MaidnoidMilestone.MarinaPhantomsailRecruited,
                 MaidnoidProductionTier.UniqueIdentity,
-                "Mech_Phantomsail"),
+                "Mech_Phantomsail")
+            {
+                AlternativeMilestone =
+                    MaidnoidMilestone.MarinaGestationRouteOpened
+            },
             new MaidnoidProductionRule(
                 "Gestate_Mech_Seiren",
                 MaidnoidMilestone.MarinaSeirenUnlocked,
@@ -317,7 +339,7 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            if (!campaign.HasMilestone(rule.RequiredMilestone))
+            if (!rule.IsOpen(campaign))
             {
                 rejectionReason = LockedReason(rule, recipe);
                 return false;
@@ -485,7 +507,8 @@ namespace MaidnoidAdventures
             {
                 MaidnoidSideStoryDef story = stories[index];
                 if (story?.upgradeToRecipe == recipe
-                    && campaign.HasCompletedSideStory(story))
+                    && campaign.HasCompletedSideStory(story)
+                    && campaign.HasPerformedLineageUpgrade(story))
                 {
                     return true;
                 }
@@ -852,6 +875,13 @@ namespace MaidnoidAdventures
         {
             if (!__result || !(thing is Building_MechGestator))
             {
+                return;
+            }
+
+            if (__instance.defName
+                == MaidnoidChapterSixUtility.OriginalGestationRecipeDefName)
+            {
+                __result = MaidnoidChapterSixUtility.OriginalGestationOpen();
                 return;
             }
 

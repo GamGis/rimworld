@@ -83,4 +83,74 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_GraceRidge</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_GraceRidge</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>핸들러의 손끝</label>
+        <description>초코 향이 남아 있는 동안은 복잡한 공정도 짧고 정확하게 정리할 수 있을 것 같아.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_Seiren</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_Seiren</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>단숨에 끝내자!</label>
+        <description>가만히 고민할 시간에 몸부터 움직이고 싶어. 오늘 일은 전부 빠르게 끝내 버리자!</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_TechRegina</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_TechRegina</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>암반이 읽힌다</label>
+        <description>단단한 암반도 어디부터 파고들어야 할지 알 것 같아. 묵직하지만 이상하게 안심되는 맛이었어.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_Shepherdi</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_Shepherdi</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>돌봄받는 안도감</label>
+        <description>누군가 다치기 전에 먼저 손을 내밀 수 있을 것 같아. 나도 따뜻하게 보살핌을 받은 기분이야.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>MechMilkThought_Azurtrail</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>MechMilkBuff_Azurtrail</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>우아한 흥정</label>
+        <description>물건의 값과 상대가 양보할 선이 또렷하게 보여. 오늘 거래는 꽤 우아하게 끝낼 수 있겠어.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

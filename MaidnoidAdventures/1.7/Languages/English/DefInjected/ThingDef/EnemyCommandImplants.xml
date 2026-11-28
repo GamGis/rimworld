@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RecoveredBioAuthCommandImplant.label>recovered bio-auth command implant</MaidnoidAdventures_RecoveredBioAuthCommandImplant.label>
+  <MaidnoidAdventures_RecoveredBioAuthCommandImplant.description>A closed command implant extracted from a hostile commander's corpse. Its authentication key and mech-control functions cannot be restored, so it cannot be used as a mechlink. Its surviving circuitry can instead be recycled as a bandwidth amplifier for an existing mechlink.
+
+Self-installing it grants 2 bandwidth. A single mechanitor can connect up to 6.</MaidnoidAdventures_RecoveredBioAuthCommandImplant.description>
+  <MaidnoidAdventures_RecoveredBioAuthCommandImplant.comps.CompUsableImplant.useLabel>Connect as mechlink command amplifier</MaidnoidAdventures_RecoveredBioAuthCommandImplant.comps.CompUsableImplant.useLabel>
+</LanguageData>

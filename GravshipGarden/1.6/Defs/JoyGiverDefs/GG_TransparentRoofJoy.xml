@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JoyGiverDef>
+    <defName>GG_TransparentRoofSkygaze</defName>
+    <giverClass>GravshipGarden.JoyGiver_TransparentRoofSkygaze</giverClass>
+    <baseChance>1</baseChance>
+    <jobDef>GG_TransparentRoofSkygaze</jobDef>
+    <joyKind>Meditative</joyKind>
+    <requiredCapacities>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+</Defs>

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Isolde: medium specialist (Storage). Cold storage and fire response; her frost veil follows her. -->
+  <ThingDef ParentName="MW_WorkerBase">
+    <defName>MW_Isolde</defName>
+    <label>이졸데</label>
+    <description>이졸데는 노크턴 웍스 보관부에서 식료품 냉장 보관과 찬 음료, 디저트를 맡도록 만든 설녀형 메이드노이드입니다. 외장 냉각 순환계가 몸을 늘 차갑게 유지해서, 손을 잡으면 서늘한 감촉이 먼저 전해집니다.\n\n차가운 외모와 달리 다정하고 사람을 좋아합니다. 손이 차가워 상대가 추울까 봐 먼저 거리를 두지만, 친해지면 "잠깐만 이렇게 있을게요" 하고 옆에 붙어 앉습니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Isolde/Isolde_east</uiIconPath>
+    <statBases>
+      <MechEnergyUsageFactor>1.2</MechEnergyUsageFactor>
+      <BandwidthCost>2</BandwidthCost>
+      <MoveSpeed>3.3</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1.3</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.85</baseBodySize>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Firefighter</li>
+        <li>Hauling</li>
+        <li>Cooking</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Firefighter>1</Firefighter>
+        <Hauling>2</Hauling>
+        <Cooking>3</Cooking>
+      </mechWorkTypePriorities>
+    </race>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileIsolde</profile>
+        <innateAbility>MW_FrostVeil</innateAbility>
+      </li>
+      <li Class="MaidnoidWorks.CompProperties_FrostVeilRing">
+        <veilHediff>MW_FrostVeil</veilHediff>
+        <radius>4.9</radius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind">
+    <defName>MW_Isolde</defName>
+    <label>이졸데</label>
+    <race>MW_Isolde</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Isolde/Isolde</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Isolde/Isolde</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="MediumMechanoidRecipe">
+    <defName>MW_GestateIsolde</defName>
+    <label>이졸데 배양</label>
+    <description>이졸데 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    <gestationCycles>2</gestationCycles>
+    <products>
+      <MW_Isolde>1</MW_Isolde>
+    </products>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>ComponentIndustrial</li></thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Cloth</li></thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>SubcoreRegular</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Isolde</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileIsolde</defName>
+    <label>이졸데</label>
+    <description>이졸데는 노크턴 웍스 보관부에서 식료품 냉장 보관과 찬 음료, 디저트를 맡는 설녀형 메이드노이드입니다. 네프라가 오래 남길 물건을 맡는다면, 이졸데는 상하기 쉬운 음식을 맡습니다.\n\n손이 차가워 상대가 추울까 봐 먼저 거리를 두지만, 친해지면 옆에 붙어 앉아 쉽게 떨어지지 않습니다. 칼드라와는 불과 얼음의 라이벌로, 찻자리에서는 칼드라가 물을 끓이고 이졸데가 디저트를 식힙니다.</description>
+    <department>MW_Storage</department>
+    <pawnKind>MW_Isolde</pawnKind>
+    <gestationRecipe>MW_GestateIsolde</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Isolde/Isolde_south</portraitPath>
+    <role>냉장 보관·화재 대응 기체</role>
+    <greeting>손이 차갑죠. 미안해요. 디저트는 제가 식혀 둘게요.</greeting>
+    <grade>중형 전문형</grade>
+    <talent>서리 장막</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/FrostVeil</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 2시간 동안 이졸데를 중심으로 반경 5칸의 냉기장이 생기고 이졸데를 따라 움직입니다. 장 안의 불은 계속 꺼지고, 장 안에 있는 적이 아닌 대상에게는 불이 붙지 않습니다. 실내에서는 방 온도를 0°C까지 서서히 낮춥니다. 그동안 전력 소모가 1.5배가 되며, 재사용 대기시간은 1일입니다.</talentDescription>
+    <sortOrder>53</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <HediffDef>
+    <defName>MW_FrostVeil</defName>
+    <label>서리 장막</label>
+    <description>몸 주위로 냉기장을 펼친 상태입니다. 주변의 불을 끄고, 곁에 있는 이들에게 불이 붙지 않게 하며, 실내 온도를 낮춥니다. 그동안 전력 소모가 늘어납니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.55, 0.85, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <MechEnergyUsageFactor>1.5</MechEnergyUsageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>5000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="MaidnoidWorks.HediffCompProperties_FrostVeil">
+        <radius>4.9</radius>
+        <guardHediff>MW_FrostGuarded</guardHediff>
+        <guardTicks>150</guardTicks>
+        <heatPerSecond>-10</heatPerSecond>
+        <minTemperature>0</minTemperature>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MW_FrostGuarded</defName>
+    <label>서리 보호</label>
+    <description>이졸데의 서리 장막 안에 있어 몸에 불이 붙지 않습니다. 장막을 벗어나면 곧 사라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.55, 0.85, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <Flammability>0</Flammability>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>150</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <AbilityDef>
+    <defName>MW_FrostVeil</defName>
+    <label>서리 장막</label>
+    <description>2시간 동안 이졸데를 중심으로 반경 5칸의 냉기장을 펼칩니다. 장 안의 불은 계속 꺼지고, 적이 아닌 대상에게는 불이 붙지 않으며, 실내 온도가 서서히 내려갑니다. 그동안 전력 소모가 1.5배가 됩니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/FrostVeil</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <warmupTime>0.5</warmupTime>
+      <violent>false</violent>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>MW_FrostVeil</hediffDef>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <replaceExisting>true</replaceExisting>
+        <durationSecondsOverride>83.33~83.33</durationSecondsOverride>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using HarmonyLib;
-using LudeonTK;
 using RimWorld;
 using RimWorld.Planet;
 using RimWorld.QuestGen;
@@ -88,6 +87,20 @@ namespace MaidnoidAdventures
                 return false;
             }
 
+            // Landing can make the site's faction the player's while the archive
+            // still belongs to SitePart.things. That chain has no MapHeld, so the
+            // caller's site-map storage guard cannot detect it. Neither the site
+            // stash nor a sealed objective crate is evidence of physical recovery.
+            for (IThingHolder parent = archive.ParentHolder;
+                parent != null;
+                parent = parent.ParentHolder)
+            {
+                if (parent is SitePart || parent is Building_Crate)
+                {
+                    return false;
+                }
+            }
+
             foreach (Pawn pawn in PawnsFinder
                 .AllMapsCaravansAndTravellingTransporters_Alive_OfPlayerFaction)
             {
@@ -157,8 +170,8 @@ namespace MaidnoidAdventures
                     return true;
                 }
 
-                if (parent is WorldObject worldObject
-                    && worldObject.Faction == Faction.OfPlayer)
+                if (parent is Caravan caravan
+                    && caravan.Faction == Faction.OfPlayer)
                 {
                     return true;
                 }
@@ -369,25 +382,15 @@ namespace MaidnoidAdventures
         {
             if (archive != null && !archive.Destroyed)
             {
-                if (archive.Spawned)
+                // Keep this quest's exact item while it is still in its site
+                // stash/crate too. Searching other maps is only a legacy fallback
+                // for a genuinely missing reference, not for an unrecovered item.
+                Map archiveMap = archive.MapHeld;
+                if (IsQuestSiteMap(archiveMap))
                 {
-                    if (IsQuestSiteMap(archive.Map))
-                    {
-                        guardMap = archive.Map;
-                    }
-                    return;
+                    guardMap = archiveMap;
                 }
-
-                if (MaidnoidVivianFinalPrimerUtility.ArchiveIsSecuredByPlayer(
-                        archive,
-                        out Pawn exactHolder))
-                {
-                    if (IsQuestSiteMap(exactHolder?.Map))
-                    {
-                        guardMap = exactHolder.Map;
-                    }
-                    return;
-                }
+                return;
             }
 
             ThingDef def = MaidnoidVivianFinalPrimerUtility.ArchiveDef;
@@ -500,10 +503,15 @@ namespace MaidnoidAdventures
             }
 
             departureWarningSent = true;
+            bool underground = targetSite is Site site
+                && site.parts.Exists(part => part?.def?.defName
+                    == "MaidnoidAdventures_ST01UndergroundArchive");
             Find.LetterStack.ReceiveLetter(
                 "MaidnoidAdventures_FinalPrimer_DepartureWarningLabel"
                     .Translate(),
-                "MaidnoidAdventures_FinalPrimer_DepartureWarningText"
+                (underground
+                    ? "MaidnoidAdventures_FinalPrimer_UndergroundArrivalText"
+                    : "MaidnoidAdventures_FinalPrimer_DepartureWarningText")
                     .Translate(),
                 LetterDefOf.NeutralEvent,
                 archive != null
@@ -955,59 +963,6 @@ namespace MaidnoidAdventures
                 QuestGenUtility.HardcodedSignalWithQuestID(
                     outSignalComplete.GetValue(slate)));
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
-        }
-    }
-
-    public static class MaidnoidVivianFinalPrimerDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 5편: 지휘 기록 회수 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled = MaidnoidVivianFinalPrimerUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_FinalPrimer_DebugIssued".Translate()
-                    : "MaidnoidAdventures_FinalPrimer_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 5편: 지휘 기록 회수 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            Quest quest = MaidnoidVivianFinalPrimerUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts = quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidVivianFinalPrimer part)
-                    {
-                        part.CompleteRecovery();
-                        Messages.Message(
-                            "MaidnoidAdventures_FinalPrimer_DebugCompleted"
-                                .Translate(),
-                            MessageTypeDefOf.PositiveEvent,
-                            false);
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_FinalPrimer_DebugNoQuest".Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_StatusLedger_ConnectionCount>{0} links</MaidnoidAdventures_StatusLedger_ConnectionCount>
+  <MaidnoidAdventures_StatusLedger_StoryCounts>{0} completed · {1} records</MaidnoidAdventures_StatusLedger_StoryCounts>
+  <MaidnoidAdventures_StatusLedger_Controller>Controller: {0}</MaidnoidAdventures_StatusLedger_Controller>
+  <MaidnoidAdventures_StatusLedger_Connections>Connected links</MaidnoidAdventures_StatusLedger_Connections>
+  <MaidnoidAdventures_StatusLedger_Operations>Long-term operations</MaidnoidAdventures_StatusLedger_Operations>
+  <MaidnoidAdventures_StatusLedger_Stories>Completed stories</MaidnoidAdventures_StatusLedger_Stories>
+  <MaidnoidAdventures_StatusLedger_Rewards>Side-story records and rewards</MaidnoidAdventures_StatusLedger_Rewards>
+</LanguageData>

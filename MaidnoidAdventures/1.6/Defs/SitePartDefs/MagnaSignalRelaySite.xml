@@ -38,8 +38,8 @@
   <GenStepDef MayRequire="silversol.magna">
     <defName>MaidnoidAdventures_MagnaSignalRelaySitePower</defName>
     <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <GenStepDef MayRequire="silversol.magna">

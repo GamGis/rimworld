@@ -15,11 +15,19 @@ namespace MechLovers
         //   성능이 신경 쓰인다면 끌 수 있게 한다.
         public bool mechSocialEnabled = true;
 
+        // 기본 체급 제한(Light/Medium)을 넘어 Heavy/UltraHeavy도 충전 침대에 허용한다.
+        // 큰 기체의 시각적 겹침을 감수하는 사용자 선택이므로 기본값은 꺼 둔다.
+        public bool allowAllMechWeightClassesInChargingBed = false;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref personalitiesEnabled, "personalitiesEnabled", true);
             Scribe_Values.Look(ref personaRerollEnabled, "personaRerollEnabled", true);
             Scribe_Values.Look(ref mechSocialEnabled, "mechSocialEnabled", true);
+            Scribe_Values.Look(
+                ref allowAllMechWeightClassesInChargingBed,
+                "allowAllMechWeightClassesInChargingBed",
+                false);
             base.ExposeData();
         }
     }
@@ -44,6 +52,9 @@ namespace MechLovers
         public static bool MechSocialOn =>
             Settings == null || Settings.mechSocialEnabled;
 
+        public static bool AllMechWeightClassesInChargingBedOn =>
+            Settings != null && Settings.allowAllMechWeightClassesInChargingBed;
+
         // 설정 목록에 뜨는 이름. 하드코딩하면 한국어 게임에서도 영어로 나오므로 번역 키를 쓴다.
         public override string SettingsCategory() => "MechLovers_ModName".Translate();
 
@@ -65,6 +76,12 @@ namespace MechLovers
                 "MechLovers_Setting_MechSocial".Translate(),
                 ref Settings.mechSocialEnabled,
                 "MechLovers_Setting_MechSocial_Tip".Translate());
+
+            l.GapLine();
+            l.CheckboxLabeled(
+                "MechLovers_Setting_AllChargingBedWeightClasses".Translate(),
+                ref Settings.allowAllMechWeightClassesInChargingBed,
+                "MechLovers_Setting_AllChargingBedWeightClasses_Tip".Translate());
             l.End();
             Settings.Write();
         }

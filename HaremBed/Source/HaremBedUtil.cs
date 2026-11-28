@@ -136,6 +136,24 @@ namespace HaremBed
                 assignments.Remove(pawn);
                 PruneInactiveAssignments(bed, assignments);
 
+                // 이미 한 칸 위에 있는 폰은 그 칸을 쓴다. 쓰러진 폰을 눕힐 때 바닐라는
+                // 침대 잡이 없는 상태로 칸을 골라 순간이동시킨 뒤 LayDown을 시작하는데,
+                // 그 잡의 첫 단계가 다시 칸을 물으면 덜 붐비는 다른 칸이 나올 수 있다.
+                // 그러면 GotoBed가 쓰러진 폰에게 이동을 시켜 "tried to path while downed"
+                // 오류가 반복된다. 서 있는 칸을 그대로 받아 두 조회를 일치시킨다.
+                for (int index = 0; index < slots; index++)
+                {
+                    if (pawn.Position == bed.GetSleepingSlotPos(index))
+                    {
+                        assignments[pawn] = new ActivePhysicalSlot
+                        {
+                            Slot = index,
+                            JobLoadId = pawn.CurJob?.loadID ?? -1
+                        };
+                        return index;
+                    }
+                }
+
                 int[] useCounts = new int[slots];
                 foreach (ActivePhysicalSlot assignment in assignments.Values)
                 {
@@ -168,6 +186,12 @@ namespace HaremBed
                 ownerIndex >= 0
                     ? ownerIndex
                     : pawn?.thingIDNumber ?? 0);
+        }
+
+        public static void ClearStaticCaches()
+        {
+            ActivePhysicalSlots.Clear();
+            HaremBedOccupancyCache.Clear();
         }
 
         public static void ForgetPhysicalSlots(Building_Bed bed)

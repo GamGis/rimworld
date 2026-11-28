@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Aurea consumes a golden cube when gestated, so every Aurea def needs Anomaly. -->
+  <ThingDef ParentName="MW_WorkerBase" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>MW_Aurea</defName>
+    <label>아우레아</label>
+    <description>어둠의 초월공학으로 황금 큐브의 공명을 재현하는 노크턴 웍스의 고급 메이드노이드입니다. 평소에는 보관품을 정리하고, 침입자가 나타나면 큐브 잔상으로 적의 발길을 돌립니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Aurea/Aurea_east</uiIconPath>
+    <statBases>
+      <BandwidthCost>3</BandwidthCost>
+      <MechEnergyUsageFactor>1.4</MechEnergyUsageFactor>
+      <MoveSpeed>3.4</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1.6</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.85</baseBodySize>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Hauling</li>
+        <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Hauling>1</Hauling>
+        <Cleaning>2</Cleaning>
+      </mechWorkTypePriorities>
+    </race>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileAurea</profile>
+        <innateAbility>MW_CubeResonance</innateAbility>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>MW_Aurea</defName>
+    <label>아우레아</label>
+    <race>MW_Aurea</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Aurea/Aurea</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Aurea/Aurea</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="MediumMechanoidRecipe" MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>MW_GestateAurea</defName>
+    <label>아우레아 배양</label>
+    <description>아우레아 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>HighMechtech</researchPrerequisite>
+    <gestationCycles>3</gestationCycles>
+    <products>
+      <MW_Aurea>1</MW_Aurea>
+    </products>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs><li>Plasteel</li></thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>120</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>ComponentIndustrial</li></thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Cloth</li></thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>SubcoreHigh</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>GoldenCube</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Aurea</ThingDef>
+      <ThingDef>GoldenCube</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>MW_ProfileAurea</defName>
+    <label>아우레아</label>
+    <description>아우레아는 노크턴 웍스 보관부에서 초월공학 유물을 관리하는 메이드노이드입니다. 유물 보관함의 잠금장치를 확인할 때마다 금빛 눈동자 안의 두 고리가 조용히 어긋납니다.</description>
+    <department>MW_Storage</department>
+    <pawnKind>MW_Aurea</pawnKind>
+    <gestationRecipe>MW_GestateAurea</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Aurea/Aurea_south</portraitPath>
+    <role>유물 보관·전투 지원 기체</role>
+    <greeting>보관품은 제자리에 있습니다. 직접 확인하시겠습니까?</greeting>
+    <grade>중형 고급형</grade>
+    <talent>큐브 공명</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/CubeResonance</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 지도 어디든 지정한 칸에 황금 큐브의 잔상을 띄워, 반경 4칸 안의 적대 인간형을 4초 동안 잔상으로 유인합니다. 재사용 대기시간은 60초입니다.</talentDescription>
+    <sortOrder>52</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+</Defs>

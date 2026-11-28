@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../GravshipGarden/Source/GravshipGardenArea.cs" Link="GravshipGardenArea.cs" />
+    <Compile Include="../../GravshipGarden/Source/PlaceWorker_OnlyOnSubstructure.cs" Link="PlaceWorker.cs" />
+    <Compile Include="../../GravshipGarden/Source/Patch_ConnectedGardenConstruction.cs" Link="Construction.cs" />
+    <Compile Include="../../GravshipGarden/Source/Patch_SmallWaterFishing.cs" Link="Fishing.cs" />
+    <Reference Include="0Harmony"><HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

@@ -22,6 +22,7 @@ namespace MaidnoidAdventures
         protected abstract string PortraitPath { get; }
         protected abstract string DialogueKeyPrefix { get; }
         protected abstract string DialogueIdPrefix { get; }
+        protected virtual string FixedDisplayNameKey => null;
 
         public override void Start(
             MaidnoidSideStoryDef story,
@@ -39,7 +40,7 @@ namespace MaidnoidAdventures
                 ?.NextSideStoryScene(story) ?? 1;
             ShowScene(
                 story,
-                primary.LabelShortCap,
+                ResolveDisplayName(primary),
                 participants,
                 scene,
                 replay: false);
@@ -54,7 +55,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            string label = ResolveLabel(PawnDefName);
+            string label = ResolveDisplayName(null);
             var options = new List<FloatMenuOption>();
             for (int scene = 1; scene <= 3; scene++)
             {
@@ -75,6 +76,16 @@ namespace MaidnoidAdventures
             }
 
             Find.WindowStack.Add(new FloatMenu(options));
+        }
+
+        private string ResolveDisplayName(Pawn pawn)
+        {
+            if (!FixedDisplayNameKey.NullOrEmpty())
+            {
+                return FixedDisplayNameKey.Translate();
+            }
+
+            return pawn?.LabelShortCap ?? ResolveLabel(PawnDefName);
         }
 
         private void ShowScene(
@@ -104,7 +115,10 @@ namespace MaidnoidAdventures
                         if (scene < 3)
                         {
                             MaidnoidCampaignUtility.Progress
-                                ?.TryAdvanceSideStoryScene(story, scene);
+                                ?.TryAdvanceSideStoryScene(
+                                    story,
+                                    scene,
+                                    participants);
                         }
                         else
                         {
@@ -216,6 +230,8 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_SideStory_TechReginaPast_S";
         protected override string DialogueIdPrefix =>
             "side.techregina_past.";
+        protected override string FixedDisplayNameKey =>
+            "MaidnoidAdventures_SideStory_TechReginaPast_DisplayName";
     }
 
     public sealed class MorganPastSideStoryWorker
@@ -257,6 +273,7 @@ namespace MaidnoidAdventures
         private readonly string leftPortraitPath;
         private readonly string rightName;
         private readonly string rightPortraitPath;
+        private readonly bool showControllerChoiceOnRight;
         private readonly IReadOnlyList<MaidnoidDialogueChoice> choices;
         private readonly Action<int> onAccepted;
 
@@ -287,6 +304,8 @@ namespace MaidnoidAdventures
             this.leftPortraitPath = leftPortraitPath;
             this.rightName = rightName ?? string.Empty;
             this.rightPortraitPath = rightPortraitPath;
+            showControllerChoiceOnRight = this.rightName.NullOrEmpty()
+                && this.rightPortraitPath.NullOrEmpty();
             this.choices = choices ?? Array.Empty<MaidnoidDialogueChoice>();
             this.onAccepted = onAccepted;
 
@@ -413,7 +432,7 @@ namespace MaidnoidAdventures
             Text.Font = GameFont.Small;
             string body = selectedResponse < 0
                 ? intro
-                : choices[selectedResponse].Reply;
+                : BuildResponseBody(choices[selectedResponse]);
             float viewWidth = Mathf.Max(1f, rect.width - 18f);
             float viewHeight = Mathf.Max(
                 rect.height,
@@ -422,6 +441,19 @@ namespace MaidnoidAdventures
             Widgets.BeginScrollView(rect, ref scrollPosition, viewRect);
             DrawMarkedBody(body, viewWidth);
             Widgets.EndScrollView();
+        }
+
+        private string BuildResponseBody(MaidnoidDialogueChoice choice)
+        {
+            if (!showControllerChoiceOnRight)
+            {
+                return choice.Reply;
+            }
+
+            // 1인 외전에는 두 번째 초상화나 이름표가 없다. 선택 직후 통제관의
+            // 실제 대사를 오른쪽에 다시 보여 주어, 이어지는 기체 대사와 화자를
+            // 색이나 별도 이름표 없이도 구분할 수 있게 한다.
+            return "[[R]]" + choice.Label + "\n\n" + choice.Reply;
         }
 
         private static float MeasureMarkedBody(string body, float width)
@@ -934,6 +966,7 @@ namespace MaidnoidAdventures
                 return;
             }
 
+            MaidnoidCampaignUtility.Progress?.RecordLineageUpgrade(story);
             Messages.Message(
                 "MaidnoidAdventures_LineageUpgrade_Done".Translate(
                     replacement.LabelShortCap,

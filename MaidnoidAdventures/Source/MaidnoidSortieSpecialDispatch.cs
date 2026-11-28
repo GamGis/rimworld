@@ -14,6 +14,7 @@ namespace MaidnoidAdventures
     /// </summary>
     internal static class MaidnoidSortieSpecialDispatch
     {
+        internal const int CurrentStateVersion = 1;
         private const string CallCompTypeName =
             "Silversol.Sortielion.CompAbilityEffect_Sortiecall";
         private const string GameComponentTypeName =
@@ -222,6 +223,8 @@ namespace MaidnoidAdventures
                 registerUniquePostSpawn.Invoke(
                     injector,
                     new object[] { pawn });
+                progress.MarkSortieSpecialDispatchIssued(
+                    guaranteedKind.defName);
                 markUniqueUnavailable.Invoke(
                     originalState,
                     new object[] { guaranteedKind });
@@ -261,6 +264,7 @@ namespace MaidnoidAdventures
             object originalState)
         {
             bool arondightIssued = WasIssued(
+                progress,
                 originalState,
                 ArondightDefName);
             if (!arondightIssued)
@@ -272,7 +276,10 @@ namespace MaidnoidAdventures
                     : null;
             }
 
-            bool galatinIssued = WasIssued(originalState, GalatinDefName);
+            bool galatinIssued = WasIssued(
+                progress,
+                originalState,
+                GalatinDefName);
             if (!galatinIssued)
             {
                 return progress.HasMilestone(
@@ -282,7 +289,10 @@ namespace MaidnoidAdventures
                     : null;
             }
 
-            bool failnotIssued = WasIssued(originalState, FailnotDefName);
+            bool failnotIssued = WasIssued(
+                progress,
+                originalState,
+                FailnotDefName);
             if (!failnotIssued
                 && progress.HasMilestone(MaidnoidMilestone.CampaignCompleted))
             {
@@ -293,8 +303,47 @@ namespace MaidnoidAdventures
             return null;
         }
 
-        private static bool WasIssued(object originalState, string defName)
+        internal static bool TryGetEligiblePendingKind(
+            out PawnKindDef pendingKind)
         {
+            pendingKind = null;
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (progress?.IsScenario != true
+                || getGameComponent == null)
+            {
+                return false;
+            }
+
+            object originalState;
+            try
+            {
+                originalState = getGameComponent.Invoke(null, null);
+            }
+            catch
+            {
+                return false;
+            }
+
+            if (originalState == null)
+            {
+                return false;
+            }
+
+            pendingKind = NextGuaranteedKind(progress, originalState);
+            return pendingKind != null;
+        }
+
+        private static bool WasIssued(
+            MaidnoidCampaignWorldComponent progress,
+            object originalState,
+            string defName)
+        {
+            if (progress?.HasSortieSpecialDispatchIssued(defName) == true)
+            {
+                return true;
+            }
+
             List<Pawn> allPawns = PawnsFinder.All_AliveOrDead;
             Pawn existing = allPawns?.FirstOrDefault(
                 pawn => MatchesKind(pawn, defName)
@@ -302,6 +351,7 @@ namespace MaidnoidAdventures
                     && !pawn.Discarded);
             if (existing != null)
             {
+                progress?.MarkSortieSpecialDispatchIssued(defName);
                 PawnKindDef kind = DefDatabase<PawnKindDef>
                     .GetNamedSilentFail(defName);
                 if (kind != null)
@@ -326,10 +376,21 @@ namespace MaidnoidAdventures
             {
                 TryReleaseSlot(originalState, defName);
             }
+            else
+            {
+                // 원본 슬롯은 예전 착륙 실패 뒤 폰 없이 닫혀 있을 수 있다.
+                // 실제 폰이나 MA의 지급 기록이 없으면 닫힌 불리언 하나만으로
+                // 지급 완료라 판정하지 않고 다음 확정 파견을 위해 되연다.
+                bool available = (bool)isUniqueAvailable.Invoke(
+                    originalState,
+                    new object[] { defName });
+                if (!available)
+                {
+                    TryReleaseSlot(originalState, defName);
+                }
+            }
 
-            return !(bool)isUniqueAvailable.Invoke(
-                originalState,
-                new object[] { defName });
+            return false;
         }
 
         private static bool MatchesKind(Pawn pawn, string defName)
@@ -423,6 +484,107 @@ namespace MaidnoidAdventures
                 textKey.Translate(),
                 LetterDefOf.PositiveEvent,
                 pawn);
+        }
+
+        internal static void MigrateLegacyIssuedState(
+            MaidnoidCampaignWorldComponent progress)
+        {
+            if (progress?.IsScenario != true)
+            {
+                return;
+            }
+
+            // 과거 저장에는 MA 자체 지급 명단이 없었다. 당시 착륙 실패가
+            // 순서 중간의 한 기체만 지울 수도 있었으므로 뒤 기체가 있다고
+            // 앞 기체까지 받았다고 추론하지 않는다. 실제 Pawn이 남아 있는
+            // 기체만 완료로 옮기고, 나머지는 확정 순서에서 다시 기다린다.
+            string[] orderedKinds =
+            {
+                ArondightDefName,
+                GalatinDefName,
+                FailnotDefName
+            };
+            for (int index = 0; index < orderedKinds.Length; index++)
+            {
+                string defName = orderedKinds[index];
+                if (HasIssuedPawn(defName))
+                {
+                    progress.MarkSortieSpecialDispatchIssued(defName);
+                }
+            }
+        }
+
+        private static bool HasIssuedPawn(string defName)
+        {
+            return PawnsFinder.All_AliveOrDead?.Any(
+                pawn => MatchesKind(pawn, defName)
+                    && (!pawn.Destroyed || pawn.Dead)
+                    && !pawn.Discarded) == true;
+        }
+    }
+
+    public sealed partial class MaidnoidCampaignWorldComponent
+    {
+        private List<string> sortieSpecialDispatchIssued =
+            new List<string>();
+        private int sortieSpecialDispatchStateVersion;
+
+        internal bool HasSortieSpecialDispatchIssued(string defName)
+        {
+            return !defName.NullOrEmpty()
+                && sortieSpecialDispatchIssued?.Contains(defName) == true;
+        }
+
+        internal void MarkSortieSpecialDispatchIssued(string defName)
+        {
+            if (defName.NullOrEmpty())
+            {
+                return;
+            }
+
+            sortieSpecialDispatchIssued ??= new List<string>();
+            if (!sortieSpecialDispatchIssued.Contains(defName))
+            {
+                sortieSpecialDispatchIssued.Add(defName);
+            }
+        }
+
+        private void ExposeSortieSpecialDispatch()
+        {
+            Scribe_Collections.Look(
+                ref sortieSpecialDispatchIssued,
+                "maidnoidSortieSpecialDispatchIssued",
+                LookMode.Value);
+            Scribe_Values.Look(
+                ref sortieSpecialDispatchStateVersion,
+                "maidnoidSortieSpecialDispatchStateVersion",
+                0);
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                sortieSpecialDispatchIssued ??= new List<string>();
+                var unique = new HashSet<string>(StringComparer.Ordinal);
+                sortieSpecialDispatchIssued.RemoveAll(
+                    defName => defName.NullOrEmpty()
+                        || !unique.Add(defName));
+            }
+        }
+
+        private void FinalizeSortieSpecialDispatch(bool fromLoad)
+        {
+            if (!IsScenario
+                || sortieSpecialDispatchStateVersion
+                    >= MaidnoidSortieSpecialDispatch.CurrentStateVersion)
+            {
+                return;
+            }
+
+            if (fromLoad)
+            {
+                MaidnoidSortieSpecialDispatch.MigrateLegacyIssuedState(this);
+            }
+            sortieSpecialDispatchStateVersion =
+                MaidnoidSortieSpecialDispatch.CurrentStateVersion;
         }
     }
 }

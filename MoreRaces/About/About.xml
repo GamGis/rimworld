@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Species Diversity Precept</name>
+  <name>RimNeighbors</name>
   <author>GamGi</author>
   <packageId>GG.SpeciesDiversity</packageId>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
     <li>
       <packageId>ludeon.rimworld.ideology</packageId>
@@ -18,30 +21,37 @@
     <li>
       <packageId>erdelf.HumanoidAlienRaces</packageId>
       <displayName>Humanoid Alien Races</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=839005762</steamWorkshopUrl>
     </li>
   </modDependencies>
   <loadAfter>
     <li>brrainz.harmony</li>
     <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
     <li>lts.I</li>
+    <li>winggar.meaningfulparties</li>
     <li>Tourswen.arachnaeswarm2</li>
+    <li>local.deepseek.whale</li>
+    <li>LovelyDovey.Sex.WithEuterpe</li>
   </loadAfter>
   <description>
-정착지의 종족 및 제노타입 다양성을 존중하는 규율을 추가합니다.
+림네이버: 서로 다른 종족이 함께 살아가는 정착지를 위한 생활 확장 모드입니다.
+종족·제노타입 다양성 규율, 동료 손질, 모듈식 통합 작업대를 제공합니다.
 
 - 함께 생활하는 종족과 제노타입 수에 따른 단계별 무드 변화
 - 현재 다양성 단계, 다음 기준, 집계 목록을 보여 주는 기즈모
 - 종족의 귀·꼬리·날개·비늘·거미줄 등에 맞춘 동료 손질 상호작용
 - 원하는 동료를 직접 돌볼 수 있는 손질 명령
+- 포장된 제작 작업대를 장착해 제작법을 한곳에 모으는 모듈식 통합 작업대
 - 지원 종족 모드가 없을 때도 오류 없이 건너뛰는 선택 호환
 
 ---
 
-Adds a precept that values the diversity of species and xenotypes in the colony.
+RimNeighbors expands daily life in colonies shared by different species, with diversity precepts, companion grooming, and a modular integrated workbench.
 
 - Tiered mood effects based on the number of represented species and xenotypes
 - A gizmo showing the current tier, next threshold, and counted groups
 - Race-aware social grooming for ears, tails, wings, scales, webbing, and more
 - A direct command for choosing a companion to groom
+- A modular integrated workbench that stores packed production benches and combines their recipes
 - Safe optional compatibility that skips races from mods that are not installed</description>
 </ModMetaData>

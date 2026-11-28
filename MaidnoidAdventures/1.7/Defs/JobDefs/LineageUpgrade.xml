@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_RefitMaidnoidLineage</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RefitMaidnoidLineage</driverClass>
+    <reportString>메이드노이드의 기체를 개조하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>MaidnoidAdventures_RefitMaidnoidDecisive</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RefitMaidnoidDecisive</driverClass>
+    <reportString>메이드노이드의 결전형 기체를 개조하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>MaidnoidAdventures_IntegrateMaidnoidLineage</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_IntegrateMaidnoidLineage</driverClass>
+    <reportString>두 메이드노이드의 인격과 기체를 통합하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

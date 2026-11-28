@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaStormRecoverySite</defName>
+    <label>압류된 항로 표지소</label>
+    <description>신 셴롱 상회가 압류한 중력부양선 항로 표지소입니다. 항법 표지를 뜯어내려는 중장비와, 스톰마리나의 진입 좌표를 봉쇄하는 지상 경비대가 배치되어 있습니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>압류된 항로 표지소에 도착했습니다. 지상 경비대를 무력화하면 스톰마리나가 안전하게 진입할 수 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_MarinaStormRecovery</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaStormRecoverySite</defName>
+    <linkWithSite>MaidnoidAdventures_MarinaStormRecoverySite</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaStormRecoveryPower</defName>
+    <linkWithSite>MaidnoidAdventures_MarinaStormRecoverySite</linkWithSite>
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
+  </GenStepDef>
+
+  <SitePartDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaPhantomRecoverySite</defName>
+    <label>봉쇄된 사략 거점</label>
+    <description>유니카 재건 선단이 버려진 도킹 구역을 사략 거점으로 바꿨습니다. 팬텀세일의 탐사 신호를 붙잡아 놓고, 좁은 진입로마다 지상 화력을 집중하고 있습니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 공격</approachOrderString>
+    <approachingReportString>{0}(을)를 공격하는 중.</approachingReportString>
+    <arrivedLetter>봉쇄된 사략 거점에 도착했습니다. 경비를 걷어 내면 팬텀세일이 내부 통로를 빠져나올 수 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags>
+      <li>MaidnoidAdventures_MarinaPhantomRecovery</li>
+    </tags>
+    <excludesTags>
+      <li>MechCluster</li>
+      <li>MechClusterForceNoConditionCauser</li>
+      <li>SleepingMechanoids</li>
+      <li>Manhunters</li>
+    </excludesTags>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaPhantomRecoverySite</defName>
+    <linkWithSite>MaidnoidAdventures_MarinaPhantomRecoverySite</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_Outpost" />
+  </GenStepDef>
+
+  <GenStepDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaPhantomRecoveryPower</defName>
+    <linkWithSite>MaidnoidAdventures_MarinaPhantomRecoverySite</linkWithSite>
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
+  </GenStepDef>
+</Defs>

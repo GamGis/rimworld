@@ -11,6 +11,7 @@ namespace MaidnoidAdventures
     public class MarinaFleetProgressionDef : Def
     {
         public int requiredGravshipLaunches = 3;
+        public int maxJointBridgeLaunches = 25;
         public int requiredHostileHumanlikeKills = 30;
         public int privateerPodCooldownTicks = 180000;
         public int stormTuneBonusTicks = 40;
@@ -32,6 +33,11 @@ namespace MaidnoidAdventures
             if (requiredHostileHumanlikeKills <= 0)
             {
                 yield return "requiredHostileHumanlikeKills must be greater than zero.";
+            }
+
+            if (maxJointBridgeLaunches <= 0)
+            {
+                yield return "maxJointBridgeLaunches must be greater than zero.";
             }
 
             if (privateerPodCooldownTicks <= 0)
@@ -95,6 +101,17 @@ namespace MaidnoidAdventures
         protected override Color SecondColor => MarinaBlue;
     }
 
+    /// <summary>
+    /// 공동 운항 횟수는 severity에 저장하고, 실제 조종 보너스는 Def의
+    /// statOffsetsBySeverity 곡선으로 계산한다. 단계마다 같은 XML을 반복하지 않는다.
+    /// </summary>
+    public class Hediff_JointBridgeExperience : Hediff
+    {
+        public override string LabelInBrackets =>
+            "MaidnoidAdventures_JointBridgeExperience_Count".Translate(
+                Mathf.RoundToInt(Severity));
+    }
+
     internal static class MarinaFleetProgressUtility
     {
         public const string StormDefName = "Mech_Marina";
@@ -115,6 +132,8 @@ namespace MaidnoidAdventures
             "MaidnoidAdventures_StormBridgeSynchronization";
         private const string SeirenBridgeSynchronizationHediffDefName =
             "MaidnoidAdventures_SeirenBridgeSynchronization";
+        private const string JointBridgeExperienceHediffDefName =
+            "MaidnoidAdventures_JointBridgeExperience";
         private const string DecisiveSisterCoreHediffDefName =
             "MaidnoidAdventures_DecisiveSisterCore";
         private const string PrimaryConnectionHediffDefName = "ST05connect";
@@ -128,6 +147,7 @@ namespace MaidnoidAdventures
         private static HediffDef phantomsailAuxiliaryConnectionHediff;
         private static HediffDef stormBridgeSynchronizationHediff;
         private static HediffDef seirenBridgeSynchronizationHediff;
+        private static HediffDef jointBridgeExperienceHediff;
         private static HediffDef decisiveSisterCoreHediff;
         private static HediffDef primaryConnectionHediff;
         public static MarinaFleetProgressionDef ProgressionDef => progressionDef
@@ -162,6 +182,11 @@ namespace MaidnoidAdventures
             seirenBridgeSynchronizationHediff
             ?? (seirenBridgeSynchronizationHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
                 SeirenBridgeSynchronizationHediffDefName));
+
+        public static HediffDef JointBridgeExperienceHediff =>
+            jointBridgeExperienceHediff
+            ?? (jointBridgeExperienceHediff = DefDatabase<HediffDef>.GetNamedSilentFail(
+                JointBridgeExperienceHediffDefName));
 
         public static HediffDef DecisiveSisterCoreHediff =>
             decisiveSisterCoreHediff
@@ -482,6 +507,11 @@ namespace MaidnoidAdventures
 
             int protocolTier = MaidCorpsProtocolUtility.Progress?.StormProtocolTier ?? 0;
             float synchronizationStage = 1f + Mathf.Clamp(protocolTier, 0, 2);
+            MarinaFleetProgressWorldComponent progress = Progress;
+            int jointBridgeLaunches = progress?.JointBridgeLaunches ?? 0;
+            int jointBridgeCap = ProgressionDef?.maxJointBridgeLaunches ?? 25;
+            float jointBridgeStage = Mathf.Clamp(jointBridgeLaunches, 1, jointBridgeCap);
+            bool jointExperienceActive = bridgeLinked && jointBridgeLaunches > 0;
 
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
@@ -497,6 +527,11 @@ namespace MaidnoidAdventures
                         StormBridgeSynchronizationHediff,
                         bridgeLinked && pawn == storm,
                         synchronizationStage);
+                    EnsureHediff(
+                        pawn,
+                        JointBridgeExperienceHediff,
+                        jointExperienceActive && pawn == storm,
+                        jointBridgeStage);
                 }
                 else if (IsPlayerFleetPawn(pawn, PhantomsailDefName))
                 {
@@ -518,6 +553,11 @@ namespace MaidnoidAdventures
                         SeirenBridgeSynchronizationHediff,
                         bridgeLinked && pawn == seiren,
                         synchronizationStage);
+                    EnsureHediff(
+                        pawn,
+                        JointBridgeExperienceHediff,
+                        jointExperienceActive && pawn == seiren,
+                        jointBridgeStage);
                 }
             }
         }
@@ -803,6 +843,7 @@ namespace MaidnoidAdventures
         private const int RewardReconcileIntervalTicks = 600;
 
         private int gravshipLaunches;
+        private int jointBridgeLaunches;
         private int phantomsailHostileHumanlikeKills;
         private bool gravshipQuestCompleted;
         private bool stormRewardUnlocked;
@@ -812,6 +853,7 @@ namespace MaidnoidAdventures
         private int scheduledFleetConnectionReconcileTick = -1;
 
         public int GravshipLaunches => gravshipLaunches;
+        public int JointBridgeLaunches => jointBridgeLaunches;
         public int PhantomsailHostileHumanlikeKills => phantomsailHostileHumanlikeKills;
         public bool GravshipQuestCompleted => gravshipQuestCompleted;
         public bool StormRewardUnlocked => stormRewardUnlocked;
@@ -836,6 +878,7 @@ namespace MaidnoidAdventures
         {
             base.ExposeData();
             Scribe_Values.Look(ref gravshipLaunches, "maidnoidFleetGravshipLaunches", 0);
+            Scribe_Values.Look(ref jointBridgeLaunches, "maidnoidFleetJointBridgeLaunches", 0);
             Scribe_Values.Look(ref phantomsailHostileHumanlikeKills, "maidnoidFleetPhantomsailHostileHumanlikeKills", 0);
             Scribe_Values.Look(ref gravshipQuestCompleted, "maidnoidFleetGravshipQuestCompleted", false);
             Scribe_Values.Look(ref stormRewardUnlocked, "maidnoidFleetStormRewardUnlocked", false);
@@ -886,7 +929,34 @@ namespace MaidnoidAdventures
         public void NotifyGravshipLaunch(Pawn pilot, Pawn copilot)
         {
             MarinaFleetProgressionDef config = MarinaFleetProgressUtility.ProgressionDef;
-            if (config == null || stormRewardUnlocked)
+            if (config == null)
+            {
+                return;
+            }
+
+            // 공동 운항 숙련은 함장과 부조종사의 역할까지 정확히 맞춘 성공 출항만 센다.
+            // 기존 항로 인증과 별개의 장기 기록이므로 인증 완료 뒤에도 계속 누적한다.
+            if (MarinaFleetProgressUtility.IsPlayerFleetPawn(
+                    pilot,
+                    MarinaFleetProgressUtility.StormDefName)
+                && MarinaFleetProgressUtility.IsPlayerFleetPawn(
+                    copilot,
+                    MarinaFleetProgressUtility.SeirenDefName)
+                && jointBridgeLaunches < config.maxJointBridgeLaunches)
+            {
+                jointBridgeLaunches++;
+                Messages.Message(
+                    "MaidnoidAdventures_JointBridgeProgress_LaunchRecorded".Translate(
+                        jointBridgeLaunches,
+                        config.maxJointBridgeLaunches,
+                        (jointBridgeLaunches * 0.2f).ToStringPercent()),
+                    pilot,
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+                ScheduleFleetConnectionReconcile();
+            }
+
+            if (stormRewardUnlocked)
             {
                 return;
             }
@@ -981,11 +1051,15 @@ namespace MaidnoidAdventures
             if (config == null)
             {
                 gravshipLaunches = Math.Max(0, gravshipLaunches);
+                jointBridgeLaunches = Math.Max(0, jointBridgeLaunches);
                 phantomsailHostileHumanlikeKills = Math.Max(0, phantomsailHostileHumanlikeKills);
                 return;
             }
 
             gravshipLaunches = Math.Max(0, Math.Min(gravshipLaunches, config.requiredGravshipLaunches));
+            jointBridgeLaunches = Math.Max(
+                0,
+                Math.Min(jointBridgeLaunches, config.maxJointBridgeLaunches));
             phantomsailHostileHumanlikeKills = Math.Max(
                 0,
                 Math.Min(phantomsailHostileHumanlikeKills, config.requiredHostileHumanlikeKills));

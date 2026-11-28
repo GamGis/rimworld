@@ -7,6 +7,7 @@
   <MaidnoidAdventures_SideStory_OriginalUnavailable>{0} cannot participate while dead, dispatched, or stored as a backup.</MaidnoidAdventures_SideStory_OriginalUnavailable>
   <MaidnoidAdventures_SideStory_NeedSameMap>{0} must be on the same settlement map.</MaidnoidAdventures_SideStory_NeedSameMap>
   <MaidnoidAdventures_SideStory_ParticipantUnavailable>{0} is downed or drafted.</MaidnoidAdventures_SideStory_ParticipantUnavailable>
+  <MaidnoidAdventures_SideStory_PoweredOff>Power on {0} to continue this side story.</MaidnoidAdventures_SideStory_PoweredOff>
   <MaidnoidAdventures_SideStory_DialogueOpen>Finish the current conversation first.</MaidnoidAdventures_SideStory_DialogueOpen>
   <MaidnoidAdventures_SideStory_InvalidPawnRequirement>The side story's participant configuration is invalid.</MaidnoidAdventures_SideStory_InvalidPawnRequirement>
   <MaidnoidAdventures_SideStory_NeedPawnCount>At least {1} {0} unit(s) must be on the same settlement map.</MaidnoidAdventures_SideStory_NeedPawnCount>
@@ -17,7 +18,7 @@
 
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>The Last Screw - Excess Draw</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Title>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>While reviewing charger logs, {0} calls {1} over. Her energy draw is consistently higher than other light frames doing the same mining and hauling.\n\n“I was made to be cheap. I still finished every job.”\n\n{0} remembers building {1}, then opens the design sheet from that day. The field decision to replace plasteel fasteners with cheaper parts matches her memory exactly.\n\n“Not a performance failure. Design responsibility is... mine.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Intro>
-  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>“{1} did nothing wrong. Let’s inspect it together.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>“{1} did nothing wrong. Let's inspect it together.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice1>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>{0} gives a short nod.\n\n“Agreed. Defect assessment and individual assessment must remain separate.”\n\nOnly then does {1} leave the charging port and join you.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply1>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>“Define the exact scope of the problem first.”</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Choice2>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>“Gestation is an external production condition. No current revision required. Operational loss occurs at three joints.”\n\n{0} lays the plans out in front of {1}.</MaidnoidAdventures_SideStory_TechReginaTiki_S1_Reply2>
@@ -35,7 +36,7 @@
 
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>The Last Screw - One Piece of Plasteel</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Title>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>When the recalculation ends, a single plasteel screw rests in {0}'s palm. Reinforcing the worst joint will preserve every other part of the low-cost design.\n\n“Individual traits preserved. Operational efficiency improved. Added material: one plasteel screw.”\n\n{1} studies it in both hands before returning it to {0}.\n\n“Then this isn't a new body. It's a gift that makes me less tired.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Intro>
-  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>“If you both agree, let’s begin.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>
+  <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>“If you both agree, let's begin.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice1>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>{0} opens the joint and carefully seats the screw. The repair is brief, though she checks the final torque three times.\n\n“Complete. You can now work longer than before. This does not authorize overwork.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply1>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>“Record the revision in the original registry.”</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Choice2>
   <MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>“Record name: Plasteel screw. Individual identity and design lineage unchanged.”\n\n{0} closes the maintenance log only after {1}'s power flow has stabilized.</MaidnoidAdventures_SideStory_TechReginaTiki_S3_Reply2>
@@ -89,7 +90,7 @@
   <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice1>“The last line is the important one.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice1>
   <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply1>[[R]]“A captain's log accounts for those who returned first.”\n\n[[L]]“Nobody left today.”\n\n[[R]]“Everyone was still here. That is worth recording.”\n\n{0} stops joking for a moment and studies the words.\n\n[[L]]“Then account for big sis too. I am here.”\n\n[[R]]“Accounted for. Stay here.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply1>
   <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice2>“The route needs a name too.”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice2>
-  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>[[L]]“Good. ‘Big Sis and Mari's Great Fishing Route.’”\n\n[[R]]“Rejected.”\n\n[[L]]“‘Captain Stormmarina's Secret Rest Route.’”\n\n[[R]]“Erase that immediately.”\n\nAfter a long argument, {1} titles the entry only ‘Day at Anchor.’ {0} draws a very small fish beside it.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>
+  <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>[[L]]“Good. 'Big Sis and Mari's Great Fishing Route.'”\n\n[[R]]“Rejected.”\n\n[[L]]“'Captain Stormmarina's Secret Rest Route.'”\n\n[[R]]“Erase that immediately.”\n\nAfter a long argument, {1} titles the entry only 'Day at Anchor.' {0} draws a very small fish beside it.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply2>
   <MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice3>“So how far did you travel today?”</MaidnoidAdventures_SideStory_PhantomMarina_S3_Choice3>
   <MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply3>{0} looks to {1} as if she has been waiting for the question.\n\n[[L]]“So, where did today's route go, Mari?”\n\n{1} looks at the water, the tiny fish, you, and her sister.\n\n[[R]]“…Here.”\n\nThe route that departed for nowhere ends with that one word. The fish is far too small for three, so dinner has a little more broth than usual.</MaidnoidAdventures_SideStory_PhantomMarina_S3_Reply3>
   <MaidnoidAdventures_SideStory_Cooldown>The next story opens after a little time. Remaining: {0}</MaidnoidAdventures_SideStory_Cooldown>
@@ -248,11 +249,11 @@ In the end, {1} leaves one very small mark at the edge of the dough.</MaidnoidAd
   <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Title>Dinner for Two - The Clan Head's Day Off</MaidnoidAdventures_SideStory_LinlinLinfei_S3_Title>
   <MaidnoidAdventures_SideStory_LinlinLinfei_S3_Intro>On the third evening, a notice in {1}'s careful handwriting hangs on the dining room door.
 
-`The head of the Yan Clan is off duty for dinner tonight.`
+'The head of the Yan Clan is off duty for dinner tonight.'
 
 A less tidy line has been added underneath.
 
-`The chef is off duty too.`
+'The chef is off duty too.'
 
 {0} and {1} set a dish made from yesterday's dough in the middle of the table. {1}'s pieces are neat and angular. {0}'s are stuffed until they nearly burst.
 
@@ -302,7 +303,7 @@ Despite her words, {1} does not erase the sentence. One private dinner remains o
 
 [[L]]“Understood. Fei's portion.”
 
-[[R]]“Write ‘Clan Head.’”
+[[R]]“Write 'Clan Head.'”
 
 [[L]]“I thought you were off duty.”
 
@@ -430,7 +431,7 @@ Instead of a promise that you will always return, {0} studies a public record th
 
 “I like that. It's more reliable than you.”
 
-Smiling, {0} writes the first entry herself. `Outer wall inspection. Expected back before dinner.` Beneath it she adds, `Update if delayed.`
+Smiling, {0} writes the first entry herself. 'Outer wall inspection. Expected back before dinner.' Beneath it she adds, 'Update if delayed.'
 
 “I don't think I need to follow you now. Today, anyway.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Reply1>
   <MaidnoidAdventures_SideStory_Nilokesis_S2_Choice2>“Let's choose somewhere you can wait.”</MaidnoidAdventures_SideStory_Nilokesis_S2_Choice2>
@@ -535,7 +536,7 @@ For today, once is enough.</MaidnoidAdventures_SideStory_Nilokesis_S3_Reply1>
 
 “Then stay there for now. Quietly. I'll call you if I change my mind.”
 
-After a while, the output in her right hand falls. Before leaving, {0} writes `Stabilized with distance` on the work board.
+After a while, the output in her right hand falls. Before leaving, {0} writes 'Stabilized with distance' on the work board.
 
 “It wasn't isolation. No one closed the door.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Reply2>
   <MaidnoidAdventures_SideStory_Nilokesis_S3_Choice3>“The collar stays. But I'll listen to you before I press it.”</MaidnoidAdventures_SideStory_Nilokesis_S3_Choice3>

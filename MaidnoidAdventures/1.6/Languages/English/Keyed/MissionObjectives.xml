@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-  <MaidnoidAdventures_HackObjective_Scout_Active>Hack the encrypted field terminal at the scout camp to recover its communications log. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Scout_Active>
+  <MaidnoidAdventures_HackObjective_Scout_Active>Progress: communications log not recovered</MaidnoidAdventures_HackObjective_Scout_Active>
   <MaidnoidAdventures_HackObjective_Scout_Complete>The Unica scout camp communications log has been recovered.</MaidnoidAdventures_HackObjective_Scout_Complete>
   <MaidnoidAdventures_HackObjective_Beacon_Active>Hack the encrypted field terminal at the Shenlong relay to recover the beacon navigation log. Eliminating every enemy is not required.</MaidnoidAdventures_HackObjective_Beacon_Active>
   <MaidnoidAdventures_HackObjective_Beacon_Complete>The one-way beacon navigation log has been recovered.</MaidnoidAdventures_HackObjective_Beacon_Complete>

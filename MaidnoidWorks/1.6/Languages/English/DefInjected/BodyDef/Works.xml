@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_CaldraBody.label>Caldra</MW_CaldraBody.label>
+  <MW_CaldraBody.corePart.parts.0.parts.0.parts.1.customLabel>left sight sensor</MW_CaldraBody.corePart.parts.0.parts.0.parts.1.customLabel>
+  <MW_CaldraBody.corePart.parts.0.parts.0.parts.2.customLabel>right sight sensor</MW_CaldraBody.corePart.parts.0.parts.0.parts.2.customLabel>
+  <MW_CaldraBody.corePart.parts.0.parts.0.parts.3.customLabel>left hearing sensor</MW_CaldraBody.corePart.parts.0.parts.0.parts.3.customLabel>
+  <MW_CaldraBody.corePart.parts.0.parts.0.parts.4.customLabel>right hearing sensor</MW_CaldraBody.corePart.parts.0.parts.0.parts.4.customLabel>
+  <MW_CaldraBody.corePart.parts.1.customLabel>left shoulder</MW_CaldraBody.corePart.parts.1.customLabel>
+  <MW_CaldraBody.corePart.parts.1.parts.0.customLabel>left arm</MW_CaldraBody.corePart.parts.1.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.1.parts.0.parts.0.customLabel>left hand</MW_CaldraBody.corePart.parts.1.parts.0.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.1.parts.0.parts.0.parts.0.customLabel>left claw</MW_CaldraBody.corePart.parts.1.parts.0.parts.0.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.2.customLabel>right shoulder</MW_CaldraBody.corePart.parts.2.customLabel>
+  <MW_CaldraBody.corePart.parts.2.parts.0.customLabel>right arm</MW_CaldraBody.corePart.parts.2.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.2.parts.0.parts.0.customLabel>right hand</MW_CaldraBody.corePart.parts.2.parts.0.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.2.parts.0.parts.0.parts.0.customLabel>right claw</MW_CaldraBody.corePart.parts.2.parts.0.parts.0.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.3.customLabel>left wing</MW_CaldraBody.corePart.parts.3.customLabel>
+  <MW_CaldraBody.corePart.parts.4.customLabel>right wing</MW_CaldraBody.corePart.parts.4.customLabel>
+  <MW_CaldraBody.corePart.parts.6.customLabel>left leg</MW_CaldraBody.corePart.parts.6.customLabel>
+  <MW_CaldraBody.corePart.parts.6.parts.0.customLabel>left foot</MW_CaldraBody.corePart.parts.6.parts.0.customLabel>
+  <MW_CaldraBody.corePart.parts.7.customLabel>right leg</MW_CaldraBody.corePart.parts.7.customLabel>
+  <MW_CaldraBody.corePart.parts.7.parts.0.customLabel>right foot</MW_CaldraBody.corePart.parts.7.parts.0.customLabel>
+</LanguageData>

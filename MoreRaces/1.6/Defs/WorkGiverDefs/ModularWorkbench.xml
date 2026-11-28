@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>ModularWorkbench_DoBillsCooking</defName>
+    <label>통합 작업대에서 조리</label>
+    <giverClass>ModularWorkbench.WorkGiver_DoBill_ModularWorkbench</giverClass>
+    <workType>Cooking</workType><priorityInType>45</priorityInType>
+    <fixedBillGiverDefs><li>ModularWorkbench_IntegratedWorkbench</li></fixedBillGiverDefs>
+    <verb>조리</verb><gerund>조리하는 중</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>ModularWorkbench_DoBillsSmithing</defName>
+    <label>통합 작업대에서 대장일</label>
+    <giverClass>ModularWorkbench.WorkGiver_DoBill_ModularWorkbench</giverClass>
+    <workType>Smithing</workType><priorityInType>45</priorityInType>
+    <fixedBillGiverDefs><li>ModularWorkbench_IntegratedWorkbench</li></fixedBillGiverDefs>
+    <verb>제작</verb><gerund>제작하는 중</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>ModularWorkbench_DoBillsTailoring</defName>
+    <label>통합 작업대에서 봉제</label>
+    <giverClass>ModularWorkbench.WorkGiver_DoBill_ModularWorkbench</giverClass>
+    <workType>Tailoring</workType><priorityInType>45</priorityInType>
+    <fixedBillGiverDefs><li>ModularWorkbench_IntegratedWorkbench</li></fixedBillGiverDefs>
+    <verb>봉제</verb><gerund>봉제하는 중</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>ModularWorkbench_DoBillsArt</defName>
+    <label>통합 작업대에서 예술 작업</label>
+    <giverClass>ModularWorkbench.WorkGiver_DoBill_ModularWorkbench</giverClass>
+    <workType>Art</workType><priorityInType>45</priorityInType>
+    <fixedBillGiverDefs><li>ModularWorkbench_IntegratedWorkbench</li></fixedBillGiverDefs>
+    <verb>조형</verb><gerund>조형하는 중</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>ModularWorkbench_DoBillsCrafting</defName>
+    <label>통합 작업대에서 제작</label>
+    <giverClass>ModularWorkbench.WorkGiver_DoBill_ModularWorkbench</giverClass>
+    <workType>Crafting</workType><priorityInType>45</priorityInType>
+    <fixedBillGiverDefs><li>ModularWorkbench_IntegratedWorkbench</li></fixedBillGiverDefs>
+    <verb>제작</verb><gerund>제작하는 중</gerund>
+    <requiredCapacities><li>Manipulation</li></requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+</Defs>

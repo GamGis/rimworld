@@ -14,7 +14,14 @@
   <PropertyGroup>
     <RimWorldPath Condition="'$(RimWorldPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
   </PropertyGroup>
-  <ItemGroup>
+  <PropertyGroup>
+    <!-- The 1.7 install no longer ships RimWorldWin64_Data\Managed. Fall back to the public 1.6 reference package. -->
+    <UseKrafsRef Condition="!Exists('$(RimWorldPath)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">true</UseKrafsRef>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' == 'true'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' != 'true'">
     <Reference Include="Assembly-CSharp">
       <HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>

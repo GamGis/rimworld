@@ -571,22 +571,44 @@ namespace MechBaby
             Map map = worker?.Map ?? mech?.Map;
             if (map == null) return false;
 
-            ThingDef embryoDef = DefDatabase<ThingDef>.GetNamedSilentFail("HumanEmbryo");
-            if (embryoDef == null) return false;
+            if (map.listerThings == null) return false;
 
-            List<Thing> embryos = map.listerThings?.ThingsOfDef(embryoDef);
-            if (embryos == null) return false;
-
-            for (int i = 0; i < embryos.Count; i++)
+            // 다른 모드가 HumanEmbryo 를 상속한 배아 아이템을 따로 정의할 수 있으므로
+            // defName 하나가 아니라 HumanEmbryo 계열 ThingDef 전부를 본다.
+            List<ThingDef> embryoDefs = EmbryoDefs;
+            for (int d = 0; d < embryoDefs.Count; d++)
             {
-                Thing embryo = embryos[i];
-                if (!MechBabyValidator.IsValidEmbryoItem(embryo)) continue;
-                if (!worker.CanReach(embryo, PathEndMode.ClosestTouch, Danger.Deadly)) continue;
-                if (!worker.CanReserve(embryo, 1, 1, null, false)) continue;
-                return true;
+                List<Thing> embryos = map.listerThings.ThingsOfDef(embryoDefs[d]);
+                for (int i = 0; i < embryos.Count; i++)
+                {
+                    Thing embryo = embryos[i];
+                    if (!MechBabyValidator.IsValidEmbryoItem(embryo)) continue;
+                    if (!worker.CanReach(embryo, PathEndMode.ClosestTouch, Danger.Deadly)) continue;
+                    if (!worker.CanReserve(embryo, 1, 1, null, false)) continue;
+                    return true;
+                }
             }
 
             return false;
+        }
+
+        private static List<ThingDef> embryoDefs;
+
+        private static List<ThingDef> EmbryoDefs
+        {
+            get
+            {
+                if (embryoDefs == null)
+                {
+                    embryoDefs = new List<ThingDef>();
+                    foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+                    {
+                        if (def.thingClass != null && typeof(HumanEmbryo).IsAssignableFrom(def.thingClass))
+                            embryoDefs.Add(def);
+                    }
+                }
+                return embryoDefs;
+            }
         }
         private static TargetingParameters GetEmbryoItemTargetingParameters()
         {

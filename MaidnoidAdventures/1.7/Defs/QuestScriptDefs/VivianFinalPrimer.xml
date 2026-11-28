@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_VivianFinalPrimer</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <rootMinPoints>400</rootMinPoints>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->남겨진 라이언하트 신호</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->0장 5편 - 남겨진 라이언하트 신호\n\n목표: 폐쇄된 실버테크 중계소에서 ST-01 지휘 기록 장치 회수\n현장 회수품: ST-01 지휘 기록 장치, 라이언하트 코어 1개\n진행 보상: 비비안 초심자 과정 완료, 1장 1편 개방\n권장 편제: 잠든 메카노이드 방어망을 상대할 정착민 원정대와 비비안스폰\n\n지휘 기록 장치를 정착민이나 플레이어 소속 운반 기체가 들고 있거나, 플레이어가 관리하는 저장공간에 보관하면 회수로 인정됩니다. Odyssey가 있으면 보관고가 중계소 아래 지하 시설에 있습니다.\n\n회수한 전선 기록에서 오래된 실버테크 중계소의 좌표가 발견되었습니다. 스틸비비안은 그곳에 ST-01의 지휘 기록 원본이 남아 있을 가능성이 높다고 판단했습니다. 이것은 비비안이 맡기는 마지막 초심자 임무입니다. 기록의 주인을 직접 부르기 전에, 정착지가 전장 자료를 스스로 확보할 수 있는지 확인하려는 시험입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>2~7</value>
+        </li>
+
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>1.92</factor>
+          <standardMinimum>1020</standardMinimum>
+          <standardCap>1560</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidVivianArchiveSiteSelection">
+          <storeAs>vivianArchiveSiteParts</storeAs>
+        </li>
+
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$vivianArchiveSiteParts</sitePartDefs>
+        </li>
+
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <sitePartDefs>$vivianArchiveSiteParts</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+
+        <li Class="QuestNode_AddItemsReward">
+          <items>$generatedItemStashThings</items>
+          <inSignalChoiceUsed>site.MapGenerated</inSignalChoiceUsed>
+          <generateQuestParts>false</generateQuestParts>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidVivianFinalPrimer">
+          <archive>$generatedST01Archive</archive>
+          <archives>$generatedItemStashThings</archives>
+          <site>$site</site>
+          <outSignalComplete>ArchiveRecovered</outSignalComplete>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>ArchiveRecovered</inSignalSuccess>
+          <milestone>VivianFinalPrimerCompleted</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>ArchiveRecovered</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>비비안 초심자 과정 완료</label>
+          <text>회수한 장치의 외부 식별 정보에는 ST-01 솔티라이언의 지휘 서명과 라이언하트 부대 표식이 온전히 남아 있습니다. 내부 기록은 아직 열지 않았으며, 정착지에서 스틸비비안에게 직접 보여 주거나 ST-00 회선으로 전송해야 합니다.\n\n지휘 기록 장치를 안전하게 확보했습니다. 이것으로 비비안이 맡긴 마지막 초심자 임무는 끝입니다.\n\n다음 장에서는 장치를 비비안에게 전달하고, 기록의 주인인 ST-01 솔티라이언에게 연락합니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>ArchiveRecovered</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <conditionSucceedQuests>
+          <li>MaidnoidAdventures_VivianFieldAnalysis</li>
+        </conditionSucceedQuests>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>VivianFieldAnalysisCompleted</requiredMilestone>
+        <blockedByMilestone>VivianFinalPrimerCompleted</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-5</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

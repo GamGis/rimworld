@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechSkillGrowth_ModName>메카노이드 기술 성장</MechSkillGrowth_ModName>
+  <MechSkillGrowth_Settings_XpRate>작업 경험치 배율: {0}</MechSkillGrowth_Settings_XpRate>
+  <MechSkillGrowth_Settings_LevelUpMessages>기술 상승 알림 표시</MechSkillGrowth_Settings_LevelUpMessages>
+  <MechSkillGrowth_Settings_LevelUpMessagesDesc>메카노이드의 기술이 오르면 화면 효과와 메시지를 표시합니다.</MechSkillGrowth_Settings_LevelUpMessagesDesc>
+  <MechSkillGrowth_Gizmo_Label>기술 성장</MechSkillGrowth_Gizmo_Label>
+  <MechSkillGrowth_Gizmo_Desc>이 메카노이드가 쌓은 기술 경험치와 현재 설치된 기체 프로토콜을 확인합니다.</MechSkillGrowth_Gizmo_Desc>
+  <MechSkillGrowth_Window_Title>{0}의 기술 성장</MechSkillGrowth_Window_Title>
+  <MechSkillGrowth_Window_Description>기본 작업 기술은 {0}입니다. 실제로 수행 중인 작업의 기술만 성장하며, 경험치는 감소하지 않습니다.</MechSkillGrowth_Window_Description>
+  <MechSkillGrowth_Level>레벨 {0}</MechSkillGrowth_Level>
+  <MechSkillGrowth_LevelWithMaBonus>레벨 {0} (MA +{1})</MechSkillGrowth_LevelWithMaBonus>
+  <MechSkillGrowth_LevelWithBonuses>레벨 {0} (프로토콜 {1}, MA {2})</MechSkillGrowth_LevelWithBonuses>
+  <MechSkillGrowth_LearningFactor>학습 ×{0}</MechSkillGrowth_LearningFactor>
+  <MechSkillGrowth_MaxLevel>최대 레벨</MechSkillGrowth_MaxLevel>
+  <MechSkillGrowth_Experience>{0} / {1} 경험치</MechSkillGrowth_Experience>
+  <MechSkillGrowth_NoProgressComp>기술 성장 기록을 불러올 수 없습니다. 오류 로그를 확인하세요.</MechSkillGrowth_NoProgressComp>
+  <MechSkillGrowth_NoLearnableSkills>이 기체에는 성장 가능한 작업 기술이 없습니다. 일반 기체 프로토콜은 정상적으로 사용할 수 있습니다.</MechSkillGrowth_NoLearnableSkills>
+  <MechSkillGrowth_LevelUpMote>{0} {1}</MechSkillGrowth_LevelUpMote>
+  <MechSkillGrowth_LevelUpMessage>{0}의 {1} 기술이 {2}레벨이 되었습니다.</MechSkillGrowth_LevelUpMessage>
+  <MechSkillGrowth_Protocol_Current>설치 프로토콜: {0} · 전력 사용 {1}</MechSkillGrowth_Protocol_Current>
+  <MechSkillGrowth_Protocol_None>없음</MechSkillGrowth_Protocol_None>
+  <MechSkillGrowth_Protocol_InvalidMech>플레이어 소유 메카노이드만 프로토콜을 설치할 수 있습니다.</MechSkillGrowth_Protocol_InvalidMech>
+  <MechSkillGrowth_Protocol_Empty>프로토콜을 하나 이상 선택하세요.</MechSkillGrowth_Protocol_Empty>
+  <MechSkillGrowth_Protocol_Conflict>같은 계열의 프로토콜은 함께 설치할 수 없습니다.</MechSkillGrowth_Protocol_Conflict>
+  <MechSkillGrowth_Protocol_UnusableSkill>이 기체는 {0} 기술을 사용하는 작업을 할 수 없습니다.</MechSkillGrowth_Protocol_UnusableSkill>
+  <MechSkillGrowth_Protocol_StatExplanation>설치된 기체 프로토콜: {0}</MechSkillGrowth_Protocol_StatExplanation>
+  <MechSkillGrowth_ProtocolChip_Label>{0} 프로토콜 칩</MechSkillGrowth_ProtocolChip_Label>
+  <MechSkillGrowth_ProtocolChip_Inspect>프로토콜: {0}\n복잡도: {1}\n전력 사용 변화: {2}</MechSkillGrowth_ProtocolChip_Inspect>
+  <MechSkillGrowth_ProtocolChip_ArchiteInspect>코어 조합 비용: 초월입자 캡슐 {0}개</MechSkillGrowth_ProtocolChip_ArchiteInspect>
+  <MechSkillGrowth_ProtocolCore_Label>기체 프로토콜 코어 ({0}개)</MechSkillGrowth_ProtocolCore_Label>
+  <MechSkillGrowth_ProtocolCore_Inspect>프로토콜: {0}\n복잡도: {1}\n예상 전력 사용: {2}</MechSkillGrowth_ProtocolCore_Inspect>
+  <MechSkillGrowth_Protocol_Install>프로토콜 코어 설치</MechSkillGrowth_Protocol_Install>
+  <MechSkillGrowth_Protocol_InstallDesc>지도에 있는 프로토콜 코어를 선택해 이 기체에 설치합니다. 기존 프로토콜 조합은 교체되지만 기술 경험치는 유지됩니다.</MechSkillGrowth_Protocol_InstallDesc>
+  <MechSkillGrowth_Protocol_NoCore>지도에 설치할 프로토콜 코어가 없습니다.</MechSkillGrowth_Protocol_NoCore>
+  <MechSkillGrowth_Protocol_Installed>{0}에게 새 기체 프로토콜을 설치했습니다.</MechSkillGrowth_Protocol_Installed>
+  <MechSkillGrowth_Protocol_ReplaceConfirm>{0}의 기존 프로토콜 조합을 새 코어로 교체할까요? 기술 경험치는 유지됩니다.</MechSkillGrowth_Protocol_ReplaceConfirm>
+  <MechSkillGrowth_Analyzer_Start>기체 분석 시작</MechSkillGrowth_Analyzer_Start>
+  <MechSkillGrowth_Analyzer_StartDesc>분석할 플레이어 소유 메카노이드를 선택합니다. 분석에는 12시간이 걸립니다.</MechSkillGrowth_Analyzer_StartDesc>
+  <MechSkillGrowth_Analyzer_Resume>분석 재개</MechSkillGrowth_Analyzer_Resume>
+  <MechSkillGrowth_Analyzer_ResumeDesc>{0}에게 중단된 분석 작업을 다시 지시합니다.</MechSkillGrowth_Analyzer_ResumeDesc>
+  <MechSkillGrowth_Analyzer_CancelDesc>현재 분석을 취소하고 진행도를 버립니다.</MechSkillGrowth_Analyzer_CancelDesc>
+  <MechSkillGrowth_Analyzer_Inspect>분석 대상: {0}\n진행도: {1}</MechSkillGrowth_Analyzer_Inspect>
+  <MechSkillGrowth_Analyzer_NoResult>이 기체에서 추출할 수 있는 프로토콜이 없습니다.</MechSkillGrowth_Analyzer_NoResult>
+  <MechSkillGrowth_Analyzer_Complete>{0} 프로토콜 칩을 추출했습니다.</MechSkillGrowth_Analyzer_Complete>
+  <MechSkillGrowth_Analyzer_Cooldown>이 기체는 {0} 뒤에 다시 분석할 수 있습니다.</MechSkillGrowth_Analyzer_Cooldown>
+  <MechSkillGrowth_Analyzer_TargetUnavailable>분석 대상이 이 지도에 없습니다.</MechSkillGrowth_Analyzer_TargetUnavailable>
+  <MechSkillGrowth_Assembler_Configure>프로토콜 조합</MechSkillGrowth_Assembler_Configure>
+  <MechSkillGrowth_Assembler_ConfigureDesc>연결된 데이터 뱅크의 칩으로 프로토콜 코어를 설계합니다.</MechSkillGrowth_Assembler_ConfigureDesc>
+  <MechSkillGrowth_Assembler_NoChips>가동 중인 연결 데이터 뱅크에 프로토콜 칩이 없습니다.</MechSkillGrowth_Assembler_NoChips>
+  <MechSkillGrowth_Assembler_CancelDesc>현재 코어 조합을 취소하고 진행도를 버립니다.</MechSkillGrowth_Assembler_CancelDesc>
+  <MechSkillGrowth_Assembler_Capacity>프로토콜 복잡도 한계: {0}</MechSkillGrowth_Assembler_Capacity>
+  <MechSkillGrowth_Assembler_Inspect>조합 중: {0}\n진행도: {1}</MechSkillGrowth_Assembler_Inspect>
+  <MechSkillGrowth_Assembler_InsufficientComplexity>가동 중인 처리기가 부족합니다.</MechSkillGrowth_Assembler_InsufficientComplexity>
+  <MechSkillGrowth_Assembler_MissingChip>선택한 프로토콜 칩이 가동 중인 데이터 뱅크에 없습니다.</MechSkillGrowth_Assembler_MissingChip>
+  <MechSkillGrowth_Assembler_MissingArchiteCapsules>초월입자 캡슐이 부족합니다. 필요 {0}개, 보관 {1}개.</MechSkillGrowth_Assembler_MissingArchiteCapsules>
+  <MechSkillGrowth_Assembler_TooComplex>복잡도 {0}은 현재 한계 {1}을 넘습니다.</MechSkillGrowth_Assembler_TooComplex>
+  <MechSkillGrowth_Assembler_Complete>기체 프로토콜 코어 조합을 완료했습니다.</MechSkillGrowth_Assembler_Complete>
+  <MechSkillGrowth_Assembler_WindowTitle>기체 프로토콜 조합</MechSkillGrowth_Assembler_WindowTitle>
+  <MechSkillGrowth_Assembler_ArchiteInspect>초월입자 캡슐: 필요 {0}개 · 보관 {1}개</MechSkillGrowth_Assembler_ArchiteInspect>
+  <MechSkillGrowth_Assembler_Summary>복잡도 {0} / {1} · 예상 전력 사용 {2}</MechSkillGrowth_Assembler_Summary>
+  <MechSkillGrowth_Assembler_ArchiteSummary> · 초월입자 캡슐 필요 {0}개 / 보관 {1}개</MechSkillGrowth_Assembler_ArchiteSummary>
+  <MechSkillGrowth_Assembler_Row>복잡도 {0} · 전력 변화 {1}</MechSkillGrowth_Assembler_Row>
+  <MechSkillGrowth_Assembler_ArchiteRow> · 초월입자 캡슐 {0}개</MechSkillGrowth_Assembler_ArchiteRow>
+  <MechSkillGrowth_Assembler_Start>조합 시작</MechSkillGrowth_Assembler_Start>
+</LanguageData>

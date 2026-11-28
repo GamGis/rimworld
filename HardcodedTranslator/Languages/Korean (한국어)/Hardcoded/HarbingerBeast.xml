@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 先触れの獣 - Harbinger Beast (3822732534) HarbingerBeast.dll -->
+<HardcodedStrings>
+  <!-- 정보 창: Keyed 문장 뒤에 이어 붙는 고정 조각 -->
+  <li>
+    <fragment>\n誕生日: </fragment>
+    <to>\n생일: </to>
+  </li>
+  <li>
+    <fragment>\n捕食中: </fragment>
+    <to>\n포식 중: </to>
+  </li>
+  <li>
+    <fragment>\n累計栄養: </fragment>
+    <to>\n누적 영양: </to>
+  </li>
+  <li>
+    <from>終焉の眷属</from>
+    <to>종말의 권속</to>
+  </li>
+  <li>
+    <from>習得済みです。</from>
+    <to>이미 배웠습니다.</to>
+  </li>
+  <li>
+    <from>栄養が足りません。</from>
+    <to>영양이 부족합니다.</to>
+  </li>
+  <li>
+    <from>能力を習得できません。</from>
+    <to>능력을 배울 수 없습니다.</to>
+  </li>
+  <li>
+    <from>成体以降に習得できます。</from>
+    <to>성체가 된 뒤에 배울 수 있습니다.</to>
+  </li>
+  <li>
+    <from>肉床を配置できません。</from>
+    <to>살덩이 바닥을 깔 수 없습니다.</to>
+  </li>
+  <li>
+    <from>肉床を配置できる場所がありません。</from>
+    <to>살덩이 바닥을 깔 수 있는 곳이 없습니다.</to>
+  </li>
+  <li>
+    <from>肉床の定義が見つかりません。</from>
+    <to>살덩이 바닥 정의를 찾을 수 없습니다.</to>
+  </li>
+  <li>
+    <from>肉床の配置に失敗しました。</from>
+    <to>살덩이 바닥을 깔지 못했습니다.</to>
+  </li>
+  <li>
+    <from>肉床配置を習得しました。</from>
+    <to>살덩이 바닥 깔기를 배웠습니다.</to>
+  </li>
+  <li>
+    <from>眷属の定義が見つかりません。</from>
+    <to>권속 정의를 찾을 수 없습니다.</to>
+  </li>
+  <li>
+    <from>召喚場所がありません。</from>
+    <to>불러낼 곳이 없습니다.</to>
+  </li>
+  <li>
+    <from>召喚に失敗しました。</from>
+    <to>불러내지 못했습니다.</to>
+  </li>
+  <li>
+    <from>能力を使用できません。</from>
+    <to>능력을 쓸 수 없습니다.</to>
+  </li>
+  <li>
+    <from>射程外、または射線が通っていません。</from>
+    <to>사거리 밖이거나 사선이 막혀 있습니다.</to>
+  </li>
+  <li>
+    <from>骨槍の定義が見つかりません。</from>
+    <to>뼈 창 정의를 찾을 수 없습니다.</to>
+  </li>
+  <li>
+    <from>骨槍の射出に失敗しました。</from>
+    <to>뼈 창을 쏘지 못했습니다.</to>
+  </li>
+  <li>
+    <from>味方以外のポーンまたは建物を選択してください。</from>
+    <to>아군이 아닌 폰이나 건물을 고르세요.</to>
+  </li>
+  <li>
+    <from>味方のポーンを選択してください。</from>
+    <to>아군 폰을 고르세요.</to>
+  </li>
+  <li>
+    <from>治療できる傷がありません。</from>
+    <to>치료할 수 있는 상처가 없습니다.</to>
+  </li>
+  <li>
+    <from>肉壁を配置できません。</from>
+    <to>살덩이 벽을 세울 수 없습니다.</to>
+  </li>
+  <li>
+    <from>肉壁を配置できるマスがありません。</from>
+    <to>살덩이 벽을 세울 수 있는 칸이 없습니다.</to>
+  </li>
+  <li>
+    <from>肉壁の定義が見つかりません。</from>
+    <to>살덩이 벽 정의를 찾을 수 없습니다.</to>
+  </li>
+</HardcodedStrings>

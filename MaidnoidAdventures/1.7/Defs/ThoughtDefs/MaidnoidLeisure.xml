@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>MaidnoidAdventures_NamedMaidnoidLeisure</defName>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>메이드노이드와 식사함</label>
+        <description>함께 먹는 동안만큼은 정착지의 걱정을 잠시 내려놓을 수 있었다.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>메이드노이드와 산책함</label>
+        <description>나란히 걸으며 평소에는 지나쳤던 풍경과 이야기를 나눴다.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>메이드노이드와 곁잠</label>
+        <description>조용히 곁을 지켜 주는 존재 덕분에 푹 쉴 수 있었다.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>메이드노이드와 특별한 시간을 보냄</label>
+        <description>그녀가 좋아하는 일을 함께하며 조금 더 가까워졌다.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+      <li>
+        <label>메이드노이드들과 일상을 함께함</label>
+        <description>여럿이 끼어들어 계획과는 달라졌지만, 북적이는 시간도 나쁘지 않았다.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>메이드노이드들의 기싸움에 끼임</label>
+        <description>평범한 데이트가 될 줄 알았는데, 서로 양보하지 않는 시선 사이에서 진땀을 뺐다.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

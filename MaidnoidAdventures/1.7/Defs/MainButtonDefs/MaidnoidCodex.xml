@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MainButtonDef>
+    <defName>MaidnoidAdventures_Codex</defName>
+    <label>도감</label>
+    <description>조우하거나 생산선을 확인한 메이드노이드와 고유 인격 기체의 기록을 확인합니다.</description>
+    <workerClass>MaidnoidAdventures.MainButtonWorker_MaidnoidCodex</workerClass>
+    <order>67</order>
+    <validWithoutMap>true</validWithoutMap>
+  </MainButtonDef>
+</Defs>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>MSG_AssembleProtocolCore</defName>
+    <label>프로토콜 코어 조합</label>
+    <giverClass>MechSkillGrowth.WorkGiver_AssembleProtocolCore</giverClass>
+    <workType>Research</workType>
+    <verb>프로토콜 코어 조합</verb>
+    <gerund>프로토콜 코어를 조합하는 중</gerund>
+    <priorityInType>121</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+</Defs>

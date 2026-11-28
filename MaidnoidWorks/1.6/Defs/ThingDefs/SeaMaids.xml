@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Sea trio (2026-11-25): Orcina gathers allies on one target, Serrata breaks the line,
+       Thalassa takes the hits and carries everyone home. -->
+
+  <!-- ============================================================ shared melee defs -->
+  <!-- Serrata's melee: her own damage defs double damage to buildings (bite x2, blunt 1.5 -> 3). -->
+  <DamageDef ParentName="Bite">
+    <defName>MW_AbyssalBite</defName>
+    <label>심해의 턱</label>
+    <buildingDamageFactor>2</buildingDamageFactor>
+  </DamageDef>
+  <DamageDef ParentName="BluntBase">
+    <defName>MW_AbyssalSmash</defName>
+    <label>파쇄 타격</label>
+    <buildingDamageFactor>3</buildingDamageFactor>
+  </DamageDef>
+
+  <ToolCapacityDef>
+    <defName>MW_AbyssalBite</defName>
+    <label>물어뜯기</label>
+  </ToolCapacityDef>
+  <ToolCapacityDef>
+    <defName>MW_AbyssalSmash</defName>
+    <label>파쇄 타격</label>
+  </ToolCapacityDef>
+
+  <ManeuverDef>
+    <defName>MW_AbyssalBite</defName>
+    <requiredCapacity>MW_AbyssalBite</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>MW_AbyssalBite</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Bite_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Bite_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Bite_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Bite_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+  <ManeuverDef>
+    <defName>MW_AbyssalSmash</defName>
+    <requiredCapacity>MW_AbyssalSmash</requiredCapacity>
+    <verb>
+      <verbClass>Verb_MeleeAttackDamage</verbClass>
+      <meleeDamageDef>MW_AbyssalSmash</meleeDamageDef>
+    </verb>
+    <logEntryDef>MeleeAttack</logEntryDef>
+    <combatLogRulesHit>Maneuver_Smash_MeleeHit</combatLogRulesHit>
+    <combatLogRulesDeflect>Maneuver_Smash_MeleeDeflect</combatLogRulesDeflect>
+    <combatLogRulesMiss>Maneuver_Smash_MeleeMiss</combatLogRulesMiss>
+    <combatLogRulesDodge>Maneuver_Smash_MeleeDodge</combatLogRulesDodge>
+  </ManeuverDef>
+
+  <!-- ============================================================ Orcina -->
+  <ThingDef ParentName="MW_WorkerBase">
+    <defName>MW_Orcina</defName>
+    <label>오르키나</label>
+    <description>오르키나는 벨벳 웍스 현장지원부에서 해상 여객선의 경호와 승객 인솔을 맡도록 만든 범고래형 메이드노이드입니다. 이름은 범고래의 학명에서 따왔습니다. 사람을 좋아하고 장난기가 많아서, 처음 만난 동료도 자연스럽게 자기 무리로 받아들입니다.\n\n전투에서는 흩어진 아군을 한 목표에 모으는 지휘자입니다. 혼자 앞서 나가는 사람을 보면 먼저 붙잡고 같이 가자고 합니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Orcina/Orcina_east</uiIconPath>
+    <statBases>
+      <MechEnergyUsageFactor>1.4</MechEnergyUsageFactor>
+      <BandwidthCost>3</BandwidthCost>
+      <MoveSpeed>3.8</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1.4</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.85</baseBodySize>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Hauling</li>
+        <li>Doctor</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Hauling>1</Hauling>
+        <Doctor>2</Doctor>
+      </mechWorkTypePriorities>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>머리</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>꼬리</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>13</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileOrcina</profile>
+        <innateAbility>MW_PackHunt</innateAbility>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="LightMechanoidKind">
+    <defName>MW_Orcina</defName>
+    <label>오르키나</label>
+    <race>MW_Orcina</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>120</combatPower>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Orcina/Orcina</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Orcina/Orcina</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="MediumMechanoidRecipe">
+    <defName>MW_GestateOrcina</defName>
+    <label>오르키나 배양</label>
+    <description>오르키나 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>HighMechtech</researchPrerequisite>
+    <gestationCycles>3</gestationCycles>
+    <products>
+      <MW_Orcina>1</MW_Orcina>
+    </products>
+    <ingredients Inherit="False">
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>120</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>4</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>20</count></li>
+      <li><filter><thingDefs><li>SubcoreHigh</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Orcina</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileOrcina</defName>
+    <label>오르키나</label>
+    <description>오르키나는 벨벳 웍스 현장지원부의 범고래형 메이드노이드입니다. 해상 여객선에서 승객을 인솔하고 지키던 모델이라, 사람과 분대를 한 방향으로 움직이게 하는 데 능합니다. 물류를 맡는 앰버와 달리 오르키나는 사람의 이동을 이끕니다.\n\n같은 여객 거점에서 일하던 세라타, 탈라사와 가깝습니다. 오르키나가 모두를 함께 움직이게 하고, 세라타가 길을 뚫고, 탈라사가 모두를 데리고 돌아옵니다. 평소에는 세라타를 놀리다가 탈라사에게 같이 혼납니다.</description>
+    <department>MW_Field</department>
+    <pawnKind>MW_Orcina</pawnKind>
+    <gestationRecipe>MW_GestateOrcina</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Orcina/Orcina_south</portraitPath>
+    <role>여객 인솔·협공 지휘 기체</role>
+    <greeting>혼자 가지 마세요. 같이 가면 금방 끝나요.</greeting>
+    <grade>중형 고급형</grade>
+    <talent>무리 사냥</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/PackHunt</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 적 하나를 12초 동안 사냥 표적으로 지정합니다. 그동안 오르키나와 서로 다른 아군 2명이 그 적에게 피해를 주면 협공이 완성되어 추가 충격 피해 25와 1초 기절을 줍니다. 표적 하나당 한 번만 완성되며, 이미 표적인 적에게는 다시 쓸 수 없습니다. 재사용 대기시간은 30초입니다.</talentDescription>
+    <sortOrder>21</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <AbilityDef>
+    <defName>MW_PackHunt</defName>
+    <label>무리 사냥</label>
+    <description>적 하나를 12초 동안 사냥 표적으로 지정합니다. 오르키나와 서로 다른 아군 2명이 그 적에게 피해를 주면 협공이 완성되어 추가 충격 피해와 짧은 기절을 줍니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/PackHunt</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <hostile>true</hostile>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>false</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>24</range>
+      <warmupTime>0.3</warmupTime>
+      <violent>false</violent>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityPackHunt">
+        <markHediff>MW_PackHuntMark</markHediff>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>MW_PackHuntMark</defName>
+    <label>무리 사냥 표적</label>
+    <description>오르키나의 무리 사냥 표적입니다. 오르키나와 서로 다른 아군 2명에게 피해를 입으면 협공을 받습니다. 괄호 안 숫자는 지금까지 공격에 성공한 사냥꾼 수입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.45, 0.85, 1)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>720</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="MaidnoidWorks.HediffCompProperties_PackHuntMark">
+        <requiredAllies>2</requiredAllies>
+        <bonusDamage>25</bonusDamage>
+        <bonusArmorPenetration>0.3</bonusArmorPenetration>
+        <stunTicks>60</stunTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ============================================================ Serrata -->
+  <ThingDef ParentName="HeavyMechanoid">
+    <defName>MW_Serrata</defName>
+    <label>세라타</label>
+    <description>세라타는 로우키 설계실 생활설비부에서 침몰선 절개와 위험 구역 개척을 맡도록 만든 메갈로돈형 메이드노이드입니다. 이름은 라틴어로 톱니 모양이라는 뜻입니다. 단단한 장갑과 턱으로 막힌 길을 뚫는 중작업 모델입니다.\n\n거친 첫인상과 달리 명령을 성실하게 따르고 칭찬에 약합니다. 섬세한 물건을 맡으면 손상 여부부터 걱정하며 몇 번이고 확인합니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Serrata/Serrata_east</uiIconPath>
+    <statBases>
+      <BandwidthCost>5</BandwidthCost>
+      <MechEnergyUsageFactor>1.5</MechEnergyUsageFactor>
+      <MoveSpeed>2.6</MoveSpeed>
+      <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+      <WorkSpeedGlobal>0.9</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <body>Lancer</body>
+      <baseBodySize>2.0</baseBodySize>
+      <baseHealthScale>2.4</baseHealthScale>
+      <mechFixedSkillLevel>12</mechFixedSkillLevel>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Mining</li>
+        <li>Construction</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Mining>1</Mining>
+        <Construction>2</Construction>
+      </mechWorkTypePriorities>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>턱</label>
+        <capacities>
+          <li>MW_AbyssalBite</li>
+        </capacities>
+        <power>24</power>
+        <cooldownTime>2.2</cooldownTime>
+        <armorPenetration>0.5</armorPenetration>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>왼쪽 주먹</label>
+        <labelNoLocation>주먹</labelNoLocation>
+        <capacities>
+          <li>MW_AbyssalSmash</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>오른쪽 주먹</label>
+        <labelNoLocation>주먹</labelNoLocation>
+        <capacities>
+          <li>MW_AbyssalSmash</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>꼬리</label>
+        <capacities>
+          <li>MW_AbyssalSmash</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>2.6</cooldownTime>
+        <chanceFactor>0.5</chanceFactor>
+      </li>
+    </tools>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileSerrata</profile>
+        <innateAbility>MW_AbyssalJaws</innateAbility>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="HeavyMechanoidKind">
+    <defName>MW_Serrata</defName>
+    <label>세라타</label>
+    <race>MW_Serrata</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>350</combatPower>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Serrata/Serrata</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>2.1</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Serrata/Serrata</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>2.1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="HeavyMechanoidRecipe">
+    <defName>MW_GestateSerrata</defName>
+    <label>세라타 배양</label>
+    <description>세라타 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>HighMechtech</researchPrerequisite>
+    <gestationCycles>4</gestationCycles>
+    <products>
+      <MW_Serrata>1</MW_Serrata>
+    </products>
+    <ingredients Inherit="False">
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>175</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>90</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>30</count></li>
+      <li><filter><thingDefs><li>SubcoreHigh</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Serrata</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileSerrata</defName>
+    <label>세라타</label>
+    <description>세라타는 로우키 설계실 생활설비부의 메갈로돈형 메이드노이드입니다. 침몰선 절개, 폐설비 해체, 진입로 확보처럼 막힌 작업을 풀어 줍니다. 시공을 맡는 네브와 달리 세라타는 부수고 여는 쪽을 맡습니다.\n\n같은 여객 거점에서 일하던 오르키나, 탈라사와 가깝습니다. 오르키나가 놀리면 발끈하지만, 탈라사가 잘했다고 한마디 해 주면 금방 풀립니다.</description>
+    <department>MW_Facilities</department>
+    <pawnKind>MW_Serrata</pawnKind>
+    <gestationRecipe>MW_GestateSerrata</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Serrata/Serrata_south</portraitPath>
+    <role>해체·돌파 기체</role>
+    <greeting>부숴도 되는 거죠? …이번엔 확실한 거죠?</greeting>
+    <grade>대형 전투형</grade>
+    <talent>심해의 턱</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/AbyssalJaws</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 붙어 있는 적 하나를 강하게 물어뜯어 장갑을 크게 관통하는 피해 28을 줍니다. 체력이 절반 이하인 대상에게는 피해가 1.5배입니다. 폰, 메카노이드, 포탑과 적 건물 모두 물 수 있습니다. 재사용 대기시간은 25초입니다. 또한 세라타의 모든 근접 공격은 건물에 주는 피해가 2배라서 벽과 문, 바리케이드를 빠르게 뜯어냅니다.</talentDescription>
+    <sortOrder>31</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <AbilityDef ParentName="AbilityTouchBase">
+    <defName>MW_AbyssalJaws</defName>
+    <label>심해의 턱</label>
+    <description>붙어 있는 적 하나를 강하게 물어뜯습니다. 체력이 절반 이하인 대상에게는 피해가 1.5배입니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/AbyssalJaws</iconPath>
+    <cooldownTicksRange>1500</cooldownTicksRange>
+    <hostile>true</hostile>
+    <aiCanUse>false</aiCanUse>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>false</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>-1</range>
+      <warmupTime>0.4</warmupTime>
+      <violent>true</violent>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetCorpses>false</canTargetCorpses>
+        <canTargetSelf>false</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityAbyssalJaws">
+        <damageDef>MW_AbyssalBite</damageDef>
+        <damage>28</damage>
+        <armorPenetration>0.9</armorPenetration>
+        <woundedThreshold>0.5</woundedThreshold>
+        <woundedFactor>1.5</woundedFactor>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ============================================================ Thalassa -->
+  <ThingDef ParentName="HeavyMechanoid">
+    <defName>MW_Thalassa</defName>
+    <label>탈라사</label>
+    <description>탈라사는 온담 공방 생활지원실에서 장거리 항해의 승객 돌봄과 보호를 맡도록 만든 고래형 메이드노이드입니다. 이름은 그리스어로 바다라는 뜻입니다. 큰 몸집과 두꺼운 외장으로 위험한 순간에 사람들을 자기 뒤로 감쌉니다.\n\n느긋하고 목소리가 낮습니다. 위험한 순간에도 평소처럼 말을 걸면서, 다친 사람부터 먼저 자기 뒤로 옮깁니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_east</uiIconPath>
+    <statBases>
+      <BandwidthCost>4</BandwidthCost>
+      <MechEnergyUsageFactor>1.4</MechEnergyUsageFactor>
+      <MoveSpeed>2.9</MoveSpeed>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp>
+      <WorkSpeedGlobal>0.9</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <body>Lancer</body>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>3.2</baseHealthScale>
+      <mechFixedSkillLevel>12</mechFixedSkillLevel>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+        </li>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>100</minAge>
+          <soundDeath>Pawn_Mech_WarUrchin_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Hauling</li>
+        <li>Doctor</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Hauling>1</Hauling>
+        <Doctor>2</Doctor>
+      </mechWorkTypePriorities>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>왼쪽 주먹</label>
+        <labelNoLocation>주먹</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>오른쪽 주먹</label>
+        <labelNoLocation>주먹</labelNoLocation>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2.2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>꼬리</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2.8</cooldownTime>
+        <chanceFactor>0.5</chanceFactor>
+      </li>
+    </tools>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileThalassa</profile>
+        <innateAbility>MW_DeepSeaEmbrace</innateAbility>
+      </li>
+      <li Class="MaidnoidWorks.CompProperties_FrostVeilRing">
+        <veilHediff>MW_DeepSeaEmbrace</veilHediff>
+        <radius>3.9</radius>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidTalentExtension">
+        <statFactors>
+          <li>
+            <condition>CarryingDownedPawn</condition>
+            <stat>MoveSpeed</stat>
+            <factor>1.25</factor>
+          </li>
+        </statFactors>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="HeavyMechanoidKind">
+    <defName>MW_Thalassa</defName>
+    <label>탈라사</label>
+    <race>MW_Thalassa</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>300</combatPower>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Thalassa/Thalassa</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>2.1</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Thalassa/Thalassa</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>2.1</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="HeavyMechanoidRecipe">
+    <defName>MW_GestateThalassa</defName>
+    <label>탈라사 배양</label>
+    <description>탈라사 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>HighMechtech</researchPrerequisite>
+    <gestationCycles>4</gestationCycles>
+    <products>
+      <MW_Thalassa>1</MW_Thalassa>
+    </products>
+    <ingredients Inherit="False">
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>175</count></li>
+      <li><filter><thingDefs><li>Plasteel</li></thingDefs></filter><count>70</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>5</count></li>
+      <li><filter><thingDefs><li>Cloth</li></thingDefs></filter><count>40</count></li>
+      <li><filter><thingDefs><li>SubcoreHigh</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Thalassa</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileThalassa</defName>
+    <label>탈라사</label>
+    <description>탈라사는 온담 공방 생활지원실의 고래형 메이드노이드입니다. 장거리 항해에서 승객들이 안전하게 쉬도록 돌보던 대형 모델로, 마지막 한 사람까지 쉬게 한 뒤에야 자리를 뜹니다. 식사와 생활 리듬을 챙기는 엘마와 달리 탈라사는 보호와 구조를 맡습니다.\n\n같은 여객 거점에서 일하던 오르키나, 세라타와 가깝습니다. 오르키나가 세라타를 놀리면 둘을 함께 달래고, 전투가 끝나면 모두를 데리고 돌아옵니다.</description>
+    <department>MW_Care</department>
+    <pawnKind>MW_Thalassa</pawnKind>
+    <gestationRecipe>MW_GestateThalassa</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_south</portraitPath>
+    <role>보호·구조 기체</role>
+    <greeting>서두르지 않아도 괜찮아요. 제가 여기 있을게요.</greeting>
+    <grade>대형 지원형</grade>
+    <talent>깊은 바다의 품</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/DeepSeaEmbrace</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 10초 동안 반경 4칸 안의 아군이 받는 피해를 70%로 줄이고, 줄어든 30%를 탈라사가 방어구 없이 대신 받습니다. 대신 받은 피해가 120에 이르면 일찍 끝납니다. 재사용 대기시간은 60초입니다. 회복이 아니라 받아내는 능력이라 전투 뒤 정비가 필요합니다. 또한 쓰러진 아군을 들고 있을 때 이동 속도가 25% 빨라집니다.</talentDescription>
+    <sortOrder>1</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <AbilityDef>
+    <defName>MW_DeepSeaEmbrace</defName>
+    <label>깊은 바다의 품</label>
+    <description>10초 동안 반경 4칸 안의 아군이 받는 피해를 70%로 줄이고, 줄어든 만큼을 탈라사가 방어구 없이 대신 받습니다. 대신 받은 피해가 120에 이르면 일찍 끝납니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/DeepSeaEmbrace</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <hostile>false</hostile>
+    <targetRequired>false</targetRequired>
+    <aiCanUse>false</aiCanUse>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <sendMessageOnCooldownComplete>false</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <warmupTime>0.3</warmupTime>
+      <violent>false</violent>
+      <targetable>false</targetable>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>MW_DeepSeaEmbrace</hediffDef>
+        <onlyApplyToSelf>true</onlyApplyToSelf>
+        <replaceExisting>true</replaceExisting>
+        <durationSecondsOverride>10~10</durationSecondsOverride>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>MW_DeepSeaEmbrace</defName>
+    <label>깊은 바다의 품</label>
+    <description>주변 아군이 받는 피해의 일부를 대신 받고 있습니다. 괄호 안 숫자는 지금까지 대신 받은 피해와 상한입니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.45, 0.7, 1)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="MaidnoidWorks.HediffCompProperties_DeepSeaEmbrace">
+        <radius>3.9</radius>
+        <guardHediff>MW_EmbraceGuarded</guardHediff>
+        <guardTicks>45</guardTicks>
+        <pulseInterval>30</pulseInterval>
+        <absorbCap>120</absorbCap>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MW_EmbraceGuarded</defName>
+    <label>바다의 품</label>
+    <description>탈라사의 품 안에 있어 받는 피해가 줄어듭니다. 줄어든 만큼은 탈라사가 대신 받습니다. 품을 벗어나면 곧 사라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.45, 0.7, 1)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>45</disappearsAfterTicks>
+      </li>
+      <li Class="MaidnoidWorks.HediffCompProperties_EmbraceGuard">
+        <embraceHediff>MW_DeepSeaEmbrace</embraceHediff>
+        <incomingFactor>0.7</incomingFactor>
+      </li>
+    </comps>
+  </HediffDef>
+</Defs>

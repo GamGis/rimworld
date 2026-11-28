@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- P-5A: 팬텀세일을 먼저 선택했을 때 스톰마리나의 진입 항로를 되찾는다. -->
+  <QuestScriptDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaStormRecovery</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->되찾은 항로</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->P장 5편 A - 되찾은 항로\n\n목표: 신 셴롱이 압류한 항법 표지소의 지상 경비 무력화\n진행 보상: 스톰마리나 합류, 스톰마리나 배양(1기 한정), 전용 총 각인 수정 의뢰서, P장 완료\n권장 편제: 중간 규모 경비를 상대할 원정대\n\n경비는 현재 위협 규모보다 조금 가볍습니다. 쓰러지거나 지도를 떠난 적도 무력화로 인정됩니다. 표지소는 15일 동안 남아 있으며, 그 안에 들어가지 못하면 임무는 실패하고 나중에 다시 요청이 들어옵니다. 경비를 정리하면 스톰마리나가 정착지로 내려오고, 재회 대화가 끝나면 P장이 마무리됩니다.\n\n팬텀세일이 스톰마리나의 마지막 항법 표지를 찾아냈습니다. 신 셴롱 상회가 표지소를 압류하고 중력부양선의 진입 좌표를 뜯어내고 있습니다.\n\n[allSitePartsDescriptions]\n\n이 임무는 자원을 털기 위한 원정이 아니라, 뒤늦게 응답한 스톰마리나를 안전하게 데려오기 위한 구조 작전입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>3~12</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>0.85</factor>
+          <standardMinimum>550</standardMinimum>
+          <standardCap>1800</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_NeoShenlong</factionDefName>
+          <storeAs>siteFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MarinaStormRecoverySite</li>
+          </sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MarinaStormRecoverySite</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>착륙 회랑 확보</label>
+                <text>표지소의 지상 경비가 무너졌습니다. 팬텀세일이 찢어진 항법표를 다시 이어 붙이자, 중력부양선 한 척이 정착지 방향으로 선회합니다.\n\n"마리가 길을 잃은 건 아니야. 길을 막은 녀석들이 너무 오래 버틴 거지. 자, 이제 잔소리 들을 준비나 하자고."</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>MarinaStormRecoverySiteCleared</milestone>
+              </li>
+              <li Class="QuestNode_Notify_PlayerRaidedSomeone">
+                <getRaidersFromMapParent>$site</getRaidersFromMapParent>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidLoreDocumentReward"><inSignal>site.AllEnemiesDefeated</inSignal><document>MaidnoidAdventures_LoreDocument_MarinaEngravingRequest</document></li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <isRepeatable>true</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MarinaStormRecoveryMissionUnlocked</requiredMilestone>
+        <blockedByMilestone>MarinaStormRecoverySiteCleared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/SubcoreFormula</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>P-5A</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- P-5B: 스톰마리나를 먼저 선택했을 때 팬텀세일의 봉쇄를 걷어 낸다. -->
+  <QuestScriptDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_MarinaPhantomRecovery</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->그림자의 출구</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->P장 5편 B - 그림자의 출구\n\n목표: 유니카 사략 거점의 경비 무력화\n진행 보상: 팬텀세일 합류, 팬텀세일 배양(1기 한정), P장 완료\n권장 편제: 중간 규모 경비를 상대할 원정대\n\n경비는 현재 위협 규모보다 조금 가볍습니다. 쓰러지거나 지도를 떠난 적도 무력화로 인정됩니다. 거점은 15일 동안 남아 있으며, 그 안에 들어가지 못하면 임무는 실패하고 나중에 다시 요청이 들어옵니다. 경비를 정리하면 팬텀세일이 정착지로 돌아오고, 재회 대화가 끝나면 P장이 마무리됩니다.\n\n스톰마리나가 팬텀세일의 탐사 신호를 붙잡았습니다. 유니카 재건 선단은 버려진 도킹 구역을 사략 거점으로 바꾸고, 팬텀세일이 빠져나올 통로를 지상 화력으로 봉쇄했습니다.\n\n[allSitePartsDescriptions]\n\n내부 침투는 그녀가 끝냈습니다. 정착지가 맡을 일은 돌아올 길을 만드는 것입니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>3~12</value>
+        </li>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
+          <points>$points</points>
+          <factor>0.85</factor>
+          <standardMinimum>550</standardMinimum>
+          <standardCap>1800</standardCap>
+          <storeAs>points</storeAs>
+        </li>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction">
+          <factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName>
+          <storeAs>siteFaction</storeAs>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MarinaPhantomRecoverySite</li>
+          </sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>
+            <li>MaidnoidAdventures_MarinaPhantomRecoverySite</li>
+          </sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_End">
+            <outcome>Fail</outcome>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>봉쇄선 돌파</label>
+                <text>사략 거점의 지상 화력이 침묵했습니다. 도킹 구역 안쪽에서 짧은 산탄 사격이 이어지더니, 팬텀세일의 신호가 봉쇄선 바깥으로 튀어나옵니다.\n\n"늦었잖아, 마리. 그래도 출구는 아주 예쁘게 열어 놨네. 정착지 친구들 솜씨야? 그럼 인사는 직접 해야겠지."</text>
+              </li>
+              <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+                <inSignalSuccess>site.AllEnemiesDefeated</inSignalSuccess>
+                <milestone>MarinaPhantomsailRecoverySiteCleared</milestone>
+              </li>
+              <li Class="QuestNode_Notify_PlayerRaidedSomeone">
+                <getRaidersFromMapParent>$site</getRaidersFromMapParent>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <isRepeatable>true</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <requiredMilestone>MarinaPhantomsailRecoveryMissionUnlocked</requiredMilestone>
+        <blockedByMilestone>MarinaPhantomsailRecoverySiteCleared</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
+        <iconPath>Things/Item/SubcoreHightune</iconPath>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>P-5B</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

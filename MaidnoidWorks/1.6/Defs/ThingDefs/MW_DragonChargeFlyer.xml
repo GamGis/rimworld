@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- First leg: Caldra rushes in alone. -->
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>MW_DragonDashFlyer</defName>
+    <label>돌진 중</label>
+    <thingClass>MaidnoidWorks.DragonDashFlyer</thingClass>
+    <pawnFlyer>
+      <heightFactor>0</heightFactor>
+      <flightSpeed>24</flightSpeed>
+      <flightDurationMin>0.1</flightDurationMin>
+    </pawnFlyer>
+  </ThingDef>
+  <!-- Second leg: Caldra drives the grabbed enemy to the chosen cell. -->
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>MW_DragonChargeFlyer</defName>
+    <label>돌격 중</label>
+    <thingClass>MaidnoidWorks.DragonChargeFlyer</thingClass>
+    <pawnFlyer>
+      <heightFactor>0</heightFactor>
+      <flightSpeed>14</flightSpeed>
+      <flightDurationMin>0.2</flightDurationMin>
+    </pawnFlyer>
+  </ThingDef>
+</Defs>

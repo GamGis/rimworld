@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Vanilla resurrection recipes list corpses by defName, so each maid joins the recipe of her weight class
+       (small 8 light, medium 10 medium, Caldra/Serrata/Thalassa heavy). -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="ResurrectLightMech"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>Corpse_MW_Rose</li>
+      <li>Corpse_MW_Amber</li>
+      <li>Corpse_MW_Elua</li>
+      <li>Corpse_MW_Cordelia</li>
+      <li>Corpse_MW_Nerine</li>
+      <li>Corpse_MW_Lunette</li>
+      <li>Corpse_MW_Corvina</li>
+      <li>Corpse_MW_Yuelan</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="ResurrectMediumMech"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>Corpse_MW_Neve</li>
+      <li>Corpse_MW_Morta</li>
+      <li>Corpse_MW_Nephra</li>
+      <li>Corpse_MW_Elma</li>
+      <li>Corpse_MW_Lucia</li>
+      <li>Corpse_MW_Isolde</li>
+      <li>Corpse_MW_Camilla</li>
+      <li>Corpse_MW_Orcina</li>
+      <li>Corpse_MW_Kaira</li>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Corpse_MW_Aurea</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="ResurrectHeavyMech"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>Corpse_MW_Caldra</li>
+      <li>Corpse_MW_Serrata</li>
+      <li>Corpse_MW_Thalassa</li>
+    </value>
+  </Operation>
+</Patch>

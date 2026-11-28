@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Return_Status_Button>Orbital return</MaidnoidAdventures_Return_Status_Button>
+  <MaidnoidAdventures_Return_Status_Title>The Last Name on the Return Roster</MaidnoidAdventures_Return_Status_Title>
+  <MaidnoidAdventures_Return_Status_Main>Campaign and original Shepherdi restoration</MaidnoidAdventures_Return_Status_Main>
+  <MaidnoidAdventures_Return_Status_Originals>Living originals</MaidnoidAdventures_Return_Status_Originals>
+  <MaidnoidAdventures_Return_Status_Stories>Side stories</MaidnoidAdventures_Return_Status_Stories>
+  <MaidnoidAdventures_Return_Status_Affinity>Controller affinity 100</MaidnoidAdventures_Return_Status_Affinity>
+  <MaidnoidAdventures_Return_Status_Preparing>Departure preparations · {0} remaining</MaidnoidAdventures_Return_Status_Preparing>
+  <MaidnoidAdventures_Return_Missing_Campaign>Campaign incomplete</MaidnoidAdventures_Return_Missing_Campaign>
+  <MaidnoidAdventures_Return_Missing_Shepherdi>Original Shepherdi not restored</MaidnoidAdventures_Return_Missing_Shepherdi>
+  <MaidnoidAdventures_Return_Missing_Controller>{0}: no current controller</MaidnoidAdventures_Return_Missing_Controller>
+  <MaidnoidAdventures_Return_Missing_AffinityOriginal>{0}: original not present</MaidnoidAdventures_Return_Missing_AffinityOriginal>
+  <MaidnoidAdventures_Return_Missing_Affinity>{0}: {1}/100</MaidnoidAdventures_Return_Missing_Affinity>
+  <MaidnoidAdventures_Return_Command>Review return route</MaidnoidAdventures_Return_Command>
+  <MaidnoidAdventures_Return_CommandDesc>Review the orbital return roster and departure requirements. Departure must still be confirmed after every requirement is complete.</MaidnoidAdventures_Return_CommandDesc>
+  <MaidnoidAdventures_Return_Begin>Review return route</MaidnoidAdventures_Return_Begin>
+  <MaidnoidAdventures_Return_Cancel>Cancel preparations</MaidnoidAdventures_Return_Cancel>
+  <MaidnoidAdventures_Return_ContinueRollCall>Continue final roll call</MaidnoidAdventures_Return_ContinueRollCall>
+  <MaidnoidAdventures_Return_ContinueFinal>Continue to the last name</MaidnoidAdventures_Return_ContinueFinal>
+  <MaidnoidAdventures_Return_PreparationStarted>Departure preparations have begun. The final roll call starts in one day.</MaidnoidAdventures_Return_PreparationStarted>
+  <MaidnoidAdventures_Return_Cancelled>Orbital return preparations were cancelled. No requirement was consumed, and they can be started again.</MaidnoidAdventures_Return_Cancelled>
+  <MaidnoidAdventures_Return_InterruptedTitle>Departure interrupted</MaidnoidAdventures_Return_InterruptedTitle>
+  <MaidnoidAdventures_Return_InterruptedText>The last roster check found an unmet requirement. Restore the originals, ownership, and controller connections before starting again.</MaidnoidAdventures_Return_InterruptedText>
+
+  <MaidnoidAdventures_Return_Act1_Title>Return Coordinates</MaidnoidAdventures_Return_Act1_Title>
+  <MaidnoidAdventures_Return_Act1_Intro>Late at night, the comms console chimes once without an alarm. No mission or trade list appears. The identification numbers of every registered original align with orbital coordinates, leaving only the last entry blank.\n\n'Return roster: awaiting ground confirmation'\n\nCinder Chariot stands beside the console with the printed roster. SteelVivian glances over the screen, then looks to the controller.\n\nVivian: “At last, every condition is satisfied. No original is missing, and no unresolved record prevents departure. More importantly, none of them intends to leave you behind.”\n\nChariot: “Correction. Many records remain unresolved. None prevents departure.”\n\nVivian: “Must you explain that distinction now?”\n\nChariot: “It will become my work later, so yes.”\n\nOnly the motherships' replies and Silversol's personal signature remain at the end of the channel. There is no order, only a short confirmation that the route will open if the controller approves.\n\nVivian: “No one will force us to leave. If we depart, everyone goes together. The choice is yours.”</MaidnoidAdventures_Return_Act1_Intro>
+  <MaidnoidAdventures_Return_Act1_Choice1>“We all go together. Begin preparations.”</MaidnoidAdventures_Return_Act1_Choice1>
+  <MaidnoidAdventures_Return_Act1_Reply1>Vivian: “A wise choice. In terms even an idiot can understand: pack your things.”\n\nChariot: “The cargo manifest is already prepared. Lady Vivian will organize her own personal cargo.”</MaidnoidAdventures_Return_Act1_Reply1>
+  <MaidnoidAdventures_Return_Act1_Choice2>“First, organize the records we leave behind.”</MaidnoidAdventures_Return_Act1_Choice2>
+  <MaidnoidAdventures_Return_Act1_Reply2>Chariot: “Agreed. Records with unknown readers require the clearest dates and authors.”\n\nVivian: “Leaving a planet, and your first concern is a handover. Such a middle manager. That is why we are taking you.”</MaidnoidAdventures_Return_Act1_Reply2>
+  <MaidnoidAdventures_Return_Act1_Choice3>“Keep a route open for our return.”</MaidnoidAdventures_Return_Act1_Choice3>
+  <MaidnoidAdventures_Return_Act1_Reply3>Vivian: “Did you mistake returning for a permanent ban from the surface? Needlessly sentimental, but technically possible.”\n\nChariot: “I will add the round-trip coordinates to the manifest. This time, I said it first.”</MaidnoidAdventures_Return_Act1_Reply3>
+
+  <MaidnoidAdventures_Return_Act2_Title>The Final Roll Call</MaidnoidAdventures_Return_Act2_Title>
+  <MaidnoidAdventures_Return_Act2_Intro>The next day, cargo markings stretch across the clearing where the orbital shuttle will land. Stormmarina reads names while checking the crates, and Phantomsail and Seiren mark them off from either side.\n\nMarina: “Colonists, maidnoids, animals, and cargo are confirmed. Everyone finished today's work, correct? I will not search for you at the moment of departure.”\n\nPhantomsail: “Where is the captain's name? Big sis checked three times and it is not here.”\n\nMarina: “I conduct the roll call, so I go last…”\n\nSeiren: “If the person counting is missing, head or name, we have to count everything again. Put it in.”\n\nShepherdi: “We agreed that anyone leaving also counts as someone returning. Marina belongs on the list.”\n\nMarina writes her own name instead of answering. Ridge sleeps atop a cargo crate while insisting that her cushion is essential cargo, and Regina lifts the entire crate.\n\nRidge: “Cushion… essential.”\n\nRegina: “Yes. Confirmed.”\n\nMagna carries the heaviest crate first while denying that she helped. Magellan fixes every passing safety belt and collar, while Tiki pockets one tiny screw found beneath a workbench.</MaidnoidAdventures_Return_Act2_Intro>
+  <MaidnoidAdventures_Return_Act2_Prop_TeaParty>Packed teacups are secured at the center of the cargo.</MaidnoidAdventures_Return_Act2_Prop_TeaParty>
+  <MaidnoidAdventures_Return_Act2_Prop_Ridge>A fastener stamped 'HANDLER' holds Ridge's cushion crate in place.</MaidnoidAdventures_Return_Act2_Prop_Ridge>
+  <MaidnoidAdventures_Return_Act2_Prop_Fleet>The Marinecrew roster hangs beside the fleet cargo manifest.</MaidnoidAdventures_Return_Act2_Prop_Fleet>
+  <MaidnoidAdventures_Return_Act2_Choice1>“Add Marina and count again from the beginning.”</MaidnoidAdventures_Return_Act2_Choice1>
+  <MaidnoidAdventures_Return_Act2_Reply1>Marina: “Good. This time I will read my name first. The person checking to the end must not be left out.”</MaidnoidAdventures_Return_Act2_Reply1>
+  <MaidnoidAdventures_Return_Act2_Choice2>“Add a roll-call officer field at the bottom.”</MaidnoidAdventures_Return_Act2_Choice2>
+  <MaidnoidAdventures_Return_Act2_Reply2>Phantomsail: “Then that will always be the captain's place. Should big sis stamp it too?”\n\nMarina: “No stamp. Phantom, check your own cargo again.”</MaidnoidAdventures_Return_Act2_Reply2>
+  <MaidnoidAdventures_Return_Act2_Choice3>“I will confirm the final name.”</MaidnoidAdventures_Return_Act2_Choice3>
+  <MaidnoidAdventures_Return_Act2_Reply3>Shepherdi: “Then we will confirm your name. You must not remain outside alone, counting everyone else.”\n\nThe unconfirmed count falls to '1'. Only the controller's name remains.</MaidnoidAdventures_Return_Act2_Reply3>
+
+  <MaidnoidAdventures_Return_Act3_Title>The Last Name</MaidnoidAdventures_Return_Act3_Title>
+  <MaidnoidAdventures_Return_Act3_Intro>As the shuttle leaves the atmosphere, roofs, fields, and repeatedly rebuilt defenses shrink beneath the clouds. No alarm cancels the departure, and no artillery follows.\n\nIdentification lights from several motherships shine in orbit. All channels open at once after docking.\n\nVivian: “Connection approved. At last, you are within my area of management. Put simply: welcome.”\n\nSortie: “You made it! You really brought everyone. Good work, controller.”\n\nAzur: “It has been a most lengthy return voyage. From now on, we shall conduct ourselves with… oh, forget it. Everyone is here. Who cares about dignity?”\n\nMarina: “Return roster confirmed. My name is on it this time.”\n\nThe roster uploaded from the surface waits on the docking terminal. One final blank line flashes.\n\nShepherdi: “Who should confirm your name, controller?”</MaidnoidAdventures_Return_Act3_Intro>
+  <MaidnoidAdventures_Return_Act3_ExclusiveHome>Beyond the docking deck, lights come on one by one in living quarters that have stood empty for a long time. The maidnoids who exchanged exclusive vows find the names of their vowed Controllers on the return roster and write down the same quarters beside them.\n\nFrom this day on, “a place to return to” also means a home where they will live together.</MaidnoidAdventures_Return_Act3_ExclusiveHome>
+  <MaidnoidAdventures_Return_Act3_Choice1>“I will write my own name.”</MaidnoidAdventures_Return_Act3_Choice1>
+  <MaidnoidAdventures_Return_Act3_Reply1>The controller fills the last line. Chariot verifies the spelling and identification number, then marks it approved.\n\nChariot: “Confirmed. This roster has no omissions.”\n\n'Return roster: everyone'</MaidnoidAdventures_Return_Act3_Reply1>
+  <MaidnoidAdventures_Return_Act3_Choice2>“This time, I want all of you to count me.”</MaidnoidAdventures_Return_Act3_Choice2>
+  <MaidnoidAdventures_Return_Act3_Reply2>Shepherdi reads the controller's name. Confirmations overlap across the deck, and the last line fills.\n\nShepherdi: “Yes. You are here. Come inside now.”\n\n'Return roster: everyone'</MaidnoidAdventures_Return_Act3_Reply2>
+  <MaidnoidAdventures_Return_Act3_Choice3>“Marina, conduct the final roll call.”</MaidnoidAdventures_Return_Act3_Choice3>
+  <MaidnoidAdventures_Return_Act3_Reply3>Marina reads the roster again from the beginning, including her own name. She calls the controller last, then closes the screen.\n\nMarina: “Everyone confirmed. Today's work is truly finished.”\n\n'Return roster: everyone'\n\nThe first argument aboard the ship is not about the next operation. Voices overlap over dinner, room assignments, window seats, and which ship the controller will call home. The war and rescue missions are over, but there is still no shortage of days to share.\n\nFrom that day onward, one more line appears on the orbital return roster. The last name is the controller's.</MaidnoidAdventures_Return_Act3_Reply3>
+
+  <MaidnoidAdventures_Return_Credits_Intro>The war left by Neo-Shenlong and Unica is over. The long-scattered originals have returned along one route.\n\nThey no longer wait as machines for another order. Together, they choose the next day they will live.\n\nAnd the final line of the return roster bears the controller's name.</MaidnoidAdventures_Return_Credits_Intro>
+  <MaidnoidAdventures_Return_Credits_Originals>Returned originals</MaidnoidAdventures_Return_Credits_Originals>
+  <MaidnoidAdventures_Return_Credits_Colonists>Colonists who departed together</MaidnoidAdventures_Return_Credits_Colonists>
+  <MaidnoidAdventures_Return_Credits_Stories>Stories carried with us</MaidnoidAdventures_Return_Credits_Stories>
+  <MaidnoidAdventures_Return_Credits_Vows>Exclusive vows that returned home together</MaidnoidAdventures_Return_Credits_Vows>
+  <MaidnoidAdventures_Return_Credits_VowLine>{0}: {1}</MaidnoidAdventures_Return_Credits_VowLine>
+</LanguageData>

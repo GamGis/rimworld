@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- MA-004 두 세력 전용 문화. 인물 이름과 지도자 칭호만 우리 것으로 바꾸고,
+       이념 이름·신격·축제 생성기는 바닐라 Kriminul 것을 그대로 재사용해 이념 생성이 깨지지 않게 한다.
+       CultureDef.ConfigErrors 는 styleItemTags 와 (이념 활성 시) allowedPlaceTags 를 요구한다. -->
+
+  <CultureDef>
+    <defName>MaidnoidAdventures_CultureUnica</defName>
+    <label>유니카 잔재</label>
+    <description>도산한 메리 유니카의 사내 관행이 변방에서 굳어 버린 문화입니다. 사람을 자산 항목으로, 기체를 재고로 부르는 말투가 남아 있고, 직함과 서류 절차만은 회사가 망한 뒤에도 꼬박꼬박 지킵니다.</description>
+    <pawnNameMaker>MaidnoidAdventures_NamerPersonUnica</pawnNameMaker>
+    <leaderTitleMaker MayRequire="Ludeon.RimWorld.Ideology">MaidnoidAdventures_LeaderTitleUnica</leaderTitleMaker>
+    <ideoNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerIdeoKriminul</ideoNameMaker>
+    <deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityKriminul</deityNameMaker>
+    <deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerKriminul</deityTypeMaker>
+    <festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalKriminul</festivalNameMaker>
+    <allowedPlaceTags>
+      <li>OriginSpacer</li>
+    </allowedPlaceTags>
+    <iconPath>World/WorldObjects/Expanding/Salvagers</iconPath>
+    <styleItemTags>
+      <li>
+        <tag>Urban</tag>
+        <baseWeight>1</baseWeight>
+        <weightFactor>1</weightFactor>
+      </li>
+      <li>
+        <tag>NoBeard</tag>
+        <baseWeight>6</baseWeight>
+        <weightFactor>1</weightFactor>
+      </li>
+    </styleItemTags>
+  </CultureDef>
+
+  <CultureDef>
+    <defName>MaidnoidAdventures_CultureShenlong</defName>
+    <label>셴롱 상단</label>
+    <description>셴롱 중공이 증발한 뒤, 그 이름과 항로 장부를 주워 든 무장 상단들의 문화입니다. 셈이 정확하고 흥정에 능하지만 계약보다 완력이 앞서며, 서로를 직함이 아니라 별칭으로 부릅니다.</description>
+    <pawnNameMaker>MaidnoidAdventures_NamerPersonShenlong</pawnNameMaker>
+    <leaderTitleMaker MayRequire="Ludeon.RimWorld.Ideology">MaidnoidAdventures_LeaderTitleShenlong</leaderTitleMaker>
+    <ideoNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerIdeoKriminul</ideoNameMaker>
+    <deityNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerDeityKriminul</deityNameMaker>
+    <deityTypeMaker MayRequire="Ludeon.RimWorld.Ideology">DeityTypeMakerKriminul</deityTypeMaker>
+    <festivalNameMaker MayRequire="Ludeon.RimWorld.Ideology">NamerFestivalKriminul</festivalNameMaker>
+    <allowedPlaceTags>
+      <li>OriginSpacer</li>
+    </allowedPlaceTags>
+    <iconPath>World/WorldObjects/Expanding/PirateOutpost</iconPath>
+    <styleItemTags>
+      <li>
+        <tag>Punk</tag>
+        <baseWeight>1</baseWeight>
+      </li>
+    </styleItemTags>
+  </CultureDef>
+</Defs>

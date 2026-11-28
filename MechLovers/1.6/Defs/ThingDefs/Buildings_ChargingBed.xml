@@ -11,7 +11,8 @@
 
     requiredMechWeightClasses 는 바닐라 충전기의 판정을 그대로 재사용한다
     (`Building_MechCharger.IsCompatibleWithCharger` 가 이 목록을 본다).
-    침대 하나에 초중량 기체가 눕는 그림은 맞지 않아 경량과 중량까지만 허용한다.
+    기본값은 경량과 중형만 허용한다. 사용자가 설정을 켠 경우에만 C# 판정이 이 목록을
+    우회하여 대형과 초대형도 허용한다. 큰 기체가 침대나 옆자리와 겹칠 수 있는 선택지다.
   -->
   <!--
     부모는 반드시 BasicBedBase 여야 한다. BedWithQualityBase 를 쓰면 게임이 터진다.

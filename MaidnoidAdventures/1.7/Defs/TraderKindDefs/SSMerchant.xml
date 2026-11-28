@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    SS 상선 (SilverSol 상선): 메카노이드 관련 희귀품을 소량 취급하는 궤도 상선.
+    재고는 의도적으로 적게 유지한다 - 상선 구매가 서브코어 수집 서사를
+    대체하지 않고 보조하도록. (WORK_QUEUE MA-002 설계 메모 참고)
+    메이드노이드 서브코어는 해당 캐릭터 모드가 로드된 경우에만 재고에 실린다.
+  -->
+  <TraderKindDef>
+    <defName>MaidnoidAdventures_Orbital_SSMerchant</defName>
+    <label>SS 상선</label>
+    <orbital>true</orbital>
+    <commonality>0.6</commonality>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>10000~20000</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SubcoreBasic</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SubcoreRegular</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SubcoreHigh</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>SignalChip</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>PowerfocusChip</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>NanostructuringChip</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.steelvivian">
+        <thingDef>Subcorevivian</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.sortie">
+        <thingDef>Subcorelion</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.marina">
+        <thingDef>SubcoreMarina</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef" MayRequire="silversol.Azur">
+        <thingDef>SubcoreAzur</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <!-- 실버테크 사내 문서이므로 실버테크 물자를 파는 상선에서 구할 수 있어야 한다.
+           일반 책 풀에도 섞여 나오지만, 확실한 획득 경로를 하나 둔다. -->
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MaidnoidAdventures_ServiceManual</thingDef>
+        <countRange>0~2</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+</Defs>

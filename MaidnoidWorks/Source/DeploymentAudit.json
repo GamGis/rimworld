@@ -1,0 +1,20 @@
+{
+  "Versions": [
+    {
+      "Version": "1.6",
+      "SHA256": "4ED81C3DE1A4E94132C80A997B563E59AEBE8583CF67516E506ED3B3B8C4123F"
+    },
+    {
+      "Version": "1.7",
+      "SHA256": "107A64810F91553A95D5BD19E8943DA2870A267F72A9302FD87762C86613301C"
+    }
+  ],
+  "MatchedContent": 31,
+  "XML": 15,
+  "LanguageKeys": 13,
+  "PNG": 16,
+  "RuntimeReferences": "Biotech / vanilla game only",
+  "GameExecuted": false,
+  "GameConfigChanged": false,
+  "NewModActive": false
+}

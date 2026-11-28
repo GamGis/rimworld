@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ResearchDossier.label>research dossier</MaidnoidAdventures_ResearchDossier.label>
+  <MaidnoidAdventures_ResearchDossier.description>A colony researcher's record of experiments, hypotheses, and counterexamples. Deliver it to SteelVivian to make her research systems one step more precise.</MaidnoidAdventures_ResearchDossier.description>
+  <MaidnoidAdventures_ResearchDossierDesk.label>research dossier desk</MaidnoidAdventures_ResearchDossierDesk.label>
+  <MaidnoidAdventures_ResearchDossierDesk.description>A worktable for organizing experimental data and writing research dossiers for SteelVivian. Colonists capable of Intellectual work use it.</MaidnoidAdventures_ResearchDossierDesk.description>
+</LanguageData>

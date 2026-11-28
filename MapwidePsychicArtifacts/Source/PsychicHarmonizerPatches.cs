@@ -70,6 +70,16 @@ namespace MapwidePsychicArtifacts
         MethodType.Getter)]
     internal static class PsychicHarmonizerDiscardRangePatch
     {
+        private static void Postfix(Thought_PsychicHarmonizer __instance, ref bool __result)
+        {
+            if (__result) return;
+            Hediff implant = __instance?.harmonizer;
+            // Vanilla checks the donor's map/range but not whether this exact implant was
+            // removed. Let the native memory lifecycle discard an orphaned effect.
+            if (implant?.pawn?.health?.hediffSet?.hediffs?.Contains(implant) != true)
+                __result = true;
+        }
+
         private static IEnumerable<CodeInstruction> Transpiler(
             IEnumerable<CodeInstruction> instructions,
             MethodBase original)

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 원본 작업 기체는 건드리지 않는다. 적 세력이 값싼 카피 기체에
+       시판 산탄총을 달았다는 설정의 MA 전용 전투 PawnKind다. -->
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_EnemyHoneywing</defName>
+    <label>무장 허니윙 카피</label>
+    <race>Mech_Honeywing</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>75</combatPower>
+    <maxPerGroup>8</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <weaponMoney>600~600</weaponMoney>
+    <weaponTags>
+      <li>PumpShotgun</li>
+    </weaponTags>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Honeywing/Honeywing</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+          <shadowData><volume>(0.4,0.8,0.4)</volume></shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Honeywing/Honeywing</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+          <shadowData><volume>(0.4,0.8,0.4)</volume></shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_EnemyShurike</defName>
+    <label>무장 슈라이크 카피</label>
+    <race>Mech_Shurike</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>90</combatPower>
+    <maxPerGroup>8</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <weaponMoney>600~600</weaponMoney>
+    <weaponTags>
+      <li>PumpShotgun</li>
+    </weaponTags>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Shurike/Shurike</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.6</drawSize>
+          <shadowData><volume>(0.4,0.8,0.4)</volume></shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/Shurike/Shurike</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.6</drawSize>
+          <shadowData><volume>(0.4,0.8,0.4)</volume></shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 2장 이후의 일반 전선에 섞이는 해적판 중거리 카피. 원본 전용
+       무장과 능력은 제거하고 시판 돌격소총만 쥐여 준다. -->
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_EnemyArtemis</defName>
+    <label>해적판 아르테미스 카피</label>
+    <race>Mech_Artemis</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>125</combatPower>
+    <maxPerGroup>2</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.55~0.85</gearHealthRange>
+    <weaponMoney>600~600</weaponMoney>
+    <weaponTags><li>AssaultRifle</li></weaponTags>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Archer/Archer</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Archer/Archer</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 3장 이후의 일반 전선에 드물게 나타나는 해적판 장거리 카피. 원본
+       로켓과 전용 화기는 없으며 낡은 시판 저격소총만 사용한다. -->
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_EnemyIskorka</defName>
+    <label>해적판 이스코르카 카피</label>
+    <race>Mech_Iskorka</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>160</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.55~0.85</gearHealthRange>
+    <weaponMoney>700~700</weaponMoney>
+    <weaponTags><li>SniperRifle</li></weaponTags>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Iskorka/Iskorka</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Iskorka/Iskorka</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.7</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <!-- 5-4 보관소에만 배치되는 전장 벤치마크형 카피. 유니카가 플레이어 측
+       시스티/하베스터의 운용 기록을 몰래 수집해 본뜬 열화판이며,
+       성장한 오리지널과 구분되도록 무작위 로스터에는 절대 넣지 않는다. -->
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_ArchiveSistiCopy</defName>
+    <label>전장 벤치마크형 시스티</label>
+    <race>Mech_Sisti</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>120</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.55~0.85</gearHealthRange>
+    <weaponMoney>600~600</weaponMoney>
+    <weaponTags><li>AssaultRifle</li></weaponTags>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Sisti/Sisti</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.8</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Sisti/Sisti</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.8</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="BaseMechanoidKind" MayRequire="silversol.consti">
+    <defName>MaidnoidAdventures_ArchiveHarvesterCopy</defName>
+    <label>전장 벤치마크형 하베스터</label>
+    <race>Mech_Harvester</race>
+    <allowInMechClusters>false</allowInMechClusters>
+    <combatPower>135</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.55~0.85</gearHealthRange>
+    <weaponMoney>700~700</weaponMoney>
+    <weaponTags><li>SniperRifle</li></weaponTags>
+    <lifeStages>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Harvester/Harvester</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.8</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+      <li><bodyGraphicData><texPath>Things/Pawn/Mechanoid/Harvester/Harvester</texPath><shaderType>CutoutComplex</shaderType><graphicClass>Graphic_Multi</graphicClass><drawSize>1.8</drawSize><shadowData><volume>(0.4,0.8,0.4)</volume></shadowData></bodyGraphicData></li>
+    </lifeStages>
+  </PawnKindDef>
+</Defs>

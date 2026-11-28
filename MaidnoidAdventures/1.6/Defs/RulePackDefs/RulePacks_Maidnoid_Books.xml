@@ -60,7 +60,7 @@
     <defName>MaidnoidAdventures_Description_ServiceManual</defName>
     <rulePack>
       <rulesStrings>
-        <li>desc->[topic]을 공정 단위로 쪼개 설명한 실버테크 사내 문서입니다. [manualNote] [margin]</li>
+        <li>desc->[topic] 항목을 공정 단위로 쪼개 설명한 실버테크 사내 문서입니다. [manualNote] [margin]</li>
         <li>desc->현장 정비원에게 배포하던 교본입니다. [manualNote] [margin]</li>
         <li>desc->[series] 기체의 점검 주기와 부품 규격을 정리한 자료입니다. [manualNote] [margin]</li>
 

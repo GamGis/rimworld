@@ -1,0 +1,111 @@
+[h1]Gravship Garden[/h1]
+
+중력부양선 내부에 진짜 자연 토양과 물을 깔고, 특수나무로 우주 정원을 꾸밀 수 있게 해주는 모드입니다.
+차가운 금속 갑판 대신, 살아 있는 정원을 품은 배로 우주를 항해하세요.
+이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
+
+[h2]정원 토양과 물[/h2]
+
+[list]
+[*]코어에 연결된 유효 하부구조 구역 안에 [b]진짜 토양과 물[/b]을 깔 수 있습니다. 두꺼운 바위 지붕 아래에는 조성할 수 없으며 일반 건설 지붕은 허용합니다. 하부구조는 그대로 남습니다.
+[*][b]중력 토양학[/b] 연구로 토양을, [b]중력선 테라포밍[/b] 연구로 얕은 물, 비옥한 토양, 온천을 단계적으로 해금합니다.
+[*]정원 토양·물과 갑판 사이의 경계가 자연스럽게 이어지도록 다듬어 그립니다.
+[*]배 위에 깐 물도 수역으로 인식되어 낚시를 할 수 있습니다.
+[/list]
+
+[h2]특수나무[/h2]
+
+[list]
+[*]영혼나무, 요정나무, 정화나무, 전조나무와 영혼풀이 진공에서도 죽지 않습니다. 드라이어드도 진공을 견딥니다.
+[*][b]특수 나무 이식[/b] 연구로 영혼나무, 요정나무, 정화나무, 시생나무, 전조나무를 뿌리째 파내 옮겨 심을 수 있습니다. 자라던 상태를 그대로 유지하므로 다른 지도나 배 위로도 옮길 수 있습니다. 다만 뿌리가 흙을 떠나 있는 동안 서서히 죽어가니 너무 오래 방치하지 마세요.
+[*][b]자연 조화[/b] 연구를 마치면 특수나무와 영혼석, 자연 성소가 주변 건물의 방해를 받지 않고, 천장 아래에서도 뿌리내릴 수 있습니다. 나무가 자라려면 여전히 충분한 빛과 온도가 필요합니다.
+[*][b]영혼나무 씨앗[/b]을 비옥한 흙에 심어 어린 영혼나무를 기를 수 있습니다. 궤도 외계 상인과 변두리인 외계 상단에서 구할 수 있습니다.
+[/list]
+
+[h2]폐쇄 수계 양식[/h2]
+
+[list]
+[*][b]폐쇄 수계 양식[/b] 연구를 마치면, 한 코어의 유효 구역 안에 완전히 들어오는 수역만 최소 75칸 기준의 어군 규모와 2배 상한을 받습니다. 두꺼운 바위 지붕 아래의 물과 구역 밖 자연 수역에 이어진 물은 제외됩니다.
+[*]약물 연구대에서 [b]치어[/b]를 배양해 빈 연못에 방류할 수 있습니다. 치어 1개는 수역 어군 상한의 50%만큼 개체수를 보충합니다.
+[*]어군이 없는 물에는 그 생물군계의 일반 어종이 들어오고, 이미 어군이 있으면 기존 어종을 보충합니다.
+[*]궤도 수역 양식은 아직 개발 중입니다. 현재는 어종이 있는 생물군계에 착륙한 상태에서 이용할 수 있습니다.
+[/list]
+
+[h2]투명 지붕 아래 야외 오락[/h2]
+
+빛이 통하는 지붕 아래에서도 별 보기, 구름 보기 같은 야외 전용 오락을 즐기고 망원경을 놓을 수 있습니다. Simply More Roofs, Expanded Roofing, Stratum, Raise The Roof의 투명 지붕을 인식합니다.
+
+[h2]호환 패치[/h2]
+
+다른 분들이 만들어 주신 호환 패치입니다. 감사합니다!
+
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3838032596]https://steamcommunity.com/sharedfiles/filedetails/?id=3838032596[/url]
+Dubs Compatability Patches (제작: Valadriel The Mad)
+Dubs Paint Shop, GravTide와 함께 쓸 때 칠한 정원 지형의 색과 가장자리 페이드가 깨지지 않게 해줌. 그래비쉽 이동 중에도 정상 표시됨.
+[/list]
+
+[h2]요구 모드[/h2]
+
+[list]
+[*]Harmony
+[*]Odyssey DLC
+[/list]
+
+[i]다른 DLC는 설치되어 있으면 관련 기능이 적용되고, 없으면 무시됩니다. RimWorld 1.6과 1.7 언스테이블을 지원합니다.[/i]
+
+[h1]Gravship Garden[/h1]
+
+A mod that lets you lay real natural soil and water inside your gravship, and decorate a garden in space with special trees.
+Instead of cold metal decking, sail the void in a ship that carries a living garden.
+This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
+
+[h2]Garden Soil and Water[/h2]
+
+[list]
+[*]Lay [b]real soil and water[/b] within an engine-connected valid substructure area. Overhead mountains are excluded, but ordinary constructed roofs are allowed. The substructure stays in place.
+[*][b]Gravship agronomy[/b] unlocks soil, and [b]gravship terraforming[/b] unlocks shallow water, rich soil, and hot springs.
+[*]The edges between garden soil or water and the deck are drawn to blend naturally.
+[*]Water laid on a ship counts as a real water body, so you can fish in it.
+[/list]
+
+[h2]Special Trees[/h2]
+
+[list]
+[*]Anima, gauranlen, polux, and harbinger trees and anima grass survive vacuum. Dryads tolerate vacuum too.
+[*][b]Special tree transplanting[/b] research lets you dig up anima, gauranlen, polux, archean, and harbinger trees roots and all and replant them. A transplanted tree keeps its growth, so you can move it to another map or onto your ship. Its roots slowly die while out of the soil, so do not leave it uprooted for long.
+[*][b]Harmonic meditation[/b] research lets special trees, animus stones, and nature shrines ignore nearby buildings and take root under a roof. Trees still need enough light and warmth to grow.
+[*]Plant an [b]anima seed[/b] in rich soil to raise a young anima tree. Seeds are sold by orbital exotic traders and outlander exotic caravans.
+[/list]
+
+[h2]Closed-Water Aquaculture[/h2]
+
+[list]
+[*]Once [b]closed-water aquaculture[/b] is researched, only water bodies entirely within one engine's valid area receive a minimum 75-cell population factor and doubled cap. Water under overhead mountains or joined to natural water outside the area is excluded.
+[*]Culture [b]fish fry[/b] at a drug lab and release them into an empty pond. Each pack adds population equal to 50% of the water body's cap.
+[*]Empty waters receive a common species from the local biome; stocked waters keep their existing species.
+[*]Orbital aquaculture is still in development. For now, aquaculture works while landed in a biome that has fish.
+[/list]
+
+[h2]Outdoor Recreation Under Transparent Roofs[/h2]
+
+Stargazing, cloudwatching, and telescopes work under roofs that let light through. Transparent roofs from Simply More Roofs, Expanded Roofing, Stratum, and Raise The Roof are recognized.
+
+[h2]Compatibility Patches[/h2]
+
+Compatibility patches made by other modders. Thank you!
+
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3838032596]https://steamcommunity.com/sharedfiles/filedetails/?id=3838032596[/url]
+Dubs Compatability Patches (by Valadriel The Mad)
+Keeps painted garden terrain colors and edge fades intact when used with Dubs Paint Shop and GravTide, including during gravship travel.
+[/list]
+
+[h2]Required Mods[/h2]
+
+[list]
+[*]Harmony
+[*]Odyssey DLC
+[/list]
+
+[i]Other DLCs: their related content applies if installed, and is ignored if not. Supports RimWorld 1.6 and 1.7 unstable.[/i]

@@ -1,13 +1,16 @@
-# C# build intermediates
 [Oo]bj/
 [Bb]in/
 .vs/
+.claude/
+.agents/
+.codex/
+releases/
+.env*
 *.user
 *.suo
-
-# OS junk
+*.pdb
+*.log
+!archive/CHANGES.log
 Thumbs.db
 desktop.ini
-
-# Claude Code local settings
-.claude/
+__pycache__/

@@ -4,15 +4,17 @@
 
 지원되는 메카노이드 모드가 설치되어 있으면 특정 메카노이드들은 각자 고유한 효과를 가진 특수 우유를 생산합니다. 일부 우유는 강력한 버프를 제공하며, 메카노이드의 개성과 테마를 반영한 효과를 지니고 있습니다.
 
-Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는 Opus 4.7, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
 
 [h2]지원 모드[/h2]
 
 [list]
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 마젤란이 모성의 따스함이 담긴 우유를 생산합니다.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 스틸비비안이 분석 능력을 강화하는 우유를 생산합니다.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 스톰마리나가 항해 우유, 팬텀세일이 바닷내음 우유를 생산합니다. EX 파생형도 기본형과 같은 우유를 냅니다.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 솔티라이언이 사자의 용맹이 깃든 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3565656194]Silversol's Maidnoid[/url][/b] 테크 레기나가 채굴 능력을 높이는 심층 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 마젤란, 아주르트레일, 대거 레이븐, 셰퍼디가 각 계보와 역할에 맞는 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 스틸비비안과 그레이스 릿지가 분석 및 제작 능력을 높이는 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 스톰마리나, 팬텀세일, 세이렌이 항행·낚시·건설에 특화된 우유를 생산합니다. EX 파생형도 기본형과 같은 우유를 냅니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 솔티라이언과 솔티버스터가 같은 사자의 용맹 우유를 생산합니다.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773804692]Silversol's Magna Fortress[/url][/b] 비비안 EX가 스틸비비안과 같은 분석 우유를 생산합니다.
 [*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] 검은 염소가 칠흑빛 우유를 생산합니다.
 [*]더 많은 모드 지원 예정!
 [/list]
@@ -24,6 +26,7 @@ Equal Milking 모드에서 영감을 받아 제작되었습니다. 이 모드는
 [*]메카노이드마다 고유한 버프 우유 생산. 버프가 강력하기 때문에 주로 상위 티어 메카에게 적용됩니다.
 [*]우유를 마시면 건강 탭에 효과가 언제 끝나는지 남은 시간이 표시됩니다.
 [*]메카나이터들이 직접 착유 작업을 수행하며, 조련이 아닌 제작 스킬에 영향을 받습니다.
+[*]메카노이드에게서 우유 1개분을 바로 마실 수도 있습니다. 한 번 마실 때마다 착유 진행도가 약 33% 감소합니다.
 [*]모드 설정에서 착유 주기와 생산량을 조정할 수 있습니다.
 [*]한국어 / 영어 번역(AI) 포함
 [/list]
@@ -50,15 +53,17 @@ A framework mod that adds a milking system for mechanoids.
 
 When supported mechanoid mods are installed, certain mechanoids produce their own special milk with unique effects. Some milks provide powerful buffs that reflect each mechanoid's personality and theme.
 
-Inspired by the Equal Milking mod. This mod was developed with help from Claude Opus 4.7, Opus 5, and GPT 5.5.
+Inspired by the Equal Milking mod. This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
 
 [h2]Supported Mods[/h2]
 
 [list]
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] Magellan produces milk carrying motherly warmth.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] SteelVivian produces milk that enhances analytical ability.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] StormMarina's voyage milk and PhantomSail's sea-breeze milk. Their EX variants give the same milk as the base forms.
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] Sortie produces milk imbued with a lion's valor.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3565656194]Silversol's Maidnoid[/url][/b] Tech Regina produces deep-strata milk that improves mining.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] Magellan, Azurtrail, Dagger Raven, and Shepherdi produce milk reflecting their lineages and roles.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] SteelVivian and Grace Ridge produce milk that improves analysis and production.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] StormMarina, PhantomSail, and Seiren produce milk specialized for navigation, fishing, and construction. EX variants give the same milk as their base forms.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] Sortie and Sortie Buster produce the same milk imbued with a lion's valor.
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773804692]Silversol's Magna Fortress[/url][/b] Vivian EX produces the same analysis milk as SteelVivian.
 [*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] The Black Goat produces pitch-black milk.
 [*]More mods supported soon!
 [/list]
@@ -70,6 +75,7 @@ Inspired by the Equal Milking mod. This mod was developed with help from Claude 
 [*]Each mechanoid produces unique buff milk. Since the buffs can be powerful, only higher-tier mechs tend to qualify.
 [*]Drinking milk now shows the remaining time on the effect in the health tab.
 [*]Mechanitors perform the milking work themselves. Skill is based on Crafting, not Animals.
+[*]Colonists may also drink one unit directly from a mechanoid. Each drink reduces its milking progress by about 33%.
 [*]Adjustable milking interval and yield in mod settings.
 [*]Korean / English translation (AI) included
 [/list]
@@ -96,17 +102,19 @@ If you encounter any errors, please let me know in the comments. Mechanoid sugge
 
 当安装了受支持的机械族Mod时，特定的机械族将会产出各自具有独特效果的特殊乳汁。部分乳汁能提供强力的 Buff，且其效果均完美契合该机械族的个性和主题。
 
-本Mod的设计灵感源自 Equal Milking Mod。并在 Claude 4.7 Opus、Opus 5 与 GPT 5.5 的协助下开发完成。
+本Mod的设计灵感源自 Equal Milking Mod。并在 Claude Opus 5.5、Claude Fable 5.1、GPT Sol 6.1 与 GPT Astra 6 的协助下开发完成。
 
 虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737877891]Mod[/url]！
 
 [h2]已支持的Mod[/h2]
 
 [list]
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 麦哲伦（Magellan）会产出蕴含母性温暖的乳汁。
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 钢铁薇薇安（Steelvivian）会产出能增强分析能力的乳汁。
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 风暴玛丽娜（Stormmarina）会产出航海之乳，幽灵风帆（Phantomsail）会产出海风之乳。其 EX 衍生型产出与基础型相同的乳汁。
-[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 突击雄狮（SortieLion）会产出注入了雄狮勇猛精神的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3565656194]Silversol's Maidnoid[/url][/b] 科技雷吉娜（Tech Regina）会产出提升采矿能力的深层乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804]Silversol's Azurtrail[/url][/b] 麦哲伦、碧蓝航迹、匕首渡鸦与谢菲尔蒂会产出符合各自谱系和职责的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013]Silversol's Steelvivian[/url][/b] 钢铁薇薇安与格蕾丝·里奇会产出强化分析和生产能力的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559]Silversol's Stormmarina[/url][/b] 风暴玛丽娜、幽灵风帆与塞壬会产出分别强化航行、钓鱼和建造的乳汁。EX 衍生型与基础型产出相同的乳汁。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821]Silversol's SortieLion[/url][/b] 突击雄狮（SortieLion）与决战型会产出相同的雄狮勇猛之乳。
+[*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3773804692]Silversol's Magna Fortress[/url][/b] 薇薇安 EX 会产出与钢铁薇薇安相同的分析乳汁。
 [*][b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3315198652]The Black Goat[/url][/b] 黑山羊（The Black Goat）会产出漆黑之乳。
 [*]未来将支持更多Mod！
 [/list]

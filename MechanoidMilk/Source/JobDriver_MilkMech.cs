@@ -8,6 +8,7 @@ namespace MechanoidMilk
     public class JobDriver_MilkMech : JobDriver
     {
         private const int MilkingDuration = 400; // ~6.7 seconds at normal speed
+        private int forcedWaitJobLoadId = -1;
 
         private Pawn MechTarget => (Pawn)TargetThingA;
 
@@ -16,10 +17,18 @@ namespace MechanoidMilk
             return pawn.Reserve(MechTarget, job, 1, -1, null, errorOnFailed);
         }
 
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref forcedWaitJobLoadId, "forcedWaitJobLoadId", -1);
+        }
+
         protected override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
             this.FailOnDowned(TargetIndex.A);
+            this.FailOn(() => MilkTracker.Get == null || !MilkTracker.Get.CanBeMilked(MechTarget));
+            AddFinishAction(delegate { CleanupForcedWait(); });
 
             // 메이드 쪽으로 이동
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
@@ -41,6 +50,7 @@ namespace MechanoidMilk
                     Job waitJob = JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture);
                     waitJob.expiryInterval = MilkingDuration + 60; // 착유 시간 + 약간의 여유
                     MechTarget.jobs.StartJob(waitJob, JobCondition.InterruptForced, null, false, true, null, null, false, false);
+                    forcedWaitJobLoadId = MechTarget.CurJob?.loadID ?? -1;
 
                     // 착유자 방향을 바라보게
                     MechTarget.rotationTracker.FaceTarget(pawn);
@@ -61,11 +71,7 @@ namespace MechanoidMilk
             finishToil.defaultCompleteMode = ToilCompleteMode.Instant;
             finishToil.initAction = delegate
             {
-                // 대상 메이드의 Wait Job 즉시 종료 (다시 평소대로 행동)
-                if (MechTarget != null && MechTarget.jobs != null && MechTarget.CurJobDef == JobDefOf.Wait_MaintainPosture)
-                {
-                    MechTarget.jobs.EndCurrentJob(JobCondition.InterruptForced);
-                }
+                CleanupForcedWait();
 
                 MilkEntry entry = MilkRegistry.GetEntry(MechTarget.def);
                 if (entry == null)
@@ -82,15 +88,31 @@ namespace MechanoidMilk
                     return;
                 }
 
-                Thing milk = ThingMaker.MakeThing(milkDef);
-                milk.stackCount = entry.EffectiveMilkAmount;
-                GenPlace.TryPlaceThing(milk, pawn.Position, pawn.Map, ThingPlaceMode.Near);
-
-                // 착유 쿨다운 기록
                 MilkTracker tracker = MilkTracker.Get;
-                tracker?.RecordMilking(MechTarget);
+                int milkAmount = tracker?.TakeAllAvailableMilk(MechTarget) ?? 0;
+                if (milkAmount <= 0)
+                    return;
+
+                Thing milk = ThingMaker.MakeThing(milkDef);
+                milk.stackCount = milkAmount;
+                GenPlace.TryPlaceThing(milk, pawn.Position, pawn.Map, ThingPlaceMode.Near);
             };
             yield return finishToil;
+        }
+
+        private void CleanupForcedWait()
+        {
+            if (MechTarget != null
+                && !MechTarget.Destroyed
+                && MechTarget.jobs != null
+                && MechTarget.CurJobDef == JobDefOf.Wait_MaintainPosture
+                && MechTarget.CurJob != null
+                && MechTarget.CurJob.loadID == forcedWaitJobLoadId)
+            {
+                MechTarget.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+
+            forcedWaitJobLoadId = -1;
         }
     }
 }

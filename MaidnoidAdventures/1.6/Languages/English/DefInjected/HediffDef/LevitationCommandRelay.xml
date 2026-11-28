@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <MaidnoidAdventures_LevitationCommandRelayImplant.label>psychic levitation command relay</MaidnoidAdventures_LevitationCommandRelayImplant.label>
-  <MaidnoidAdventures_LevitationCommandRelayImplant.description>An implant that relays a levitation field through a mechlink's psychic network. Mechanoids directly overseen by the wearer ignore movement delays from terrain and passable buildings, and plan their paths with that effect in mind. It does not let them cross impassable terrain or walls.</MaidnoidAdventures_LevitationCommandRelayImplant.description>
-  <MaidnoidAdventures_LevitationCommandRelayImplant.descriptionShort>Relays levitation movement to directly overseen mechanoids.</MaidnoidAdventures_LevitationCommandRelayImplant.descriptionShort>
-  <MaidnoidAdventures_LevitationCommandLink.label>levitation command link</MaidnoidAdventures_LevitationCommandLink.label>
-  <MaidnoidAdventures_LevitationCommandLink.description>The current overseer's psychic levitation command relay is supplying this mechanoid with a levitation field. It ignores movement delays from terrain and passable buildings and does not trigger traps. It cannot cross impassable terrain or walls.</MaidnoidAdventures_LevitationCommandLink.description>
-  <MaidnoidAdventures_LevitationCommandLink.descriptionShort>Receiving a levitation field from the overseer's relay.</MaidnoidAdventures_LevitationCommandLink.descriptionShort>
-</LanguageData>

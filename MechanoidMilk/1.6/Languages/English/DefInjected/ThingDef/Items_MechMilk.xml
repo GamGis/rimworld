@@ -16,5 +16,25 @@
   <MechMilk_PhantomSail.description>"You know, I could give you something even better~"\nA milk extracted from ST-04 PhantomSail, Silversol's strike captain. Fishing data accumulated from her peacetime hobby is encoded into the nano-particles, granting the drinker a temporary intuition for detecting rare aquatic life beneath the surface. StormMarina might shriek again if she hears about it, but PhantomSail couldn't care less.</MechMilk_PhantomSail.description>
 
   <MechMilk_Sortie.label>Sortie's valor milk</MechMilk_Sortie.label>
-  <MechMilk_Sortie.description>"Milk's good for you, y'know! Just trust this big sis! Wanna take a picture together?"\nA milk extracted from ST-01 Sortie, First Maidchief of Silversol Heavy Industries. The enhancement nano-particles extracted from her military combat module simultaneously raise the drinker's pain threshold, vision, and mobility. One sip is enough to briefly feel like a member of the Lionheart Squad.</MechMilk_Sortie.description>
+  <MechMilk_Sortie.description>"Milk's good for you, y'know! Just trust this big sis! Wanna take a picture together?"\nA milk extracted from ST-01 Sortie, First Maidchief of Silversol Heavy Industries. The enhancement nano-particles extracted from her military combat module simultaneously raise the drinker's pain threshold, shooting and melee accuracy, vision, and mobility. One sip is enough to briefly feel like a member of the Lionheart Squad.</MechMilk_Sortie.description>
+
+  <MechMilk_GraceRidge.label>Grace Ridge's chocolate milk</MechMilk_GraceRidge.label>
+  <MechMilk_GraceRidge.description>"I made it chocolate... Plain would be boring."
+Milk extracted from ST-07 Grace "Handler" Ridge, head of technical development aboard the SteelVivian, and flavored like her favorite chocolate drink. Fine-work nanites accelerate hand movements and process decisions, improving general crafting and mechanoid repair.</MechMilk_GraceRidge.description>
+
+  <MechMilk_Seiren.label>Seiren's breakthrough milk</MechMilk_Seiren.label>
+  <MechMilk_Seiren.description>"Good! Drink up and let's move. Walls, roofs, whatever. Just finish it fast!"
+Energetic milk extracted from Seiren, co-pilot of StormMarina's fleet. Worksite nanites assist spatial judgment and movement, improving construction speed and mobility.</MechMilk_Seiren.description>
+
+  <MechMilk_TechRegina.label>Tech Regina's deep-strata milk</MechMilk_TechRegina.label>
+  <MechMilk_TechRegina.description>"Mining efficiency will increase. ...That is sufficient."
+Heavy milk extracted from ST-03 Tech Regina. Vibration-analysis data from her days as a Silversol mining robot, before she became a humanoid maid, is carried in its nanites, improving the speed and yield of mining and deep drilling.</MechMilk_TechRegina.description>
+
+  <MechMilk_Shepherdi.label>Shepherdi's rescue milk</MechMilk_Shepherdi.label>
+  <MechMilk_Shepherdi.description>"You don't have to drink it in a hurry."
+Gentle milk extracted from Shepherdi, commander of Company 002 and a specialist in emergency protection and rescue. Nanites that assist vital-sign reading and casualty transport improve tending speed, tending quality, and carrying capacity.</MechMilk_Shepherdi.description>
+
+  <MechMilk_Azurtrail.label>Azurtrail's trade milk</MechMilk_Azurtrail.label>
+  <MechMilk_Azurtrail.description>"Hehe, if we had to name a price, this would be quite the luxury, wouldn't it?"
+Milk extracted from ST-02 Azurtrail, Second Maidchief of Silversol. Trade data gathered across countless ports and caravans is inscribed in its nanites, improving the drinker's ability to read intentions and secure favorable prices.</MechMilk_Azurtrail.description>
 </LanguageData>

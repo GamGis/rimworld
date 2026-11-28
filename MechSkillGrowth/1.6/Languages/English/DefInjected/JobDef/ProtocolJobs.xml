@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MSG_AnalyzeProtocol.reportString>being analyzed for protocols.</MSG_AnalyzeProtocol.reportString>
+  <MSG_AssembleProtocolCore.reportString>assembling a protocol core.</MSG_AssembleProtocolCore.reportString>
+  <MSG_InstallProtocolCore.reportString>installing mech protocols.</MSG_InstallProtocolCore.reportString>
+</LanguageData>

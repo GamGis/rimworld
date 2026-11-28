@@ -48,4 +48,20 @@
       </li>
     </stages>
   </ThoughtDef>
+  <ThoughtDef>
+    <defName>MechLovers_LoverGreeting</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <socialTargetDevelopmentalStageFilter>Baby, Child, Adult</socialTargetDevelopmentalStageFilter>
+    <stages>
+      <li>
+        <label>연인의 인사</label>
+        <description>연인이 먼저 다가와 말을 걸어 주었다. 짧은 신호음 하나에 하루가 조금 가벼워졌다.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+        <baseOpinionOffset>3</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

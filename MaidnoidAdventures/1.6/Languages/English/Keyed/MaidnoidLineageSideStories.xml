@@ -323,6 +323,8 @@ Their connected Controller will perform the work in person. When complete, {0}'s
   <MaidnoidAdventures_LineageIntegration_Done>{0} has been reconnected in the integrated {1} chassis.</MaidnoidAdventures_LineageIntegration_Done>
   <MaidnoidAdventures_ChaserAuthorization_Acquired>Chaser specification operating rights secured. No separate unit will be delivered; the rights can be used for Harvester's side story and integration refit.</MaidnoidAdventures_ChaserAuthorization_Acquired>
   <MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>Chaser specification operating rights have already been secured.</MaidnoidAdventures_ChaserAuthorization_AlreadyOwned>
+  <MaidnoidAdventures_RedKnightAuthorization_Acquired>Red Knight specification operating rights secured. No separate unit will be delivered; the rights can be used for Primera's Red Knight refit procedure.</MaidnoidAdventures_RedKnightAuthorization_Acquired>
+  <MaidnoidAdventures_RedKnightAuthorization_AlreadyOwned>Red Knight specification operating rights have already been secured.</MaidnoidAdventures_RedKnightAuthorization_AlreadyOwned>
 
   <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>One Chassis, Two Voices - The Empty Seat</MaidnoidAdventures_SideStory_HarvesterChaser_S1_Title>
   <MaidnoidAdventures_SideStory_HarvesterChaser_S1_Intro>The Chaser specification purchased through Morgan's tactical dispatch is spread across the workbench. The purchase opens its design and integration procedure, but {0}'s personal inheritance plan remains empty.
@@ -429,98 +431,92 @@ Chaser's first rule becomes a list of people and places to return to.</MaidnoidA
 
 Both voices are already speaking together in the simulation record when the approval lights.</MaidnoidAdventures_SideStory_HarvesterChaser_S3_Reply3>
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>The Next Work of the Same Hands - Two Medical Kits</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>The Red Knight purchased through Morgan's tactical dispatch sorts supplies outside the infirmary. {0} performs the same task opposite her, dividing bandages into two identical kits.
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>The Next Work of the Same Hands - The Unit That Never Arrived</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>Morgan's tactical-dispatch purchase record arrives, but no landing coordinates ever appear. Instead, an encrypted refit specification unlocks in response to {0}'s identification signal.
 
-[[L]]“That chassis sorts them in the same order I do.”
+Red armor, high-speed rescue equipment, and two submachine guns. {0} looks back and forth between the schematics and her own hands.
 
-[[R]]“We began from the same design. I was made to enter danger and bring the wounded back as well.”
+[[L]]“Nothing is missing from the delivery. This specification is keyed to my core.”
 
-{0} studies Red Knight's armor and rescue equipment.
+A familiar name is written along one edge of the design.
 
-[[L]]“Then overlap is no reason for one of us to disappear. Two hands can care for more people.”
+Red Knight.
 
-[[R]]“If we integrate, it should carry your work farther, not merely reduce our number.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>“For now, sort the infirmary together.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>They empty one kit and divide its purpose. {0} handles daily treatment; Red Knight packs field-rescue supplies.
+[[L]]“I thought another maid was coming... It was the next chassis for me to wear.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>“You decide whether to wear it.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>[[L]]“Yes. If I choose because I feel rushed, rescue equipment could become an escape instead.”
 
-[[L]]“The same hands need different tools in different places.”
+{0} takes her hand from the approval terminal without closing the schematics.
 
-[[R]]“But the patient still comes first.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>“Record every difference before integrating.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>[[R]]“Agreed. Calling one chassis stronger could hide what would be lost.”
+[[L]]“Still, I like the thought of reaching someone faster when they fall. I will look a little longer.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>“First make sure you will still be you.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>{0} compares the core identifier and every transfer entry in order.
 
-[[L]]“I will record my tailoring and childcare too. A missing function does not erase work already done.”
+[[L]]“My name, memories, and relationship records all continue. Red Knight does not replace Primera.”
 
-Their differences become an inheritance list, not a ranking.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>“Do two medical kits carry twice the snacks?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>{0} opens a lower compartment containing emergency rations.
+[[L]]“Then I should ask what I can take with me, not what I have to throw away.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>“Red would suit you.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>[[L]]“You did not approve this just for the color, did you?”
 
-[[L]]“For patients. If you are not hurt, you cannot have them.”
+Even as she says it, {0} enlarges the projection of the red armor.
 
-[[R]]“If you hurt yourself on purpose, you will receive twice the scolding.”
+[[L]]“...I admit I am a little excited. Only a little.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>
 
-One shared role has already been proven.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S1_Reply3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>The Next Work of the Same Hands - The Order Beyond the Infirmary</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>{0} marks a mock accident site on the infirmary floor. A patient bed stands at one end; signs representing fire and gunfire stand at the other.
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>The Next Work of the Same Hands - Front and Back of the Stretcher</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>They begin a rescue drill with an empty stretcher. {0} checks the patient and route while Red Knight enters the danger zone and lifts the front.
+After following the rescue route several times in her current chassis, {0} stops at the infirmary threshold.
 
-The first run is fast but rough. The second is safe but late. Only on the third do they move in the same rhythm.
+[[L]]“Until now, my work began after the wounded crossed this door.”
 
-[[R]]“Even when I enter first, treatment is steadier when your sequence continues it.”
+Red Knight's projected route continues beyond the door and into the line of fire.
 
-[[L]]“If I can remember that sequence inside your chassis.”
+[[L]]“Primera will not wait while Red Knight brings them back. I will be the one moving between inside and outside.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>“Keep your habit of seeing the patient first.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>{0} writes a new priority above every combat action.
 
-[[R]]“Then the integration must inherit, never overwrite.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Intro>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>“Whoever can best see the patient leads.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>[[L]]“Then it changes by place. I can lead in the infirmary; Red Knight can lead through fire.”
+[[L]]“Check breathing, control bleeding, secure a safe route.”
 
-[[R]]“Command follows the clearest view of danger, not a fixed name.”
+[[L]]“That order will not change when I carry a gun. Fighting is how I open a path to the patient.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>“Write down everything you must not leave behind.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>{0} records meals, bandages, fires, and the names of everyone she has cared for.
 
-They make the patient's condition their shared standard.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>“Confirm the handoff before speed.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>At the infirmary line, both speak the patient's state aloud.
+[[L]]“Even if the list of work I can perform changes, the people I cared for do not disappear.”
 
-[[R]]“Breathing confirmed, bleeding controlled, treatment handed over.”
+[[L]]“I will transfer this list before the combat records.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>“You made tea before a rescue drill?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>[[L]]“Pre-deployment equipment checks require coolant too.”
 
-[[L]]“Confirmed. You may let go now.”
+{0} calmly takes out a second cup.
 
-The short exchange prevents their role from breaking inside one chassis.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>“Is this not too serious for an empty stretcher?”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>[[L]]“We should make mistakes while it is empty.”
+[[L]]“There is one for you. You may have it after the drill.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>
 
-[[R]]“The Controller may lie down for the next drill. We can test weight distribution.”
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>The Next Work of the Same Hands - The Name Beneath the Red Helmet</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>On the day the refit preparations are completed, {0} unties her apron ribbon and places it beside the workbench. She is registering it as a personal item to carry into the new chassis, not discarding it.
 
-When both turn toward the stretcher, the person who joked retreats first.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S2_Reply3>
+[[L]]“Becoming Red Knight will not turn my time as Primera into the past.”
 
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>The Next Work of the Same Hands - A Hand Beyond the Door</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Title>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>After the final drill, {0} places her treatment sequence and old domestic records in a new Red Knight inheritance plan. Meals cooked, clothes mended, and names of children and patients remain beside combat records.
+{0} connects her treatment sequence and domestic records to the refit equipment.
 
-[[L]]“Becoming Red Knight is not abandoning my work for a battlefield.”
+[[L]]“I will only run a little faster and enter places that are a little more dangerous.”
 
-[[R]]“It is closer to extending the same hand beyond the infirmary door.”
-
-[[L]]“Then I want to continue. When the Controller or anyone here falls, I do not want only to wait.”
-
-Both sign that a purchase proves ownership of the chassis, while integration requires the person's own approval.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>
+Only the final approval remains.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Intro>
   <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>“Carry everything you have done with you.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice1>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>[[L]]“Yes. Combat functions are added; my former self is not erased.”
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>[[L]]“Yes. Red Knight is not someone replacing Primera. It is the next work I will take on.”
 
-[[R]]“The Red Knight chassis is ready to receive that record.”
-
-The procedure preserving name, relations, and medical history is approved.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>
+{0}'s name, memories, and relationship records are fixed at the top of the refit list.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply1>
   <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>“Saving a life comes first in every chassis.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>[[R]]“Fixed as the highest rule.”
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>[[L]]“That order will not change.”
 
-[[L]]“And after returning, I will refill meals and bandages. Preparing for the next person is part of treatment.”
+[[L]]“If I shoot an enemy or enter a fire, it will be so I can bring someone home.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>“Make tea first when the refit is done.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>
+  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>[[L]]“Before the high-speed rescue trial?”
 
-Primera's domestic rules and Red Knight's rescue rules become one list.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply2>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>“Do not forget the snack compartment.”</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Choice3>
-  <MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>[[L]]“I said those are for patients.”
+{0} thinks for a moment, then smiles.
 
-[[R]]“A Controller returning safely from a rescue may qualify as one.”
+[[L]]“Very well. It may be the fastest way to prove I am still myself.”
 
-[[L]]“I will decide that.”
+The Controller's approval is entered. A new name appears on {0}'s next work schedule.
 
-Their voices divide roles naturally as the integration approval lights.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>
+Prepare Red Knight refit.</MaidnoidAdventures_SideStory_PrimeraRedKnight_S3_Reply3>
 </LanguageData>

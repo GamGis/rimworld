@@ -4,4 +4,6 @@
   <MaidnoidAdventures_FallbackEMIJammer.description>An enemy wide-area jammer cutting electrical grids and route communications.</MaidnoidAdventures_FallbackEMIJammer.description>
   <MaidnoidAdventures_FallbackToxicJammer.label>wide-area toxic spewer</MaidnoidAdventures_FallbackToxicJammer.label>
   <MaidnoidAdventures_FallbackToxicJammer.description>An enemy toxic spewer blanketing the regional route in toxic fallout.</MaidnoidAdventures_FallbackToxicJammer.description>
+  <MaidnoidAdventures_AzurToxicRouteSalvage.label>salvage stock</MaidnoidAdventures_AzurToxicRouteSalvage.label>
+  <MaidnoidAdventures_AzurToxicRouteSalvage.description>Maintenance materials left behind at the blockade outpost.</MaidnoidAdventures_AzurToxicRouteSalvage.description>
 </LanguageData>

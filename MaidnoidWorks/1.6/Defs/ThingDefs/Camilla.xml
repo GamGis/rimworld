@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Camilla: medium specialist (Nursing). A sanguophage's attendant: her parasol opens whenever she
+       stands in sunlight and shades UV-sensitive allies nearby, and she alone makes blood wine. -->
+  <ThingDef ParentName="MW_WorkerBase">
+    <defName>MW_Camilla</defName>
+    <label>카밀라</label>
+    <description>카밀라는 노크턴 웍스 요양부에서 생귀오파지 주인의 전속 시중을 맡도록 만든 흡혈귀형 메이드노이드입니다. 고전 흡혈귀 소설 『카르밀라』에서 이름을 따온 귀부인형 모델로, 피를 마시는 쪽이 아니라 피를 내는 쪽입니다. 혈액팩 관리와 낮 외출 수행, 죽음안식 준비를 맡습니다.\n\n우아하고 느긋해서 서두르는 일이 없지만 시중에는 빈틈이 없습니다. 본인은 메카노이드라 햇빛이 아무렇지 않은데도 늘 그늘 쪽으로 걷습니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Camilla/Camilla_east</uiIconPath>
+    <statBases>
+      <MechEnergyUsageFactor>1.2</MechEnergyUsageFactor>
+      <BandwidthCost>2</BandwidthCost>
+      <MoveSpeed>3.4</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1.3</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <baseBodySize>0.85</baseBodySize>
+      <mechFixedSkillLevel>14</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Doctor</li>
+        <li>Hauling</li>
+        <li>MW_MaidSpecialty</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Doctor>1</Doctor>
+        <Hauling>2</Hauling>
+        <MW_MaidSpecialty>3</MW_MaidSpecialty>
+      </mechWorkTypePriorities>
+    </race>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileCamilla</profile>
+      </li>
+      <li Class="MaidnoidWorks.CompProperties_ParasolAttendance">
+        <radius>2.9</radius>
+        <shadeHediff>MW_ParasolShade</shadeHediff>
+        <genes>
+          <li>UVSensitivity_Mild</li>
+        </genes>
+        <parasolNodes>
+          <!-- The parasol texture is a 1536 canvas centred on the 1024 body canvas, so its mesh is
+               1.5 times the body's draw size (1.75) and it needs no offset. -->
+          <li>
+            <debugLabel>Camilla parasol</debugLabel>
+            <workerClass>MaidnoidWorks.PawnRenderNodeWorker_Parasol</workerClass>
+            <texPath>Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol</texPath>
+            <pawnType>Any</pawnType>
+            <overrideMeshSize>(2.625, 2.625)</overrideMeshSize>
+            <drawData>
+              <dataNorth><layer>80</layer></dataNorth>
+              <dataEast><layer>-5</layer></dataEast>
+              <dataSouth><layer>-5</layer></dataSouth>
+              <dataWest><layer>-5</layer></dataWest>
+            </drawData>
+          </li>
+        </parasolNodes>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind">
+    <defName>MW_Camilla</defName>
+    <label>카밀라</label>
+    <race>MW_Camilla</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Camilla/Camilla</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Camilla/Camilla</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="MediumMechanoidRecipe">
+    <defName>MW_GestateCamilla</defName>
+    <label>카밀라 배양</label>
+    <description>카밀라 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>LargeMechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    <gestationCycles>2</gestationCycles>
+    <products>
+      <MW_Camilla>1</MW_Camilla>
+    </products>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>ComponentIndustrial</li></thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Cloth</li></thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>SubcoreRegular</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Camilla</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileCamilla</defName>
+    <label>카밀라</label>
+    <description>카밀라는 노크턴 웍스 요양부에서 생귀오파지 주인의 전속 시중을 맡는 흡혈귀형 메이드노이드입니다. 낮에는 양산을 받쳐 들고 따라다니고, 저녁에는 블러드 와인을 내옵니다. 오늘의 빈티지가 정착민 B형이라는 식의 농담을 태연하게 던집니다.\n\n위에란과는 죽음안식 관을 누가 관리하느냐로 티격태격합니다. 위에란은 관이니까 장례 담당 일이라고 하고, 카밀라는 주인님은 돌아가신 게 아니라 주무시는 거라고 받아칩니다. 와인은 이졸데에게 차갑게 식혀 달라고 부탁합니다.</description>
+    <department>MW_Nursing</department>
+    <pawnKind>MW_Camilla</pawnKind>
+    <gestationRecipe>MW_GestateCamilla</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Camilla/Camilla_south</portraitPath>
+    <role>생귀오파지 전속 시중 기체</role>
+    <greeting>햇살이 꽤 짓궂네요. 제 그늘로 들어오시지요.</greeting>
+    <grade>중형 전문형</grade>
+    <talent>양산 시중</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/ParasolAttendance</talentIconPath>
+    <talentDescription>자동으로 적용되는 능력입니다. 낮에 실외에 있으면 양산을 펼치고, 반경 3칸 안에서 햇빛을 받는 아군 중 약한 자외선 민감 유전자를 가진 이(생귀오파지 등)는 햇빛 때문에 느려지지 않고 햇빛 불쾌감도 받지 않습니다. 또한 카밀라만 조리대에서 블러드 와인을 만들 수 있습니다. 블러드 와인은 헤모젠을 25 채우고(혈액팩은 20), 마신 쪽의 기분을 1일 동안 5 올립니다. 헤모젠이 부족한 이는 혈액팩보다 블러드 와인을 먼저 찾습니다.</talentDescription>
+    <sortOrder>55</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <HediffDef>
+    <defName>MW_ParasolShade</defName>
+    <label>양산 그늘</label>
+    <description>카밀라의 양산 그늘 아래에 있어 햇빛 때문에 몸이 둔해지지 않고 불쾌하지도 않습니다. 그늘을 벗어나면 곧 사라집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75, 0.6, 0.9)</defaultLabelColor>
+    <stages>
+      <li>
+        <!-- Cancels mild UV sensitivity's 0.9 move speed factor in sunlight. -->
+        <statFactors>
+          <MoveSpeed>1.1111</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300</disappearsAfterTicks>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- Blood wine: a hemogen pack served in a glass. Only Camilla makes it. -->
+  <ThingDef>
+    <defName>MW_BloodWine</defName>
+    <label>블러드 와인</label>
+    <description>카밀라가 혈액팩을 베리와 함께 와인잔에 격식 있게 담아낸 음료입니다. 헤모젠 체질인 이가 마시면 혈액팩보다 헤모젠을 조금 더 채우고 1일 동안 기분이 좋아집니다. 헤모젠 체질이 아니면 아무 효과가 없습니다. 헤모젠이 부족한 이는 혈액팩보다 이것을 먼저 찾습니다.</description>
+    <category>Item</category>
+    <thingClass>ThingWithComps</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>true</useHitPoints>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <selectable>true</selectable>
+    <stackLimit>10</stackLimit>
+    <tickerType>Rare</tickerType>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <alwaysHaulable>true</alwaysHaulable>
+    <pathCost>14</pathCost>
+    <resourceReadoutPriority>Last</resourceReadoutPriority>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <graphicData>
+      <texPath>Things/Item/MaidnoidWorks/BloodWine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <DeteriorationRate>5</DeteriorationRate>
+      <Mass>0.6</Mass>
+      <Flammability>0.7</Flammability>
+      <Nutrition>0.1</Nutrition>
+      <Beauty>0</Beauty>
+      <MarketValue>12</MarketValue>
+    </statBases>
+    <thingCategories>
+      <li>Foods</li>
+    </thingCategories>
+    <ingestible>
+      <foodType>Fluid</foodType>
+      <preferability>DesperateOnly</preferability>
+      <canAutoSelectAsFoodForCaravan>false</canAutoSelectAsFoodForCaravan>
+      <nonDrugIngestibleWithoutFoodNeed>true</nonDrugIngestibleWithoutFoodNeed>
+      <specialThoughtDirect>MW_DrankBloodWine</specialThoughtDirect>
+      <ingestSound>HemogenPack_Consume</ingestSound>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_OffsetHemogen">
+          <offset>0.25</offset>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+  <ThoughtDef>
+    <defName>MW_DrankBloodWine</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <requiredGenes>
+      <li>Hemogenic</li>
+    </requiredGenes>
+    <stages>
+      <li>
+        <label>블러드 와인을 마심</label>
+        <description>카밀라가 따라 준 한 잔이었다. 혈액팩과는 격이 다르다.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <RecipeDef>
+    <defName>MW_MakeBloodWine</defName>
+    <label>블러드 와인 만들기</label>
+    <description>혈액팩 하나를 베리와 함께 와인잔에 담아 블러드 와인을 만듭니다. 카밀라만 만들 수 있습니다.</description>
+    <jobString>블러드 와인 만드는 중.</jobString>
+    <requiredGiverWorkType>MW_MaidSpecialty</requiredGiverWorkType>
+    <workAmount>600</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs><li>HemogenPack</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>RawBerries</li></thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HemogenPack</li>
+        <li>RawBerries</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <MW_BloodWine>1</MW_BloodWine>
+    </products>
+    <displayPriority>206</displayPriority>
+  </RecipeDef>
+</Defs>

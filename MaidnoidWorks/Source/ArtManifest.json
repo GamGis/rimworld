@@ -1,0 +1,842 @@
+[
+  {
+    "Character": "Elma",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elma/Elma_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_south.png",
+    "SHA256": "827AB0423502B59998E98C1BCF580962D706BFD65083F414A6B649A5D4FE6E99",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Elma",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elma/Elma_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_west.png",
+    "SHA256": "E87FEBF72E4B3175BDF9EAAFE58BFF75C918850E89C5A6CAEEAD4CD7AB14ADC5",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Elma",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elma/Elma_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_east.png",
+    "SHA256": "F864D915E4D89BC8778E358723AA7D89C04F49DEEB32FBC0DAE19A05CB5A8090",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Elma",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elma/Elma_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_north.png",
+    "SHA256": "99E89D660005296BE45403E7C5D042EDFB47A385BCBD7FD9B353147A0BB2DA66",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Rose",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Rose/Rose_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_south.png",
+    "SHA256": "C829D47BE64514C6F298192539ED29C36A66529B358AAA2D676ABC03F608A85B",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Rose",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Rose/Rose_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_west.png",
+    "SHA256": "08E8C1B2056CC624CE033845FA2018132E518CE0166B8E3E1436823BFDB2F4A1",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Rose",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Rose/Rose_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_east.png",
+    "SHA256": "3A74900ACD26C9FD59D0AB013D6C4D1D80EE6A894244096448123918F9F8EF38",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Rose",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Rose/Rose_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_north.png",
+    "SHA256": "BC8E91963C42DB11716B9F1D44A9F5C9CE11BEABDE139C1BFFEE6EB71BADBCF5",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Amber",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Amber/Amber_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_south.png",
+    "SHA256": "6F8DCCF11C1AD63B79D90A5BAD4402BAF3050A26D040A4E5D214E0C4BCFA5745",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Amber",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Amber/Amber_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_west.png",
+    "SHA256": "A4DEB66E78ED37B3958F4D730BC99DEF51E6DAD61B6985AF84C675729D289F53",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Amber",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Amber/Amber_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_east.png",
+    "SHA256": "ABC05D153AFA4B8872FB4F1C5E71AD05587B3C26963DE9023F5205759F95A6FE",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Amber",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Amber/Amber_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_north.png",
+    "SHA256": "E45189494265669D068F49F5AD519E5E95C8EE6DE3D0A41D0B76B9BC36D8E7A6",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Neve",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Neve/Neve_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_south.png",
+    "SHA256": "F92D46B31D6FD0A209AB52E5A351ACB0C170F76648E46D0AE41C6A14B41ACE62",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Neve",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Neve/Neve_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_west.png",
+    "SHA256": "E50838CB7056B064450D4E63F11A55837897101CE09700D9C39AA3F9DE9A585B",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Neve",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Neve/Neve_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_east.png",
+    "SHA256": "6F24C932C6B8CC69E5BF045E3282F022CB3085C552FE864E8C4B9C767789A71E",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Neve",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Neve/Neve_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_north.png",
+    "SHA256": "6993464D909F8C637654C18054729ECBCA85CEB9DEE874A9C5C91B0FB73A50F3",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Caldra",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_south.png",
+    "SHA256": "C14E5AD4CE14855C0667DE2B15AB1CFC56BF4DEE0E91048214A3A0F1658C10C1",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Caldra",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_east.png",
+    "SHA256": "CD545F07AC911FB569E3A489386C5DB137342B0C90B39155E95C7A8060A1CE51",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Caldra",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_north.png",
+    "SHA256": "75E398CFE00EE441CC566CD9ECCDB51095B57B83E084D8601CF47E451F67969C",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Morta",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Morta/Morta_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_west.png",
+    "SHA256": "C9C780E02638475151F444BB842D5140AB3EC845B74D8408C6A4AFF11F5CCAB0",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Morta",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Morta/Morta_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_east.png",
+    "SHA256": "BF08F4C9502898CFEC0EA2F0CEFCEB67201D3ABF6BC341D20E9472BDCEE068B6",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Elua",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elua/Elua_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_west.png",
+    "SHA256": "DB5E3809BE052E3FC491D8F15803EDDECEDAF51FA9031A74654D7F28E531DA23",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Elua",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elua/Elua_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_east.png",
+    "SHA256": "5791EF29212CFF1C164B65A51DF9B229EFE2651EA998B1D78C4ED566CF36AA98",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Morta",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Morta/Morta_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_south.png",
+    "SHA256": "1930265F62A988420B25D4167419AEC49319FD22035023107FA41969A33F084C",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Elua",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elua/Elua_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_south.png",
+    "SHA256": "62B16D5D328BCE5F4036338B2C1226945573CA89E0F9D356889ED01AC77617CA",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Nephra",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nephra/Nephra_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_south.png",
+    "SHA256": "8B57FA9983CC79D65C43F2DCCEA3843338A7D75A1BCD600C42FDA75AC16C9044",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Nephra",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nephra/Nephra_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_east.png",
+    "SHA256": "B67E9A4ADEEEA92F1AA82B1001FEAB2161B12DB9927F9BF735A486FFD031950D",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Nephra",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nephra/Nephra_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_west.png",
+    "SHA256": "1B322A628F065B832AA144D6600F53C60269BA794FCA4E094A6368C6F2CB038A",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Lucia",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lucia/Lucia_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_south.png",
+    "SHA256": "CBE348DD73694AB91A932B43B02FB0307265A0ED11EA416FA2E96CF85061BCBC",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Lucia",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lucia/Lucia_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_east.png",
+    "SHA256": "1D43B664B1EA41C4D83652C0F1B6BC8480907FF7BC6C41245D4D5FBF11F94C7C",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Lucia",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lucia/Lucia_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_west.png",
+    "SHA256": "092CB23214CF54D4CF64678849DF242AC055B314BFABAA917AADE6EE063D29EF",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Lunette",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lunette/Lunette_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_south.png",
+    "SHA256": "154651185758ABC6EC06460805A0D16C3E6033161E0C99DF302995A2AE793D7E",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Lunette",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lunette/Lunette_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_east.png",
+    "SHA256": "B914555B06DFCD05137AD3CD8DB43D79363F8BC0EDEEF0EE591F858B321FB52B",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Lunette",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lunette/Lunette_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_west.png",
+    "SHA256": "E199D1225D04AAD92E3CCB3893C4FDB67255682A35BBF9815E91F42F633AB690",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Nerine",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nerine/Nerine_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_south.png",
+    "SHA256": "7404595508BD64A7FC23CA4E3ED32AB1B1399E7386A53C90C2B9AA676168EB19",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Nerine",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nerine/Nerine_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_east.png",
+    "SHA256": "C6840EFA808D8BFF3CFB55D5BF22D4E7B7A3B2C3A12446DE6B180BA69371B2ED",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Nerine",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nerine/Nerine_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_west.png",
+    "SHA256": "635CAA321658FB57A654DE0E7FC5C7D80BF1A24A5078D999A0F22DDC613D9784",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Cordelia",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Cordelia/Cordelia_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_south.png",
+    "SHA256": "D4E1B1F5EE5705749927088DA1D528C459BEC72AE0AAB9B52845886609606BEC",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Cordelia",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Cordelia/Cordelia_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_east.png",
+    "SHA256": "A22A55717F0C45B92FEA56612ABD69097FEC8A8F65A342FB90AD62223F4DB473",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Cordelia",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Cordelia/Cordelia_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_west.png",
+    "SHA256": "27693555D30286E552B838E3EF74D55124682040695BBC74D15BE9F953A51048",
+    "Note": "2026-11-08 side aligned to front height and hem by uniform scaling of the existing art."
+  },
+  {
+    "Character": "Nephra",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nephra/Nephra_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_north.png",
+    "SHA256": "9F9DDD4506346EBCC534BF41A6D78A83ED5D7A939B10A58E0955BE1854E66115",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Morta",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Morta/Morta_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_north.png",
+    "SHA256": "6C6C4F3E20FC8B4B4AD8E93DE882BF64559416F723FEAC77F1E94AA71B32F99A",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Elua",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elua/Elua_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_north.png",
+    "SHA256": "BF0C3D765B6373234EE0088F7C0682D19DF6AB075BE69153CDB058CF8E2CBF6C",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Lucia",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lucia/Lucia_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_north.png",
+    "SHA256": "11E16D613FEBE0EEF6F0672B68604470DB2055BE90C0E7F805883F9FABCE2DF0",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Lunette",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lunette/Lunette_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_north.png",
+    "SHA256": "E3260211C0D5D9924B1A481B845967F78FC5E1E026EEF9DFDD462658B4D87315",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Nerine",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nerine/Nerine_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_north.png",
+    "SHA256": "81BFADC2E4E8DDDACD1A05753C74DED891F8293CEAFC3EC2E255A3BCD2D357EE",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Cordelia",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Cordelia/Cordelia_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_north.png",
+    "SHA256": "F92CD58156898DB00D37722DEE7ACFC00F9B050CBB5E5667143E0C60245F2F88",
+    "Note": "2026-11-07 user-approved Caldra finish / series style refresh. 1024 transparent, fixed mirrored common side body plus existing side-specific accessory layers. Generated geometry is not claimed pixel-identical to prior art."
+  },
+  {
+    "Character": "Corvina",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_south.png",
+    "SHA256": "852D5F34F1C25A44FB7DE4014E21AA0653C8C3AEAA6515D551788780CD5E63B8",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "Corvina",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_east.png",
+    "SHA256": "B730D9128FB4E5DB96978EBE5D8BDDFE4868BB70A45ABA10D8B30088FA21DA16",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "Corvina",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_west.png",
+    "SHA256": "C16319EB72159B71F9BA48C5197971EF70F4F3791E5B2F868B2172F43F02B22B",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "Corvina",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_north.png",
+    "SHA256": "C7EFFCB5A1003678302D60201D504457D6CD53B915A28DE26B6CAD40AF825D0B",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "CorvinaMasked",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_south.png",
+    "SHA256": "38A1FAA71B5DAA1A22F41458BD6A7224DAC8D84C7541562BC95529DB0071B91A",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "CorvinaMasked",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_east.png",
+    "SHA256": "52845F48186ADE4249C337F8D394106CD92499D96C49A4C71495A169B16C8A62",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "CorvinaMasked",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_west.png",
+    "SHA256": "766C171DC72055707ED749ADA844BC2FC7259D81717CCEB54751FA22604CC9AF",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "CorvinaMasked",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_north.png",
+    "SHA256": "C7EFFCB5A1003678302D60201D504457D6CD53B915A28DE26B6CAD40AF825D0B",
+    "Note": "2026-11-15 Corvina set with the outline thickened to match the other maids: Corvina_Ready_1024 scaled 0.94 about (512,608), then a 20 px outline in the sprite's own line color. Masked set shown when drafted or in rot stink, tox gas or deadlife dust >= 40%; north shared."
+  },
+  {
+    "Character": "Aurea",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_south.png",
+    "SHA256": "60CDDF333E7D0E041101BF17F7F5F7550030067DDEA9765C9CC91925EED3E29D",
+    "Note": "2026-11-16 Aurea from AureaArchotechCutin_v1/Turnaround_v5 (1254 to 1024 LANCZOS), scaled 0.94 about (512,608) with a 20 px outline in the sprite's line color to match the other maids."
+  },
+  {
+    "Character": "Aurea",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_east.png",
+    "SHA256": "FB9CD6C42FA1A5438ECD3C22C329942554B4014AB4C858A4E9DD9288EE5DE81B",
+    "Note": "2026-11-16 Aurea from AureaArchotechCutin_v1/Turnaround_v5 (1254 to 1024 LANCZOS), scaled 0.94 about (512,608) with a 20 px outline in the sprite's line color to match the other maids."
+  },
+  {
+    "Character": "Aurea",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_west.png",
+    "SHA256": "D1B35AC48AA356FF7287B14BA9D349F7D01702CE3017F492FA73002F0CA8CE19",
+    "Note": "2026-11-16 Aurea from AureaArchotechCutin_v1/Turnaround_v5 (1254 to 1024 LANCZOS), scaled 0.94 about (512,608) with a 20 px outline in the sprite's line color to match the other maids."
+  },
+  {
+    "Character": "Aurea",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_north.png",
+    "SHA256": "3F8FA3CEF6EE1360FD47E7AA3D79D318656B050E1F1C0443AC13F797FBF03D36",
+    "Note": "2026-11-16 Aurea from AureaArchotechCutin_v1/Turnaround_v5 (1254 to 1024 LANCZOS), scaled 0.94 about (512,608) with a 20 px outline in the sprite's line color to match the other maids."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_south.png",
+    "SHA256": "8173F77F13214118AD7CC49C47A8BCB2BB7783F162A6FD9432CAA3A91AB42999",
+    "Note": "2026-11-17 Nefertari (Nephra true form) from NephraPharaoh_v7 (1254 to 1024 LANCZOS), fitted by content height to span y 25..1003 like Nephra and Aurea, with a 20 px outline in the sprite's line color."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_east.png",
+    "SHA256": "2F9F066286A8A009E293419F3B9E890DBCC382E097EC17F1900B05A2C9F23AF8",
+    "Note": "2026-11-17 Nefertari (Nephra true form) from NephraPharaoh_v7 (1254 to 1024 LANCZOS), fitted by content height to span y 25..1003 like Nephra and Aurea, with a 20 px outline in the sprite's line color."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_west.png",
+    "SHA256": "B246AC0D12DF1019B640CAF7620EA2723C2FC98C8EB5748DB12AFC008062B227",
+    "Note": "2026-11-17 Nefertari (Nephra true form) from NephraPharaoh_v7 (1254 to 1024 LANCZOS), fitted by content height to span y 25..1003 like Nephra and Aurea, with a 20 px outline in the sprite's line color."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_north.png",
+    "SHA256": "316880ED2240A3FDC98021C1A494E0BD5F0963ADEA18445248CF55C350554F27",
+    "Note": "2026-11-17 Nefertari (Nephra true form) from NephraPharaoh_v7 (1254 to 1024 LANCZOS), fitted by content height to span y 25..1003 like Nephra and Aurea, with a 20 px outline in the sprite's line color."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7/RoyalSeal_Icon.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/RoyalSeal.png",
+    "SHA256": "839525E4AC42BDF88074C3428485CE72528D668859EFDA9ED5B057347A822867",
+    "Note": "2026-11-17 royal seal ability icon supplied by the user (256 RGBA), copied unchanged."
+  },
+  {
+    "Character": "Nefertari",
+    "Direction": "mote",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7/RoyalSeal_Icon.png",
+    "Target": "MaidnoidWorks/Textures/Things/Mote/MaidnoidWorks/RoyalSealSarcophagus.png",
+    "SHA256": "839525E4AC42BDF88074C3428485CE72528D668859EFDA9ED5B057347A822867",
+    "Note": "2026-11-17 royal seal sarcophagus overlay: the same user-supplied icon, drawn over the sealed mech."
+  },
+  {
+    "Character": "Yuelan",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_south.png",
+    "SHA256": "60D1256DF680E8BB69B42BC1CAA6317FDFDDC8D3E001544EDAC58C77A1A341FC",
+    "Note": "2026-11-20 user-finished turnaround (JiangshiMaidTurnaround_v8), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Yuelan",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_east.png",
+    "SHA256": "C10AA8AA882931C4E5BD6307F5C8F45D8C3CC4A72D9A8D9BBAA10413D179B35C",
+    "Note": "2026-11-20 user-finished turnaround (JiangshiMaidTurnaround_v8), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Yuelan",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_west.png",
+    "SHA256": "CAD1859B8E4A27F939FF65B0BAE15ECCAB844C8988F4D26A21ADEFA6C366B971",
+    "Note": "2026-11-20 user-finished turnaround (JiangshiMaidTurnaround_v8), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Yuelan",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_north.png",
+    "SHA256": "1EBBDE6DDC450C8EC1C7305DA3156B22727C7BD7714D80D0D9A782ECD1360B15",
+    "Note": "2026-11-20 user-finished turnaround (JiangshiMaidTurnaround_v8), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Isolde",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_south.png",
+    "SHA256": "0EB71FDEFEA7B982AAA68D95938EC73E808DE22F6835A8D85D8A7371786D82D1",
+    "Note": "2026-11-20 user-finished turnaround (IceMaidTurnaround_v7), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Isolde",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_east.png",
+    "SHA256": "C65C8BE9FB4C3444416B843F699388BE00A627AF8A9DCB4F1F22F198D3727EFD",
+    "Note": "2026-11-20 user-finished turnaround (IceMaidTurnaround_v7), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Isolde",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_west.png",
+    "SHA256": "0CD24437081D16ACD5FD4A634667799C5EFCFFFBFD680B10CA2DD18E8F24C56D",
+    "Note": "2026-11-20 user-finished turnaround (IceMaidTurnaround_v7), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Isolde",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_north.png",
+    "SHA256": "7470D2AD26CFCE5A858D29CDDB5BFA9CB2F81AA25C2683EAFF7EC40CC64AEFF4",
+    "Note": "2026-11-20 user-finished turnaround (IceMaidTurnaround_v7), fitted to the shared y 25..1002 span with one union-box transform per character and a 20px outline in the source outline color."
+  },
+  {
+    "Character": "Yuelan",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/Yuelan_Isolde_AbilityIcons_v1/RequiemTalisman.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/RequiemTalisman.png",
+    "SHA256": "2D76AE33D254DDA1F4C1D78D110AF0597C61BACCAA02AD11907FD55D301A2CB7",
+    "Note": "2026-11-20 requiem talisman ability icon (256 RGBA), copied unchanged; also drawn over sealed corpses."
+  },
+  {
+    "Character": "Isolde",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-20/Yuelan_Isolde_AbilityIcons_v1/FrostVeil.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/FrostVeil.png",
+    "SHA256": "CB703F2E4BD2F86BDABD81DF619B80B24AF801F88ED0B6A6E5CB4443B8B74703",
+    "Note": "2026-11-20 frost veil ability icon (256 RGBA), copied unchanged."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_south.png",
+    "SHA256": "B4B701EFEE97C1F8D2007E3BB5BA3352803FFC2E047FD01FC7D93DCE0B6FB4CA",
+    "Note": "2026-11-22 Camilla body from user-approved VampireMaidTurnaround_v15, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_east.png",
+    "SHA256": "BE58A6DB14B99705588ACDF1B0093C5054DD088C04F6FC614DF8F503213415B7",
+    "Note": "2026-11-22 Camilla body from user-approved VampireMaidTurnaround_v15, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_west.png",
+    "SHA256": "B387BA7966E97943FB678F5EAF270ED477337CBF2D4C752567B58E2CED2F232A",
+    "Note": "2026-11-22 Camilla body from user-approved VampireMaidTurnaround_v15, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_north.png",
+    "SHA256": "B9FA09B52C7480C0D1BBEB3AC33CFD4CD06656B901FB9973D2736A93B986423D",
+    "Note": "2026-11-22 Camilla body from user-approved VampireMaidTurnaround_v15, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "parasol_south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_south.png",
+    "SHA256": "7FED1E2B4AC7912FC5A8644B931E16047255902F6AA9E01AC1D2DC9CE761F089",
+    "Note": "2026-11-22 approved parasol placed per Camilla_Parasol_LayerMock_v3 (S/N tilted 12 deg outward, N shaft cut), same transform as the body on a 1536 canvas centred on the body canvas, outlined 20px."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "parasol_east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_east.png",
+    "SHA256": "6224C7025950639E936E66D7D3FECF3F92F26B5817F20992C8060DCAC5A59309",
+    "Note": "2026-11-22 approved parasol placed per Camilla_Parasol_LayerMock_v3 (S/N tilted 12 deg outward, N shaft cut), same transform as the body on a 1536 canvas centred on the body canvas, outlined 20px."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "parasol_west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_west.png",
+    "SHA256": "2AF9122EBB09937E95B30653327478BE0A5C9AB7108D9507F140A1D4D76EA5AD",
+    "Note": "2026-11-22 approved parasol placed per Camilla_Parasol_LayerMock_v3 (S/N tilted 12 deg outward, N shaft cut), same transform as the body on a 1536 canvas centred on the body canvas, outlined 20px."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "parasol_north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_north.png",
+    "SHA256": "C55E70A83A1BD9D33B18CDE523FFAAF75DADE85A8A11DB7AA9CB5A9E5D04E1B9",
+    "Note": "2026-11-22 approved parasol placed per Camilla_Parasol_LayerMock_v3 (S/N tilted 12 deg outward, N shaft cut), same transform as the body on a 1536 canvas centred on the body canvas, outlined 20px."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Approved_Assets/Icons/ParasolAttendance.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/ParasolAttendance.png",
+    "SHA256": "97329A032FBAF7A8C13B6F532FE2F560CF64ED92A79D75938C89D7FDF54DA3DD",
+    "Note": "2026-11-22 user-approved talent icon, unchanged."
+  },
+  {
+    "Character": "Camilla",
+    "Direction": "item",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Approved_Assets/Icons/BloodWine.png",
+    "Target": "MaidnoidWorks/Textures/Things/Item/MaidnoidWorks/BloodWine.png",
+    "SHA256": "6B74C82CE64B401484FDF4B372085F90348BD290E62278179733F3A883AFEA11",
+    "Note": "2026-11-22 user-approved blood wine icon, used unchanged as the item graphic."
+  },
+  {
+    "Character": "Orcina",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_south.png",
+    "SHA256": "0A8308058B0E7A139785318F6927452AE0C7392124E02554ECD6A7335FDEA68C",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Orcina",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_east.png",
+    "SHA256": "D3C1CF5B4925C3A3F1F1685EAE09DC7E9D80E69A92373EAB77B4773DAA32E7CA",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Orcina",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_west.png",
+    "SHA256": "756BD2B4F924576967F5428697724F5042D7679DB8E764205993EF14583DF658",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Orcina",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_north.png",
+    "SHA256": "22814ED4C276B1590EC90C9B2449061685FCD30B311165D156E2D4FB4E4D22E6",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Serrata",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_south.png",
+    "SHA256": "878243E980441F9C1179EADE3EEF53FF7607DC4D1D13B2DDE4F63FA18AA22936",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Serrata",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_east.png",
+    "SHA256": "D8906437FB1FB1EEAB26C06EADFE9801CB2FC8D22FE1416145B31AE0D62F2DE3",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Serrata",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_west.png",
+    "SHA256": "FCFD94EA485224374B702967F42DABCB46074C48843B4818EC7E7EBA4AE17EAC",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Serrata",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_north.png",
+    "SHA256": "8545BBB85484D37EE76A82D710A70096236E4A4BF9628643D470EC499212C8D8",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Thalassa",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_south.png",
+    "SHA256": "865AF4F79995AC78254E73EB558F2E7A310818FB5C86D94908C7E4873EECC236",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Thalassa",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_east.png",
+    "SHA256": "2574AEAC9B8CF497E2DB1D7B7BB9FED6430FF4ACFFCD8452267CA5C5208DB33C",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Thalassa",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_west.png",
+    "SHA256": "19D06E4D9A0507D8F55280A9FE61E715C160460A65A038237D5082B7929D1810",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Thalassa",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_north.png",
+    "SHA256": "0E973BD4CBC7B78AA3281C6D2A679AF33D4EF70D4C69342DFF61BEEA7CE3DF80",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px like Yuelan/Isolde/Camilla."
+  },
+  {
+    "Character": "Orcina",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Orcina/PackHunt.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/PackHunt.png",
+    "SHA256": "D7DB8096DED39A7AD9AE4998E384D3CFADBB7C9E0DF28C3A384A7FE8F78183C5",
+    "Note": "2026-11-25 user-approved ability icon, unchanged."
+  },
+  {
+    "Character": "Serrata",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Serrata/AbyssalJaws.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/AbyssalJaws.png",
+    "SHA256": "1971E3039C2BC11EB0576573646EF41A1789AF512DDAD6C21143AC09F40BF4AC",
+    "Note": "2026-11-25 user-approved ability icon, unchanged."
+  },
+  {
+    "Character": "Thalassa",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Thalassa/DeepSeaEmbrace.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/DeepSeaEmbrace.png",
+    "SHA256": "4761AD1C69FAC353865C376AF717192A53610E10CD9317FF1E2CE7BBBA5BBE37",
+    "Note": "2026-11-25 user-approved ability icon, unchanged."
+  },
+  {
+    "Character": "Kaira",
+    "Direction": "south",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_south.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_south.png",
+    "SHA256": "8279B2BB17615162CD5270D7064ABBD644E6DB18CD53637257F5428D3E11F126",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px."
+  },
+  {
+    "Character": "Kaira",
+    "Direction": "east",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_east.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_east.png",
+    "SHA256": "7136D0B9DAE2F19D99E323A51615A74A3D7007415324F4CA56F87C9BE25631AF",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px."
+  },
+  {
+    "Character": "Kaira",
+    "Direction": "west",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_west.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_west.png",
+    "SHA256": "A0620A71927C18DB6AA329F492894FD198E54CB0305049FF82BFA002A5AC0393",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px."
+  },
+  {
+    "Character": "Kaira",
+    "Direction": "north",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_north.png",
+    "Target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_north.png",
+    "SHA256": "C5B187262A27F6C5CC7B243963A32EB3283172494D5113CE93C8400D4FFB0F58",
+    "Note": "2026-11-25 user-approved TimeSeaMaids art, fitted (union box, height 940, bottom 984) and outlined 20px."
+  },
+  {
+    "Character": "Kaira",
+    "Direction": "icon",
+    "Source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Kaira/FinalRound.png",
+    "Target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/FinalRound.png",
+    "SHA256": "068EC18E115E71762566FD8D617F195407E4487572D6A4D2C279DF6FA464CC0B",
+    "Note": "2026-11-25 user-approved ability icon (shattered watch v3), unchanged; also used for the dagger ability."
+  }
+]

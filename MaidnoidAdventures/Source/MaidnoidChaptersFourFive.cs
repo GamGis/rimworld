@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.QuestGen;
@@ -26,6 +26,9 @@ namespace MaidnoidAdventures
         public List<string> choiceReplies = new List<string>();
         public List<MaidnoidDialogueTone> choiceTones =
             new List<MaidnoidDialogueTone>();
+        // Optional per-choice quest signals, index-aligned with the choices. Most scenes leave
+        // this empty because every answer leads to the same result.
+        public List<string> choiceSignals = new List<string>();
 
         private bool completed;
         private bool dialogueQueued;
@@ -95,7 +98,7 @@ namespace MaidnoidAdventures
                         ResolveIntroForCurrentSpeakerLocation(),
                         portraitPath,
                         choices,
-                        _ => Resolve(),
+                        Resolve,
                         ResolveContinueLabelForCurrentSpeakerLocation(),
                         replyPortraitPath,
                         portraitPresentation: portraitPresentation,
@@ -104,7 +107,7 @@ namespace MaidnoidAdventures
             });
         }
 
-        private void Resolve()
+        private void Resolve(int choiceIndex)
         {
             if (completed)
             {
@@ -113,6 +116,15 @@ namespace MaidnoidAdventures
 
             completed = true;
             dialogueQueued = false;
+            if (choiceSignals != null
+                && choiceIndex >= 0
+                && choiceIndex < choiceSignals.Count
+                && !choiceSignals[choiceIndex].NullOrEmpty())
+            {
+                Find.SignalManager.SendSignal(
+                    new Signal(choiceSignals[choiceIndex]));
+            }
+
             Complete();
         }
 
@@ -221,12 +233,17 @@ namespace MaidnoidAdventures
                 ref choiceTones,
                 "choiceTones",
                 LookMode.Value);
+            Scribe_Collections.Look(
+                ref choiceSignals,
+                "choiceSignals",
+                LookMode.Value);
             Scribe_Values.Look(ref completed, "completed", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 choiceLabels ??= new List<string>();
                 choiceReplies ??= new List<string>();
                 choiceTones ??= new List<MaidnoidDialogueTone>();
+                choiceSignals ??= new List<string>();
                 dialogueQueued = false;
             }
         }
@@ -252,6 +269,7 @@ namespace MaidnoidAdventures
         public List<string> choiceLabelKeys;
         public List<string> choiceReplyKeys;
         public List<MaidnoidDialogueTone> choiceTones;
+        public List<string> choiceOutSignals;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -311,6 +329,15 @@ namespace MaidnoidAdventures
                     ? new List<MaidnoidDialogueTone>(choiceTones)
                     : new List<MaidnoidDialogueTone>()
             };
+            if (choiceOutSignals != null)
+            {
+                foreach (string signal in choiceOutSignals)
+                {
+                    part.choiceSignals.Add(signal.NullOrEmpty()
+                        ? null
+                        : QuestGenUtility.HardcodedSignalWithQuestID(signal));
+                }
+            }
             part.outSignalsCompleted.Add(
                 QuestGenUtility.HardcodedSignalWithQuestID(
                     outSignalComplete.GetValue(slate)));
@@ -351,8 +378,11 @@ namespace MaidnoidAdventures
 
             foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
             {
+                // A finished mech waits inside its gestator, already in the player faction,
+                // until a mechanitor ejects it; it only counts once it is out of the building.
                 if (pawn?.Faction == Faction.OfPlayer
-                    && pawn.def?.defName == thingDefName)
+                    && pawn.def?.defName == thingDefName
+                    && !(pawn.ParentHolder is Building))
                 {
                     completed = true;
                     Complete();
@@ -655,7 +685,58 @@ namespace MaidnoidAdventures
         public float firstWaveFactor = 0.65f;
         public float secondWaveFactor = 0.65f;
         public float minimumPointsPerWave = 350f;
-        public float maximumPointsPerWave = 1500f;
+
+        // 4장 8편 수송대 결과가 4장 9편의 신 셴롱 후속대(두 번째 파도)에만 닿는다.
+        // 같은 공동 습격 파트를 5장 8편도 쓰므로 퀘스트 정의로 4장 9편만 고른다.
+        // 첫 파도는 유니카 지상 타격대라 수송대와 무관하다.
+        //  - 부관 편제 서약을 지키고 끊음: 중화기 ×0.70
+        //  - 서약 이전 저장에서 장급 없이 끊음: ×0.85 (예전 규칙 유지)
+        //  - 정보 지시(배차표 복사): 강하 대신 가장자리 진입
+        private const string ConvoyTargetQuestDefName =
+            "MaidnoidAdventures_ChapterFourSecurity";
+        private const float ConvoyPledgeReduction = 0.70f;
+        private const float ConvoyHeavyWeaponReduction = 0.85f;
+
+        private bool IsConvoyFollowUpWave(int waveIndex)
+        {
+            return waveIndex > 0
+                && quest?.root?.defName == ConvoyTargetQuestDefName;
+        }
+
+        private float ConvoyInterceptionFactor(int waveIndex)
+        {
+            if (!IsConvoyFollowUpWave(waveIndex))
+            {
+                return 1f;
+            }
+
+            MaidnoidCampaignWorldComponent progress =
+                MaidnoidCampaignUtility.Progress;
+            if (progress?.HasMilestone(
+                    MaidnoidMilestone.ReturnRosterConvoyPledgeKept) == true)
+            {
+                return ConvoyPledgeReduction;
+            }
+
+            return progress?.HasMilestone(
+                MaidnoidMilestone.ReturnRosterConvoyCommanderFree) == true
+                    ? ConvoyHeavyWeaponReduction
+                    : 1f;
+        }
+
+        private MaidnoidRaidArrivalPolicy WaveArrivalPolicy(int waveIndex)
+        {
+            if (waveIndex == 0)
+            {
+                return MaidnoidRaidArrivalPolicy.EdgeWalkIn;
+            }
+
+            return IsConvoyFollowUpWave(waveIndex)
+                && MaidnoidCampaignUtility.Progress?.HasMilestone(
+                    MaidnoidMilestone.ReturnRosterConvoyIntel) == true
+                    ? MaidnoidRaidArrivalPolicy.EdgeWalkIn
+                    : MaidnoidRaidArrivalPolicy.EdgeDropGroups;
+        }
         public string warningLabelKey;
         public string warningTextKey;
         public string activeDescriptionKey;
@@ -772,7 +853,8 @@ namespace MaidnoidAdventures
             }
 
             var before = new HashSet<int>();
-            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            var pawns = new List<Pawn>();
+            MaidnoidRaidArrivalUtility.CollectMapPawns(targetMap, pawns);
             for (int index = 0; index < pawns.Count; index++)
             {
                 before.Add(pawns[index].thingIDNumber);
@@ -784,22 +866,20 @@ namespace MaidnoidAdventures
             parms.faction = faction;
             parms.forced = true;
             parms.raidArrivalMode = MaidnoidRaidArrivalUtility.ResolveDef(
-                waveIndex == 0
-                    ? MaidnoidRaidArrivalPolicy.EdgeWalkIn
-                    : MaidnoidRaidArrivalPolicy.EdgeDropGroups);
+                WaveArrivalPolicy(waveIndex));
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
-            parms.points = MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+            parms.points = MaidnoidCampaignThreatUtility.ApplyHomeRaidBudget(
                 parms.points,
                 waveIndex == 0 ? firstWaveFactor : secondWaveFactor,
-                minimumPointsPerWave,
-                maximumPointsPerWave);
+                minimumPointsPerWave);
+            parms.points *= ConvoyInterceptionFactor(waveIndex);
 
             if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
             {
                 return false;
             }
 
-            pawns = targetMap.mapPawns.AllPawnsSpawned;
+            MaidnoidRaidArrivalUtility.CollectMapPawns(targetMap, pawns);
             for (int index = 0; index < pawns.Count; index++)
             {
                 Pawn pawn = pawns[index];
@@ -846,7 +926,8 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            var pawns = new List<Pawn>();
+            MaidnoidRaidArrivalUtility.CollectMapPawns(targetMap, pawns);
             for (int index = 0; index < pawns.Count; index++)
             {
                 Pawn pawn = pawns[index];
@@ -873,7 +954,8 @@ namespace MaidnoidAdventures
                 UnicaFactionDefName);
             Faction shenlong = MaidnoidChapterOneUtility.FindLivingFaction(
                 ShenlongFactionDefName);
-            IReadOnlyList<Pawn> pawns = targetMap.mapPawns.AllPawnsSpawned;
+            var pawns = new List<Pawn>();
+            MaidnoidRaidArrivalUtility.CollectMapPawns(targetMap, pawns);
             for (int index = 0; index < pawns.Count; index++)
             {
                 Pawn pawn = pawns[index];
@@ -902,8 +984,7 @@ namespace MaidnoidAdventures
                     || pawn.Destroyed
                     || pawn.Dead
                     || pawn.Downed
-                    || !pawn.Spawned
-                    || pawn.Map != targetMap
+                    || pawn.MapHeld != targetMap
                     || pawn.Faction == Faction.OfPlayer)
                 {
                     trackedRaiders.RemoveAt(index);
@@ -935,10 +1016,6 @@ namespace MaidnoidAdventures
                 ref minimumPointsPerWave,
                 "minimumPointsPerWave",
                 350f);
-            Scribe_Values.Look(
-                ref maximumPointsPerWave,
-                "maximumPointsPerWave",
-                1500f);
             Scribe_Values.Look(ref warningLabelKey, "warningLabelKey");
             Scribe_Values.Look(ref warningTextKey, "warningTextKey");
             Scribe_Values.Look(
@@ -980,7 +1057,6 @@ namespace MaidnoidAdventures
         public float firstWaveFactor = 0.65f;
         public float secondWaveFactor = 0.65f;
         public float minimumPointsPerWave = 350f;
-        public float maximumPointsPerWave = 1500f;
         public string warningLabelKey;
         public string warningTextKey;
         public string activeDescriptionKey;
@@ -1002,7 +1078,6 @@ namespace MaidnoidAdventures
                 firstWaveFactor = firstWaveFactor,
                 secondWaveFactor = secondWaveFactor,
                 minimumPointsPerWave = minimumPointsPerWave,
-                maximumPointsPerWave = maximumPointsPerWave,
                 warningLabelKey = warningLabelKey,
                 warningTextKey = warningTextKey,
                 activeDescriptionKey = activeDescriptionKey,

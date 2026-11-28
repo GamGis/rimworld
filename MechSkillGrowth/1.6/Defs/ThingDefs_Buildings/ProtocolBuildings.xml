@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef Name="MSG_ProtocolBuildingBase" ParentName="BuildingBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <designationCategory>Biotech</designationCategory>
+    <researchPrerequisites>
+      <li>MSG_ProtocolEngineering</li>
+    </researchPrerequisites>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>42</pathCost>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <buildingTags>
+        <li>Biotech</li>
+      </buildingTags>
+      <workTableRoomRole>Laboratory</workTableRoomRole>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MSG_ProtocolBuildingBase">
+    <defName>MSG_ProtocolAnalyzer</defName>
+    <label>프로토콜 분석기</label>
+    <description>메카노이드의 행동 패턴을 12시간 동안 분석해 무작위 프로토콜 칩 하나를 추출합니다. 같은 기체는 분석 뒤 5일 동안 다시 분석할 수 없습니다.</description>
+    <thingClass>MechSkillGrowth.Building_ProtocolAnalyzer</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <graphicData>
+      <texPath>Things/Building/Misc/GeneExtractor/GeneExtractor</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.55,0.85,1)</color>
+    </graphicData>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(1,0,2)</interactionCellOffset>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>85</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>180</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MSG_ProtocolBuildingBase">
+    <defName>MSG_ProtocolAssembler</defName>
+    <label>프로토콜 조합기</label>
+    <description>연결된 데이터 뱅크의 프로토콜 칩을 조합해 설치용 기체 프로토콜 코어를 만듭니다. 칩은 소모되지 않지만, 초월 프로토콜은 코어 완성 시 초월입자 캡슐을 소모합니다.</description>
+    <thingClass>MechSkillGrowth.Building_ProtocolAssembler</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData>
+      <texPath>Things/Building/Misc/GeneAssembler/GeneAssembler</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,2)</drawSize>
+      <color>(0.55,0.85,1)</color>
+    </graphicData>
+    <size>(3,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,2)</interactionCellOffset>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.5</Flammability>
+      <AssemblySpeedFactor>1</AssemblySpeedFactor>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+        <idlePowerDraw>30</idlePowerDraw>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>MSG_ProtocolDataBank</li>
+          <li>MSG_ProtocolProcessor</li>
+        </linkableFacilities>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MSG_ProtocolBuildingBase">
+    <defName>MSG_ProtocolDataBank</defName>
+    <label>프로토콜 데이터 뱅크</label>
+    <description>프로토콜 칩과 초월입자 캡슐을 보관하는 전용 저장고입니다. 전원이 공급되고 프로토콜 조합기와 연결되면 보관한 재료를 조합에 사용할 수 있습니다.</description>
+    <thingClass>Building_Storage</thingClass>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <graphicData>
+      <texPath>Things/Building/Misc/Genebank/Genebank</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,1)</drawSize>
+      <color>(0.55,0.85,1)</color>
+    </graphicData>
+    <size>(2,1)</size>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Mass>20</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <building>
+      <storageGroupTag>MSG_ProtocolData</storageGroupTag>
+      <maxItemsInCell>2</maxItemsInCell>
+      <fixedStorageSettings>
+        <filter>
+          <thingDefs>
+            <li>MSG_ProtocolChip</li>
+            <li>MSG_ArchiteProtocolChip</li>
+            <li>ArchiteCapsule</li>
+          </thingDefs>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <priority>Important</priority>
+        <filter>
+          <thingDefs>
+            <li>MSG_ProtocolChip</li>
+            <li>MSG_ArchiteProtocolChip</li>
+            <li>ArchiteCapsule</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>40</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Facility">
+        <linkableBuildings>
+          <li>MSG_ProtocolAssembler</li>
+        </linkableBuildings>
+        <maxSimultaneous>100</maxSimultaneous>
+        <maxDistance>12.9</maxDistance>
+        <showMaxSimultaneous>false</showMaxSimultaneous>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MSG_ProtocolBuildingBase">
+    <defName>MSG_ProtocolProcessor</defName>
+    <label>프로토콜 처리기</label>
+    <description>프로토콜 조합기의 복잡도 한계를 2 높입니다. 여러 대를 연결하면 효과가 합산됩니다.</description>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <graphicData>
+      <texPath>Things/Building/Misc/GeneProcessor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.55,0.85,1)</color>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Mass>85</Mass>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <Plasteel>25</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Facility">
+        <linkableBuildings>
+          <li>MSG_ProtocolAssembler</li>
+        </linkableBuildings>
+        <maxSimultaneous>100</maxSimultaneous>
+        <maxDistance>12.9</maxDistance>
+        <showMaxSimultaneous>false</showMaxSimultaneous>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

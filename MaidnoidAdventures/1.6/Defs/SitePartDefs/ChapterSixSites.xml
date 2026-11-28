@@ -32,7 +32,7 @@
   <GenStepDef MayRequire="silversol.azur">
     <defName>MaidnoidAdventures_LegacyFinalStrongholdPower</defName>
     <linkWithSite>MaidnoidAdventures_LegacyFinalStronghold</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 </Defs>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    장별 현장 전리품의 단일 소유 파일.
+
+    1장 정찰 캠프와 보급 중계 거점의 빠른 보상 템포를 후속 장에도
+    조금씩 이어 주되, 배양 비용을 통째로 면제할 만큼 쌓이지 않게
+    각 장의 대표 거점 한 곳에만 고정 배치한다.
+  -->
+
+  <!-- 2장: 두 번째 항로를 연 뒤 처음으로 표준 서브코어를 확보한다. -->
+  <GenStepDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurToxicRouteRegularSubcore</defName>
+    <linkWithSite>MaidnoidAdventures_AzurToxicRouteSalvage</linkWithSite>
+    <order>492</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>SubcoreRegular</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_AzurToxicRoutePlasteel</defName>
+    <linkWithSite>MaidnoidAdventures_AzurToxicRouteSalvage</linkWithSite>
+    <order>493</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>Plasteel</thingDef>
+      <count>30</count>
+      <clusterSize>3</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 3장: 표지기 중계소의 분석 자재. -->
+  <GenStepDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaRelayRegularSubcore</defName>
+    <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
+    <order>403</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>SubcoreRegular</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_MagnaRelayPlasteel</defName>
+    <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
+    <order>404</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>Plasteel</thingDef>
+      <count>40</count>
+      <clusterSize>4</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 4장: 중형 화력 전초기지의 예비 부품. -->
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShieldTrialRegularSubcore</defName>
+    <linkWithSite>MaidnoidAdventures_ShieldTrialOutpost</linkWithSite>
+    <order>402</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>SubcoreRegular</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef>
+    <defName>MaidnoidAdventures_ShieldTrialPlasteel</defName>
+    <linkWithSite>MaidnoidAdventures_ShieldTrialOutpost</linkWithSite>
+    <order>403</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>Plasteel</thingDef>
+      <count>50</count>
+      <clusterSize>5</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <!-- 5장: 고위 규격 보관소에서 처음으로 상급 서브코어를 회수한다. -->
+  <GenStepDef>
+    <defName>MaidnoidAdventures_SeniorArchiveHighSubcore</defName>
+    <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
+    <order>402</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>SubcoreHigh</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef>
+    <defName>MaidnoidAdventures_SeniorArchivePlasteel</defName>
+    <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
+    <order>403</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>Plasteel</thingDef>
+      <count>60</count>
+      <clusterSize>6</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+  <GenStepDef MayRequire="silversol.sortie">
+    <defName>MaidnoidAdventures_SeniorArchiveLionheartCore</defName>
+    <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
+    <order>404</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
+      <thingDef>Subcorelion</thingDef>
+      <count>1</count>
+      <clusterSize>1</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+</Defs>

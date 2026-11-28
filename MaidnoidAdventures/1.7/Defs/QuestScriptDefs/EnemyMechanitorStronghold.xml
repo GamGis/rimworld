@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <!-- 본편 진행을 막지 않는 희귀 외전. 월드 컴포넌트가 아주르 2장 완료 뒤 한 번만 발행한다. -->
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_EnemyMechanitorStronghold</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->적 지휘 인가소</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->외전 임무 - 적 지휘 인가소\n\n목표: 적 지휘 인가소의 적 전력 무력화\n현장 회수품: 책임자가 사망하면 시체에서 생체인증 지휘 임플란트 추출 가능\n진행 보상: 없음(본편 진행과 무관)\n권장 편제: 책임자를 빠르게 노릴 수 있는 원정대\n\n2장을 마친 뒤 25~45일 사이에 한 번 들어오는 외전입니다. 거점은 15일 동안 남아 있으며, 놓치거나 실패하면 15~25일 뒤에 다시 들어옵니다. 성공하면 다시 나오지 않습니다. 책임자가 쓰러지면 연결된 적대 메카노이드들이 잠시 통제력을 잃은 뒤 퇴각합니다. 시체에서 추출한 임플란트를 메카나이터에게 설치하면 대역폭이 2 늘어나며, 한 명에게 최대 6개까지 연결할 수 있습니다. 책임자를 생포하면 임플란트는 몸에 그대로 남습니다.\n\n아주르트레일의 광역 감시망이 적 세력의 정식 지휘 인가 신호를 포착했습니다.\n\n[allSitePartsDescriptions]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_Set">
+          <name>siteDistRange</name>
+          <value>4~18</value>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+          <clampRangeBySiteParts>true</clampRangeBySiteParts>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>900000</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>NegativeEvent</letterDef>
+                <label>지휘 인가 신호 소실</label>
+                <text>적 세력이 관제 회선을 옮겼습니다. 인가소의 위치를 더는 추적할 수 없습니다.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>site.AllEnemiesDefeated</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <letterDef>PositiveEvent</letterDef>
+                <label>적 지휘 회선 무력화</label>
+                <text>인가소의 지휘 회선이 끊겼습니다. 살아남은 적대 메카노이드들은 통제권을 잃고 전장에서 이탈합니다.
+
+인가 지휘관이 사망했다면 시체를 선택한 뒤 생체인증 지휘 임플란트 추출 명령을 내릴 수 있습니다. 시설을 떠나기 전에 시체와 전리품을 확인해야 합니다.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+                <sendStandardLetter>false</sendStandardLetter>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  <modExtensions><li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" /></modExtensions>
+  </QuestScriptDef>
+</Defs>

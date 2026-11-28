@@ -4,8 +4,6 @@
   <MaidnoidAdventures_ChapterZero_NeedConsole>Link status: a powered comms console is required.</MaidnoidAdventures_ChapterZero_NeedConsole>
   <MaidnoidAdventures_ChapterZero_Progress>ST-00 link synchronization: {0}%</MaidnoidAdventures_ChapterZero_Progress>
   <MaidnoidAdventures_ChapterZero_AwaitingResponse>Link status: connection established. Respond to SteelVivian's offer of cooperation.</MaidnoidAdventures_ChapterZero_AwaitingResponse>
-  <MaidnoidAdventures_ChapterZero_DebugIssued>Chapter 0 quest scheduling requested.</MaidnoidAdventures_ChapterZero_DebugIssued>
-  <MaidnoidAdventures_ChapterZero_DebugIssueFailed>Chapter 0 could not be issued. Check Scenario mode, mechlink availability, and active quest state.</MaidnoidAdventures_ChapterZero_DebugIssueFailed>
   <MaidnoidAdventures_ChapterZero_DebugCompleted>ST-00 link synchronization completed instantly.</MaidnoidAdventures_ChapterZero_DebugCompleted>
   <MaidnoidAdventures_ChapterZero_DebugNoQuest>No Chapter 0 quest is currently active.</MaidnoidAdventures_ChapterZero_DebugNoQuest>
   <MaidnoidAdventures_ChapterZero_NoNegotiator>No negotiator available</MaidnoidAdventures_ChapterZero_NoNegotiator>
@@ -26,33 +24,29 @@
   <MaidnoidAdventures_ChapterZero_Postponed>The negotiation with SteelVivian has been postponed once. The ST-00 channel will reopen in three days.</MaidnoidAdventures_ChapterZero_Postponed>
 
   <!-- Chapter 0-2: Local production certification -->
-  <MaidnoidAdventures_ProductionCalibration_NeedMechanitor>Process status: a mechlink bearer or powered silvertech remote link relay is required on the same map.</MaidnoidAdventures_ProductionCalibration_NeedMechanitor>
+  <MaidnoidAdventures_ProductionCalibration_NeedMechanitor>Process status: a mechlink bearer is required on the same map.</MaidnoidAdventures_ProductionCalibration_NeedMechanitor>
   <MaidnoidAdventures_ProductionCalibration_NeedComms>Process status: a powered comms console is required on the same map.</MaidnoidAdventures_ProductionCalibration_NeedComms>
   <MaidnoidAdventures_ProductionCalibration_NeedGestator>Process status: a powered small mech gestator is required on the same map.</MaidnoidAdventures_ProductionCalibration_NeedGestator>
   <MaidnoidAdventures_ProductionCalibration_NeedSameMap>Process status: the mechlink bearer or relay, comms console, and small gestator must be on the same map.</MaidnoidAdventures_ProductionCalibration_NeedSameMap>
   <MaidnoidAdventures_ProductionCalibration_Progress>Local production calibration: {0}%</MaidnoidAdventures_ProductionCalibration_Progress>
   <MaidnoidAdventures_ProductionCalibration_Complete>Process status: calibration complete. Processing local production authorization.</MaidnoidAdventures_ProductionCalibration_Complete>
-  <MaidnoidAdventures_ProductionCalibration_DebugIssued>Local production authorization mission scheduling requested.</MaidnoidAdventures_ProductionCalibration_DebugIssued>
-  <MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>The local production authorization mission could not be issued. Check Scenario mode and Chapter 0 completion.</MaidnoidAdventures_ProductionCalibration_DebugIssueFailed>
   <MaidnoidAdventures_ProductionCalibration_DebugCompleted>Local production calibration completed instantly.</MaidnoidAdventures_ProductionCalibration_DebugCompleted>
   <MaidnoidAdventures_ProductionCalibration_DebugNoQuest>No local production authorization mission is currently active.</MaidnoidAdventures_ProductionCalibration_DebugNoQuest>
 
   <!-- Chapter 0-3: Verifiable records -->
   <MaidnoidAdventures_DossierTrial_NeedResearch>Collaboration status: Standard mechtech research is required.</MaidnoidAdventures_DossierTrial_NeedResearch>
   <MaidnoidAdventures_DossierTrial_NeedDesk>Collaboration status: construct a research dossier desk.</MaidnoidAdventures_DossierTrial_NeedDesk>
-  <MaidnoidAdventures_DossierTrial_NeedDossier>Collaboration status: a colonist must prepare ten research dossiers.</MaidnoidAdventures_DossierTrial_NeedDossier>
+  <MaidnoidAdventures_DossierTrial_NeedDossier>Collaboration status: a colonist must prepare one research dossier.</MaidnoidAdventures_DossierTrial_NeedDossier>
   <MaidnoidAdventures_DossierTrial_NeedTradeBeacon>Collaboration status: orbital transmission requires a powered orbital trade beacon.</MaidnoidAdventures_DossierTrial_NeedTradeBeacon>
-  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>Collaboration status: store ten research dossiers inside an orbital trade beacon's coverage area.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
-  <MaidnoidAdventures_DossierTrial_Ready>Collaboration status: ten dossiers ready. Deliver them directly to SteelVivian or transmit them through the comms console.</MaidnoidAdventures_DossierTrial_Ready>
-  <MaidnoidAdventures_DossierTrial_Complete>Collaboration status: first dossier batch reviewed.</MaidnoidAdventures_DossierTrial_Complete>
+  <MaidnoidAdventures_DossierTrial_NeedBeaconRange>Collaboration status: store a research dossier inside an orbital trade beacon's coverage area.</MaidnoidAdventures_DossierTrial_NeedBeaconRange>
+  <MaidnoidAdventures_DossierTrial_Ready>Collaboration status: dossier ready. Deliver it directly to SteelVivian or transmit it through the comms console.</MaidnoidAdventures_DossierTrial_Ready>
+  <MaidnoidAdventures_DossierTrial_Complete>Collaboration status: first dossier reviewed.</MaidnoidAdventures_DossierTrial_Complete>
   <MaidnoidAdventures_DossierTrial_Transmit>Transmit {0} research dossiers over the ST-00 link</MaidnoidAdventures_DossierTrial_Transmit>
   <MaidnoidAdventures_DossierTrial_NoPower>the comms console has no power</MaidnoidAdventures_DossierTrial_NoPower>
   <MaidnoidAdventures_DossierTrial_NoTradeBeacon>no powered orbital trade beacon</MaidnoidAdventures_DossierTrial_NoTradeBeacon>
   <MaidnoidAdventures_DossierTrial_NoBeaconDossier>not enough dossiers inside beacon coverage ({0}/{1})</MaidnoidAdventures_DossierTrial_NoBeaconDossier>
   <MaidnoidAdventures_DossierTrial_Transmitted>{0} transmitted {1} research dossiers over the ST-00 link.</MaidnoidAdventures_DossierTrial_Transmitted>
   <MaidnoidAdventures_DossierTrial_TransmittedCredited>{0} transmitted {4} research dossiers over the ST-00 link. {1} research collaboration: {2}/{3}</MaidnoidAdventures_DossierTrial_TransmittedCredited>
-  <MaidnoidAdventures_DossierTrial_DebugIssued>Research collaboration trial mission scheduling requested.</MaidnoidAdventures_DossierTrial_DebugIssued>
-  <MaidnoidAdventures_DossierTrial_DebugIssueFailed>The research collaboration trial could not be issued. Check Scenario mode and local production authorization.</MaidnoidAdventures_DossierTrial_DebugIssueFailed>
   <MaidnoidAdventures_DossierTrial_DebugCompleted>Research collaboration trial completed instantly.</MaidnoidAdventures_DossierTrial_DebugCompleted>
   <MaidnoidAdventures_DossierTrial_DebugNoQuest>No research collaboration trial mission is currently active.</MaidnoidAdventures_DossierTrial_DebugNoQuest>
 
@@ -68,22 +62,27 @@
   <MaidnoidAdventures_FieldAnalysis_Progress>Frontline record reconstruction: {0}/{1} research dossiers submitted</MaidnoidAdventures_FieldAnalysis_Progress>
   <MaidnoidAdventures_FieldAnalysis_Submitted>Frontline reconstruction data submitted. ({0}/{1})</MaidnoidAdventures_FieldAnalysis_Submitted>
   <MaidnoidAdventures_FieldAnalysis_Complete>Frontline record reconstructed. ST-01's command signature has been identified.</MaidnoidAdventures_FieldAnalysis_Complete>
-  <MaidnoidAdventures_FieldAnalysis_DebugIssued>Field analysis mission scheduling requested.</MaidnoidAdventures_FieldAnalysis_DebugIssued>
-  <MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>The field analysis mission could not be issued. Check Scenario mode and research collaboration approval.</MaidnoidAdventures_FieldAnalysis_DebugIssueFailed>
   <MaidnoidAdventures_FieldAnalysis_DebugCompleted>Field analysis mission completed immediately.</MaidnoidAdventures_FieldAnalysis_DebugCompleted>
+  <MaidnoidAdventures_FieldAnalysis_DialogueTitle>ST-00 Analysis Review Channel</MaidnoidAdventures_FieldAnalysis_DialogueTitle>
+  <MaidnoidAdventures_FieldAnalysis_DialogueIntro>Once all three reconstructed dossiers reach ST-00, Vivian turns the pages in silence for a while.\n\n“Your calculations are passable. Sensor readings, command timestamps, and the subcore disposal record tucked in at the end of the log. You have all the pieces.”\n\nVivian rests her chin on her hand and looks at the Controller through the screen.\n\n“Then you draw the conclusion, Controller. What exactly was wrong with this log?”</MaidnoidAdventures_FieldAnalysis_DialogueIntro>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice1>“The sensors were faulty. The commands were right.”</MaidnoidAdventures_FieldAnalysis_DialogueChoice1>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice2>“Someone overwrote the command records. The log was tampered with.”</MaidnoidAdventures_FieldAnalysis_DialogueChoice2>
+  <MaidnoidAdventures_FieldAnalysis_DialogueChoice3>“Both were right. The commander moved before the sensors did.”</MaidnoidAdventures_FieldAnalysis_DialogueChoice3>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply1>“Half right. The sensors are fine, and so are the times they caught the enemy. What is wrong is the order. The commands simply came before the sensor readings.”\n\nVivian adds a single correction mark to the record.\n\n“To put it so even an idiot could follow: the commander moved before seeing anything.”</MaidnoidAdventures_FieldAnalysis_DialogueReply1>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply2>“Plausible, but no. If anything had been overwritten, the signature on the third dossier would be the first thing to differ. There is only one signature, from start to finish.”\n\nVivian enlarges the signature field at the end of the record.\n\n“Put simply, there is no culprit. Only an impatient commander.”</MaidnoidAdventures_FieldAnalysis_DialogueReply2>
+  <MaidnoidAdventures_FieldAnalysis_DialogueReply3>Vivian's finger pauses mid-page.\n\n“...Unexpected. Correct. Every signature belongs to the same unit, and that unit moved its troops before the sensors had even caught the enemy.”\n\n“Shortened so even an idiot could follow: a commander who moves first and thinks later.”</MaidnoidAdventures_FieldAnalysis_DialogueReply3>
   <MaidnoidAdventures_FieldAnalysis_DebugNoQuest>No field analysis mission is currently active.</MaidnoidAdventures_FieldAnalysis_DebugNoQuest>
 
   <!-- Chapter 0-5: The signal that connects to Chapter 1 -->
-  <MaidnoidAdventures_FinalPrimer_Progress>Secure the ST-01 command archive in player-managed storage.</MaidnoidAdventures_FinalPrimer_Progress>
+  <MaidnoidAdventures_FinalPrimer_Progress>Explore the storage area and recover the ST-01 command archive.</MaidnoidAdventures_FinalPrimer_Progress>
   <MaidnoidAdventures_FinalPrimer_Complete>ST-01 command archive recovered.</MaidnoidAdventures_FinalPrimer_Complete>
-  <MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>Remember the command archive</MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>
-  <MaidnoidAdventures_FinalPrimer_DepartureWarningText>The ST-01 command archive is the objective of this mission. Load it into a colonist's inventory or your returning cargo before departure. Reforming a normal caravan without it will be blocked.</MaidnoidAdventures_FinalPrimer_DepartureWarningText>
+  <MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>Recover the command archive</MaidnoidAdventures_FinalPrimer_DepartureWarningLabel>
+  <MaidnoidAdventures_FinalPrimer_DepartureWarningText>Explore the storage area and find the ST-01 command archive. The mission is completed only when the device is physically recovered.\n\nLoad it into a colonist's inventory or your returning cargo before departure. Reforming a normal caravan without it will be blocked.</MaidnoidAdventures_FinalPrimer_DepartureWarningText>
+  <MaidnoidAdventures_FinalPrimer_UndergroundArrivalText>First hack the ST-01 archive entrance to unlock it. Descend into the underground facility, explore the interior, and open the sealed crate to recover the command archive. Only then is the mission completed.\n\nLoad the device into a colonist's inventory or your returning cargo before departure. Reforming a normal caravan without it will be blocked.</MaidnoidAdventures_FinalPrimer_UndergroundArrivalText>
   <MaidnoidAdventures_FinalPrimer_CaravanBlocked>Departure was stopped because the ST-01 command archive was not loaded. Select it in the Items list.</MaidnoidAdventures_FinalPrimer_CaravanBlocked>
   <MaidnoidAdventures_FinalPrimer_RecoveryLabel>Command archive reacquired</MaidnoidAdventures_FinalPrimer_RecoveryLabel>
   <MaidnoidAdventures_FinalPrimer_RecoverySiteText>ST-00 reacquired the command archive's emergency recovery marker. The device has been returned to the mission area. Remember to load it before departing.</MaidnoidAdventures_FinalPrimer_RecoverySiteText>
   <MaidnoidAdventures_FinalPrimer_RecoveryHomeText>After the expedition departed, an ST-00 recovery unit located the command archive's emergency capsule. The device has been returned to the colony. Move it into safe storage to complete recovery.</MaidnoidAdventures_FinalPrimer_RecoveryHomeText>
-  <MaidnoidAdventures_FinalPrimer_DebugIssued>Final introductory mission scheduling requested.</MaidnoidAdventures_FinalPrimer_DebugIssued>
-  <MaidnoidAdventures_FinalPrimer_DebugIssueFailed>The final introductory mission could not be issued. Check Scenario mode and frontline reconstruction completion.</MaidnoidAdventures_FinalPrimer_DebugIssueFailed>
   <MaidnoidAdventures_FinalPrimer_DebugCompleted>Final introductory mission completed immediately.</MaidnoidAdventures_FinalPrimer_DebugCompleted>
   <MaidnoidAdventures_FinalPrimer_DebugNoQuest>No final introductory mission is currently active.</MaidnoidAdventures_FinalPrimer_DebugNoQuest>
 
@@ -103,7 +102,7 @@
   <MaidnoidAdventures_VivianReview_Requested>{0} requested an ST-00 direct-link review.</MaidnoidAdventures_VivianReview_Requested>
   <MaidnoidAdventures_VivianReview_Status>Research dossiers: {0}/{1}\nDirect-link channel: {2}</MaidnoidAdventures_VivianReview_Status>
   <MaidnoidAdventures_VivianReview_StatusComplete>Review complete. Direct-link authorization approved.</MaidnoidAdventures_VivianReview_StatusComplete>
-  <MaidnoidAdventures_VivianReview_NeedMechanitor>A mechlink bearer or powered silvertech remote link relay is required.</MaidnoidAdventures_VivianReview_NeedMechanitor>
+  <MaidnoidAdventures_VivianReview_NeedMechanitor>A mechlink bearer is required on the same map.</MaidnoidAdventures_VivianReview_NeedMechanitor>
   <MaidnoidAdventures_VivianReview_NeedComms>A powered comms device is required.</MaidnoidAdventures_VivianReview_NeedComms>
   <MaidnoidAdventures_VivianReview_NeedLargeGestator>A powered large mech gestator is required.</MaidnoidAdventures_VivianReview_NeedLargeGestator>
   <MaidnoidAdventures_VivianReview_NeedSameMap>The mechlink bearer or relay, comms device, and large mech gestator must be on the same map.</MaidnoidAdventures_VivianReview_NeedSameMap>
@@ -116,8 +115,6 @@
   <MaidnoidAdventures_VivianReview_CompleteReplyDirect>“I like that answer. Call it a favor and it sounds like a debt to repay. Call it authorization and it becomes a standard you must maintain.”\n\nVivian registers the new direct-link identifier to the colony's mechlink.\n\n“Call when gestation begins. I may forgive a design variance. I will not forgive evidence that you ignored the manual.”</MaidnoidAdventures_VivianReview_CompleteReplyDirect>
   <MaidnoidAdventures_VivianReview_CompleteChoiceWarm>“We will not make you regret trusting us.”</MaidnoidAdventures_VivianReview_CompleteChoiceWarm>
   <MaidnoidAdventures_VivianReview_CompleteReplyWarm>Vivian pauses, then offers a smile that looks less calculated than usual.\n\n“That is difficult. I cannot put such a statement on a verification sheet.”\n\nJust before closing the channel, she adds more quietly:\n\n“I will remember it, though. This time I will be able to watch how you keep that promise from a little closer.”</MaidnoidAdventures_VivianReview_CompleteReplyWarm>
-  <MaidnoidAdventures_VivianReview_DebugIssued>Vivian direct-link review scheduling requested.</MaidnoidAdventures_VivianReview_DebugIssued>
-  <MaidnoidAdventures_VivianReview_DebugIssueFailed>The review could not be issued. Check the initial arrival choice, Chapter 0 completion, High mechtech, and existing cores.</MaidnoidAdventures_VivianReview_DebugIssueFailed>
   <MaidnoidAdventures_VivianReview_DebugCompleted>Vivian direct-link review completed instantly.</MaidnoidAdventures_VivianReview_DebugCompleted>
   <MaidnoidAdventures_VivianReview_DebugNoQuest>No Vivian direct-link review is currently active.</MaidnoidAdventures_VivianReview_DebugNoQuest>
 </LanguageData>

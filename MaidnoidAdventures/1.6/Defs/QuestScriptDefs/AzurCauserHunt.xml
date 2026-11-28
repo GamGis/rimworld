@@ -21,7 +21,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->2장 선택 임무 - 개척 항로: [problemCauserLabel]\n\n통제관님, 아주르트레일이에요. 파견 항로를 둘러보다가 조금 곤란한 걸 발견했지 뭐예요. [map_definite] 근처 적 전초기지가 [problemCauserLabel](을)를 돌리고 있어서, 그 하늘로는 도저히 지날 수가 없더라고요. 이대로면 파견이 어려워지는데... 그건 좀 곤란하죠? 부대를 보내서 저 시설만 정리해 주시면, 제가 항로를 다시 열어 볼게요. 정찰 정보는 정리해둔 걸 같이 붙여 둘게요.\n\n[allSitePartsDescriptions]\n\n시설이 부서질 때까지 전초기지는 사라지지 않아요. 시설만 정리되면 막혔던 항로가 다시 열려서, 파견 병참망이 한 단계 넓어진답니다. 보상도 그만큼 두둑해지고요. 호호.</li>
+        <li>questDescription->2장 선택 임무 - 개척 항로: [problemCauserLabel]\n\n목표: [map_definite] 근처 적 거점의 [problemCauserLabel] 파괴\n진행 보상: 아주르 파견 보상 +5%(시설 4종 전부 정리 시 최대 +20%)\n권장 편제: 거점 수비대를 상대할 수 있는 원정대\n\n2장 4편을 마친 뒤 아주르트레일의 '전초기지 소탕 요청'으로 받는 임무이며, Royalty가 필요합니다. 요청은 한 번에 하나만 받을 수 있고, 같은 종류의 시설은 한 번만 보상에 반영됩니다. 2장 2편과 4편에서 부순 장치도 여기에 포함됩니다. 시설이 부서질 때까지 거점은 사라지지 않습니다.\n\n통제관님, 아주르트레일이에요. 파견 항로를 둘러보다가 조금 곤란한 걸 발견했지 뭐예요. [map_definite] 근처 적 거점이 [problemCauserLabel](을)를 돌리고 있어서, 그 하늘로는 도저히 지날 수가 없더라고요. 이대로면 파견이 어려워지는데... 그건 좀 곤란하죠? 부대를 보내서 저 시설만 정리해 주시면, 제가 항로를 다시 열어 볼게요. 정찰 정보는 정리해둔 걸 같이 붙여 둘게요.\n\n[allSitePartsDescriptions]\n\n시설만 정리되면 막혔던 항로가 다시 열려서, 파견 병참망이 한 단계 넓어진답니다. 보상도 그만큼 두둑해지고요. 호호.</li>
       </rulesStrings>
     </questDescriptionRules>
     <!-- 아주르트레일의 요청이므로 습격용 빨간 레터(NewQuest_ThreatBig)가 아닌 일반 퀘스트 레터. -->
@@ -89,6 +89,7 @@
     </root>
 
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="MaidnoidAdventures.MaidnoidQuestIconExtension">
         <iconPath>Things/Item/Subcoreazur</iconPath>
       </li>

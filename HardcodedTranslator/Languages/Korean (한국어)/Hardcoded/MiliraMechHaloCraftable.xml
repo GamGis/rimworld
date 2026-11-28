@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Milira-Mech Halo Craftable (3828298974) MiliraMechHaloCraftable.dll -->
+<HardcodedStrings>
+  <!-- 헤일로 데이터 코어 사용 완료 메시지 -->
+  <li>
+    <pattern>上传完成：(.+?) 已成功上传米莉拉光环数据，培育器网络当前可用次数: (.+?)。</pattern>
+    <to>업로드 완료: $1, 밀리라 헤일로 데이터 업로드 성공. 배양기 네트워크 현재 사용 가능 횟수: $2</to>
+  </li>
+</HardcodedStrings>

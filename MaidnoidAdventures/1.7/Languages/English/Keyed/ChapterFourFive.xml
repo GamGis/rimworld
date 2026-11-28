@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterReport_ResearchLocked>Requires {0}</MaidnoidAdventures_ChapterReport_ResearchLocked>
+  <MaidnoidAdventures_ChapterReport_Ready>Front-line readiness approved.</MaidnoidAdventures_ChapterReport_Ready>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Title>ST-07 Handler Channel</MaidnoidAdventures_Chapter4_GraceSignal_Title>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Intro>The video breaks into static, leaving only a small silhouette buried in cushions.\n\n\"...Handler channel. If you can hear me, answer. Unica is using my workshop as a warehouse. Annoying.\"\n\n\"ST-07 Grace Ridge, Vivian Development. If my authorization is still there, bring it back. Moving myself is... difficult right now.\"</MaidnoidAdventures_Chapter4_GraceSignal_Intro>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice1>Send the coordinates. I'll recover the workshop.</MaidnoidAdventures_Chapter4_GraceSignal_Choice1>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice2>You are planning to leave those cushions, right?</MaidnoidAdventures_Chapter4_GraceSignal_Choice2>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice3>So the Handler signature marks your inventions.</MaidnoidAdventures_Chapter4_GraceSignal_Choice3>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply1>The video clears. Grace really is half buried in cushions.\n\n\"Mm... sending them now. Remove the dangerous device on the left shelf first. Don't touch the right one. Still testing it... explaining is a bother.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply1>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply2>Grace peers over the cushions. \"When my authorization is back... I'll think about it. I do assigned work. Probably.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply2>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply3>Grace briefly comes alive. \"Right. Most small devices are mine. Explaining takes too long... bring the workshop back and I'll show you.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply3>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Waiting>The comparison is paused because Grace is not at the colony. Gestate Grace or bring her home to continue.</MaidnoidAdventures_Chapter4_MediumPlan_Waiting>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Progress>Grace is comparing Lionheart maintenance records with Unica's medium firepower.</MaidnoidAdventures_Chapter4_MediumPlan_Progress>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Complete>The Lionetta production plan and shield-squad trial formation are complete.</MaidnoidAdventures_Chapter4_MediumPlan_Complete>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Title>The Handler's Formation Table</MaidnoidAdventures_Chapter4_MediumPlan_Title>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Intro>On the remote channel, Grace drags a cushion into view before the report.\n\n\"...Done. Dandylions alone cost too much repair time. Put Lionetta in the middle and... let Sortie's shield squad absorb the opening fire.\"\n\nWithout getting up, Grace points at a Unica outpost.\n\n\"Production is authorized. The shield formation needs... one field trial. Numbers don't lie, but enemies fight strangely sometimes. Annoying.\"</MaidnoidAdventures_Chapter4_MediumPlan_Intro>
+  <MaidnoidAdventures_Chapter4_MediumPlan_PresentIntro>Beside a colony workbench, Grace drags over a cushion before the report and flops onto it.\n\n\"...Done. Dandylions alone cost too much repair time. Put Lionetta in the middle and... let Sortie's shield squad absorb the opening fire.\"\n\nWithout getting up, Grace reaches out to point at a Unica outpost on the formation table.\n\n\"Production is authorized. The shield formation needs... one field trial. Numbers don't lie, but enemies fight strangely sometimes. Annoying.\"</MaidnoidAdventures_Chapter4_MediumPlan_PresentIntro>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice1>\"Add Lionetta to the local formation.\"</MaidnoidAdventures_Chapter4_MediumPlan_Choice1>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice2>\"I'll observe the shield trial myself.\"</MaidnoidAdventures_Chapter4_MediumPlan_Choice2>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice3>\"You calculated all this while lying down?\"</MaidnoidAdventures_Chapter4_MediumPlan_Choice3>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply1>\"Mm... a solid middle keeps the squad from wobbling. Sortie will like it. Probably.\"</MaidnoidAdventures_Chapter4_MediumPlan_Reply1>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply2>\"Fine... don't stand in front. Logging the controller being flattened by the shield would be annoying.\"</MaidnoidAdventures_Chapter4_MediumPlan_Reply2>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply3>\"Lying down... eliminates unnecessary motion and improves computation efficiency. So I'm not getting up.\" Grace sinks deeper into the cushions.</MaidnoidAdventures_Chapter4_MediumPlan_Reply3>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Title>ST-09 Unfinished Watch Channel</MaidnoidAdventures_Chapter4_CinderSignal_Title>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Intro>The security channel shows a rigid silhouette beside a duty roster that never stops updating.\n\n\"ST-09 Cinder Chariot, Lady Vivian's guard office. The escort order remains active. Handover is delayed by a Neo Shenlong blockade. Our relationship will initially be recorded as business cooperation.\"</MaidnoidAdventures_Chapter4_CinderSignal_Intro>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice1>\"I'll relieve your watch. Send the coordinates.\"</MaidnoidAdventures_Chapter4_CinderSignal_Choice1>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice2>\"After a thousand years, you deserve to clock out.\"</MaidnoidAdventures_Chapter4_CinderSignal_Choice2>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice3>\"Vivian can hear this too, can't she?\"</MaidnoidAdventures_Chapter4_CinderSignal_Choice3>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply1>The video clears and Cinder salutes. \"Coordinates transmitted. I will prioritize the communications room and record vault.\"</MaidnoidAdventures_Chapter4_CinderSignal_Reply1>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply2>\"Only Lady Vivian can approve that. She has left the document unread for a thousand years. You may therefore perform an emergency handover.\"</MaidnoidAdventures_Chapter4_CinderSignal_Reply2>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply3>\"Yes. She hears everything.\" Cinder does not hesitate. \"If you object, rescue me personally, Lady Vivian.\"</MaidnoidAdventures_Chapter4_CinderSignal_Reply3>
+  <MaidnoidAdventures_Chapter4_Report_Option>Approve the medium formation</MaidnoidAdventures_Chapter4_Report_Option>
+  <MaidnoidAdventures_Chapter4_Report_Awaiting>Awaiting High mechtech and the controller's approval.</MaidnoidAdventures_Chapter4_Report_Awaiting>
+  <MaidnoidAdventures_Chapter4_Report_Complete>The medium formation is approved.</MaidnoidAdventures_Chapter4_Report_Complete>
+  <MaidnoidAdventures_Chapter4_Security_WarningLabel>Ground force and drop force inbound</MaidnoidAdventures_Chapter4_Security_WarningLabel>
+  <MaidnoidAdventures_Chapter4_Security_WarningText>Unica recovery traffic and Neo Shenlong armed signals are approaching from different directions. The waves will arrive separately.</MaidnoidAdventures_Chapter4_Security_WarningText>
+  <MaidnoidAdventures_Chapter4_Security_Active>Defeat Unica's ground strike force and Neo Shenlong's drop force.</MaidnoidAdventures_Chapter4_Security_Active>
+  <MaidnoidAdventures_Chapter4_Security_Complete>The ground force and drop force were defeated and the lieutenant formation held.</MaidnoidAdventures_Chapter4_Security_Complete>
+  <MaidnoidAdventures_Chapter5_Comparison_Progress>Vivian, Magna, and Morgan are aligning both factions' ledgers.</MaidnoidAdventures_Chapter5_Comparison_Progress>
+  <MaidnoidAdventures_Chapter5_Comparison_Complete>Copied records and the senior-frame archive have been identified.</MaidnoidAdventures_Chapter5_Comparison_Complete>
+  <MaidnoidAdventures_Chapter5_Comparison_Title>Two Ledgers, One Route</MaidnoidAdventures_Chapter5_Comparison_Title>
+  <MaidnoidAdventures_Chapter5_Comparison_Intro>Azurtrail sets Unica's core fragments beside Neo Shenlong's access procedure on the same table.\n\n\"My elder sister's last route finally fits on a single chart. We still cannot call her returned, but at least we now know where to look and what must be recovered.\"\n\nMagna points to the same error on both route tables.\n\n\"Unica copied Shenlong jump standards, and Shenlong stole Unica appraisal sheets. They hid half the records from each other, then copied the other half behind their backs.\"\n\nMorgan's ledger shows {0} stored mechanoid-hunt score. This operation only reads that value.\n\n\"We've got the senior-frame archive. Let's rob it, controller.\"</MaidnoidAdventures_Chapter5_Comparison_Intro>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice1>\"Neither side could finish the work alone.\"</MaidnoidAdventures_Chapter5_Comparison_Choice1>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice2>\"Leave Morgan's score alone. We only need the intel.\"</MaidnoidAdventures_Chapter5_Comparison_Choice2>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice3>\"An alliance with guns aimed at each other's backs.\"</MaidnoidAdventures_Chapter5_Comparison_Choice3>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply1>\"Exactly. Either ledger alone would have sent us after a fake standard.\"</MaidnoidAdventures_Chapter5_Comparison_Reply1>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply2>\"Obviously. That's Morgan's ledger. I don't want to hear about interest for the rest of my life.\"</MaidnoidAdventures_Chapter5_Comparison_Reply2>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply3>\"That's the picture. One bad push and they'll shoot each other first.\"</MaidnoidAdventures_Chapter5_Comparison_Reply3>
+  <MaidnoidAdventures_Chapter5_Magellan_Awaiting>Gestate one PA-02 Magellan from the recovered original standard.</MaidnoidAdventures_Chapter5_Magellan_Awaiting>
+  <MaidnoidAdventures_Chapter5_Magellan_Complete>PA-02 Magellan has reactivated.</MaidnoidAdventures_Chapter5_Magellan_Complete>
+  <MaidnoidAdventures_Chapter5_Magellan_Title>PA-02 Magellan Reactivated</MaidnoidAdventures_Chapter5_Magellan_Title>
+  <MaidnoidAdventures_Chapter5_Magellan_Intro>As the gestator opens, Magellan first checks the colony roster and evacuation routes.\n\n\"PA-02 Magellan reactivation complete. This is not Eunsol's signal... but you are this colony's controller. Do not worry. Finding a lost child is familiar work. I will follow the trail Shepherdi left behind.\"</MaidnoidAdventures_Chapter5_Magellan_Intro>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice1>\"Welcome, Magellan. Let's find Shepherdi.\"</MaidnoidAdventures_Chapter5_Magellan_Choice1>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice2>\"We can check your condition first.\"</MaidnoidAdventures_Chapter5_Magellan_Choice2>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice3>\"Am I one of the lost people too?\"</MaidnoidAdventures_Chapter5_Magellan_Choice3>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply1>\"Yes. This time, no one will be left outside the route.\"</MaidnoidAdventures_Chapter5_Magellan_Reply1>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply2>\"Thank you. I can still calculate the route while you inspect me.\"</MaidnoidAdventures_Chapter5_Magellan_Reply2>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply3>Magellan smiles. \"You have already built a home to return to. But if you get lost, I will come for you.\"</MaidnoidAdventures_Chapter5_Magellan_Reply3>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Title>002 Company Damaged Record</MaidnoidAdventures_Chapter5_Shepherdi_Title>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Intro>The image never recovers. Only a winged silhouette and a broken voice remain.\n\n\"002... evacuation route... rescue priority... leave no one...\"\n\nMagellan confirms this is a navigation and relief log, not Shepherdi's personality data. Her face and identity are not here.</MaidnoidAdventures_Chapter5_Shepherdi_Intro>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice1>\"Restore the last evacuation coordinates.\"</MaidnoidAdventures_Chapter5_Shepherdi_Choice1>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice2>\"Keep this record separate from Shepherdi's identity.\"</MaidnoidAdventures_Chapter5_Shepherdi_Choice2>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice3>\"Let's honor her promise to leave no one behind.\"</MaidnoidAdventures_Chapter5_Shepherdi_Choice3>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply1>Magellan joins the broken coordinates, revealing the final route.</MaidnoidAdventures_Chapter5_Shepherdi_Reply1>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply2>Azurtrail marks the record as navigation data only, preventing a false restoration.</MaidnoidAdventures_Chapter5_Shepherdi_Reply2>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply3>The broken log repeats, \"leave no one.\" This time the colony network answers.</MaidnoidAdventures_Chapter5_Shepherdi_Reply3>
+  <MaidnoidAdventures_Chapter5_Report_Option>Approve deployment to the legacy front</MaidnoidAdventures_Chapter5_Report_Option>
+  <MaidnoidAdventures_Chapter5_Report_Awaiting>Magellan's route is ready. Awaiting the controller's approval.</MaidnoidAdventures_Chapter5_Report_Awaiting>
+  <MaidnoidAdventures_Chapter5_Report_Complete>Deployment to the legacy front is approved.</MaidnoidAdventures_Chapter5_Report_Complete>
+  <MaidnoidAdventures_Chapter5_Border_WarningLabel>Two faction vanguards inbound</MaidnoidAdventures_Chapter5_Border_WarningLabel>
+  <MaidnoidAdventures_Chapter5_Border_WarningText>An Unica ground vanguard and a Neo Shenlong drop force are approaching the same colony. They claim a joint operation, but their command signals keep a suspicious distance. The waves will arrive separately.</MaidnoidAdventures_Chapter5_Border_WarningText>
+  <MaidnoidAdventures_Chapter5_Border_Active>Defeat both faction vanguards.</MaidnoidAdventures_Chapter5_Border_Active>
+  <MaidnoidAdventures_Chapter5_Border_Complete>Both vanguards were defeated and Shepherdi's final route was held.</MaidnoidAdventures_Chapter5_Border_Complete>
+</LanguageData>

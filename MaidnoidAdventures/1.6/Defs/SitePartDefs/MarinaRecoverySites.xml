@@ -38,8 +38,8 @@
   <GenStepDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_MarinaStormRecoveryPower</defName>
     <linkWithSite>MaidnoidAdventures_MarinaStormRecoverySite</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <SitePartDef MayRequire="silversol.marina">
@@ -80,7 +80,7 @@
   <GenStepDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_MarinaPhantomRecoveryPower</defName>
     <linkWithSite>MaidnoidAdventures_MarinaPhantomRecoverySite</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 </Defs>

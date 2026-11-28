@@ -89,6 +89,8 @@ namespace MaidnoidAdventures
         MarinaPhantomsailRecoverySiteCleared = 607,
         MarinaChapterPCompleted = 608,
         MarinaSeirenUnlocked = 609,
+        // 중력구동기 없이 비비안 군단까지 온 정착지는 두 자매를 직접 배양한다.
+        MarinaGestationRouteOpened = 610,
 
         // 0장 외전: 낮은 사교 교섭으로 서브코어를 받지 못한 정착지의
         // 단발성 직접 연결 재심사. 선택 기록으로 중복 보상을 차단한다.
@@ -129,12 +131,24 @@ namespace MaidnoidAdventures
 
         // 본편 연결축 `회수 목록에 없는 이름`. 1,000 번대를 이 축 전용으로 둔다.
         //
-        // 이 축의 편들은 다음 장을 열지 않는다. 각 장의 마지막 본편 뒤에 병렬로
-        // 열리고, 아무 편도 이 마일스톤을 선행 조건으로 요구하지 않는다. 그래서
-        // 이 축을 건너뛰어도 캠페인 진행이 막히지 않는다. 진행 중인 저장에서도
-        // 안전하게 나타난다.
+        // 1장 10편의 완료 마일스톤은 2장 1편의 선행 조건이다. 나머지 연결축 편은
+        // 다음 장을 막지 않고 각 장의 마지막 본편 뒤에 병렬로 열린다.
         ReturnRosterOpened = 1000,
-        MagnaOwnershipDeclared = 1001
+        MagnaOwnershipDeclared = 1001,
+        ReturnRosterFalseSignals = 1002,
+        ReturnRosterConvoyResolved = 1003,
+
+        // 4장 8편의 선택 목표. 장급 기체를 한 기도 데려가지 않고 수송대를 끊었을
+        // 때만 기록한다. 다음 신 셴롱 후속대의 중화기 일부를 제외하는 단 하나의
+        // 실제 효과에 쓴다.
+        ReturnRosterConvoyCommanderFree = 1004,
+        ReturnRosterTwoOffers = 1005,
+
+        // 4장 8편 작전 지시(대화 선택지). 서약을 지키고 수송대를 끊으면 4장 9편
+        // 신 셴롱 후속대가 ×0.70, 정보 지시를 고르면 같은 후속대가 강하 대신
+        // 가장자리로 걸어 들어온다. 투입 지시는 4장 8편 안에서만 끝나 기록하지 않는다.
+        ReturnRosterConvoyPledgeKept = 1006,
+        ReturnRosterConvoyIntel = 1007
     }
 
     internal static class MaidnoidCampaignUtility
@@ -186,6 +200,7 @@ namespace MaidnoidAdventures
             }
 
             completedMilestones.Add(milestone);
+            NotifyLoreMilestoneCompleted(milestone);
             MaidnoidSortieAbilityProgression.NotifyMilestoneCompleted(
                 milestone);
             MagnaFortressArrivalAdapter.NotifyMilestoneCompleted(
@@ -193,6 +208,12 @@ namespace MaidnoidAdventures
             if (milestone == MaidnoidMilestone.VivianDossierTrialCompleted)
             {
                 BeginVivianFieldAnalysisPreparation();
+            }
+            else if (milestone == MaidnoidMilestone.VivianFieldAnalysisCompleted)
+            {
+                // 0-3·0-4가 1권·3권으로 줄어 누적 10권 해금이 0장 안에 오지 않는다.
+                // 비비안 사단 프로토콜은 첫 현장 분석을 마친 시점에 연다.
+                MaidCorpsProtocolUtility.Progress?.UnlockVivianProtocol();
             }
             else if (milestone == MaidnoidMilestone.CampaignCompleted)
             {

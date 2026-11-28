@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Network_Open>작전망 시험</MaidnoidAdventures_Network_Open>
+  <MaidnoidAdventures_Network_Title>메이드단 작전망</MaidnoidAdventures_Network_Title>
+  <MaidnoidAdventures_Network_ReadOnly>시험판 · 현재 기록만 표시</MaidnoidAdventures_Network_ReadOnly>
+  <MaidnoidAdventures_Network_Refresh>새로고침</MaidnoidAdventures_Network_Refresh>
+  <MaidnoidAdventures_Network_ScenarioOnly>메이드단 시나리오에서만 작전망을 볼 수 있어요.</MaidnoidAdventures_Network_ScenarioOnly>
+  <MaidnoidAdventures_Network_Overview>개요</MaidnoidAdventures_Network_Overview>
+  <MaidnoidAdventures_Network_Operations>임무</MaidnoidAdventures_Network_Operations>
+  <MaidnoidAdventures_Network_Records>기록</MaidnoidAdventures_Network_Records>
+  <MaidnoidAdventures_Network_Active>진행 중인 메이드단 임무</MaidnoidAdventures_Network_Active>
+  <MaidnoidAdventures_Network_Pending>예약된 본편 임무</MaidnoidAdventures_Network_Pending>
+  <MaidnoidAdventures_Network_Originals>출항 대상 원본 기체</MaidnoidAdventures_Network_Originals>
+  <MaidnoidAdventures_Network_Next>다음 본편 임무</MaidnoidAdventures_Network_Next>
+  <MaidnoidAdventures_Network_NoPending>현재 예약된 본편 임무가 없어요.</MaidnoidAdventures_Network_NoPending>
+  <MaidnoidAdventures_Network_PreviewNote>이 화면에서는 임무를 호출하거나 기록을 제출하지 않아요. 진행과 보상은 기존 임무에서 처리돼요.</MaidnoidAdventures_Network_PreviewNote>
+  <MaidnoidAdventures_Network_UnnamedOperation>이름 없는 임무</MaidnoidAdventures_Network_UnnamedOperation>
+  <MaidnoidAdventures_Network_NoActive>현재 진행 중인 임무가 없어요.</MaidnoidAdventures_Network_NoActive>
+  <MaidnoidAdventures_Network_OriginalCount>출항 대상 원본 기체: {0}/{1}</MaidnoidAdventures_Network_OriginalCount>
+  <MaidnoidAdventures_Network_StoryCount>출항 필수 외전 완료: {0}/{1}</MaidnoidAdventures_Network_StoryCount>
+  <MaidnoidAdventures_Network_NoVivian>비비안 연구 기록: 확인 가능한 진행도가 없어요.</MaidnoidAdventures_Network_NoVivian>
+  <MaidnoidAdventures_Network_ResearchCount>비비안 연구 기록 제출: {0}/{1}</MaidnoidAdventures_Network_ResearchCount>
+  <MaidnoidAdventures_Network_RecordHint>기체별 자세한 기록과 출항 조건은 기존 도감과 출항 진행표에서 확인하세요.</MaidnoidAdventures_Network_RecordHint>
+  <MaidnoidAdventures_Network_Unnumbered>번호 없음</MaidnoidAdventures_Network_Unnumbered>
+  <MaidnoidAdventures_Network_PendingIn>{0} · 약 {1} 후 도착 예정</MaidnoidAdventures_Network_PendingIn>
+  <MaidnoidAdventures_Network_AwaitingConditions>{0} · 발행 조건 확인 중</MaidnoidAdventures_Network_AwaitingConditions>
+</LanguageData>

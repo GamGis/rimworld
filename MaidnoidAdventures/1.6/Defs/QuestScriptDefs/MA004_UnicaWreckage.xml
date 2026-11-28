@@ -18,7 +18,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->5장 1편 - 유니카의 잔해\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 002 셰퍼디 중대가 건물째 무너진 현장에서 회수된 구조재가 '미분류 자산'으로 적혀 있습니다. 셰퍼디 전용 코어 보호 케이스의 파편과 오류 정정 기록도 포함되어 있지만, 인격 데이터가 든 원본 코어 자체는 보이지 않습니다.\n\n[allSitePartsDescriptions]\n\n해체장을 공략해 자료를 회수해야 합니다. 절단이 끝나면 보호 구조를 복원할 단서도 고철과 함께 사라집니다.</li>
+        <li>questDescription->5장 1편 - 유니카의 잔해\n\n목표: 유니카 재건 선단 해체장의 적 전력 무력화\n현장 회수품: 별도 회수품 없음(거점 기본 물자만)\n진행 보상: 코어 보호 케이스 파편과 오류 정정 기록 확보, 솔티라이언의 '중대 강하' 호출 능력 개방(5장 1편과 2편 중 먼저 마친 쪽), 5장 2편까지 마치면 5장 3편 개방\n권장 편제: 현재 위협 규모의 세 배 가까운 경비를 상대할 수 있는 원정대\n\n5장 1편과 2편은 함께 열리며 어느 쪽을 먼저 해도 됩니다. 작전 기한은 없습니다. 쓰러지거나 지도를 떠난 적도 무력화로 인정됩니다.\n\n아주르트레일이 추적한 항로 기록이 한 지점에서 끊깁니다. 유니카 재건 선단의 해체장입니다.\n\n스틸비비안이 감정 목록을 대조한 결과, 그곳에 천 년 전 002 셰퍼디 중대가 건물째 무너진 현장에서 회수된 구조재가 '미분류 자산'으로 적혀 있습니다. 셰퍼디 전용 코어 보호 케이스의 파편과 오류 정정 기록도 포함되어 있지만, 인격 데이터가 든 원본 코어 자체는 보이지 않습니다.\n\n[allSitePartsDescriptions]\n\n절단이 끝나면 보호 구조를 복원할 단서도 고철과 함께 사라집니다.</li>
       </rulesStrings>
     </questDescriptionRules>
 
@@ -39,15 +39,15 @@
 
         <!-- 5장은 네 계열 지휘관을 모두 확보한 뒤이므로 난이도를 가파르게 올린다(사용자 결정).
              하한선(minThreatPoints)은 사이트 자격 조건이라 건드리지 않고, 거리 보정 뒤 포인트에
-             1.9배를 적용해 원거리 완화와 이야기꾼 난이도 배율을 그대로 유지한다.
-             0~6장 본편은 표준 난이도 기준 3,000점을 넘지 않는다.
+             2.85배를 적용해 원거리 완화와 이야기꾼 난이도 배율을 그대로 유지한다.
+             5장 본편은 표준 난이도 기준 4,500점을 넘지 않는다.
              현재 points에는 이미 이야기꾼 난이도 배율이 들어 있으므로 하한·상한만 같은 배율로 환산한다. -->
         <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget">
           <points>$points</points>
-          <factor>1.9</factor>
-          <!-- 수석 감정관 290 CP를 예약한 뒤에도 유니카 다수 호위대가 남도록 1,250점을 보장한다. -->
-          <standardMinimum>1250</standardMinimum>
-          <standardCap>3000</standardCap>
+          <factor>2.85</factor>
+          <!-- 수석 감정관과 군단병을 예약한 뒤에도 유니카 다수 호위대가 남도록 1,875점을 보장한다. -->
+          <standardMinimum>1875</standardMinimum>
+          <standardCap>4500</standardCap>
           <storeAs>points</storeAs>
         </li>
 
@@ -115,6 +115,7 @@
     </root>
 
     <modExtensions>
+      <li Class="MaidnoidAdventures.MaidnoidSiteLossFailExtension" />
       <li Class="VEF.Storyteller.QuestChainExtension">
         <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
         <isRepeatable>false</isRepeatable>
@@ -122,7 +123,13 @@
       <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
         <requiresMechlink>true</requiresMechlink>
         <requiredMilestone>LieutenantChapterCompleted</requiredMilestone>
+        <!-- 4장 10편에서 두 간부가 드러낸 발신지를 따라 열린다. -->
+        <requiredMilestones>
+          <li MayRequire="silversol.azur">ReturnRosterTwoOffers</li>
+        </requiredMilestones>
         <blockedByMilestone>UnicaIntelRecovered</blockedByMilestone>
+        <!-- 5장 1편과 2편은 같은 시각에 도착한다. -->
+        <arrivalGroup>MA_Chapter5Opening</arrivalGroup>
       </li>
       <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
         <number>5-1</number>

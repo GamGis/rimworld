@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!--
+    KURO_yukiyukiMonsters의 KARAConstant/KUROConstant는 바닐라 AnimalConstant를
+    ThinkNode_Subtree로 통째로 불러온다. AnimalConstant 안에도 하위 트리가 있어서,
+    1.7에서 AnimalConstant가 먼저 준비되지 않으면 복사 중 IndexOf(-1)로 해석이 실패하고
+    상시 판단 트리의 하위 트리가 빈 채 남는다. 그 생물이 생각할 때마다 NullReferenceException이 난다.
+
+    원본 모드는 건드리지 않고, 그 한 칸을 AnimalConstant의 노드로 직접 바꾼다.
+    안에 남는 하위 트리(Despawned, JoinAutoJoinableCaravan, LordDutyConstant)는
+    더 이상 하위 트리를 품지 않아 같은 실패가 생기지 않는다.
+    해당 트리가 없으면(모드 미사용) 아무것도 하지 않는다.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="KARAConstant"]/thinkRoot/subNodes/li[@Class="ThinkNode_Subtree"][treeDef="AnimalConstant"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThinkTreeDef[defName="KARAConstant"]/thinkRoot/subNodes/li[@Class="ThinkNode_Subtree"][treeDef="AnimalConstant"]</xpath>
+      <value>
+        <li Class="ThinkNode_Priority">
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>Despawned</treeDef>
+            </li>
+            <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+              <subNodes>
+                <li Class="JobGiver_AnimalFlee" />
+                <li Class="ThinkNode_Subtree">
+                  <treeDef>JoinAutoJoinableCaravan</treeDef>
+                </li>
+              </subNodes>
+            </li>
+            <li Class="JobGiver_BoardOrLeaveGravship" />
+            <li Class="ThinkNode_ConditionalCanDoLordJobNow">
+              <subNodes>
+                <li Class="ThinkNode_Subtree">
+                  <treeDef>LordDutyConstant</treeDef>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="KUROConstant"]/thinkRoot/subNodes/li[@Class="ThinkNode_Subtree"][treeDef="AnimalConstant"]</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThinkTreeDef[defName="KUROConstant"]/thinkRoot/subNodes/li[@Class="ThinkNode_Subtree"][treeDef="AnimalConstant"]</xpath>
+      <value>
+        <li Class="ThinkNode_Priority">
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>Despawned</treeDef>
+            </li>
+            <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+              <subNodes>
+                <li Class="JobGiver_AnimalFlee" />
+                <li Class="ThinkNode_Subtree">
+                  <treeDef>JoinAutoJoinableCaravan</treeDef>
+                </li>
+              </subNodes>
+            </li>
+            <li Class="JobGiver_BoardOrLeaveGravship" />
+            <li Class="ThinkNode_ConditionalCanDoLordJobNow">
+              <subNodes>
+                <li Class="ThinkNode_Subtree">
+                  <treeDef>LordDutyConstant</treeDef>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+      </value>
+    </match>
+  </Operation>
+</Patch>

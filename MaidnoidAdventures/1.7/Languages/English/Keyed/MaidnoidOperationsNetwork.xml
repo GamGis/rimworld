@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Network_Open>Operations preview</MaidnoidAdventures_Network_Open>
+  <MaidnoidAdventures_Network_Title>Maid Corps Operations Network</MaidnoidAdventures_Network_Title>
+  <MaidnoidAdventures_Network_ReadOnly>Preview · current records only</MaidnoidAdventures_Network_ReadOnly>
+  <MaidnoidAdventures_Network_Refresh>Refresh</MaidnoidAdventures_Network_Refresh>
+  <MaidnoidAdventures_Network_ScenarioOnly>The operations network is available only in the Maid Corps scenario.</MaidnoidAdventures_Network_ScenarioOnly>
+  <MaidnoidAdventures_Network_Overview>Overview</MaidnoidAdventures_Network_Overview>
+  <MaidnoidAdventures_Network_Operations>Operations</MaidnoidAdventures_Network_Operations>
+  <MaidnoidAdventures_Network_Records>Records</MaidnoidAdventures_Network_Records>
+  <MaidnoidAdventures_Network_Active>Active Maid Corps operations</MaidnoidAdventures_Network_Active>
+  <MaidnoidAdventures_Network_Pending>Scheduled main operations</MaidnoidAdventures_Network_Pending>
+  <MaidnoidAdventures_Network_Originals>Return roster originals</MaidnoidAdventures_Network_Originals>
+  <MaidnoidAdventures_Network_Next>Next main operation</MaidnoidAdventures_Network_Next>
+  <MaidnoidAdventures_Network_NoPending>No main operation is currently scheduled.</MaidnoidAdventures_Network_NoPending>
+  <MaidnoidAdventures_Network_PreviewNote>This screen cannot call operations or submit records. Existing quests still handle progress and rewards.</MaidnoidAdventures_Network_PreviewNote>
+  <MaidnoidAdventures_Network_UnnamedOperation>Unnamed operation</MaidnoidAdventures_Network_UnnamedOperation>
+  <MaidnoidAdventures_Network_NoActive>No operations are currently active.</MaidnoidAdventures_Network_NoActive>
+  <MaidnoidAdventures_Network_OriginalCount>Return roster originals: {0}/{1}</MaidnoidAdventures_Network_OriginalCount>
+  <MaidnoidAdventures_Network_StoryCount>Required side stories completed: {0}/{1}</MaidnoidAdventures_Network_StoryCount>
+  <MaidnoidAdventures_Network_NoVivian>Vivian research records: no available progress.</MaidnoidAdventures_Network_NoVivian>
+  <MaidnoidAdventures_Network_ResearchCount>Vivian research records submitted: {0}/{1}</MaidnoidAdventures_Network_ResearchCount>
+  <MaidnoidAdventures_Network_RecordHint>See the existing codex and orbital return status for detailed unit records and launch conditions.</MaidnoidAdventures_Network_RecordHint>
+  <MaidnoidAdventures_Network_Unnumbered>Unnumbered</MaidnoidAdventures_Network_Unnumbered>
+  <MaidnoidAdventures_Network_PendingIn>{0} · expected in about {1}</MaidnoidAdventures_Network_PendingIn>
+  <MaidnoidAdventures_Network_AwaitingConditions>{0} · checking release conditions</MaidnoidAdventures_Network_AwaitingConditions>
+</LanguageData>

@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-27",
+  "documents": [
+    {
+      "source": "KO_DESCRIPTION.md",
+      "target": "KO_STEAM_BBCODE.txt",
+      "markdownCharacters": 5011,
+      "steamCharacters": 5253,
+      "links": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3565656194",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3630900013",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3578749821",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3582470804",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3666728559",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3773804692"
+      ],
+      "balancedBBCode": true,
+      "spoilerBlocks": 1,
+      "noUnconvertedMarkdown": true
+    },
+    {
+      "source": "KO_GUIDE_PROGRESS.md",
+      "target": "KO_GUIDE_PROGRESS_STEAM.txt",
+      "markdownCharacters": 1203,
+      "steamCharacters": 1261,
+      "links": [],
+      "balancedBBCode": true,
+      "spoilerBlocks": 0,
+      "noUnconvertedMarkdown": true
+    },
+    {
+      "source": "KO_GUIDE_CIPHER.md",
+      "target": "KO_GUIDE_CIPHER_STEAM.txt",
+      "markdownCharacters": 1338,
+      "steamCharacters": 1387,
+      "links": [],
+      "balancedBBCode": true,
+      "spoilerBlocks": 3,
+      "noUnconvertedMarkdown": true
+    }
+  ],
+  "scope": "Local drafts only; no workshop publication or game file changes",
+  "verification": "Source/XML checked; Steam editor rendering and in-game walkthrough not tested"
+}

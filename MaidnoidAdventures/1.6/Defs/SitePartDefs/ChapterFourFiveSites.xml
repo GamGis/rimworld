@@ -25,14 +25,15 @@
     <order>400</order>
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
       <requiredKind>MaidnoidAdventures_UnicaRecoveryForeman</requiredKind>
+      <houndAsRequiredOfficer>true</houndAsRequiredOfficer>
       <minRetinuePoints>40</minRetinuePoints>
     </genStep>
   </GenStepDef>
   <GenStepDef>
     <defName>MaidnoidAdventures_GraceWorkshopPower</defName>
     <linkWithSite>MaidnoidAdventures_GraceWorkshop</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
   <GenStepDef>
     <defName>MaidnoidAdventures_GraceWorkshopTerminal</defName>
@@ -46,7 +47,7 @@
     <defName>MaidnoidAdventures_GraceWorkshopLionheartCore</defName>
     <linkWithSite>MaidnoidAdventures_GraceWorkshop</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Subcorelion</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -82,14 +83,15 @@
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
       <requiredKind>MaidnoidAdventures_UnicaSeniorAppraiser</requiredKind>
       <secondaryCommandKind>MaidnoidAdventures_UnicaRecoveryForeman</secondaryCommandKind>
+      <houndAsSecondaryOfficer>true</houndAsSecondaryOfficer>
       <minRetinuePoints>70</minRetinuePoints>
     </genStep>
   </GenStepDef>
   <GenStepDef>
     <defName>MaidnoidAdventures_ShieldTrialOutpostPower</defName>
     <linkWithSite>MaidnoidAdventures_ShieldTrialOutpost</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <SitePartDef>
@@ -123,14 +125,14 @@
   <GenStepDef>
     <defName>MaidnoidAdventures_CinderGuardPostPower</defName>
     <linkWithSite>MaidnoidAdventures_CinderGuardPost</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <SitePartDef>
     <defName>MaidnoidAdventures_SeniorArchive</defName>
     <label>고위 기체 규격 보관소</label>
-    <description>양 세력이 번갈아 사용한 고위 기체 규격 보관소입니다. 오래된 메이드노이드 생산 인가와 PA-02 항법 규격, 분류가 끝나지 않은 라이언하트 코어 하나가 서로 다른 보관함에 나뉘어 있습니다. 유니카가 플레이어 측 시스티·하베스터의 운용 기록을 몰래 수집하고 ‘전장 벤치마크’라 이름 붙인 열화형 경비 카피가 보관소를 지킵니다.</description>
+    <description>양 세력이 번갈아 사용한 고위 기체 규격 보관소입니다. 오래된 메이드노이드 생산 인가와 PA-02 항법 규격, 분류가 끝나지 않은 라이언하트 코어 하나가 서로 다른 보관함에 나뉘어 있습니다. 유니카가 플레이어 측 시스티·하베스터의 운용 기록을 몰래 수집하고 '전장 벤치마크'라 이름 붙인 열화형 경비 카피가 보관소를 지킵니다.</description>
     <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
     <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
@@ -153,6 +155,7 @@
     <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
       <requiredKind>MaidnoidAdventures_UnicaSeniorAppraiser</requiredKind>
       <specialistKinds>
+        <li>Mech_Legionary</li>
         <li MayRequire="silversol.consti">MaidnoidAdventures_ArchiveSistiCopy</li>
         <li MayRequire="silversol.consti">MaidnoidAdventures_ArchiveHarvesterCopy</li>
       </specialistKinds>
@@ -162,8 +165,8 @@
   <GenStepDef>
     <defName>MaidnoidAdventures_SeniorArchivePower</defName>
     <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
 
   <SitePartDef>
@@ -197,8 +200,8 @@
   <GenStepDef>
     <defName>MaidnoidAdventures_ShepherdiTrailPower</defName>
     <linkWithSite>MaidnoidAdventures_ShepherdiTrail</linkWithSite>
-    <order>401</order>
-    <genStep Class="GenStep_Power" />
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
   </GenStepDef>
   <GenStepDef>
     <defName>MaidnoidAdventures_ShepherdiTrailTerminal</defName>

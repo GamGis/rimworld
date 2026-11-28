@@ -4,7 +4,7 @@ using Verse;
 namespace GravshipGarden
 {
     // 우리 지형(토양/얕은 물/온천수, 그리고 비옥한 토양과 병행)을 '맨 밑에 중력부양선
-    // 하부구조(Substructure)가 있는 칸'에만 건설하도록 제한한다.
+    // 코어의 유효 하부구조에 속하고 두꺼운 바위 지붕이 없는 칸만 허용한다.
     //
     // [이유]
     //   designationCategory=Floors 만 추가하면 자연 행성 바닥 어디에든 깔려버린다.
@@ -18,18 +18,7 @@ namespace GravshipGarden
             BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map,
             Thing thingToIgnore = null, Thing thing = null)
         {
-            if (!loc.InBounds(map))
-            {
-                return false;
-            }
-
-            TerrainDef foundation = map.terrainGrid.FoundationAt(loc);
-            if (foundation != null && foundation.IsSubstructure)
-            {
-                return true;
-            }
-
-            return new AcceptanceReport("GG_MustBeOnSubstructure".Translate());
+            return GravshipGardenArea.AllowsConstruction(loc, map);
         }
     }
 }

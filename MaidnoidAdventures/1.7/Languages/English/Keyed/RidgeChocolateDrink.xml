@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_RidgeDrink_GizmoLabel>Drink Ridge-emong</MaidnoidAdventures_RidgeDrink_GizmoLabel>
+  <MaidnoidAdventures_RidgeDrink_GizmoDesc>If no prepared Ridge-emong is available, mix one go-juice and two pieces of chocolate on the spot. Ridge receives none of the human drug effects. The next quality-bearing item she crafts gains one quality level.</MaidnoidAdventures_RidgeDrink_GizmoDesc>
+  <MaidnoidAdventures_RidgeDrink_Downed>Ridge cannot drink while downed.</MaidnoidAdventures_RidgeDrink_Downed>
+  <MaidnoidAdventures_RidgeDrink_Drafted>Undraft Ridge before having a drink.</MaidnoidAdventures_RidgeDrink_Drafted>
+  <MaidnoidAdventures_RidgeDrink_AlreadyCharged>Her senses are already calibrated for the next craft.</MaidnoidAdventures_RidgeDrink_AlreadyCharged>
+  <MaidnoidAdventures_RidgeDrink_NoDrink>No available Ridge-emong or go-juice was found.</MaidnoidAdventures_RidgeDrink_NoDrink>
+  <MaidnoidAdventures_RidgeDrink_NoChocolate>{0} available pieces of chocolate are required.</MaidnoidAdventures_RidgeDrink_NoChocolate>
+  <MaidnoidAdventures_RidgeDrink_NoSeat>An open chair beside a dining table is required.</MaidnoidAdventures_RidgeDrink_NoSeat>
+  <MaidnoidAdventures_RidgeDrink_Unavailable>The Ridge-emong, ingredients, or dining seat is no longer available.</MaidnoidAdventures_RidgeDrink_Unavailable>
+  <MaidnoidAdventures_RidgeDrink_Charged>{0} finishes her Ridge-emong and calibrates her senses for the next craft.</MaidnoidAdventures_RidgeDrink_Charged>
+  <MaidnoidAdventures_RidgeDrink_QualityApplied>{0}'s sensory calibration raises the crafted quality to {1}.</MaidnoidAdventures_RidgeDrink_QualityApplied>
+</LanguageData>

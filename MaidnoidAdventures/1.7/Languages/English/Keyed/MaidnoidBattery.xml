@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Gizmo_UseBattery>Use</MaidnoidAdventures_Gizmo_UseBattery>
+  <MaidnoidAdventures_Gizmo_UseBattery_Desc>Pick a maidnoid to receive this battery. The nearest colonist will carry it over and restore {0}% of the unit's maximum energy.</MaidnoidAdventures_Gizmo_UseBattery_Desc>
+  <MaidnoidAdventures_Gizmo_SelectBatteryTarget>Select a maidnoid to receive the battery.</MaidnoidAdventures_Gizmo_SelectBatteryTarget>
+  <MaidnoidAdventures_Gizmo_BatteryForbidden>This item is forbidden.</MaidnoidAdventures_Gizmo_BatteryForbidden>
+  <MaidnoidAdventures_Battery_NotMaidnoid>{0} is not built to maidnoid specification.</MaidnoidAdventures_Battery_NotMaidnoid>
+  <MaidnoidAdventures_Battery_AlreadyFull>{0} is already at full energy.</MaidnoidAdventures_Battery_AlreadyFull>
+  <MaidnoidAdventures_Battery_NoWorker>No colonist can reach both the battery and the target.</MaidnoidAdventures_Battery_NoWorker>
+  <MaidnoidAdventures_Battery_Done>Restored {1} energy to {0}.</MaidnoidAdventures_Battery_Done>
+</LanguageData>

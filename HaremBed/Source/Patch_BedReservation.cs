@@ -25,9 +25,11 @@ namespace HaremBed.Patches
     ///
     /// [해결]
     /// 잡마다 maxPawns 를 맞추려 하지 말고, 예약 단일 길목에서 통일한다.
-    /// 타겟이 하렘침대면 maxPawns를 현재 침대 예약 용량으로 통일한다.
+    /// 타겟이 하렘침대이고 침대 점유 예약(stackCount = 0)이면
+    /// maxPawns를 현재 침대 예약 용량으로 통일한다.
     /// → 바닐라 LayDown 이든 JoinPile 이든 모든 예약이 동일한 현재 용량으로 저장되어
     ///   maxPawns 불일치가 원천적으로 사라진다.
+    /// 철거처럼 대상 전체를 잡는 예약(stackCount = All)은 바닐라 값을 유지한다.
     ///
     /// 비용: Reserve/CanReserve 는 자주 불리지만, target.Thing is Building_Bed 로
     /// 즉시 단락되어 활성 하렘침대 예약에서만 기존 예약 목록을 확인한다.
@@ -36,27 +38,30 @@ namespace HaremBed.Patches
     [HarmonyPatch(typeof(ReservationManager), nameof(ReservationManager.Reserve))]
     public static class Patch_Reserve_HaremCapacity
     {
-        public static void Prefix(LocalTargetInfo target, ref int maxPawns)
+        public static void Prefix(LocalTargetInfo target, int stackCount, ref int maxPawns)
         {
-            HaremReservationCap.Apply(target, ref maxPawns);
+            HaremReservationCap.Apply(target, stackCount, ref maxPawns);
         }
     }
 
     [HarmonyPatch(typeof(ReservationManager), nameof(ReservationManager.CanReserve))]
     public static class Patch_CanReserve_HaremCapacity
     {
-        public static void Prefix(LocalTargetInfo target, ref int maxPawns)
+        public static void Prefix(LocalTargetInfo target, int stackCount, ref int maxPawns)
         {
-            HaremReservationCap.Apply(target, ref maxPawns);
+            HaremReservationCap.Apply(target, stackCount, ref maxPawns);
         }
     }
 
     internal static class HaremReservationCap
     {
-        public static void Apply(LocalTargetInfo target, ref int maxPawns)
+        public static void Apply(LocalTargetInfo target, int stackCount, ref int maxPawns)
         {
-            // 같은 침대의 모든 예약은 정확히 같은 maxPawns를 사용해야 한다.
-            if (target.Thing is Building_Bed bed && Comp_HaremBed.IsHaremBed(bed))
+            // 수면 예약만 같은 maxPawns를 사용한다. 철거 등 stackCount = All인
+            // 물건 작업 예약까지 넓히면 maxPawns > 1 조합이 무의미하다는 경고가 난다.
+            if (stackCount == 0
+                && target.Thing is Building_Bed bed
+                && Comp_HaremBed.IsHaremBed(bed))
                 maxPawns = HaremBedUtil.GetReservationCapacity(bed);
         }
     }

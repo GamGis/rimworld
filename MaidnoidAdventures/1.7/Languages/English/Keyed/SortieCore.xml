@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SortieCore_Give>Return a Lionheart subcore to {0}</MaidnoidAdventures_SortieCore_Give>
+  <MaidnoidAdventures_SortieCore_NoCore>no reachable Lionheart subcore</MaidnoidAdventures_SortieCore_NoCore>
+  <MaidnoidAdventures_SortieCore_Complete>all ten cores have already been restored</MaidnoidAdventures_SortieCore_Complete>
+  <MaidnoidAdventures_SortieCore_Unavailable>core recovery is not available for this mech</MaidnoidAdventures_SortieCore_Unavailable>
+  <MaidnoidAdventures_SortieCore_Inspect>Restored Lionheart cores: {0}/{1}</MaidnoidAdventures_SortieCore_Inspect>
+  <MaidnoidAdventures_SortieCore_Delivered>{0} returned a Lionheart subcore to {1}. Combat systems are restoring ({2}/{3}).</MaidnoidAdventures_SortieCore_Delivered>
+  <MaidnoidAdventures_SortieCore_FullyRestored>{0}'s ten Lionheart subcores have fully synchronized.</MaidnoidAdventures_SortieCore_FullyRestored>
+  <MaidnoidAdventures_SortieCore_TraumaReady>{0} has recovered every core. She can now face the last memory together with her controller.</MaidnoidAdventures_SortieCore_TraumaReady>
+</LanguageData>

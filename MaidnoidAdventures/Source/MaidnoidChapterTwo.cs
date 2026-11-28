@@ -52,9 +52,13 @@ namespace MaidnoidAdventures
     {
         private const string ShenlongFactionDefName =
             "MaidnoidAdventures_NeoShenlong";
-        private const string ShurikeKindDefName = "Mech_Shurike";
-        private const string HoneywingKindDefName = "Mech_Honeywing";
-        private const int FlightUnitCountPerKind = 6;
+        // 적대 편대는 원본 작업용 PawnKind를 직접 생성하지 않는다.
+        // MA 전용 무장 카피만 사용해 다른 습격·거점 편성과 같은 계약을 지킨다.
+        private const string EnemyShurikeKindDefName =
+            "MaidnoidAdventures_EnemyShurike";
+        private const string EnemyHoneywingKindDefName =
+            "MaidnoidAdventures_EnemyHoneywing";
+        private const int FlightUnitCountPerKind = 8;
         private const int BriefingToRaidDelayTicks = 120000;
         private const int RaidRetryTicks = 2500;
 
@@ -175,10 +179,10 @@ namespace MaidnoidAdventures
                     ShenlongFactionDefName);
             PawnKindDef shurike =
                 DefDatabase<PawnKindDef>.GetNamedSilentFail(
-                    ShurikeKindDefName);
+                    EnemyShurikeKindDefName);
             PawnKindDef honeywing =
                 DefDatabase<PawnKindDef>.GetNamedSilentFail(
-                    HoneywingKindDefName);
+                    EnemyHoneywingKindDefName);
             if (targetMap == null
                 || faction == null
                 || shurike == null
@@ -324,25 +328,4 @@ namespace MaidnoidAdventures
         }
     }
 
-    public static class MaidnoidChapterTwoDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "1장 9편: 전선 단결 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled = MaidnoidChapterTwoUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_ChapterTwo_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_ChapterTwo_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-    }
 }

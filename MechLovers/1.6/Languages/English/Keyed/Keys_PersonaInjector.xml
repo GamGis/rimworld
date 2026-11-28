@@ -5,7 +5,7 @@
 
 Injectors are the only way a personality is created, so with this off a new mech can never get one. If personalities are enabled and this is off, a mech without one cannot be confessed to, leaving no way to start a relationship.</MechLovers_Setting_PersonaReroll_Tip>
   <MechLovers_Setting_MechSocial>Allow mech social interactions</MechLovers_Setting_MechSocial>
-  <MechLovers_Setting_MechSocial_Tip>Lets mechanoids chat with each other and with colonists. Turn off to stop mechs from taking part in social interactions.</MechLovers_Setting_MechSocial_Tip>
+  <MechLovers_Setting_MechSocial_Tip>Lets colonists talk to mechs, and lets mechs with a personality start conversations with nearby colonists. With the personality system off, any mech can start one. Turn this off to stop mechs from taking part in social interactions.</MechLovers_Setting_MechSocial_Tip>
   <MechLovers_Menu_PersonaReroll>Reroll {0}'s persona</MechLovers_Menu_PersonaReroll>
   <MechLovers_Menu_PersonaApply>Give {0} the '{1}' personality</MechLovers_Menu_PersonaApply>
   <MechLovers_PersonaReroll_Done>{0}'s personality has been reformed. It is now '{1}'.</MechLovers_PersonaReroll_Done>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_AzurLink_Complete>Azurtrail's link calibration and arrival are complete.</MaidnoidAdventures_AzurLink_Complete>
+  <MaidnoidAdventures_AzurLink_NeedMechlink>A mechlink bearer is required on the same map.</MaidnoidAdventures_AzurLink_NeedMechlink>
+  <MaidnoidAdventures_AzurLink_NeedResearch>Basic mechtech research must be completed.</MaidnoidAdventures_AzurLink_NeedResearch>
+  <MaidnoidAdventures_AzurLink_NeedConsole>A powered comms console is required. Calibration pauses during a power outage.</MaidnoidAdventures_AzurLink_NeedConsole>
+  <MaidnoidAdventures_AzurLink_Progress>Calibrating long-range link: {0}</MaidnoidAdventures_AzurLink_Progress>
+  <MaidnoidAdventures_AzurLink_ArrivalRetry>Azurtrail could not secure an arrival point. The link will retry automatically when a valid home map is available.</MaidnoidAdventures_AzurLink_ArrivalRetry>
+  <MaidnoidAdventures_AzurLink_ArrivalLabel>ST-02 Azurtrail joins</MaidnoidAdventures_AzurLink_ArrivalLabel>
+  <MaidnoidAdventures_AzurLink_ArrivalText>The long-range link stabilizes and Azurtrail arrives at the colony using the recovered navigation coordinates.\n\n“I checked the contract and the supply ledger. Now let us open the skies beyond this settlement, Controller.”\n\nAzurtrail studies the 002 identifier on one edge of the broken route chart for a long moment.\n\n“And at the end of this link is the trail of the elder sister I have been searching for. Shepherdi. While we open these skies, I would like to learn how far she made it as well.”\n\nAzurtrail and Honeywing production are now available.</MaidnoidAdventures_AzurLink_ArrivalText>
+
+  <MaidnoidAdventures_AzurRoute_Complete>The route causer has been destroyed and its regional effect has ended.</MaidnoidAdventures_AzurRoute_Complete>
+  <MaidnoidAdventures_AzurRoute_EmiActive>A wide-area EMI jammer is active. Destroying the device, not eliminating every defender, is the objective.</MaidnoidAdventures_AzurRoute_EmiActive>
+  <MaidnoidAdventures_AzurRoute_ToxicActive>A toxic spewer is active. You may destroy the device and extract immediately.</MaidnoidAdventures_AzurRoute_ToxicActive>
+  <MaidnoidAdventures_AzurTrace_Progress>Azurtrail is reconstructing the 002 Company's trail from recovered navigation records.</MaidnoidAdventures_AzurTrace_Progress>
+  <MaidnoidAdventures_AzurTrace_Complete>Part of the 002 Company's route identifier and evacuation coordinates has been recovered.</MaidnoidAdventures_AzurTrace_Complete>
+  <MaidnoidAdventures_AzurShepherdiPromise_Title>My Elder Sister's Trail</MaidnoidAdventures_AzurShepherdiPromise_Title>
+  <MaidnoidAdventures_AzurShepherdiPromise_Intro>Azurtrail spreads out the restored evacuation coordinates but does not turn to the next route for a long while. Even her usual graceful smile has faded.\n\n“Shepherdi commanded the 002 Company, and she was my elder sister. Even when I saw people as combat values before names, she read every name on an evacuation list first. She was the one who taught me how to smile and speak with others.”\n\nAzurtrail touches the point where the coordinates end.\n\n“It happened a thousand years ago. Mary Unica poured concentrated fire onto the place where she was protecting child refugees, and the entire building collapsed with her inside. By the time I arrived, I could not even tell what remained beneath the wreckage. Even if we reconstruct a model, nobody can promise that person would truly be her.”\n\n“But I cannot leave her final records buried in their ledgers. Controller, will you help me follow this trail to its end?”</MaidnoidAdventures_AzurShepherdiPromise_Intro>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice1>“We will find her together. This is not a route you have to fly alone.”</MaidnoidAdventures_AzurShepherdiPromise_Choice1>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice2>“Then we never hide the fact that a reconstruction may not be the same person.”</MaidnoidAdventures_AzurShepherdiPromise_Choice2>
+  <MaidnoidAdventures_AzurShepherdiPromise_Choice3>“I heard this elder sister did all your paperwork too.”</MaidnoidAdventures_AzurShepherdiPromise_Choice3>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply1>Azurtrail lets out a long breath before turning the route chart again.\n\n“Thank you. This time I will not arrive too late. And with you beside me, I will not lose the trail.”</MaidnoidAdventures_AzurShepherdiPromise_Reply1>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply2>“Yes. Choosing the answer that comforts me would go against everything she taught me.”\n\nAzurtrail marks every file: ORIGINAL IDENTITY UNCONFIRMED.\n\n“I will keep searching separate from deciding who she is.”</MaidnoidAdventures_AzurShepherdiPromise_Reply2>
+  <MaidnoidAdventures_AzurShepherdiPromise_Reply3>Azurtrail clears her throat and carefully restores her smile.\n\n“Oho, let us call it an efficient division of labor. I handled flight and combat. She handled personnel, paperwork, supply checks, and... yes, most of the rest.”\n\nAfter a brief laugh, she adds more quietly,\n\n“But I am not searching because I miss the work. I miss her.”</MaidnoidAdventures_AzurShepherdiPromise_Reply3>
+  <MaidnoidAdventures_AzurLedger_Progress>Azurtrail is restoring the transfer log from a burned navigation ledger.</MaidnoidAdventures_AzurLedger_Progress>
+  <MaidnoidAdventures_AzurLedger_Complete>The log shows that Unica and Neo Shenlong each took a different half of the records.</MaidnoidAdventures_AzurLedger_Complete>
+
+  <MaidnoidAdventures_AzurReport_Awaiting>Select the mechanitor with a mechlink and right-click Azurtrail. When the mechanitor reaches her, the transmitter record's alphabet keypad opens. Decode the record to complete the route-readiness report.</MaidnoidAdventures_AzurReport_Awaiting>
+  <MaidnoidAdventures_AzurReport_Complete>The wide-area route readiness report is complete.</MaidnoidAdventures_AzurReport_Complete>
+  <MaidnoidAdventures_AzurReport_Ready>Azurtrail has accepted the readiness report. Enemy retaliation movement has been detected.</MaidnoidAdventures_AzurReport_Ready>
+  <MaidnoidAdventures_AzurReport_ToAzur>Report wide-area route readiness to Azurtrail</MaidnoidAdventures_AzurReport_ToAzur>
+
+  <MaidnoidAdventures_AzurKeypad_Title>Authenticate the shared transmitter record</MaidnoidAdventures_AzurKeypad_Title>
+  <MaidnoidAdventures_AzurKeypad_Intro>The relay behind the two false calls has stopped. Its original transmission record needs a four-letter access code. Recall what Squadron 002 tried to protect first.</MaidnoidAdventures_AzurKeypad_Intro>
+  <MaidnoidAdventures_AzurKeypad_Hint>Hover over the encoded glyphs, read the glowing letters from left to right, then click the alphabet keypad below.</MaidnoidAdventures_AzurKeypad_Hint>
+  <MaidnoidAdventures_AzurKeypad_Wrong>That code does not match. The terminal remains open; try again.</MaidnoidAdventures_AzurKeypad_Wrong>
+  <MaidnoidAdventures_AzurKeypad_Backspace>Delete letter</MaidnoidAdventures_AzurKeypad_Backspace>
+  <MaidnoidAdventures_AzurKeypad_Clear>Clear all</MaidnoidAdventures_AzurKeypad_Clear>
+  <MaidnoidAdventures_AzurKeypad_Confirm>Authenticate</MaidnoidAdventures_AzurKeypad_Confirm>
+
+  <MaidnoidAdventures_AzurRetaliation_Warning>A Unica ground recovery team is moving in and will arrive within the next few days.</MaidnoidAdventures_AzurRetaliation_Warning>
+  <MaidnoidAdventures_AzurRetaliation_Active>Defeat the Unica ground recovery team.</MaidnoidAdventures_AzurRetaliation_Active>
+  <MaidnoidAdventures_AzurRetaliation_Complete>The retaliation force has been defeated and the wide-area routes are secure.</MaidnoidAdventures_AzurRetaliation_Complete>
+  <MaidnoidAdventures_AzurRetaliation_BriefingLabel>Unica ground force approaching</MaidnoidAdventures_AzurRetaliation_BriefingLabel>
+  <MaidnoidAdventures_AzurRetaliation_BriefingText>After losing both routes, the Unica Reconstruction Fleet has dispatched a ground recovery team to destroy the colony's navigation beacons and logistics relays.\n\nPrepare the defenses while Azurtrail monitors the routes. The force will arrive within the next few days.</MaidnoidAdventures_AzurRetaliation_BriefingText>
+  <MaidnoidAdventures_AzurMission_Disabled_Story>Complete Chapter 2-4, “Toxic Corridor,” to unlock optional route-clearing missions.</MaidnoidAdventures_AzurMission_Disabled_Story>
+</LanguageData>

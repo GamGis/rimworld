@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileElma</defName>
+    <label>엘마</label>
+    <description>낮게 틀어 올린 머리와 흰 숄이 특징인 온담 공방의 생활지원 기체입니다. 식사와 휴식을 놓친 사람을 먼저 알아보고 조용히 챙깁니다. 웃으며 받아주다가도 상대가 무리하면 부드럽게 타이릅니다.\n\n남을 보살피는 일에는 익숙하지만 정작 자신이 보살핌을 받으면 조금 어색해합니다.</description>
+    <department>MW_Care</department>
+    <pawnKind>MW_Elma</pawnKind>
+    <gestationRecipe>MW_GestateElma</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Elma/Elma_south</portraitPath>
+    <role>생활 돌봄형</role>
+    <greeting>응, 얘기는 들으면서 해도 돼. 일단 따뜻한 것부터 마시자.</greeting>
+    <grade>중형 고급형</grade>
+    <talent>정성스러운 한 끼</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/HeartfeltMeal</talentIconPath>
+    <talentDescription>조리대에서 전용 요리인 정성스러운 한 끼를 만듭니다. 고급 식사보다 재료와 시간이 더 들지만 더 든든하고, 먹은 사람은 1일 동안 기분 +8을 얻습니다.</talentDescription>
+    <sortOrder>0</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileRose</defName>
+    <label>로제</label>
+    <description>뻗친 흰 머리와 하트 핀, 분홍 재킷을 즐기는 벨벳 웍스의 교류지원 기체입니다. 사교적이고 눈치가 빨라 어색한 자리도 자연스럽게 풀어냅니다. 칭찬하거나 꾸며주는 것을 좋아하지만 상대가 싫어하는 선은 잘 지킵니다.\n\n같은 계열의 앰버에게는 언니 같은 존재입니다. 가벼워 보인다는 오해에는 익숙하지만 진심으로 믿어주는 말에는 의외로 약합니다.</description>
+    <department>MW_Exchange</department>
+    <pawnKind>MW_Rose</pawnKind>
+    <gestationRecipe>MW_GestateRose</gestationRecipe>
+    <sister>MW_ProfileAmber</sister>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Rose/Rose_south</portraitPath>
+    <role>교류·접객형</role>
+    <greeting>오늘 좀 괜찮은데? 아, 옷 말고. 표정이 좋아졌다고~</greeting>
+    <grade>소형 보급형</grade>
+    <talent>말벗</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/CompanionChat</talentIconPath>
+    <talentDescription>1시간마다 주변 9칸 안에서 기분이 가장 가라앉은 정착민에게 말을 걸어 12시간 동안 기분 +3을 줍니다. 한 번 말을 건 뒤에는 6시간 동안 쉽니다.</talentDescription>
+    <sortOrder>10</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileAmber</defName>
+    <label>앰버</label>
+    <description>사이드 포니테일과 호피 무늬를 고집하는 벨벳 웍스의 현장지원 기체입니다. 로제보다 행동이 앞서며 낯선 장소와 새로운 물건을 보면 직접 확인하려 듭니다. 두 기체는 같은 생산 계열의 자매 기체로 설계되었습니다.\n\n언니를 따라 꾸미기 시작했지만 호피 취향만큼은 누구에게도 양보하지 않습니다. 성급하게 나섰다가도 동료가 곤란해지면 먼저 돌아옵니다.</description>
+    <department>MW_Field</department>
+    <pawnKind>MW_Amber</pawnKind>
+    <gestationRecipe>MW_GestateAmber</gestationRecipe>
+    <sister>MW_ProfileRose</sister>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Amber/Amber_south</portraitPath>
+    <role>현장 안내·물자 운반형</role>
+    <greeting>언니한텐 아직 말하지 마. 나도 확인하고 가져온 거니까!</greeting>
+    <grade>소형 보급형</grade>
+    <talent>신속 운반</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/QuickHaul</talentIconPath>
+    <talentDescription>한 번에 더 많이 들고, 물건을 든 채 움직일 때 이동 속도가 15% 빨라집니다. 먼 거리 물류에 강합니다.</talentDescription>
+    <sortOrder>20</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileNeve</defName>
+    <label>네브</label>
+    <description>짧은 단발과 저지 차림을 고수하는 로우키 설계실의 생활설비 기체입니다. 번거로운 일을 반복하기 싫어 작업 동선과 설비를 꼼꼼하게 정리합니다. 부탁을 받으면 한숨부터 쉬지만 결과는 믿을 만합니다.\n\n편한 사람 옆에서 말없이 쉬는 것을 좋아합니다. 쉬는 시간에 부르면 대답이 늦어져도 잊어버린 것은 아닙니다.</description>
+    <department>MW_Facilities</department>
+    <pawnKind>MW_Neve</pawnKind>
+    <gestationRecipe>MW_GestateNeve</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Neve/Neve_south</portraitPath>
+    <role>생활 설비·작업 정리형</role>
+    <greeting>또 고쳤어. …다음에도 부를 거면, 쉬는 시간 끝나고 불러.</greeting>
+    <grade>중형 전문형</grade>
+    <talent>시공 최적화</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/ConstructionOptimization</talentIconPath>
+    <talentDescription>새 건물을 지을 때 건설 속도가 40% 빨라집니다. 수리와 해체에는 적용되지 않습니다.</talentDescription>
+    <sortOrder>30</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileCaldra</defName>
+    <label>칼드라</label>
+    <description>칼드라는 노크턴 웍스가 선보인 용인형 메이드노이드입니다. 용들이 실재하던 옛 초월공학 문명의 파편을 운 좋게 손에 넣어 만든 기체로, 평범한 메카노이드는 감당하지 못할 강력한 힘을 다룹니다. 평소에는 폴리모프로 용인의 모습을 하고 손님에게 차와 음식을 대접하며, 손님과 저택을 지킵니다.\n\n전투가 길어질수록 사람의 아드레날린이 솟구치듯 회로가 가속되어 고양감이 쌓이고, 그 고양감이 극에 달하면 본래의 용 모습을 드러낼 수 있습니다. 값비싼 찻잔을 모으지만 손님에게는 손에 편하게 잡히는 잔을 먼저 내밉니다.</description>
+    <department>MW_Hospitality</department>
+    <pawnKind>MW_Caldra</pawnKind>
+    <gestationRecipe>MW_GestateCaldra</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Caldra/Caldra_south</portraitPath>
+    <role>용인형 접객·호위 기체</role>
+    <greeting>그 잔은 내가 아끼는 건데. …됐어. 네 자리에는 그게 어울리네.</greeting>
+    <grade>대형 고급 전투형</grade>
+    <talent>화룡 돌격 · 진룡 해방</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/DragonCharge</talentIconPath>
+    <talentDescription>화룡 돌격은 직접 사용하는 능력으로, 적에게 돌진해 붙잡고 지정한 칸까지 밀고 가 내리꽂은 뒤 주변에 불을 터뜨립니다. 전투가 이어지면 고양감이 쌓여 근접 공격과 이동이 점점 강해지고, 100이 되면 본래의 용 모습을 해방할 수 있습니다.</talentDescription>
+    <sortOrder>46</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileMorta</defName>
+    <label>모르타</label>
+    <description>모르타는 노크턴 웍스가 선보인 좀비형 메이드노이드입니다. 이어 붙인 외장과 봉합선은 수리 흔적을 개성으로 살린 디자인이며, 실제 부패나 감염과는 관계가 없습니다. 기운 없는 표정으로 건조한 농담을 하지만, 고장 난 물건을 보면 먼저 쪼그려 앉습니다.\n\n새것보다 고쳐서 계속 쓰는 물건에 애착을 느낍니다. 정작 자기 몸의 수리는 미루다가 동료에게 붙들려 가곤 합니다.</description>
+    <department>MW_Maintenance</department>
+    <pawnKind>MW_Morta</pawnKind>
+    <gestationRecipe>MW_GestateMorta</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Morta/Morta_south</portraitPath>
+    <role>수리·현장 정리형</role>
+    <greeting>끝장났네. …버리란 뜻은 아니고. 드라이버 좀 줘.</greeting>
+    <grade>중형 전문형</grade>
+    <talent>응급 복구</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/EmergencyRepair</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 1시간 동안 건설과 수리 속도가 80% 오르는 대신 전력 소모가 2.5배가 됩니다. 재사용 대기시간은 1일입니다.</talentDescription>
+    <sortOrder>42</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileElua</defName>
+    <label>엘루아</label>
+    <description>엘루아는 노크턴 웍스가 선보인 유령형 메이드노이드입니다. 소음을 줄인 구동부와 옅게 비치는 옷자락으로 밤의 저택을 거니는 유령 같은 분위기를 냅니다. 조용히 다가와 필요한 것을 놓아 주며, 남의 비밀을 잘 지키지만 자기 이야기는 잘 하지 않습니다.\n\n벽을 통과하거나 투명해지지는 못하는 실제 기체입니다. 기척 없이 들어오는 습관 때문에 노크를 잊었다가 지적받곤 합니다.</description>
+    <department>MW_GuestRooms</department>
+    <pawnKind>MW_Elua</pawnKind>
+    <gestationRecipe>MW_GestateElua</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Elua/Elua_south</portraitPath>
+    <role>객실·야간 안내형</role>
+    <greeting>아직 안 잤네. 차를 놓고 갈까, 조금 있다 갈까?</greeting>
+    <grade>소형 보급형</grade>
+    <talent>야간 정숙 운용</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/QuietNightOperation</talentIconPath>
+    <talentDescription>밤 22시부터 6시까지 청소 속도가 30%, 이동 속도가 15% 오릅니다. 야간 객실 관리를 맡습니다.</talentDescription>
+    <sortOrder>43</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileNephra</defName>
+    <label>네프라</label>
+    <description>네프라는 노크턴 웍스가 선보인 미라형 메이드노이드입니다. 몸에 감긴 천은 외장을 보호하고 밀봉하는 교체용 밴드이며, 새 기체도 오래 관리된 유물 같은 모습을 하고 있습니다. 느긋하고 졸려 보이지만 맡긴 물건의 위치와 상태를 정확히 기억합니다.\n\n버릴 물건에도 사연이 있을 수 있다고 생각해 한 번은 주인에게 확인합니다. 정작 자기 낡은 수건은 좀처럼 버리지 못합니다.</description>
+    <department>MW_Storage</department>
+    <pawnKind>MW_Nephra</pawnKind>
+    <gestationRecipe>MW_GestateNephra</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Nephra/Nephra_south</portraitPath>
+    <role>보관·의류 관리형</role>
+    <greeting>이건 버리는 거야? …그럼 마지막으로 한 번만 더 물어볼게.</greeting>
+    <grade>중형 전문형</grade>
+    <talent>보존 수선</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/PreservationMending</talentIconPath>
+    <talentDescription>재봉대에 의류 보존 수선 작업을 걸면 직물 15개로 낡은 옷의 내구도를 끝까지 되돌립니다. 품질은 그대로 유지됩니다.</talentDescription>
+    <sortOrder>41</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileLucia</defName>
+    <label>루치아</label>
+    <description>루치아는 노크턴 웍스가 선보인 수녀형 메이드노이드입니다. 요양 공간을 관리하고 환자의 생활을 돕도록 만들어졌으며, 종교와 의례에 관한 교육을 받았습니다. 온화하고 단정하지만, 상대가 자기 몸을 함부로 다루는 일에는 고집을 꺾지 않습니다.\n\n남에게는 쉬라고 하면서 자신은 마지막 순찰을 빠뜨리지 않습니다. 기도에 치료 능력이 있다고 말하지 않으며, 다친 사람에게는 정해진 처치를 합니다.</description>
+    <department>MW_Nursing</department>
+    <pawnKind>MW_Lucia</pawnKind>
+    <gestationRecipe>MW_GestateLucia</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Lucia/Lucia_south</portraitPath>
+    <role>요양·간호형</role>
+    <greeting>그 이야기는 들어줄게요. 다만 식사는 먼저 하고 와요.</greeting>
+    <grade>중형 고급형</grade>
+    <talent>병상 간호</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/BedsideCare</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 침대에 누운 환자 한 명의 통증을 12시간 동안 절반으로 줄입니다. 재사용 대기시간은 12시간입니다.</talentDescription>
+    <sortOrder>44</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileLunette</defName>
+    <label>루네트</label>
+    <description>루네트는 노크턴 웍스가 선보인 나방형 메이드노이드입니다. 검은 외피와 부드러운 회색 솜털, 나방의 날개와 더듬이를 숨기지 않고 드러냅니다. 느리고 순하지만 관심이 생기면 거리를 좁히며, 손으로 재질을 만져 보고 상대의 옷감 취향을 기억합니다.\n\n동료들의 직물은 잘 돌봐 주면서 자기 등 날개의 손질은 부탁하기 쑥스러워합니다. 익숙한 손님 곁에 앉으면 날개가 조금 느슨해집니다.</description>
+    <department>MW_GuestRooms</department>
+    <pawnKind>MW_Lunette</pawnKind>
+    <gestationRecipe>MW_GestateLunette</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Lunette/Lunette_south</portraitPath>
+    <role>침구·직물 관리형</role>
+    <greeting>오늘은 어느 쪽이 좋아? 부드러운 담요… 아니면, 내 옆?</greeting>
+    <grade>소형 전문형</grade>
+    <talent>침구 손질</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/BeddingCare</talentIconPath>
+    <talentDescription>재봉 작업 중에 정착지의 침대를 돌보며 손질합니다. 손질한 침대는 3일 동안 편안함이 0.1 오르고, 남은 기간이 1일보다 짧아지면 다시 손질합니다.</talentDescription>
+    <sortOrder>47</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileNerine</defName>
+    <label>네리네</label>
+    <description>네리네는 노크턴 웍스가 선보인 심해형 메이드노이드입니다. 매끈한 흑청색 외피와 차가운 빛깔의 눈, 지느러미가 특징이며 목욕 공간과 음료 서비스를 맡습니다. 느긋하고 자신감이 있어 낯선 손님의 긴장을 잘 풀어 줍니다.\n\n밖에서는 능숙한 접객원이지만 동료들 앞에서는 꽤 짓궂습니다. 물가 생활을 위한 방수 구조일 뿐, 깊은 바다로 잠항하는 기체는 아닙니다.</description>
+    <department>MW_Hospitality</department>
+    <pawnKind>MW_Nerine</pawnKind>
+    <gestationRecipe>MW_GestateNerine</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Nerine/Nerine_south</portraitPath>
+    <role>목욕·음료 접객형</role>
+    <greeting>물이 따뜻해졌어. 혼자 쉬고 싶으면 기다릴게. 같이 있어도 좋고.</greeting>
+    <grade>소형 전문형</grade>
+    <talent>방수 구동</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/WaterproofDrive</talentIconPath>
+    <talentDescription>얕은 물과 습지를 평지와 거의 같은 속도로 걷고, 진흙에서도 덜 느려집니다. 물가 기지에 강합니다.</talentDescription>
+    <sortOrder>48</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileCordelia</defName>
+    <label>코델리아</label>
+    <description>코델리아는 노크턴 웍스가 선보인 인형형 메이드노이드입니다. 검은 도자기 같은 외장과 둥근 구체관절을 감추지 않으며, 가사 일정과 열쇠, 비품을 관리합니다. 정확하고 예의 바르며 사소한 순서까지 잘 기억합니다.\n\n처음에는 늘 같은 방식으로 일하지만, 친한 사람이 좋아했던 예외를 모아 자기 습관으로 만듭니다. 예정에 없던 차 한 잔을 내어 주는 것이 이 기체에게는 꽤 큰 표현입니다.</description>
+    <department>MW_Hospitality</department>
+    <pawnKind>MW_Cordelia</pawnKind>
+    <gestationRecipe>MW_GestateCordelia</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_south</portraitPath>
+    <role>일정·비품 관리형</role>
+    <greeting>오늘 일정에는 없지만… 조금 더 함께 있어도 될까요?</greeting>
+    <grade>소형 보급형</grade>
+    <talent>비품 관리</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/RestockSupply</talentIconPath>
+    <talentDescription>보급 지점 지정으로 창고 하나를 고르면, 그 창고가 받는 물건을 다른 운반보다 먼저 채웁니다. 바닥의 물건과 우선순위가 같거나 낮은 창고의 물건만 옮겨 옵니다.</talentDescription>
+    <sortOrder>49</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileCorvina</defName>
+    <label>코르비나</label>
+    <description>코르비나는 노크턴 웍스에서 격리실과 야전 진료소를 돌보도록 만든 역병의사 메이드노이드입니다. 까마귀 가면 뒤에서 환자의 이야기를 듣고, 진찰 기록을 들고 올 때면 렌즈 위로 눈썹이 들썩입니다.\n\n평소에는 말수가 적고 수줍어 남의 눈을 잘 마주치지 못하지만, 가면을 쓰면 들뜬 목소리로 증상과 병원체를 늘어놓습니다. 숨을 쉬지 않는 기체가 왜 방독면을 쓰느냐는 질문에는 가면을 꼭 붙든 채 "무, 무서워서요오..."라고 대답합니다.\n\n열이 내린 환자가 또 찾아와도 되느냐고 묻자, 코르비나는 고개를 끄덕였습니다. 다시는 열이 안 나면 좋겠다고 하자, 그제야 가면 너머로 대답했습니다. "Nevermore."</description>
+    <department>MW_Nursing</department>
+    <pawnKind>MW_Corvina</pawnKind>
+    <gestationRecipe>MW_GestateCorvina</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Corvina/Corvina_south</portraitPath>
+    <role>역병의사형 방역·진료 기체</role>
+    <greeting>저, 저기... 열은 좀 내렸어요? 아, 아니면 제가 나중에 다시 올게요...</greeting>
+    <grade>소형 전문형</grade>
+    <talent>역병 처방</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/PlaguePrescription</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 면역을 길러야 하는 병에 걸린 환자 한 명에게 처방을 내려 1일 동안 면역 획득 속도를 50% 높입니다. 재사용 대기시간은 12시간입니다.</talentDescription>
+    <sortOrder>45</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+</Defs>

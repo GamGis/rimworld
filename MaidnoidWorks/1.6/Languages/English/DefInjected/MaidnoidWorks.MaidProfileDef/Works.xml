@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_ProfileElma.label>Elma</MW_ProfileElma.label>
+  <MW_ProfileElma.description>An Ondam daily-care unit with a low bun and white shawl. Elma notices skipped meals and neglected rest, offering quiet help and a gentle but firm reminder when someone overdoes it.\n\nShe is accustomed to caring for others and becomes a little awkward when the kindness comes back to her.</MW_ProfileElma.description>
+  <MW_ProfileElma.role>Daily care</MW_ProfileElma.role>
+  <MW_ProfileElma.greeting>We can talk while you drink. Start with something warm.</MW_ProfileElma.greeting>
+  <MW_ProfileRose.label>Rose</MW_ProfileRose.label>
+  <MW_ProfileRose.description>A sociable Velvet Works unit with flipped white hair, a heart clip and a pink jacket. Rose eases awkward encounters, enjoys a compliment and knows when to stop teasing.\n\nShe is the older-sister figure to Amber's model line. Casual first impressions rarely bother her, but sincere trust can leave her unexpectedly speechless.</MW_ProfileRose.description>
+  <MW_ProfileRose.role>Hospitality and exchange</MW_ProfileRose.role>
+  <MW_ProfileRose.greeting>Looking good today. Oh, I mean your expression. You seem happier.</MW_ProfileRose.greeting>
+  <MW_ProfileAmber.label>Amber</MW_ProfileAmber.label>
+  <MW_ProfileAmber.description>A Velvet Works field unit with a side ponytail and an unwavering fondness for leopard print. Amber prefers to investigate unfamiliar places herself. She and Rose are sister models from the same product line.\n\nShe first borrowed her sister's interest in fashion, but her own taste is unmistakable. Even after rushing ahead, she is quick to turn back for a companion.</MW_ProfileAmber.description>
+  <MW_ProfileAmber.role>Field support and hauling</MW_ProfileAmber.role>
+  <MW_ProfileAmber.greeting>Don't tell Rose just yet. I checked it before bringing it back!</MW_ProfileAmber.greeting>
+  <MW_ProfileNeve.label>Neve</MW_ProfileNeve.label>
+  <MW_ProfileNeve.description>A quiet Lowkey facilities unit who favors a bob cut and a tracksuit. Neve dislikes repeating needless chores and keeps construction work and materials in order. Her first response may be a sigh, but the result is dependable.\n\nShe enjoys resting quietly beside familiar company. A slow reply during her break does not mean she has forgotten.</MW_ProfileNeve.description>
+  <MW_ProfileNeve.role>Facilities and upkeep</MW_ProfileNeve.role>
+  <MW_ProfileNeve.greeting>Fixed it again. ...Next time, wait until my break is over.</MW_ProfileNeve.greeting>
+  <MW_ProfileCaldra.label>Caldra</MW_ProfileCaldra.label>
+  <MW_ProfileCaldra.description>Caldra is a dragonkin maidnoid from Nocturne Works. She was built around a fragment of an ancient archotech civilization from an age when dragons truly lived, a piece Nocturne was lucky to obtain, and she wields power no ordinary mechanoid could bear. Day to day she stays polymorphed in her dragonkin form, serving tea and meals to guests and guarding them and the house.\n\nThe longer a fight goes on, the more her circuits accelerate, like a rush of human adrenaline. At the peak of that exaltation she can release her true dragon form. She collects fine teacups, but offers guests the cup that feels best in their hands.</MW_ProfileCaldra.description>
+  <MW_ProfileCaldra.role>Dragonkin hospitality and guard unit</MW_ProfileCaldra.role>
+  <MW_ProfileCaldra.greeting>That's one of my favorite cups. …Well, it suits your place at the table.</MW_ProfileCaldra.greeting>
+  <MW_ProfileMorta.label>Morta</MW_ProfileMorta.label>
+  <MW_ProfileMorta.description>Morta is a zombie-inspired maidnoid from Nocturne Works. Her patched plating and stitch lines are a design choice that celebrates repair and have nothing to do with real decay or infection. She cracks dry jokes with a tired face, but she is always the first to crouch down beside something broken.\n\nShe grows attached to things that are fixed and kept in use rather than replaced. She keeps putting off her own repairs until a coworker drags her in.</MW_ProfileMorta.description>
+  <MW_ProfileMorta.role>Repairs and cleanup</MW_ProfileMorta.role>
+  <MW_ProfileMorta.greeting>Well, that's wrecked. ...I don't mean throw it out. Hand me a screwdriver.</MW_ProfileMorta.greeting>
+  <MW_ProfileElua.label>Elua</MW_ProfileElua.label>
+  <MW_ProfileElua.description>Elua is a ghost-inspired maidnoid from Nocturne Works. Hushed actuators and faintly sheer hems give her the air of a ghost wandering a mansion at night. She slips in quietly to leave what you need, keeps other people's secrets well and rarely talks about herself.\n\nShe is a solid unit and cannot pass through walls or turn invisible. Her habit of entering without a sound means she often forgets to knock and gets called out for it.</MW_ProfileElua.description>
+  <MW_ProfileElua.role>Guest rooms and night service</MW_ProfileElua.role>
+  <MW_ProfileElua.greeting>Still awake? Should I leave the tea, or stay a little while?</MW_ProfileElua.greeting>
+  <MW_ProfileNephra.label>Nephra</MW_ProfileNephra.label>
+  <MW_ProfileNephra.description>Nephra is a mummy-inspired maidnoid from Nocturne Works. The cloth wrapped around her body is a replaceable band that protects and seals her plating, so even a new unit looks like a well-kept relic. She seems slow and sleepy, yet she remembers exactly where everything entrusted to her is and what state it is in.\n\nShe believes even things set aside for disposal may have a story, so she always checks with the owner once more. Her own worn-out towels, however, she can rarely bring herself to throw away.</MW_ProfileNephra.description>
+  <MW_ProfileNephra.role>Storage and clothing care</MW_ProfileNephra.role>
+  <MW_ProfileNephra.greeting>Are you throwing this out? ...Then I'll ask you just one more time.</MW_ProfileNephra.greeting>
+  <MW_ProfileLucia.label>Lucia</MW_ProfileLucia.label>
+  <MW_ProfileLucia.description>Lucia is a nun-inspired maidnoid from Nocturne Works. She was built to manage care spaces and support patients in their daily lives, and she was educated in religion and ritual. She is gentle and composed, but she will not budge when someone treats their own body carelessly.\n\nShe tells others to rest while never skipping her own last round. She makes no claim that prayer heals, and the injured get proper treatment from her.</MW_ProfileLucia.description>
+  <MW_ProfileLucia.role>Nursing and care</MW_ProfileLucia.role>
+  <MW_ProfileLucia.greeting>I'll hear you out. But go eat first, then come back.</MW_ProfileLucia.greeting>
+  <MW_ProfileLunette.label>Lunette</MW_ProfileLunette.label>
+  <MW_ProfileLunette.description>Lunette is a moth-inspired maidnoid from Nocturne Works. She openly shows her black shell, soft gray fluff, and moth wings and antennae. Slow and gentle, she draws closer once something catches her interest, feeling materials with her hands and remembering which fabrics a person prefers.\n\nShe takes good care of her coworkers' textiles but is too shy to ask anyone to groom the wings on her back. When she sits beside a familiar guest, her wings relax a little.</MW_ProfileLunette.description>
+  <MW_ProfileLunette.role>Bedding and textiles</MW_ProfileLunette.role>
+  <MW_ProfileLunette.greeting>Which would you like tonight? A soft blanket... or a spot next to me?</MW_ProfileLunette.greeting>
+  <MW_ProfileNerine.label>Nerine</MW_ProfileNerine.label>
+  <MW_ProfileNerine.description>Nerine is a deep-sea-inspired maidnoid from Nocturne Works. With smooth blue-black skin, cool-colored eyes and fins, she looks after bathing spaces and drink service. Relaxed and confident, she is good at easing a nervous guest.\n\nOutside she is a polished hostess, but around her coworkers she can be quite a tease. Her waterproofing is built for life by the water, and she is not a unit made to dive into the deep sea.</MW_ProfileNerine.description>
+  <MW_ProfileNerine.role>Bath and drink service</MW_ProfileNerine.role>
+  <MW_ProfileNerine.greeting>The water's warm now. If you want to rest alone, I'll wait. Or I can stay.</MW_ProfileNerine.greeting>
+  <MW_ProfileCordelia.label>Cordelia</MW_ProfileCordelia.label>
+  <MW_ProfileCordelia.description>Cordelia is a doll-inspired maidnoid from Nocturne Works. She makes no effort to hide her black porcelain-like shell and round ball joints, and she manages household schedules, keys and supplies. Precise and polite, she remembers even the smallest steps in order.\n\nShe always starts out doing things the same way, but she gathers the exceptions her favorite people liked and turns them into habits of her own. Offering an unscheduled cup of tea is a big gesture for her.</MW_ProfileCordelia.description>
+  <MW_ProfileCordelia.role>Schedules and supplies</MW_ProfileCordelia.role>
+  <MW_ProfileCordelia.greeting>It's not on today's schedule, but... may I stay with you a little longer?</MW_ProfileCordelia.greeting>
+  <MW_ProfileRose.grade>Light, standard issue</MW_ProfileRose.grade>
+  <MW_ProfileRose.talent>Good company</MW_ProfileRose.talent>
+  <MW_ProfileRose.talentDescription>Every hour, chats with the lowest-mood colonist within 9 cells for +3 mood over 12 hours. Rests for 6 hours after each chat.</MW_ProfileRose.talentDescription>
+  <MW_ProfileAmber.grade>Light, standard issue</MW_ProfileAmber.grade>
+  <MW_ProfileAmber.talent>Swift hauling</MW_ProfileAmber.talent>
+  <MW_ProfileAmber.talentDescription>Carries more at once and moves 15% faster while carrying. Strong at long-distance logistics.</MW_ProfileAmber.talentDescription>
+  <MW_ProfileElua.grade>Light, standard issue</MW_ProfileElua.grade>
+  <MW_ProfileElua.talent>Silent night shift</MW_ProfileElua.talent>
+  <MW_ProfileElua.talentDescription>From 22:00 to 6:00, cleaning speed rises by 30% and move speed by 15%. Handles the guest rooms at night.</MW_ProfileElua.talentDescription>
+  <MW_ProfileCordelia.grade>Light, standard issue</MW_ProfileCordelia.grade>
+  <MW_ProfileCordelia.talent>Supply management</MW_ProfileCordelia.talent>
+  <MW_ProfileCordelia.talentDescription>Choose one storage with Set supply point, and she fills it with the items it accepts before other hauling. She only takes items from the floor or from storage of equal or lower priority.</MW_ProfileCordelia.talentDescription>
+  <MW_ProfileNeve.grade>Medium specialist</MW_ProfileNeve.grade>
+  <MW_ProfileNeve.talent>Build optimization</MW_ProfileNeve.talent>
+  <MW_ProfileNeve.talentDescription>Builds new structures 40% faster. Does not apply to repair or deconstruction.</MW_ProfileNeve.talentDescription>
+  <MW_ProfileMorta.grade>Medium specialist</MW_ProfileMorta.grade>
+  <MW_ProfileMorta.talent>Emergency repair</MW_ProfileMorta.talent>
+  <MW_ProfileMorta.talentDescription>Activated ability. For 1 hour, construction and repair speed rise by 80% while power use is 2.5 times higher. Cooldown: 1 day.</MW_ProfileMorta.talentDescription>
+  <MW_ProfileNephra.grade>Medium specialist</MW_ProfileNephra.grade>
+  <MW_ProfileNephra.talent>Preservation mending</MW_ProfileNephra.talent>
+  <MW_ProfileNephra.talentDescription>Takes garment mending bills at a tailoring bench, using 15 textiles to restore a worn garment to full hit points. Quality is kept.</MW_ProfileNephra.talentDescription>
+  <MW_ProfileLunette.grade>Light specialist</MW_ProfileLunette.grade>
+  <MW_ProfileLunette.talent>Bedding care</MW_ProfileLunette.talent>
+  <MW_ProfileLunette.talentDescription>Grooms the colony's beds as part of tailoring work. A groomed bed gains 0.1 comfort for 3 days, and is groomed again once less than 1 day remains.</MW_ProfileLunette.talentDescription>
+  <MW_ProfileNerine.grade>Light specialist</MW_ProfileNerine.grade>
+  <MW_ProfileNerine.talent>Waterproof drive</MW_ProfileNerine.talent>
+  <MW_ProfileNerine.talentDescription>Walks through shallow water and marsh almost as fast as on flat ground, and is slowed less by mud. Strong in waterside bases.</MW_ProfileNerine.talentDescription>
+  <MW_ProfileElma.grade>Medium premium</MW_ProfileElma.grade>
+  <MW_ProfileElma.talent>Heartfelt meal</MW_ProfileElma.talent>
+  <MW_ProfileElma.talentDescription>Cooks the exclusive heartfelt meal at a stove. It takes more ingredients and time than a fine meal, but is more filling and gives +8 mood for 1 day.</MW_ProfileElma.talentDescription>
+  <MW_ProfileLucia.grade>Medium premium</MW_ProfileLucia.grade>
+  <MW_ProfileLucia.talent>Bedside care</MW_ProfileLucia.talent>
+  <MW_ProfileLucia.talentDescription>Activated ability. Halves the pain of one patient lying in bed for 12 hours. Cooldown: 12 hours.</MW_ProfileLucia.talentDescription>
+  <MW_ProfileCaldra.grade>Heavy premium combat</MW_ProfileCaldra.grade>
+  <MW_ProfileCaldra.talent>Dragon charge · True form</MW_ProfileCaldra.talent>
+  <MW_ProfileCaldra.talentDescription>Dragon charge is an activated ability: she dashes to an enemy, grabs it, drives it to a chosen cell, slams it down and bursts into flame around it. As a fight goes on her exaltation builds, steadily strengthening her melee and movement, and at 100 she can release her true dragon form.</MW_ProfileCaldra.talentDescription>
+  <MW_ProfileCorvina.label>Corvina</MW_ProfileCorvina.label>
+  <MW_ProfileCorvina.description>Corvina is a plague doctor maidnoid built by Nocturne Works to tend isolation wards and field clinics. She listens to patients from behind her crow mask, and when she brings back an examination record her eyebrows twitch above the lenses.\n\nUsually quiet and too shy to meet anyone's eyes, she grows excited once the mask is on, rattling off symptoms and pathogens. Asked why a machine that does not breathe wears a gas mask, she clutches it tight and answers, “B-because it's scary...”\n\nWhen a patient whose fever had broken asked if they could come back again, Corvina nodded. When they added that they hoped never to run a fever again, she finally answered from behind the mask: “Nevermore.”</MW_ProfileCorvina.description>
+  <MW_ProfileCorvina.role>Plague doctor for disinfection and care</MW_ProfileCorvina.role>
+  <MW_ProfileCorvina.greeting>U-um... has your fever gone down? Oh, or I can come back later...</MW_ProfileCorvina.greeting>
+  <MW_ProfileCorvina.grade>Light specialist</MW_ProfileCorvina.grade>
+  <MW_ProfileCorvina.talent>Plague prescription</MW_ProfileCorvina.talent>
+  <MW_ProfileCorvina.talentDescription>Activated ability. Prescribes treatment to one patient fighting an illness they must build immunity to, raising immunity gain speed by 50% for 1 day. Cooldown: 12 hours.</MW_ProfileCorvina.talentDescription>
+  <MW_ProfileAurea.label>Aurea</MW_ProfileAurea.label>
+  <MW_ProfileAurea.description>Aurea is a maidnoid of the Nocturne Works storage department who keeps watch over archotech relics. Each time she checks the lock on a relic case, the two rings inside her golden eyes quietly slip out of line.</MW_ProfileAurea.description>
+  <MW_ProfileAurea.role>Relic keeping and combat support</MW_ProfileAurea.role>
+  <MW_ProfileAurea.greeting>The stored items are in their places. Would you like to check them yourself?</MW_ProfileAurea.greeting>
+  <MW_ProfileAurea.grade>Medium premium</MW_ProfileAurea.grade>
+  <MW_ProfileAurea.talent>Cube resonance</MW_ProfileAurea.talent>
+  <MW_ProfileAurea.talentDescription>Activated ability. Raises a golden cube echo on any chosen cell of the map, luring hostile humanlikes within 4 cells toward it for 4 seconds. Cooldown: 60 seconds.</MW_ProfileAurea.talentDescription>
+  <MW_ProfileYuelan.label>Yuelan</MW_ProfileYuelan.label>
+  <MW_ProfileYuelan.description>Yuelan is a jiangshi-type maidnoid in the Nocturne Works nursing department who bears the dead, keeps the mortuary and prepares funerals. She takes over the last stage for the people Lucia and Corvina cared for. The talisman on her forehead is a work order, but she cannot see it herself, so she sometimes asks whoever is nearby what it says.\n\nShe speaks little, with long pauses between sentences. When Morta teases her as "kin," she quietly corrects her. If Lucia handles the rites of the living, Yuelan handles the rites of those who have left.</MW_ProfileYuelan.description>
+  <MW_ProfileYuelan.role>corpse-bearing and funeral unit</MW_ProfileYuelan.role>
+  <MW_ProfileYuelan.greeting>I will carry them quietly. …Please just make a little room.</MW_ProfileYuelan.greeting>
+  <MW_ProfileYuelan.grade>Light specialist</MW_ProfileYuelan.grade>
+  <MW_ProfileYuelan.talent>Requiem talisman</MW_ProfileYuelan.talent>
+  <MW_ProfileYuelan.talentDescription>An active ability. Attaches a talisman to one corpse and stops it from rotting for 5 days. Prevents the worse mood penalty of seeing rotting corpses and the rot stink, and keeps a body preserved while waiting for resurrection. Cooldown 6 hours. Moves 25% faster while carrying a corpse.</MW_ProfileYuelan.talentDescription>
+  <MW_ProfileIsolde.label>Isolde</MW_ProfileIsolde.label>
+  <MW_ProfileIsolde.description>Isolde is a snow-maiden-type maidnoid in the Nocturne Works storage department who handles cold food storage, chilled drinks and desserts. If Nephra keeps the things meant to last, Isolde keeps the food that spoils easily.\n\nWorried her cold hands will chill others, she keeps her distance at first, but once close she sits beside you and is slow to leave. She and Caldra are rivals of fire and ice: at tea, Caldra boils the water and Isolde chills the dessert.</MW_ProfileIsolde.description>
+  <MW_ProfileIsolde.role>cold storage and fire response unit</MW_ProfileIsolde.role>
+  <MW_ProfileIsolde.greeting>My hands are cold, aren't they? Sorry. I'll chill the dessert for you.</MW_ProfileIsolde.greeting>
+  <MW_ProfileIsolde.grade>Medium specialist</MW_ProfileIsolde.grade>
+  <MW_ProfileIsolde.talent>Frost veil</MW_ProfileIsolde.talent>
+  <MW_ProfileIsolde.talentDescription>An active ability. For 2 hours a cold field with a radius of 5 cells forms around Isolde and follows her. Fires inside the field keep going out, and anyone who is not hostile inside it cannot catch fire. Indoors, it slowly cools the room down to 0°C. Meanwhile her energy use is 1.5 times higher. Cooldown 1 day.</MW_ProfileIsolde.talentDescription>
+  <MW_ProfileCamilla.label>Camilla</MW_ProfileCamilla.label>
+  <MW_ProfileCamilla.description>Camilla is a vampire-type maidnoid in the Nocturne Works nursing department who serves as a sanguophage master's personal attendant. By day she follows with a parasol; in the evening she brings out blood wine. She calmly jokes that today's vintage is colonist, type B.
+
+She and Yuelan bicker over who looks after the deathrest casket. Yuelan says a casket is funeral work; Camilla answers that her master is not dead, only sleeping. She asks Isolde to chill her wine.</MW_ProfileCamilla.description>
+  <MW_ProfileCamilla.role>sanguophage attendant unit</MW_ProfileCamilla.role>
+  <MW_ProfileCamilla.greeting>The sunlight is rather spiteful today. Do step into my shade.</MW_ProfileCamilla.greeting>
+  <MW_ProfileCamilla.grade>Medium specialist</MW_ProfileCamilla.grade>
+  <MW_ProfileCamilla.talent>Parasol attendance</MW_ProfileCamilla.talent>
+  <MW_ProfileCamilla.talentDescription>A passive ability. By day outdoors she opens her parasol, and allies within 3 cells who stand in sunlight and carry the mild UV sensitivity gene (such as sanguophages) are neither slowed nor upset by the sun. Only Camilla can make blood wine at a stove. Blood wine restores 25 hemogen (a pack restores 20) and raises the drinker's mood by 5 for a day. Those short on hemogen reach for blood wine before a pack.</MW_ProfileCamilla.talentDescription>
+  <MW_ProfileOrcina.label>Orcina</MW_ProfileOrcina.label>
+  <MW_ProfileOrcina.description>Orcina is an orca-type maidnoid in the Velvet Works field support department. A model that once guided and guarded passengers on ocean liners, she is good at moving people and squads in one direction. Where Amber handles goods, Orcina leads people.\n\nShe is close to Serrata and Thalassa, who worked at the same passenger port. Orcina gets everyone moving together, Serrata breaks the way open and Thalassa brings everyone home. She teases Serrata and then gets scolded by Thalassa along with her.</MW_ProfileOrcina.description>
+  <MW_ProfileOrcina.role>passenger guide and pack strike unit</MW_ProfileOrcina.role>
+  <MW_ProfileOrcina.greeting>Don't go alone. If we go together it'll be over quickly.</MW_ProfileOrcina.greeting>
+  <MW_ProfileOrcina.grade>Medium advanced</MW_ProfileOrcina.grade>
+  <MW_ProfileOrcina.talent>Pack hunt</MW_ProfileOrcina.talent>
+  <MW_ProfileOrcina.talentDescription>An active ability. Marks one enemy as quarry for 12 seconds. If Orcina and two different allies each damage it meanwhile, the pack strike lands: 25 bonus blunt damage and a 1 second stun. Each mark completes only once, and a marked enemy cannot be marked again. Cooldown 30 seconds.</MW_ProfileOrcina.talentDescription>
+  <MW_ProfileSerrata.label>Serrata</MW_ProfileSerrata.label>
+  <MW_ProfileSerrata.description>Serrata is a megalodon-type maidnoid in the Lowkey Design Office facilities department. She clears blocked work: cutting open sunken ships, tearing down old fixtures and opening a way in. Where Neve builds, Serrata breaks and opens.\n\nShe is close to Orcina and Thalassa, who worked at the same passenger port. She flares up when Orcina teases her, but a single word of praise from Thalassa calms her right down.</MW_ProfileSerrata.description>
+  <MW_ProfileSerrata.role>demolition and breach unit</MW_ProfileSerrata.role>
+  <MW_ProfileSerrata.greeting>I can break it, right? …This time for sure?</MW_ProfileSerrata.greeting>
+  <MW_ProfileSerrata.grade>Heavy combat</MW_ProfileSerrata.grade>
+  <MW_ProfileSerrata.talent>Abyssal jaws</MW_ProfileSerrata.talent>
+  <MW_ProfileSerrata.talentDescription>An active ability. Savagely bites one adjacent enemy for 28 heavily armor-piercing damage, 1.5 times against a target at or below half health. Pawns, mechanoids, turrets and enemy buildings can all be bitten. Cooldown 25 seconds. All of Serrata's melee attacks also deal double damage to buildings, so she tears through walls, doors and barricades quickly.</MW_ProfileSerrata.talentDescription>
+  <MW_ProfileThalassa.label>Thalassa</MW_ProfileThalassa.label>
+  <MW_ProfileThalassa.description>Thalassa is a whale-type maidnoid in the Ondam Workshop care office. A large model that once made sure passengers rested safely on long voyages, she only leaves once the very last person is at rest. Where Elma looks after meals and daily rhythm, Thalassa handles protection and rescue.\n\nShe is close to Orcina and Serrata, who worked at the same passenger port. When Orcina teases Serrata she soothes them both, and when the fighting is over she brings everyone back.</MW_ProfileThalassa.description>
+  <MW_ProfileThalassa.role>protection and rescue unit</MW_ProfileThalassa.role>
+  <MW_ProfileThalassa.greeting>There's no need to hurry. I'll be right here.</MW_ProfileThalassa.greeting>
+  <MW_ProfileThalassa.grade>Heavy support</MW_ProfileThalassa.grade>
+  <MW_ProfileThalassa.talent>Deep sea embrace</MW_ProfileThalassa.talent>
+  <MW_ProfileThalassa.talentDescription>An active ability. For 10 seconds allies within 4 cells take 70% damage, and Thalassa takes the saved 30% herself, ignoring her armor. Ends early once she has taken 120. Cooldown 60 seconds. It absorbs rather than heals, so she needs repairs after a fight. She also moves 25% faster while carrying a downed ally.</MW_ProfileThalassa.talentDescription>
+  <MW_ProfileKaira.label>Kaira</MW_ProfileKaira.label>
+  <MW_ProfileKaira.description>Kaira is a ceremonial maidnoid of the Nocturne Works hospitality department. Nocturne designed her body, personality and ceremony modules, but her time core is a single part recovered from outside. Nocturne can only restore and stabilize that core; it cannot make another.\n\nShe always keeps the appointed time and sets down tea just before a guest wants it. Calm and flawless, she will not share even one second of the time she spends with her master.</MW_ProfileKaira.description>
+  <MW_ProfileKaira.acquisition>Recovered on the special mission "The Stopped Mansion" (cannot be gestated)</MW_ProfileKaira.acquisition>
+  <MW_ProfileKaira.role>ceremony and schedule unit</MW_ProfileKaira.role>
+  <MW_ProfileKaira.greeting>There is plenty of time. I saved a little, you see.</MW_ProfileKaira.greeting>
+  <MW_ProfileKaira.grade>Medium special</MW_ProfileKaira.grade>
+  <MW_ProfileKaira.talent>Kaira's World</MW_ProfileKaira.talent>
+  <MW_ProfileKaira.talentDescription>An active ability. Stops time within 8 cells of Kaira for 3 seconds. Allies and enemies inside all stop, and incoming bullets hang in the air. Only Kaira can move. While time is stopped she can set up to 3 daggers, which fly together when time flows again; unset daggers go to the nearest enemies in the area. Uses 10% power, cooldown 90 seconds. Allied attacks stop too, so timing matters.</MW_ProfileKaira.talentDescription>
+</LanguageData>

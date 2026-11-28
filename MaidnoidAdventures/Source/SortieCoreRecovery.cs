@@ -14,6 +14,7 @@ namespace MaidnoidAdventures
         public static JobDef MaidnoidAdventures_SpendTimeWithMaidnoid;
         public static JobDef MaidnoidAdventures_JoinMaidnoidLeisure;
         public static JobDef MaidnoidAdventures_TalkToMaidnoid;
+        public static JobDef MaidnoidAdventures_CalmNilokesis;
         public static JobDef MaidnoidAdventures_ExtractBioAuthCommandImplant;
         public static JobDef MaidnoidAdventures_RefitMaidnoidLineage;
         public static JobDef MaidnoidAdventures_IntegrateMaidnoidLineage;

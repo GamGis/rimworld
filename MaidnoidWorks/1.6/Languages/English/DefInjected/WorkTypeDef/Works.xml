@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_MaidSpecialty.label>specialty work</MW_MaidSpecialty.label>
+  <MW_MaidSpecialty.labelShort>Specialty</MW_MaidSpecialty.labelShort>
+  <MW_MaidSpecialty.pawnLabel>Specialist</MW_MaidSpecialty.pawnLabel>
+  <MW_MaidSpecialty.gerundLabel>Specialty work</MW_MaidSpecialty.gerundLabel>
+  <MW_MaidSpecialty.description>Crafting work that only certain maidnoids perform.</MW_MaidSpecialty.description>
+  <MW_MaidSpecialty.verb>Specialty</MW_MaidSpecialty.verb>
+</LanguageData>

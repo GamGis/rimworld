@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelay.label>field maintenance command relay</MaidnoidAdventures_FieldMaintenanceCommandRelay.label>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelay.description>A prototype implant built by a branch office on a rural planet. It relays self-maintenance routines through a mechlink command network. While recharging, mechanoids directly overseen by the implanted mechanitor repair 1 point of their most severe ordinary injury every 10 seconds with one implant, or every 5 seconds with two. It does not repair permanent injuries or restore missing parts.
+
+A mechanitor can self-install it without surgery. Up to two can be installed.</MaidnoidAdventures_FieldMaintenanceCommandRelay.description>
+  <MaidnoidAdventures_FieldMaintenanceCommandRelay.comps.CompUsableImplant.useLabel>Implant field maintenance command relay</MaidnoidAdventures_FieldMaintenanceCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_ReturnRouteCommandRelay.label>return route command relay</MaidnoidAdventures_ReturnRouteCommandRelay.label>
+  <MaidnoidAdventures_ReturnRouteCommandRelay.description>A prototype implant built by a branch office on a rural planet. It compresses return routes through a mechlink command network. Mechanoids directly overseen by the implanted mechanitor move 20% faster while returning to a recharger or their overseer. It does not operate while drafted or fighting.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_ReturnRouteCommandRelay.description>
+  <MaidnoidAdventures_ReturnRouteCommandRelay.comps.CompUsableImplant.useLabel>Implant return route command relay</MaidnoidAdventures_ReturnRouteCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_TacticalSharingCommandRelay.label>tactical sharing command relay</MaidnoidAdventures_TacticalSharingCommandRelay.label>
+  <MaidnoidAdventures_TacticalSharingCommandRelay.description>A prototype implant built by a branch office on a rural planet. It combines combat data from multiple mechanoids on one mechlink channel. When directly overseen mechanoids attack the same enemy, each other mech attacking that target reduces their aiming delay and melee cooldown by 3%, up to 15%.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_TacticalSharingCommandRelay.description>
+  <MaidnoidAdventures_TacticalSharingCommandRelay.comps.CompUsableImplant.useLabel>Implant tactical sharing command relay</MaidnoidAdventures_TacticalSharingCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_EmergencyCutoffCommandRelay.label>emergency cutoff command relay</MaidnoidAdventures_EmergencyCutoffCommandRelay.label>
+  <MaidnoidAdventures_EmergencyCutoffCommandRelay.description>A prototype implant built by a branch office on a rural planet. It briefly cuts critically damaged mechanoids out of the command network so enemies abandon them as targets. When a directly overseen mechanoid takes damage and falls to 20% health or less, it is incapacitated for 10 seconds. This neither prevents damage nor repairs the mech, and can trigger only once per day for each mechanoid.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_EmergencyCutoffCommandRelay.description>
+  <MaidnoidAdventures_EmergencyCutoffCommandRelay.comps.CompUsableImplant.useLabel>Implant emergency cutoff command relay</MaidnoidAdventures_EmergencyCutoffCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_LevitationCommandRelay.label>psychic levitation command relay</MaidnoidAdventures_LevitationCommandRelay.label>
+  <MaidnoidAdventures_LevitationCommandRelay.description>A prototype implant built by a branch office on a rural planet. It relays a levitation field through a mechlink's psychic network. Mechanoids directly overseen by the implanted mechanitor ignore movement delays from terrain and passable buildings, and plan their paths with that effect in mind. It does not let them cross impassable terrain or walls.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_LevitationCommandRelay.description>
+  <MaidnoidAdventures_LevitationCommandRelay.comps.CompUsableImplant.useLabel>Implant levitation command relay</MaidnoidAdventures_LevitationCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_TrustLineCommandRelay.label>trust line command relay</MaidnoidAdventures_TrustLineCommandRelay.label>
+  <MaidnoidAdventures_TrustLineCommandRelay.description>A prototype implant built by a branch office on a rural planet. It adds a personal authentication layer to a mechlink command network. Eligible maidnoids directly overseen by the implanted mechanitor take less damage the deeper their affinity with that mechanitor. There is no effect below affinity 30, then 3% at 30, 6% at 70, and 10% at 100.
+
+In the scenario it operates only on registered original units; in a normal game it operates only on units with a unique name. It does nothing for mass-production units that still have an automatic numbered name. Handing a maidnoid to another overseer recalculates the effect from that overseer's affinity.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_TrustLineCommandRelay.description>
+  <MaidnoidAdventures_TrustLineCommandRelay.comps.CompUsableImplant.useLabel>Implant trust line command relay</MaidnoidAdventures_TrustLineCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_ProxyCommandRelay.label>proxy command relay</MaidnoidAdventures_ProxyCommandRelay.label>
+  <MaidnoidAdventures_ProxyCommandRelay.description>A prototype implant built by a branch office on a rural planet. It holds a mechanitor's last command intent even after they lose consciousness. When the implanted mechanitor is downed and an overseen Shepherdi is ready, she first retrieves them with Operation: Rescue and then carries them to a bed. If that ability cannot be used, another mechanoid performs an ordinary rescue instead. The remaining mechanoids guard the downed mechanitor for 3 hours.
+
+Overseer status and bandwidth are never transferred to anyone else. It ends the moment the mechanitor wakes or dies, and can trigger only once per day for each mechanitor.
+
+A mechanitor can self-install it without surgery.</MaidnoidAdventures_ProxyCommandRelay.description>
+  <MaidnoidAdventures_ProxyCommandRelay.comps.CompUsableImplant.useLabel>Implant proxy command relay</MaidnoidAdventures_ProxyCommandRelay.comps.CompUsableImplant.useLabel>
+
+  <MaidnoidAdventures_CreativityCommandRelay.label>creative inspiration command relay</MaidnoidAdventures_CreativityCommandRelay.label>
+  <MaidnoidAdventures_CreativityCommandRelay.description>A prototype implant built by a branch office on a rural planet. It passes a mechanitor's inspired creativity through the mechlink to a working mech. While the implanted mechanitor actually has inspired creativity, they can pass it to one directly overseen mech capable of construction, crafting, or art. The next quality-bearing result completed by that mech gains two quality levels, just as it would for a human creator.
+
+The inspiration is not copied. The mechanitor's inspiration ends when the transfer is completed, and a mech already holding inspiration cannot receive another charge.
+
+A mechanitor can install this implant directly without surgery.</MaidnoidAdventures_CreativityCommandRelay.description>
+  <MaidnoidAdventures_CreativityCommandRelay.comps.0.useLabel>install creative inspiration command relay</MaidnoidAdventures_CreativityCommandRelay.comps.0.useLabel>
+
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelay.label>electromagnetic insulation command relay</MaidnoidAdventures_ElectromagneticInsulationCommandRelay.label>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelay.description>A prototype implant built by a branch office on a rural planet. It forms a shock-dispersal field around the electronics of overseen mechanoids through the mechlink command network. Mechanoids directly overseen by the implanted mechanitor gain 80% EMP resistance, stacking with their innate resistance. It does not prevent the EMP hit or explosion itself.
+
+Because one relay protects every overseen mech, it requires substantially more material and a powerfocus chip than ordinary electromagnetic insulation.
+
+A mechanitor can install this implant directly without surgery.</MaidnoidAdventures_ElectromagneticInsulationCommandRelay.description>
+  <MaidnoidAdventures_ElectromagneticInsulationCommandRelay.comps.0.useLabel>install electromagnetic insulation command relay</MaidnoidAdventures_ElectromagneticInsulationCommandRelay.comps.0.useLabel>
+</LanguageData>

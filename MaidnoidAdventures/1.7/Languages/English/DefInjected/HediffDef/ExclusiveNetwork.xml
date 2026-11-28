@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.label>dedicated line</MaidnoidAdventures_ExclusiveNetworkMaidnoid.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.description>A line held open to their dedicated handler. The more units share that handler, the steadier the line becomes, raising work speed and shortening recovery after aiming or striking.</MaidnoidAdventures_ExclusiveNetworkMaidnoid.description>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.0.label>one name to come back to</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.0.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.1.label>one name to come back to</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.1.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.2.label>a line joined</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.2.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.3.label>a line joined</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.3.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.4.label>voices that wait</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.4.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.5.label>voices that wait</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.5.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.6.label>voices that wait</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.6.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.7.label>a full return roster</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.7.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.8.label>a full return roster</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.8.label>
+  <MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.9.label>a place for everyone to return to</MaidnoidAdventures_ExclusiveNetworkMaidnoid.stages.9.label>
+
+  <MaidnoidAdventures_ExclusiveNetworkController.label>dedicated line network</MaidnoidAdventures_ExclusiveNetworkController.label>
+  <MaidnoidAdventures_ExclusiveNetworkController.description>The maidnoids who chose this handler are held on one shared line. The more lines there are, the more bandwidth the handler can carry.</MaidnoidAdventures_ExclusiveNetworkController.description>
+  <MaidnoidAdventures_ExclusiveNetworkController.stages.0.label>a line joined</MaidnoidAdventures_ExclusiveNetworkController.stages.0.label>
+  <MaidnoidAdventures_ExclusiveNetworkController.stages.1.label>a line widened</MaidnoidAdventures_ExclusiveNetworkController.stages.1.label>
+  <MaidnoidAdventures_ExclusiveNetworkController.stages.2.label>a line at capacity</MaidnoidAdventures_ExclusiveNetworkController.stages.2.label>
+
+</LanguageData>

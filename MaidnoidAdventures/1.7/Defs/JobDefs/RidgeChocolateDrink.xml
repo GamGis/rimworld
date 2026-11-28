@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RidgeDrinkGoJuice</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_RidgeDrinkGoJuice</driverClass>
+    <reportString>릿지에몽을 마시는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

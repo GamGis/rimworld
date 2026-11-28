@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MSG_AnalyzeProtocol</defName>
+    <driverClass>MechSkillGrowth.JobDriver_AnalyzeProtocol</driverClass>
+    <reportString>프로토콜 분석을 받는 중.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>MSG_AssembleProtocolCore</defName>
+    <driverClass>MechSkillGrowth.JobDriver_AssembleProtocolCore</driverClass>
+    <reportString>프로토콜 코어를 조합하는 중.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>MSG_InstallProtocolCore</defName>
+    <driverClass>MechSkillGrowth.JobDriver_InstallProtocolCore</driverClass>
+    <reportString>기체 프로토콜을 설치하는 중.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

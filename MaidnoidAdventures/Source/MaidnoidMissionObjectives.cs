@@ -37,9 +37,10 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            IntVec3 cell = MaidnoidMissionPlacementUtility
-                .FindOutpostControlCell(map, terminalDef);
-            if (!cell.IsValid)
+            if (!MaidnoidMissionPlacementUtility
+                .TryFindOutpostControlPlacement(
+                    map, terminalDef, out IntVec3 cell,
+                    out Rot4 rotation))
             {
                 Log.Warning(
                     "[Maidnoid Adventures] Could not place mission terminal "
@@ -55,7 +56,7 @@ namespace MaidnoidAdventures
                 terminal,
                 cell,
                 map,
-                terminalDef.defaultPlacingRot,
+                rotation,
                 WipeMode.Vanish);
         }
     }
@@ -70,49 +71,121 @@ namespace MaidnoidAdventures
     {
         private const string UsedRectsKey = "UsedRects";
 
-        public static IntVec3 FindOutpostControlCell(
-            Map map,
-            ThingDef thingDef)
+        private static readonly Rot4[] Rotations =
         {
+            Rot4.North, Rot4.East, Rot4.South, Rot4.West
+        };
+
+        public static bool TryFindOutpostControlPlacement(
+            Map map, ThingDef thingDef, out IntVec3 cell,
+            out Rot4 rotation)
+        {
+            cell = IntVec3.Invalid;
+            rotation = Rot4.North;
             if (map == null || thingDef == null)
             {
-                return IntVec3.Invalid;
+                return false;
             }
 
             List<CellRect> usedRects = MapGenerator
                 .GetOrGenerateVar<List<CellRect>>(UsedRectsKey);
             CellRect footprint = LargestValidRect(usedRects, map);
-            IntVec3 roofed = BestCell(
-                footprint,
-                map,
-                requireRoof: true);
-            if (roofed.IsValid)
+            if (TryBestCell(footprint, map, thingDef,
+                    requireRoof: true, out cell, out rotation))
             {
-                return roofed;
+                return true;
             }
 
             // Some small outpost sketches have no roofed room. Keep the
             // objective on a flank of the actual compound in that case, so
             // approaching from cover is still possible and the terminal no
             // longer sits in the literal center of an open map.
-            IntVec3 flank = BestCell(
-                footprint,
-                map,
-                requireRoof: false);
-            if (flank.IsValid)
+            if (TryBestCell(footprint, map, thingDef,
+                    requireRoof: false, out cell, out rotation))
             {
-                return flank;
+                return true;
             }
 
             IntVec3 fallbackCenter = footprint.Area > 0
                 ? footprint.CenterCell
                 : map.Center;
-            return CellFinder.FindNoWipeSpawnLocNear(
-                fallbackCenter,
-                map,
-                thingDef,
-                thingDef.defaultPlacingRot,
-                18);
+            foreach (IntVec3 candidate in GenRadial.RadialCellsAround(
+                         fallbackCenter, 18f, true))
+            {
+                if (CanOccupy(candidate, map)
+                    && TryFindRotation(thingDef, candidate, map,
+                        thingDef.defaultPlacingRot, false,
+                        out rotation))
+                {
+                    cell = candidate;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static bool TryFindRotation(
+            ThingDef thingDef, IntVec3 cell, Map map,
+            Rot4 preferred, bool requireEdgeAccess,
+            out Rot4 rotation)
+        {
+            if (CanUseInteractionCell(thingDef, cell, preferred,
+                    map, requireEdgeAccess))
+            {
+                rotation = preferred;
+                return true;
+            }
+
+            foreach (Rot4 candidate in Rotations)
+            {
+                if (candidate != preferred
+                    && CanUseInteractionCell(thingDef, cell, candidate,
+                        map, requireEdgeAccess))
+                {
+                    rotation = candidate;
+                    return true;
+                }
+            }
+
+            rotation = preferred;
+            return false;
+        }
+
+        public static bool CanOccupy(IntVec3 cell, Map map)
+        {
+            if (!cell.InBounds(map) || !cell.Standable(map))
+            {
+                return false;
+            }
+
+            foreach (Thing thing in cell.GetThingList(map))
+            {
+                if (thing.def.category == ThingCategory.Building
+                    || thing.def.category == ThingCategory.Item
+                    || thing.def.category == ThingCategory.Pawn)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static bool CanUseInteractionCell(
+            ThingDef thingDef, IntVec3 cell, Rot4 rotation,
+            Map map, bool requireEdgeAccess)
+        {
+            IntVec3 interaction = ThingUtility.InteractionCellWhenAt(
+                thingDef, cell, rotation, map);
+            return interaction != cell
+                && interaction.InBounds(map)
+                && interaction.Standable(map)
+                && interaction.GetFirstBuilding(map) == null
+                && (!requireEdgeAccess
+                    || map.reachability.CanReachMapEdge(
+                        interaction,
+                        TraverseParms.For(TraverseMode.PassDoors)));
         }
 
         private static CellRect LargestValidRect(
@@ -145,24 +218,26 @@ namespace MaidnoidAdventures
             return best;
         }
 
-        private static IntVec3 BestCell(
-            CellRect rect,
-            Map map,
-            bool requireRoof)
+        private static bool TryBestCell(
+            CellRect rect, Map map, ThingDef thingDef,
+            bool requireRoof, out IntVec3 best,
+            out Rot4 bestRotation)
         {
+            best = IntVec3.Invalid;
+            bestRotation = thingDef.defaultPlacingRot;
             if (rect.Area <= 0)
             {
-                return IntVec3.Invalid;
+                return false;
             }
 
-            IntVec3 best = IntVec3.Invalid;
             float bestScore = float.MinValue;
             foreach (IntVec3 cell in rect.Cells)
             {
-                if (!cell.InBounds(map)
-                    || !cell.Standable(map)
-                    || cell.GetFirstBuilding(map) != null
-                    || (requireRoof && !cell.Roofed(map)))
+                if (!CanOccupy(cell, map)
+                    || (requireRoof && !cell.Roofed(map))
+                    || !TryFindRotation(thingDef, cell, map,
+                        thingDef.defaultPlacingRot, false,
+                        out Rot4 candidateRotation))
                 {
                     continue;
                 }
@@ -193,11 +268,102 @@ namespace MaidnoidAdventures
                 if (score > bestScore)
                 {
                     best = cell;
+                    bestRotation = candidateRotation;
                     bestScore = score;
                 }
             }
 
-            return best;
+            return best.IsValid;
+        }
+    }
+
+    // The outpost's later GenSteps can block a previously clear work cell.
+    // Validate after map generation, including terminals in existing saves.
+    public sealed class CompProperties_MaidnoidMissionControlPlacement
+        : CompProperties
+    {
+        public CompProperties_MaidnoidMissionControlPlacement()
+        {
+            compClass = typeof(CompMaidnoidMissionControlPlacement);
+        }
+    }
+
+    public sealed class CompMaidnoidMissionControlPlacement : ThingComp
+    {
+        private int checksRemaining;
+        private int ticksUntilCheck;
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            checksRemaining = 10;
+            ticksUntilCheck = 60;
+        }
+
+        public override void CompTickInterval(int delta)
+        {
+            base.CompTickInterval(delta);
+            if (checksRemaining <= 0 || !parent.Spawned
+                || Current.ProgramState != ProgramState.Playing)
+            {
+                return;
+            }
+
+            ticksUntilCheck -= delta;
+            if (ticksUntilCheck > 0)
+            {
+                return;
+            }
+
+            ticksUntilCheck = 60;
+            checksRemaining--;
+            if (parent.TryGetComp<CompHackable>()?.IsHacked == true)
+            {
+                checksRemaining = 0;
+                return;
+            }
+
+            Map map = parent.Map;
+            IntVec3 cell = parent.Position;
+            if (MaidnoidMissionPlacementUtility.TryFindRotation(
+                    parent.def, cell, map, parent.Rotation, true,
+                    out Rot4 rotation))
+            {
+                if (parent.Rotation != rotation)
+                {
+                    parent.Rotation = rotation;
+                    parent.DirtyMapMesh(map);
+                }
+
+                checksRemaining = 0;
+                return;
+            }
+
+            foreach (IntVec3 candidate in GenRadial.RadialCellsAround(
+                         cell, 24f, false))
+            {
+                if (!MaidnoidMissionPlacementUtility.CanOccupy(
+                        candidate, map)
+                    || !MaidnoidMissionPlacementUtility.TryFindRotation(
+                        parent.def, candidate, map,
+                        parent.Rotation, true, out rotation))
+                {
+                    continue;
+                }
+
+                // Moving the same 1x1 building preserves its Hackable comp,
+                // progress, faction and the quest's Thing reference.
+                parent.Rotation = rotation;
+                parent.Position = candidate;
+                checksRemaining = 0;
+                return;
+            }
+
+            if (checksRemaining == 0)
+            {
+                Log.Warning("[Maidnoid Adventures] No reachable work cell "
+                    + "near mission control " + parent + " on " + map);
+            }
         }
     }
 
@@ -216,9 +382,10 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            IntVec3 cell = MaidnoidMissionPlacementUtility
-                .FindOutpostControlCell(map, relayDef);
-            if (!cell.IsValid)
+            if (!MaidnoidMissionPlacementUtility
+                .TryFindOutpostControlPlacement(
+                    map, relayDef, out IntVec3 cell,
+                    out Rot4 rotation))
             {
                 Log.Warning(
                     "[Maidnoid Adventures] Could not place command relay "
@@ -234,7 +401,7 @@ namespace MaidnoidAdventures
                 relay,
                 cell,
                 map,
-                relayDef.defaultPlacingRot,
+                rotation,
                 WipeMode.Vanish);
         }
     }
@@ -246,9 +413,12 @@ namespace MaidnoidAdventures
         public string terminalDefName;
         public string activeDescriptionKey;
         public string completedDescriptionKey;
+        public bool releaseSortieHoundOnCompletion;
 
         private Thing terminal;
         private bool completed;
+
+        public bool IsCompleted => completed;
 
         public static bool HasObjectiveFor(WorldObject worldObject)
         {
@@ -305,6 +475,11 @@ namespace MaidnoidAdventures
             }
 
             completed = true;
+            if (releaseSortieHoundOnCompletion)
+            {
+                MaidnoidSortieHoundEscape.WithdrawAfterWorkshopHack(
+                    (targetSite as MapParent)?.Map);
+            }
             Complete();
         }
 
@@ -341,6 +516,10 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref completedDescriptionKey,
                 "completedDescriptionKey");
+            Scribe_Values.Look(
+                ref releaseSortieHoundOnCompletion,
+                "releaseSortieHoundOnCompletion",
+                false);
             Scribe_References.Look(ref terminal, "terminal");
             Scribe_Values.Look(ref completed, "completed", false);
         }
@@ -353,6 +532,7 @@ namespace MaidnoidAdventures
         public SlateRef<string> outSignalComplete;
         public SlateRef<string> activeDescriptionKey;
         public SlateRef<string> completedDescriptionKey;
+        public bool releaseSortieHoundOnCompletion;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -371,6 +551,8 @@ namespace MaidnoidAdventures
                 activeDescriptionKey = activeDescriptionKey.GetValue(slate),
                 completedDescriptionKey =
                     completedDescriptionKey.GetValue(slate),
+                releaseSortieHoundOnCompletion =
+                    releaseSortieHoundOnCompletion,
                 inSignalEnable =
                     RimWorld.QuestGen.QuestGen.quest.InitiateSignal
             };

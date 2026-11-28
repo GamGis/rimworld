@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_StormRouteCertification.label>fleet navigation certification</MaidnoidAdventures_StormRouteCertification.label>
+  <MaidnoidAdventures_StormRouteCertification.description>After completing several gravship launches and a route mission, this unit has earned the pioneer fleet's navigation certification. She reduces grav engine cooldown faster while tuning it. The orbital main body shares the certification, so it applies to every Stormmarina unit in the colony.</MaidnoidAdventures_StormRouteCertification.description>
+  <MaidnoidAdventures_PhantomsailPrivateerCommission.label>assault captain's commission</MaidnoidAdventures_PhantomsailPrivateerCommission.label>
+  <MaidnoidAdventures_PhantomsailPrivateerCommission.description>Her suppression record has earned SilverTech special-operations authority. The cooldown of Call Stormmarine Pod is reduced. The orbital main body shares the commission, so it applies to every Phantomsail unit in the colony.</MaidnoidAdventures_PhantomsailPrivateerCommission.description>
+  <MaidnoidAdventures_StormSisterCompetition.label>sisterly competitive fixation</MaidnoidAdventures_StormSisterCompetition.label>
+  <MaidnoidAdventures_StormSisterCompetition.description>Stormmarina's fixation on outperforming Phantomsail slightly improves her work efficiency.\n\n"I have to do better than that hussy!"</MaidnoidAdventures_StormSisterCompetition.description>
+  <MaidnoidAdventures_StormSisterCare.label>prim devotion</MaidnoidAdventures_StormSisterCare.label>
+  <MaidnoidAdventures_StormSisterCare.description>While servicing Phantomsail (not that she would ever admit it), her fingertips move remarkably faster.\n\n"You really are so much work!"</MaidnoidAdventures_StormSisterCare.description>
+  <MaidnoidAdventures_PhantomsailSisterComposure.label>sisterly cooperation</MaidnoidAdventures_PhantomsailSisterComposure.label>
+  <MaidnoidAdventures_PhantomsailSisterComposure.description>No matter how worked up Stormmarina gets next to her, there is no need to hurry. Phantomsail's easygoing confidence slightly improves her work efficiency.\n\n"Why are you so worked up, Mari~?"</MaidnoidAdventures_PhantomsailSisterComposure.description>
+  <MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>connection: ST-05 tactical auxiliary channel</MaidnoidAdventures_PhantomsailAuxiliaryConnection.label>
+  <MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>ST-05's orbital main body has opened an auxiliary channel derived from ST-04 Phantomsail's combat data. Stormmarina retains the primary link, while spare processing capacity reduces Phantomsail's bandwidth load by 1 and returns close-quarters firing solutions more quickly.\n\n"I'm quite happy with this channel~"</MaidnoidAdventures_PhantomsailAuxiliaryConnection.description>
+  <MaidnoidAdventures_PhantomsailAuxiliaryConnection.stages.0.label>synchronized</MaidnoidAdventures_PhantomsailAuxiliaryConnection.stages.0.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.label>bridge synchronization: captain</MaidnoidAdventures_StormBridgeSynchronization.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.description>ST-05 Stormmarina and her dedicated copilot Seiren divide piloting calculations while serving on the same bridge. As their navigation certifications and fleet-operation records accumulate, Marina's command decisions and maneuver predictions become increasingly precise.</MaidnoidAdventures_StormBridgeSynchronization.description>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.0.label>basic bridge link</MaidnoidAdventures_StormBridgeSynchronization.stages.0.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.1.label>operational record link</MaidnoidAdventures_StormBridgeSynchronization.stages.1.label>
+  <MaidnoidAdventures_StormBridgeSynchronization.stages.2.label>pioneer fleet link</MaidnoidAdventures_StormBridgeSynchronization.stages.2.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.label>bridge synchronization: copilot</MaidnoidAdventures_SeirenBridgeSynchronization.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.description>As ST-05 Stormmarina's dedicated copilot, Seiren receives the captain's route calculations and maneuver predictions in real time. With each fleet mission completed together, she advances from auxiliary duties toward making independent piloting decisions.</MaidnoidAdventures_SeirenBridgeSynchronization.description>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>basic bridge link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.0.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>operational record link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.1.label>
+  <MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>pioneer fleet link</MaidnoidAdventures_SeirenBridgeSynchronization.stages.2.label>
+  <MaidnoidAdventures_JointBridgeExperience.label>joint bridge experience</MaidnoidAdventures_JointBridgeExperience.label>
+  <MaidnoidAdventures_JointBridgeExperience.description>Operational experience accumulated with Stormmarina as pilot and Seiren as copilot aboard the same gravship. While both units serve on the same bridge, each joint launch grants +20% piloting ability, up to +500% after twenty-five launches.</MaidnoidAdventures_JointBridgeExperience.description>
+  <MaidnoidAdventures_DecisiveSisterCore.label>sister-captain core</MaidnoidAdventures_DecisiveSisterCore.label>
+  <MaidnoidAdventures_DecisiveSisterCore.description>A decisive-form core that combines the final tuning data of ST-04 and ST-05. The two sisters now share the same specification for fire control, gravship piloting, and aquatic survey calculations.</MaidnoidAdventures_DecisiveSisterCore.description>
+</LanguageData>

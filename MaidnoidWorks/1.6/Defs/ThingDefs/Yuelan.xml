@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Yuelan: small specialist (Nursing). Hauls and lays out the dead; her talisman stops a corpse from rotting. -->
+  <ThingDef ParentName="MW_WorkerBase">
+    <defName>MW_Yuelan</defName>
+    <label>위에란</label>
+    <description>위에란은 노크턴 웍스에서 운구와 영안실 관리, 장례 준비를 맡도록 만든 강시형 메이드노이드입니다. 먼 곳에서 숨진 사람을 고향까지 데려다주던 강시 운구 설화를 재현했으며, 이마에 붙은 부적은 주술이 아니라 작업 지시서입니다. 정작 본인 눈에는 보이지 않아서 가끔 남에게 읽어 달라고 합니다.\n\n관절이 뻣뻣하다는 설정이라 서두르는 법이 없고 말수도 적습니다. 고인을 대할 때는 누구보다 정중합니다.</description>
+    <uiIconPath>Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_east</uiIconPath>
+    <statBases>
+      <MechEnergyUsageFactor>0.8</MechEnergyUsageFactor>
+      <BandwidthCost>1</BandwidthCost>
+      <MoveSpeed>3.7</MoveSpeed>
+      <WorkSpeedGlobal>1</WorkSpeedGlobal>
+    </statBases>
+    <race>
+      <baseHealthScale>1</baseHealthScale>
+      <baseBodySize>0.7</baseBodySize>
+      <mechFixedSkillLevel>12</mechFixedSkillLevel>
+      <mechEnabledWorkTypes Inherit="False">
+        <li>Hauling</li>
+        <li>Cleaning</li>
+      </mechEnabledWorkTypes>
+      <mechWorkTypePriorities>
+        <Hauling>1</Hauling>
+        <Cleaning>2</Cleaning>
+      </mechWorkTypePriorities>
+    </race>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_MaidIdentity">
+        <profile>MW_ProfileYuelan</profile>
+        <innateAbility>MW_RequiemTalisman</innateAbility>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="MaidnoidWorks.MaidTalentExtension">
+        <statFactors>
+          <li>
+            <condition>CarryingCorpse</condition>
+            <stat>MoveSpeed</stat>
+            <factor>1.25</factor>
+          </li>
+        </statFactors>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind">
+    <defName>MW_Yuelan</defName>
+    <label>위에란</label>
+    <race>MW_Yuelan</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Yuelan/Yuelan</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Yuelan/Yuelan</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <RecipeDef ParentName="LightMechanoidRecipe">
+    <defName>MW_GestateYuelan</defName>
+    <label>위에란 배양</label>
+    <description>위에란 메이드노이드를 배양합니다.</description>
+    <recipeUsers>
+      <li>MechGestator</li>
+    </recipeUsers>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    <gestationCycles>1</gestationCycles>
+    <products>
+      <MW_Yuelan>1</MW_Yuelan>
+    </products>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs><li>Steel</li></thingDefs>
+        </filter>
+        <count>85</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>ComponentIndustrial</li></thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>Cloth</li></thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs><li>SubcoreBasic</li></thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <descriptionHyperlinks>
+      <ThingDef>MW_Yuelan</ThingDef>
+    </descriptionHyperlinks>
+  </RecipeDef>
+
+  <MaidnoidWorks.MaidProfileDef>
+    <defName>MW_ProfileYuelan</defName>
+    <label>위에란</label>
+    <description>위에란은 노크턴 웍스 요양부에서 운구와 영안실 관리, 장례 준비를 맡는 강시형 메이드노이드입니다. 루치아와 코르비나가 돌보던 사람의 마지막 단계를 맡습니다. 이마의 부적은 작업 지시서지만 본인 눈에는 보이지 않아서, 가끔 곁에 있는 사람에게 뭐라고 적혀 있는지 묻습니다.\n\n말수가 적고 문장 사이에 쉼이 깁니다. 모르타가 "동족"이라고 놀리면 조용히 정정합니다. 루치아가 산 사람의 의례를 맡는다면, 위에란은 떠난 사람의 의례를 맡습니다.</description>
+    <department>MW_Nursing</department>
+    <pawnKind>MW_Yuelan</pawnKind>
+    <gestationRecipe>MW_GestateYuelan</gestationRecipe>
+    <portraitPath>Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_south</portraitPath>
+    <role>운구·장례 기체</role>
+    <greeting>조용히 모실게요. …길만 조금 비켜 주세요.</greeting>
+    <grade>소형 전문형</grade>
+    <talent>진혼 부적</talent>
+    <talentIconPath>UI/MaidnoidWorks/Talents/RequiemTalisman</talentIconPath>
+    <talentDescription>직접 사용하는 능력입니다. 시신 하나에 부적을 붙여 5일 동안 부패를 멈춥니다. 썩은 시체를 보고 생기는 더 큰 불쾌감과 부패 가스를 막고, 부활을 기다리는 시신을 보존할 수 있습니다. 재사용 대기시간은 6시간입니다. 시신을 들고 움직일 때는 이동 속도가 25% 빨라집니다.</talentDescription>
+    <sortOrder>54</sortOrder>
+  </MaidnoidWorks.MaidProfileDef>
+
+  <AbilityDef ParentName="AbilityTouchBase">
+    <defName>MW_RequiemTalisman</defName>
+    <label>진혼 부적</label>
+    <description>시신 하나에 부적을 붙여 5일 동안 부패를 멈춥니다. 이미 말라붙은 시신과 메카노이드 잔해에는 쓸 수 없습니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/RequiemTalisman</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <hostile>false</hostile>
+    <aiCanUse>false</aiCanUse>
+    <stunTargetWhileCasting>false</stunTargetWhileCasting>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>-1</range>
+      <warmupTime>2</warmupTime>
+      <violent>false</violent>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetCorpses>true</canTargetCorpses>
+        <onlyTargetCorpses>true</onlyTargetCorpses>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityRequiemTalisman">
+        <durationTicks>300000</durationTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

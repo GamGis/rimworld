@@ -4,12 +4,13 @@
   <MaidnoidAdventures_ChapterReport_Ready>Front-line readiness approved.</MaidnoidAdventures_ChapterReport_Ready>
   <MaidnoidAdventures_Chapter4_GraceSignal_Title>ST-07 Handler Channel</MaidnoidAdventures_Chapter4_GraceSignal_Title>
   <MaidnoidAdventures_Chapter4_GraceSignal_Intro>The video breaks into static, leaving only a small silhouette buried in cushions.\n\n\"...Handler channel. If you can hear me, answer. Unica is using my workshop as a warehouse. Annoying.\"\n\n\"ST-07 Grace Ridge, Vivian Development. If my authorization is still there, bring it back. Moving myself is... difficult right now.\"</MaidnoidAdventures_Chapter4_GraceSignal_Intro>
-  <MaidnoidAdventures_Chapter4_GraceSignal_Choice1>\"Send the coordinates. I'll recover the workshop.\"</MaidnoidAdventures_Chapter4_GraceSignal_Choice1>
-  <MaidnoidAdventures_Chapter4_GraceSignal_Choice2>\"You are planning to leave those cushions, right?\"</MaidnoidAdventures_Chapter4_GraceSignal_Choice2>
-  <MaidnoidAdventures_Chapter4_GraceSignal_Choice3>\"So the Handler signature marks your inventions.\"</MaidnoidAdventures_Chapter4_GraceSignal_Choice3>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice1>Send the coordinates. I'll recover the workshop.</MaidnoidAdventures_Chapter4_GraceSignal_Choice1>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice2>You are planning to leave those cushions, right?</MaidnoidAdventures_Chapter4_GraceSignal_Choice2>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice3>So the Handler signature marks your inventions.</MaidnoidAdventures_Chapter4_GraceSignal_Choice3>
   <MaidnoidAdventures_Chapter4_GraceSignal_Reply1>The video clears. Grace really is half buried in cushions.\n\n\"Mm... sending them now. Remove the dangerous device on the left shelf first. Don't touch the right one. Still testing it... explaining is a bother.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply1>
   <MaidnoidAdventures_Chapter4_GraceSignal_Reply2>Grace peers over the cushions. \"When my authorization is back... I'll think about it. I do assigned work. Probably.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply2>
   <MaidnoidAdventures_Chapter4_GraceSignal_Reply3>Grace briefly comes alive. \"Right. Most small devices are mine. Explaining takes too long... bring the workshop back and I'll show you.\"</MaidnoidAdventures_Chapter4_GraceSignal_Reply3>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Waiting>The comparison is paused because Grace is not at the colony. Gestate Grace or bring her home to continue.</MaidnoidAdventures_Chapter4_MediumPlan_Waiting>
   <MaidnoidAdventures_Chapter4_MediumPlan_Progress>Grace is comparing Lionheart maintenance records with Unica's medium firepower.</MaidnoidAdventures_Chapter4_MediumPlan_Progress>
   <MaidnoidAdventures_Chapter4_MediumPlan_Complete>The Lionetta production plan and shield-squad trial formation are complete.</MaidnoidAdventures_Chapter4_MediumPlan_Complete>
   <MaidnoidAdventures_Chapter4_MediumPlan_Title>The Handler's Formation Table</MaidnoidAdventures_Chapter4_MediumPlan_Title>

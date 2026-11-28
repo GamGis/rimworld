@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModularWorkbench_InstallModuleLabel>Install packed workbench</ModularWorkbench_InstallModuleLabel>
+  <ModularWorkbench_InstallModuleDesc>Install one eligible packed workbench within {0} tiles as an internal module. Up to {1} workbenches can be installed.</ModularWorkbench_InstallModuleDesc>
+  <ModularWorkbench_ModuleCapacityReached>The module capacity of {0} workbenches has been reached.</ModularWorkbench_ModuleCapacityReached>
+  <ModularWorkbench_NoNearbyModule>There is no eligible packed workbench within {0} tiles.</ModularWorkbench_NoNearbyModule>
+  <ModularWorkbench_EjectModuleLabel>Eject installed workbench</ModularWorkbench_EjectModuleLabel>
+  <ModularWorkbench_EjectModuleDesc>Eject an installed workbench in its original packed state. Bills that depend only on that module will be suspended.</ModularWorkbench_EjectModuleDesc>
+  <ModularWorkbench_NoInstalledModule>No workbench is installed.</ModularWorkbench_NoInstalledModule>
+  <ModularWorkbench_InstalledModules>Installed modules: {0}/{1} · available recipes: {2}</ModularWorkbench_InstalledModules>
+  <ModularWorkbench_ModuleInstalled>Installed {0}.</ModularWorkbench_ModuleInstalled>
+  <ModularWorkbench_ModuleEjected>Ejected {0}.</ModularWorkbench_ModuleEjected>
+  <ModularWorkbench_NoEjectSpace>There is no room to eject the workbench.</ModularWorkbench_NoEjectSpace>
+  <ModularWorkbench_QualityPolicy>Quality speed bonus: uses the highest multiplier among installed modules that provide the current recipe. The integrated workbench's own quality does not stack with it.</ModularWorkbench_QualityPolicy>
+</LanguageData>

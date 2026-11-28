@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef>
+    <defName>MW_DragonCharge</defName>
+    <label>화룡 돌격</label>
+    <description>최대 8.9칸 떨어진 적에게 순식간에 돌진해 붙잡고, 칼드라가 달려든 방향 그대로 적을 뒤로 밀어붙입니다. 최대 5칸까지 밀며, 벽이나 닫힌 문에 부딪히면 그 앞에서 멈추고, 길을 막은 다른 폰은 밀치고 지나갑니다. 멈춘 자리에서 적을 내리꽂아 잠시 기절시키고, 주변 반경 3.9칸에 불붙은 연료를 터뜨립니다.\n\n칼드라는 불에 타지 않지만 불길은 아군과 주변 물건에도 번질 수 있습니다. 몸집이 4 이상인 적은 붙잡을 수 없습니다.</description>
+    <jobDef>CastAbilityOnThingWithoutWeaponInterruptible</jobDef>
+    <iconPath>UI/MaidnoidWorks/Talents/DragonCharge</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <writeCombatLog>true</writeCombatLog>
+    <showCastingProgressBar>true</showCastingProgressBar>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.4</warmupTime>
+      <range>8.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetItems>false</canTargetItems>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_DragonCharge">
+        <pushDistance>5</pushDistance>
+        <flyerDef>MW_DragonChargeFlyer</flyerDef>
+        <dashFlyerDef>MW_DragonDashFlyer</dashFlyerDef>
+        <maxTargetBodySize>4</maxTargetBodySize>
+        <fireRadius>3.9</fireRadius>
+        <impactDamage>22</impactDamage>
+        <impactArmorPenetration>0.35</impactArmorPenetration>
+        <stunTicks>150</stunTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

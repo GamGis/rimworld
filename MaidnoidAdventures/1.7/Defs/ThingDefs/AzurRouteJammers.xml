@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Royalty가 없는 환경에서도 2장 본선이 막히지 않게 하는 MA 소유 대체 장치.
+       실제 전역 효과와 해제는 QuestPart_MaidnoidAzurRoute 한 곳에서 관리한다. -->
+  <ThingDef Name="MaidnoidAdventures_RouteJammerBase"
+            Abstract="True"
+            ParentName="BuildingBase"
+            MayRequire="silversol.Azur">
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <blockWind>true</blockWind>
+    <size>(3,2)</size>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <drawerType>MapMeshOnly</drawerType>
+    <graphicData>
+      <texPath>Things/Building/Misc/CommsConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3.2,2.4)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Mass>250</Mass>
+    </statBases>
+    <building>
+      <combatPower>550</combatPower>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <repairEffect>ConstructMetal</repairEffect>
+    <forceDebugSpawnable>true</forceDebugSpawnable>
+  </ThingDef>
+
+  <ThingDef ParentName="MaidnoidAdventures_RouteJammerBase">
+    <defName>MaidnoidAdventures_FallbackEMIJammer</defName>
+    <label>광역 EMI 교란기</label>
+    <description>신 셴롱 상회가 항로 통신과 전력망을 동시에 끊기 위해 설치한 광역 전자기 교란기입니다. 장치를 파괴하면 정전장이 해제됩니다.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="MaidnoidAdventures_RouteJammerBase">
+    <defName>MaidnoidAdventures_FallbackToxicJammer</defName>
+    <label>광역 독성 살포기</label>
+    <description>유니카 재건 선단이 항로 주변을 봉쇄하기 위해 설치한 독성 물질 살포기입니다. 장치를 파괴하면 유독성 낙진이 멎습니다.</description>
+  </ThingDef>
+
+  <GameConditionDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_FallbackEMIField</defName>
+    <conditionClass>GameCondition_DisableElectricity</conditionClass>
+    <label>광역 EMI 교란</label>
+    <description>적의 광역 교란기가 전자기장을 일으켜 전기 장치를 정지시키고 있습니다.</description>
+    <endMessage>광역 EMI 교란이 끝났습니다.</endMessage>
+    <canBePermanent>true</canBePermanent>
+    <natural>false</natural>
+    <preventShuttleLaunch>true</preventShuttleLaunch>
+  </GameConditionDef>
+
+  <GameConditionDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_FallbackToxicFallout</defName>
+    <conditionClass>GameCondition_ToxicFallout</conditionClass>
+    <label>광역 유독성 낙진</label>
+    <description>적의 살포기가 뿌린 독성 먼지가 일대를 뒤덮고 있습니다. 지붕 밖의 생명체는 서서히 중독됩니다.</description>
+    <endMessage>적의 광역 유독성 낙진이 멎었습니다.</endMessage>
+    <canBePermanent>true</canBePermanent>
+    <natural>false</natural>
+    <allowUnderground>false</allowUnderground>
+    <pennedAnimalsSeekShelter>true</pennedAnimalsSeekShelter>
+  </GameConditionDef>
+</Defs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_FallbackEMIField.label>wide-area EMI interference</MaidnoidAdventures_FallbackEMIField.label>
+  <MaidnoidAdventures_FallbackEMIField.description>An enemy jammer is generating an electromagnetic field that disables electrical devices.</MaidnoidAdventures_FallbackEMIField.description>
+  <MaidnoidAdventures_FallbackEMIField.endMessage>The wide-area EMI interference has ended.</MaidnoidAdventures_FallbackEMIField.endMessage>
+  <MaidnoidAdventures_FallbackToxicFallout.label>wide-area toxic fallout</MaidnoidAdventures_FallbackToxicFallout.label>
+  <MaidnoidAdventures_FallbackToxicFallout.description>Toxic dust from an enemy spewer blankets the region, poisoning living things outside.</MaidnoidAdventures_FallbackToxicFallout.description>
+  <MaidnoidAdventures_FallbackToxicFallout.endMessage>The enemy-generated toxic fallout has ended.</MaidnoidAdventures_FallbackToxicFallout.endMessage>
+</LanguageData>

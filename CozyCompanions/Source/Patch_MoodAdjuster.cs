@@ -21,9 +21,25 @@ namespace CozyCompanions
     [HarmonyPatch(typeof(Thought), nameof(Thought.MoodOffset))]
     public static class Patch_Thought_MoodOffset_CozyStages
     {
+        // 모든 생각의 무드 계산마다 불린다. 이름 문자열 대신 Def 참조 하나만 비교한다.
+        private static ThoughtDef cozyAuraDef;
+        private static bool cozyAuraResolved;
+
         public static void Postfix(Thought __instance, ref float __result)
         {
-            if (__instance.def == null || __instance.def.defName != "CozyAura") return;
+            if (!cozyAuraResolved)
+            {
+                if (!PlayDataLoader.Loaded)
+                {
+                    if (__instance.def == null || __instance.def.defName != "CozyAura") return;
+                }
+                else
+                {
+                    cozyAuraDef = DefDatabase<ThoughtDef>.GetNamedSilentFail("CozyAura");
+                    cozyAuraResolved = true;
+                }
+            }
+            if (cozyAuraResolved && (cozyAuraDef == null || __instance.def != cozyAuraDef)) return;
 
             CozyCompanionsSettings settings = CozyCompanionsMod_Settings.Settings;
             if (settings == null) return;

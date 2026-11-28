@@ -70,6 +70,11 @@ namespace HaremBed.Patches
                 Cache.Remove(bed);
             }
         }
+
+        public static void Clear()
+        {
+            Cache.Clear();
+        }
     }
 
     // 하렘침대의 CurOccupants를 확장: 슬롯 2개가 아니라

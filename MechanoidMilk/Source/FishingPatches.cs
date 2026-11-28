@@ -10,7 +10,7 @@ namespace MechanoidMilk
 {
     /// <summary>
     /// 팬텀세일 우유 효과(MechMilkBuff_PhantomSail)를 가진 폰의 낚시 보너스:
-    /// 1. 희귀 어획물 확률 1% → 10% (쿨다운 무시)
+    /// 1. 희귀 어획물 확률 3% (바닐라 5일 쿨다운 무시, 실패하면 바닐라 판정이 그대로 한 번 더 굴러감)
     /// 2. 수역 개체수 감소량 50% (어획에 능숙해서 부담 적게 줌)
     /// </summary>
     [StaticConstructorOnStartup]
@@ -22,7 +22,7 @@ namespace MechanoidMilk
         // 현재 낚시 중인 폰이 팬텀세일 효과를 가졌는지 표시 (GetCatchesFor → Notify_Fished 사이 전달)
         [ThreadStatic] private static bool _phantomSailActive;
 
-        private const float BoostedRareCatchChance = 0.10f;
+        private const float BoostedRareCatchChance = 0.03f;
         private const float PopulationImpactMultiplier = 0.5f;
 
         static FishingPatches()
@@ -64,7 +64,7 @@ namespace MechanoidMilk
         /// <summary>
         /// GetCatchesFor Prefix — 팬텀세일 효과 보유 시:
         /// - 컨텍스트 플래그 세팅 (Notify_Fished 패치가 참고)
-        /// - 10% 확률로 희귀 어획물 강제 생성 (쿨다운 무시)
+        /// - 바닐라 쿨다운과 상관없이 3% 확률로 희귀 어획물 생성
         /// </summary>
         public static bool GetCatchesFor_Prefix(Pawn pawn, IntVec3 cell, bool animalFishing,
                                                  ref bool rare, ref List<Thing> __result)
@@ -89,11 +89,12 @@ namespace MechanoidMilk
             // 이 호출은 팬텀세일 효과 활성 — Notify_Fished에 알리기 위한 플래그
             _phantomSailActive = true;
 
-            // 10% 확률로 희귀 어획 시도
-            if (!Rand.Chance(BoostedRareCatchChance))
+            // 쿨다운은 보지 않는다. 디버그 강제 희귀 어획이면 확률 검사도 건너뛴다.
+            // 실패하면 원본으로 넘어가 바닐라 판정(쿨다운 적용, 1%)이 한 번 더 굴러간다.
+            if (!DebugSettings.alwaysRareCatches && !Rand.Chance(BoostedRareCatchChance))
                 return true; // 실패 시 일반 어획 진행 (FishingYield 보너스 그대로 적용됨)
 
-            // 쿨다운 무시하고 강제 희귀 어획
+            // 희귀 어획을 생성한다.
             if (pawn.Map?.Biome?.fishTypes?.rareCatchesSetMaker == null)
                 return true;
 

@@ -205,6 +205,8 @@ namespace MaidnoidAdventures
             return progress?.IsScenario == true
                 && progress.HasMilestone(
                     MaidnoidMilestone.AzurContactUnlocked)
+                && progress.HasMilestone(
+                    MaidnoidMilestone.ReturnRosterOpened)
                 && !progress.HasMilestone(
                     MaidnoidMilestone.AzurLinkEstablished)
                 && Find.AnyPlayerHomeMap != null;
@@ -263,9 +265,20 @@ namespace MaidnoidAdventures
 
             Slate slate = RimWorld.QuestGen.QuestGen.slate;
             slate.Set(factionStoreAs, faction);
-            slate.Set(
-                sitePartsStoreAs,
-                new List<SitePartDef> { causerPart, escortPart });
+            var siteParts = new List<SitePartDef> { causerPart, escortPart };
+            // 독성 회랑의 현장 회수품은 MA 전용 표식 파트에 묶여 있다. 바닐라 ToxicSpewer
+            // 파트를 쓰는 Royalty 환경에서도 회수품이 생성되도록 표식을 함께 붙인다.
+            if (routeKind == MaidnoidAzurRouteKind.Toxic)
+            {
+                SitePartDef salvage = DefDatabase<SitePartDef>.GetNamedSilentFail(
+                    "MaidnoidAdventures_AzurToxicRouteSalvage");
+                if (salvage != null)
+                {
+                    siteParts.Add(salvage);
+                }
+            }
+
+            slate.Set(sitePartsStoreAs, siteParts);
             slate.Set(targetDefStoreAs, target.defName);
             slate.Set("problemCauserLabel", target.LabelCap.ToString());
         }
@@ -579,9 +592,28 @@ namespace MaidnoidAdventures
 
         public bool TryMarkReady(Map map)
         {
-            if (completed || map?.IsPlayerHome != true)
+            if (completed || State != QuestPartState.Enabled
+                || map?.IsPlayerHome != true
+                || Find.WindowStack == null)
             {
                 return false;
+            }
+
+            if (!Find.WindowStack.IsOpen<Dialog_MaidnoidSignalKeypad>())
+            {
+                Find.WindowStack.Add(new Dialog_MaidnoidSignalKeypad(
+                    CompleteReport));
+            }
+
+            return true;
+        }
+
+        private void CompleteReport()
+        {
+            if (completed || State != QuestPartState.Enabled
+                || quest?.State != QuestState.Ongoing)
+            {
+                return;
             }
 
             completed = true;
@@ -592,7 +624,6 @@ namespace MaidnoidAdventures
                 MessageTypeDefOf.PositiveEvent,
                 false);
             Complete();
-            return true;
         }
 
         public override void ExposeData()
@@ -613,7 +644,7 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress;
             return progress?.IsScenario == true
                 && progress.HasMilestone(
-                    MaidnoidMilestone.AzurNavigationLedgerDecoded)
+                    MaidnoidMilestone.ReturnRosterFalseSignals)
                 && !progress.HasMilestone(
                     MaidnoidMilestone.AzurAirspaceReportReady)
                 && Find.AnyPlayerHomeMap != null;
@@ -651,17 +682,8 @@ namespace MaidnoidAdventures
                 || worker.RaceProps?.Humanlike != true
                 || worker.RaceProps.IsMechanoid
                 || clickedPawn?.Faction != Faction.OfPlayer
-                || clickedPawn.Map?.IsPlayerHome != true)
-            {
-                yield break;
-            }
-
-            bool azurEndpoint =
-                MaidnoidAzurChapterTwoUtility.IsAzur(clickedPawn);
-            bool mechlinkEndpoint =
-                MaidnoidSortieChapterQuestUtility.HasMechlink(
-                    clickedPawn);
-            if (!azurEndpoint && !mechlinkEndpoint)
+                || clickedPawn.Map?.IsPlayerHome != true
+                || !MaidnoidAzurChapterTwoUtility.IsAzur(clickedPawn))
             {
                 yield break;
             }
@@ -821,11 +843,10 @@ namespace MaidnoidAdventures
             parms.raidArrivalMode = PawnsArrivalModeDefOf.EdgeWalkIn;
             parms.raidStrategy = RaidStrategyDefOf.ImmediateAttack;
             parms.points =
-                MaidnoidCampaignThreatUtility.ApplyChapterBudget(
+                MaidnoidCampaignThreatUtility.ApplyHomeRaidBudget(
                     parms.points,
-                    1.15f,
-                    650f,
-                    1800f);
+                    1.495f,
+                    845f);
 
             if (!IncidentDefOf.RaidEnemy.Worker.TryExecute(parms))
             {

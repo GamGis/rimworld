@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LanguageData>
-  <MaidnoidAdventures_MechlinkRelay_ReportDesc>이 정착지의 실버테크 원격 회선으로 현재 보고를 전송합니다.</MaidnoidAdventures_MechlinkRelay_ReportDesc>
-  <MaidnoidAdventures_MechlinkRelay_NoPower>중계기에 전력이 공급되지 않고 있습니다.</MaidnoidAdventures_MechlinkRelay_NoPower>
-  <MaidnoidAdventures_MechlinkRelay_NotUnlocked>비비안 사단과의 회선을 먼저 개방해야 합니다.</MaidnoidAdventures_MechlinkRelay_NotUnlocked>
-  <MaidnoidAdventures_SortieFrontReport_ViaRelay>중계기로 전선 보고 전송</MaidnoidAdventures_SortieFrontReport_ViaRelay>
-  <MaidnoidAdventures_AzurReport_ViaRelay>중계기로 항로 보고 전송</MaidnoidAdventures_AzurReport_ViaRelay>
-</LanguageData>

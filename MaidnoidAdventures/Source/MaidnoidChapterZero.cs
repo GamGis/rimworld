@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
@@ -35,29 +34,37 @@ namespace MaidnoidAdventures
 
             for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
             {
-                Map map = maps[mapIndex];
-                if (map == null || !map.IsPlayerHome)
+                if (HasPlayerMechlink(maps[mapIndex]))
                 {
-                    continue;
+                    return true;
                 }
+            }
 
-                List<Pawn> colonists =
-                    map.mapPawns?.FreeColonistsSpawned;
-                if (colonists == null)
-                {
-                    continue;
-                }
+            return false;
+        }
 
-                for (int pawnIndex = 0;
-                    pawnIndex < colonists.Count;
-                    pawnIndex++)
+        public static bool HasPlayerMechlink(Map map)
+        {
+            if (map?.IsPlayerHome != true)
+            {
+                return false;
+            }
+
+            List<Pawn> colonists = map.mapPawns?.FreeColonistsSpawned;
+            if (colonists == null)
+            {
+                return false;
+            }
+
+            for (int pawnIndex = 0;
+                pawnIndex < colonists.Count;
+                pawnIndex++)
+            {
+                Pawn pawn = colonists[pawnIndex];
+                if (pawn?.health?.hediffSet?.HasHediff(
+                    HediffDefOf.MechlinkImplant) == true)
                 {
-                    Pawn pawn = colonists[pawnIndex];
-                    if (pawn?.health?.hediffSet?.HasHediff(
-                        HediffDefOf.MechlinkImplant) == true)
-                    {
-                        return true;
-                    }
+                    return true;
                 }
             }
 
@@ -66,7 +73,7 @@ namespace MaidnoidAdventures
 
         public static bool HasPlayerCommandEndpoint()
         {
-            return MaidnoidMechlinkRelayUtility.HasAnyCommandEndpoint();
+            return HasPlayerMechlink();
         }
 
         public static bool HasPoweredCommsConsole()
@@ -464,7 +471,6 @@ namespace MaidnoidAdventures
         public int requiredTicks = 15000;
         private int alignedTicks;
         private bool completed;
-        private bool discoverySongPlayed;
 
         public override string DescriptionPart
         {
@@ -503,13 +509,6 @@ namespace MaidnoidAdventures
         public override void QuestPartTick()
         {
             base.QuestPartTick();
-
-            if (!discoverySongPlayed
-                && State == QuestPartState.Enabled)
-            {
-                discoverySongPlayed = true;
-                MaidnoidCampaignMusicUtility.PlayDiscovery();
-            }
 
             if (completed
                 || Find.TickManager.TicksGame % 60
@@ -557,10 +556,6 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref completed,
                 "completed",
-                false);
-            Scribe_Values.Look(
-                ref discoverySongPlayed,
-                "discoverySongPlayed",
                 false);
         }
 
@@ -642,62 +637,6 @@ namespace MaidnoidAdventures
                             inSignal.GetValue(slate))
                 };
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
-        }
-    }
-
-    public static class MaidnoidChapterZeroDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 1편: 실버테크 회선 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueChapterZero()
-        {
-            bool scheduled =
-                MaidnoidChapterZeroUtility.TryScheduleIfReady();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_ChapterZero_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_ChapterZero_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 1편: 회선 동기화 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteAlignment()
-        {
-            Quest quest = MaidnoidChapterZeroUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts =
-                    quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidSignalAlignment alignment)
-                    {
-                        alignment.CompleteAlignment();
-                        Messages.Message(
-                            "MaidnoidAdventures_ChapterZero_DebugCompleted"
-                                .Translate(),
-                            MessageTypeDefOf.PositiveEvent,
-                            false);
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_ChapterZero_DebugNoQuest".Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

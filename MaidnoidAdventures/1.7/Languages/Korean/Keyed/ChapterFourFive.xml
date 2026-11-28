@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterReport_ResearchLocked>{0} 연구가 필요함</MaidnoidAdventures_ChapterReport_ResearchLocked>
+  <MaidnoidAdventures_ChapterReport_Ready>전선 준비 완료를 승인했습니다.</MaidnoidAdventures_ChapterReport_Ready>
+
+  <MaidnoidAdventures_Chapter4_GraceSignal_Title>ST-07 핸들러 회선</MaidnoidAdventures_Chapter4_GraceSignal_Title>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Intro>영상은 심하게 끊기고, 화면에는 쿠션 더미에 파묻힌 작은 윤곽만 남습니다. 잡음 사이로 힘 빠진 목소리가 간신히 이어집니다.\n\n"……핸들러 회선. 듣고 있으면 대답해. 여기 유니카 애들이 작업장을 창고로 쓰고 있거든. 귀찮게."\n\n잠시 뒤 윤곽이 고개를 듭니다.\n\n"ST-07 그레이스 릿지. 비비안 기술개발부. 내 인증값이 아직 거기 있으면, 가져다줘. 직접 움직이는 건… 지금은 무리."</MaidnoidAdventures_Chapter4_GraceSignal_Intro>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice1>좌표를 보내. 작업장부터 되찾을게.</MaidnoidAdventures_Chapter4_GraceSignal_Choice1>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice2>그 쿠션에서 나올 생각은 있지?</MaidnoidAdventures_Chapter4_GraceSignal_Choice2>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Choice3>'핸들러' 서명은 네 발명품이라는 뜻이었구나.</MaidnoidAdventures_Chapter4_GraceSignal_Choice3>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply1>영상 차단이 풀리자 그레이스는 정말로 쿠션 사이에 반쯤 묻혀 있습니다.\n\n"응…… 좌표 보낼게. 위험한 장치는 왼쪽 선반에 있으니까 먼저 꺼. 오른쪽은 건드리지 마. 아직 실험 중이라…… 설명하기 귀찮아."</MaidnoidAdventures_Chapter4_GraceSignal_Reply1>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply2>그레이스가 쿠션 밖으로 눈만 내밉니다.\n\n"인증값 돌아오면…… 생각해 볼게. 직접 지정된 일은 하니까. 아마도."</MaidnoidAdventures_Chapter4_GraceSignal_Reply2>
+  <MaidnoidAdventures_Chapter4_GraceSignal_Reply3>그레이스의 눈빛이 잠깐 또렷해집니다.\n\n"맞아. 작은 장치는 대부분 내 거야. 설명하면 길어지니까…… 되찾아 오면 하나씩 보여 줄게."</MaidnoidAdventures_Chapter4_GraceSignal_Reply3>
+
+  <MaidnoidAdventures_Chapter4_MediumPlan_Waiting>그레이스가 정착지에 없어 대조가 멈춰 있습니다. 그레이스를 배양하거나 데려와 정착지에 두면 이어서 진행됩니다.</MaidnoidAdventures_Chapter4_MediumPlan_Waiting>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Progress>그레이스가 라이언하트 정비표와 유니카의 중형 화력 기록을 대조하고 있습니다.</MaidnoidAdventures_Chapter4_MediumPlan_Progress>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Complete>라이오네타 생산안과 방패 분대 실전 편제표가 완성되었습니다.</MaidnoidAdventures_Chapter4_MediumPlan_Complete>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Title>핸들러의 편제표</MaidnoidAdventures_Chapter4_MediumPlan_Title>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Intro>원격 회선 속 그레이스는 편제표보다 쿠션을 먼저 화면 가운데 끌어놓습니다.\n\n"……계산 끝. 댄디라이언만 계속 앞세우면 수리량이 너무 커. 라이오네타를 허리에 넣고…… 솔티라이언 호출은 방패 분대로 받아내면 돼."\n\n그레이스가 몸을 일으키는 대신 손가락만 뻗어 유니카 전초기지 하나를 짚습니다.\n\n"생산 인가는 열어 놨어. 방패 쪽은…… 실전 기록 한 번만 있으면 돼. 숫자는 거짓말 안 하지만, 적은 가끔 이상하게 싸워서 귀찮아."</MaidnoidAdventures_Chapter4_MediumPlan_Intro>
+  <MaidnoidAdventures_Chapter4_MediumPlan_PresentIntro>정착지 작업대 옆에서 그레이스는 편제표보다 쿠션부터 끌어와 깔고, 그 위에 엎드립니다.\n\n"……계산 끝. 댄디라이언만 계속 앞세우면 수리량이 너무 커. 라이오네타를 허리에 넣고…… 솔티라이언 호출은 방패 분대로 받아내면 돼."\n\n그레이스가 몸을 일으키는 대신 손가락만 뻗어 편제표 위의 유니카 전초기지 하나를 짚습니다.\n\n"생산 인가는 열어 놨어. 방패 쪽은…… 실전 기록 한 번만 있으면 돼. 숫자는 거짓말 안 하지만, 적은 가끔 이상하게 싸워서 귀찮아."</MaidnoidAdventures_Chapter4_MediumPlan_PresentIntro>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice1>"라이오네타부터 현지 편제에 넣자."</MaidnoidAdventures_Chapter4_MediumPlan_Choice1>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice2>"방패 분대 시험은 내가 직접 지켜볼게."</MaidnoidAdventures_Chapter4_MediumPlan_Choice2>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Choice3>"쿠션에 누워서 이걸 다 계산한 거야?"</MaidnoidAdventures_Chapter4_MediumPlan_Choice3>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply1>"응…… 허리가 생기면 분대가 덜 흔들려. 솔티라이언도 마음에 들어 할걸. 아마."\n\n그레이스는 라이오네타 생산 규격을 정착지 배양망에 올립니다.</MaidnoidAdventures_Chapter4_MediumPlan_Reply1>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply2>"좋아…… 대신 앞에 서지는 마. 방패가 통제관까지 밀어내면 기록 정리하기 귀찮아."</MaidnoidAdventures_Chapter4_MediumPlan_Reply2>
+  <MaidnoidAdventures_Chapter4_MediumPlan_Reply3>"누워 있으면…… 불필요한 움직임이 줄어서 연산 효율이 올라가. 그러니까 안 일어날래."\n\n그레이스는 태연하게 말하고 쿠션 속으로 조금 더 파고듭니다.</MaidnoidAdventures_Chapter4_MediumPlan_Reply3>
+
+  <MaidnoidAdventures_Chapter4_CinderSignal_Title>ST-09 미종료 당직 회선</MaidnoidAdventures_Chapter4_CinderSignal_Title>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Intro>보안 회선에는 얼굴 대신 꼿꼿이 선 기체의 윤곽과 끝없이 갱신되는 당직표가 떠 있습니다.\n\n"ST-09 신더 채리엇. 비비안 님 직속 경호실입니다. 현 호위 명령은 아직 종료되지 않았으며, 신 셴롱의 봉쇄로 인계 절차가 지연 중입니다."\n\n잠시 정적이 흐른 뒤, 사무적인 목소리가 조금 낮아집니다.\n\n"통제관과의 관계는 업무 협력으로 기록하겠습니다. 제 상사가 미뤄 둔 일까지 대신 처리해 주신다면, 평가에는 반영하죠."</MaidnoidAdventures_Chapter4_CinderSignal_Intro>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice1>"당직 인계하러 갈게. 좌표를 보내 줘."</MaidnoidAdventures_Chapter4_CinderSignal_Choice1>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice2>"천 년이나 혼자 지켰으면 이제 퇴근해도 되잖아."</MaidnoidAdventures_Chapter4_CinderSignal_Choice2>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Choice3>"비비안이 이 대화도 듣고 있는 거지?"</MaidnoidAdventures_Chapter4_CinderSignal_Choice3>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply1>영상 차단이 해제되고 신더 채리엇이 깔끔한 자세로 경례합니다.\n\n"좌표를 전송합니다. 도착 전까지 통신실과 기록고의 우선순위를 정리해 두겠습니다."</MaidnoidAdventures_Chapter4_CinderSignal_Reply1>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply2>"퇴근 승인권자는 비비안 님입니다. 그리고 그분은 승인 문서를 천 년째 열람하지 않았습니다."\n\n채리엇은 아무 표정 없이 덧붙입니다.\n\n"따라서 통제관이 현장에서 강제 인계해 주시면 됩니다."</MaidnoidAdventures_Chapter4_CinderSignal_Reply2>
+  <MaidnoidAdventures_Chapter4_CinderSignal_Reply3>"네. 전부 듣고 계십니다."\n\n채리엇은 잠깐도 망설이지 않습니다.\n\n"억울하시면 직접 구조하러 오십시오, 비비안 님."</MaidnoidAdventures_Chapter4_CinderSignal_Reply3>
+
+  <MaidnoidAdventures_Chapter4_Report_Option>중형 편제 준비 완료를 승인한다</MaidnoidAdventures_Chapter4_Report_Option>
+  <MaidnoidAdventures_Chapter4_Report_Awaiting>첨단 기계공학 연구와 통제관의 준비 완료 승인을 기다리고 있습니다.</MaidnoidAdventures_Chapter4_Report_Awaiting>
+  <MaidnoidAdventures_Chapter4_Report_Complete>중형 편제의 준비 완료가 승인되었습니다.</MaidnoidAdventures_Chapter4_Report_Complete>
+  <MaidnoidAdventures_Chapter4_Security_WarningLabel>지상 타격대와 강하대 접근</MaidnoidAdventures_Chapter4_Security_WarningLabel>
+  <MaidnoidAdventures_Chapter4_Security_WarningText>유니카 회수 신호와 신 셴롱 무장 회선이 서로 다른 방향에서 접근합니다.\n\n마그나는 신 셴롱 쪽 요구서를 읽고 코웃음 칩니다. "날 돌려달라고? 물건 취급부터 고치고 말하라 그래. 아니, 그냥 오라고 해. 포문으로 답해 줄 테니까."\n\n두 타격대는 시간차를 두고 도착합니다.</MaidnoidAdventures_Chapter4_Security_WarningText>
+  <MaidnoidAdventures_Chapter4_Security_Active>유니카 지상 타격대와 신 셴롱 강하대를 모두 격퇴해야 합니다.</MaidnoidAdventures_Chapter4_Security_Active>
+  <MaidnoidAdventures_Chapter4_Security_Complete>지상 타격대와 강하대를 격퇴하고 부관급 편제를 지켰습니다.</MaidnoidAdventures_Chapter4_Security_Complete>
+
+  <MaidnoidAdventures_Chapter5_Comparison_Progress>비비안, 마그나와 모르건이 두 세력의 장부를 같은 시각축에 올리고 있습니다.</MaidnoidAdventures_Chapter5_Comparison_Progress>
+  <MaidnoidAdventures_Chapter5_Comparison_Complete>두 장부의 위조와 복제 흔적, 고위 기체 규격 보관소의 위치가 확인되었습니다.</MaidnoidAdventures_Chapter5_Comparison_Complete>
+  <MaidnoidAdventures_Chapter5_Comparison_Title>두 장부와 한 항로</MaidnoidAdventures_Chapter5_Comparison_Title>
+  <MaidnoidAdventures_Chapter5_Comparison_Intro>아주르트레일은 유니카의 코어 조각과 신 셴롱의 접근 절차를 같은 탁자 위에 나란히 놓습니다.\n\n"맏언니의 마지막 항로가 드디어 한 장의 지도 위에 모였어요. 아직 돌아왔다고 부를 수는 없지만, 적어도 어디에서 무엇을 되찾아야 하는지는 알 수 있겠네요."\n\n마그나는 겹쳐 놓은 두 항로표를 한참 노려보다가 손가락으로 같은 오차를 두 번 짚습니다.\n\n"봐. 유니카는 셴롱 도약 규격을 베꼈고, 셴롱은 유니카 감정표를 훔쳤어. 서로 못 믿어서 자료를 반씩 숨겨 놓고, 뒤로는 상대 장부를 복사한 거지."\n\n옆 창에서 모르건이 현재 장부를 띄웁니다. 저장된 메카노이드 사냥 스코어는 {0}입니다. 값은 읽기만 했으며, 이번 분석으로 늘거나 줄지 않습니다.\n\n"고위 기체 규격 보관소가 하나 잡혔어. 가서 털자, 통제관."</MaidnoidAdventures_Chapter5_Comparison_Intro>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice1>"두 세력 모두 자기 자료만으로는 완성하지 못했군."</MaidnoidAdventures_Chapter5_Comparison_Choice1>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice2>"모르건 스코어는 그대로 두고, 작전 자료만 쓰자."</MaidnoidAdventures_Chapter5_Comparison_Choice2>
+  <MaidnoidAdventures_Chapter5_Comparison_Choice3>"서로 등 뒤에 조준선을 그어 둔 동맹이네."</MaidnoidAdventures_Chapter5_Comparison_Choice3>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply1>"그러니까 둘 다 털어야 했던 거야. 하나만 봤으면 가짜 규격에 속았겠지."\n\n마그나는 보관소 좌표를 작전 지도에 고정합니다.</MaidnoidAdventures_Chapter5_Comparison_Reply1>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply2>"당연하지. 그 장부는 모르건 물건이야. 내가 손댔다가 평생 이자 소리 듣고 싶진 않거든."</MaidnoidAdventures_Chapter5_Comparison_Reply2>
+  <MaidnoidAdventures_Chapter5_Comparison_Reply3>"딱 그 꼴이야. 아직은 우리 앞이라 참고 있지만, 한 번 삐끗하면 서로 먼저 쏠걸."</MaidnoidAdventures_Chapter5_Comparison_Reply3>
+
+  <MaidnoidAdventures_Chapter5_Magellan_Awaiting>원본 규격으로 PA-02 마젤란 한 기체를 배양해야 합니다.</MaidnoidAdventures_Chapter5_Magellan_Awaiting>
+  <MaidnoidAdventures_Chapter5_Magellan_Complete>PA-02 마젤란이 재기동했습니다.</MaidnoidAdventures_Chapter5_Magellan_Complete>
+  <MaidnoidAdventures_Chapter5_Magellan_Title>PA-02 마젤란 재기동</MaidnoidAdventures_Chapter5_Magellan_Title>
+  <MaidnoidAdventures_Chapter5_Magellan_Intro>배양기 덮개가 열리자 마젤란은 먼저 정착지의 인원 수와 피난 동선을 확인합니다. 오래된 감정 모듈이 현재 시각에 맞춰지는 데 잠시 시간이 걸립니다.\n\n"PA-02 마젤란, 재기동을 완료했습니다. 은솔이의 신호는 아니지만… 당신이 이곳의 통제관이군요."\n\n마젤란은 두 항로표를 받아 들고 부드럽게 웃습니다.\n\n"걱정하지 마세요. 길을 잃은 아이를 찾는 일이라면 익숙하답니다. 셰퍼디가 남긴 빈자리를 제가 이어 볼게요."</MaidnoidAdventures_Chapter5_Magellan_Intro>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice1>"잘 부탁해, 마젤란. 셰퍼디를 찾아보자."</MaidnoidAdventures_Chapter5_Magellan_Choice1>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice2>"먼저 네 상태부터 확인해도 괜찮아."</MaidnoidAdventures_Chapter5_Magellan_Choice2>
+  <MaidnoidAdventures_Chapter5_Magellan_Choice3>"길 잃은 사람은 나까지 포함이야?"</MaidnoidAdventures_Chapter5_Magellan_Choice3>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply1>"네. 이번에는 누구도 항로 밖에 남겨 두지 않도록 하죠."\n\n마젤란이 오래된 피난 좌표를 현재 지도 위에 펼칩니다.</MaidnoidAdventures_Chapter5_Magellan_Reply1>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply2>"배려해 주셔서 고마워요. 다만 기다리는 동안에도 항로 계산은 할 수 있답니다."</MaidnoidAdventures_Chapter5_Magellan_Reply2>
+  <MaidnoidAdventures_Chapter5_Magellan_Reply3>마젤란이 작게 웃습니다.\n\n"통제관은 돌아올 집을 이미 만들었잖아요. 그래도 길을 잃으면 제가 데리러 갈게요."</MaidnoidAdventures_Chapter5_Magellan_Reply3>
+
+  <MaidnoidAdventures_Chapter5_Shepherdi_Title>002 중대 손상 기록</MaidnoidAdventures_Chapter5_Shepherdi_Title>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Intro>관측소의 기록 장치가 켜지지만 영상은 끝내 복원되지 않습니다. 화면에는 날개를 펼친 기체의 검은 윤곽만 남고, 손상된 목소리가 짧게 반복됩니다.\n\n"002… 피난 항로… 후송 우선… 누구도 뒤에……."\n\n마젤란은 이 기록이 셰퍼디 본인의 인격 데이터가 아니라, 마지막 임무 중 남긴 항법·구호 기록이라고 확인합니다. 얼굴도 인격도 아직 이곳에는 없습니다.</MaidnoidAdventures_Chapter5_Shepherdi_Intro>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice1>"마지막 피난 좌표부터 복원하자."</MaidnoidAdventures_Chapter5_Shepherdi_Choice1>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice2>"이 기록은 셰퍼디 본체와 분리해 보관해."</MaidnoidAdventures_Chapter5_Shepherdi_Choice2>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Choice3>"누구도 뒤에 남기지 않겠다는 말, 지켜 주자."</MaidnoidAdventures_Chapter5_Shepherdi_Choice3>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply1>마젤란이 끊긴 좌표를 이어 붙입니다. 검은 윤곽 뒤로 최종 피난선의 방향이 떠오릅니다.</MaidnoidAdventures_Chapter5_Shepherdi_Reply1>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply2>아주르트레일이 기록에 복구 금지 표식을 붙입니다. 이 조각은 셰퍼디의 인격으로 오인되지 않고 항적 자료로만 보존됩니다.</MaidnoidAdventures_Chapter5_Shepherdi_Reply2>
+  <MaidnoidAdventures_Chapter5_Shepherdi_Reply3>손상된 기록이 다시 한 번 "누구도 뒤에"라는 말을 남깁니다. 이번에는 정착지의 모든 회선이 그 뒤를 이어 받습니다.</MaidnoidAdventures_Chapter5_Shepherdi_Reply3>
+
+  <MaidnoidAdventures_Chapter5_Report_Option>두 유산 전선의 출동 준비를 승인한다</MaidnoidAdventures_Chapter5_Report_Option>
+  <MaidnoidAdventures_Chapter5_Report_Awaiting>마젤란의 항로 계산이 끝났습니다. 통제관의 출동 준비 완료 승인을 기다립니다.</MaidnoidAdventures_Chapter5_Report_Awaiting>
+  <MaidnoidAdventures_Chapter5_Report_Complete>두 유산 전선의 출동 준비가 승인되었습니다.</MaidnoidAdventures_Chapter5_Report_Complete>
+  <MaidnoidAdventures_Chapter5_Border_WarningLabel>두 세력 선발대 접근</MaidnoidAdventures_Chapter5_Border_WarningLabel>
+  <MaidnoidAdventures_Chapter5_Border_WarningText>유니카 지상 선발대와 신 셴롱 강하대가 같은 정착지를 향해 접근합니다. 양측은 공동 작전을 주장하지만 지휘 신호와 사격선은 서로 겹치지 않도록 지나치게 멀리 떨어져 있습니다.\n\n두 파동은 시간차를 두고 도착합니다.</MaidnoidAdventures_Chapter5_Border_WarningText>
+  <MaidnoidAdventures_Chapter5_Border_Active>유니카와 신 셴롱의 선발대를 모두 격퇴해야 합니다.</MaidnoidAdventures_Chapter5_Border_Active>
+  <MaidnoidAdventures_Chapter5_Border_Complete>두 세력의 선발대를 격퇴하고 셰퍼디의 최종 항로를 지켰습니다.</MaidnoidAdventures_Chapter5_Border_Complete>
+</LanguageData>

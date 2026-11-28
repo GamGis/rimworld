@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Nephra's true form after the vault mission. Same race as Nephra; only the pawn kind changes. -->
+  <PawnKindDef ParentName="NonCombatLightMechanoidKind">
+    <defName>MW_Nefertari</defName>
+    <label>네페르타리</label>
+    <race>MW_Nephra</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <controlGroupPortraitZoom>1.2</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Nefertari/Nefertari</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/Nefertari/Nefertari</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>1.75</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <AbilityDef>
+    <defName>MW_RoyalSeal</defName>
+    <label>왕실 봉인</label>
+    <description>아군 메카노이드 한 기를 청금석 석관에 6초 동안 봉인합니다. 봉인된 기체는 어떤 피해도 받지 않지만, 그동안 움직이거나 공격할 수 없습니다. 봉인이 풀리면 남아 있던 부상이 절반씩 회복됩니다. 사거리는 12칸, 재사용 대기시간은 60초입니다.\n\n"잠깐. 그 아이는 아직 폐기 목록에 올리지 않았다."</description>
+    <iconPath>UI/MaidnoidWorks/Talents/RoyalSeal</iconPath>
+    <jobDef>CastAbilityOnThingWithoutWeaponInterruptible</jobDef>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <showCastingProgressBar>true</showCastingProgressBar>
+    <sendMessageOnCooldownComplete>true</sendMessageOnCooldownComplete>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <warmupTime>0.25</warmupTime>
+      <range>11.9</range>
+      <requireLineOfSight>true</requireLineOfSight>
+      <violent>false</violent>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_AbilityRoyalSeal">
+        <sealHediff>MW_RoyalSealed</sealHediff>
+        <sarcophagusMote>MW_Mote_RoyalSealSarcophagus</sarcophagusMote>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>MW_RoyalSealed</defName>
+    <label>왕실 봉인</label>
+    <description>청금석 석관에 봉인되어 있습니다. 어떤 피해도 받지 않지만 움직이거나 공격할 수 없습니다. 봉인이 풀리면 남아 있던 부상이 절반씩 회복됩니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.95, 0.8, 0.35)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>360</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="MaidnoidWorks.HediffCompProperties_RoyalSealed">
+        <healFraction>0.5</healFraction>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- Nefertari's medium-awakened frame. Nephra is medium with bandwidth 2, energy x1.2 and health x1.3;
+       this lifts her to bandwidth 3 and energy x1.4, and the damage factor is worth about x1.18 health. -->
+  <HediffDef>
+    <defName>MW_NefertariAwakened</defName>
+    <label>진명 각성</label>
+    <description>진명 네페르타리를 되찾으며 되살아난 왕실 보관자의 몸체입니다. 대역폭과 전력을 더 쓰는 대신 외장이 단단해지고 손끝이 더 정교해집니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(0.35, 0.82, 0.78)</defaultLabelColor>
+    <stages>
+      <li>
+        <statOffsets>
+          <BandwidthCost>1</BandwidthCost>
+          <MechEnergyUsageFactor>0.2</MechEnergyUsageFactor>
+          <GeneralLaborSpeed>0.1</GeneralLaborSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- The sarcophagus closing over the sealed mech. Matches the 6-second seal. -->
+  <ThingDef ParentName="MoteBase">
+    <defName>MW_Mote_RoyalSealSarcophagus</defName>
+    <thingClass>MoteAttached</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/MaidnoidWorks/RoyalSealSarcophagus</texPath>
+      <shaderType>Mote</shaderType>
+      <drawSize>1.9</drawSize>
+    </graphicData>
+    <mote>
+      <fadeInTime>0.15</fadeInTime>
+      <solidTime>5.55</solidTime>
+      <fadeOutTime>0.3</fadeOutTime>
+    </mote>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>MW_NocturneVaultSarcophagus</defName>
+    <label>노크턴 보관고 석관</label>
+    <description>노크턴 웍스 보관고 깊숙이 놓인 청금석 석관입니다. 뚜껑에 우제트가 새겨져 있고, 안은 비어 있습니다.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/Sarcophagus</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,4)</drawSize>
+      <color>(0.32, 0.42, 0.78)</color>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <JobDef>
+    <defName>MW_ReadVaultName</defName>
+    <driverClass>MaidnoidWorks.JobDriver_ReadVaultName</driverClass>
+    <reportString>보관 장부의 이름을 읽는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <SitePartDef>
+    <defName>MW_NocturneVault</defName>
+    <label>노크턴 웍스 폐쇄 보관고</label>
+    <description>노크턴 웍스가 폐쇄한 작은 보관고가 있습니다.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <requiresFaction>false</requiresFaction>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>MW_NocturneVault</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MW_NocturneVault</defName>
+    <linkWithSite>MW_NocturneVault</linkWithSite>
+    <order>400</order>
+    <genStep Class="MaidnoidWorks.GenStep_NocturneVault" />
+  </GenStepDef>
+
+  <!-- Issued by GameComponent_NefertariVault after a player Nephra has served for a while. -->
+  <QuestScriptDef>
+    <defName>MW_NefertariVault</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->미인도 보관품</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->외전 임무 - 미인도 보관품\n\n목표: 네프라와 함께 노크턴 웍스 폐쇄 보관고에 들어가, 안쪽 석관 앞에서 네프라가 보관 장부의 이름 읽기\n진행 보상: 네프라가 진명 네페르타리를 되찾고 전용 능력 '왕실 봉인' 습득\n권장 편제: 네프라와, 잠든 경비 기체를 상대할 수 있는 원정대\n\n보관고 안에서 네프라를 선택한 뒤 석관을 우클릭하세요. 보관고 주변의 경비 기체는 가까이 다가가면 깨어날 수 있습니다. 진명을 되찾아도 같은 기체이므로 관계와 작업 설정은 그대로 남습니다. 이 임무에는 기한이 없습니다.\n\n폐쇄된 노크턴 웍스 보관고에서 오래된 인도 요청이 도착했습니다. 수령인 칸에는 '네페르타리', 품목 칸에는 '왼눈'이라고만 적혀 있습니다. 네프라는 그 이름을 처음 본다고 하면서도, 보관고가 어디 있는지는 정확히 기억합니다.\n\n[allSitePartsDescriptions]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>MW_NocturneVault</tag></li>
+            <li><tag>SleepingMechanoids</tag></li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="MaidnoidWorks.QuestNode_NefertariVault">
+          <outSignalComplete>NameRead</outSignalComplete>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>NameRead</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

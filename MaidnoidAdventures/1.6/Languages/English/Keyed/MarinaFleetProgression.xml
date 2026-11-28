@@ -9,6 +9,8 @@
   <MaidnoidAdventures_StormProgress_RimHUD_Complete>route certification: complete</MaidnoidAdventures_StormProgress_RimHUD_Complete>
   <MaidnoidAdventures_StormProgress_LaunchRecorded>Stormmarina gravship launch record: {0}/{1}</MaidnoidAdventures_StormProgress_LaunchRecorded>
   <MaidnoidAdventures_StormProgress_QuestRecorded>A gravship mission was completed while Stormmarina was active in the colony.</MaidnoidAdventures_StormProgress_QuestRecorded>
+  <MaidnoidAdventures_JointBridgeProgress_LaunchRecorded>Stormmarina and Seiren joint bridge record: {0}/{1} · piloting ability +{2}</MaidnoidAdventures_JointBridgeProgress_LaunchRecorded>
+  <MaidnoidAdventures_JointBridgeExperience_Count>{0} joint launches</MaidnoidAdventures_JointBridgeExperience_Count>
 
   <MaidnoidAdventures_PhantomsailProgress_Inspect>suppression record: hostile humanlikes personally killed {0}/{1}</MaidnoidAdventures_PhantomsailProgress_Inspect>
   <MaidnoidAdventures_PhantomsailProgress_RewardActive>assault captain's commission: active</MaidnoidAdventures_PhantomsailProgress_RewardActive>

@@ -7,12 +7,12 @@
     <sendAvailableLetter>true</sendAvailableLetter>
     <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
     <questNameRules><rulesStrings><li>questName->두 유산의 파국</li></rulesStrings></questNameRules>
-    <questDescriptionRules><rulesStrings><li>questDescription->6장 1편 - 두 유산의 파국\n\n셰퍼디의 마지막 좌표에서 유니카 재건 선단과 신 셴롱 상회가 거대한 공동 거점을 세웠습니다. 양측은 봉인된 원본 코어를 서로 넘기지 않은 채, 당신이 오면 함께 막겠다고 주장합니다.\n\n거점 안에는 유니카 재건 선단의 방어 병력이 주둔하고 있으며, 신 셴롱 강하대도 주변 항로에서 합류를 기다리고 있습니다.\n\n복원한 자료에는 원본 코어의 손상을 바로잡을 절차와 새 기체 규격이 남아 있습니다. 공동 거점을 돌파해 기억과 인격이 담긴 물리적 원본 코어를 되찾은 뒤, 대형 메카노이드 배양기에서 셰퍼디를 복구해야 합니다.</li></rulesStrings></questDescriptionRules>
+    <questDescriptionRules><rulesStrings><li>questDescription->6장 1편 - 두 유산의 파국\n\n목표: 두 세력의 공동 거점을 돌파해 셰퍼디 원본 코어를 회수하고, 정착지의 대형 메카노이드 배양기에서 셰퍼디 복구\n현장 회수품: 셰퍼디 원본 코어\n진행 보상: 셰퍼디 복귀, 아주르트레일의 대거 레이븐 전환 개방, 원작 셰퍼디 배양식 개방(1기 한정), 아주르 사단 완결 시 레이드레이븐·페닉시아 생산, 캠페인 완료\n권장 편제: 현재 보유한 최정예 원정대\n\n전투는 단계별로 진행됩니다. 먼저 거점을 지키는 유니카 방어 병력에 큰 피해를 입히면 두 세력의 동맹이 무너지고 신 셴롱 강하대가 끼어듭니다. 양측 지휘부와 남은 전투원을 모두 제압하면 봉인 장치가 열립니다. 코어를 정착지로 가져와 대형 메카노이드 배양기에서 '셰퍼디 배양'을 지정하면 일반 서브코어 대신 이 코어가 쓰입니다. 표준 기계공학 연구와 메크링크, 충분한 대역폭이 필요합니다. 거점 경비는 현재 위협 규모의 네 배 가까이 잡힙니다.\n\n셰퍼디의 마지막 좌표에서 유니카 재건 선단과 신 셴롱 상회가 거대한 공동 거점을 세웠습니다. 양측은 봉인된 원본 코어를 서로 넘기지 않은 채, 당신이 오면 함께 막겠다고 주장합니다.\n\n복원한 자료에는 원본 코어의 손상을 바로잡을 절차와 새 기체 규격이 남아 있습니다. 기체는 새로 만들어지지만, 그 안에서 깨어나는 기억과 인격은 원본 코어의 것입니다.</li></rulesStrings></questDescriptionRules>
     <root Class="QuestNode_Sequence"><nodes>
       <li Class="QuestNode_Set"><name>siteDistRange</name><value>6~20</value></li>
       <li Class="QuestNode_GetMap"><canBeSpace>true</canBeSpace></li>
       <li Class="QuestNode_SubScript"><def>Util_AdjustPointsForDistantFight</def></li>
-      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>2.5</factor><standardMinimum>1900</standardMinimum><standardCap>3000</standardCap><storeAs>points</storeAs></li>
+      <li Class="MaidnoidAdventures.QuestNode_MaidnoidApplyThreatBudget"><points>$points</points><factor>3.75</factor><standardMinimum>2850</standardMinimum><standardCap>4500</standardCap><storeAs>points</storeAs></li>
       <li Class="MaidnoidAdventures.QuestNode_MaidnoidGetFaction"><factionDefName>MaidnoidAdventures_UnicaReclamation</factionDefName><storeAs>enemyFaction</storeAs></li>
       <li Class="QuestNode_GetSitePartDefsByTagsAndFaction"><storeAs>sitePartDefs</storeAs><storeFactionAs>siteFaction</storeFactionAs><sitePartsTags><li><tag>MaidnoidAdventures_LegacyFinalStronghold</tag></li></sitePartsTags></li>
       <li Class="QuestNode_GetSiteTile"><storeAs>siteTile</storeAs><preferCloserTiles>true</preferCloserTiles></li>

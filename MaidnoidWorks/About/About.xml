@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Maidnoid Works</name>
+  <author>GamGi</author>
+  <packageId>GG.MaidnoidWorks</packageId>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>ludeon.rimworld.biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>제작사와 공방, 그 아래 부서마다 서로 다른 개성을 가진 메이드노이드를 추가합니다.
+
+온담 공방의 엘마, 벨벳 웍스의 로제와 앰버, 로우키 설계실의 네브, 노크턴 웍스의 칼드라를 기계 배양기에서 제작할 수 있습니다. 선택한 기체의 '기체 명부'에서 소속과 성격, 담당 작업을 살펴볼 수 있습니다.
+
+Biotech와 Harmony가 필요합니다. Maidnoid Adventures, Silversol's maidnoid, HAR, VEF는 필수 선행이 아닙니다.</description>
+</ModMetaData>

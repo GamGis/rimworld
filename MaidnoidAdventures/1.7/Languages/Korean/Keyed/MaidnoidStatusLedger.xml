@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_StatusLedger_ConnectionCount>회선 {0}</MaidnoidAdventures_StatusLedger_ConnectionCount>
+  <MaidnoidAdventures_StatusLedger_StoryCounts>완료 {0} · 기록 {1}</MaidnoidAdventures_StatusLedger_StoryCounts>
+  <MaidnoidAdventures_StatusLedger_Controller>통제관: {0}</MaidnoidAdventures_StatusLedger_Controller>
+  <MaidnoidAdventures_StatusLedger_Connections>연결된 회선</MaidnoidAdventures_StatusLedger_Connections>
+  <MaidnoidAdventures_StatusLedger_Operations>장기 운용 효과</MaidnoidAdventures_StatusLedger_Operations>
+  <MaidnoidAdventures_StatusLedger_Stories>완료한 이야기</MaidnoidAdventures_StatusLedger_Stories>
+  <MaidnoidAdventures_StatusLedger_Rewards>외전 기록과 보상</MaidnoidAdventures_StatusLedger_Rewards>
+</LanguageData>

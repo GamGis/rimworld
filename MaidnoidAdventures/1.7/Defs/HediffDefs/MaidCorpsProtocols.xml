@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MaidnoidAdventures_MaidCorpsEnergyRoutine</defName>
+    <label>메이드단 충전 순환</label>
+    <description>수집 규모가 커지는 메이드노이드 모험 시나리오에 맞춰 충전 시간과 정비 순서, 연산 부담을 분산한 공동 운용 계획입니다. 플레이어가 보유한 메이드노이드 1기마다 전력 소모가 1%씩 감소하고 데이터 처리가 1%씩 증가하며, 20기부터 최대 20%까지 적용됩니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li><minSeverity>1</minSeverity><label>1기 순환</label><statFactors><MechEnergyUsageFactor>0.99</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.01</offset></li></capMods></li>
+      <li><minSeverity>2</minSeverity><label>2기 순환</label><statFactors><MechEnergyUsageFactor>0.98</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.02</offset></li></capMods></li>
+      <li><minSeverity>3</minSeverity><label>3기 순환</label><statFactors><MechEnergyUsageFactor>0.97</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.03</offset></li></capMods></li>
+      <li><minSeverity>4</minSeverity><label>4기 순환</label><statFactors><MechEnergyUsageFactor>0.96</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.04</offset></li></capMods></li>
+      <li><minSeverity>5</minSeverity><label>5기 순환</label><statFactors><MechEnergyUsageFactor>0.95</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.05</offset></li></capMods></li>
+      <li><minSeverity>6</minSeverity><label>6기 순환</label><statFactors><MechEnergyUsageFactor>0.94</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.06</offset></li></capMods></li>
+      <li><minSeverity>7</minSeverity><label>7기 순환</label><statFactors><MechEnergyUsageFactor>0.93</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.07</offset></li></capMods></li>
+      <li><minSeverity>8</minSeverity><label>8기 순환</label><statFactors><MechEnergyUsageFactor>0.92</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.08</offset></li></capMods></li>
+      <li><minSeverity>9</minSeverity><label>9기 순환</label><statFactors><MechEnergyUsageFactor>0.91</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.09</offset></li></capMods></li>
+      <li><minSeverity>10</minSeverity><label>10기 순환</label><statFactors><MechEnergyUsageFactor>0.90</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.10</offset></li></capMods></li>
+      <li><minSeverity>11</minSeverity><label>11기 순환</label><statFactors><MechEnergyUsageFactor>0.89</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.11</offset></li></capMods></li>
+      <li><minSeverity>12</minSeverity><label>12기 순환</label><statFactors><MechEnergyUsageFactor>0.88</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.12</offset></li></capMods></li>
+      <li><minSeverity>13</minSeverity><label>13기 순환</label><statFactors><MechEnergyUsageFactor>0.87</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.13</offset></li></capMods></li>
+      <li><minSeverity>14</minSeverity><label>14기 순환</label><statFactors><MechEnergyUsageFactor>0.86</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.14</offset></li></capMods></li>
+      <li><minSeverity>15</minSeverity><label>15기 순환</label><statFactors><MechEnergyUsageFactor>0.85</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.15</offset></li></capMods></li>
+      <li><minSeverity>16</minSeverity><label>16기 순환</label><statFactors><MechEnergyUsageFactor>0.84</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.16</offset></li></capMods></li>
+      <li><minSeverity>17</minSeverity><label>17기 순환</label><statFactors><MechEnergyUsageFactor>0.83</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.17</offset></li></capMods></li>
+      <li><minSeverity>18</minSeverity><label>18기 순환</label><statFactors><MechEnergyUsageFactor>0.82</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.18</offset></li></capMods></li>
+      <li><minSeverity>19</minSeverity><label>19기 순환</label><statFactors><MechEnergyUsageFactor>0.81</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.19</offset></li></capMods></li>
+      <li><minSeverity>20</minSeverity><label>완전 순환</label><statFactors><MechEnergyUsageFactor>0.80</MechEnergyUsageFactor></statFactors><capMods><li><capacity>Consciousness</capacity><offset>0.20</offset></li></capMods></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_SortieFrontlineProtocol</defName>
+    <label>전선 단결 프로토콜</label>
+    <description>복구된 ST-01의 배치 기록과 전선 정비 요령이 솔티라이언 직속 부대에 공유됩니다. 라이온하트 코어를 회수하는 동안에는 직속 부대의 지휘가 한 단계씩 정밀해지고, 코어를 완전히 복구하면 버스터의 전투 지휘가 메이드단 전체로 확장됩니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 심각도 = 회수한 라이온하트 코어 수 (1~10). 단계당 피해 -1%, 최대 -10%. -->
+    <stages>
+      <li><minSeverity>1</minSeverity><label>1차 편성</label><statFactors><IncomingDamageFactor>0.99</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>2차 편성</label><statFactors><IncomingDamageFactor>0.98</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>3</minSeverity><label>3차 편성</label><statFactors><IncomingDamageFactor>0.97</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>4</minSeverity><label>4차 편성</label><statFactors><IncomingDamageFactor>0.96</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>5</minSeverity><label>5차 편성</label><statFactors><IncomingDamageFactor>0.95</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>6</minSeverity><label>6차 편성</label><statFactors><IncomingDamageFactor>0.94</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>7</minSeverity><label>7차 편성</label><statFactors><IncomingDamageFactor>0.93</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>8</minSeverity><label>8차 편성</label><statFactors><IncomingDamageFactor>0.92</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>9</minSeverity><label>9차 편성</label><statFactors><IncomingDamageFactor>0.91</IncomingDamageFactor></statFactors></li>
+      <li><minSeverity>10</minSeverity><label>완전 지휘</label><statFactors><IncomingDamageFactor>0.90</IncomingDamageFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_VivianOptimizationProtocol</defName>
+    <label>비비안 최적화 패키지</label>
+    <description>스틸비비안이 검토를 마친 연구 기록을 바탕으로 메이드단 전체의 작업 루틴을 다시 조율했습니다. 실버테크의 실세답게 사소한 낭비조차 그냥 두지 않습니다. 전달한 연구 협력 기록 10권마다 조율이 한 단계씩 정밀해집니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 심각도 = 전달한 연구 협력 기록 수 / 10 (1~5단계). MaidCorpsProtocolUtility가 갱신한다. -->
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>1차 조율</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.02</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>2차 조율</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.04</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>3차 조율</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.06</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>4차 조율</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>5</minSeverity>
+        <label>완전 조율</label>
+        <statOffsets>
+          <WorkSpeedGlobal>0.10</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_StormRouteNetworkProtocol</defName>
+    <label>개척선단 항로망</label>
+    <description>스톰마리나의 항법 인증과 팬텀세일의 돌격대장 인가가 하나의 항로망으로 정리되었습니다. 완고한 선단장이 정한 이동 절차 덕분에 하위 기체들의 기동이 빨라집니다. 두 인가를 모두 확보할수록 항로망이 촘촘해집니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 심각도 = 완료한 인가 수 (1~2: 마리나 항법 인증, 팬텀 돌격대장 인가). 단계당 이동 +5%, 최대 +10%. -->
+    <stages>
+      <li><minSeverity>1</minSeverity><label>단일 인가</label><statFactors><MoveSpeed>1.05</MoveSpeed></statFactors></li>
+      <li><minSeverity>2</minSeverity><label>완전 항로망</label><statFactors><MoveSpeed>1.10</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_AzurLogisticsProtocol</defName>
+    <label>유상 보급 계약</label>
+    <description>이전 버전의 저장 호환을 위한 폐기된 프로토콜입니다. 로드 후 자동으로 제거됩니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <!-- 저장된 헤디프 참조를 안전하게 해석한 뒤 C# 조정 과정에서 제거하기 위한 호환용 Def. -->
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MaidnoidAdventures_AzurLogisticsNetworkProtocol</defName>
+    <label>아주르 병참 프로토콜</label>
+    <description>아주르트레일이 소탕한 컨디션 유발기 시설만큼 보급 항로가 넓어져, 파견을 나갔다 돌아올 때 가져오는 보상(전리품·상단 소환·임무)이 늘어납니다. 파괴한 시설 1개마다 파견 보상이 5%씩 증가하며, 네 시설을 모두 소탕하면 +20%가 됩니다.\n\n이 프로토콜은 진행 상황을 보여주는 표시일 뿐이며, 아주르트레일의 능력치에는 영향을 주지 않습니다.</description>
+    <defaultLabelColor>(0.35, 0.68, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>4</maxSeverity>
+    <!-- 심각도 = 소탕한 유발기 시설 수 (1~4). 효과는 파견 보상 부스트(하모니 패치)로 적용되며, 이 헤디프는 표시 전용. -->
+    <stages>
+      <li><minSeverity>1</minSeverity><label>1차 항로망</label></li>
+      <li><minSeverity>2</minSeverity><label>2차 항로망</label></li>
+      <li><minSeverity>3</minSeverity><label>3차 항로망</label></li>
+      <li><minSeverity>4</minSeverity><label>4차 항로망</label></li>
+    </stages>
+  </HediffDef>
+</Defs>

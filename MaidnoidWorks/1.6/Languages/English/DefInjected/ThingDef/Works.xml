@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_Elma.label>Elma</MW_Elma.label>
+  <MW_Elma.description>An Ondam daily-care unit with a low bun and white shawl. Elma notices skipped meals and neglected rest, offering quiet help and a gentle but firm reminder when someone overdoes it.\n\nShe is accustomed to caring for others and becomes a little awkward when the kindness comes back to her.</MW_Elma.description>
+  <MW_Rose.label>Rose</MW_Rose.label>
+  <MW_Rose.description>A sociable Velvet Works unit with flipped white hair, a heart clip and a pink jacket. Rose eases awkward encounters, enjoys a compliment and knows when to stop teasing.\n\nShe is the older-sister figure to Amber's model line. Casual first impressions rarely bother her, but sincere trust can leave her unexpectedly speechless.</MW_Rose.description>
+  <MW_Amber.label>Amber</MW_Amber.label>
+  <MW_Amber.description>A Velvet Works field unit with a side ponytail and an unwavering fondness for leopard print. Amber prefers to investigate unfamiliar places herself. She and Rose are sister models from the same product line.\n\nShe first borrowed her sister's interest in fashion, but her own taste is unmistakable. Even after rushing ahead, she is quick to turn back for a companion.</MW_Amber.description>
+  <MW_Neve.label>Neve</MW_Neve.label>
+  <MW_Neve.description>A quiet Lowkey facilities unit who favors a bob cut and a tracksuit. Neve dislikes repeating needless chores and keeps construction work and materials in order. Her first response may be a sigh, but the result is dependable.\n\nShe enjoys resting quietly beside familiar company. A slow reply during her break does not mean she has forgotten.</MW_Neve.description>
+  <MW_Nephra.label>Nephra</MW_Nephra.label>
+  <MW_Nephra.description>Nephra is a mummy-inspired maidnoid from Nocturne Works. The cloth wrapped around her body is a replaceable band that protects and seals her plating, so even a new unit looks like a well-kept relic. She seems slow and sleepy, yet she remembers exactly where everything entrusted to her is and what state it is in.\n\nShe believes even things set aside for disposal may have a story, so she always checks with the owner once more. Her own worn-out towels, however, she can rarely bring herself to throw away.</MW_Nephra.description>
+  <MW_Lucia.label>Lucia</MW_Lucia.label>
+  <MW_Lucia.description>Lucia is a nun-inspired maidnoid from Nocturne Works. She was built to manage care spaces and support patients in their daily lives, and she was educated in religion and ritual. She is gentle and composed, but she will not budge when someone treats their own body carelessly.\n\nShe tells others to rest while never skipping her own last round. She makes no claim that prayer heals, and the injured get proper treatment from her.</MW_Lucia.description>
+  <MW_Lunette.label>Lunette</MW_Lunette.label>
+  <MW_Lunette.description>Lunette is a moth-inspired maidnoid from Nocturne Works. She openly shows her black shell, soft gray fluff, and moth wings and antennae. Slow and gentle, she draws closer once something catches her interest, feeling materials with her hands and remembering which fabrics a person prefers.\n\nShe takes good care of her coworkers' textiles but is too shy to ask anyone to groom the wings on her back. When she sits beside a familiar guest, her wings relax a little.</MW_Lunette.description>
+  <MW_Nerine.label>Nerine</MW_Nerine.label>
+  <MW_Nerine.description>Nerine is a deep-sea-inspired maidnoid from Nocturne Works. With smooth blue-black skin, cool-colored eyes and fins, she looks after bathing spaces and drink service. Relaxed and confident, she is good at easing a nervous guest.\n\nOutside she is a polished hostess, but around her coworkers she can be quite a tease. Her waterproofing is built for life by the water, and she is not a unit made to dive into the deep sea.</MW_Nerine.description>
+  <MW_Cordelia.label>Cordelia</MW_Cordelia.label>
+  <MW_Cordelia.description>Cordelia is a doll-inspired maidnoid from Nocturne Works. She makes no effort to hide her black porcelain-like shell and round ball joints, and she manages household schedules, keys and supplies. Precise and polite, she remembers even the smallest steps in order.\n\nShe always starts out doing things the same way, but she gathers the exceptions her favorite people liked and turns them into habits of her own. Offering an unscheduled cup of tea is a big gesture for her.</MW_Cordelia.description>
+  <MW_Caldra.label>Caldra</MW_Caldra.label>
+  <MW_Caldra.description>Caldra is a dragonkin maidnoid from Nocturne Works. She was built around a fragment of an ancient archotech civilization from an age when dragons truly lived, a piece Nocturne was lucky to obtain, and she wields power no ordinary mechanoid could bear. Day to day she stays polymorphed in her dragonkin form, serving tea and meals to guests and guarding them and the house.\n\nThe longer a fight goes on, the more her circuits accelerate, like a rush of human adrenaline. At the peak of that exaltation she can release her true dragon form. She collects fine teacups, but offers guests the cup that feels best in their hands.</MW_Caldra.description>
+  <MW_Caldra.tools.0.label>left claw</MW_Caldra.tools.0.label>
+  <MW_Caldra.tools.0.labelNoLocation>claw</MW_Caldra.tools.0.labelNoLocation>
+  <MW_Caldra.tools.1.label>right claw</MW_Caldra.tools.1.label>
+  <MW_Caldra.tools.1.labelNoLocation>claw</MW_Caldra.tools.1.labelNoLocation>
+  <MW_Caldra.tools.2.label>tail</MW_Caldra.tools.2.label>
+  <MW_Caldra.tools.3.label>horns</MW_Caldra.tools.3.label>
+  <MW_DragonDashFlyer.label>rushing</MW_DragonDashFlyer.label>
+  <MW_DragonChargeFlyer.label>charging</MW_DragonChargeFlyer.label>
+  <MW_Morta.label>Morta</MW_Morta.label>
+  <MW_Morta.description>Morta is a zombie-inspired maidnoid from Nocturne Works. Her patched plating and stitch lines are a design choice that celebrates repair and have nothing to do with real decay or infection. She cracks dry jokes with a tired face, but she is always the first to crouch down beside something broken.\n\nShe grows attached to things that are fixed and kept in use rather than replaced. She keeps putting off her own repairs until a coworker drags her in.</MW_Morta.description>
+  <MW_Elua.label>Elua</MW_Elua.label>
+  <MW_Elua.description>Elua is a ghost-inspired maidnoid from Nocturne Works. Hushed actuators and faintly sheer hems give her the air of a ghost wandering a mansion at night. She slips in quietly to leave what you need, keeps other people's secrets well and rarely talks about herself.\n\nShe is a solid unit and cannot pass through walls or turn invisible. Her habit of entering without a sound means she often forgets to knock and gets called out for it.</MW_Elua.description>
+  <MW_MealHeartfelt.label>heartfelt meal</MW_MealHeartfelt.label>
+  <MW_MealHeartfelt.description>A meal Elma made with extra ingredients and time. More filling than a fine meal, and it lifts the mood of whoever eats it more.</MW_MealHeartfelt.description>
+  <MW_Corvina.label>Corvina</MW_Corvina.label>
+  <MW_Corvina.description>Corvina is a plague doctor maidnoid built by Nocturne Works to tend isolation wards and field clinics. She listens to patients from behind her crow mask, and when she brings back an examination record her eyebrows twitch above the lenses.\n\nUsually quiet and too shy to meet anyone's eyes, she grows excited once the mask is on, rattling off symptoms and pathogens. Asked why a machine that does not breathe wears a gas mask, she clutches it tight and answers, “B-because it's scary...”\n\nWhen a patient whose fever had broken asked if they could come back again, Corvina nodded. When they added that they hoped never to run a fever again, she finally answered from behind the mask: “Nevermore.”</MW_Corvina.description>
+  <MW_Aurea.label>Aurea</MW_Aurea.label>
+  <MW_Aurea.description>A Nocturne Works advanced maidnoid that recreates the golden cube's resonance with dark archotech. She tidies stored goods in peacetime, and when intruders appear she turns their steps aside with a golden cube echo.</MW_Aurea.description>
+  <MW_Mote_CubeEcho.label>cube echo</MW_Mote_CubeEcho.label>
+  <MW_Mote_CubeEchoRings.label>cube echo rings</MW_Mote_CubeEchoRings.label>
+  <MW_Mote_RoyalSealSarcophagus.label>royal seal sarcophagus</MW_Mote_RoyalSealSarcophagus.label>
+  <MW_NocturneVaultSarcophagus.label>Nocturne vault sarcophagus</MW_NocturneVaultSarcophagus.label>
+  <MW_NocturneVaultSarcophagus.description>A lapis sarcophagus deep inside a Nocturne Works vault. An udjat is carved into the lid, and it is empty.</MW_NocturneVaultSarcophagus.description>
+  <MW_Yuelan.label>Yuelan</MW_Yuelan.label>
+  <MW_Yuelan.description>Yuelan is a jiangshi-type maidnoid Nocturne Works built for bearing the dead, keeping the mortuary and preparing funerals. She recreates the legend of jiangshi corpse-bearers who brought those who died far from home back to their hometowns, and the talisman on her forehead is not a charm but a work order. She cannot see it herself, so she sometimes asks others to read it for her.\n\nHer joints are designed to look stiff, so she never hurries and rarely talks. Toward the departed she is more courteous than anyone.</MW_Yuelan.description>
+  <MW_Isolde.label>Isolde</MW_Isolde.label>
+  <MW_Isolde.description>Isolde is a snow-maiden-type maidnoid Nocturne Works built for cold food storage, chilled drinks and desserts in the storage department. An external cooling loop keeps her body cold, so a cool touch is the first thing you feel when you take her hand.\n\nDespite her cold looks she is gentle and loves people. Worried her cold hands will chill others, she keeps her distance at first, but once close she sits right beside you and says, "Let me stay like this for a moment."</MW_Isolde.description>
+  <MW_Camilla.label>Camilla</MW_Camilla.label>
+  <MW_Camilla.description>Camilla is a vampire-type maidnoid Nocturne Works built to serve as the personal attendant of a sanguophage master in the nursing department. A lady-type model named after the classic vampire novel Carmilla, she is the one who serves the blood, not the one who drinks it. She looks after blood packs, escorts her master outdoors by day and prepares for deathrest.
+
+Graceful and unhurried, she never rushes, yet her service has no gaps. As a mechanoid the sun means nothing to her, but she always walks on the shady side.</MW_Camilla.description>
+  <MW_BloodWine.label>blood wine</MW_BloodWine.label>
+  <MW_BloodWine.description>A hemogen pack Camilla has served properly in a wine glass with berries. A hemogenic drinker restores a little more hemogen than from a pack and feels better for a day. It does nothing for anyone without hemogen. Those short on hemogen reach for it before a plain pack.</MW_BloodWine.description>
+  <MW_Orcina.label>Orcina</MW_Orcina.label>
+  <MW_Orcina.description>Orcina is an orca-type maidnoid Velvet Works built for the field support department to escort and guide passengers aboard ocean liners. Her name comes from the orca's scientific name. She loves people and is full of mischief, and she naturally takes even new colleagues into her pod.\n\nIn battle she is the one who gathers scattered allies onto a single target. When she sees someone running ahead alone, she grabs them first and says to go together.</MW_Orcina.description>
+  <MW_Serrata.label>Serrata</MW_Serrata.label>
+  <MW_Serrata.description>Serrata is a megalodon-type maidnoid the Lowkey Design Office built for the facilities department to cut open sunken ships and clear dangerous ground. Her name is Latin for saw-toothed. A heavy-work model that opens blocked paths with hard plating and jaws.\n\nDespite her rough first impression she follows orders faithfully and is weak to praise. Given anything delicate, she worries about damaging it first and checks again and again.</MW_Serrata.description>
+  <MW_Thalassa.label>Thalassa</MW_Thalassa.label>
+  <MW_Thalassa.description>Thalassa is a whale-type maidnoid Ondam Workshop built for the care office to look after and protect passengers on long voyages. Her name is Greek for sea. With her large frame and thick plating she wraps people behind her when danger comes.\n\nShe is unhurried and soft-spoken. Even in a dangerous moment she keeps talking as usual while moving the wounded behind her first.</MW_Thalassa.description>
+  <MW_Kaira.label>Kaira</MW_Kaira.label>
+  <MW_Kaira.description>Kaira is a ceremonial maidnoid of the Nocturne Works hospitality department. She held a mansion's time still so the tea would not cool before her master returned. Her name comes from a word for the decisive moment.\n\nShe prides herself less on serving tea quickly than on setting it down just before a guest wants it. Calm and flawless, she is unusually stingy with the time she spends with her master.</MW_Kaira.description>
+  <MW_KairaDagger.label>Kaira's dagger</MW_KairaDagger.label>
+  <MW_TimeRegulator.label>time regulator</MW_TimeRegulator.label>
+  <MW_TimeRegulator.description>A device at the heart of the mansion that amplifies one unit's time core to hold a wide space still for a long time. While Kaira is linked to it, the mansion's afternoon never ends.</MW_TimeRegulator.description>
+  <MW_ManorLedger.label>study log terminal</MW_ManorLedger.label>
+  <MW_ManorLedger.description>A terminal that recorded the mansion's comings, goings and schedule. The last entry is still on the screen.</MW_ManorLedger.description>
+  <MW_ManorClockStopped.label>stopped grandfather clock</MW_ManorClockStopped.label>
+  <MW_ManorClockStopped.description>A grandfather clock that has shown the same time for decades. Its pendulum hangs to one side, unmoving.</MW_ManorClockStopped.description>
+  <MW_ManorClockRunning.label>grandfather clock</MW_ManorClockRunning.label>
+  <MW_ManorClockRunning.description>A grandfather clock that has started running again. The mansion's clocks each tick along at their own time.</MW_ManorClockRunning.description>
+  <MW_FrozenSteam.label>frozen steam</MW_FrozenSteam.label>
+  <MW_FrozenSteam.description>Steam that was rising from a teacup hangs in the air, unmoving.</MW_FrozenSteam.description>
+  <MW_SuspendedTea.label>suspended tea</MW_SuspendedTea.label>
+  <MW_SuspendedTea.description>Drops of spilled tea hang frozen in the air, partway to the floor.</MW_SuspendedTea.description>
+  <MW_TeaPuddle.label>spilled tea</MW_TeaPuddle.label>
+  <MW_TeaPuddle.description>Tea that reached the floor for the first time in decades lies in a shallow pool.</MW_TeaPuddle.description>
+</LanguageData>

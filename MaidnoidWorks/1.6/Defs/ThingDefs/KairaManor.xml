@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- "The Stopped Mansion": Kaira's recovery mission (Source/KairaManor.cs). -->
+
+  <!-- Props: stopped and running clocks, frozen steam and suspended tea are decoration; the
+       regulator and the ledger are the two things the player interacts with. Non-edifice props
+       sit on top of the parlor table. -->
+  <ThingDef Name="MW_ManorFixtureBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorFixtureBase">
+    <defName>MW_TimeRegulator</defName>
+    <label>시간 조율기</label>
+    <description>저택 중앙에서 한 기체의 시간 핵을 증폭해, 넓은 공간의 시간을 오래 붙잡아 두는 장치입니다. 카이라가 이 장치에 연결되어 있는 동안 저택의 오후는 끝나지 않습니다.</description>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/TimeRegulator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <!-- The one fixture that can break: the waking mechs go for it during the separation, and
+         losing it fails the mission (GameComponent_KairaManor.OnRegulatorDestroyed). -->
+    <useHitPoints>true</useHitPoints>
+    <destroyable>true</destroyable>
+    <statBases>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_TimeRegulator" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorFixtureBase">
+    <defName>MW_ManorLedger</defName>
+    <label>서재 기록 단말</label>
+    <description>저택의 출입과 일정을 기록하던 단말입니다. 마지막 기록이 아직 화면에 남아 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/AncientTerminal/AncientTerminal</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorFixtureBase">
+    <defName>MW_ManorClockStopped</defName>
+    <label>멈춘 괘종시계</label>
+    <description>수십 년째 같은 시각을 가리키고 있는 괘종시계입니다. 진자가 한쪽으로 기운 채 움직이지 않습니다.</description>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/ManorClockStopped</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,2.2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorFixtureBase">
+    <defName>MW_ManorClockRunning</defName>
+    <label>괘종시계</label>
+    <description>다시 움직이기 시작한 괘종시계입니다. 저택의 시계들이 저마다 다른 시각으로 흘러갑니다.</description>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/ManorClockRunning</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,2.2)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+  </ThingDef>
+
+  <ThingDef Name="MW_ManorPropBase" ParentName="MW_ManorFixtureBase" Abstract="True">
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <clearBuildingArea>false</clearBuildingArea>
+    <selectable>false</selectable>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorPropBase">
+    <defName>MW_FrozenSteam</defName>
+    <label>멈춘 김</label>
+    <description>찻잔 위에서 피어오르던 김이 그대로 공중에 멈춰 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/FrozenSteam</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="MW_ManorPropBase">
+    <defName>MW_SuspendedTea</defName>
+    <label>멈춘 찻물</label>
+    <description>쏟아지던 찻물 방울이 떨어지다 만 채 공중에 멈춰 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/SuspendedTea</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.0,1.0)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- Where the suspended tea lands once time flows again. -->
+  <ThingDef ParentName="MW_ManorPropBase">
+    <defName>MW_TeaPuddle</defName>
+    <label>쏟아진 찻물</label>
+    <description>수십 년 만에 바닥에 닿은 찻물이 얕게 고여 있습니다.</description>
+    <altitudeLayer>Filth</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Building/MaidnoidWorks/TeaPuddle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(1.6,0.8)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- Kaira while tied to the regulator: held in time, nothing can harm her. -->
+  <HediffDef>
+    <defName>MW_HeldInTime</defName>
+    <label>시간에 붙잡힘</label>
+    <description>시간 조율기에 연결되어 시간이 붙잡혀 있습니다. 어떤 피해도 받지 않습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.78, 0.86, 0.72)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <JobDef>
+    <defName>MW_ReadManorLedger</defName>
+    <driverClass>MaidnoidWorks.JobDriver_ReadManorLedger</driverClass>
+    <reportString>마지막 출입 기록을 읽는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>MW_SpeakWithKaira</defName>
+    <driverClass>MaidnoidWorks.JobDriver_SpeakWithKaira</driverClass>
+    <reportString>카이라와 이야기하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>MW_LinkKaira</defName>
+    <driverClass>MaidnoidWorks.JobDriver_LinkKaira</driverClass>
+    <reportString>카이라와 통제 연결 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <SitePartDef>
+    <defName>MW_KairaManor</defName>
+    <label>멈춰 버린 저택</label>
+    <description>낡은 울타리와 웃자란 정원 너머의 목조 저택입니다. 시간이 멈춘 응접실이 손님을 기다리고 있습니다.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <requiresFaction>false</requiresFaction>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>MW_KairaManor</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MW_KairaManor</defName>
+    <linkWithSite>MW_KairaManor</linkWithSite>
+    <!-- After ruins (750), plants (900) and rock chunks (970), before snow, animals and fog, so
+         nothing generated later lands inside the house. -->
+    <order>1140</order>
+    <genStep Class="MaidnoidWorks.GenStep_KairaManor" />
+  </GenStepDef>
+
+  <!-- Issued by GameComponent_KairaManor: comms console, a mechanitor and high mechtech. No acceptance deadline. -->
+  <QuestScriptDef>
+    <defName>MW_KairaManor</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>false</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->멈춰 버린 저택</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->외전 임무 - 멈춰 버린 저택\n\n목표: 폐쇄된 저택에서 특수 기체 카이라를 회수\n진행 순서: 서재의 마지막 출입 기록 확인, 카이라에게 기록을 보여 주고 마지막 차 대접받기, 시간 조율기에서 핵 분리(45초 방어, 조율기가 부서지면 실패), 대역폭이 4 이상 남은 메카나이터와 연결\n진행 보상: 노크턴 웍스 의전 메이드노이드 카이라(배양 불가 특수 기체)\n권장 편제: 대역폭이 4 이상 남은 메카나이터와, 깨어난 경비 기체를 상대할 수 있는 원정대\n\n방어전 전에는 언제든 철수할 수 있고, 다시 찾아와도 같은 카이라와 진행 상태가 이어집니다. 분리 중에는 카이라 곁에 적이 붙어 있으면 분리가 멈춥니다. 이 임무에는 진행 기한이 없습니다.\n\n노크턴 웍스에서 회수 의뢰가 왔습니다. 폐쇄된 저택에서 같은 초대장이 수십 년째 반복 송신되고 있습니다.\n\n"차가 준비되었습니다. 늦지 않게 돌아와 주세요."\n\n노크턴은 저택 안 특수 기체의 상태 확인을 부탁하며, 회수에 성공하면 정착지에서 운용하도록 허가합니다.\n\n[allSitePartsDescriptions]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap">
+          <canBeSpace>true</canBeSpace>
+        </li>
+        <!-- Avoids Odyssey landmark tiles (ruins and the like would bury the mansion). -->
+        <li Class="MaidnoidWorks.QuestNode_KairaManorTile">
+          <storeAs>siteTile</storeAs>
+        </li>
+        <li Class="QuestNode_GetSitePartDefsByTagsAndFaction">
+          <storeAs>sitePartDefs</storeAs>
+          <storeFactionAs>siteFaction</storeFactionAs>
+          <sitePartsTags>
+            <li><tag>MW_KairaManor</tag></li>
+          </sitePartsTags>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="MaidnoidWorks.QuestNode_KairaManor">
+          <outSignalComplete>KairaJoined</outSignalComplete>
+        </li>
+        <li Class="QuestNode_End">
+          <inSignal>KairaJoined</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+</Defs>

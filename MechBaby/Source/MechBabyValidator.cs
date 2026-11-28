@@ -66,6 +66,10 @@ namespace MechBaby
             try { if (mech.IsCharging()) return true; }
             catch { }
 
+            // ML keeps currentCharger unset to preserve the lying posture. Accept only its
+            // actual powered-bed resting phase, not the walk toward the assigned bed.
+            if (IsRestingInMechLoversChargingBed(mech)) return true;
+
             // (E) self-shutdown 계열 hediff (저전력 셧다운 시 HediffDefOf.SelfShutdown 부여됨;
             //     (C)로 대부분 커버되지만 모드/버전 변형 대비 안전망)
             string[] hediffCandidates = new[]
@@ -83,6 +87,17 @@ namespace MechBaby
             if (IsDormantByModCompat(mech)) return true;
 
             return false;
+        }
+
+        private static bool IsRestingInMechLoversChargingBed(Pawn mech)
+        {
+            JobDef chargingJob = DefDatabase<JobDef>.GetNamedSilentFail("MechLovers_MechChargeInBed");
+            if (chargingJob == null || mech.CurJobDef != chargingJob || !mech.Spawned)
+                return false;
+            Building_Bed bed = mech.CurJob?.targetA.Thing as Building_Bed;
+            return bed != null && bed.Spawned && bed.Map == mech.Map
+                && mech.GetPosture().InBed() && mech.CurrentBed() == bed
+                && bed.GetComp<CompPowerTrader>()?.PowerOn == true;
         }
 
         // WVC 등은 자체 CompDormantMode(IsSelfShutdown 속성) / 셧다운 잡으로 메카를 재운다.
@@ -170,10 +185,12 @@ namespace MechBaby
         public static bool IsValidSpermItem(Thing thing)
             => thing != null && !thing.Destroyed
                 && thing.def == MechBabyDefOf.MechBaby_HumanSperm;
+        // 부모가 한 명이라도 기록돼 있으면 받는다. 바닐라 Mother/Father 는 출처 폰을 성별로
+        // 골라내므로, 클론 모드(Biotech Cloning 등)가 기증자 한 명만 넣은 배아는 한쪽이 null 이다.
+        // 둘 다 요구하면 그런 배아를 이식할 수 없다(창작마당 제보). 출산 쪽은 한쪽 부모만으로도 동작한다.
         public static bool IsValidEmbryoItem(Thing thing)
             => thing is HumanEmbryo embryo
                 && !embryo.Destroyed
-                && embryo.Mother != null
-                && embryo.Father != null;
+                && (embryo.Mother != null || embryo.Father != null);
     }
 }

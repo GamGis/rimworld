@@ -5,7 +5,7 @@
 
 성격은 주입기로만 생기므로, 이것을 끄면 새 기체는 성격을 얻을 수 없습니다. 성격 시스템이 켜져 있는 상태에서 이것까지 끄면 성격 없는 기체에게는 고백할 수 없어 관계를 시작할 방법이 사라집니다.</MechLovers_Setting_PersonaReroll_Tip>
   <MechLovers_Setting_MechSocial>메카 사회 상호작용 허용</MechLovers_Setting_MechSocial>
-  <MechLovers_Setting_MechSocial_Tip>메카노이드끼리, 그리고 정착민과 잡담·대화를 나눌 수 있게 합니다. 끄면 메카가 사회적 상호작용을 하지 않습니다.</MechLovers_Setting_MechSocial_Tip>
+  <MechLovers_Setting_MechSocial_Tip>정착민이 메카에게 말을 걸 수 있게 하고, 성격이 있는 메카도 근처 정착민에게 먼저 말을 걸게 합니다. 성격 시스템을 끄면 모든 메카가 먼저 말을 걸 수 있습니다. 이 설정을 끄면 메카가 사회적 상호작용을 하지 않습니다.</MechLovers_Setting_MechSocial_Tip>
   <MechLovers_Menu_PersonaReroll>{0}의 성격 재부여하기</MechLovers_Menu_PersonaReroll>
   <MechLovers_Menu_PersonaApply>{0}에게 '{1}' 성격 부여하기</MechLovers_Menu_PersonaApply>
   <MechLovers_PersonaReroll_Done>{0}의 성격이 다시 형성되었다. 이제 '{1}'.</MechLovers_PersonaReroll_Done>

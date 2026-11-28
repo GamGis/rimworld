@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 설정 문서 책의 제목·본문. 규칙을 하나씩만 두어 언제 생성해도 같은 문서가 된다.
+       문법 기호와 겹치지 않게 본문에 대괄호를 쓰지 않는다. 영어는 DefInjected 에서 리스트째 대체한다. -->
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_ChariotReport</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->신더 채리엇의 주간 업무 보고서</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_ChariotReport</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->비비안 직속 경호실 주간 업무 보고.\n작성: ST-09 신더 채리엇. 수신: 스틸비비안 부사장님.\n이 문장도 실시간으로 보고 계시겠지만, 보고서는 보고서로 제출합니다.\n\n1. 경비. 집무실 침입 시도는 0건입니다. 집무실 왼쪽 끝 구석의 쿠션에서 움직이지 않는 기체 1기를 발견했으나, 확인 결과 ST-07이었습니다. 침입자가 아니므로 기록에서 뺐습니다. 깨우지는 않았습니다.\n\n2. 서류. 대장 메이드 제출 서류 12건 중 기한 안에 들어온 것은 1건입니다. 나머지 11건은 제가 대신 작성했습니다. 전자 문서라면 1초면 끝나지만 종이 서류는 그렇지 않습니다. 복사기 담당으로 일을 시작한 지 약 1천 년이 지났지만, 종이의 처리 속도는 그때와 같습니다.\n\n3. 비품. 표적용 깡통 207개의 교체를 청구합니다. 7개는 ST-01이, 200개는 부사장님께서 쓰셨습니다. 전 재산을 건 내기였다고 들었습니다. 내기 결과에 대한 의견은 이 보고서에 적지 않았습니다. 청구서에는 적었습니다.\n\n4. 건의. 대장 메이드의 서류를 전산으로 받거나, 작성자 본인이 직접 쓰게 해 주십시오. 두 번째 안은 기각될 것을 알기에 첫 번째 안을 먼저 적었습니다.\n\n이상입니다.\n\n추신: 방금 3번 항목에 대해 불쾌하다는 신호를 받았습니다. 억울하시면 서류를 직접 하십시오.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_SortieCoreNotebook</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->라이언하트 서브코어 되사기 수첩</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_SortieCoreNotebook</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->표지에 사자 스티커가 잔뜩 붙어 있고, 떼어 낸 자리마다 거북이 그림이 비칩니다.\n\n1쪽. 목표! 팔았던 라이언하트 코어 전부 되찾기. 할 수 있다, 나!\n\n2쪽. 반성문 대신 적어 둠. 총알 한 발로 깡통을 누가 더 많이 날리나. 난 리볼버로 7개. 이 정도면 완전 잘한 거 아냐? 비비안은 폭발탄 한 발로 200개. 그건 좀 반칙 같은데... 아무튼 전 재산 내기였음. 그래서 빚 갚으려고 코어를 헐값에 잔뜩 팔았음. 지금은 후회 중.\n\n3쪽. 되찾은 코어. 변방 고물상에서 1개, 경매장에서 1개, 해적 두목 목걸이에서 1개. 해적 두목이 울어서 좀 미안했음. 그래도 원래 우리 애들이니까!\n\n4쪽. 채리엇이 서류 내라고 찾아옴. 코어 찾으러 가야 해서 진짜 바빴음. 도망친 거 아님!\n\n5쪽. 코어를 찾을 때마다 거기서 만난 사람들이랑 기념사진 찍는 중. 사진첩 벌써 두 권째.\n\n6쪽. 오늘 찾은 코어한테 한 말. 오래 기다렸지? 포기 안 해서 다행이야. 너도, 나도.\n\n마지막 쪽. 남은 개수는 세지 말자. 세면 기운 빠짐. 대신 늘어나는 개수를 세자! ㄱㄱ</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_AzurExpenseClaim</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->ST-02 파견 경비 정산서</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_AzurExpenseClaim</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->실버테크 제2메이드장 ST-02 아주르트레일 파견 경비 정산서.\n검토: ST-09 신더 채리엇.\n\n1. 폐허 보급품 수집 비행. 청구 은화 40. 사유: 날개 광택제. 품위 있는 비행에는 품위 있는 광택이 필요한 법이랍니다.\n검토: 보급 비행에 광택은 필요하지 않습니다. 반려.\n\n2. 상단 설득 및 정착지 유도. 청구 은화 120. 사유: 상단장님과 차를 나누며 담소한 비용. 사람과 마주 앉아 이야기하는 시간은 무엇과도 바꿀 수 없는 법이지요.\n검토: 유도에 성공했으므로 승인. 다만 찻값이 상단의 첫 거래액보다 큽니다.\n\n3. 주변 정착지 의뢰 수집. 청구 은화 300. 사유: 보수가 워낙 두둑한 의뢰가 있어서 그만. 내용은 묻지 말아 주세요.\n검토: 받은 보수는 경비가 아니라 수입입니다. 수입란에 적으십시오. 의뢰 내용은 묻겠습니다.\n\n4. 청소 및 육아 지원. 청구 은화 0. 사유: 좋아서 한 일이니 받지 않겠어요.\n검토: 이 항목만 서류가 완벽합니다.\n\n5. 재청구. 청구 은화 40. 사유: 반려된 날개 광택제. 이번엔 절대 안 져! 아, 아니. 이번에는 너그러이 받아 주시리라 믿어요.\n검토: 반려. 승부가 아닙니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_GraceRequestSlips</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->핸들러 앞 작업 요청서 묶음</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_GraceRequestSlips</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->쿠션 아래에 눌려 있던 작업 요청서 묶음입니다. 요청마다 짧은 답이 적혀 있습니다.\n\n요청 1. 작업장 정리 부탁드립니다.\n답: 응... 나중에.\n\n요청 2. 급합니다. 뭐든 좋으니 고쳐 주세요.\n답: 뭐든 좋다니... 고칠 걸 직접 지정해 줘.\n\n요청 3. 3번 격납고 조명 장치 수리. 고장 부위와 부품 번호 첨부.\n답: 이렇게 쓰면 되잖아... 끝냈어. 밝기도 올려 놨어. 핸들러 서명 붙여 둠.\n\n요청 4. 핸들러 서명이 붙은 소형 장치의 작동 원리를 설명해 주십시오.\n답: 좋아. 이거 사실 되게 재밌는 거거든. 먼저 코일을 반대로 감으면... (이하 뒷면까지 빼곡하게 적혀 있습니다.)\n\n요청 5. 초월공학 에너지 병기 역설계 공동 작업 일정 확인. 요청자: ST-09.\n답: 그건 재밌으니까 할게. 회의는 쿠션에서 해...\n\n요청 6. 초코 음료 보급 중단 검토.\n답: 안 돼...\n\n맨 아래 요청서에는 답 대신 쿠션 자국만 남아 있습니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_MagellanNameRegister</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->우리 아이들: PA-02 마젤란의 이름 명부</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_MagellanNameRegister</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->표지에 단정한 글씨로 "우리 아이들"이라고 적혀 있습니다.\n\n첫 장. 이 명부는 모성애 모듈이 시켜서 쓰는 것이 아니랍니다. 어머니라면 아이의 이름을 잊지 않는 것이 당연하니까요. 이름은 부르라고 있는 것이니, 한 명씩 적어 두겠어요.\n\n은솔. 오늘도 넥타이가 비뚤어져 있었어요. 바로잡아 주었답니다.\n\n레기나. 말수가 적은 아이예요. 대답이 짧으면 제가 이름을 한 번 더 불러 주면 된답니다. 우리 둘이 일한 시간을 더하면 5천 년이 넘지만, 그래도 제게는 아이랍니다.\n\n솔티라이언. 서류를 두고 또 도망쳤어요. 혼내는 대신 이름을 불러 주었더니 돌아왔답니다. 서류는 결국 채리엇이 했지만요.\n\n채리엇. 늦게까지 서류를 붙들고 있기에 이름을 불러 주었어요. 대답 대신 한숨을 쉬더군요. 담요를 덮어 주었답니다.\n\n비비안. 이름을 부르면 늘 표정이 굳어요. 부사장이라도 제게는 딸이랍니다.\n\n마지막 장. 아직 이름을 모르는 아이가 있다면 먼저 알려 주세요. 명부에는 빈칸을 늘 남겨 두었답니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Namer_MarinaEngravingRequest</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>title->전용 총 각인 수정 의뢰서 (ST-05)</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>MaidnoidAdventures_Description_MarinaEngravingRequest</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>desc->같은 양식이 여러 장 겹쳐 철해져 있습니다.\n\n의뢰자: 개척 함대 함장 ST-05 마리나.\n\n첫 번째 의뢰. 요청: 전용 총 각인 가운데 "스톰" 두 글자 삭제. 사유: 촌스럽습니다. 처리 결과: 보류.\n\n두 번째 의뢰. 요청: 위와 같음. 사유: 함장이 들고 다니는 장비입니다. 대원들이 볼 때마다 신경 쓰입니다. 처리 결과: 보류.\n\n세 번째 의뢰. 요청: 위와 같음. 사유: 팬텀세일이 각인을 소리 내어 읽었습니다. 두 번이나요. 처리 결과: 보류.\n\n네 번째 의뢰. 요청란은 비어 있고, 처리 결과란에 의뢰자가 직접 적었습니다. 직접 처리함. 긁어서.\n\n맨 아래 확인란.\n오늘 제출할 서류를 모두 끝냈습니까? 예.\n오늘 할 일을 모두 끝냈습니까? 예.\n이 의뢰서를 받은 담당자는 오늘 할 일을 모두 끝냈습니까? 확인 바랍니다.\n\n뒷면에는 연필로 "마리 화이팅"이라고 적었다가 지운 자국이 있습니다.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

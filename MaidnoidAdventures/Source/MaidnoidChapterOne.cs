@@ -237,10 +237,10 @@ namespace MaidnoidAdventures
         private const int BetweenRaidsDelayTicks = 2500;
         private const int RaidRetryTicks = 2500;
 
-        public float firstRaidPointsFactor = 0.75f;
-        public float firstRaidMinPoints = 300f;
-        public float secondRaidPointsFactor = 0.25f;
-        public float secondRaidMinPoints = 150f;
+        public float firstRaidPointsFactor = 0.9f;
+        public float firstRaidMinPoints = 360f;
+        public float secondRaidPointsFactor = 0.3f;
+        public float secondRaidMinPoints = 180f;
 
         private MaidnoidChapterOneStage stage;
         private Map targetMap;
@@ -248,7 +248,7 @@ namespace MaidnoidAdventures
         private List<Pawn> trackedRaiders = new List<Pawn>();
         private bool contactWindowQueued;
         private bool hostileIntroIntegrated;
-        private int balanceRevision = 1;
+        private int balanceRevision = 2;
 
         public bool CanAcceptArchive =>
             stage == MaidnoidChapterOneStage.AwaitingArchive;
@@ -635,24 +635,24 @@ namespace MaidnoidAdventures
             {
                 trackedRaiders ??= new List<Pawn>();
                 contactWindowQueued = false;
-                if (balanceRevision < 1)
+                if (balanceRevision < 2)
                 {
                     if (stage
                         <= MaidnoidChapterOneStage.FirstRaidPending)
                     {
-                        firstRaidPointsFactor = 0.75f;
-                        firstRaidMinPoints = 300f;
+                        firstRaidPointsFactor = 0.9f;
+                        firstRaidMinPoints = 360f;
                     }
 
                     if (stage
                         <= MaidnoidChapterOneStage.SecondRaidPending)
                     {
-                        secondRaidPointsFactor = 0.25f;
-                        secondRaidMinPoints = 150f;
+                        secondRaidPointsFactor = 0.3f;
+                        secondRaidMinPoints = 180f;
                     }
                 }
 
-                balanceRevision = 1;
+                balanceRevision = 2;
             }
         }
     }
@@ -660,10 +660,10 @@ namespace MaidnoidAdventures
     public sealed class QuestNode_MaidnoidChapterOne : QuestNode
     {
         public SlateRef<string> outSignalComplete;
-        public float firstRaidPointsFactor = 0.75f;
-        public float firstRaidMinPoints = 300f;
-        public float secondRaidPointsFactor = 0.25f;
-        public float secondRaidMinPoints = 150f;
+        public float firstRaidPointsFactor = 0.9f;
+        public float firstRaidMinPoints = 360f;
+        public float secondRaidPointsFactor = 0.3f;
+        public float secondRaidMinPoints = 180f;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -914,24 +914,4 @@ namespace MaidnoidAdventures
         }
     }
 
-    public static class MaidnoidChapterOneDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "1장 1편: 솔티라이언 임무 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled = MaidnoidChapterOneUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_ChapterOne_DebugIssued".Translate()
-                    : "MaidnoidAdventures_ChapterOne_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-    }
 }

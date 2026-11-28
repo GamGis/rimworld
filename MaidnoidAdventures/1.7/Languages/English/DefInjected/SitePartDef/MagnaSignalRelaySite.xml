@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MagnaSignalRelaySite.label>Neo-Shenlong beacon relay</MaidnoidAdventures_MagnaSignalRelaySite.label>
+  <MaidnoidAdventures_MagnaSignalRelaySite.description>A temporary Neo-Shenlong relay where a seized one-way beacon has been connected to jump-engine analysis equipment. Armed company hands are extracting navigation signatures and firing coordinates.</MaidnoidAdventures_MagnaSignalRelaySite.description>
+  <MaidnoidAdventures_MagnaSignalRelaySite.approachOrderString>Attack {0}</MaidnoidAdventures_MagnaSignalRelaySite.approachOrderString>
+  <MaidnoidAdventures_MagnaSignalRelaySite.approachingReportString>Attacking {0}</MaidnoidAdventures_MagnaSignalRelaySite.approachingReportString>
+  <MaidnoidAdventures_MagnaSignalRelaySite.arrivedLetter>A Neo-Shenlong relay in this area is dismantling a seized one-way beacon. Neutralize the garrison to recover its analysis records.</MaidnoidAdventures_MagnaSignalRelaySite.arrivedLetter>
+</LanguageData>

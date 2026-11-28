@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_EncryptedFieldTerminal.label>encrypted field terminal</MaidnoidAdventures_EncryptedFieldTerminal.label>
+  <MaidnoidAdventures_EncryptedFieldTerminal.description>An independent terminal used by the hostile faction to store field records and navigation data. A pawn capable of intellectual work can hack it to secure the data.</MaidnoidAdventures_EncryptedFieldTerminal.description>
+  <MaidnoidAdventures_EncryptedFieldTerminal.comps.0.notHackedInspectString>Hack this terminal to secure the field data.</MaidnoidAdventures_EncryptedFieldTerminal.comps.0.notHackedInspectString>
+  <MaidnoidAdventures_EncryptedFieldTerminal.comps.0.hackedInspectString>Field data secured.</MaidnoidAdventures_EncryptedFieldTerminal.comps.0.hackedInspectString>
+  <MaidnoidAdventures_EncryptedFieldTerminal.comps.0.hackedMessage>{HACKER_labelShort} secured the data from {SUBJECT_labelNoParenthesisDef}.</MaidnoidAdventures_EncryptedFieldTerminal.comps.0.hackedMessage>
+  <MaidnoidAdventures_CommandRelay.label>tactical command relay</MaidnoidAdventures_CommandRelay.label>
+  <MaidnoidAdventures_CommandRelay.description>A reserve relay that maintains a field commander's bio-authenticated control link. Both the commander and this relay must be neutralized before linked mechanoids will retreat. It can be destroyed or hacked by a pawn capable of intellectual work.</MaidnoidAdventures_CommandRelay.description>
+  <MaidnoidAdventures_CommandRelay.comps.0.notHackedInspectString>Maintaining the hostile mechanoids' reserve command link.</MaidnoidAdventures_CommandRelay.comps.0.notHackedInspectString>
+  <MaidnoidAdventures_CommandRelay.comps.0.hackedInspectString>Reserve command link severed.</MaidnoidAdventures_CommandRelay.comps.0.hackedInspectString>
+  <MaidnoidAdventures_CommandRelay.comps.0.hackedMessage>{HACKER_labelShort} severed the reserve link of {SUBJECT_labelNoParenthesisDef}.</MaidnoidAdventures_CommandRelay.comps.0.hackedMessage>
+</LanguageData>

@@ -112,12 +112,24 @@ namespace MaidnoidAdventures
     public sealed class QuestPart_MaidnoidTimedInterlude
         : QuestPartActivable
     {
+        private const int CheckIntervalTicks = 60;
+
         public int durationTicks = 30000;
         public string activeDescriptionKey;
         public string completedDescriptionKey;
 
+        // 비어 있으면 종전처럼 시작 시각부터 durationTicks가 지나면 끝난다.
+        // 정해 두면 그 기체가 플레이어 거주지 지도에 있는 동안에만 시간이 쌓이고,
+        // 자리를 비우면 멈춘다. 쌓인 진행은 남는다.
+        public string requiredPawnDefName;
+        public string waitingDescriptionKey;
+
         private int completionTick = -1;
+        private int progressTicks;
         private bool completed;
+        private bool waiting;
+
+        private bool RequiresPawn => !requiredPawnDefName.NullOrEmpty();
 
         public override string DescriptionPart
         {
@@ -125,7 +137,9 @@ namespace MaidnoidAdventures
             {
                 string key = completed
                     ? completedDescriptionKey
-                    : activeDescriptionKey;
+                    : waiting && !waitingDescriptionKey.NullOrEmpty()
+                        ? waitingDescriptionKey
+                        : activeDescriptionKey;
                 return key.NullOrEmpty() ? null : key.Translate();
             }
         }
@@ -136,8 +150,27 @@ namespace MaidnoidAdventures
 
             if (completed
                 || Find.TickManager == null
-                || Find.TickManager.TicksGame % 60 != quest.id % 60)
+                || Find.TickManager.TicksGame % CheckIntervalTicks
+                    != quest.id % CheckIntervalTicks)
             {
+                return;
+            }
+
+            if (RequiresPawn)
+            {
+                waiting = !RequiredPawnAtHome();
+                if (waiting)
+                {
+                    return;
+                }
+
+                progressTicks += CheckIntervalTicks;
+                if (progressTicks >= durationTicks)
+                {
+                    completed = true;
+                    waiting = false;
+                    Complete();
+                }
                 return;
             }
 
@@ -154,6 +187,39 @@ namespace MaidnoidAdventures
             }
         }
 
+        private bool RequiredPawnAtHome()
+        {
+            List<Map> maps = Find.Maps;
+            for (int mapIndex = 0; mapIndex < maps.Count; mapIndex++)
+            {
+                Map map = maps[mapIndex];
+                if (map?.IsPlayerHome != true || map.IsPocketMap)
+                {
+                    continue;
+                }
+
+                IReadOnlyList<Pawn> pawns = map.mapPawns?.AllPawnsSpawned;
+                if (pawns == null)
+                {
+                    continue;
+                }
+
+                for (int pawnIndex = 0; pawnIndex < pawns.Count; pawnIndex++)
+                {
+                    Pawn pawn = pawns[pawnIndex];
+                    if (pawn != null
+                        && !pawn.Dead
+                        && pawn.Faction == Faction.OfPlayer
+                        && pawn.def?.defName == requiredPawnDefName)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -166,6 +232,10 @@ namespace MaidnoidAdventures
                 "completedDescriptionKey");
             Scribe_Values.Look(ref completionTick, "completionTick", -1);
             Scribe_Values.Look(ref completed, "completed", false);
+            Scribe_Values.Look(ref requiredPawnDefName, "requiredPawnDefName");
+            Scribe_Values.Look(ref waitingDescriptionKey, "waitingDescriptionKey");
+            Scribe_Values.Look(ref progressTicks, "progressTicks", 0);
+            Scribe_Values.Look(ref waiting, "waiting", false);
         }
 
         public override void AssignDebugData()
@@ -181,6 +251,8 @@ namespace MaidnoidAdventures
         public int durationTicks = 30000;
         public string activeDescriptionKey;
         public string completedDescriptionKey;
+        public string requiredPawnDefName;
+        public string waitingDescriptionKey;
 
         protected override bool TestRunInt(Slate slate)
         {
@@ -196,7 +268,9 @@ namespace MaidnoidAdventures
                     RimWorld.QuestGen.QuestGen.quest.InitiateSignal,
                 durationTicks = durationTicks,
                 activeDescriptionKey = activeDescriptionKey,
-                completedDescriptionKey = completedDescriptionKey
+                completedDescriptionKey = completedDescriptionKey,
+                requiredPawnDefName = requiredPawnDefName,
+                waitingDescriptionKey = waitingDescriptionKey
             };
             part.outSignalsCompleted.Add(
                 QuestGenUtility.HardcodedSignalWithQuestID(
@@ -240,18 +314,9 @@ namespace MaidnoidAdventures
                 return;
             }
 
-            bool captured =
-                MaidnoidCampaignUtility.Progress?.HasMilestone(
-                    MaidnoidMilestone.SortieForemanCaptured) == true;
             Find.LetterStack?.ReceiveLetter(
-                (captured
-                    ? "MaidnoidAdventures_SortieAftermath_CapturedLabel"
-                    : "MaidnoidAdventures_SortieAftermath_WreckageLabel")
-                .Translate(),
-                (captured
-                    ? "MaidnoidAdventures_SortieAftermath_CapturedText"
-                    : "MaidnoidAdventures_SortieAftermath_WreckageText")
-                .Translate(),
+                "MaidnoidAdventures_SortieAftermath_WreckageLabel".Translate(),
+                "MaidnoidAdventures_SortieAftermath_WreckageText".Translate(),
                 LetterDefOf.PositiveEvent);
 
             completed = true;

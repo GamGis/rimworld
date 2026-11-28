@@ -4,7 +4,7 @@
 
 메카나이터 솔로 플레이를 위해 설계되었습니다. 인공 자궁을 연구한 뒤 직접 제작하여 호환 메카노이드에 이식하면, 그 메카는 주기적으로 배란합니다. 정자를 주입하거나 침대 공유를 통해 임신이 가능하고, 임신 기간이 지나면 친부의 유전자를 물려받은 인간 아이가 태어납니다.
 
-이 모드는 Opus 4.7, Opus 5, GPT 5.5의 도움을 받아 제작되었습니다.
+이 모드는 Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, GPT Astra 6의 도움을 받아 제작되었습니다.
 
 [h2]자궁 3종[/h2]
 
@@ -22,12 +22,15 @@
 특별한 자궁에서 태어난 아이는 혈관에 메카나이트 입자가 통합되어 신체 능력이 강화됩니다.
 
 - 혈액여과 / 혈액순환 / 이동 / 청각 / 시력 +25%
+- 받는 피해 20% 감소
 - 어떤 학습이든 본능적으로 빨리 익히는 유년기 백스토리
 - 자신이 어딘가 특별하다는 것을 본능적으로 아는 특성
 
 [h2]배아 이식[/h2]
 
 채취한 배아를 메카노이드에게 이식할 수 있습니다. 이 경우 아이는 배아를 제공한 부모의 유전자를 물려받으며, 메카는 대리모 역할만 합니다.
+
+부모가 한 명만 기록된 배아도 이식할 수 있습니다. 다른 모드의 배아는 바닐라 HumanEmbryo 또는 그 파생 클래스를 사용하는 경우 이식 후보로 인식합니다.
 
 바닐라 배아 이식 목록도 함께 손봤습니다. 정착민뿐 아니라 수감자도 대리모로 고를 수 있고, 이식할 수 없는 상대는 사라지는 대신 그 이유가 표시됩니다. 종족 모드를 쓸 때 배아와 대리모의 종족이 다르면 왜 안 되는지도 알려 줍니다.
 
@@ -76,7 +79,7 @@ A framework mod that adds a system for implanting artificial wombs into mechanoi
 
 Designed for solo mechanitor playthroughs. Research and craft an artificial womb, then implant it into a compatible mechanoid, and that mech will begin to ovulate periodically. You can induce pregnancy through sperm injection or by sharing a bed, and after the gestation period a human child carrying the biological father's genes is born.
 
-This mod was developed with help from Claude Opus 4.7, Opus 5, and GPT 5.5.
+This mod was developed with help from Claude Opus 5.5, Claude Fable 5.1, GPT Sol 6.1, and GPT Astra 6.
 
 [h2]Three Womb Tiers[/h2]
 
@@ -94,12 +97,15 @@ Cannot be crafted, and is obtainable only from exotic traders or rewards. Both o
 Children born from special wombs have mechanite particles integrated into their blood vessels, enhancing their physical capabilities.
 
 - Blood Filtration / Blood Pumping / Moving / Hearing / Sight all +25%
+- Incoming damage reduced by 20%
 - A childhood backstory granting instinctive ease with any learning
 - A trait that lets them feel they are somehow special
 
 [h2]Embryo Implanting[/h2]
 
 Harvested embryos can be implanted into a mechanoid. The child then inherits the genes of the embryo's own parents, and the mech serves only as a surrogate.
+
+Embryos with only one recorded parent can also be implanted. Embryo items from other mods are recognized when they use vanilla HumanEmbryo or a subclass.
 
 Vanilla's embryo implant list is improved as well. Prisoners can be chosen as surrogates alongside colonists, and a pawn who cannot receive the embryo is listed with the reason instead of silently disappearing. With race mods, a species mismatch between the embryo and the surrogate is explained rather than hidden.
 
@@ -148,7 +154,7 @@ If you encounter any errors, please let me know in the comments. Mechanoid compa
 
 专为独狼机械师（Solo Mechanitor）玩法设计。通过研究和制作人造子宫，将其植入到兼容的机械族体内，该机械族便会开始定期排卵。你可以通过注射精子或共枕眠来使其受孕。经过妊娠期后，带有生父基因的人类婴儿便会诞生。
 
-本Mod在 Claude 4.7 Opus、Opus 5 与 GPT 5.5 的协助下开发完成。
+本Mod在 Claude Opus 5.5、Claude Fable 5.1、GPT Sol 6.1 与 GPT Astra 6 的协助下开发完成。
 
 虽然本Mod未内置中文，但已有其他玩家制作了中文汉化[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3732071268]Mod[/url]！
 
@@ -168,12 +174,15 @@ If you encounter any errors, please let me know in the comments. Mechanoid compa
 由高级/超凡子宫诞生的孩子，其血管中融入了机械液微粒，身体机能得到了全面提升。
 
 - 血液过滤 / 血液泵送 / 移动 / 听觉 / 视觉 全部 +25%
+- 受到的伤害减少20%
 - 专属童年背景：天生聪颖，能轻松掌握各种学习内容
 - 专属特性：坚信自己与众不同、天命不凡
 
 [h2]胚胎移植[/h2]
 
 可以将采集到的胚胎移植到机械族体内。此时孩子继承的是胚胎本身父母的基因，机械族仅担任代孕者。
+
+只有一名亲本记录的胚胎也可以移植。其他Mod的胚胎物品使用原版HumanEmbryo或其派生类时，也会被识别为移植候选。
 
 原版的胚胎移植名单也一并做了改善。除殖民者外，囚犯同样可以被选为代孕者；无法接受移植的角色不再直接从名单中消失，而是会显示无法移植的原因。使用种族Mod时，若胚胎与代孕者的种族不同，也会明确说明。
 

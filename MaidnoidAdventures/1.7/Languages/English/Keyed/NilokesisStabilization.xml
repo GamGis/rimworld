@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Nilokesis_WallImpulseStarted>{0} is showing an unstable impulse toward nearby structures.</MaidnoidAdventures_Nilokesis_WallImpulseStarted>
+  <MaidnoidAdventures_Nilokesis_Calm>Calm {0}</MaidnoidAdventures_Nilokesis_Calm>
+  <MaidnoidAdventures_Nilokesis_CalmOrdered>{0} rushes to {1}'s side and catches her hand. The attack on the wall stops.</MaidnoidAdventures_Nilokesis_CalmOrdered>
+  <MaidnoidAdventures_Nilokesis_Calming>Calming {0}.</MaidnoidAdventures_Nilokesis_Calming>
+  <MaidnoidAdventures_Nilokesis_ControllerUnavailable>cannot calm right now</MaidnoidAdventures_Nilokesis_ControllerUnavailable>
+</LanguageData>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef MayRequire="silversol.Azur">
+    <defName>MaidnoidAdventures_RaidravenAntigrainStrike</defName>
+    <label>구형 반물질탄 폭격</label>
+    <description>아주르 사단에서 폐기된 구형 반물질탄 투하 절차를 레이드레이븐의 폭격 슬롯에 이식합니다. 레이드레이븐이 이륙해 적대 목표 지역에 반물질탄 1발을 투하합니다. 폭발은 아군과 주변 시설을 구분하지 않습니다.\n\n사용하려면 저장 구역에 반물질탄두 1개가 있어야 하며, 출격할 때 소모합니다.</description>
+    <iconPath>Things/Item/Resource/Shell/Shell_AntigrainWarhead/Shell_Antigrain_a</iconPath>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <cooldownTicksRange>900000~900000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>0</range>
+      <warmupTime>0</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidAdventures.CompProperties_AbilityStoredThingCost">
+        <thingDef>Shell_AntigrainWarhead</thingDef>
+        <count>1</count>
+      </li>
+      <li Class="Azurtrail.CompProperties_AbilityFlyAwayReturn">
+        <returnDelayTicks>3200~3200</returnDelayTicks>
+        <visualProjectileDef>RaidravenProjectile</visualProjectileDef>
+        <inboundVisualProjectileDef>RaidravenProjectiletwo</inboundVisualProjectileDef>
+        <destroyRoofRadiusTakeoff>0</destroyRoofRadiusTakeoff>
+        <destroyRoofRadiusLanding>1.0</destroyRoofRadiusLanding>
+        <barrageProjectileDef>Bullet_Shell_AntigrainWarhead</barrageProjectileDef>
+        <barrageShellsTotal>1</barrageShellsTotal>
+        <barrageIntervalTicks>60</barrageIntervalTicks>
+        <barragePreferNorthEdge>false</barragePreferNorthEdge>
+        <barrageRandomizeEdge>true</barrageRandomizeEdge>
+        <barrageLaunchSfx>Mortar_Launch</barrageLaunchSfx>
+        <startMessageKey>MaidnoidAdventures_RaidravenAntigrain_Started</startMessageKey>
+        <showCastToast>true</showCastToast>
+      </li>
+      <li Class="Azurtrail.CompProperties_AbilityBlockUnderThickRoof" />
+    </comps>
+  </AbilityDef>
+</Defs>

@@ -19,6 +19,20 @@ namespace MaidnoidAdventures
     {
         private const string EdgeDropGroupsDefName = "EdgeDropGroups";
 
+        // A successful drop-pod incident owns pawns before they are Spawned.
+        // Keep collection semantics shared by arrival and victory accounting.
+        public static void CollectMapPawns(Map map, List<Pawn> pawns)
+        {
+            pawns.Clear();
+            if (!MaidnoidMapValidity.Exists(map))
+            {
+                return;
+            }
+            ThingOwnerUtility.GetAllThingsRecursively(
+                map, ThingRequest.ForGroup(ThingRequestGroup.Pawn), pawns,
+                allowUnreal: true, passCheck: null, alsoGetSpawnedThings: true);
+        }
+
         public static PawnsArrivalModeDef ResolveDef(
             MaidnoidRaidArrivalPolicy policy)
         {

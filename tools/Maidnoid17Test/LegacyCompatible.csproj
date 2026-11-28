@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MaidnoidAdventures</AssemblyName>
+    <RootNamespace>MaidnoidAdventures</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <RimWorldPath Condition="'$(RimWorldPath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
+    <LegacyRefPath Condition="'$(LegacyRefPath)' == ''">$(UserProfile)\.nuget\packages\krafs.rimworld.ref\1.6.4871\ref\net472</LegacyRefPath>
+    <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(UserProfile)\.nuget\packages\lib.harmony\2.3.3\lib\net48\0Harmony.dll</HarmonyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\MaidnoidAdventures\Source\**\*.cs" Exclude="..\..\MaidnoidAdventures\Source\**\obj\**;..\..\MaidnoidAdventures\Source\**\bin\**;..\..\MaidnoidAdventures\Source\Tests\**;..\..\MaidnoidAdventures\Source\Assemblies\**" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(LegacyRefPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(LegacyRefPath)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(LegacyRefPath)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(LegacyRefPath)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(LegacyRefPath)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(LegacyRefPath)\Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="VEF"><HintPath>$(RimWorldPath)\..\..\workshop\content\294100\2023507013\1.6\Assemblies\VEF.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

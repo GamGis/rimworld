@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Chapter 5 - Act 2. No indexed node paths are needed here: the AllEnemiesDefeated signal only records a
+       milestone and ends the quest, so it carries no letter of its own. The completion letter comes from the
+       Magna debrief node, which reads its own translation keys. -->
+  <MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>questName->Shenlong's Jump Route</MaidnoidAdventures_ShenlongJumpRoute.questNameRules.rulesStrings.0>
+  <MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>questDescription->Chapter 5 - Act 2 - Shenlong's Jump Route\n\nObjective: Neutralize the forces at the Neo-Shenlong Trading Company's transit depot.\nField salvage: None beyond the site's standard supplies\nProgress reward: Battlefield coordinates and the sealed-core access procedure, SortieLion's company drop call ability (whichever of Chapter 5 Acts 1 and 2 is finished first), Chapter 5 Act 3 opens once Act 1 is also complete\nRecommended formation: An expedition able to face a garrison more than three times your current threat level\n\nChapter 5 Acts 1 and 2 open together and can be done in either order. There is no deadline. Hostiles that are downed or leave the map count as neutralized.\n\nWreckage and persona data alone cannot bring Shepherdi back. You also need the coordinates of that thousand-year-old battlefield and the procedure for reaching a sealed core.\n\nAzurtrail worked back through the route ledgers and found where that material went: a Neo-Shenlong Trading Company transit depot. It is filed as cargo with its origin scrubbed off, bundled together with Shenlong Heavy Industries' jump-technology documents, and it is due to be passed on.\n\n[allSitePartsDescriptions]</MaidnoidAdventures_ShenlongJumpRoute.questDescriptionRules.rulesStrings.0>
+
+</LanguageData>

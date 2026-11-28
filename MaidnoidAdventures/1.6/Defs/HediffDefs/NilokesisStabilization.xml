@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.magna">
+    <defName>MaidnoidAdventures_NilokesisWallImpulse</defName>
+    <label>불안정 충동</label>
+    <description>닐로케시스가 가까운 벽이나 구조물을 공격하려는 충동을 행동으로 옮기고 있습니다. 원본 제어장치를 작동시키거나, 외전에서 대응 규칙을 정한 통제관이 직접 진정시키거나, 공격 행동이 끝나면 이 상태도 사라집니다.</description>
+    <descriptionShort>주변 구조물을 공격하려는 충동이 행동으로 나타났습니다.</descriptionShort>
+    <hediffClass>HediffWithComps</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <defaultLabelColor>(1.0,0.55,0.35)</defaultLabelColor>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <duplicationAllowed>false</duplicationAllowed>
+    <comps>
+      <li Class="MaidnoidAdventures.HediffCompProperties_NilokesisWallImpulseStatus" />
+    </comps>
+  </HediffDef>
+</Defs>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_GraceWorkshop.label>idle Handler relay</MaidnoidAdventures_GraceWorkshop.label>
+  <MaidnoidAdventures_GraceWorkshop.description>A SilverTech relay seized by the Unica Reclamation Fleet. The dormant ST-07 Handler's work records, persona authentication, and one seized Lionheart core remain in its internal archive.</MaidnoidAdventures_GraceWorkshop.description>
+  <MaidnoidAdventures_GraceWorkshop.approachOrderString>Attack {0}</MaidnoidAdventures_GraceWorkshop.approachOrderString>
+  <MaidnoidAdventures_GraceWorkshop.approachingReportString>Attacking {0}</MaidnoidAdventures_GraceWorkshop.approachingReportString>
+  <MaidnoidAdventures_GraceWorkshop.arrivedLetter>You have reached the idle Handler relay. A Unica guard detail protects its work-record archive.</MaidnoidAdventures_GraceWorkshop.arrivedLetter>
+  <MaidnoidAdventures_ShieldTrialOutpost.label>Unica medium outpost</MaidnoidAdventures_ShieldTrialOutpost.label>
+  <MaidnoidAdventures_ShieldTrialOutpost.description>An outpost used to test the recovery fleet's medium firepower and fixed firing positions. Two field commanders divide its troops between separate control links.</MaidnoidAdventures_ShieldTrialOutpost.description>
+  <MaidnoidAdventures_ShieldTrialOutpost.approachOrderString>Attack {0}</MaidnoidAdventures_ShieldTrialOutpost.approachOrderString>
+  <MaidnoidAdventures_ShieldTrialOutpost.approachingReportString>Attacking {0}</MaidnoidAdventures_ShieldTrialOutpost.approachingReportString>
+  <MaidnoidAdventures_ShieldTrialOutpost.arrivedLetter>You have reached the Unica medium outpost. Two field commanders split control of its troops; bringing down one will not stop the other formation.</MaidnoidAdventures_ShieldTrialOutpost.arrivedLetter>
+  <MaidnoidAdventures_SeniorArchive.label>advanced chassis specification archive</MaidnoidAdventures_SeniorArchive.label>
+  <MaidnoidAdventures_SeniorArchive.description>An advanced chassis archive alternately used by both hostile factions. Old maidnoid production licenses, PA-02 navigation specifications, and one unclassified Lionheart core are split between separate vaults. Unica quietly harvested operational records from the player's Sisti and Harvester, labeled the project “battlefield benchmarking,” and produced degraded guard copies to protect the archive.</MaidnoidAdventures_SeniorArchive.description>
+  <MaidnoidAdventures_SeniorArchive.approachOrderString>Attack {0}</MaidnoidAdventures_SeniorArchive.approachOrderString>
+  <MaidnoidAdventures_SeniorArchive.approachingReportString>Attacking {0}</MaidnoidAdventures_SeniorArchive.approachingReportString>
+  <MaidnoidAdventures_SeniorArchive.arrivedLetter>You have reached the advanced chassis specification archive. An appraisal officer's guard force and battlefield-benchmark Sisti and Harvester copies modeled after your own units block access to the records.</MaidnoidAdventures_SeniorArchive.arrivedLetter>
+  <MaidnoidAdventures_ShepherdiTrail.label>002 trail observatory</MaidnoidAdventures_ShepherdiTrail.label>
+  <MaidnoidAdventures_ShepherdiTrail.description>An observatory at the end of the route restored by PA-02 Magellan. Shepherdi's final evacuation trail overlaps here with the approach records of both hostile factions. Even after the field commander falls, hostile mechanoids will not retreat until the tactical command relay is destroyed or hacked.</MaidnoidAdventures_ShepherdiTrail.description>
+  <MaidnoidAdventures_ShepherdiTrail.approachOrderString>Attack {0}</MaidnoidAdventures_ShepherdiTrail.approachOrderString>
+  <MaidnoidAdventures_ShepherdiTrail.approachingReportString>Attacking {0}</MaidnoidAdventures_ShepherdiTrail.approachingReportString>
+  <MaidnoidAdventures_ShepherdiTrail.arrivedLetter>You have reached the 002 trail observatory. Neo Shenlong troops are trying to erase the final coordinates. Neutralize both the commander and the tactical command relay to sever the mechanoid control link.</MaidnoidAdventures_ShepherdiTrail.arrivedLetter>
+</LanguageData>

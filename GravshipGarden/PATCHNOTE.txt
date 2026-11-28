@@ -1,0 +1,77 @@
+[h1]정원 경계 개선, 폐쇄 수계 양식, 특수 나무 이식과 1.7 지원[/h1]
+
+[b]한국어[/b]
+
+[h2]새 기능[/h2]
+
+[list]
+[*][b]특수 나무 이식[/b] 연구가 추가되었습니다. 영혼나무, 요정나무, 정화나무, 시생나무, 전조나무를 뿌리째 파내 옮겨 심을 수 있습니다. 파낸 나무는 자라던 상태를 그대로 유지한 채 운반되고, 다시 설치하면 이어서 자랍니다.
+[*][b]영혼나무 씨앗[/b]이 추가되었습니다. 비옥한 흙에 심어 어린 영혼나무를 기를 수 있습니다. 궤도 외계 상인과 변두리인 외계 상단에서 구할 수 있습니다.
+[*][b]폐쇄 수계 양식[/b] 연구와 [b]치어[/b]가 추가되었습니다. 코어의 유효 하부구조 구역 안에 완전히 포함된 수역만 최소 75칸 수역 기준의 어군 규모와 2배 상한을 받습니다. 자연 수역과 이어지거나 두꺼운 바위 지붕 아래에 있는 물에는 적용되지 않습니다. 빈 연못에는 치어를 방류해 어군을 들일 수 있습니다.
+[*]치어는 약물 연구대에서 버섯 20개와 식물성 재료 20개로 배양합니다. 바닥에 놓인 치어의 [b]방류[/b] 버튼을 누르고 물 칸을 선택하면 정착민이 운반해 풀어줍니다. 치어 1개는 현재 수역의 어군 상한 50%만큼 개체수를 보충하며, 상한을 넘기지 않습니다. 어군이 없는 물에는 해당 생물군계의 일반 어종을 들이고, 이미 어군이 있으면 기존 어종만 보충합니다.
+[*][b]투명 지붕 아래 야외 전용 오락[/b]을 지원합니다. 빛이 통하는 지붕 아래에서도 별 보기나 구름 보기 같은 야외 전용 오락을 즐길 수 있고, 망원경도 놓을 수 있습니다. Simply More Roofs, Expanded Roofing, Stratum, Raise The Roof의 투명 지붕을 인식하며, 자체 기능을 가진 Dubs Skylights와 Stratum의 동작은 그대로 둡니다. 일반 건축물의 배치 규칙은 바뀌지 않습니다.
+[/list]
+
+[h2]수정[/h2]
+
+[list]
+[*]정원 토양·물은 코어에 연결된 유효 하부구조 구역 안에서만 조성할 수 있습니다. 두꺼운 바위 지붕 아래 시공도 막았습니다. 연결이 끊겨도 기존 지형·작물은 지우지 않으며, 예약된 새 시공은 조건이 회복될 때까지 막힙니다.
+[*]중력선 정원 토양·물과 갑판 사이의 경계가 반듯한 사각형으로 보이던 부분을 부드럽게 다듬었습니다. GG 정원 경계의 그리기만 조정하며, 바닐라 지형 정의나 저장된 지형 레이어는 바꾸지 않습니다.
+[*]하부구조 위 토양을 기름진 토양으로 바꿀 때 기존 토양을 먼저 걷어내 시공이 막히던 문제를 고쳤습니다. 직접 지정한 바닥 제거와 다른 지형 교체는 그대로입니다.
+[*]바닥에 놓인 치어의 방류 버튼이 보이지 않거나, 치어를 집은 직후 방류 작업이 취소되던 문제를 고쳤습니다.
+[*][b]중력선 위의 물이 수역으로 인식되지 않던 문제를 고쳤습니다.[/b] 게임이 하부구조 위에서는 위에 깔린 물 대신 아래 구조물을 보고 판정해 수역이 아예 생기지 않았고, 그래서 낚시도 되지 않았습니다. 이제 물을 깔면 바로 수역이 생기며, 기존 저장도 다음에 불러올 때 수역을 얻습니다.
+[*]기존 바닥 위에 하부구조 청사진을 놓으면 사라지던 문제를 고쳤습니다.
+[*]같은 종류의 지면 위에 정원 토양을 깔았다가 걷어내면 원래 지면 대신 모래가 남던 문제를 고쳤습니다. 수정본을 적용한 뒤 새로 시공하는 층부터 정확히 보존됩니다.
+[*]궤도로 출항한 뒤 원래 지도에 정원 토양 자국이 남던 문제를 고쳤습니다. 이미 자국이 남은 저장도 불러올 때 주변 지형으로 교정합니다. 함선에 실린 정원 토양과 행성의 자연 토양은 건드리지 않습니다.
+[/list]
+
+[h2]그 밖에[/h2]
+
+[list]
+[*]1.6 지원을 유지하면서 1.7 언스테이블 지원 표기를 추가했습니다.
+[*]연구 정의 파일을 하나로 합쳤습니다. 연구 내용과 진행도는 그대로입니다.
+[*]의존 모드 항목에 다운로드 링크를 넣었습니다. 게임을 켤 때 뜨던 "needs to have downloadUrl" 경고가 사라집니다.
+[/list]
+
+[h2]양식 기능의 현재 제한[/h2]
+
+[b]궤도 수역 양식은 개발 중입니다.[/b] 현재 양식 기능은 어종이 있는 생물군계에 착륙한 상태에서 이용할 수 있습니다. 바닐라 우주·궤도에서는 빈 수역에 치어를 방류하는 기능과 어군의 자연 회복을 아직 지원하지 않습니다. 중력선 이동 후 어군 보존도 후속 보완 대상입니다.
+
+[hr][/hr]
+
+[b]English[/b]
+
+[h2]New[/h2]
+
+[list]
+[*][b]Special tree transplanting[/b] research added. Anima, gauranlen, polux, archean, and harbinger trees can be dug up roots and all, carried, and replanted. A transplanted tree keeps its growth and continues from there.
+[*][b]Anima tree seeds[/b] added. Plant one in rich soil to raise a young anima tree. They can be bought from orbital exotic traders and outlander exotic caravans.
+[*][b]Closed-water aquaculture[/b] research and [b]fish fry[/b] added. Only water bodies entirely within one engine's valid substructure area receive the minimum 75-cell population factor and doubled cap. Water connected to natural water outside that area, or under an overhead mountain, receives neither bonus. Release fry to stock an empty pond.
+[*]Culture fry at a drug lab using 20 raw fungus and 20 plant matter. Select a fry pack on the ground, click [b]Release[/b], then select a water cell. A colonist carries it over and releases one pack. Each pack adds population equal to 50% of the water body's cap, without exceeding it. Empty waters receive a common species from the local biome; stocked waters retain their existing species.
+[*][b]Outdoor-only recreation under transparent roofs[/b] is now supported. Stargazing, cloudwatching, and telescopes work under roofs that let light through. Transparent roofs from Simply More Roofs, Expanded Roofing, Stratum, and Raise The Roof are recognized, while the built-in behavior of Dubs Skylights and Stratum is left alone. Placement rules for ordinary buildings are unchanged.
+[/list]
+
+[h2]Fixes[/h2]
+
+[list]
+[*]New garden soil and water require an engine-connected valid substructure area and cannot be built under an overhead mountain. Existing terrain and crops are not removed if disconnected; queued construction waits until the requirements are restored.
+[*]Softened the hard square edges between gravship garden soil or water and the surrounding deck. This changes garden-edge rendering only, not vanilla terrain definitions or saved terrain layers.
+[*]Fixed rich-soil construction removing the existing soil first and blocking the upgrade over substructure. Manual floor removal and other terrain replacements are unchanged.
+[*]Fixed fry packs not showing their release button, and release jobs cancelling immediately after the pack was picked up.
+[*][b]Fixed water on a gravship not counting as a water body.[/b] Over substructure the game read the structure underneath instead of the water laid on top, so no water body was ever created and fishing was impossible. Water now forms a body as soon as it is placed, and existing saves gain theirs on the next load.
+[*]Fixed substructure blueprints vanishing when placed over existing floors.
+[*]Fixed garden soil laid over the same kind of ground leaving sand behind when removed. Layers built after this update are preserved correctly.
+[*]Fixed garden soil marks left on the original map after launching to orbit. Saves that already have those marks are corrected on load, using the surrounding terrain. Garden soil carried on the ship and natural ground on the planet are left untouched.
+[/list]
+
+[h2]Also[/h2]
+
+[list]
+[*]Added the 1.7 unstable supported-version tag while retaining 1.6 support.
+[*]Merged the research definition files. The research itself and your progress are unchanged.
+[*]Added download links to the mod dependency entries. The "needs to have downloadUrl" warning at startup is gone.
+[/list]
+
+[h2]Current aquaculture limitations[/h2]
+
+[b]Orbital aquaculture is still in development.[/b] For now, use aquaculture while landed in a biome that provides fish species. Stocking empty waters and natural fish-population recovery are not yet supported in vanilla space or orbit. Retaining stocked fish through gravship travel also remains follow-up work.

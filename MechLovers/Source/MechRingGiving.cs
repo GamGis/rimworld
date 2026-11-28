@@ -96,8 +96,11 @@ namespace MechLovers
         // 실제로 끼워준다
         public static void GiveRings(Pawn human, Pawn mech, Thing ringBox)
         {
-            MechLoversProposeUtil.ApplyRing(human, MechLoversDefOf.MechLovers_WeddingRing);
-            MechLoversProposeUtil.ApplyRing(mech, MechLoversDefOf.MechLovers_WeddingRing_Mech);
+            bool humanRing = MechLoversProposeUtil.ApplyRing(human, MechLoversDefOf.MechLovers_WeddingRing);
+            bool mechRing = MechLoversProposeUtil.ApplyRing(mech, MechLoversDefOf.MechLovers_WeddingRing_Mech);
+
+            // 반지가 실제로 끼워졌을 때만 반지함을 쓴다. 못 끼웠는데 반지만 사라지던 문제 방지.
+            if (!humanRing || !mechRing) return;
 
             ringBox?.SplitOff(1)?.Destroy(DestroyMode.Vanish);
 

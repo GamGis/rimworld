@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_DoBillsSpecialtyCook.label>cook specialty dishes</MW_DoBillsSpecialtyCook.label>
+  <MW_DoBillsSpecialtyCook.verb>cook</MW_DoBillsSpecialtyCook.verb>
+  <MW_DoBillsSpecialtyCook.gerund>cooking</MW_DoBillsSpecialtyCook.gerund>
+  <MW_DoBillsSpecialtyTailor.label>mend garments</MW_DoBillsSpecialtyTailor.label>
+  <MW_DoBillsSpecialtyTailor.verb>mend</MW_DoBillsSpecialtyTailor.verb>
+  <MW_DoBillsSpecialtyTailor.gerund>mending</MW_DoBillsSpecialtyTailor.gerund>
+  <MW_TendBedding.label>groom bedding</MW_TendBedding.label>
+  <MW_TendBedding.verb>groom</MW_TendBedding.verb>
+  <MW_TendBedding.gerund>grooming</MW_TendBedding.gerund>
+  <MW_RestockSupplyPoint.label>restock supply point</MW_RestockSupplyPoint.label>
+  <MW_RestockSupplyPoint.verb>restock</MW_RestockSupplyPoint.verb>
+  <MW_RestockSupplyPoint.gerund>restocking</MW_RestockSupplyPoint.gerund>
+</LanguageData>

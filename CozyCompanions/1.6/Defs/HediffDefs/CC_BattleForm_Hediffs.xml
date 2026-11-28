@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <!-- 쿨다운 -->
@@ -25,7 +25,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Giengi</defName>
     <label>전투 변신 - 더러운 피를 흘리는 자</label>
-    <description>지에엥이 진정한 모습을 되찾았습니다.\n — 발견된, 그리고 아직 발견되지 않은 모든 역병의 집합체. 그 피에 스친 존재는 감염을 피할 수 없다.</description>
+    <description>지에엥이 진정한 모습을 되찾았습니다.\n발견된, 그리고 아직 발견되지 않은 모든 역병의 집합체. 그 피에 스친 존재는 감염을 피할 수 없다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -102,7 +102,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Yuridori</defName>
     <label>전투 변신 - 백뢰</label>
-    <description>윾돌이가 진정한 모습을 되찾았습니다.\n — 백뢰 가의 장녀, 검후의 제자. 하얀 번개가 되어 적을 벤다. 눈으로 좇을 수 없는 연격과 방어를 무의미하게 만드는 일격, 베인 자는 자신이 베였다는 사실조차 뒤늦게 깨닫는다.</description>
+    <description>윾돌이가 진정한 모습을 되찾았습니다.\n백뢰 가의 장녀, 검후의 제자. 하얀 번개가 되어 적을 벤다. 눈으로 좇을 수 없는 연격과 방어를 무의미하게 만드는 일격, 베인 자는 자신이 베였다는 사실조차 뒤늦게 깨닫는다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -130,7 +130,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Irem</defName>
     <label>전투 변신 - 이렘</label>
-    <description>괴렘이 진정한 모습을 되찾았습니다.\n — "방금 그 말, 날 좋아한다는 거죠?". 모든 공격을 애정으로 되받아치는 소녀. 재생하는 보호막 뒤에서 적을 붙잡아 옴짝달싹 못하게 막아낸다.</description>
+    <description>괴렘이 진정한 모습을 되찾았습니다.\n"방금 그 말, 날 좋아한다는 거죠?". 모든 공격을 애정으로 되받아치는 소녀. 재생하는 보호막 뒤에서 적을 붙잡아 옴짝달싹 못하게 막아낸다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -163,7 +163,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Anima</defName>
     <label>전투 변신 - 오만의 악</label>
-    <description>아니마가 진정한 모습을 되찾았습니다.\n — 인공신 2호의 '재창조'가 깨어난다. 물질의 구조를 원자 단위로 헤아려 재배열하고, 존재 자체를 왜곡하거나 지워버린다. 그 앞에서는 어떤 방어구도 형태를 유지하지 못한다.</description>
+    <description>아니마가 진정한 모습을 되찾았습니다.\n인공신 2호의 '재창조'가 깨어난다. 물질의 구조를 원자 단위로 헤아려 재배열하고, 존재 자체를 왜곡하거나 지워버린다. 그 앞에서는 어떤 방어구도 형태를 유지하지 못한다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -214,7 +214,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Beumdori</defName>
     <label>전투 변신 - 마법사</label>
-    <description>븜돌이가 진정한 모습을 되찾았습니다. \n — 다양한 가능성을 품은 소녀의 마력이 해방된다. 충전한 원소를 화염과 냉기로 터뜨리는 엘레멘탈마스터, 그녀의 손끝에서 원소가 재난이 된다.</description>
+    <description>븜돌이가 진정한 모습을 되찾았습니다. \n다양한 가능성을 품은 소녀의 마력이 해방된다. 충전한 원소를 화염과 냉기로 터뜨리는 엘레멘탈마스터, 그녀의 손끝에서 원소가 재난이 된다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -264,7 +264,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Dororong</defName>
     <label>전투 변신 - 도로시</label>
-    <description>도로롱이 진정한 모습을 되찾았습니다.\n — 에덴 인헤르트 스쿼드의 리더, 도로시. 천사와도 같은 외모 아래 최고의 무력을 감췄다. '옷이 더러워진다'며 체면을 차릴 땐 압도적인 장거리 저격으로, 낙인이 찍힌 적에겐 그 어떤 엄폐도 소용없다.</description>
+    <description>도로롱이 진정한 모습을 되찾았습니다.\n에덴 인헤르트 스쿼드의 리더, 도로시. 천사와도 같은 외모 아래 최고의 무력을 감췄다. '옷이 더러워진다'며 체면을 차릴 땐 압도적인 장거리 저격으로, 낙인이 찍힌 적에겐 그 어떤 엄폐도 소용없다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>
@@ -313,7 +313,7 @@
   <HediffDef>
     <defName>CC_Hediff_BattleForm_Ggugga</defName>
     <label>전투 변신 - 관리자</label>
-    <description>꾸까가 진정한 모습을 되찾았습니다.\n — 엔드필드 공업의 '비장의 카드', 관리자. 오리지늄과 프로토콜 네트워크를 장악해 아군을 고양시키고, 다양한 시퀀스로 전장을 지배한다.</description>
+    <description>꾸까가 진정한 모습을 되찾았습니다.\n엔드필드 공업의 '비장의 카드', 관리자. 오리지늄과 프로토콜 네트워크를 장악해 아군을 고양시키고, 다양한 시퀀스로 전장을 지배한다.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <initialSeverity>1.0</initialSeverity>
     <maxSeverity>1.0</maxSeverity>

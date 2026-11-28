@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_ChapterTwo_RaidPending>Prepare for the Neo-Shenlong flight squadron expected within the next few days, as warned by SortieLion.</MaidnoidAdventures_ChapterTwo_RaidPending>
+  <MaidnoidAdventures_ChapterTwo_RaidActive>Defeat the Neo-Shenlong Trading Company's flight squadron.</MaidnoidAdventures_ChapterTwo_RaidActive>
+  <MaidnoidAdventures_ChapterTwo_ContactPending>SortieLion is restoring an ST-02 long-range channel from the squadron's command logs.</MaidnoidAdventures_ChapterTwo_ContactPending>
+  <MaidnoidAdventures_ChapterTwo_Complete>The flight squadron was defeated and the ST-02 long-range channel was restored.</MaidnoidAdventures_ChapterTwo_Complete>
+
+  <MaidnoidAdventures_ChapterTwo_BriefingLabel>Flight squadron approach signal</MaidnoidAdventures_ChapterTwo_BriefingLabel>
+  <MaidnoidAdventures_ChapterTwo_BriefingText>In response to the local frontline readiness signal, a small Neo-Shenlong flight squadron has turned toward the colony.\n\n“Chasing flying girls around on foot is exactly what they want. Hold your cover and cut them down when they descend. Once this is over, we can open the next channel.”\n\nThe squadron is expected within the next few days. SortieLion begins checking the colony's firing positions.</MaidnoidAdventures_ChapterTwo_BriefingText>
+  <MaidnoidAdventures_ChapterTwo_RaidLabel>Neo-Shenlong flight squadron</MaidnoidAdventures_ChapterTwo_RaidLabel>
+  <MaidnoidAdventures_ChapterTwo_RaidText>A flight squadron belonging to {0} is entering the colony. It consists of eight armed Shurike copies and eight armed Honeywing copies.\n\nUse cover and concentrated fire to catch each unit when it lands or enters a firing lane.</MaidnoidAdventures_ChapterTwo_RaidText>
+
+</LanguageData>

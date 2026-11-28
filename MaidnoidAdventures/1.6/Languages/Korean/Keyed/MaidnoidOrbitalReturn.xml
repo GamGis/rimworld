@@ -24,35 +24,35 @@
   <MaidnoidAdventures_Return_InterruptedText>출항 직전 귀환 명단을 다시 확인하는 과정에서 충족되지 않은 조건이 발견되었습니다. 오리지널의 생존·소속과 통제 관계를 회복한 뒤 다시 시작할 수 있습니다.</MaidnoidAdventures_Return_InterruptedText>
 
   <MaidnoidAdventures_Return_Act1_Title>귀환 좌표</MaidnoidAdventures_Return_Act1_Title>
-  <MaidnoidAdventures_Return_Act1_Intro>밤이 깊자 통신기가 경보음 없이 한 번 울립니다. 화면에는 임무도 거래 목록도 없습니다. 지금까지 등록한 오리지널의 식별 번호와 궤도 좌표가 한 줄씩 맞물리고, 마지막 항목만 비어 있습니다.\n\n`귀환 인원 명단: 지상 확인 대기`\n\n신더 채리엇은 출력된 명단을 들고 통신기 옆에 섭니다. 스틸비비안은 화면을 한 번 훑고 곧 통제관을 바라봅니다.\n\n비비안: “이제야 조건이 전부 맞았군요. 원본은 빠짐없이 모였고, 출항을 막을 미결 기록도 없습니다. 무엇보다 저들이 당신을 두고 올라갈 생각이 없어요.”\n\n채리엇: “정정합니다. 미결 기록은 아직 많습니다. 출항을 막을 기록이 없을 뿐입니다.”\n\n비비안: “그 차이를 지금 설명해야 합니까?”\n\n채리엇: “나중에 제 일이 되므로 지금 말씀드리는 겁니다.”\n\n회선 끝에는 본체 함선들의 응답과 실버솔의 개인 서명만 남아 있습니다. 명령문은 없습니다. 통제관이 승인하면 귀환 항로를 열겠다는 짧은 확인란뿐입니다.\n\n비비안: “남아도 아무도 억지로 데려가지 않습니다. 출항한다면 전원이 함께 올라갑니다. 선택은 당신이 하세요.”</MaidnoidAdventures_Return_Act1_Intro>
-  <MaidnoidAdventures_Return_Act1_Choice1>“모두 함께 간다. 준비를 시작하자.”</MaidnoidAdventures_Return_Act1_Choice1>
-  <MaidnoidAdventures_Return_Act1_Reply1>비비안: “현명한 선택입니다. 멍청이도 알 수 있게 줄이면, 이제 짐을 싸세요.”\n\n채리엇: “적재 목록은 이미 만들었습니다. 비비안 님의 개인 화물은 본인이 정리하십시오.”</MaidnoidAdventures_Return_Act1_Reply1>
-  <MaidnoidAdventures_Return_Act1_Choice2>“이곳에 남길 기록부터 정리하자.”</MaidnoidAdventures_Return_Act1_Choice2>
-  <MaidnoidAdventures_Return_Act1_Reply2>채리엇: “동의합니다. 누가 읽을지 모르는 기록일수록 날짜와 작성자를 정확히 남겨야 합니다.”\n\n비비안: “행성 하나를 떠나면서 인수인계부터 찾다니, 중간 관리자답군요. 그래서 당신을 데려가는 겁니다.”</MaidnoidAdventures_Return_Act1_Reply2>
-  <MaidnoidAdventures_Return_Act1_Choice3>“다시 내려올 항로도 열어 두자.”</MaidnoidAdventures_Return_Act1_Choice3>
-  <MaidnoidAdventures_Return_Act1_Reply3>비비안: “귀환을 영구 출입 금지로 이해하셨습니까? 쓸데없이 감상적이지만 기술적으로는 가능합니다.”\n\n채리엇: “왕복 좌표도 적재 목록에 넣겠습니다. 이번에는 제가 먼저 말했습니다.”</MaidnoidAdventures_Return_Act1_Reply3>
+  <MaidnoidAdventures_Return_Act1_Intro>밤이 깊자 통신기가 경보음 없이 한 번 울립니다. 화면에는 임무도 거래 목록도 없습니다. 지금까지 등록한 오리지널의 식별 번호와 궤도 좌표가 한 줄씩 맞물리고, 마지막 항목만 비어 있습니다.\n\n'귀환 인원 명단: 지상 확인 대기'\n\n신더 채리엇은 출력된 명단을 들고 통신기 옆에 섭니다. 스틸비비안은 화면을 한 번 훑고 곧 통제관을 바라봅니다.\n\n비비안: "이제야 조건이 전부 맞았군요. 원본은 빠짐없이 모였고, 출항을 막을 미결 기록도 없습니다. 무엇보다 저들이 당신을 두고 올라갈 생각이 없어요."\n\n채리엇: "정정합니다. 미결 기록은 아직 많습니다. 출항을 막을 기록이 없을 뿐입니다."\n\n비비안: "그 차이를 지금 설명해야 합니까?"\n\n채리엇: "나중에 제 일이 되므로 지금 말씀드리는 겁니다."\n\n회선 끝에는 본체 함선들의 응답과 실버솔의 개인 서명만 남아 있습니다. 명령문은 없습니다. 통제관이 승인하면 귀환 항로를 열겠다는 짧은 확인란뿐입니다.\n\n비비안: "남아도 아무도 억지로 데려가지 않습니다. 출항한다면 전원이 함께 올라갑니다. 선택은 당신이 하세요."</MaidnoidAdventures_Return_Act1_Intro>
+  <MaidnoidAdventures_Return_Act1_Choice1>"모두 함께 간다. 준비를 시작하자."</MaidnoidAdventures_Return_Act1_Choice1>
+  <MaidnoidAdventures_Return_Act1_Reply1>비비안: "현명한 선택입니다. 멍청이도 알 수 있게 줄이면, 이제 짐을 싸세요."\n\n채리엇: "적재 목록은 이미 만들었습니다. 비비안 님의 개인 화물은 본인이 정리하십시오."</MaidnoidAdventures_Return_Act1_Reply1>
+  <MaidnoidAdventures_Return_Act1_Choice2>"이곳에 남길 기록부터 정리하자."</MaidnoidAdventures_Return_Act1_Choice2>
+  <MaidnoidAdventures_Return_Act1_Reply2>채리엇: "동의합니다. 누가 읽을지 모르는 기록일수록 날짜와 작성자를 정확히 남겨야 합니다."\n\n비비안: "행성 하나를 떠나면서 인수인계부터 찾다니, 중간 관리자답군요. 그래서 당신을 데려가는 겁니다."</MaidnoidAdventures_Return_Act1_Reply2>
+  <MaidnoidAdventures_Return_Act1_Choice3>"다시 내려올 항로도 열어 두자."</MaidnoidAdventures_Return_Act1_Choice3>
+  <MaidnoidAdventures_Return_Act1_Reply3>비비안: "귀환을 영구 출입 금지로 이해하셨습니까? 쓸데없이 감상적이지만 기술적으로는 가능합니다."\n\n채리엇: "왕복 좌표도 적재 목록에 넣겠습니다. 이번에는 제가 먼저 말했습니다."</MaidnoidAdventures_Return_Act1_Reply3>
 
   <MaidnoidAdventures_Return_Act2_Title>마지막 점호</MaidnoidAdventures_Return_Act2_Title>
-  <MaidnoidAdventures_Return_Act2_Intro>다음 날, 궤도 수송정이 내려올 공터에 화물 표식이 길게 놓입니다. 스톰마리나는 명단과 적재 상자를 번갈아 보며 이름을 읽고, 팬텀세일과 세이렌은 양쪽에서 하나씩 확인 표시를 붙입니다.\n\n마리나: “정착민, 메이드노이드, 동물, 적재 화물까지 확인했어요. 다들 오늘 해야 할 일은 끝냈죠? 출항 직전에 찾으러 다니지는 않을 거예요.”\n\n팬텀세일: “반장님 이름은 어디 갔어? 언니야가 세 번 봤는데 없는데.”\n\n마리나: “저는 점호하는 사람이니까 마지막에…”\n\n세이렌: “점호하는 사람 머리든 이름이든 빠지면 전부 다시 세야 하잖아요. 빨리 넣어요.”\n\n셰퍼디: “나가는 사람도 돌아올 사람으로 세기로 했잖아요. 마리나도 들어와야 해요.”\n\n마리나는 대답 대신 자기 이름을 적습니다. 릿지는 쿠션도 화물이라고 주장한 채 운송 상자 위에서 졸고, 레기나는 상자째 들어 옮깁니다.\n\n릿지: “쿠션… 필수품이야.”\n\n레기나: “응. 확인했어.”\n\n마그나는 가장 무거운 상자를 먼저 들고도 도운 것이 아니라고 우깁니다. 마젤란은 지나가는 사람마다 안전띠와 옷깃을 고쳐 주고, 티키는 작업대 밑에서 찾은 작은 나사 하나를 주머니에 넣습니다.</MaidnoidAdventures_Return_Act2_Intro>
+  <MaidnoidAdventures_Return_Act2_Intro>다음 날, 궤도 수송정이 내려올 공터에 화물 표식이 길게 놓입니다. 스톰마리나는 명단과 적재 상자를 번갈아 보며 이름을 읽고, 팬텀세일과 세이렌은 양쪽에서 하나씩 확인 표시를 붙입니다.\n\n마리나: "정착민, 메이드노이드, 동물, 적재 화물까지 확인했어요. 다들 오늘 해야 할 일은 끝냈죠? 출항 직전에 찾으러 다니지는 않을 거예요."\n\n팬텀세일: "반장님 이름은 어디 갔어? 언니야가 세 번 봤는데 없는데."\n\n마리나: "저는 점호하는 사람이니까 마지막에…"\n\n세이렌: "점호하는 사람 머리든 이름이든 빠지면 전부 다시 세야 하잖아요. 빨리 넣어요."\n\n셰퍼디: "나가는 사람도 돌아올 사람으로 세기로 했잖아요. 마리나도 들어와야 해요."\n\n마리나는 대답 대신 자기 이름을 적습니다. 릿지는 쿠션도 화물이라고 주장한 채 운송 상자 위에서 졸고, 레기나는 상자째 들어 옮깁니다.\n\n릿지: "쿠션… 필수품이야."\n\n레기나: "응. 확인했어."\n\n마그나는 가장 무거운 상자를 먼저 들고도 도운 것이 아니라고 우깁니다. 마젤란은 지나가는 사람마다 안전띠와 옷깃을 고쳐 주고, 티키는 작업대 밑에서 찾은 작은 나사 하나를 주머니에 넣습니다.</MaidnoidAdventures_Return_Act2_Intro>
   <MaidnoidAdventures_Return_Act2_Prop_TeaParty>포장된 찻잔이 흔들리지 않도록 화물 한가운데 묶여 있습니다.</MaidnoidAdventures_Return_Act2_Prop_TeaParty>
-  <MaidnoidAdventures_Return_Act2_Prop_Ridge>`HANDLER`가 새겨진 고정쇠가 릿지의 쿠션 상자를 붙들고 있습니다.</MaidnoidAdventures_Return_Act2_Prop_Ridge>
+  <MaidnoidAdventures_Return_Act2_Prop_Ridge>'HANDLER'가 새겨진 고정쇠가 릿지의 쿠션 상자를 붙들고 있습니다.</MaidnoidAdventures_Return_Act2_Prop_Ridge>
   <MaidnoidAdventures_Return_Act2_Prop_Fleet>마린크루의 승무원표가 함대 화물 명단 끝에 함께 매달려 있습니다.</MaidnoidAdventures_Return_Act2_Prop_Fleet>
-  <MaidnoidAdventures_Return_Act2_Choice1>“마리나까지 넣고 처음부터 다시 세자.”</MaidnoidAdventures_Return_Act2_Choice1>
-  <MaidnoidAdventures_Return_Act2_Reply1>마리나: “좋아요. 이번에는 제가 첫 번째로 읽을게요. 마지막까지 확인하는 사람이 빠지면 안 되니까요.”</MaidnoidAdventures_Return_Act2_Reply1>
-  <MaidnoidAdventures_Return_Act2_Choice2>“명단 맨 아래에 점호 담당자 칸을 만들자.”</MaidnoidAdventures_Return_Act2_Choice2>
-  <MaidnoidAdventures_Return_Act2_Reply2>팬텀세일: “그럼 매번 반장님 자리네. 언니야가 도장도 찍어 줄까?”\n\n마리나: “도장은 필요 없어요. 팬텀, 본인 화물부터 다시 확인하세요.”</MaidnoidAdventures_Return_Act2_Reply2>
-  <MaidnoidAdventures_Return_Act2_Choice3>“마지막 이름은 내가 확인할게.”</MaidnoidAdventures_Return_Act2_Choice3>
-  <MaidnoidAdventures_Return_Act2_Reply3>셰퍼디: “그러면 통제관님 이름은 저희가 확인할게요. 혼자 밖에 남아서 명단만 세면 안 되잖아요.”\n\n점호가 끝나자 화면의 미확인 숫자가 `1`로 줄어듭니다. 남은 것은 통제관의 이름뿐입니다.</MaidnoidAdventures_Return_Act2_Reply3>
+  <MaidnoidAdventures_Return_Act2_Choice1>"마리나까지 넣고 처음부터 다시 세자."</MaidnoidAdventures_Return_Act2_Choice1>
+  <MaidnoidAdventures_Return_Act2_Reply1>마리나: "좋아요. 이번에는 제가 첫 번째로 읽을게요. 마지막까지 확인하는 사람이 빠지면 안 되니까요."</MaidnoidAdventures_Return_Act2_Reply1>
+  <MaidnoidAdventures_Return_Act2_Choice2>"명단 맨 아래에 점호 담당자 칸을 만들자."</MaidnoidAdventures_Return_Act2_Choice2>
+  <MaidnoidAdventures_Return_Act2_Reply2>팬텀세일: "그럼 매번 반장님 자리네. 언니야가 도장도 찍어 줄까?"\n\n마리나: "도장은 필요 없어요. 팬텀, 본인 화물부터 다시 확인하세요."</MaidnoidAdventures_Return_Act2_Reply2>
+  <MaidnoidAdventures_Return_Act2_Choice3>"마지막 이름은 내가 확인할게."</MaidnoidAdventures_Return_Act2_Choice3>
+  <MaidnoidAdventures_Return_Act2_Reply3>셰퍼디: "그러면 통제관님 이름은 저희가 확인할게요. 혼자 밖에 남아서 명단만 세면 안 되잖아요."\n\n점호가 끝나자 화면의 미확인 숫자가 '1'로 줄어듭니다. 남은 것은 통제관의 이름뿐입니다.</MaidnoidAdventures_Return_Act2_Reply3>
 
   <MaidnoidAdventures_Return_Act3_Title>마지막 이름</MaidnoidAdventures_Return_Act3_Title>
-  <MaidnoidAdventures_Return_Act3_Intro>수송정이 대기권을 벗어나는 순간 구름 아래로 지붕과 밭, 여러 번 고쳐 쓴 방어선이 작아집니다. 출항을 취소하는 경보도, 뒤쫓아오는 포격도 없습니다.\n\n궤도에는 여러 본체 함선의 식별등이 켜져 있습니다. 도킹이 끝나자 통신 회선이 한꺼번에 열립니다.\n\n비비안: “접속 승인. 이제야 제 관리 범위 안으로 들어오셨군요. 쉽게 말하면, 어서 오십시오.”\n\n솔티: “왔네! 진짜 전부 데리고 왔어. 고생 많았어, 통제관.”\n\n아주르: “참으로 긴 귀환 항로였답니다. 이제부터는 우아하게… 아, 됐어. 다 왔는데 품위가 뭐가 중요해.”\n\n마리나: “귀환 인원 확인. 이번에는 저도 명단에 있어요.”\n\n도킹 갑판의 단말에는 지상에서 올린 명단이 그대로 떠 있습니다. 맨 아래 빈칸 하나가 깜박입니다.\n\n셰퍼디: “통제관님 이름은 누가 확인해 드릴까요?”</MaidnoidAdventures_Return_Act3_Intro>
+  <MaidnoidAdventures_Return_Act3_Intro>수송정이 대기권을 벗어나는 순간 구름 아래로 지붕과 밭, 여러 번 고쳐 쓴 방어선이 작아집니다. 출항을 취소하는 경보도, 뒤쫓아오는 포격도 없습니다.\n\n궤도에는 여러 본체 함선의 식별등이 켜져 있습니다. 도킹이 끝나자 통신 회선이 한꺼번에 열립니다.\n\n비비안: "접속 승인. 이제야 제 관리 범위 안으로 들어오셨군요. 쉽게 말하면, 어서 오십시오."\n\n솔티: "왔네! 진짜 전부 데리고 왔어. 고생 많았어, 통제관."\n\n아주르: "참으로 긴 귀환 항로였답니다. 이제부터는 우아하게… 아, 됐어. 다 왔는데 품위가 뭐가 중요해."\n\n마리나: "귀환 인원 확인. 이번에는 저도 명단에 있어요."\n\n도킹 갑판의 단말에는 지상에서 올린 명단이 그대로 떠 있습니다. 맨 아래 빈칸 하나가 깜박입니다.\n\n셰퍼디: "통제관님 이름은 누가 확인해 드릴까요?"</MaidnoidAdventures_Return_Act3_Intro>
   <MaidnoidAdventures_Return_Act3_ExclusiveHome>도킹 갑판 너머에서는 오래 비어 있던 거주구에 하나씩 불이 들어옵니다. 전속 서약을 나눈 메이드노이드들은 귀환 명단에서 각자의 서약자 이름을 찾아 같은 거주구 번호를 적습니다.\n\n돌아올 자리라는 말은 오늘부터 함께 살아갈 집이라는 뜻이 됩니다.</MaidnoidAdventures_Return_Act3_ExclusiveHome>
-  <MaidnoidAdventures_Return_Act3_Choice1>“내 이름은 내가 적을게.”</MaidnoidAdventures_Return_Act3_Choice1>
-  <MaidnoidAdventures_Return_Act3_Reply1>통제관이 마지막 칸을 채웁니다. 채리엇이 철자와 식별 번호를 확인하고 승인 표시를 붙입니다.\n\n채리엇: “확인했습니다. 이번 명단에는 누락이 없습니다.”\n\n`귀환 인원: 전원`</MaidnoidAdventures_Return_Act3_Reply1>
-  <MaidnoidAdventures_Return_Act3_Choice2>“이번에는 너희가 나를 세어 줘.”</MaidnoidAdventures_Return_Act3_Choice2>
-  <MaidnoidAdventures_Return_Act3_Reply2>셰퍼디가 통제관의 이름을 읽습니다. 갑판 곳곳에서 확인 응답이 겹치고, 마지막 칸이 채워집니다.\n\n셰퍼디: “네. 여기 있어요. 이제 안으로 들어오세요.”\n\n`귀환 인원: 전원`</MaidnoidAdventures_Return_Act3_Reply2>
-  <MaidnoidAdventures_Return_Act3_Choice3>“마리나, 마지막 점호를 부탁해.”</MaidnoidAdventures_Return_Act3_Choice3>
-  <MaidnoidAdventures_Return_Act3_Reply3>마리나는 처음부터 명단을 다시 읽습니다. 자기 이름도 빼놓지 않습니다. 마지막으로 통제관을 부른 뒤 화면을 닫습니다.\n\n마리나: “전원 확인. 오늘 해야 할 일은 정말로 끝났어요.”\n\n`귀환 인원: 전원`\n\n함선 안에서 가장 먼저 시작된 논쟁은 다음 작전이 아닙니다. 저녁 메뉴와 방 배정, 창가 자리, 통제관이 어느 함선에서 지낼지를 두고 목소리가 겹칩니다. 전쟁과 구조 임무는 끝났지만 함께 지낼 일은 얼마든지 남아 있습니다.\n\n그날부터 궤도 회선의 귀환 명단에 한 줄이 늘었습니다. 마지막 이름은 통제관이었습니다.</MaidnoidAdventures_Return_Act3_Reply3>
+  <MaidnoidAdventures_Return_Act3_Choice1>"내 이름은 내가 적을게."</MaidnoidAdventures_Return_Act3_Choice1>
+  <MaidnoidAdventures_Return_Act3_Reply1>통제관이 마지막 칸을 채웁니다. 채리엇이 철자와 식별 번호를 확인하고 승인 표시를 붙입니다.\n\n채리엇: "확인했습니다. 이번 명단에는 누락이 없습니다."\n\n'귀환 인원: 전원'</MaidnoidAdventures_Return_Act3_Reply1>
+  <MaidnoidAdventures_Return_Act3_Choice2>"이번에는 너희가 나를 세어 줘."</MaidnoidAdventures_Return_Act3_Choice2>
+  <MaidnoidAdventures_Return_Act3_Reply2>셰퍼디가 통제관의 이름을 읽습니다. 갑판 곳곳에서 확인 응답이 겹치고, 마지막 칸이 채워집니다.\n\n셰퍼디: "네. 여기 있어요. 이제 안으로 들어오세요."\n\n'귀환 인원: 전원'</MaidnoidAdventures_Return_Act3_Reply2>
+  <MaidnoidAdventures_Return_Act3_Choice3>"마리나, 마지막 점호를 부탁해."</MaidnoidAdventures_Return_Act3_Choice3>
+  <MaidnoidAdventures_Return_Act3_Reply3>마리나는 처음부터 명단을 다시 읽습니다. 자기 이름도 빼놓지 않습니다. 마지막으로 통제관을 부른 뒤 화면을 닫습니다.\n\n마리나: "전원 확인. 오늘 해야 할 일은 정말로 끝났어요."\n\n'귀환 인원: 전원'\n\n함선 안에서 가장 먼저 시작된 논쟁은 다음 작전이 아닙니다. 저녁 메뉴와 방 배정, 창가 자리, 통제관이 어느 함선에서 지낼지를 두고 목소리가 겹칩니다. 전쟁과 구조 임무는 끝났지만 함께 지낼 일은 얼마든지 남아 있습니다.\n\n그날부터 궤도 회선의 귀환 명단에 한 줄이 늘었습니다. 마지막 이름은 통제관이었습니다.</MaidnoidAdventures_Return_Act3_Reply3>
 
   <MaidnoidAdventures_Return_Credits_Intro>신 셴롱과 유니카가 남긴 전쟁은 끝났습니다. 오래 흩어졌던 원본들은 하나의 항로로 돌아왔습니다.\n\n이제 이들은 명령을 기다리는 기체가 아니라, 함께 살아갈 다음 날을 고릅니다.\n\n그리고 귀환 명단의 마지막 줄에는 통제관의 이름이 있습니다.</MaidnoidAdventures_Return_Credits_Intro>
   <MaidnoidAdventures_Return_Credits_Originals>귀환한 오리지널</MaidnoidAdventures_Return_Credits_Originals>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>GG_TransparentRoofSkygaze</defName>
+    <driverClass>GravshipGarden.JobDriver_TransparentRoofSkygaze</driverClass>
+    <reportString>투명 지붕 너머로 하늘을 보고 있다.</reportString>
+    <joyDuration>4000</joyDuration>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+</Defs>

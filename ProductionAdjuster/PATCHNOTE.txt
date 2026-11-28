@@ -1,0 +1,69 @@
+[h1]2026-10-17 · 기버 허브티 처리 개선 / Giver tea tick optimization[/h1]
+
+[b]한국어[/b]
+[list]
+[*]기버의 약초가 갱신되는 250틱 주기에 맞춰, 나머지 틱의 유대·배율 조회와 전후 약초량 읽기를 생략합니다.
+[*]채집 배율, 약초 소모, 우림 시간과 한 번에 나오는 6잔은 그대로입니다. 우유·양털·알·기타 생산 규칙과 기존 설정도 변경하지 않습니다.
+[*]1.6·1.7 공용 DLL을 유지합니다. 실제 게임 속도의 향상 폭은 아직 측정하지 않았습니다.
+[/list]
+
+[b]English[/b]
+[list]
+[*]Aligns Giver tea adjustment checks with the original 250-tick herb update interval, skipping eligibility/multiplier lookups and before/after herb reads on other ticks.
+[*]Gathering multipliers, herb consumption, brewing duration and six-cup batches are unchanged. Other production rules and saved settings are preserved.
+[*]Retains the shared 1.6/1.7 DLL. No live-game TPS improvement has been measured yet.
+[/list]
+
+[hr][/hr]
+
+[h1]소수 배율이 적용되지 않던 문제 수정과 성능 개선[/h1]
+
+[b]한국어[/b]
+
+[h2]버전 지원[/h2]
+
+[list]
+[*]1.6 지원을 유지하면서 1.7 언스테이블 지원 표기와 버전 폴더를 추가했습니다.
+[/list]
+
+[h2]수정[/h2]
+
+[list]
+[*][b]생산 주기 배율을 2배 미만으로 설정하면 아무 효과가 없던 문제를 고쳤습니다.[/b] 알, 우유, 양털처럼 주기마다 생산하는 대상에서 1.5배 같은 값을 넣어도 실제로는 1배와 같았습니다. 내부 계산이 매 틱 반올림을 하면서 2배 미만은 전부 0으로 깎여 나갔기 때문입니다. 이제 주기 단위로 모아서 계산하므로 1.1배나 1.5배도 설정한 대로 반영됩니다. 2배 이상 설정의 총량은 종전과 같습니다.
+[/list]
+
+[h2]성능[/h2]
+
+[list]
+[*]매 틱 돌던 계산을 정리했습니다. 배율이 기본값 1배여서 아무 일도 하지 않는 저장에서도 비용이 계속 나가던 경로를 없앴습니다.
+[*]설정을 찾을 때마다 문자열을 새로 만들고 사전을 두 번 뒤지던 부분을 한 번으로 줄이고, 자주 쓰는 배율은 따로 담아 둡니다. 설정을 바꾸면 즉시 갱신됩니다.
+[*]생산 건물의 속도 계산을 다른 생산 보정과 같은 주기로 맞췄습니다. 결과는 같고 계산 횟수만 줄어듭니다.
+[/list]
+
+기능과 설정 화면은 그대로입니다. 저장한 설정도 그대로 유지됩니다.
+
+[hr][/hr]
+
+[b]English[/b]
+
+[h2]Version support[/h2]
+
+[list]
+[*]Added the 1.7 unstable support tag and version folder while retaining 1.6 support.
+[/list]
+
+[h2]Fix[/h2]
+
+[list]
+[*][b]Fixed production interval multipliers below 2x doing nothing.[/b] For anything produced on an interval, such as eggs, milk, and wool, a value like 1.5x behaved exactly like 1x. The old code rounded the bonus every tick, and anything under 2x rounded down to zero. The bonus is now accumulated per interval, so 1.1x and 1.5x apply as configured. Totals for 2x and above are unchanged.
+[/list]
+
+[h2]Performance[/h2]
+
+[list]
+[*]Cleaned up work that ran every tick. Saves left at the default 1x no longer pay for a calculation that does nothing.
+[*]Setting lookups no longer build a string and search the dictionary twice each time. Frequently used multipliers are cached, and the cache refreshes the moment you change a setting.
+[*]Producer building speed is now recalculated on the same interval as the other production bonuses. Same result, fewer calculations.
+[/list]
+
+Features and the settings window are unchanged, and your saved settings carry over.

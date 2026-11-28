@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_TransferCreativity</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_TransferCreativity</driverClass>
+    <reportString>창작 영감을 전달하는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+</Defs>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 설정 문서 책. 조합형 제목·설명 대신 고정된 문서 한 편을 담는다.
+       문서마다 ThingDef 를 하나씩 두어 어디서 얻는지와 효과를 따로 정한다.
+
+       이야기 진행 전에 스포일러가 새지 않도록 무작위 획득 경로 세 곳을 모두 막는다.
+       - 무작위 책 생성(BookUtility.MakeBook): CompProperties_Book.pickWeight 를 가중치로 뽑으므로 0.
+       - 정착지 상인 재고(StockGenerator_Category Books): tradeability.TraderCanSell() 을 보므로
+         Sellable. 상인이 팔지는 않지만 플레이어가 파는 것은 막지 않는다.
+       - 퀘스트 보상(BookBase 의 thingSetMakerTags RewardStandardMidFreq): 상속을 끊는다.
+       얻는 경로는 장 보상이나 현장 전리품으로 따로 연결한다.
+
+       연구 보너스는 쓰지 않는다. 바닐라 설계도도 기계공학 연구를 일부러 제외하며,
+       실버테크 문서가 칩 분석 관문을 건너뛰게 만들면 안 된다. -->
+
+  <ThingDef Name="MaidnoidAdventures_LoreDocumentBase" ParentName="BookBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Item/Book/Schematic/Schematic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.8</drawSize>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Schematic/Schematic</uiIconPath>
+    <statBases>
+      <MarketValue>200</MarketValue>
+    </statBases>
+    <tradeability>Sellable</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <thingSetMakerTags Inherit="False" />
+  </ThingDef>
+
+  <!-- 신더 채리엇의 주간 업무 보고서.
+       근거(SILVERSOL_SOURCE_LORE.md, SILVERSOL_TIMELINE.md, LORE_QUESTIONS.md 원작자 직접 답변):
+       최초의 비비안스폰, 약 1천 년 전 종이 운반·복사기 조작에서 출발, 비비안 직속 경호실 리더,
+       대장 메이드 절반 이상이 서류를 안 해 비비안·채리엇이 떠맡음(디지털은 1초, 종이는 아님),
+       비비안스폰이 보고 듣는 것은 비비안에게 실시간 전달, "억울하면 직접 하십시오",
+       그레이스 릿지의 최애 자리는 비비안 집무실 왼쪽 끝 구석,
+       솔티와 비비안의 전 재산 내기(깡통 7개 대 200개). -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_ChariotReport</defName>
+    <label>신더 채리엇의 업무 보고서</label>
+    <description>비비안 직속 경호실에서 작성한 주간 업무 보고서입니다. 사무적인 문장 사이로 오래 일한 중간 관리자의 사정이 새어 나옵니다.</description>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_ChariotReport</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_ChariotReport</descriptionMaker>
+        <ageYearsRange>5~300</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Intellectual>1</Intellectual>
+              <Social>0.6</Social>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 1장 1편 보상. 솔티라이언의 코어 되사기 수첩.
+       근거: 전 재산 내기(리볼버 7 대 폭발탄 200), 빚을 갚으려 라이언하트 서브코어를 헐값에 대량 매각한 뒤
+       은하 곳곳에서 되사는 중, 원래 코드네임 거북이, 사진 찍기, 서류 업무로부터 도망,
+       밝은 여고생 말투와 가끔 쓰는 인터넷 줄임말. 개인 수첩이라 기술 대신 독서 즐거움을 준다. -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_SortieCoreNotebook</defName>
+    <label>솔티라이언의 코어 되사기 수첩</label>
+    <description>솔티라이언이 들고 다니던 작은 수첩입니다. 표지의 사자 스티커 아래로 거북이 그림이 비칩니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Novel/Novel</texPath>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Novel/Novel</uiIconPath>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_SortieCoreNotebook</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_SortieCoreNotebook</descriptionMaker>
+        <ageYearsRange>1~100</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="BookOutcomeProperties_JoyFactorModifier" />
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 2장 1편 보상. 아주르트레일의 파견 경비 정산서.
+       근거: 제2 메이드장, 보급·정찰 비행, 원본 파견 세 갈래(폐허 보급품 수집, 상단 설득·유도, 의뢰 수집),
+       한가할 때 청소·육아, 물질 집착과 두둑한 보수면 비상식적 부탁도 수행,
+       우아한 언니 연기가 흥분하면 무너지는 말투, 사소한 승부욕. 검토자는 서류를 떠맡는 채리엇.
+       2장 이후 사건(002 중대, 셰퍼디, 대거 레이븐)은 쓰지 않는다. -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_AzurExpenseClaim</defName>
+    <label>아주르트레일의 파견 경비 정산서</label>
+    <description>아주르트레일이 제출한 파견 경비 정산서입니다. 항목마다 검토자의 짧은 의견이 붙어 있습니다.</description>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_AzurExpenseClaim</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_AzurExpenseClaim</descriptionMaker>
+        <ageYearsRange>1~100</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Social>0.8</Social>
+              <Intellectual>0.4</Intellectual>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 4장 2편 보상. 핸들러 앞 작업 요청서 묶음.
+       근거: ST-07 그레이스 릿지, 제련·가공·수리·발명 담당, 직접 지정하지 않으면 도망가지만 손대면 빠르게 완성,
+       발명품의 "핸들러" 서명, 기술 이야기에는 말이 빨라짐, 집무실 구석 쿠션,
+       ST-07·ST-09 의 초월공학 에너지 병기 공동 역설계(레이븐 커스텀), 초코 음료(원작자 긍정 아이디어),
+       힘 빠진 짧은 반말. -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_GraceRequestSlips</defName>
+    <label>핸들러 앞 작업 요청서 묶음</label>
+    <description>그레이스 릿지의 작업장 쿠션 아래에서 나온 요청서 묶음입니다. 요청마다 짧은 답이 적혀 있습니다.</description>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_GraceRequestSlips</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_GraceRequestSlips</descriptionMaker>
+        <ageYearsRange>1~40</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Crafting>1</Crafting>
+              <Intellectual>0.4</Intellectual>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 5장 5편 보상. 마젤란의 이름 명부.
+       근거: PA-02, 구식 "모성애" 모듈(당시 이미 육아 모듈이 따로 있어 진짜 성격은 의문으로 남김),
+       누구든 아들딸로 여기고 항상 이름으로 부름, 실버솔을 "은솔"이라 부르며 넥타이를 바로잡아 줌,
+       ST-03 과 가동 기간 합산 5천 년 초과, 과묵한 레기나, 서류에서 도망치는 솔티와 떠맡는 채리엇,
+       부사장 비비안. 실버솔은 짧은 언급으로만 둔다. 최근 50년 안에 건조된 그레이스는 넣지 않는다. -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_MagellanNameRegister</defName>
+    <label>마젤란의 이름 명부</label>
+    <description>PA-02 마젤란이 손으로 적은 이름 명부입니다. 표지에 단정한 글씨로 "우리 아이들"이라고 적혀 있습니다.</description>
+    <graphicData>
+      <texPath>Things/Item/Book/Novel/Novel</texPath>
+    </graphicData>
+    <uiIconPath>Things/Item/Book/Novel/Novel</uiIconPath>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_MagellanNameRegister</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_MagellanNameRegister</descriptionMaker>
+        <ageYearsRange>100~1000</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Novel/Novel_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Social>1</Social>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- P장 5편 A 보상. 전용 총 각인 수정 의뢰서.
+       근거: ST-05 개척 함대 함장, "스톰"을 촌스럽게 여겨 풀네임을 싫어함, 전용 총의 "스톰" 부분이 거친
+       스크래치로 지워져 있음, 팬텀세일이 "마리"라고 부르며 놀림, 반장 같은 꼼꼼함과 상대가 오늘 할 일을
+       끝냈는지 점검하는 버릇. -->
+  <ThingDef ParentName="MaidnoidAdventures_LoreDocumentBase">
+    <defName>MaidnoidAdventures_LoreDocument_MarinaEngravingRequest</defName>
+    <label>전용 총 각인 수정 의뢰서</label>
+    <description>ST-05 마리나가 제출한 전용 총 각인 수정 의뢰서입니다. 같은 양식이 여러 장 겹쳐 철해져 있습니다.</description>
+    <comps>
+      <li Class="CompProperties_Book">
+        <nameMaker>MaidnoidAdventures_Namer_MarinaEngravingRequest</nameMaker>
+        <descriptionMaker>MaidnoidAdventures_Description_MarinaEngravingRequest</descriptionMaker>
+        <ageYearsRange>1~100</ageYearsRange>
+        <pickWeight>0</pickWeight>
+        <openGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Open</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>0.7</drawSize>
+        </openGraphic>
+        <verticalGraphic>
+          <texPath>Things/Item/Book/Schematic/Schematic_Vertical</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <addTopAltitudeBias>true</addTopAltitudeBias>
+        </verticalGraphic>
+        <doers>
+          <li Class="MaidnoidAdventures.BookOutcomeProperties_MaidnoidFixedSkillExp">
+            <skills>
+              <Intellectual>0.8</Intellectual>
+            </skills>
+          </li>
+        </doers>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

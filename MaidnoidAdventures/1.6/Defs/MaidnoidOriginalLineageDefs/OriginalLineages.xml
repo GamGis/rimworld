@@ -152,6 +152,7 @@
     <defName>MaidnoidOriginal_RedKnight</defName>
     <label>레드나이트</label>
     <forms><li>Mech_RedKnight</li></forms>
+    <requiredForEnding>false</requiredForEnding>
   </MaidnoidAdventures.MaidnoidOriginalLineageDef>
   <MaidnoidAdventures.MaidnoidOriginalLineageDef MayRequire="silversol.magna">
     <defName>MaidnoidOriginal_Katya</defName>

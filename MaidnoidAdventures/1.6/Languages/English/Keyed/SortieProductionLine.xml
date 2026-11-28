@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieProduction_Complete>The local deployment of the mass-produced Lionheart units has been approved.</MaidnoidAdventures_SortieProduction_Complete>
-  <MaidnoidAdventures_SortieProduction_NeedMechanitor>A mechlink bearer or powered silvertech remote link relay is required.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
+  <MaidnoidAdventures_SortieProduction_NeedMechanitor>A mechlink bearer is required on the same map.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
   <MaidnoidAdventures_SortieProduction_NeedSortie>SortieLion must be present locally.</MaidnoidAdventures_SortieProduction_NeedSortie>
   <MaidnoidAdventures_SortieProduction_NeedGestator>A powered small mech gestator is required.</MaidnoidAdventures_SortieProduction_NeedGestator>
   <MaidnoidAdventures_SortieProduction_NeedSameMap>Keep SortieLion, a mechlink bearer or relay, and a powered small mech gestator on the same map.</MaidnoidAdventures_SortieProduction_NeedSameMap>
   <MaidnoidAdventures_SortieProduction_Progress>Lionheart local deployment validation: {0}%</MaidnoidAdventures_SortieProduction_Progress>
-  <MaidnoidAdventures_SortieProduction_AwaitingFormation>Dandylion production is open. Gestate two Dandylions and deploy them at the same colony as SortieLion.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
+  <MaidnoidAdventures_SortieProduction_AwaitingFormation>Dandylion production is open. Gestate one Dandylion and deploy her at the same colony as SortieLion.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
   <MaidnoidAdventures_SortieProduction_DandylionLabel>Dandylion production opened</MaidnoidAdventures_SortieProduction_DandylionLabel>
-  <MaidnoidAdventures_SortieProduction_DandylionText>Validation of the small gestator's maintenance band and local mechlink connection is complete.\n\n“Good. We can wake the cheapest and toughest girls first. Build two Dandys. A unit starts when one opens the door and the other watches her back.”\n\nDandylion production is now authorized. Gestate two Dandylions to complete this mission.</MaidnoidAdventures_SortieProduction_DandylionText>
-  <MaidnoidAdventures_SortieProduction_DebugIssued>Requested the Lionheart production-line quest.</MaidnoidAdventures_SortieProduction_DebugIssued>
-  <MaidnoidAdventures_SortieProduction_DebugIssueFailed>The Lionheart production-line quest could not be issued.</MaidnoidAdventures_SortieProduction_DebugIssueFailed>
+  <MaidnoidAdventures_SortieProduction_DandylionText>Validation of the small gestator's maintenance band and local mechlink connection is complete.\n\n“Good. We can wake the cheapest and toughest girl first. Just build one Dandy for now. Better to get one girl running properly than get greedy from the start, right?”\n\nDandylion production is now authorized. Gestate one Dandylion to complete this mission.</MaidnoidAdventures_SortieProduction_DandylionText>
   <MaidnoidAdventures_SortieProduction_DebugNoQuest>There is no active Lionheart production-line quest.</MaidnoidAdventures_SortieProduction_DebugNoQuest>
 </LanguageData>

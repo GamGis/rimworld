@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Severity mirrors CompDragonExaltation's value (0 to 100). The comp is the only writer. -->
+  <HediffDef>
+    <defName>MW_DragonExaltation</defName>
+    <label>전투의 고양감</label>
+    <description>전투가 이어질수록 회로가 가속되며 쌓이는 고양감입니다. 사람의 아드레날린이 솟구치듯 근접 공격과 움직임을 끌어올리며, 100에 이르면 본래의 용 모습을 해방할 수 있습니다. 전투가 끝나고 10초가 지나면 서서히 가라앉습니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>100</maxSeverity>
+    <defaultLabelColor>(1, 0.62, 0.25)</defaultLabelColor>
+    <stages>
+      <li>
+        <label>평온</label>
+      </li>
+      <li>
+        <minSeverity>25</minSeverity>
+        <label>가속</label>
+        <statFactors>
+          <MeleeDamageFactor>1.1</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.95</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.2</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>50</minSeverity>
+        <label>고양</label>
+        <statFactors>
+          <MeleeDamageFactor>1.2</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.9</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>75</minSeverity>
+        <label>격앙</label>
+        <statFactors>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.85</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.6</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>100</minSeverity>
+        <label>극한</label>
+        <statFactors>
+          <MeleeDamageFactor>1.4</MeleeDamageFactor>
+          <MeleeCooldownFactor>0.8</MeleeCooldownFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>0.8</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>MW_DragonTrueForm</defName>
+    <label>진룡 해방</label>
+    <description>폴리모프를 풀고 본래의 용 모습을 드러낸 상태입니다. 고양감을 태워 강력한 힘을 내며, 그만큼 전력도 빠르게 소모합니다. 고양감이 바닥나거나 쓰러지면 용인 모습으로 돌아옵니다.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1, 0.82, 0.3)</defaultLabelColor>
+    <stages>
+      <li>
+        <statFactors>
+          <MeleeDamageFactor>1.5</MeleeDamageFactor>
+          <IncomingDamageFactor>0.7</IncomingDamageFactor>
+          <MoveSpeed>1.2</MoveSpeed>
+          <MechEnergyUsageFactor>3</MechEnergyUsageFactor>
+        </statFactors>
+        <statOffsets>
+          <ArmorRating_Sharp>0.15</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.3</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- The true form swaps only the pawn kind, so the race, links and bandwidth stay the same. -->
+  <PawnKindDef ParentName="HeavyMechanoidKind">
+    <defName>MW_CaldraTrueForm</defName>
+    <label>진룡 칼드라</label>
+    <race>MW_Caldra</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>600</combatPower>
+    <controlGroupPortraitZoom>1</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/CaldraTrueForm/CaldraTrueForm</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <allowFlip>true</allowFlip>
+          <shaderType>Cutout</shaderType>
+          <drawSize>3.6</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/CaldraTrueForm/CaldraTrueForm</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <allowFlip>true</allowFlip>
+          <shaderType>Cutout</shaderType>
+          <drawSize>3.6</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+  <!-- Same dragon, open mouth from the front. Shown only while the breath warms up and just after. -->
+  <PawnKindDef ParentName="HeavyMechanoidKind">
+    <defName>MW_CaldraTrueFormBreath</defName>
+    <label>진룡 칼드라</label>
+    <race>MW_Caldra</race>
+    <defaultFactionType>PlayerColony</defaultFactionType>
+    <allowInMechClusters>false</allowInMechClusters>
+    <fixedGender>Female</fixedGender>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <combatPower>600</combatPower>
+    <controlGroupPortraitZoom>1</controlGroupPortraitZoom>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/CaldraTrueFormBreath/CaldraTrueFormBreath</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <allowFlip>true</allowFlip>
+          <shaderType>Cutout</shaderType>
+          <drawSize>3.6</drawSize>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/MaidnoidWorks/CaldraTrueFormBreath/CaldraTrueFormBreath</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <allowFlip>true</allowFlip>
+          <shaderType>Cutout</shaderType>
+          <drawSize>3.6</drawSize>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <AbilityDef>
+    <defName>MW_DragonBreath</defName>
+    <label>화룡 브레스</label>
+    <description>진룡 해방 중에만 쓸 수 있습니다. 입에서 끈적한 가연성 화염을 내뿜어 최대 16칸, 끝부분 폭 8칸의 부채꼴을 불태웁니다. 맞은 대상과 바닥에 불이 붙으며, 아군도 휘말릴 수 있습니다.</description>
+    <iconPath>UI/MaidnoidWorks/Talents/DragonBreath</iconPath>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <ai_IsIncendiary>true</ai_IsIncendiary>
+    <hostile>true</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <warmupStartSound>FireSpew_Warmup</warmupStartSound>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>15.9</range>
+      <warmupTime>0.8</warmupTime>
+      <soundCast>FireSpew_Resolve</soundCast>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="MaidnoidWorks.CompProperties_DragonBreath">
+        <range>15.9</range>
+        <lineWidthEnd>8</lineWidthEnd>
+        <filthDef>Filth_FlammableBile</filthDef>
+        <effecterDef>Fire_Spew</effecterDef>
+        <canHitFilledCells>true</canHitFilledCells>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>

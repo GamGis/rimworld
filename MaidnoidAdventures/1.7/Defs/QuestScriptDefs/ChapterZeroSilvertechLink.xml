@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <VEF.Storyteller.QuestChainDef>
+    <defName>MaidnoidAdventures_MainCampaign</defName>
+    <iconPath>Things/Item/Subcorevivian</iconPath>
+    <label>메이드노이드 어드벤처</label>
+    <description>메크링크를 통해 실버테크 개척선단과 접촉하고, 각 부대의 지휘관과 기체를 연속 임무로 해금하는 캠페인입니다.</description>
+  </VEF.Storyteller.QuestChainDef>
+
+  <QuestScriptDef>
+    <defName>MaidnoidAdventures_ChapterZero_SilvertechLink</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <autoAccept>true</autoAccept>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questAvailableLetterDef>NewQuest</questAvailableLetterDef>
+
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->실버테크 회선</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->0장 1편 - 실버테크 회선\n\n목표: 정착지에 전원이 공급되는 통신기와 메크링크 보유자를 두고 총 6시간 회선 동기화\n진행 보상: 비비안 사단 협력 승인, 협상 결과에 따른 지원 기체 합류, 0장 2편 개방\n\n조건이 잠시 끊겨도 이미 모은 동기화 시간은 사라지지 않습니다. 6시간을 채우면 정착지에서 사교가 가장 뛰어난 사람이 자동으로 협상에 나섭니다. 사교 12 이상이면 스틸비비안과 비비안스폰, 5 이상이면 비비안스폰과 비비안 서브코어, 그보다 낮으면 비비안스폰 1기가 합류합니다.\n\n메크링크가 규격 밖의 미약한 기계 신호를 붙잡았습니다. 발신지는 궤도상의 과학선 ST-00. 신호는 계속 치직거리며 끊기고, "실버테크… 기술개발고문… 스틸비비안…"이라는 소개도 군데군데 잘려 들어옵니다. 아직 양방향 통신을 유지할 만큼 회선이 안정적이지 않습니다.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidSignalAlignment">
+          <outSignalComplete>LinkAligned</outSignalComplete>
+          <requiredTicks>15000</requiredTicks>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidBeginVivianNegotiation">
+          <inSignal>LinkAligned</inSignal>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>LinkAligned</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>ST-00 회선 연결</label>
+          <text>통신기의 잡음이 걷히며 궤도상의 과학선과 양방향 회선이 열렸습니다. 스틸비비안이 기다렸다는 듯 협력 조건을 제시합니다.</text>
+        </li>
+
+        <li Class="MaidnoidAdventures.QuestNode_MaidnoidCampaignMilestone">
+          <inSignalSuccess>VivianResolved</inSignalSuccess>
+          <milestone>VivianCorpsUnlocked</milestone>
+        </li>
+
+        <li Class="QuestNode_Letter">
+          <inSignal>VivianResolved</inSignal>
+          <letterDef>PositiveEvent</letterDef>
+          <label>비비안 사단 협력 승인</label>
+          <text>스틸비비안과의 협력 조건이 확정되었습니다. ST-00 회선의 인증 정보가 저장되었으며, 비비안 계열의 후속 임무와 정식 생산선 해금을 진행할 수 있습니다.</text>
+        </li>
+
+        <li Class="QuestNode_End">
+          <inSignal>VivianResolved</inSignal>
+          <outcome>Success</outcome>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+      </nodes>
+    </root>
+
+    <modExtensions>
+      <li Class="VEF.Storyteller.QuestChainExtension">
+        <questChainDef>MaidnoidAdventures_MainCampaign</questChainDef>
+        <isRepeatable>false</isRepeatable>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidScenarioQuestExtension">
+        <requiresMechlink>true</requiresMechlink>
+        <blockedByMilestone>VivianCorpsUnlocked</blockedByMilestone>
+      </li>
+      <li Class="MaidnoidAdventures.MaidnoidQuestDisplayNameExtension">
+        <number>0-1</number>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+</Defs>

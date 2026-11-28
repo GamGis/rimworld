@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>MaidnoidAdventures_SortieCoreResonance</defName>
+    <label>&#xBCF5;&#xAD6C;&#xB41C; &#xB77C;&#xC774;&#xC5B8;&#xD558;&#xD2B8; &#xCF54;&#xC5B4;</label>
+    <description>&#xD68C;&#xC218;&#xB41C; &#xB77C;&#xC774;&#xC5B8;&#xD558;&#xD2B8; &#xC11C;&#xBE0C;&#xCF54;&#xC5B4;&#xAC00; &#xC774; &#xBA54;&#xC774;&#xB4DC;&#xB178;&#xC774;&#xB4DC;&#xC758; &#xC804;&#xD22C; &#xCCB4;&#xACC4;&#xC640; &#xB3D9;&#xAE30;&#xD654;&#xB418;&#xACE0; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;. &#xCF54;&#xC5B4; &#xD558;&#xB098;&#xB9C8;&#xB2E4; &#xC774;&#xB3D9; &#xC18D;&#xB3C4;&#xC640; &#xBC29;&#xC5B4;&#xB825;&#xC774; &#xC870;&#xAE08;&#xC529; &#xD5A5;&#xC0C1;&#xB429;&#xB2C8;&#xB2E4;. &#xD6A8;&#xACFC;&#xB294; &#xAC1C;&#xCCB4;&#xBCC4;&#xB85C; &#xAE30;&#xB85D;&#xB418;&#xBA70; &#xCD5C;&#xB300; &#xC5F4; &#xAC1C;&#xAE4C;&#xC9C0; &#xB204;&#xC801;&#xB429;&#xB2C8;&#xB2E4;.</description>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>10</maxSeverity>
+    <stages>
+      <li><minSeverity>1</minSeverity><statFactors><MoveSpeed>1.01</MoveSpeed><ArmorRating_Blunt>1.01</ArmorRating_Blunt><ArmorRating_Sharp>1.01</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>2</minSeverity><statFactors><MoveSpeed>1.02</MoveSpeed><ArmorRating_Blunt>1.02</ArmorRating_Blunt><ArmorRating_Sharp>1.02</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>3</minSeverity><statFactors><MoveSpeed>1.03</MoveSpeed><ArmorRating_Blunt>1.03</ArmorRating_Blunt><ArmorRating_Sharp>1.03</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>4</minSeverity><statFactors><MoveSpeed>1.04</MoveSpeed><ArmorRating_Blunt>1.04</ArmorRating_Blunt><ArmorRating_Sharp>1.04</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>5</minSeverity><statFactors><MoveSpeed>1.05</MoveSpeed><ArmorRating_Blunt>1.05</ArmorRating_Blunt><ArmorRating_Sharp>1.05</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>6</minSeverity><statFactors><MoveSpeed>1.06</MoveSpeed><ArmorRating_Blunt>1.06</ArmorRating_Blunt><ArmorRating_Sharp>1.06</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>7</minSeverity><statFactors><MoveSpeed>1.07</MoveSpeed><ArmorRating_Blunt>1.07</ArmorRating_Blunt><ArmorRating_Sharp>1.07</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><MoveSpeed>1.08</MoveSpeed><ArmorRating_Blunt>1.08</ArmorRating_Blunt><ArmorRating_Sharp>1.08</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><MoveSpeed>1.09</MoveSpeed><ArmorRating_Blunt>1.09</ArmorRating_Blunt><ArmorRating_Sharp>1.09</ArmorRating_Sharp></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><MoveSpeed>1.10</MoveSpeed><ArmorRating_Blunt>1.10</ArmorRating_Blunt><ArmorRating_Sharp>1.10</ArmorRating_Sharp></statFactors></li>
+    </stages>
+  </HediffDef>
+</Defs>

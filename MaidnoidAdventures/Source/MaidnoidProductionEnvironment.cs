@@ -36,7 +36,7 @@ namespace MaidnoidAdventures
                 }
 
                 bool mapHasMechanitor =
-                    MaidnoidMechlinkRelayUtility.HasCommandEndpoint(map);
+                    MaidnoidChapterZeroUtility.HasPlayerMechlink(map);
                 bool mapHasComms =
                     !requireComms || HasPoweredBuilding(map, CommsConsoleDef);
                 bool mapHasGestator =

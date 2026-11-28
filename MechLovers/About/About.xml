@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Mechanoid Lovers</name>
   <packageId>GG.MechLovers</packageId>
@@ -6,6 +6,7 @@
   <url></url>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>메카노이드를 단순한 도구가 아닌, 정착민과 관계를 맺을 수 있는 존재로 만드는 모드입니다.
 
@@ -27,7 +28,7 @@
    짓지 않아도 알아서 자리를 찾습니다. 바로 안 열리면 두 사람의 징집을 풀고 기다리세요.
 - 성격 시스템: 인격 부여기/재부여기로 메카의 성격 부여·변경
 - 연인 전용 무드와 유대, 기념일
-- 메카끼리, 그리고 정착민과의 사회 상호작용 (설정에서 끌 수 있음)
+- 정착민이 메카에게 건네는 잡담·대화와 호감도 변화, 성격이 있는 메카가 먼저 거는 말 (설정에서 끌 수 있음)
 - 엔딩 동반: 연인 메카를 저온수면관이나 셔틀에 직접 태워 함께 떠날 수 있음
 - 세레브렉스 코어 관련 엔딩 반응
 - 한국어 / 영어 번역(AI) 포함
@@ -60,7 +61,7 @@ This mod was developed with help from Opus 4.8 and GPT 5.5.
    and is not required. If nothing happens, undraft both and give them free time.
 - Personality system: assign or reroll a mech's personality with injectors
 - Lover-specific moods, bonds, and anniversaries
-- Social interactions between mechs and with colonists (can be disabled in settings)
+- Colonists can chat and hold conversations with mechs, with opinion changes, and mechs with a personality start conversations too (can be disabled in settings)
 - Ending companionship: send a mech lover into a cryptosleep casket or shuttle so they leave with you
 - Reactions tied to the Cerebrex core ending
 - Korean / English translation (AI) included
@@ -74,6 +75,8 @@ With RimTalk installed, mechs speak with a persona matching their personality.</
     <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=2009463077</steamWorkshopUrl>
     </li>
     <li>
       <packageId>ludeon.rimworld.biotech</packageId>

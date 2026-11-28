@@ -11,6 +11,10 @@ namespace MechLovers
         public static PawnRelationDef MechLovers_MechBirthParent;
         public static PawnRelationDef MechLovers_MechBirthChild;
 
+        // 메카가 먼저 거는 말
+        public static InteractionDef MechLovers_MechGreeting;
+        public static InteractionDef MechLovers_MechLoverGreeting;
+
         // 사람 쪽 기분
         public static ThoughtDef MechLovers_BecameMechLover;
         public static ThoughtDef MechLovers_LostMechLover;

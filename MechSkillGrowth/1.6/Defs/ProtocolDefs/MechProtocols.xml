@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Animals_Awful</defName>
+    <label>끔찍한 조련</label>
+    <description>조련 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Animals</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Animals</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Animals/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Animals_Poor</defName>
+    <label>나쁜 조련</label>
+    <description>조련 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Animals</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Animals</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Animals/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Animals_Good</defName>
+    <label>좋은 조련</label>
+    <description>조련 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Animals</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Animals</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Animals/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Animals_Great</defName>
+    <label>뛰어난 조련</label>
+    <description>조련 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Animals</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Animals</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Animals/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Artistic_Awful</defName>
+    <label>끔찍한 예술</label>
+    <description>예술 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Artistic</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Artistic</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Artistic/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Artistic_Poor</defName>
+    <label>나쁜 예술</label>
+    <description>예술 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Artistic</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Artistic</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Artistic/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Artistic_Good</defName>
+    <label>좋은 예술</label>
+    <description>예술 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Artistic</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Artistic</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Artistic/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Artistic_Great</defName>
+    <label>뛰어난 예술</label>
+    <description>예술 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Artistic</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Artistic</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Artistic/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Construction_Awful</defName>
+    <label>끔찍한 건설</label>
+    <description>건설 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Construction</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Construction</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Construction/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Construction_Poor</defName>
+    <label>나쁜 건설</label>
+    <description>건설 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Construction</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Construction</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Construction/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Construction_Good</defName>
+    <label>좋은 건설</label>
+    <description>건설 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Construction</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Construction</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Construction/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Construction_Great</defName>
+    <label>뛰어난 건설</label>
+    <description>건설 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Construction</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Construction</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Construction/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Cooking_Awful</defName>
+    <label>끔찍한 요리</label>
+    <description>요리 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Cooking</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Cooking</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Cooking/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Cooking_Poor</defName>
+    <label>나쁜 요리</label>
+    <description>요리 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Cooking</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Cooking</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Cooking/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Cooking_Good</defName>
+    <label>좋은 요리</label>
+    <description>요리 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Cooking</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Cooking</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Cooking/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Cooking_Great</defName>
+    <label>뛰어난 요리</label>
+    <description>요리 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Cooking</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Cooking</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Cooking/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Crafting_Awful</defName>
+    <label>끔찍한 제작</label>
+    <description>제작 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Crafting</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Crafting</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Crafting/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Crafting_Poor</defName>
+    <label>나쁜 제작</label>
+    <description>제작 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Crafting</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Crafting</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Crafting/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Crafting_Good</defName>
+    <label>좋은 제작</label>
+    <description>제작 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Crafting</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Crafting</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Crafting/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Crafting_Great</defName>
+    <label>뛰어난 제작</label>
+    <description>제작 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Crafting</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Crafting</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Crafting/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Intellectual_Awful</defName>
+    <label>끔찍한 지능</label>
+    <description>지능 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Intellectual</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Intellectual</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Intellectual/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Intellectual_Poor</defName>
+    <label>나쁜 지능</label>
+    <description>지능 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Intellectual</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Intellectual</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Intellectual/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Intellectual_Good</defName>
+    <label>좋은 지능</label>
+    <description>지능 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Intellectual</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Intellectual</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Intellectual/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Intellectual_Great</defName>
+    <label>뛰어난 지능</label>
+    <description>지능 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Intellectual</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Intellectual</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Intellectual/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Medical_Awful</defName>
+    <label>끔찍한 의학</label>
+    <description>의학 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Medicine</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Medical</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Medicine/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Medical_Poor</defName>
+    <label>나쁜 의학</label>
+    <description>의학 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Medicine</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Medical</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Medicine/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Medical_Good</defName>
+    <label>좋은 의학</label>
+    <description>의학 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Medicine</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Medical</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Medicine/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Medical_Great</defName>
+    <label>뛰어난 의학</label>
+    <description>의학 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Medicine</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Medical</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Medicine/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Mining_Awful</defName>
+    <label>끔찍한 채굴</label>
+    <description>채굴 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Mining</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Mining</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Mining/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Mining_Poor</defName>
+    <label>나쁜 채굴</label>
+    <description>채굴 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Mining</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Mining</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Mining/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Mining_Good</defName>
+    <label>좋은 채굴</label>
+    <description>채굴 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Mining</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Mining</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Mining/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Mining_Great</defName>
+    <label>뛰어난 채굴</label>
+    <description>채굴 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Mining</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Mining</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Mining/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Plants_Awful</defName>
+    <label>끔찍한 재배</label>
+    <description>재배 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Plants</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Plants</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Plants/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Plants_Poor</defName>
+    <label>나쁜 재배</label>
+    <description>재배 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Plants</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Plants</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Plants/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Plants_Good</defName>
+    <label>좋은 재배</label>
+    <description>재배 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Plants</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Plants</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Plants/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Plants_Great</defName>
+    <label>뛰어난 재배</label>
+    <description>재배 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Plants</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Plants</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Plants/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Social_Awful</defName>
+    <label>끔찍한 사교</label>
+    <description>사교 작업 회로의 기체 적성을 8 낮춥니다.</description>
+    <skill>Social</skill>
+    <skillOffset>-8</skillOffset>
+    <energyUsageOffset>-0.2</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Social</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Social/Terrible</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Social_Poor</defName>
+    <label>나쁜 사교</label>
+    <description>사교 작업 회로의 기체 적성을 4 낮춥니다.</description>
+    <skill>Social</skill>
+    <skillOffset>-4</skillOffset>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Skill_Social</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Social/Poor</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Social_Good</defName>
+    <label>좋은 사교</label>
+    <description>사교 작업 회로의 기체 적성을 4 높입니다.</description>
+    <skill>Social</skill>
+    <skillOffset>4</skillOffset>
+    <energyUsageOffset>0.1</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Skill_Social</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Social/Strong</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Social_Great</defName>
+    <label>뛰어난 사교</label>
+    <description>사교 작업 회로의 기체 적성을 8 높입니다.</description>
+    <skill>Social</skill>
+    <skillOffset>8</skillOffset>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>Skill_Social</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Social/Remarkable</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Armor_Delicate</defName>
+    <label>취약 장갑</label>
+    <description>가벼운 장갑 구조로 전력 사용량을 줄이지만 받는 피해가 25% 증가합니다.</description>
+    <statFactors><IncomingDamageFactor>1.25</IncomingDamageFactor></statFactors>
+    <energyUsageOffset>-0.3</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>Armor</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_Delicate</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Armor_Robust</defName>
+    <label>견고한 장갑</label>
+    <description>강화 장갑 구조로 받는 피해가 25% 감소하지만 전력 사용량이 증가합니다.</description>
+    <statFactors><IncomingDamageFactor>0.75</IncomingDamageFactor></statFactors>
+    <energyUsageOffset>0.2</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>Armor</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_Tough</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Melee_Weak</defName>
+    <label>약한 근접 구동</label>
+    <description>근접 공격 피해가 절반으로 줄어드는 대신 전력 사용량이 감소합니다.</description>
+    <statFactors><MeleeDamageFactor>0.5</MeleeDamageFactor></statFactors>
+    <energyUsageOffset>-0.1</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>MeleeDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_WeakMeleeDamage</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Melee_Strong</defName>
+    <label>강력한 근접 구동</label>
+    <description>근접 공격 피해가 50% 증가하지만 전력 사용량이 증가합니다.</description>
+    <statFactors><MeleeDamageFactor>1.5</MeleeDamageFactor></statFactors>
+    <energyUsageOffset>0.2</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>MeleeDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_StrongMeleeDamage</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Move_Slow</defName>
+    <label>저속 구동</label>
+    <description>이동 속도가 0.2 감소하는 대신 전력 사용량이 크게 감소합니다.</description>
+    <statOffsets><MoveSpeed>-0.2</MoveSpeed></statOffsets>
+    <energyUsageOffset>-0.3</energyUsageOffset>
+    <complexity>1</complexity>
+    <exclusionTag>MoveDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_SlowMovespeed</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Move_Quick</defName>
+    <label>고속 구동</label>
+    <description>이동 속도가 0.2 증가하지만 전력 사용량이 증가합니다.</description>
+    <statOffsets><MoveSpeed>0.2</MoveSpeed></statOffsets>
+    <energyUsageOffset>0.3</energyUsageOffset>
+    <complexity>2</complexity>
+    <exclusionTag>MoveDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_QuickMovespeed</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Move_VeryQuick</defName>
+    <label>초고속 구동</label>
+    <description>이동 속도가 0.4 증가하지만 전력 사용량이 크게 증가합니다.</description>
+    <statOffsets><MoveSpeed>0.4</MoveSpeed></statOffsets>
+    <energyUsageOffset>0.5</energyUsageOffset>
+    <complexity>3</complexity>
+    <exclusionTag>MoveDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_VeryQuickMovespeed</iconPath>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Archite_QuantumCore</defName>
+    <label>초월 양자 연산핵</label>
+    <description>초월입자 연산망이 모든 작업 회로의 기체 적성을 2 높입니다. 기술별 적성 프로토콜과 함께 사용할 수 있습니다.</description>
+    <allSkillsOffset>2</allSkillsOffset>
+    <energyUsageOffset>0.25</energyUsageOffset>
+    <complexity>4</complexity>
+    <architeCost>1</architeCost>
+    <exclusionTag>ArchiteComputation</exclusionTag>
+    <iconPath>UI/Icons/Genes/Skills/Intellectual/Remarkable</iconPath>
+    <analysisCandidate>false</analysisCandidate>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Archite_Reactor</defName>
+    <label>초월 반응로</label>
+    <description>초월입자 반응로가 기체의 전력 사용량을 35% 줄입니다.</description>
+    <energyUsageOffset>-0.35</energyUsageOffset>
+    <complexity>4</complexity>
+    <architeCost>1</architeCost>
+    <exclusionTag>PowerCore</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_ArchiteMetabolism</iconPath>
+    <analysisCandidate>false</analysisCandidate>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Archite_PhaseArmor</defName>
+    <label>초월 위상 장갑</label>
+    <description>초월입자가 충격을 분산해 받는 피해를 40% 줄이지만 전력 사용량이 크게 증가합니다.</description>
+    <statFactors><IncomingDamageFactor>0.6</IncomingDamageFactor></statFactors>
+    <energyUsageOffset>0.5</energyUsageOffset>
+    <complexity>4</complexity>
+    <architeCost>1</architeCost>
+    <exclusionTag>Armor</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_TotalHealing</iconPath>
+    <analysisCandidate>false</analysisCandidate>
+  </MechSkillGrowth.MechProtocolDef>
+
+  <MechSkillGrowth.MechProtocolDef>
+    <defName>MSG_Protocol_Archite_InertialDrive</defName>
+    <label>초월 관성 무효 구동</label>
+    <description>초월입자가 기체의 관성을 억제해 이동 속도를 0.8 높이지만 전력 사용량이 크게 증가합니다.</description>
+    <statOffsets><MoveSpeed>0.8</MoveSpeed></statOffsets>
+    <energyUsageOffset>0.5</energyUsageOffset>
+    <complexity>4</complexity>
+    <architeCost>1</architeCost>
+    <exclusionTag>MoveDrive</exclusionTag>
+    <iconPath>UI/Icons/Genes/Gene_VeryQuickMovespeed</iconPath>
+    <analysisCandidate>false</analysisCandidate>
+  </MechSkillGrowth.MechProtocolDef>
+</Defs>

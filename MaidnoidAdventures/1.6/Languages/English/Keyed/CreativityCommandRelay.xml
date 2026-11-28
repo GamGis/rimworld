@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_CreativityRelay_Transfer>Pass creative inspiration to {0}</MaidnoidAdventures_CreativityRelay_Transfer>
+  <MaidnoidAdventures_CreativityRelay_NoInspiration>the controller has no inspired creativity</MaidnoidAdventures_CreativityRelay_NoInspiration>
+  <MaidnoidAdventures_CreativityRelay_NoQualityWork>cannot perform construction, crafting, or art</MaidnoidAdventures_CreativityRelay_NoQualityWork>
+  <MaidnoidAdventures_CreativityRelay_AlreadyInspired>already holds creative inspiration</MaidnoidAdventures_CreativityRelay_AlreadyInspired>
+  <MaidnoidAdventures_CreativityRelay_Unavailable>cannot pass inspiration right now</MaidnoidAdventures_CreativityRelay_Unavailable>
+  <MaidnoidAdventures_CreativityRelay_Transferring>Passing creative inspiration to {0}.</MaidnoidAdventures_CreativityRelay_Transferring>
+  <MaidnoidAdventures_CreativityRelay_Transferred>{0} patiently explains the new idea to {1}. The inspiration will stay with their next creation.</MaidnoidAdventures_CreativityRelay_Transferred>
+  <MaidnoidAdventures_CreativityRelay_QualityApplied>{0} used the borrowed creative inspiration to complete a {1} result.</MaidnoidAdventures_CreativityRelay_QualityApplied>
+</LanguageData>

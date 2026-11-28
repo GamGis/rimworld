@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MechlinkRelay.label>obsolete remote link relay</MaidnoidAdventures_MechlinkRelay.label>
+  <MaidnoidAdventures_MechlinkRelay.description>An obsolete remote link relay. It no longer handles mission communications or production authorization. This inert remnant exists only so buildings from older saves can be removed safely, and it cannot be built anew.</MaidnoidAdventures_MechlinkRelay.description>
+</LanguageData>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThingDef ParentName="BuildingBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>MaidnoidAdventures_ST01ArchiveHatch</defName>
+    <label>ST-01 기록 보관고 입구</label>
+    <description>매몰된 실버테크 기록 보관고로 이어지는 해치입니다. 해킹해 잠금을 풀면 지하 시설로 진입할 수 있습니다.</description>
+    <size>(3,3)</size>
+    <useHitPoints>false</useHitPoints>
+    <thingClass>MaidnoidAdventures.MaidnoidArchiveHatch</thingClass>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <canOverlapZones>false</canOverlapZones>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/AncientHatch/AncientHatch_Closed</texPath>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <fillPercent>0</fillPercent>
+    <passability>Impassable</passability>
+    <holdsRoof>true</holdsRoof>
+    <destroyable>false</destroyable>
+    <building>
+      <isEdifice>true</isEdifice>
+      <deconstructible>false</deconstructible>
+      <isTargetable>false</isTargetable>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <portal>
+      <pocketMapGenerator>AncientStockpile</pocketMapGenerator>
+      <exitDef>AncientHatchExit</exitDef>
+      <pocketMapSize>75</pocketMapSize>
+    </portal>
+    <statBases>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Hackable">
+        <!-- 화면상 해킹 방어도 100. 0-5 초반 임무이며 공용 현장 단말기와 같은 작업량이다. -->
+        <defence>6000</defence>
+        <effectHacking>HackingTerminal</effectHacking>
+        <lockoutDurationHoursRange>2~4</lockoutDurationHoursRange>
+        <showProgressAfterHackCompletion>false</showProgressAfterHackCompletion>
+        <notHackedInspectString>해킹해 기록 보관고를 개방해야 합니다.</notHackedInspectString>
+        <intellectualSkillPrerequisite>4</intellectualSkillPrerequisite>
+        <hackingCompletedSound>AncientHatchOpened</hackingCompletedSound>
+        <hackedMessage>{HACKER_labelShort}(이)가 {SUBJECT_labelNoParenthesisDef}의 잠금을 해제했습니다.</hackedMessage>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(80,170,210,0)</glowColor>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_ContentsMapPortal</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="AncientSealedCrateBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>MaidnoidAdventures_ST01ArchiveCrate</defName>
+    <label>ST-01 기록 봉인 상자</label>
+    <description>ST-01 지휘 기록 장치와 압류된 라이언하트 코어를 보관하는 봉인 상자입니다.</description>
+  </ThingDef>
+</Defs>

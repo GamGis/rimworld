@@ -1,0 +1,632 @@
+[
+  {
+    "character": "Elma",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elma/Elma_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_south.png"
+  },
+  {
+    "character": "Elma",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elma/Elma_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_west.png"
+  },
+  {
+    "character": "Elma",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elma/Elma_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_east.png"
+  },
+  {
+    "character": "Elma",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elma/Elma_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elma/Elma_north.png"
+  },
+  {
+    "character": "Rose",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Rose/Rose_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_south.png"
+  },
+  {
+    "character": "Rose",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Rose/Rose_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_west.png"
+  },
+  {
+    "character": "Rose",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Rose/Rose_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_east.png"
+  },
+  {
+    "character": "Rose",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Rose/Rose_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Rose/Rose_north.png"
+  },
+  {
+    "character": "Amber",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Amber/Amber_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_south.png"
+  },
+  {
+    "character": "Amber",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Amber/Amber_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_west.png"
+  },
+  {
+    "character": "Amber",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Amber/Amber_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_east.png"
+  },
+  {
+    "character": "Amber",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Amber/Amber_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Amber/Amber_north.png"
+  },
+  {
+    "character": "Neve",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Neve/Neve_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_south.png"
+  },
+  {
+    "character": "Neve",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Neve/Neve_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_west.png"
+  },
+  {
+    "character": "Neve",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Neve/Neve_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_east.png"
+  },
+  {
+    "character": "Neve",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Neve/Neve_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Neve/Neve_north.png"
+  },
+  {
+    "character": "Caldra",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_south.png"
+  },
+  {
+    "character": "Caldra",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_east.png"
+  },
+  {
+    "character": "Caldra",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/CaldraStyleTurnaround_v1/Ready_1024/Caldra_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Caldra/Caldra_north.png"
+  },
+  {
+    "character": "Morta",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Morta/Morta_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_west.png"
+  },
+  {
+    "character": "Morta",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Morta/Morta_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_east.png"
+  },
+  {
+    "character": "Elua",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elua/Elua_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_west.png"
+  },
+  {
+    "character": "Elua",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Elua/Elua_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_east.png"
+  },
+  {
+    "character": "Morta",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Morta/Morta_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_south.png"
+  },
+  {
+    "character": "Elua",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elua/Elua_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_south.png"
+  },
+  {
+    "character": "Nephra",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nephra/Nephra_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_south.png"
+  },
+  {
+    "character": "Nephra",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nephra/Nephra_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_east.png"
+  },
+  {
+    "character": "Nephra",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nephra/Nephra_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_west.png"
+  },
+  {
+    "character": "Lucia",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lucia/Lucia_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_south.png"
+  },
+  {
+    "character": "Lucia",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lucia/Lucia_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_east.png"
+  },
+  {
+    "character": "Lucia",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lucia/Lucia_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_west.png"
+  },
+  {
+    "character": "Lunette",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lunette/Lunette_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_south.png"
+  },
+  {
+    "character": "Lunette",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lunette/Lunette_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_east.png"
+  },
+  {
+    "character": "Lunette",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Lunette/Lunette_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_west.png"
+  },
+  {
+    "character": "Nerine",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nerine/Nerine_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_south.png"
+  },
+  {
+    "character": "Nerine",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nerine/Nerine_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_east.png"
+  },
+  {
+    "character": "Nerine",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Nerine/Nerine_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_west.png"
+  },
+  {
+    "character": "Cordelia",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Cordelia/Cordelia_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_south.png"
+  },
+  {
+    "character": "Cordelia",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Cordelia/Cordelia_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_east.png"
+  },
+  {
+    "character": "Cordelia",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-08/SideHeightAlignment_v1/Ready_1024/Cordelia/Cordelia_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_west.png"
+  },
+  {
+    "character": "Nephra",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nephra/Nephra_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nephra/Nephra_north.png"
+  },
+  {
+    "character": "Morta",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Morta/Morta_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Morta/Morta_north.png"
+  },
+  {
+    "character": "Elua",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Elua/Elua_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Elua/Elua_north.png"
+  },
+  {
+    "character": "Lucia",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lucia/Lucia_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lucia/Lucia_north.png"
+  },
+  {
+    "character": "Lunette",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Lunette/Lunette_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Lunette/Lunette_north.png"
+  },
+  {
+    "character": "Nerine",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Nerine/Nerine_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nerine/Nerine_north.png"
+  },
+  {
+    "character": "Cordelia",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-07/SeriesStyleRefresh_v1/Ready_1024/Cordelia/Cordelia_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Cordelia/Cordelia_north.png"
+  },
+  {
+    "character": "Corvina",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_south.png"
+  },
+  {
+    "character": "Corvina",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_east.png"
+  },
+  {
+    "character": "Corvina",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_west.png"
+  },
+  {
+    "character": "Corvina",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/Corvina_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Corvina/Corvina_north.png"
+  },
+  {
+    "character": "CorvinaMasked",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_south.png"
+  },
+  {
+    "character": "CorvinaMasked",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_east.png"
+  },
+  {
+    "character": "CorvinaMasked",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_west.png"
+  },
+  {
+    "character": "CorvinaMasked",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-11/PlagueDoctor/Revision_2026-11-12/Corvina_Outline_v1/CorvinaMasked_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/CorvinaMasked/CorvinaMasked_north.png"
+  },
+  {
+    "character": "Aurea",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_south.png"
+  },
+  {
+    "character": "Aurea",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_east.png"
+  },
+  {
+    "character": "Aurea",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_west.png"
+  },
+  {
+    "character": "Aurea",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-14/AureaArchotechCutin_v1/Aurea_Ready_1024/Aurea_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Aurea/Aurea_north.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_south.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_east.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_west.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7_Ready_1024/Nefertari_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Nefertari/Nefertari_north.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7/RoyalSeal_Icon.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/RoyalSeal.png"
+  },
+  {
+    "character": "Nefertari",
+    "direction": "mote",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-17/NephraPharaoh_v7/RoyalSeal_Icon.png",
+    "target": "MaidnoidWorks/Textures/Things/Mote/MaidnoidWorks/RoyalSealSarcophagus.png"
+  },
+  {
+    "character": "Yuelan",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_south.png"
+  },
+  {
+    "character": "Yuelan",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_east.png"
+  },
+  {
+    "character": "Yuelan",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_west.png"
+  },
+  {
+    "character": "Yuelan",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/JiangshiMaidTurnaround_v8_Ready_1024/Yuelan_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Yuelan/Yuelan_north.png"
+  },
+  {
+    "character": "Isolde",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_south.png"
+  },
+  {
+    "character": "Isolde",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_east.png"
+  },
+  {
+    "character": "Isolde",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_west.png"
+  },
+  {
+    "character": "Isolde",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/IceMaidTurnaround_v7_Ready_1024/Isolde_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Isolde/Isolde_north.png"
+  },
+  {
+    "character": "Yuelan",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/Yuelan_Isolde_AbilityIcons_v1/RequiemTalisman.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/RequiemTalisman.png"
+  },
+  {
+    "character": "Isolde",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-20/Yuelan_Isolde_AbilityIcons_v1/FrostVeil.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/FrostVeil.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_south.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_east.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_west.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/Camilla_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/Camilla_north.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "parasol_south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_south.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "parasol_east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_east.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "parasol_west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_west.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "parasol_north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Ready/CamillaParasol_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Camilla/CamillaParasol_north.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Approved_Assets/Icons/ParasolAttendance.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/ParasolAttendance.png"
+  },
+  {
+    "character": "Camilla",
+    "direction": "item",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-22/Camilla_Approved_Assets/Icons/BloodWine.png",
+    "target": "MaidnoidWorks/Textures/Things/Item/MaidnoidWorks/BloodWine.png"
+  },
+  {
+    "character": "Orcina",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_south.png"
+  },
+  {
+    "character": "Orcina",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_east.png"
+  },
+  {
+    "character": "Orcina",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_west.png"
+  },
+  {
+    "character": "Orcina",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Orcina/Orcina_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Orcina/Orcina_north.png"
+  },
+  {
+    "character": "Serrata",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_south.png"
+  },
+  {
+    "character": "Serrata",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_east.png"
+  },
+  {
+    "character": "Serrata",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_west.png"
+  },
+  {
+    "character": "Serrata",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Serrata/Serrata_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Serrata/Serrata_north.png"
+  },
+  {
+    "character": "Thalassa",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_south.png"
+  },
+  {
+    "character": "Thalassa",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_east.png"
+  },
+  {
+    "character": "Thalassa",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_west.png"
+  },
+  {
+    "character": "Thalassa",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Thalassa/Thalassa_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Thalassa/Thalassa_north.png"
+  },
+  {
+    "character": "Orcina",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Orcina/PackHunt.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/PackHunt.png"
+  },
+  {
+    "character": "Serrata",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Serrata/AbyssalJaws.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/AbyssalJaws.png"
+  },
+  {
+    "character": "Thalassa",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Thalassa/DeepSeaEmbrace.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/DeepSeaEmbrace.png"
+  },
+  {
+    "character": "Kaira",
+    "direction": "south",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_south.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_south.png"
+  },
+  {
+    "character": "Kaira",
+    "direction": "east",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_east.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_east.png"
+  },
+  {
+    "character": "Kaira",
+    "direction": "west",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_west.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_west.png"
+  },
+  {
+    "character": "Kaira",
+    "direction": "north",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Ready_1024/Kaira/Kaira_north.png",
+    "target": "MaidnoidWorks/Textures/Things/Pawn/MaidnoidWorks/Kaira/Kaira_north.png"
+  },
+  {
+    "character": "Kaira",
+    "direction": "icon",
+    "source": "ArtConcepts/MaidnoidSeries/2026-11-25/TimeSeaMaids_Approved_Assets/Kaira/FinalRound.png",
+    "target": "MaidnoidWorks/Textures/UI/MaidnoidWorks/Talents/FinalRound.png"
+  }
+]

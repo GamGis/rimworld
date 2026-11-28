@@ -92,6 +92,49 @@
     </startingHediffs>
   </PawnKindDef>
 
+  <!-- 1-6 전용 네임드. 일반 회수대 로스터에는 포함하지 않는다. -->
+  <PawnKindDef ParentName="MercenaryEliteTierBase">
+    <defName>MaidnoidAdventures_SortieHound</defName>
+    <label>세르게이 '하운드' 수리코프</label>
+    <labelPlural>세르게이 '하운드' 수리코프</labelPlural>
+    <fixedGender>Male</fixedGender>
+    <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
+    <minGenerationAge>30</minGenerationAge>
+    <combatPower>200</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <itemQuality>Good</itemQuality>
+    <apparelColor>(0.35, 0.62, 0.58)</apparelColor>
+    <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
+    <gearHealthRange>1~1</gearHealthRange>
+    <apparelMoney>3200~4200</apparelMoney>
+    <apparelRequired>
+      <li>Apparel_CollarShirt</li>
+      <li>Apparel_Pants</li>
+      <li>Apparel_FlakVest</li>
+    </apparelRequired>
+    <weaponMoney>900~1800</weaponMoney>
+    <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
+    <techHediffsChance>0.5</techHediffsChance>
+    <biocodeWeaponChance>0.5</biocodeWeaponChance>
+    <canBeSapper>true</canBeSapper>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <maxGenerationAge>55</maxGenerationAge>
+    <useFactionXenotypes>false</useFactionXenotypes>
+    <xenotypeSet>
+      <xenotypeChances>
+        <Baseliner>1</Baseliner>
+      </xenotypeChances>
+    </xenotypeSet>
+    <overrideDeathOnDownedChance>0</overrideDeathOnDownedChance>
+    <forcedTraits>
+      <Tough>0</Tough>
+    </forcedTraits>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+      <li><def>MaidnoidAdventures_SortieHoundProtection</def></li>
+    </startingHediffs>
+  </PawnKindDef>
+
   <!-- 관리직: 회수물의 가치와 소유권을 판정하는 실무 책임자. 퀘스트 직접 지정 전용. -->
   <PawnKindDef ParentName="MercenaryEliteTierBase">
     <defName>MaidnoidAdventures_UnicaSeniorAppraiser</defName>
@@ -144,7 +187,6 @@
     <apparelAllowHeadgearChance>1</apparelAllowHeadgearChance>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>1800~3600</techHediffsMoney>
-    <techHediffsRequired><li>Mechlink</li></techHediffsRequired>
     <biocodeWeaponChance>1</biocodeWeaponChance>
     <initialResistanceRange>35~50</initialResistanceRange>
     <maxGenerationAge>65</maxGenerationAge>
@@ -152,13 +194,16 @@
       <li><skill>Shooting</skill><range>12~18</range></li>
       <li><skill>Social</skill><range>12~18</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
-  <!-- 희귀 전용 임무의 진짜 메카나이터. 메크링크는 사망 후 바닐라 방식으로 추출할 수 있다. -->
+  <!-- 희귀 전용 임무의 생체인증 지휘 책임자. -->
   <PawnKindDef ParentName="MercenaryEliteTierBase">
     <defName>MaidnoidAdventures_UnicaLicensedMechanitor</defName>
-    <label>유니카 인가 메카나이터</label>
-    <labelPlural>유니카 인가 메카나이터들</labelPlural>
+    <label>유니카 인가 지휘관</label>
+    <labelPlural>유니카 인가 지휘관들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_UnicaReclamation</defaultFactionDef>
     <combatPower>260</combatPower>
     <maxPerGroup>1</maxPerGroup>
@@ -175,7 +220,6 @@
     </apparelRequired>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>1800~3600</techHediffsMoney>
-    <techHediffsRequired><li>Mechlink</li></techHediffsRequired>
     <biocodeWeaponChance>1</biocodeWeaponChance>
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>40~55</initialResistanceRange>
@@ -186,6 +230,9 @@
       <li><skill>Crafting</skill><range>10~16</range></li>
       <li><skill>Intellectual</skill><range>10~17</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 
   <!-- ==================== 신 셴롱 상회 ====================
@@ -337,11 +384,11 @@
     </startingHediffs>
   </PawnKindDef>
 
-  <!-- 신 셴롱 측의 희귀 진짜 메카나이터. 전용 기지 외 일반 습격 로스터에는 넣지 않는다. -->
+  <!-- 신 셴롱 측의 희귀 생체인증 지휘 책임자. 전용 기지 외 일반 습격 로스터에는 넣지 않는다. -->
   <PawnKindDef ParentName="MercenaryEliteTierBase">
     <defName>MaidnoidAdventures_ShenlongLicensedMechanitor</defName>
-    <label>셴롱 인가 메카나이터</label>
-    <labelPlural>셴롱 인가 메카나이터들</labelPlural>
+    <label>셴롱 인가 지휘관</label>
+    <labelPlural>셴롱 인가 지휘관들</labelPlural>
     <defaultFactionDef>MaidnoidAdventures_NeoShenlong</defaultFactionDef>
     <combatPower>260</combatPower>
     <maxPerGroup>1</maxPerGroup>
@@ -358,7 +405,6 @@
     </apparelRequired>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>1800~3600</techHediffsMoney>
-    <techHediffsRequired><li>Mechlink</li></techHediffsRequired>
     <biocodeWeaponChance>1</biocodeWeaponChance>
     <canBeSapper>true</canBeSapper>
     <initialResistanceRange>40~55</initialResistanceRange>
@@ -369,5 +415,8 @@
       <li><skill>Crafting</skill><range>9~16</range></li>
       <li><skill>Intellectual</skill><range>10~17</range></li>
     </skills>
+    <startingHediffs>
+      <li><def>MaidnoidAdventures_BioAuthCommandImplant</def></li>
+    </startingHediffs>
   </PawnKindDef>
 </Defs>

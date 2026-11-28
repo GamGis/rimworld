@@ -4,13 +4,25 @@ using Verse;
 
 namespace MaidnoidAdventures
 {
-    [HarmonyPatch(
-        typeof(Building_MechGestator),
-        nameof(Building_MechGestator.Notify_FormingCompleted))]
     internal static class Patch_BuildingMechGestator_ShepherdiOriginal
     {
         private const string RecipeDefName =
             "MaidnoidAdventures_GestateOriginalShepherdi";
+
+        internal static void TryInstall(Harmony harmony)
+        {
+            var target = AccessTools.Method(typeof(Building_MechGestator),
+                nameof(Building_MechGestator.Notify_FormingCompleted));
+            if (harmony == null || target == null)
+            {
+                Log.Warning("[MaidnoidAdventures] Original Shepherdi gestation hook was unavailable.");
+                return;
+            }
+
+            harmony.Patch(target,
+                prefix: new HarmonyMethod(typeof(Patch_BuildingMechGestator_ShepherdiOriginal), nameof(Prefix)),
+                postfix: new HarmonyMethod(typeof(Patch_BuildingMechGestator_ShepherdiOriginal), nameof(Postfix)));
+        }
 
         private static void Prefix(
             Building_MechGestator __instance,

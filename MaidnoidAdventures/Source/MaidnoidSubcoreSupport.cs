@@ -83,7 +83,8 @@ namespace MaidnoidAdventures
                                 .Translate(),
                         TryApply = delegate
                         {
-                            if (capturedAbility.CooldownTicksRemaining <= 0)
+                            if (!AcceptAbility(capturedAbility)
+                                || capturedAbility.CooldownTicksRemaining <= 0)
                             {
                                 return false;
                             }
@@ -107,6 +108,8 @@ namespace MaidnoidAdventures
                 "Sortiecalltwo"
             };
 
+        private const string CompanyDropAbility = "Sortiecallthree";
+
         public override string CoreDefName => "Subcorelion";
 
         public override bool Supports(Pawn recipient)
@@ -126,9 +129,20 @@ namespace MaidnoidAdventures
         protected override bool AcceptAbility(Ability ability)
         {
             string defName = ability?.def?.defName;
-            return !defName.NullOrEmpty()
-                && SupportedAbilities.Contains(defName)
-                && MaidnoidSortieAbilityProgression.IsUnlocked(ability);
+            if (defName.NullOrEmpty()
+                || !MaidnoidSortieAbilityProgression.IsUnlocked(ability))
+            {
+                return false;
+            }
+
+            if (SupportedAbilities.Contains(defName))
+            {
+                return true;
+            }
+
+            return defName == CompanyDropAbility
+                && MaidnoidSortieSpecialDispatch
+                    .TryGetEligiblePendingKind(out _);
         }
     }
 

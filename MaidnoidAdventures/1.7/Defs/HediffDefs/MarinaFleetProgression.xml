@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_StormRouteCertification</defName>
+    <label>함대 항법 인증</label>
+    <description>여러 차례의 중력부양선 발진과 항로 임무를 완수해 개척 선단의 항법 인증을 획득했습니다. 중력구동기를 조율할 때 재사용 대기시간을 더 빠르게 줄입니다. 궤도의 본체가 인증을 공유하므로, 정착지의 모든 스톰마리나 기체에 적용됩니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_PhantomsailPrivateerCommission</defName>
+    <label>돌격대장 인가</label>
+    <description>충분한 제압 실적으로 실버테크의 특수작전 권한을 인정받았습니다. 스톰마린 포드 호출의 재사용 대기시간이 단축됩니다. 궤도의 본체가 인가를 공유하므로, 정착지의 모든 팬텀세일 기체에 적용됩니다.</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_StormSisterCompetition</defName>
+    <label>자매 경쟁 강박</label>
+    <hediffClass>MaidnoidAdventures.Hediff_SisterCompetition</hediffClass>
+    <description>팬텀세일보다 뛰어난 성과를 내야 한다는 강박이 스톰마리나의 작업 능률을 조금 끌어올립니다.\n\n"그 치녀보다는 잘해야 해!"</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_StormSisterCare</defName>
+    <label>새침한 보살핌</label>
+    <description>팬텀세일을 정비하는 동안에는, 인정하고 싶지 않지만 손끝이 유난히 빨라집니다.\n\n"정말 손이 많이 간다니까!"</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.45, 0.75, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>180</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MechRepairSpeed>1.5</MechRepairSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_PhantomsailSisterComposure</defName>
+    <label>자매 간의 협동</label>
+    <hediffClass>MaidnoidAdventures.Hediff_SisterComposure</hediffClass>
+    <description>옆에서 스톰마리나가 아무리 열을 올려도 서두를 필요는 없습니다. 느긋하게 제 몫을 해내는 여유가 팬텀세일의 작업 능률을 조금 끌어올립니다.\n\n"왜 그렇게 열내고 그래, 마리~?"</description>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_PhantomsailAuxiliaryConnection</defName>
+    <label>연결: ST-05 전술 보조 채널</label>
+    <description>ST-05의 본체가 ST-04 팬텀세일의 전투 데이터를 바탕으로 만든 보조 채널을 열었습니다. 주 회선은 스톰마리나가 유지하지만, 남는 연산 용량 일부가 팬텀세일의 대역폭 부담을 1 줄이고 근접 난전용 사격 해석도 빠르게 되돌려 줍니다.\n\n"나는 이 채널로도 만족해~"</description>
+    <defaultLabelColor>(1, 0.45, 0.5)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <label>동기화</label>
+        <statOffsets>
+          <BandwidthCost>-1</BandwidthCost>
+        </statOffsets>
+        <statFactors>
+          <RangedCooldownFactor>0.95</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_StormBridgeSynchronization</defName>
+    <label>함교 동기화: 함장</label>
+    <description>ST-05 스톰마리나와 전속 부조종사 세이렌이 같은 함교에서 조종 계산을 분담합니다. 두 기체가 함께 축적한 항로 인증과 함대 운용 기록이 동기화될수록 마리나의 지휘 판단과 기동 예측이 정교해집니다.</description>
+    <defaultLabelColor>(0.45, 0.75, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>기본 함교 연동</label>
+        <statOffsets><PilotingAbility>0.25</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>실전 기록 연동</label>
+        <statOffsets><PilotingAbility>0.50</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>개척 함대 연동</label>
+        <statOffsets><PilotingAbility>0.80</PilotingAbility></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_SeirenBridgeSynchronization</defName>
+    <label>함교 동기화: 부조종사</label>
+    <description>세이렌이 ST-05 스톰마리나의 전속 부조종사로서 함장의 항로 계산과 기동 예측을 실시간으로 나누어 받습니다. 함께 완수한 함대 임무가 늘어날수록 보조 업무를 넘어 독자적인 조종 판단까지 담당할 수 있습니다.</description>
+    <defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <minSeverity>1</minSeverity>
+        <label>기본 함교 연동</label>
+        <statOffsets><PilotingAbility>0.35</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>실전 기록 연동</label>
+        <statOffsets><PilotingAbility>0.65</PilotingAbility></statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>개척 함대 연동</label>
+        <statOffsets><PilotingAbility>1.00</PilotingAbility></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_JointBridgeExperience</defName>
+    <hediffClass>MaidnoidAdventures.Hediff_JointBridgeExperience</hediffClass>
+    <label>함교 공동 운항 숙련</label>
+    <description>스톰마리나가 조종사를, 세이렌이 부조종사를 맡아 중력부양선을 함께 운용하며 축적한 실전 기록입니다. 두 기체가 같은 함교에 있을 때 공동 운항 1회마다 조종 능력이 20%씩 증가하며, 25회에서 최대 500%까지 적용됩니다.</description>
+    <defaultLabelColor>(0.5, 0.78, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>25</maxSeverity>
+    <stages>
+      <li>
+        <statOffsetsBySeverity>
+          <li>
+            <stat>PilotingAbility</stat>
+            <valueBySeverity>
+              <points>
+                <li>(0, 0)</li>
+                <li>(25, 5)</li>
+              </points>
+            </valueBySeverity>
+          </li>
+        </statOffsetsBySeverity>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 마리나 EX와 팬텀 EX가 공유하는 최종 결전 코어.
+       서로 다른 원본 포뮬러/하이튠 헤디프를 EX 전환 뒤 이 하나로 통합한다. -->
+  <HediffDef MayRequire="silversol.marina">
+    <defName>MaidnoidAdventures_DecisiveSisterCore</defName>
+    <label>자매 함장 코어</label>
+    <description>ST-04와 ST-05의 최종 조율값을 하나로 합친 결전형 코어입니다. 두 자매는 서로의 사격 제어, 함선 조종, 수역 탐사 계산을 같은 규격으로 나누어 받습니다.</description>
+    <defaultLabelColor>(0.65, 0.55, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <stages>
+      <li>
+        <statOffsets>
+          <PilotingAbility>1.00</PilotingAbility>
+        </statOffsets>
+        <statFactors>
+          <FishingSpeed>1.50</FishingSpeed>
+          <FishingYield>1.50</FishingYield>
+          <AimingDelayFactor>0.50</AimingDelayFactor>
+          <RangedCooldownFactor>0.50</RangedCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

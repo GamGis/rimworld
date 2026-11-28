@@ -42,9 +42,9 @@
   <MaidnoidAdventures_Codex_ScenarioEffect>시나리오 전용 효과: {0}</MaidnoidAdventures_Codex_ScenarioEffect>
   <MaidnoidAdventures_Codex_AdditionalEffect>MA 추가 효과: {0}</MaidnoidAdventures_Codex_AdditionalEffect>
   <MaidnoidAdventures_Codex_ScenarioEffect_Tiki>「마지막 나사」 완료 시 오리지널 티키의 전력 소비량 15% 감소</MaidnoidAdventures_Codex_ScenarioEffect_Tiki>
-  <MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>「5초 전에」 완료 시 오리지널 닐로케시스의 문제 행동 실행 기회 35% 감소</MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>「5초 전에」 완료 시 오리지널 닐로케시스의 문제 행동 실행 기회 35% 감소, 벽 공격 중 통제관의 진정시키기 사용 가능</MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>
   <MaidnoidAdventures_Codex_ScenarioEffect_Sortie>라이언하트 코어 1개당 직속 계열이 받는 피해 1% 감소(최대 10%). 완전 복구 시 메이드단 전체 적용. 시나리오 임무 현장에서 최대 6개를 확정 회수하며, 나머지는 SS 상선과 일반 임무 보상·거래로 수집</MaidnoidAdventures_Codex_ScenarioEffect_Sortie>
-  <MaidnoidAdventures_Codex_ScenarioEffect_Vivian>연구 협력 기록 10권당 메이드단 전체 작업 속도 +2%(최대 +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Vivian>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Vivian>0장 4편 완료 시 메이드단 전체 작업 속도 +2%, 연구 협력 기록 20권부터 10권마다 +2%p(최대 +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Vivian>
   <MaidnoidAdventures_Codex_ScenarioEffect_Azur>컨디션 유발기 시설 1곳 소탕마다 파견 보상 +5%(최대 +20%)</MaidnoidAdventures_Codex_ScenarioEffect_Azur>
   <MaidnoidAdventures_Codex_ScenarioEffect_Storm>함대 항법 인증·돌격대장 인가마다 개척선단 계열 이동 속도 +5%(최대 +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Storm>
 </LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MaidnoidAdventures_BioAuthCommandImplant.label>bio-auth command implant</MaidnoidAdventures_BioAuthCommandImplant.label>
+  <MaidnoidAdventures_BioAuthCommandImplant.description>A closed command implant used by the Unica Reclamation Fleet and Neo-Shenlong Guild to control captured machines. It binds the user's biometric signature, faction encryption keys, and assigned mech command bands into one circuit.
+
+When its commander is incapacitated, linked maidnoids briefly lose their command signal and withdraw from battle. Its authentication data is erased on death, so the device cannot function as a mechlink or create a new mechanitor. Its remaining circuitry can still be extracted and recycled as a bandwidth amplifier for an existing mechlink.</MaidnoidAdventures_BioAuthCommandImplant.description>
+  <MaidnoidAdventures_BioAuthCommandImplant.descriptionShort>A command device that cannot be reused as a mechlink, but can be recycled as a bandwidth amplifier.</MaidnoidAdventures_BioAuthCommandImplant.descriptionShort>
+  <MaidnoidAdventures_ReauthorizedCommandImplant.label>mechlink command amplifier</MaidnoidAdventures_ReauthorizedCommandImplant.label>
+  <MaidnoidAdventures_ReauthorizedCommandImplant.description>The surviving circuitry of a bio-auth command implant connected to an existing mechlink as a bandwidth amplifier. Each device provides 2 bandwidth, and up to 6 can be connected. It cannot create a new mechanitor or control mechanoids by itself.</MaidnoidAdventures_ReauthorizedCommandImplant.description>
+</LanguageData>

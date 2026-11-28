@@ -10,4 +10,13 @@
     <checkOverrideOnDamage>Always</checkOverrideOnDamage>
   </JobDef>
 
+  <JobDef>
+    <defName>DrinkMilkFromMech</defName>
+    <driverClass>MechanoidMilk.JobDriver_DrinkMilkFromMech</driverClass>
+    <reportString>TargetA에게서 우유를 마시는 중.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <collideWithPawns>true</collideWithPawns>
+    <checkOverrideOnDamage>Always</checkOverrideOnDamage>
+  </JobDef>
+
 </Defs>

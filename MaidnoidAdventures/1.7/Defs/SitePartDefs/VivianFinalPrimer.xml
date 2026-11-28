@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <SitePartDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ST01ArchiveCache</defName>
+    <label>폐쇄된 ST-01 중계소</label>
+    <description>오래전에 폐쇄된 실버테크 전선 중계소입니다. ST-01 지휘 기록 장치와 압류된 라이언하트 코어 하나가 내부에 남아 있습니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidST01Archive</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <arrivedLetter>오래된 중계소는 반쯤 무너졌지만 내부 전력은 완전히 끊기지 않았습니다. ST-01 지휘 기록 장치와 압류된 라이언하트 코어 하나가 중계소 중앙에 보관되어 있습니다.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+  </SitePartDef>
+
+  <GenStepDef MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_ST01ArchiveCache</defName>
+    <linkWithSite>MaidnoidAdventures_ST01ArchiveCache</linkWithSite>
+    <order>400</order>
+    <genStep Class="GenStep_ItemStash">
+      <count>1</count>
+      <nearMapCenter>true</nearMapCenter>
+    </genStep>
+  </GenStepDef>
+</Defs>

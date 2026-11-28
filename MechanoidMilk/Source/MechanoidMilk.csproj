@@ -10,7 +10,14 @@
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
   </PropertyGroup>
 
-  <ItemGroup>
+  <PropertyGroup>
+    <!-- The 1.7 install no longer ships RimWorldWin64_Data\Managed. Fall back to the public 1.6 reference package. -->
+    <UseKrafsRef Condition="!Exists('C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">true</UseKrafsRef>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' == 'true'">
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.4871" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseKrafsRef)' != 'true'">
     <Reference Include="Assembly-CSharp">
       <HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
@@ -31,6 +38,8 @@
       <HintPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
+  </ItemGroup>
+  <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>Assemblies\0Harmony.dll</HintPath>
       <Private>False</Private>

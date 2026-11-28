@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Settings_Category>Maidnoid Adventures</MaidnoidAdventures_Settings_Category>
+  <MaidnoidAdventures_Settings_ModeHeader>Progression mode for new worlds</MaidnoidAdventures_Settings_ModeHeader>
+  <MaidnoidAdventures_Settings_NewGameOnly>This choice only applies to the next new world you start. A save's progression mode cannot be changed after it is created. Existing saves always open in General mode.</MaidnoidAdventures_Settings_NewGameOnly>
+
+  <MaidnoidAdventures_Settings_GeneralLabel>General mode</MaidnoidAdventures_Settings_GeneralLabel>
+  <MaidnoidAdventures_Settings_GeneralDesc>Keeps the original add-ons' arrival and production flow. Maidnoid Adventures personas, hediffs, research, core and fleet progression, and additional buffs remain available.</MaidnoidAdventures_Settings_GeneralDesc>
+
+  <MaidnoidAdventures_Settings_ScenarioLabel>Scenario mode</MaidnoidAdventures_Settings_ScenarioLabel>
+  <MaidnoidAdventures_Settings_ScenarioDesc>Unlock commanders and corps units through an expanded continuous story. One-unit limits and pre-unlock production restrictions apply to commander, adjutant, and senior units. Requires a new world and cannot be changed after the game begins.</MaidnoidAdventures_Settings_ScenarioDesc>
+  <MaidnoidAdventures_Settings_ScenarioUnavailable>Scenario mode requires these active add-ons: {0}</MaidnoidAdventures_Settings_ScenarioUnavailable>
+  <MaidnoidAdventures_Settings_ScenarioFallback>This new world will start in General mode because required add-ons are missing: {0}</MaidnoidAdventures_Settings_ScenarioFallback>
+  <MaidnoidAdventures_Settings_CurrentSaveMode>Locked progression mode for the current save: {0}</MaidnoidAdventures_Settings_CurrentSaveMode>
+
+  <MaidnoidAdventures_Settings_CodexHeader>Codex display</MaidnoidAdventures_Settings_CodexHeader>
+  <MaidnoidAdventures_Settings_CodexMainButton>Show the codex on the bottom main bar</MaidnoidAdventures_Settings_CodexMainButton>
+  <MaidnoidAdventures_Settings_CodexMainButtonDesc>Show the codex button in the bottom main tab row. The Open Codex command on Controllers and Maidnoids remains available when this setting is disabled.
+
+The codex is available in both General and Scenario modes. General mode follows gestation recipes and research, while Scenario mode also reflects mission progress and unique-unit unlock rules.</MaidnoidAdventures_Settings_CodexMainButtonDesc>
+
+  <MaidnoidAdventures_Briefing_Title>Maidnoid Adventures</MaidnoidAdventures_Briefing_Title>
+  <MaidnoidAdventures_Briefing_Subtitle>Silvertech Expedition Link · Scenario Campaign Initiated</MaidnoidAdventures_Briefing_Subtitle>
+  <MaidnoidAdventures_Briefing_OverviewTab>Campaign overview</MaidnoidAdventures_Briefing_OverviewTab>
+  <MaidnoidAdventures_Briefing_RulesTab>Progression rules</MaidnoidAdventures_Briefing_RulesTab>
+  <MaidnoidAdventures_Briefing_FirstObjectiveTab>First objective</MaidnoidAdventures_Briefing_FirstObjectiveTab>
+  <MaidnoidAdventures_Briefing_OverviewTitle>Build a Maidnoid corps through a continuous story</MaidnoidAdventures_Briefing_OverviewTitle>
+  <MaidnoidAdventures_Briefing_OverviewBody>This save is permanently set to Scenario mode. Instead of the original add-ons' immediate arrivals, you will unlock Silvertech commanders and corps units in sequence through mechlink communications and connected missions.&#10;&#10;The campaign follows a consistent progression: the expedition fleet finds a lead, your colony explores and retrieves it, Vivian's division analyzes the recovered technology, and the field divisions test it.</MaidnoidAdventures_Briefing_OverviewBody>
+  <MaidnoidAdventures_Briefing_RulesTitle>Unlocks and production limits</MaidnoidAdventures_Briefing_RulesTitle>
+  <MaidnoidAdventures_Briefing_RulesBody>• Commander, adjutant, and senior units cannot be produced before completing their respective missions.&#10;&#10;• Units with a unique identity are generally limited to one. Mass-production units also require completion of their division's production-line mission.&#10;&#10;• Unlocks earned from quest success are permanently recorded in this save. Repeated success signals cannot grant the same reward twice.</MaidnoidAdventures_Briefing_RulesBody>
+  <MaidnoidAdventures_Briefing_FirstObjectiveTitle>The mechlink and first contact</MaidnoidAdventures_Briefing_FirstObjectiveTitle>
+  <MaidnoidAdventures_Briefing_FirstObjectiveBody>First objective: Secure a mechlink&#10;&#10;Installing the mechlink will not bring SteelVivian to the colony immediately. First, establish contact with ST-00 SteelVivian's orbital channel. Completing that first contact grants cooperation authorization and unlocks the Vivian-line production specifications.</MaidnoidAdventures_Briefing_FirstObjectiveBody>
+  <MaidnoidAdventures_Briefing_Once>This briefing is shown once for this save.</MaidnoidAdventures_Briefing_Once>
+  <MaidnoidAdventures_Briefing_Start>Confirm and begin</MaidnoidAdventures_Briefing_Start>
+</LanguageData>

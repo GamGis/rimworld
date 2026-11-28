@@ -1,15 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MaidnoidAdventures_SortieProduction_Complete>라이언하트 양산형의 현지 편제가 승인되었습니다.</MaidnoidAdventures_SortieProduction_Complete>
-  <MaidnoidAdventures_SortieProduction_NeedMechanitor>메크링크 보유자 또는 전원이 공급되는 실버테크 원격 회선 중계기가 필요합니다.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
+  <MaidnoidAdventures_SortieProduction_NeedMechanitor>같은 지도에 메크링크 보유자가 필요합니다.</MaidnoidAdventures_SortieProduction_NeedMechanitor>
   <MaidnoidAdventures_SortieProduction_NeedSortie>현지 솔티라이언이 필요합니다.</MaidnoidAdventures_SortieProduction_NeedSortie>
   <MaidnoidAdventures_SortieProduction_NeedGestator>전원이 공급되는 소형 메카노이드 배양기가 필요합니다.</MaidnoidAdventures_SortieProduction_NeedGestator>
-  <MaidnoidAdventures_SortieProduction_NeedSameMap>솔티라이언, 메크링크 보유자나 중계기, 전원이 공급되는 소형 배양기를 같은 지도에 두십시오.</MaidnoidAdventures_SortieProduction_NeedSameMap>
+  <MaidnoidAdventures_SortieProduction_NeedSameMap>솔티라이언, 메크링크 보유자나 중계기, 전원이 공급되는 소형 배양기를 같은 지도에 두세요.</MaidnoidAdventures_SortieProduction_NeedSameMap>
   <MaidnoidAdventures_SortieProduction_Progress>라이언하트 현지 편제 검증: {0}%</MaidnoidAdventures_SortieProduction_Progress>
-  <MaidnoidAdventures_SortieProduction_AwaitingFormation>댄디라이언 생산선이 열렸습니다. 댄디라이언 2기를 배양해 솔티라이언과 같은 정착지에 배치하세요.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
+  <MaidnoidAdventures_SortieProduction_AwaitingFormation>댄디라이언 생산선이 열렸습니다. 댄디라이언 1기를 배양해 솔티라이언과 같은 정착지에 배치하세요.</MaidnoidAdventures_SortieProduction_AwaitingFormation>
   <MaidnoidAdventures_SortieProduction_DandylionLabel>댄디라이언 생산선 개방</MaidnoidAdventures_SortieProduction_DandylionLabel>
-  <MaidnoidAdventures_SortieProduction_DandylionText>소형 배양기의 정비 대역과 현지 메크링크 연결 검증이 끝났습니다.\n\n“좋아, 이제 제일 값싸고 튼튼한 애들부터 깨울 수 있어. 댄디 둘을 만들어 줘. 하나가 문을 열면 다른 하나가 뒤를 지키는 게 분대의 시작이니까.”\n\n댄디라이언 생산 권한이 열렸습니다. 댄디라이언 2기를 배양해야 이 임무가 완료됩니다.</MaidnoidAdventures_SortieProduction_DandylionText>
-  <MaidnoidAdventures_SortieProduction_DebugIssued>라이언하트 생산선 임무 발행을 요청했습니다.</MaidnoidAdventures_SortieProduction_DebugIssued>
-  <MaidnoidAdventures_SortieProduction_DebugIssueFailed>라이언하트 생산선 임무를 발행할 수 없습니다.</MaidnoidAdventures_SortieProduction_DebugIssueFailed>
+  <MaidnoidAdventures_SortieProduction_DandylionText>소형 배양기의 정비 대역과 현지 메크링크 연결 검증이 끝났습니다.\n\n"좋아, 이제 제일 값싸고 튼튼한 애부터 깨울 수 있어. 댄디 하나만 먼저 만들어 줘. 처음부터 욕심내기보단, 한 명을 제대로 돌려 보는 게 좋잖아?"\n\n댄디라이언 생산 권한이 열렸습니다. 댄디라이언 1기를 배양해야 이 임무가 완료됩니다.</MaidnoidAdventures_SortieProduction_DandylionText>
   <MaidnoidAdventures_SortieProduction_DebugNoQuest>진행 중인 라이언하트 생산선 임무가 없습니다.</MaidnoidAdventures_SortieProduction_DebugNoQuest>
 </LanguageData>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.label>maid corps charging rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.description>A shared operating plan distributes charging, maintenance, and processing load across the large roster assembled during the Maidnoid Adventures scenario. Energy consumption falls by 1% and data processing rises by 1% for each player-owned maidnoid, up to 20% at twenty units.</MaidnoidAdventures_MaidCorpsEnergyRoutine.description>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.0.label>1-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.0.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.1.label>2-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.1.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.2.label>3-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.2.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.3.label>4-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.3.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.4.label>5-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.4.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.5.label>6-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.5.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.6.label>7-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.6.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.7.label>8-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.7.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.8.label>9-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.8.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.9.label>10-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.9.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.10.label>11-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.10.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.11.label>12-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.11.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.12.label>13-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.12.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.13.label>14-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.13.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.14.label>15-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.14.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.15.label>16-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.15.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.16.label>17-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.16.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.17.label>18-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.17.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.18.label>19-unit rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.18.label>
+  <MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.19.label>full rotation</MaidnoidAdventures_MaidCorpsEnergyRoutine.stages.19.label>
+  <MaidnoidAdventures_SortieFrontlineProtocol.label>front-line cohesion protocol</MaidnoidAdventures_SortieFrontlineProtocol.label>
+  <MaidnoidAdventures_SortieFrontlineProtocol.description>Recovered ST-01 deployment records and field-maintenance routines are shared with SortieLion's own unit. While her Lionheart cores are being recovered the direct unit's command grows sharper stage by stage; once the cores are fully restored, Buster's combat command extends to the whole maid corps.</MaidnoidAdventures_SortieFrontlineProtocol.description>
+  <MaidnoidAdventures_VivianOptimizationProtocol.label>Vivian optimization package</MaidnoidAdventures_VivianOptimizationProtocol.label>
+  <MaidnoidAdventures_VivianOptimizationProtocol.description>SteelVivian has retuned the entire maid corps's work routines using the research dossiers she reviewed. SilverTech's true mastermind refuses to leave even minor inefficiencies untouched.</MaidnoidAdventures_VivianOptimizationProtocol.description>
+  <MaidnoidAdventures_StormRouteNetworkProtocol.label>pioneer fleet route network</MaidnoidAdventures_StormRouteNetworkProtocol.label>
+  <MaidnoidAdventures_StormRouteNetworkProtocol.description>Stormmarina's navigation certification and Phantomsail's assault captain's commission have been consolidated into one route network. The inflexible captain's movement procedures make subordinate units slightly faster.</MaidnoidAdventures_StormRouteNetworkProtocol.description>
+  <MaidnoidAdventures_AzurLogisticsProtocol.label>deprecated logistics protocol</MaidnoidAdventures_AzurLogisticsProtocol.label>
+  <MaidnoidAdventures_AzurLogisticsProtocol.description>A compatibility record from an earlier version. It is removed automatically after loading.</MaidnoidAdventures_AzurLogisticsProtocol.description>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.label>Azur logistics protocol</MaidnoidAdventures_AzurLogisticsNetworkProtocol.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.description>Every condition-causer facility Azurtrail clears widens her supply routes, so the rewards she brings back from a dispatch (loot, trade caravans, quests) increase. Each facility destroyed adds 5% to dispatch rewards, reaching +20% once all four are cleared.\n\nThis protocol is only a progress readout and has no effect on Azurtrail's own stats.</MaidnoidAdventures_AzurLogisticsNetworkProtocol.description>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.0.label>route network I</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.0.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.1.label>route network II</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.1.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.2.label>route network III</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.2.label>
+  <MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.3.label>route network IV</MaidnoidAdventures_AzurLogisticsNetworkProtocol.stages.3.label>
+</LanguageData>

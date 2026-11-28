@@ -56,8 +56,18 @@ namespace HaremBed
             if (lay.endConditions.Count == 1)
             {
                 lay.endConditions.Clear();
-                lay.FailOn(() => pawn.IsHashIntervalTick(FullBedValidityCheckInterval)
-                    && Toils_Bed.BedNoLongerUsable(pawn, Bed, job.def.makeTargetPrisoner));
+                // 화면 밖 폰은 여러 틱을 묶어 처리하므로 IsHashIntervalTick은 그 틱을
+                // 건너뛸 수 있다. 다음 검사 시각을 직접 들고 지난 뒤 첫 처리에서 검사한다.
+                int nextFullCheckTick =
+                    Find.TickManager.TicksGame + FullBedValidityCheckInterval;
+                lay.FailOn(() =>
+                {
+                    int now = Find.TickManager.TicksGame;
+                    if (now < nextFullCheckTick) return false;
+                    nextFullCheckTick = now + FullBedValidityCheckInterval;
+                    return Toils_Bed.BedNoLongerUsable(
+                        pawn, Bed, job.def.makeTargetPrisoner);
+                });
             }
             else
             {

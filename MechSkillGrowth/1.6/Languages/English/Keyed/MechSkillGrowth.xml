@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechSkillGrowth_ModName>Mechanoid Skill Growth</MechSkillGrowth_ModName>
+  <MechSkillGrowth_Settings_XpRate>Work experience rate: {0}</MechSkillGrowth_Settings_XpRate>
+  <MechSkillGrowth_Settings_LevelUpMessages>Show skill level-up notifications</MechSkillGrowth_Settings_LevelUpMessages>
+  <MechSkillGrowth_Settings_LevelUpMessagesDesc>Show a mote and message when a mechanoid gains a skill level.</MechSkillGrowth_Settings_LevelUpMessagesDesc>
+  <MechSkillGrowth_Gizmo_Label>Skill growth</MechSkillGrowth_Gizmo_Label>
+  <MechSkillGrowth_Gizmo_Desc>Inspect this mechanoid's skill experience and installed mech protocols.</MechSkillGrowth_Gizmo_Desc>
+  <MechSkillGrowth_Window_Title>{0}: skill growth</MechSkillGrowth_Window_Title>
+  <MechSkillGrowth_Window_Description>Base work skill is {0}. Only the skill of the work currently being performed grows, and experience never decays.</MechSkillGrowth_Window_Description>
+  <MechSkillGrowth_Level>Level {0}</MechSkillGrowth_Level>
+  <MechSkillGrowth_LevelWithMaBonus>Level {0} (MA +{1})</MechSkillGrowth_LevelWithMaBonus>
+  <MechSkillGrowth_LevelWithBonuses>Level {0} (protocol {1}, MA {2})</MechSkillGrowth_LevelWithBonuses>
+  <MechSkillGrowth_LearningFactor>Learning ×{0}</MechSkillGrowth_LearningFactor>
+  <MechSkillGrowth_MaxLevel>Maximum level</MechSkillGrowth_MaxLevel>
+  <MechSkillGrowth_Experience>{0} / {1} XP</MechSkillGrowth_Experience>
+  <MechSkillGrowth_NoProgressComp>Skill-growth data is unavailable. Check the error log.</MechSkillGrowth_NoProgressComp>
+  <MechSkillGrowth_NoLearnableSkills>This mech has no learnable work skills. General mech protocols can still be used normally.</MechSkillGrowth_NoLearnableSkills>
+  <MechSkillGrowth_LevelUpMote>{0} {1}</MechSkillGrowth_LevelUpMote>
+  <MechSkillGrowth_LevelUpMessage>{0}'s {1} skill reached level {2}.</MechSkillGrowth_LevelUpMessage>
+  <MechSkillGrowth_Protocol_Current>Installed protocols: {0} · power use {1}</MechSkillGrowth_Protocol_Current>
+  <MechSkillGrowth_Protocol_None>none</MechSkillGrowth_Protocol_None>
+  <MechSkillGrowth_Protocol_InvalidMech>Only player-owned mechanoids can install protocols.</MechSkillGrowth_Protocol_InvalidMech>
+  <MechSkillGrowth_Protocol_Empty>Select at least one protocol.</MechSkillGrowth_Protocol_Empty>
+  <MechSkillGrowth_Protocol_Conflict>Protocols from the same family cannot be installed together.</MechSkillGrowth_Protocol_Conflict>
+  <MechSkillGrowth_Protocol_UnusableSkill>This mech cannot perform work that uses {0}.</MechSkillGrowth_Protocol_UnusableSkill>
+  <MechSkillGrowth_Protocol_StatExplanation>Installed mech protocols: {0}</MechSkillGrowth_Protocol_StatExplanation>
+  <MechSkillGrowth_ProtocolChip_Label>{0} protocol chip</MechSkillGrowth_ProtocolChip_Label>
+  <MechSkillGrowth_ProtocolChip_Inspect>Protocol: {0}\nComplexity: {1}\nPower-use change: {2}</MechSkillGrowth_ProtocolChip_Inspect>
+  <MechSkillGrowth_ProtocolChip_ArchiteInspect>Core assembly cost: {0} archite capsule(s)</MechSkillGrowth_ProtocolChip_ArchiteInspect>
+  <MechSkillGrowth_ProtocolCore_Label>mech protocol core ({0})</MechSkillGrowth_ProtocolCore_Label>
+  <MechSkillGrowth_ProtocolCore_Inspect>Protocols: {0}\nComplexity: {1}\nExpected power use: {2}</MechSkillGrowth_ProtocolCore_Inspect>
+  <MechSkillGrowth_Protocol_Install>Install protocol core</MechSkillGrowth_Protocol_Install>
+  <MechSkillGrowth_Protocol_InstallDesc>Select a protocol core on this map and install it in this mech. The old protocol profile is replaced, but learned skill experience is preserved.</MechSkillGrowth_Protocol_InstallDesc>
+  <MechSkillGrowth_Protocol_NoCore>There is no protocol core on this map.</MechSkillGrowth_Protocol_NoCore>
+  <MechSkillGrowth_Protocol_Installed>Installed a new mech protocol profile in {0}.</MechSkillGrowth_Protocol_Installed>
+  <MechSkillGrowth_Protocol_ReplaceConfirm>Replace {0}'s existing protocol profile with this core? Learned skill experience will be preserved.</MechSkillGrowth_Protocol_ReplaceConfirm>
+  <MechSkillGrowth_Analyzer_Start>Analyze mech</MechSkillGrowth_Analyzer_Start>
+  <MechSkillGrowth_Analyzer_StartDesc>Select a player-owned mechanoid to analyze. Analysis takes 12 hours.</MechSkillGrowth_Analyzer_StartDesc>
+  <MechSkillGrowth_Analyzer_Resume>Resume analysis</MechSkillGrowth_Analyzer_Resume>
+  <MechSkillGrowth_Analyzer_ResumeDesc>Order {0} to resume the interrupted analysis.</MechSkillGrowth_Analyzer_ResumeDesc>
+  <MechSkillGrowth_Analyzer_CancelDesc>Cancel the current analysis and discard its progress.</MechSkillGrowth_Analyzer_CancelDesc>
+  <MechSkillGrowth_Analyzer_Inspect>Analysis target: {0}\nProgress: {1}</MechSkillGrowth_Analyzer_Inspect>
+  <MechSkillGrowth_Analyzer_NoResult>This mech has no protocol that can be extracted.</MechSkillGrowth_Analyzer_NoResult>
+  <MechSkillGrowth_Analyzer_Complete>Extracted a {0} protocol chip.</MechSkillGrowth_Analyzer_Complete>
+  <MechSkillGrowth_Analyzer_Cooldown>This mech can be analyzed again in {0}.</MechSkillGrowth_Analyzer_Cooldown>
+  <MechSkillGrowth_Analyzer_TargetUnavailable>The analysis target is not on this map.</MechSkillGrowth_Analyzer_TargetUnavailable>
+  <MechSkillGrowth_Assembler_Configure>Assemble protocols</MechSkillGrowth_Assembler_Configure>
+  <MechSkillGrowth_Assembler_ConfigureDesc>Design a protocol core using chips in linked data banks.</MechSkillGrowth_Assembler_ConfigureDesc>
+  <MechSkillGrowth_Assembler_NoChips>No protocol chips are available in powered linked data banks.</MechSkillGrowth_Assembler_NoChips>
+  <MechSkillGrowth_Assembler_CancelDesc>Cancel the current core assembly and discard its progress.</MechSkillGrowth_Assembler_CancelDesc>
+  <MechSkillGrowth_Assembler_Capacity>Protocol complexity limit: {0}</MechSkillGrowth_Assembler_Capacity>
+  <MechSkillGrowth_Assembler_Inspect>Assembling: {0}\nProgress: {1}</MechSkillGrowth_Assembler_Inspect>
+  <MechSkillGrowth_Assembler_InsufficientComplexity>More powered protocol processors are required.</MechSkillGrowth_Assembler_InsufficientComplexity>
+  <MechSkillGrowth_Assembler_MissingChip>A selected protocol chip is missing from the powered linked data banks.</MechSkillGrowth_Assembler_MissingChip>
+  <MechSkillGrowth_Assembler_MissingArchiteCapsules>Not enough archite capsules. Required: {0}; stored: {1}.</MechSkillGrowth_Assembler_MissingArchiteCapsules>
+  <MechSkillGrowth_Assembler_TooComplex>Complexity {0} exceeds the current limit of {1}.</MechSkillGrowth_Assembler_TooComplex>
+  <MechSkillGrowth_Assembler_Complete>Mech protocol core assembly complete.</MechSkillGrowth_Assembler_Complete>
+  <MechSkillGrowth_Assembler_WindowTitle>Assemble mech protocols</MechSkillGrowth_Assembler_WindowTitle>
+  <MechSkillGrowth_Assembler_ArchiteInspect>Archite capsules: {0} required · {1} stored</MechSkillGrowth_Assembler_ArchiteInspect>
+  <MechSkillGrowth_Assembler_Summary>Complexity {0} / {1} · expected power use {2}</MechSkillGrowth_Assembler_Summary>
+  <MechSkillGrowth_Assembler_ArchiteSummary> · {0} archite capsule(s) required / {1} stored</MechSkillGrowth_Assembler_ArchiteSummary>
+  <MechSkillGrowth_Assembler_Row>Complexity {0} · power change {1}</MechSkillGrowth_Assembler_Row>
+  <MechSkillGrowth_Assembler_ArchiteRow> · {0} archite capsule(s)</MechSkillGrowth_Assembler_ArchiteRow>
+  <MechSkillGrowth_Assembler_Start>Start assembly</MechSkillGrowth_Assembler_Start>
+</LanguageData>

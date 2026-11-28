@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -64,6 +65,118 @@ namespace MechLovers
             if (dorm != null && !dorm.Awake) return false;
 
             return true;
+        }
+    }
+
+    // ---------- 메카가 먼저 말을 건다 ----------
+    // 메카에게 `Pawn_InteractionsTracker` 를 만들어 주지 않고 이 경로로만 말을 건다.
+    // `TryInteractWith` 는 `pawn.skills` 를, `TryInteractRandomly` 는 `pawn.story` 를 읽는데
+    // 메카에는 둘 다 없다. 추적기가 생기면 다른 모드의 패치도 같은 전제로 메카를 다루게 된다.
+    // 그래서 바닐라가 말을 걸 때 남기는 것 중 기억, 말풍선, 사회 로그만 직접 수행한다.
+    public static class MechInitiatedSocial
+    {
+        // 바닐라 Pawn_InteractionsTracker 의 일반 모드 평균 간격과 같다.
+        private const float InitiateMtbTicks = 6600f;
+
+        // 근처에 연인이 있으면 다른 정착민보다 연인에게 먼저 말을 건다.
+        private const float PartnerPickWeight = 4f;
+
+        private static readonly List<Pawn> candidates = new List<Pawn>();
+
+        public static void Tick(int checkIntervalTicks)
+        {
+            List<Map> maps = Find.Maps;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                List<Pawn> pawns = maps[m].mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn mech = pawns[i];
+                    if (!CanInitiate(mech)) continue;
+                    if (!Rand.MTBEventOccurs(InitiateMtbTicks, 1f, checkIntervalTicks)) continue;
+
+                    TryGreet(mech);
+                }
+            }
+        }
+
+        private static bool CanInitiate(Pawn mech)
+        {
+            if (!MechSocialUtil.IsSocialMech(mech)) return false;
+
+            // 추적기가 있는 기체는 바닐라가 말을 걸게 둔다.
+            if (mech.interactions != null) return false;
+
+            // 성격이 없는 기체는 관계 대상이 아니듯 먼저 말을 걸지도 않는다.
+            if (!Comp_MechPersonality.AllowsRelationship(mech)) return false;
+
+            // CanInitiateRandomInteraction 은 추적기에서 막히므로 나머지 조건을 다시 검사한다.
+            if (mech.Drafted || mech.InAggroMentalState || mech.IsBurning() || !mech.Awake()) return false;
+            if (!mech.health.capacities.CapableOf(PawnCapacityDefOf.Talking)) return false;
+            if (mech.IsInteractionBlocked(MechLoversDefOf.MechLovers_MechGreeting, isInitiator: true, isRandom: true))
+                return false;
+
+            return mech.jobs?.curDriver == null
+                || mech.jobs.curDriver.DesiredSocialMode() != RandomSocialMode.Off;
+        }
+
+        private static void TryGreet(Pawn mech)
+        {
+            candidates.Clear();
+            List<Pawn> pawns = mech.Map.mapPawns.SpawnedPawnsInFaction(mech.Faction);
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                if (CanReceive(mech, pawns[i])) candidates.Add(pawns[i]);
+            }
+
+            Pawn recipient;
+            if (candidates.TryRandomElementByWeight(
+                    p => MechLoverRelationUtility.ArePartners(mech, p) ? PartnerPickWeight : 1f,
+                    out recipient))
+            {
+                Greet(mech, recipient);
+            }
+            candidates.Clear();
+        }
+
+        private static bool CanReceive(Pawn mech, Pawn recipient)
+        {
+            return MechLoverRelationUtility.IsHumanlikePawn(recipient)
+                && recipient.interactions != null
+                && !recipient.interactions.InteractedTooRecentlyToInteract()
+                && SocialInteractionUtility.CanReceiveRandomInteraction(recipient)
+                && SocialInteractionUtility.IsGoodPositionForInteraction(mech, recipient)
+                && !mech.HostileTo(recipient);
+        }
+
+        private static void Greet(Pawn mech, Pawn recipient)
+        {
+            bool partners = MechLoverRelationUtility.ArePartners(mech, recipient);
+            InteractionDef def = partners
+                ? MechLoversDefOf.MechLovers_MechLoverGreeting
+                : MechLoversDefOf.MechLovers_MechGreeting;
+
+            if (def.recipientThought != null && recipient.needs?.mood != null)
+            {
+                Pawn_InteractionsTracker.AddInteractionThought(recipient, mech, def.recipientThought);
+            }
+
+            MoteMaker.MakeInteractionBubble(
+                mech,
+                recipient,
+                def.interactionMote,
+                def.GetSymbol(mech.Faction, mech.Ideo),
+                def.GetSymbolColor(mech.Faction));
+            Find.PlayLog.Add(new PlayLogEntry_Interaction(def, mech, recipient, new List<RulePackDef>()));
+
+            if (partners)
+            {
+                FleckMaker.ThrowMetaIcon(mech.Position, mech.Map, FleckDefOf.Heart);
+                FleckMaker.ThrowMetaIcon(recipient.Position, recipient.Map, FleckDefOf.Heart);
+            }
+
+            // 바닐라 대화처럼 각성도 말을 나눈 순간에만 검사한다.
+            Current.Game?.GetComponent<MechAwakeningTracker>()?.NotifyInteraction(mech, recipient);
         }
     }
 

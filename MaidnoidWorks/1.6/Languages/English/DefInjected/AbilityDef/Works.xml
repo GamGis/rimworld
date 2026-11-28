@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_DragonCharge.label>fire dragon charge</MW_DragonCharge.label>
+  <MW_DragonCharge.description>Rush an enemy up to 8.9 cells away in an instant, grab them, and drive them straight back along the line of Caldra's rush, up to 5 cells. A wall or closed door stops the charge just short of it, while other pawns in the way are shoved aside. Where the charge stops, Caldra slams the enemy down, stunning them briefly, and bursts burning fuel across a 3.9-cell radius.
+
+Caldra does not burn, but the fire can spread to allies and nearby objects. Enemies with a body size of 4 or more can't be grabbed.</MW_DragonCharge.description>
+  <MW_EmergencyRepair.label>emergency repair</MW_EmergencyRepair.label>
+  <MW_EmergencyRepair.description>Raises construction speed by 80% for 1 hour. Repairs benefit too, but power use is 2.5 times higher for the duration.</MW_EmergencyRepair.description>
+  <MW_BedsideCare.label>bedside care</MW_BedsideCare.label>
+  <MW_BedsideCare.description>Tend to one patient lying in bed, halving their pain for 12 hours. Cannot be used on hostile targets.</MW_BedsideCare.description>
+  <MW_DragonBreath.label>dragon breath</MW_DragonBreath.label>
+  <MW_DragonBreath.description>Only usable while the true form is released. Spews sticky, flammable fire from the mouth, burning a cone up to 16 cells long and 8 cells wide at the end. Whatever it hits, and the ground, catches fire. Allies can be caught in it.</MW_DragonBreath.description>
+  <MW_PlaguePrescription.label>plague prescription</MW_PlaguePrescription.label>
+  <MW_PlaguePrescription.description>Prescribe treatment to one patient fighting an illness they must build immunity to, raising immunity gain speed by 50% for 1 day. Cannot be used on hostile targets.</MW_PlaguePrescription.description>
+  <MW_CubeResonance.label>cube resonance</MW_CubeResonance.label>
+  <MW_CubeResonance.description>Raise a golden cube echo on any chosen cell of the map. Hostile humanlikes within 4 cells that can reach the echo stop attacking and walk toward it for 4 seconds. Those who arrive early stand gazing at it, then return to the fight when the resonance ends. Cooldown: 60 seconds.</MW_CubeResonance.description>
+  <MW_RoyalSeal.label>royal seal</MW_RoyalSeal.label>
+  <MW_RoyalSeal.description>Seal one allied mechanoid inside a lapis sarcophagus for 6 seconds. The sealed unit takes no damage at all, but cannot move or attack while sealed. When the seal lifts, every remaining injury is half healed. Range 12 cells, cooldown 60 seconds.\n\n“Hold. That one is not yet on the disposal list.”</MW_RoyalSeal.description>
+  <MW_RequiemTalisman.label>requiem talisman</MW_RequiemTalisman.label>
+  <MW_RequiemTalisman.description>Attaches a talisman to one corpse and stops it from rotting for 5 days. Cannot be used on desiccated corpses or mechanoid remains.</MW_RequiemTalisman.description>
+  <MW_FrostVeil.label>frost veil</MW_FrostVeil.label>
+  <MW_FrostVeil.description>Spreads a cold field with a radius of 5 cells around Isolde for 2 hours. Fires inside keep going out, anyone who is not hostile cannot catch fire, and the indoor temperature slowly drops. Energy use is 1.5 times higher meanwhile.</MW_FrostVeil.description>
+  <MW_PackHunt.label>pack hunt</MW_PackHunt.label>
+  <MW_PackHunt.description>Marks one enemy as quarry for 12 seconds. If Orcina and two different allies each damage it, the pack strike lands with bonus blunt damage and a short stun.</MW_PackHunt.description>
+  <MW_AbyssalJaws.label>abyssal jaws</MW_AbyssalJaws.label>
+  <MW_AbyssalJaws.description>Savagely bites one adjacent enemy. Deals 1.5 times damage to a target at or below half health.</MW_AbyssalJaws.description>
+  <MW_DeepSeaEmbrace.label>deep sea embrace</MW_DeepSeaEmbrace.label>
+  <MW_DeepSeaEmbrace.description>For 10 seconds allies within 4 cells take 70% damage, and Thalassa takes the rest herself, ignoring her armor. Ends early once she has taken 120.</MW_DeepSeaEmbrace.description>
+  <MW_FinalRound.label>Kaira's World</MW_FinalRound.label>
+  <MW_FinalRound.description>Stops time within 8 cells of Kaira for 3 seconds. Allies, enemies and bullets inside all stop and only Kaira moves. She can set up to 3 daggers meanwhile. Uses 10% power.</MW_FinalRound.description>
+  <MW_FinalRoundDagger.label>set dagger</MW_FinalRoundDagger.label>
+  <MW_FinalRoundDagger.description>Aims a dagger at one enemy inside the stopped area. When time flows again, the set daggers fly together.</MW_FinalRoundDagger.description>
+</LanguageData>

@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using VEF.Storyteller;
@@ -24,6 +23,9 @@ namespace MaidnoidAdventures
     {
         public const string QuestDefName =
             "MaidnoidAdventures_VivianDossierTrial";
+
+        // 0-3은 연구 협력 체계 입문 임무라 검증 가능한 기록 한 권이면 통과한다.
+        public const int RequiredDossiers = 1;
 
         private const string DossierDefName =
             "MaidnoidAdventures_ResearchDossier";
@@ -260,8 +262,7 @@ namespace MaidnoidAdventures
                 }
             }
 
-            if (dossierCount
-                < Comp_VivianResearchProgress.SubmissionBatchSize)
+            if (dossierCount < RequiredDossiers)
             {
                 return false;
             }
@@ -305,8 +306,7 @@ namespace MaidnoidAdventures
                     count += dossiers[index]?.stackCount ?? 0;
                 }
 
-                if (count
-                    >= Comp_VivianResearchProgress.SubmissionBatchSize)
+                if (count >= RequiredDossiers)
                 {
                     return true;
                 }
@@ -369,6 +369,30 @@ namespace MaidnoidAdventures
                 && thing.TryGetComp<CompPowerTrader>()?.PowerOn == true;
         }
 
+        public static int RemainingDossiers()
+        {
+            Quest quest = FindActiveQuest();
+            if (quest == null)
+            {
+                return 0;
+            }
+
+            IReadOnlyList<QuestPart> parts =
+                quest.PartsListForReading;
+            for (int index = 0; index < parts.Count; index++)
+            {
+                if (parts[index] is QuestPart_MaidnoidDossierTrial part)
+                {
+                    return part.IsTrialCompleted
+                        || part.State != QuestPartState.Enabled
+                        ? 0
+                        : RequiredDossiers;
+                }
+            }
+
+            return 0;
+        }
+
         public static void NotifyDossiersSubmitted(int count)
         {
             if (count <= 0)
@@ -425,6 +449,8 @@ namespace MaidnoidAdventures
         : QuestPartActivable
     {
         private bool completed;
+
+        public bool IsTrialCompleted => completed;
 
         public override string DescriptionPart
         {
@@ -735,54 +761,6 @@ namespace MaidnoidAdventures
             };
             finish.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finish;
-        }
-    }
-
-    public static class MaidnoidDossierTrialDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 3편: 연구 협력 시험 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled =
-                MaidnoidDossierTrialUtility.TrySchedule();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_DossierTrial_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_DossierTrial_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 3편: 연구 협력 시험 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            if (MaidnoidDossierTrialUtility.IsActive)
-            {
-                MaidnoidDossierTrialUtility.NotifyDossiersSubmitted(
-                    Comp_VivianResearchProgress.SubmissionBatchSize);
-                Messages.Message(
-                    "MaidnoidAdventures_DossierTrial_DebugCompleted"
-                        .Translate(),
-                    MessageTypeDefOf.PositiveEvent,
-                    false);
-                return;
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_DossierTrial_DebugNoQuest"
-                    .Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

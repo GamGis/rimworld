@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    본편 연결축 `회수 목록에 없는 이름`의 현장.
+    원고는 MAdocuments/MA_SCENARIO_BEATS.md 1.8절이 정본이다.
+
+    [왜 신 셴롱 단독 소속인가]
+    원고의 수송대는 유니카와 신 셴롱이 함께 쓰는 공동 보급대다. 하지만 현장은
+    소속을 하나만 가질 수 있다. 유니카 호위가 교전이 시작되자마자 빠져나가고
+    신 셴롱만 화물을 붙들고 남는 것으로 정리했다. 이는 원고를 훼손하지 않는다.
+    이 편의 요지가 `서로 먼저 빠져나가기 위한 계산표`이기 때문이다.
+  -->
+
+  <SitePartDef>
+    <defName>MaidnoidAdventures_JointSupplyConvoy</defName>
+    <label>공동 보급 수송대</label>
+    <description>유니카 지상 타격대와 신 셴롱 강하대가 함께 쓰는 보급 수송대입니다. 다음 공격에 투입할 중장갑·장거리 화력 기체와 강하 좌표가 실려 있습니다. 양측은 서로의 퇴로를 믿지 못해 호위를 따로 붙였고, 합류 지점에 닿기 전 잠시 빈틈이 생깁니다.</description>
+    <workerClass>MaidnoidAdventures.SitePartWorker_MaidnoidOutpost</workerClass>
+    <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/Outpost</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <approachOrderString>{0} 요격</approachOrderString>
+    <approachingReportString>{0}(을)를 요격하는 중</approachingReportString>
+    <arrivedLetter>공동 보급 수송대에 도착했습니다. 교전이 시작되자 유니카 호위대가 합의된 방어선을 버리고 먼저 이탈합니다. 신 셴롱 항로 감독은 화물을 붙든 채 남았습니다.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <minThreatPoints>0</minThreatPoints>
+    <tags><li>MaidnoidAdventures_JointSupplyConvoy</li></tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_JointSupplyConvoy</defName>
+    <linkWithSite>MaidnoidAdventures_JointSupplyConvoy</linkWithSite>
+    <order>400</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidRankedOutpost">
+      <requiredKind>MaidnoidAdventures_ShenlongRouteOverseer</requiredKind>
+      <secondaryCommandKind>MaidnoidAdventures_ShenlongHeavyGunner</secondaryCommandKind>
+      <minRetinuePoints>70</minRetinuePoints>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_JointSupplyConvoyPower</defName>
+    <linkWithSite>MaidnoidAdventures_JointSupplyConvoy</linkWithSite>
+    <order>499</order>
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidReliablePower" />
+  </GenStepDef>
+
+  <!-- 수송대 화물. 원고가 정한 대로 일반 전리품만 남기고 특전은 만들지 않는다. -->
+  <GenStepDef>
+    <defName>MaidnoidAdventures_JointSupplyConvoyCargo</defName>
+    <linkWithSite>MaidnoidAdventures_JointSupplyConvoy</linkWithSite>
+    <order>402</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>Plasteel</thingDef>
+      <count>60</count>
+      <clusterSize>6</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>MaidnoidAdventures_JointSupplyConvoyComponents</defName>
+    <linkWithSite>MaidnoidAdventures_JointSupplyConvoy</linkWithSite>
+    <order>403</order>
+    <genStep Class="GenStep_ScatterThings">
+      <thingDef>ComponentSpacer</thingDef>
+      <count>4</count>
+      <clusterSize>2</clusterSize>
+      <nearMapCenter>true</nearMapCenter>
+      <spotMustBeStandable>true</spotMustBeStandable>
+      <minSpacing>4</minSpacing>
+    </genStep>
+  </GenStepDef>
+
+</Defs>

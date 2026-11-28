@@ -51,6 +51,14 @@ namespace MaidnoidAdventures
                 return null;
             }
 
+            // 라이언하트 코어 10개를 전부 되찾기 전에는 기즈모 자체를 숨긴다.
+            // 비활성 상태로 미리 보여 주면 이후 이야기를 먼저 알려 주게 된다.
+            Comp_SortieCoreProgress cores = SortieCoreUtility.GetProgress(pawn);
+            if (cores?.FullyRestored != true)
+            {
+                return null;
+            }
+
             var command = new Command_Action
             {
                 defaultLabel =
@@ -63,20 +71,12 @@ namespace MaidnoidAdventures
                 action = () => Confirm(pawn)
             };
 
-            Comp_SortieCoreProgress cores = SortieCoreUtility.GetProgress(pawn);
             Pawn overseer = pawn.GetOverseer();
             if (!campaign.HasMilestone(
                     MaidnoidMilestone.SortieFieldDeploymentCompleted))
             {
                 command.Disable(
                     "MaidnoidAdventures_SortieTrauma_NeedFront".Translate());
-            }
-            else if (cores?.FullyRestored != true)
-            {
-                command.Disable(
-                    "MaidnoidAdventures_SortieTrauma_NeedCores".Translate(
-                        cores?.RecoveredCores ?? 0,
-                        Comp_SortieCoreProgress.MaxRecoveredCores));
             }
             else if (overseer == null)
             {

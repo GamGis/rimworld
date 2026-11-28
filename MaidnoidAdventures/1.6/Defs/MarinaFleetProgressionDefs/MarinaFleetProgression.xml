@@ -3,6 +3,7 @@
   <MaidnoidAdventures.MarinaFleetProgressionDef MayRequire="silversol.marina">
     <defName>MaidnoidAdventures_MarinaFleetProgression</defName>
     <requiredGravshipLaunches>3</requiredGravshipLaunches>
+    <maxJointBridgeLaunches>25</maxJointBridgeLaunches>
     <requiredHostileHumanlikeKills>30</requiredHostileHumanlikeKills>
     <privateerPodCooldownTicks>180000</privateerPodCooldownTicks>
     <stormTuneBonusTicks>40</stormTuneBonusTicks>

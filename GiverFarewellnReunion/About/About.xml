@@ -5,6 +5,7 @@
   <packageId>GG.GiverFarewellnReunion</packageId>
   <supportedVersions>
     <li>1.6</li>
+    <li>1.7</li>
   </supportedVersions>
   <description>기버(Giver) 모드용 작별과 재회 애드온.
 
@@ -25,6 +26,7 @@
     <li>
       <packageId>WindChime.GiverTheColonyHelper</packageId>
       <displayName>Giver</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/workshop/filedetails/?id=3265068668</steamWorkshopUrl>
     </li>
   </modDependencies>
 

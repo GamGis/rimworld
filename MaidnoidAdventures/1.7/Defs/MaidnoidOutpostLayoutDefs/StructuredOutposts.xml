@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- MA-owned battlefield doctrines. They use only vanilla/MA defs and do
+       not depend on Ratkin Underground or the Ratkin race. -->
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_UnicaRelay</defName>
+    <width>29</width>
+    <height>23</height>
+    <style>Relay</style>
+    <doctrine>Unica</doctrine>
+    <turretCount>1</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_UnicaDepot</defName>
+    <width>37</width>
+    <height>29</height>
+    <style>Depot</style>
+    <doctrine>Unica</doctrine>
+    <turretCount>2</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_ShenlongRelay</defName>
+    <width>37</width>
+    <height>29</height>
+    <style>Relay</style>
+    <doctrine>Shenlong</doctrine>
+    <turretCount>2</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_ShenlongDepot</defName>
+    <width>47</width>
+    <height>35</height>
+    <style>Depot</style>
+    <doctrine>Shenlong</doctrine>
+    <turretCount>3</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_ContestedArchive</defName>
+    <width>47</width>
+    <height>35</height>
+    <style>Archive</style>
+    <doctrine>Contested</doctrine>
+    <turretCount>3</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+
+  <MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+    <defName>MaidnoidAdventures_Layout_JointStronghold</defName>
+    <width>61</width>
+    <height>43</height>
+    <style>JointStronghold</style>
+    <doctrine>Joint</doctrine>
+    <turretCount>4</turretCount>
+  </MaidnoidAdventures.MaidnoidOutpostLayoutDef>
+</Defs>

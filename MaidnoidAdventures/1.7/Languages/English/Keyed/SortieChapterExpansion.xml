@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SortieLocalFront_Progress>SortieLion is checking the squad's expedition damage and deciding what to repair next.</MaidnoidAdventures_SortieLocalFront_Progress>
+  <MaidnoidAdventures_SortieLocalFront_Complete>The first local Lionheart front has been organized.</MaidnoidAdventures_SortieLocalFront_Complete>
+
+  <MaidnoidAdventures_SortieAftermath_Progress>SortieLion is analyzing the recovery team's command signal and subcore access records.</MaidnoidAdventures_SortieAftermath_Progress>
+  <MaidnoidAdventures_SortieAftermath_Complete>Analysis of the recovery team's flight-squadron intelligence is complete.</MaidnoidAdventures_SortieAftermath_Complete>
+  <MaidnoidAdventures_SortieAftermath_CapturedLabel>Recovery foreman interrogation</MaidnoidAdventures_SortieAftermath_CapturedLabel>
+  <MaidnoidAdventures_SortieAftermath_CapturedText>The captured foreman admits that Unica intended to use the subcore to build degraded Lionheart copies or inject false authentication into Sortie's command network. Their list also identifies a small Neo-Shenlong flight squadron.\n\nSortie taps the end of the list.\n\n“Copying my girls wasn't enough, so they meant to open the door too. Let's leave this flight signal alone for now. We'll answer when everyone is ready.”</MaidnoidAdventures_SortieAftermath_CapturedText>
+  <MaidnoidAdventures_SortieAftermath_WreckageLabel>Recovery-team communications analysis</MaidnoidAdventures_SortieAftermath_WreckageLabel>
+  <MaidnoidAdventures_SortieAftermath_WreckageText>Reconstructing the equipment and communications Hound left behind suggests that Unica intended to use the subcore to build degraded Lionheart copies or inject false authentication into Sortie's command network. The records also contain identification codes for a small Neo-Shenlong flight squadron.\n\nSortie taps the end of the reconstructed list.\n\n“Copying my girls wasn't enough, so they meant to open the door too. Let's leave this flight signal alone for now. We'll answer when everyone is ready.”</MaidnoidAdventures_SortieAftermath_WreckageText>
+
+  <MaidnoidAdventures_SortieFrontReport_Awaiting>Select the mechanitor with a mechlink and right-click SortieLion or a mechlink bearer. The mechanitor will walk to the endpoint and approve the local frontline report in person.</MaidnoidAdventures_SortieFrontReport_Awaiting>
+  <MaidnoidAdventures_SortieFrontReport_Complete>Local frontline readiness has been approved.</MaidnoidAdventures_SortieFrontReport_Complete>
+  <MaidnoidAdventures_SortieFrontReport_ToSortie>Receive the local frontline report from SortieLion</MaidnoidAdventures_SortieFrontReport_ToSortie>
+  <MaidnoidAdventures_SortieFrontReport_ViaMechlink>Transmit local frontline readiness via mechlink</MaidnoidAdventures_SortieFrontReport_ViaMechlink>
+  <MaidnoidAdventures_SortieFrontReport_Ready>Local frontline readiness approved. The next flight-squadron warning will follow.</MaidnoidAdventures_SortieFrontReport_Ready>
+</LanguageData>

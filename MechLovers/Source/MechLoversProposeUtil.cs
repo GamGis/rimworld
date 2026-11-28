@@ -161,13 +161,16 @@ namespace MechLovers
 
         // ───────── 결혼반지 헤디프 ─────────
 
-        public static void ApplyRing(Pawn p, HediffDef def)
+        // 반지를 끼운 상태가 되면 true. 이미 끼고 있어도 true.
+        public static bool ApplyRing(Pawn p, HediffDef def)
         {
-            if (p?.health?.hediffSet == null || def == null) return;
-            if (p.health.hediffSet.GetFirstHediffOfDef(def) != null) return;
+            if (p?.health?.hediffSet == null || def == null) return false;
+            if (p.health.hediffSet.GetFirstHediffOfDef(def) != null) return true;
+            // 손이 없는 기체(라미아형 등)는 끼울 손가락이 없다. 그렇다고 반지를 못 받으면
+            // 연인 단계에서 영영 막히므로, 이때는 몸 전체에 붙인다(null 부위 = 전신).
             BodyPartRecord site = FindRingSite(p);
-            if (site == null) return;
             p.health.AddHediff(def, site);
+            return p.health.hediffSet.GetFirstHediffOfDef(def) != null;
         }
 
         public static void RemoveRing(Pawn p, HediffDef def)

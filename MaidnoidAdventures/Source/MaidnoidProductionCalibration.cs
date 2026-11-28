@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
@@ -213,64 +212,6 @@ namespace MaidnoidAdventures
                 QuestGenUtility.HardcodedSignalWithQuestID(
                     outSignalComplete.GetValue(slate)));
             RimWorld.QuestGen.QuestGen.quest.AddPart(part);
-        }
-    }
-
-    public static class MaidnoidProductionCalibrationDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 2편: 생산 인증 발행",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void IssueQuest()
-        {
-            bool scheduled =
-                MaidnoidProductionCalibrationUtility.TryScheduleIfReady();
-            Messages.Message(
-                scheduled
-                    ? "MaidnoidAdventures_ProductionCalibration_DebugIssued"
-                        .Translate()
-                    : "MaidnoidAdventures_ProductionCalibration_DebugIssueFailed"
-                        .Translate(),
-                scheduled
-                    ? MessageTypeDefOf.PositiveEvent
-                    : MessageTypeDefOf.RejectInput,
-                false);
-        }
-
-        [DebugAction(
-            "Maidnoid Adventures",
-            "0장 2편: 생산 검증 즉시 완료",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CompleteQuest()
-        {
-            Quest quest =
-                MaidnoidProductionCalibrationUtility.FindActiveQuest();
-            if (quest != null)
-            {
-                IReadOnlyList<QuestPart> parts =
-                    quest.PartsListForReading;
-                for (int index = 0; index < parts.Count; index++)
-                {
-                    if (parts[index]
-                        is QuestPart_MaidnoidProductionCalibration part)
-                    {
-                        part.CompleteCalibration();
-                        Messages.Message(
-                            "MaidnoidAdventures_ProductionCalibration_DebugCompleted"
-                                .Translate(),
-                            MessageTypeDefOf.PositiveEvent,
-                            false);
-                        return;
-                    }
-                }
-            }
-
-            Messages.Message(
-                "MaidnoidAdventures_ProductionCalibration_DebugNoQuest"
-                    .Translate(),
-                MessageTypeDefOf.RejectInput,
-                false);
         }
     }
 }

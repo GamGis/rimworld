@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_SubcoreSupport_Give>Give {0} a subcore for support routing</MaidnoidAdventures_SubcoreSupport_Give>
+  <MaidnoidAdventures_SubcoreSupport_NoCore>No reachable {0} is available</MaidnoidAdventures_SubcoreSupport_NoCore>
+  <MaidnoidAdventures_SubcoreSupport_NoTarget>No support route can currently be reset.</MaidnoidAdventures_SubcoreSupport_NoTarget>
+  <MaidnoidAdventures_SubcoreSupport_NotCooling>This ability is not on cooldown.</MaidnoidAdventures_SubcoreSupport_NotCooling>
+  <MaidnoidAdventures_SubcoreSupport_Unavailable>The support route is currently unavailable.</MaidnoidAdventures_SubcoreSupport_Unavailable>
+  <MaidnoidAdventures_SubcoreSupport_Title>{0}'s support routes</MaidnoidAdventures_SubcoreSupport_Title>
+  <MaidnoidAdventures_SubcoreSupport_Intro>{0} hands {1} directly to {2}.\n\nChoose which support route should use the access authority stored in the core. One core is consumed only after an effect is successfully applied.</MaidnoidAdventures_SubcoreSupport_Intro>
+  <MaidnoidAdventures_SubcoreSupport_Ability>{0}: reset {1}</MaidnoidAdventures_SubcoreSupport_Ability>
+  <MaidnoidAdventures_SubcoreSupport_AbilityReply>{0}'s {1} support route becomes available again.</MaidnoidAdventures_SubcoreSupport_AbilityReply>
+  <MaidnoidAdventures_SubcoreSupport_Gravship>Recalculate gravship route</MaidnoidAdventures_SubcoreSupport_Gravship>
+  <MaidnoidAdventures_SubcoreSupport_GravshipReply>{0} reprioritizes the longest route calculation. The grav engine launch cooldown is reset.</MaidnoidAdventures_SubcoreSupport_GravshipReply>
+  <MaidnoidAdventures_SubcoreSupport_NoGravCooldown>No grav engine on this map has a remaining cooldown.</MaidnoidAdventures_SubcoreSupport_NoGravCooldown>
+  <MaidnoidAdventures_SubcoreSupport_SSMerchant>Emergency-call an SS merchant</MaidnoidAdventures_SubcoreSupport_SSMerchant>
+  <MaidnoidAdventures_SubcoreSupport_SSMerchantReply>{0} converts the core's one-use credentials into route priority. An SS merchant is called into settlement orbit.</MaidnoidAdventures_SubcoreSupport_SSMerchantReply>
+  <MaidnoidAdventures_SubcoreSupport_VivianLocked>Establish the Vivian division link first.</MaidnoidAdventures_SubcoreSupport_VivianLocked>
+  <MaidnoidAdventures_SubcoreSupport_Affinity>Vivian's affinity with the current controller must be at least {0}.</MaidnoidAdventures_SubcoreSupport_Affinity>
+  <MaidnoidAdventures_SubcoreSupport_NoComms>A powered comms console is required.</MaidnoidAdventures_SubcoreSupport_NoComms>
+  <MaidnoidAdventures_SubcoreSupport_OrbitFull>There is no room for another orbital trader.</MaidnoidAdventures_SubcoreSupport_OrbitFull>
+  <MaidnoidAdventures_SubcoreSupport_TraderPresent>An SS merchant is already in orbit.</MaidnoidAdventures_SubcoreSupport_TraderPresent>
+  <MaidnoidAdventures_SubcoreSupport_Failed>The support state changed, so the core could not be used.</MaidnoidAdventures_SubcoreSupport_Failed>
+  <MaidnoidAdventures_SubcoreSupport_Done>{0}'s support route was refreshed: {1}</MaidnoidAdventures_SubcoreSupport_Done>
+</LanguageData>

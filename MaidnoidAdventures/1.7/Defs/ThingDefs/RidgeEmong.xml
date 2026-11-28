@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ResourceBase" MayRequire="silversol.steelvivian">
+    <defName>MaidnoidAdventures_RidgeEmong</defName>
+    <label>릿지에몽</label>
+    <description>오래전에는 적갈색의 반삭 남성이 포장에 그려진 초코우유 제품이었습니다. 제품이 단종된 뒤, 릿지가 그 맛을 기억해 고주스와 초콜릿을 섞어 가끔 만들어 먹는 간식으로 재현했습니다.</description>
+    <graphicData>
+      <texPath>UI/RidgeChocolateDrink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>59</MarketValue>
+      <Mass>0.25</Mass>
+      <Flammability>1.0</Flammability>
+      <DeteriorationRate>8</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+  </ThingDef>
+</Defs>

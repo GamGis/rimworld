@@ -819,13 +819,29 @@ namespace MaidnoidAdventures
                 MaidnoidCampaignUtility.Progress?.IsScenario == true
                     ? 190f
                     : 0f;
+            float networkButtonWidth =
+                returnButtonWidth > 0f && MaidnoidOperationsNetwork.Enabled
+                    ? 150f
+                    : 0f;
             Widgets.Label(
                 new Rect(
                     inRect.x,
                     inRect.y,
-                    inRect.width - returnButtonWidth - 8f,
+                    inRect.width - returnButtonWidth - networkButtonWidth - 16f,
                     32f),
                 "MaidnoidAdventures_Codex_Title".Translate());
+
+            if (networkButtonWidth > 0f
+                && Widgets.ButtonText(
+                    new Rect(
+                        inRect.xMax - returnButtonWidth - networkButtonWidth - 8f,
+                        inRect.y,
+                        networkButtonWidth,
+                        32f),
+                    "MaidnoidAdventures_Network_Open".Translate()))
+            {
+                MaidnoidOperationsNetwork.Open();
+            }
 
             if (returnButtonWidth > 0f
                 && Widgets.ButtonText(

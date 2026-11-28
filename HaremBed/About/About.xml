@@ -5,6 +5,7 @@
 	<author>GamGi</author>
 	<supportedVersions>
 		<li>1.6</li>
+		<li>1.7</li>
 	</supportedVersions>
 	<description>다인용 침대를 "하렘 침대"로 만듭니다.
 
@@ -22,7 +23,7 @@
 이 모드는 다자 연애를 게임 메커니즘으로 구현합니다. 림월드 본편의 사랑 시스템을 확장하는 것이며, 추가적인 시각적 표현이나 음성은 포함하지 않습니다.
 
 [호환성]
-- RimWorld 1.6 전용
+- RimWorld 1.6 / 1.7 (unstable)
 - Harmony 필요</description>
 	<modDependencies>
 		<li>

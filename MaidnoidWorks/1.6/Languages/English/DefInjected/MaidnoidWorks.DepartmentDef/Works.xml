@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MW_Care.label>Daily Care</MW_Care.label>
+  <MW_Care.description>Meals, cleaning and household supplies, with room for people to make their own choices.</MW_Care.description>
+  <MW_Exchange.label>Exchange Support</MW_Exchange.label>
+  <MW_Exchange.description>Welcoming people and keeping shared spaces comfortable.</MW_Exchange.description>
+  <MW_Field.label>Field Support</MW_Field.label>
+  <MW_Field.description>Moving supplies between work sites and keeping an eye on unfamiliar places.</MW_Field.description>
+  <MW_Facilities.label>Facilities</MW_Facilities.label>
+  <MW_Facilities.description>Construction, repairs and materials handling, with an eye for recurring inconveniences.</MW_Facilities.description>
+  <MW_Hospitality.label>Hospitality Division</MW_Hospitality.label>
+  <MW_Hospitality.description>Prepares tea and meals, welcomes guests and sets the table for a comfortable visit.</MW_Hospitality.description>
+  <MW_Maintenance.label>Maintenance Division</MW_Maintenance.label>
+  <MW_Maintenance.description>Recovers broken goods, makes emergency repairs and clears up after accidents, always looking for one more way to fix something before it is thrown out.</MW_Maintenance.description>
+  <MW_GuestRooms.label>Guest Room Division</MW_GuestRooms.label>
+  <MW_GuestRooms.description>Keeps guest rooms quiet and tidy, and looks after visitors who stay up late into the night.</MW_GuestRooms.description>
+  <MW_Storage.label>Storage Division</MW_Storage.label>
+  <MW_Storage.description>Packs and inspects clothing, bedding and long-term storage, checking once more before anything is thrown out.</MW_Storage.description>
+  <MW_Nursing.label>Nursing Division</MW_Nursing.label>
+  <MW_Nursing.description>Manages care spaces and supports patients in their daily lives, making sure those who need rest actually get it.</MW_Nursing.description>
+</LanguageData>

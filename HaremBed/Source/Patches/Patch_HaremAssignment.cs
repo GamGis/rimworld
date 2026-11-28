@@ -201,10 +201,14 @@ namespace HaremBed.Patches
                 ReconcileBed(otherBed);
         }
 
+        // 바로 검사하지 않는다. 바닐라는 약혼할 때 연인 관계를 지운 뒤 약혼자 관계를,
+        // 결혼할 때 약혼자 관계를 지운 뒤 배우자 관계를 넣는다. 그 사이에 검사하면
+        // 잠깐 연인이 아닌 상대가 배정에서 빠지고, 미배정자는 하렘 침대에 스스로
+        // 돌아올 수 없다. 다음 틱에 최종 관계를 보고 판정한다.
         private static void ReconcileBed(Building_Bed bed)
         {
             if (bed == null || !Comp_HaremBed.IsHaremBed(bed)) return;
-            bed.GetComp<Comp_HaremBed>()?.ReconcileLoveAssignments();
+            HaremBedUtil.GetManager(bed.Map)?.QueueReconcile(bed);
         }
     }
 }

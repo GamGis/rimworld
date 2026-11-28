@@ -6,4 +6,6 @@
   <GG_MustPlaceOnSoil>토양 위에만 건설할 수 있습니다.</GG_MustPlaceOnSoil>
   <!-- 토양/물/온천수를 하부구조가 없는 칸에 깔려 할 때 -->
   <GG_MustBeOnSubstructure>중력부양선 하부구조 위에만 건설할 수 있습니다.</GG_MustBeOnSubstructure>
+  <GG_MustBeInValidGravshipArea>중력부양선 코어에 연결된 유효 하부구조 구역 안에서만 건설할 수 있습니다.</GG_MustBeInValidGravshipArea>
+  <GG_NoGardenUnderThickRoof>두꺼운 바위 지붕 아래에는 정원 토양이나 물을 조성할 수 없습니다.</GG_NoGardenUnderThickRoof>
 </LanguageData>

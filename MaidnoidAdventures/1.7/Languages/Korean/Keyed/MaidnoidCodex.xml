@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MaidnoidAdventures_Codex_Title>메이드노이드 도감</MaidnoidAdventures_Codex_Title>
+  <MaidnoidAdventures_Codex_Refresh>기록 갱신</MaidnoidAdventures_Codex_Refresh>
+  <MaidnoidAdventures_Codex_Open>도감 열기</MaidnoidAdventures_Codex_Open>
+  <MaidnoidAdventures_Codex_OpenDesc>조우하거나 생산선을 확인한 메이드노이드와 고유 인격 기체의 기록을 확인합니다.</MaidnoidAdventures_Codex_OpenDesc>
+  <MaidnoidAdventures_Codex_Information>기체 정보 열기</MaidnoidAdventures_Codex_Information>
+  <MaidnoidAdventures_Codex_Progress>식별 {0}/{1} · 보유 {2}</MaidnoidAdventures_Codex_Progress>
+  <MaidnoidAdventures_Codex_MassProduced>양산형·지원 기체</MaidnoidAdventures_Codex_MassProduced>
+  <MaidnoidAdventures_Codex_Named>고유 인격 기체</MaidnoidAdventures_Codex_Named>
+  <MaidnoidAdventures_Codex_SelectEntry>기체를 선택하면 확보한 정보와 기록을 확인할 수 있습니다.</MaidnoidAdventures_Codex_SelectEntry>
+  <MaidnoidAdventures_Codex_UnknownDescription>아직 식별하지 못한 기체입니다. 직접 조우하거나 생산선을 확인하면 기록이 드러납니다.</MaidnoidAdventures_Codex_UnknownDescription>
+  <MaidnoidAdventures_Codex_StateUnknown>상태: 미식별</MaidnoidAdventures_Codex_StateUnknown>
+  <MaidnoidAdventures_Codex_StateEncountered>상태: 조우 기록 확보</MaidnoidAdventures_Codex_StateEncountered>
+  <MaidnoidAdventures_Codex_StateResearchPending>상태: 생산 승인 · 연구 대기 ({0})</MaidnoidAdventures_Codex_StateResearchPending>
+  <MaidnoidAdventures_Codex_StateProduction>상태: 생산 회선 해금</MaidnoidAdventures_Codex_StateProduction>
+  <MaidnoidAdventures_Codex_StateOwned>상태: 정착지 보유 ({0}기)</MaidnoidAdventures_Codex_StateOwned>
+  <MaidnoidAdventures_Codex_NoProductionRecipe>생산: 직접 배양할 수 없는 기체</MaidnoidAdventures_Codex_NoProductionRecipe>
+  <MaidnoidAdventures_Codex_UniqueNoProduction>생산: 고유 인격 기체는 직접 배양할 수 없음</MaidnoidAdventures_Codex_UniqueNoProduction>
+  <MaidnoidAdventures_Codex_TransformationOnly>생산: 원본 고유 인격 기체의 결전형 개조로만 획득</MaidnoidAdventures_Codex_TransformationOnly>
+  <MaidnoidAdventures_Codex_UniqueProductionReady>생산: 고유 인격 배양 규격 확보 ({0}, 1기 제한)</MaidnoidAdventures_Codex_UniqueProductionReady>
+  <MaidnoidAdventures_Codex_UniqueProductionResearchPending>생산: 고유 인격 배양 승인 확보 · 연구 대기 ({0}, 필요 연구: {1}, 1기 제한)</MaidnoidAdventures_Codex_UniqueProductionResearchPending>
+  <MaidnoidAdventures_Codex_UniqueProductionLocked>생산: 스토리 진행으로 배양 규격 해금 ({0}, 고유 인격 1기)</MaidnoidAdventures_Codex_UniqueProductionLocked>
+  <MaidnoidAdventures_Codex_ProductionReady>생산: 가능 ({0})</MaidnoidAdventures_Codex_ProductionReady>
+  <MaidnoidAdventures_Codex_ProductionResearchPending>생산: 회선 승인 완료 · 연구 대기 ({0}, 필요 연구: {1})</MaidnoidAdventures_Codex_ProductionResearchPending>
+  <MaidnoidAdventures_Codex_ProductionLocked>생산: 회선 또는 연구 미확보 ({0})</MaidnoidAdventures_Codex_ProductionLocked>
+  <MaidnoidAdventures_Codex_ResearchUnknown>필요 연구 확인</MaidnoidAdventures_Codex_ResearchUnknown>
+  <MaidnoidAdventures_Codex_Division_Common>실버테크</MaidnoidAdventures_Codex_Division_Common>
+  <MaidnoidAdventures_Codex_Division_Vivian>스틸비비안</MaidnoidAdventures_Codex_Division_Vivian>
+  <MaidnoidAdventures_Codex_Division_Lionheart>솔티라이언</MaidnoidAdventures_Codex_Division_Lionheart>
+  <MaidnoidAdventures_Codex_Division_Stormmarine>스톰마리나</MaidnoidAdventures_Codex_Division_Stormmarine>
+  <MaidnoidAdventures_Codex_Division_Azur>아주르트레일</MaidnoidAdventures_Codex_Division_Azur>
+  <MaidnoidAdventures_Codex_Division_Magna>마그나 포트리스</MaidnoidAdventures_Codex_Division_Magna>
+  <MaidnoidAdventures_Codex_SummaryMaterials>배양 재료: {0}</MaidnoidAdventures_Codex_SummaryMaterials>
+  <MaidnoidAdventures_Codex_Division_All>전체</MaidnoidAdventures_Codex_Division_All>
+  <MaidnoidAdventures_Codex_SearchHint>이름이나 태그로 검색 (여러 낱말은 모두 만족)</MaidnoidAdventures_Codex_SearchHint>
+  <MaidnoidAdventures_Codex_SearchEmpty>검색 결과가 없습니다.</MaidnoidAdventures_Codex_SearchEmpty>
+  <MaidnoidAdventures_Codex_Empty>이 계열에 표시할 기체가 없습니다.</MaidnoidAdventures_Codex_Empty>
+  <MaidnoidAdventures_Codex_TagHint>내 태그 추가</MaidnoidAdventures_Codex_TagHint>
+  <MaidnoidAdventures_Codex_TagRemoveTip>클릭하면 이 태그를 지웁니다.</MaidnoidAdventures_Codex_TagRemoveTip>
+  <MaidnoidAdventures_Codex_TagBandwidth>대역폭{0}</MaidnoidAdventures_Codex_TagBandwidth>
+  <MaidnoidAdventures_Codex_ScenarioEffect>시나리오 전용 효과: {0}</MaidnoidAdventures_Codex_ScenarioEffect>
+  <MaidnoidAdventures_Codex_AdditionalEffect>MA 추가 효과: {0}</MaidnoidAdventures_Codex_AdditionalEffect>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Tiki>「마지막 나사」 완료 시 오리지널 티키의 전력 소비량 15% 감소</MaidnoidAdventures_Codex_ScenarioEffect_Tiki>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>「5초 전에」 완료 시 오리지널 닐로케시스의 문제 행동 실행 기회 35% 감소, 벽 공격 중 통제관의 진정시키기 사용 가능</MaidnoidAdventures_Codex_ScenarioEffect_Nilokesis>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Sortie>라이언하트 코어 1개당 직속 계열이 받는 피해 1% 감소(최대 10%). 완전 복구 시 메이드단 전체 적용. 시나리오 임무 현장에서 최대 6개를 확정 회수하며, 나머지는 SS 상선과 일반 임무 보상·거래로 수집</MaidnoidAdventures_Codex_ScenarioEffect_Sortie>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Vivian>0장 4편 완료 시 메이드단 전체 작업 속도 +2%, 연구 협력 기록 20권부터 10권마다 +2%p(최대 +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Vivian>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Azur>컨디션 유발기 시설 1곳 소탕마다 파견 보상 +5%(최대 +20%)</MaidnoidAdventures_Codex_ScenarioEffect_Azur>
+  <MaidnoidAdventures_Codex_ScenarioEffect_Storm>함대 항법 인증·돌격대장 인가마다 개척선단 계열 이동 속도 +5%(최대 +10%)</MaidnoidAdventures_Codex_ScenarioEffect_Storm>
+</LanguageData>

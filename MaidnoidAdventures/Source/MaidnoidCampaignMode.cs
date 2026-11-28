@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
@@ -553,10 +553,14 @@ namespace MaidnoidAdventures
             ExposeVivianDirectLinkReview();
             ExposeVivianFieldAnalysis();
             ExposeCampaignThreatCoordinator();
+            ExposeSortieSpecialDispatch();
+            ExposeSortieHound();
             ExposeMaidnoidCodex();
             ExposeOriginalRegistry();
             ExposeSideStories();
             ExposeOrbitalReturnEnding();
+            ExposeRemnantSettlementRewards();
+            ExposeLoreDocumentRewards();
         }
 
         public override void FinalizeInit(bool fromLoad)
@@ -564,6 +568,8 @@ namespace MaidnoidAdventures
             base.FinalizeInit(fromLoad);
             FinalizeMaidnoidCodex();
             FinalizeOriginalRegistry();
+            FinalizeSortieSpecialDispatch(fromLoad);
+            FinalizeLoreDocumentRewards();
 
             if (mode != MaidnoidCampaignMode.Unset)
             {
@@ -643,6 +649,7 @@ namespace MaidnoidAdventures
                     return;
                 }
 
+                MaidnoidCampaignMusicUtility.PlayDiscovery();
                 Find.WindowStack.Add(
                     new Dialog_MaidnoidScenarioBriefing(
                         AcknowledgeScenarioBriefing));
@@ -677,6 +684,16 @@ namespace MaidnoidAdventures
         public MaidnoidMilestone requiredMilestone;
         public List<MaidnoidMilestone> requiredMilestones;
         public MaidnoidMilestone blockedByMilestone;
+
+        // 연결축 편은 이미 지나간 장면을 뒤늦게 띄우지 않으려고 자기 완료
+        // 마일스톤 외에 `시점이 지났다`고 볼 마일스톤도 함께 막는다. 하나로는
+        // 부족해 목록으로 둔다.
+        public List<MaidnoidMilestone> blockedByMilestones;
+
+        // 같은 값을 가진 편들은 함께 대기 중일 때 가장 이른 도착 시각으로
+        // 맞춰 동시에 도착한다(예: 5장 1편과 2편). 도착 지연은 편마다 따로
+        // 뽑히기 때문에, 묶지 않으면 몇 시간씩 벌어진다.
+        public string arrivalGroup;
     }
 
     internal static class MaidnoidScenarioQuestGate
@@ -781,8 +798,7 @@ namespace MaidnoidAdventures
             MaidnoidCampaignWorldComponent campaign =
                 Find.World?.GetComponent<MaidnoidCampaignWorldComponent>();
             if (campaign != null
-                && extension.blockedByMilestone != MaidnoidMilestone.None
-                && campaign.HasMilestone(extension.blockedByMilestone))
+                && IsBlockedByMilestone(extension, campaign))
             {
                 // The quest was completed through another valid path while a
                 // retry was pending. Let VEF consume the now-obsolete entry.
@@ -848,8 +864,37 @@ namespace MaidnoidAdventures
                 }
             }
 
-            return extension.blockedByMilestone == MaidnoidMilestone.None
-                || !campaign.HasMilestone(extension.blockedByMilestone);
+            return !IsBlockedByMilestone(extension, campaign);
+        }
+
+        private static bool IsBlockedByMilestone(
+            MaidnoidScenarioQuestExtension extension,
+            MaidnoidCampaignWorldComponent campaign)
+        {
+            if (extension.blockedByMilestone != MaidnoidMilestone.None
+                && campaign.HasMilestone(extension.blockedByMilestone))
+            {
+                return true;
+            }
+
+            if (extension.blockedByMilestones == null)
+            {
+                return false;
+            }
+
+            for (int index = 0;
+                index < extension.blockedByMilestones.Count;
+                index++)
+            {
+                MaidnoidMilestone blocked = extension.blockedByMilestones[index];
+                if (blocked != MaidnoidMilestone.None
+                    && campaign.HasMilestone(blocked))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

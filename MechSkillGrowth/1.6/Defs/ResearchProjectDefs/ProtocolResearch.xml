@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef ParentName="MechtechBase">
+    <defName>MSG_ProtocolEngineering</defName>
+    <label>기체 프로토콜 공학</label>
+    <description>메카노이드의 행동 패턴을 분석하고, 여러 특성을 조합한 설치형 기체 프로토콜을 제작합니다.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>13</researchViewX>
+    <researchViewY>5.4</researchViewY>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <prerequisites>
+      <li>StandardMechtech</li>
+    </prerequisites>
+  </ResearchProjectDef>
+</Defs>

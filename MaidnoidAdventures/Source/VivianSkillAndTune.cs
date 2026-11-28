@@ -69,6 +69,8 @@ namespace MaidnoidAdventures
 
     internal static class MechSkillPatches
     {
+        private const string StandaloneGrowthPackageId = "GG.MechSkillGrowth";
+
         private static readonly MethodInfo RacePropsGetter =
             AccessTools.PropertyGetter(typeof(Pawn), nameof(Pawn.RaceProps));
 
@@ -77,6 +79,16 @@ namespace MaidnoidAdventures
 
         public static void TryInstall(Harmony harmony)
         {
+            // 독립 성장 모드가 기술별 판정과 Mech Work Tab 표시를 소유한다.
+            // MA는 자기 보상 스탯만 제공하고 같은 바닐라 호출부를 다시 패치하지 않는다.
+            if (ModsConfig.IsActive(StandaloneGrowthPackageId))
+            {
+                Log.Message(
+                    "[MaidnoidAdventures] Mechanoid Skill Growth is active; "
+                    + "MA mech-skill callsite patches were yielded to it.");
+                return;
+            }
+
             bool foreignLevelPatched = false;
 
             // Gege 모드가 있으면 그쪽 패치가 이미 스탯을 반영한다. 같은 바닐라

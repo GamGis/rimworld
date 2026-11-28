@@ -10,6 +10,8 @@ namespace MaidnoidAdventures
 {
     public sealed class MaidnoidArchiveHatch : AncientHatch
     {
+        private const float ArchiveHackDefence = 6000f;
+
         public string objectiveSitePartDefName;
 
         protected override IEnumerable<GenStepWithParams> GetExtraGenSteps()
@@ -36,6 +38,31 @@ namespace MaidnoidAdventures
             Scribe_Values.Look(
                 ref objectiveSitePartDefName,
                 "objectiveSitePartDefName");
+
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                MigrateLegacyHackDefence();
+            }
+        }
+
+        private void MigrateLegacyHackDefence()
+        {
+            CompHackable hackable = this.TryGetComp<CompHackable>();
+            if (hackable == null || hackable.defence <= ArchiveHackDefence)
+            {
+                return;
+            }
+
+            // CompHackable saves defence per instance, so an XML-only reduction would
+            // leave already generated 200-point hatches unchanged. Preserve their raw
+            // progress, lower only the old defence, and finish immediately when the
+            // saved progress has already crossed the new 100-point threshold.
+            float savedProgress = hackable.ProgressPercent * hackable.defence;
+            hackable.defence = ArchiveHackDefence;
+            if (!hackable.IsHacked && savedProgress >= ArchiveHackDefence)
+            {
+                hackable.Hack(0f, null, true);
+            }
         }
     }
 

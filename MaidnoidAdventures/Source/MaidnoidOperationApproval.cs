@@ -33,9 +33,7 @@ namespace MaidnoidAdventures
             Pawn worker,
             Thing endpoint)
         {
-            if (worker?.Faction != Faction.OfPlayer
-                || worker.RaceProps?.Humanlike != true
-                || worker.RaceProps.IsMechanoid
+            if (!IsController(worker)
                 || endpoint?.Map?.IsPlayerHome != true
                 || !TryResolve(endpoint, out MaidnoidOperationApprovalContext context))
             {
@@ -43,14 +41,7 @@ namespace MaidnoidAdventures
             }
 
             TaggedString rejection = TaggedString.Empty;
-            if (endpoint.def?.defName
-                    == MaidnoidMechlinkRelayUtility.RelayDefName
-                && !MaidnoidMechlinkRelayUtility.IsOperational(endpoint))
-            {
-                rejection = "MaidnoidAdventures_MechlinkRelay_NoPower"
-                    .Translate();
-            }
-            else if (context.Kind
+            if (context.Kind
                 == MaidnoidOperationApprovalKind.ChapterReport)
             {
                 context.Chapter.TryMarkReadyPreview(out rejection);
@@ -93,23 +84,16 @@ namespace MaidnoidAdventures
         }
 
         internal static bool TryApprove(
+            Pawn worker,
             Thing endpoint,
             out TaggedString rejection)
         {
             rejection = TaggedString.Empty;
-            if (!TryResolve(
+            if (!IsController(worker)
+                || !TryResolve(
                     endpoint,
                     out MaidnoidOperationApprovalContext context))
             {
-                return false;
-            }
-
-            if (endpoint.def?.defName
-                    == MaidnoidMechlinkRelayUtility.RelayDefName
-                && !MaidnoidMechlinkRelayUtility.IsOperational(endpoint))
-            {
-                rejection = "MaidnoidAdventures_MechlinkRelay_NoPower"
-                    .Translate();
                 return false;
             }
 
@@ -118,6 +102,11 @@ namespace MaidnoidAdventures
                 case MaidnoidOperationApprovalKind.SortieFront:
                     return context.Sortie.TryMarkReady(endpoint.Map);
                 case MaidnoidOperationApprovalKind.AzurAirspace:
+                    if (!MaidnoidAzurChapterTwoUtility.IsAzur(
+                            endpoint as Pawn))
+                    {
+                        return false;
+                    }
                     return context.Azur.TryMarkReady(endpoint.Map);
                 case MaidnoidOperationApprovalKind.ChapterReport:
                     if (!context.Chapter.TryMarkReady(
@@ -144,6 +133,14 @@ namespace MaidnoidAdventures
                 : PathEndMode.Touch;
         }
 
+        private static bool IsController(Pawn worker)
+        {
+            return worker?.Faction == Faction.OfPlayer
+                && worker.RaceProps?.Humanlike == true
+                && !worker.RaceProps.IsMechanoid
+                && MaidnoidSortieChapterQuestUtility.HasMechlink(worker);
+        }
+
         private static bool TryResolve(
             Thing endpoint,
             out MaidnoidOperationApprovalContext context)
@@ -154,17 +151,8 @@ namespace MaidnoidAdventures
                 return false;
             }
 
-            bool relay = endpoint.def?.defName
-                == MaidnoidMechlinkRelayUtility.RelayDefName;
             Pawn endpointPawn = endpoint as Pawn;
-            if (relay)
-            {
-                if (endpoint.Faction != Faction.OfPlayer)
-                {
-                    return false;
-                }
-            }
-            else if (endpointPawn?.Faction != Faction.OfPlayer)
+            if (endpointPawn?.Faction != Faction.OfPlayer)
             {
                 return false;
             }
@@ -174,21 +162,18 @@ namespace MaidnoidAdventures
                     QuestPart_MaidnoidSortieFrontReport>(
                     MaidnoidSortieChapterQuestUtility
                         .FrontReportQuestDefName);
-            bool sortieEndpoint = relay
-                || (endpointPawn != null
-                    && (SortieCoreUtility.IsSupportedSortie(endpointPawn)
-                        || MaidnoidSortieChapterQuestUtility.HasMechlink(
-                            endpointPawn)));
+            bool sortieEndpoint =
+                SortieCoreUtility.IsSupportedSortie(endpointPawn)
+                || MaidnoidSortieChapterQuestUtility.HasMechlink(
+                    endpointPawn);
             if (sortie?.State == QuestPartState.Enabled && sortieEndpoint)
             {
                 context = new MaidnoidOperationApprovalContext
                 {
                     Kind = MaidnoidOperationApprovalKind.SortieFront,
-                    Label = (relay
-                        ? "MaidnoidAdventures_SortieFrontReport_ViaRelay"
-                        : SortieCoreUtility.IsSupportedSortie(endpointPawn)
-                            ? "MaidnoidAdventures_SortieFrontReport_ToSortie"
-                            : "MaidnoidAdventures_SortieFrontReport_ViaMechlink")
+                    Label = (SortieCoreUtility.IsSupportedSortie(endpointPawn)
+                        ? "MaidnoidAdventures_SortieFrontReport_ToSortie"
+                        : "MaidnoidAdventures_SortieFrontReport_ViaMechlink")
                         .Translate(),
                     Sortie = sortie
                 };
@@ -199,30 +184,21 @@ namespace MaidnoidAdventures
                 MaidnoidSortieChapterQuestUtility.FindActivePart<
                     QuestPart_MaidnoidAzurAirspaceReport>(
                     MaidnoidAzurChapterTwoUtility.ReportQuestDefName);
-            bool azurEndpoint = relay
-                || (endpointPawn != null
-                    && (MaidnoidAzurChapterTwoUtility.IsAzur(endpointPawn)
-                        || MaidnoidSortieChapterQuestUtility.HasMechlink(
-                            endpointPawn)));
-            if (azur?.State == QuestPartState.Enabled && azurEndpoint)
+            if (azur?.State == QuestPartState.Enabled
+                && MaidnoidAzurChapterTwoUtility.IsAzur(endpointPawn))
             {
                 context = new MaidnoidOperationApprovalContext
                 {
                     Kind = MaidnoidOperationApprovalKind.AzurAirspace,
-                    Label = (relay
-                        ? "MaidnoidAdventures_AzurReport_ViaRelay"
-                        : MaidnoidAzurChapterTwoUtility.IsAzur(endpointPawn)
-                            ? "MaidnoidAdventures_AzurReport_ToAzur"
-                            : "MaidnoidAdventures_AzurReport_ViaMechlink")
+                    Label = "MaidnoidAdventures_AzurReport_ToAzur"
                         .Translate(),
                     Azur = azur
                 };
                 return true;
             }
 
-            QuestPart_MaidnoidChapterReport chapter = relay
-                ? FindActiveChapterReport()
-                : FloatMenuOptionProvider_MaidnoidChapterReport
+            QuestPart_MaidnoidChapterReport chapter =
+                FloatMenuOptionProvider_MaidnoidChapterReport
                     .FindActivePart(endpointPawn);
             if (chapter?.State == QuestPartState.Enabled)
             {
@@ -238,69 +214,8 @@ namespace MaidnoidAdventures
             return false;
         }
 
-        private static QuestPart_MaidnoidChapterReport
-            FindActiveChapterReport()
-        {
-            List<Quest> quests = Find.QuestManager?.QuestsListForReading;
-            if (quests == null)
-            {
-                return null;
-            }
-
-            for (int questIndex = 0; questIndex < quests.Count; questIndex++)
-            {
-                Quest quest = quests[questIndex];
-                if (quest?.State != QuestState.Ongoing)
-                {
-                    continue;
-                }
-
-                IReadOnlyList<QuestPart> parts = quest.PartsListForReading;
-                for (int partIndex = 0; partIndex < parts.Count; partIndex++)
-                {
-                    if (parts[partIndex]
-                            is QuestPart_MaidnoidChapterReport report
-                        && report.State == QuestPartState.Enabled)
-                    {
-                        return report;
-                    }
-                }
-            }
-
-            return null;
-        }
-
         private static JobDef ApprovalJobDef =>
             jobDef ??= DefDatabase<JobDef>.GetNamedSilentFail(JobDefName);
-    }
-
-    public sealed class FloatMenuOptionProvider_MaidnoidRelayApproval
-        : FloatMenuOptionProvider
-    {
-        protected override bool Drafted => false;
-        protected override bool Undrafted => true;
-        protected override bool Multiselect => false;
-        protected override bool RequiresManipulation => true;
-
-        public override IEnumerable<FloatMenuOption> GetOptionsFor(
-            Thing clickedThing,
-            FloatMenuContext context)
-        {
-            if (clickedThing?.def?.defName
-                != MaidnoidMechlinkRelayUtility.RelayDefName)
-            {
-                yield break;
-            }
-
-            FloatMenuOption option =
-                MaidnoidOperationApprovalUtility.CreateOption(
-                    context.FirstSelectedPawn,
-                    clickedThing);
-            if (option != null)
-            {
-                yield return option;
-            }
-        }
     }
 
     public sealed class JobDriver_MaidnoidApproveOperation : JobDriver
@@ -374,6 +289,7 @@ namespace MaidnoidAdventures
             finish.initAction = delegate
             {
                 if (MaidnoidOperationApprovalUtility.TryApprove(
+                        pawn,
                         Endpoint,
                         out TaggedString rejection))
                 {

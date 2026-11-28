@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using HarmonyLib;
-using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
 using UnityEngine;
@@ -265,6 +263,8 @@ namespace MaidnoidAdventures
 
     internal static class MaidnoidCampaignThreatUtility
     {
+        private const float AbsoluteSafetyCap = 15000f;
+
         // currentPoints에는 이미 현재 이야기꾼 난이도의 threatScale이 반영되어 있다.
         // 최저·상한만 같은 배율로 한 번 조정해 이중 배율을 피한다.
         public static float ApplyChapterBudget(
@@ -280,8 +280,26 @@ namespace MaidnoidAdventures
                 standardMinimum * difficultyScale);
             float cap = Mathf.Max(minimum,
                 standardCap * difficultyScale);
-            cap = Mathf.Min(cap, 10000f);
+            cap = Mathf.Min(cap, AbsoluteSafetyCap);
             return Mathf.Clamp(currentPoints * factor, minimum, cap);
+        }
+
+        // 본진 습격은 현재 기지가치로 계산된 이야기꾼 포인트를 장별 상한으로
+        // 잘라 내지 않는다. 장별 최소 규모와 배율만 유지한다.
+        public static float ApplyHomeRaidBudget(
+            float currentPoints,
+            float factor,
+            float standardMinimum)
+        {
+            float difficultyScale =
+                Find.Storyteller?.difficulty?.threatScale ?? 1f;
+            difficultyScale = Mathf.Clamp(difficultyScale, 0.1f, 5f);
+            float minimum = Mathf.Max(
+                35f,
+                standardMinimum * difficultyScale);
+            return Mathf.Min(
+                Mathf.Max(currentPoints * factor, minimum),
+                AbsoluteSafetyCap);
         }
 
         public static bool Reserve(Map map, int ownerQuestId)
@@ -336,114 +354,6 @@ namespace MaidnoidAdventures
                     factor,
                     standardMinimum,
                     standardCap));
-        }
-    }
-
-    public static class MaidnoidCampaignCombatAuditDebugActions
-    {
-        [DebugAction(
-            "Maidnoid Adventures",
-            "현재 전장 병력 실측 복사",
-            allowedGameStates = AllowedGameStates.PlayingOnMap)]
-        private static void CopyCurrentMapAudit()
-        {
-            Map map = Find.CurrentMap;
-            if (map == null
-                || MaidnoidCampaignUtility.Progress?.IsScenario != true)
-            {
-                Messages.Message(
-                    "MA 시나리오 전장에서만 병력을 실측할 수 있습니다.",
-                    MessageTypeDefOf.RejectInput,
-                    false);
-                return;
-            }
-
-            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
-            List<Pawn> enemies = pawns
-                .Where(pawn => pawn != null
-                    && !pawn.Dead
-                    && pawn.HostileTo(Faction.OfPlayer))
-                .ToList();
-            List<Pawn> players = pawns
-                .Where(pawn => pawn?.Faction == Faction.OfPlayer
-                    && !pawn.Dead)
-                .ToList();
-
-            float enemyCombatPower = enemies.Sum(
-                pawn => pawn.kindDef?.combatPower ?? 0f);
-            float threatScale =
-                Find.Storyteller?.difficulty?.threatScale ?? 1f;
-            float currentThreatPoints =
-                StorytellerUtility.DefaultThreatPointsNow(map);
-            int playerDowned = players.Count(pawn => pawn.Downed);
-            int playerInjured = players.Count(HasInjury);
-
-            var report = new StringBuilder();
-            report.AppendLine("[MaidnoidAdventures campaign combat audit]");
-            report.Append("tick=").AppendLine(
-                (Find.TickManager?.TicksGame ?? 0).ToString());
-            report.Append("map=")
-                .Append(map.Parent?.LabelCap ?? map.ToString())
-                .Append(" tile=")
-                .AppendLine(map.Tile.ToString());
-            report.Append("threatScale=")
-                .Append(threatScale.ToString("0.###"))
-                .Append(" storytellerPointsNow=")
-                .AppendLine(currentThreatPoints.ToString("0.##"));
-            report.Append("enemies=")
-                .Append(enemies.Count)
-                .Append(" combatPower=")
-                .AppendLine(enemyCombatPower.ToString("0.##"));
-
-            foreach (IGrouping<PawnKindDef, Pawn> group in enemies
-                         .GroupBy(pawn => pawn.kindDef)
-                         .OrderBy(group => group.Key?.defName))
-            {
-                report.Append("  ")
-                    .Append(group.Key?.defName ?? "<unknown>")
-                    .Append(" x")
-                    .Append(group.Count())
-                    .Append(" (CP ")
-                    .Append(group.Sum(
-                        pawn => pawn.kindDef?.combatPower ?? 0f)
-                        .ToString("0.##"))
-                    .AppendLine(")");
-            }
-
-            report.Append("playerPawns=")
-                .Append(players.Count)
-                .Append(" downed=")
-                .Append(playerDowned)
-                .Append(" injured=")
-                .AppendLine(playerInjured.ToString());
-
-            string text = report.ToString().TrimEnd();
-            GUIUtility.systemCopyBuffer = text;
-            Log.Message(text);
-            Messages.Message(
-                "현재 전장 병력 실측값을 클립보드와 로그에 복사했습니다.",
-                MessageTypeDefOf.NeutralEvent,
-                false);
-        }
-
-        private static bool HasInjury(Pawn pawn)
-        {
-            List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
-            if (hediffs == null)
-            {
-                return false;
-            }
-
-            for (int index = 0; index < hediffs.Count; index++)
-            {
-                if (hediffs[index] is Hediff_Injury
-                    && hediffs[index].Severity > 0f)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
     }
 }

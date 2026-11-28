@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Camilla's parasol shade nullifies the mild sunlight thought; the hediff itself cancels the
+       gene's move speed factor. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThoughtDef[defName="SunlightSensitivity_Mild"]/nullifyingHediffs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[defName="SunlightSensitivity_Mild"]/nullifyingHediffs</xpath>
+      <value>
+        <li>MW_ParasolShade</li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThoughtDef[defName="SunlightSensitivity_Mild"]</xpath>
+      <value>
+        <nullifyingHediffs>
+          <li>MW_ParasolShade</li>
+        </nullifyingHediffs>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <!-- Vanilla's hemogen giver only looks for hemogen packs; blood wine gets its own giver just
+       before it in the colonist needs sorter. -->
+  <Operation Class="PatchOperationInsert">
+    <xpath>Defs/ThinkTreeDef[defName="Humanlike"]//li[@Class="JobGiver_GetHemogen"]</xpath>
+    <order>Prepend</order>
+    <value>
+      <li Class="MaidnoidWorks.JobGiver_DrinkBloodWine">
+        <wine>MW_BloodWine</wine>
+      </li>
+    </value>
+  </Operation>
+</Patch>

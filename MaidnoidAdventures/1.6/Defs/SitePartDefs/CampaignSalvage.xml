@@ -11,9 +11,9 @@
   <!-- 2장: 두 번째 항로를 연 뒤 처음으로 표준 서브코어를 확보한다. -->
   <GenStepDef MayRequire="silversol.Azur">
     <defName>MaidnoidAdventures_AzurToxicRouteRegularSubcore</defName>
-    <linkWithSite>MaidnoidAdventures_FallbackToxicJammer</linkWithSite>
+    <linkWithSite>MaidnoidAdventures_AzurToxicRouteSalvage</linkWithSite>
     <order>492</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreRegular</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -24,9 +24,9 @@
   </GenStepDef>
   <GenStepDef MayRequire="silversol.Azur">
     <defName>MaidnoidAdventures_AzurToxicRoutePlasteel</defName>
-    <linkWithSite>MaidnoidAdventures_FallbackToxicJammer</linkWithSite>
+    <linkWithSite>MaidnoidAdventures_AzurToxicRouteSalvage</linkWithSite>
     <order>493</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Plasteel</thingDef>
       <count>30</count>
       <clusterSize>3</clusterSize>
@@ -41,7 +41,7 @@
     <defName>MaidnoidAdventures_MagnaRelayRegularSubcore</defName>
     <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreRegular</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -54,7 +54,7 @@
     <defName>MaidnoidAdventures_MagnaRelayPlasteel</defName>
     <linkWithSite>MaidnoidAdventures_MagnaSignalRelaySite</linkWithSite>
     <order>404</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Plasteel</thingDef>
       <count>40</count>
       <clusterSize>4</clusterSize>
@@ -69,7 +69,7 @@
     <defName>MaidnoidAdventures_ShieldTrialRegularSubcore</defName>
     <linkWithSite>MaidnoidAdventures_ShieldTrialOutpost</linkWithSite>
     <order>402</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreRegular</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -82,7 +82,7 @@
     <defName>MaidnoidAdventures_ShieldTrialPlasteel</defName>
     <linkWithSite>MaidnoidAdventures_ShieldTrialOutpost</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Plasteel</thingDef>
       <count>50</count>
       <clusterSize>5</clusterSize>
@@ -97,7 +97,7 @@
     <defName>MaidnoidAdventures_SeniorArchiveHighSubcore</defName>
     <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
     <order>402</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>SubcoreHigh</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>
@@ -110,7 +110,7 @@
     <defName>MaidnoidAdventures_SeniorArchivePlasteel</defName>
     <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
     <order>403</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Plasteel</thingDef>
       <count>60</count>
       <clusterSize>6</clusterSize>
@@ -123,7 +123,7 @@
     <defName>MaidnoidAdventures_SeniorArchiveLionheartCore</defName>
     <linkWithSite>MaidnoidAdventures_SeniorArchive</linkWithSite>
     <order>404</order>
-    <genStep Class="GenStep_ScatterThings">
+    <genStep Class="MaidnoidAdventures.GenStep_MaidnoidOutpostSalvage">
       <thingDef>Subcorelion</thingDef>
       <count>1</count>
       <clusterSize>1</clusterSize>

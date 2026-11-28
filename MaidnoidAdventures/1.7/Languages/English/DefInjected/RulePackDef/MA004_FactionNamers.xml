@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- MA-004 faction/settlement namers. Indices must match the Korean rulesStrings order exactly. -->
+
+  <!-- Unica Reclamation Fleet -->
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.0>r_name->The [uniPre] [uniCore]</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.1>r_name->The [uniPre] [uniCore]</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.2>r_name->The Unica [uniCore]</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.3>uniPre->2nd</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.4>uniPre->5th</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.5>uniPre->7th</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.6>uniPre->13th</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.7>uniPre->Ashen</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.8>uniPre->Hulk</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.9>uniPre->Legacy</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.10>uniPre->Blackbird</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.11>uniCore->Reclamation Fleet</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.12>uniCore->Salvage Fleet</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.12>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.13>uniCore->Recovery Fleet</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.13>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.14>uniCore->Wreck Fleet</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.14>
+  <MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.15>uniCore->Breaking Fleet</MaidnoidAdventures_NamerFactionUnica.rulePack.rulesStrings.15>
+
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.0>r_name->[uniSitePre] [uniSiteCore]</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.1>r_name->[uniSiteCore] [uniSiteNum]</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.2>uniSitePre->2nd</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.3>uniSitePre->4th</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.4>uniSitePre->9th</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.5>uniSitePre->Ashen</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.6>uniSitePre->Rusted</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.7>uniSitePre->Derelict</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.8>uniSiteCore->Salvage Base</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.9>uniSiteCore->Recovery Port</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.10>uniSiteCore->Breaking Yard</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.11>uniSiteCore->Hulk Yard</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.12>uniSiteCore->Stockyard</MaidnoidAdventures_NamerSettlementUnica.rulePack.rulesStrings.12>
+
+  <!-- Neo-Shenlong Trading Company -->
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.0>r_name->The [shenPre] [shenCore]</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.1>r_name->The [shenPre] [shenCore]</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.2>r_name->The Neo-Shenlong [shenCore]</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.3>shenPre->3rd</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.4>shenPre->6th</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.5>shenPre->8th</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.6>shenPre->Crimson</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.7>shenPre->Steel</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.8>shenPre->Black Dragon</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.9>shenPre->Plunder</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.10>shenPre->Bankrupt</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.11>shenCore->Armed Company</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.12>shenCore->Trading Company</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.12>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.13>shenCore->Brokerage</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.13>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.14>shenCore->Caravan Guild</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.14>
+  <MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.15>shenCore->Company</MaidnoidAdventures_NamerFactionShenlong.rulePack.rulesStrings.15>
+
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.0>r_name->[shenSitePre] [shenSiteCore]</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.0>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.1>r_name->[shenSiteCore] [shenSiteNum]</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.1>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.2>shenSitePre->3rd</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.2>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.3>shenSitePre->5th</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.3>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.4>shenSitePre->12th</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.4>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.5>shenSitePre->Crimson</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.5>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.6>shenSitePre->Steel</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.6>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.7>shenSitePre->Outer</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.7>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.8>shenSiteCore->Trade Post</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.8>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.9>shenSiteCore->Unloading Yard</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.9>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.10>shenSiteCore->Transit Port</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.10>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.11>shenSiteCore->Depot Port</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.11>
+  <MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.12>shenSiteCore->Trade House</MaidnoidAdventures_NamerSettlementShenlong.rulePack.rulesStrings.12>
+</LanguageData>

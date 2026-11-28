@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationAdd" MayRequire="silversol.Azur">
+    <xpath>/Defs/PawnKindDef[defName="Mech_Raidraven"]/abilities[not(li="MaidnoidAdventures_RaidravenAntigrainStrike")]</xpath>
+    <value>
+      <li>MaidnoidAdventures_RaidravenAntigrainStrike</li>
+    </value>
+  </Operation>
+</Patch>

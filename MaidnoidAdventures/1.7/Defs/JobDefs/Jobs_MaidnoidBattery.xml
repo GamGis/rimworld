@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>MaidnoidAdventures_UseMaidnoidBattery</defName>
+    <driverClass>MaidnoidAdventures.JobDriver_UseMaidnoidBattery</driverClass>
+    <reportString>정비 배터리 물리러 가는 중.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>
